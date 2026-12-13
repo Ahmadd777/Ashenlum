@@ -1,0 +1,300 @@
+fileFormatVersion: 2
+guid: c0df4ae2d83fd8a4d90ddcf75ce4fddf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8952602579377156041
+    second: Witch-Idle_0
+  - first:
+      213: 125895682130843075
+    second: Witch-Idle_1
+  - first:
+      213: 5722504935836788589
+    second: Witch-Idle_2
+  - first:
+      213: 8514022396818851914
+    second: Witch-Idle_3
+  - first:
+      213: 2726173601098765749
+    second: Witch-Idle_4
+  - first:
+      213: -297547453793546756
+    second: Witch-Idle_5
+  - first:
+      213: 3724850833783865524
+    second: Witch-Idle_6
+  - first:
+      213: -6423837457254372939
+    second: Witch-Idle_7
+  - first:
+      213: 7282046408559578962
+    second: Witch-Idle_8
+  - first:
+      213: 4197259909400766811
+    second: Witch-Idle_9
+  - first:
+      213: -3933532503811781015
+    second: Witch-Idle_10
+  - first:
+      213: -5047450034823016005
+    second: Witch-Idle_11
+  - first:
+      213: -1361197681923583994
+    second: Witch-Idle_12
+  - first:
+      213: 5637853471089702910
+    second: Witch-Idle_13
+  - first:
+      213: 7392771875368421777
+    second: Witch-Idle_14
+  - first:
+      213: -6653595452524025769
+    second: Witch-Idle_15
+  - first:
+      213: 517051139485433219
+    second: Witch-Idle_16
+  - first:
+      213: 3213582862043886359
+    second: Witch-Idle_17
+  - first:
+      213: -2779378990488264406
+    second: Witch-Idle_18
+  - first:
+      213: 6606829089873703443
+    second: Witch-Idle_19
+  - first:
+      213: 3577835593062463642
+    second: Witch-Idle_20
+  - first:
+      213: 1563508244418231830
+    second: Witch-Idle_21
+  - first:
+      213: -7476988599188592622
+    second: Witch-Idle_22
+  - first:
+      213: 4620331756730107333
+    second: Witch-Idle_23
+  - first:
+      213: -1892006591132325858
+    second: Witch-Idle_24
+  - first:
+      213: 5348655834486974730
+    second: Witch-Idle_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Witch-Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 723
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf650fec980e3c70800000000000000
+      internalID: 8952602579377156041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Witch-Idle_1
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 0
+        width: 760
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c51a24b4754fb100800000000000000
+      internalID: 125895682130843075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Witch-Idle_3
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a488b1cb242e72670800000000000000
+      internalID: 8514022396818851914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Witch-Idle_0: 8952602579377156041
+      Witch-Idle_1: 125895682130843075
+      Witch-Idle_10: -3933532503811781015
+      Witch-Idle_11: -5047450034823016005
+      Witch-Idle_12: -1361197681923583994
+      Witch-Idle_13: 5637853471089702910
+      Witch-Idle_14: 7392771875368421777
+      Witch-Idle_15: -6653595452524025769
+      Witch-Idle_16: 517051139485433219
+      Witch-Idle_17: 3213582862043886359
+      Witch-Idle_18: -2779378990488264406
+      Witch-Idle_19: 6606829089873703443
+      Witch-Idle_2: 5722504935836788589
+      Witch-Idle_20: 3577835593062463642
+      Witch-Idle_21: 1563508244418231830
+      Witch-Idle_22: -7476988599188592622
+      Witch-Idle_23: 4620331756730107333
+      Witch-Idle_24: -1892006591132325858
+      Witch-Idle_25: 5348655834486974730
+      Witch-Idle_3: 8514022396818851914
+      Witch-Idle_4: 2726173601098765749
+      Witch-Idle_5: -297547453793546756
+      Witch-Idle_6: 3724850833783865524
+      Witch-Idle_7: -6423837457254372939
+      Witch-Idle_8: 7282046408559578962
+      Witch-Idle_9: 4197259909400766811
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

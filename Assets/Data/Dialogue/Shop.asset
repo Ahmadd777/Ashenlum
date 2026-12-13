@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   speakerName: Dealer
   sentences:
-  - Hello man
-  - How can i help you
+  - Hey.
+  - Looking for something?

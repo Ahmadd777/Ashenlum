@@ -15,6 +15,10 @@ public class AbilityProjectile : MonoBehaviour {
     // How long the curve takes to play out. After that it holds its last value.
     [SerializeField] private float curveTime = 0.7f;
 
+    // Born small and swells to full size, hit radius included.
+    [SerializeField] private float startScale = 0.2f;
+    [SerializeField] private float growTime = 0.25f;
+
     [Header("Hits")]
     [SerializeField] private float radius = 0.5f;
     [SerializeField] private LayerMask enemyLayers;
@@ -28,12 +32,22 @@ public class AbilityProjectile : MonoBehaviour {
     private float elapsed;
     private int damage;
     private float despawnAt;
+    private Vector3 fullScale;
+    private float size = 1f;
+
+    private void Awake() {
+        fullScale = transform.localScale;
+    }
 
     public void Launch(Vector2 dir, float speed, int dmg) {
         direction = dir.normalized;
         baseSpeed = speed;
         damage = dmg;
         despawnAt = Time.time + lifetime;
+
+        // Here, not in Update, or the frame it spawns on draws it full size.
+        size = growTime <= 0f ? 1f : startScale;
+        transform.localScale = fullScale * size;
 
         float a = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + spriteAngleOffset;
         transform.rotation = Quaternion.Euler(0f, 0f, a);
@@ -42,6 +56,9 @@ public class AbilityProjectile : MonoBehaviour {
     private void Update() {
         elapsed += Time.deltaTime;
 
+        size = growTime <= 0f ? 1f : Mathf.Lerp(startScale, 1f, elapsed / growTime);
+        transform.localScale = fullScale * size;
+
         float k = curveTime <= 0f ? 1f : Mathf.Clamp01(elapsed / curveTime);
         float speed = baseSpeed * speedCurve.Evaluate(k);
 
@@ -49,7 +66,7 @@ public class AbilityProjectile : MonoBehaviour {
         Vector2 step = direction * speed * Time.deltaTime;
 
         if (step.sqrMagnitude > 0.0000001f) {
-            RaycastHit2D[] hits = Physics2D.CircleCastAll(from, radius, step.normalized, step.magnitude, enemyLayers);
+            RaycastHit2D[] hits = Physics2D.CircleCastAll(from, radius * size, step.normalized, step.magnitude, enemyLayers);
 
             System.Array.Sort(hits, (x, y) => x.distance.CompareTo(y.distance));
 

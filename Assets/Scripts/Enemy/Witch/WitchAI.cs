@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 // Fires from a distance and blinks away when crowded. Blinking and firing share one busy
 // flag, so pressure is the whole counterplay: keep him blinking and he never gets a shot off.
@@ -18,12 +19,23 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
 
     // Mirrored by facing, so one offset covers both sides and nothing has to be flipped.
     [SerializeField] private Vector2 spawnOffset = new Vector2(0.6f, 0.2f);
+
+    // The light stays on the wand; the shot leaves this far under it, low enough to jump.
+    [SerializeField] private float shotDrop = 2.5f;
     [SerializeField] private float shotSpeed = 14f;
     [SerializeField] private int shotDamage = 1;
     [SerializeField] private float shotInterval = 2f;
 
-    // The tell. Closing the gap inside this window is what cancels the shot.
+    // The tell: the light builds over this window before the shot.
     [SerializeField] private float aimTime = 0.6f;
+
+    // Started this long before the shot, so the shot leaves on the clip's last frame.
+    [SerializeField] private float attackLead = 0.25f;
+
+    // Builds over the aim so the shot never comes out of nowhere.
+    [SerializeField] private Light2D aimLight;
+    [SerializeField] private float aimIntensity = 14f;
+    [SerializeField] private float lightFadeTime = 0.2f;
 
     // Outside this he ignores you entirely, instead of sniping from across the room.
     [SerializeField] private float sightRadius = 12f;
@@ -62,6 +74,7 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
 
     private GameObject portal;
     private Vector3 visualScale;
+    private float idleIntensity;
 
     private void Awake() {
         if (health == null) health = GetComponent<EnemyHealth>();
@@ -71,6 +84,7 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
         // Remembered, because he is scaled to nothing and has to come back to his own size,
         // not to one.
         if (visual != null) visualScale = visual.localScale;
+        if (aimLight != null) idleIntensity = aimLight.intensity;
 
         if (health != null) health.OnDied += Drop;
     }
@@ -100,7 +114,13 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
 
         if (sprite != null) sprite.enabled = true;
         if (visual != null) visual.localScale = visualScale;
+        SetLight(idleIntensity);
         if (spots != null && spots.Length > 0) transform.position = spots[0].position;
+        if (player != null) Face();
+    }
+
+    private void SetLight(float intensity) {
+        if (aimLight != null) aimLight.intensity = intensity;
     }
 
     private void Drop() {
@@ -129,20 +149,25 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
     private void Face() {
         if (sprite == null) return;
         sprite.flipX = player.position.x < transform.position.x;
+
+        // Lives outside this object, so it has to be carried to the wand on every turn and blink.
+        if (aimLight != null) aimLight.transform.position = MuzzlePosition;
     }
 
     private IEnumerator Shoot() {
         busy = true;
 
-        if (animator != null) animator.SetTrigger("Aim");
+        bool attacking = false;
 
-        // Aborts on approach rather than firing anyway - otherwise rushing him is punished.
+        // Committed once started: neither hits nor crowding cancel the shot.
         float t = 0f;
         while (t < aimTime) {
-            if (Crowded) {
-                busy = false;
-                yield break;
+            if (!attacking && t >= aimTime - attackLead) {
+                attacking = true;
+                if (animator != null) animator.SetTrigger("Attack");
             }
+
+            SetLight(Mathf.Lerp(idleIntensity, aimIntensity, t / aimTime));
 
             t += Time.deltaTime;
             yield return null;
@@ -150,6 +175,13 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
 
         Face();
         Fire();
+
+        for (float e = 0f; e < lightFadeTime; e += Time.deltaTime) {
+            SetLight(Mathf.Lerp(aimIntensity, idleIntensity, e / lightFadeTime));
+            yield return null;
+        }
+
+        SetLight(idleIntensity);
 
         nextShotAt = Time.time + shotInterval;
         busy = false;
@@ -164,14 +196,12 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
     private void Fire() {
         if (projectilePrefab == null) return;
 
-        WitchProjectile shot = Instantiate(projectilePrefab, MuzzlePosition, Quaternion.identity);
+        WitchProjectile shot = Instantiate(projectilePrefab, MuzzlePosition + Vector3.down * shotDrop, Quaternion.identity);
         shot.Launch(FacingRight ? Vector2.right : Vector2.left, shotSpeed, shotDamage);
     }
 
     private IEnumerator Blink() {
         busy = true;
-
-        if (animator != null) animator.SetTrigger("Blink");
 
         yield return OpenPortal();
         yield return ScaleVisual(1f, 0f, vanishTime);
@@ -184,6 +214,9 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
 
         spot = FurthestSpot();
         if (spots != null && spots.Length > 0) transform.position = spots[spot].position;
+
+        // Before appearing, or he climbs out facing the old way and snaps round after.
+        Face();
 
         yield return OpenPortal();
 
@@ -241,20 +274,25 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
         t.localScale = full * to;
     }
 
+    // The light sits outside the visual, so it is dimmed by hand or it glows on an empty spot.
     private IEnumerator ScaleVisual(float from, float to, float time) {
         if (visual == null) yield break;
 
         if (time <= 0f) {
             visual.localScale = visualScale * to;
+            SetLight(idleIntensity * to);
             yield break;
         }
 
         for (float e = 0f; e < time; e += Time.deltaTime) {
-            visual.localScale = visualScale * Mathf.Lerp(from, to, e / time);
+            float k = Mathf.Lerp(from, to, e / time);
+            visual.localScale = visualScale * k;
+            SetLight(idleIntensity * k);
             yield return null;
         }
 
         visual.localScale = visualScale * to;
+        SetLight(idleIntensity * to);
     }
 
     private int FurthestSpot() {
@@ -294,5 +332,10 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
         Vector3 up = new Vector3(0f, spawnOffset.y, 0f);
         Gizmos.DrawWireSphere(transform.position + up + Vector3.right * Mathf.Abs(spawnOffset.x), 0.15f);
         Gizmos.DrawWireSphere(transform.position + up + Vector3.left * Mathf.Abs(spawnOffset.x), 0.15f);
+
+        Gizmos.color = new Color(1f, 0.5f, 0f);
+        Vector3 shot = up + Vector3.down * shotDrop;
+        Gizmos.DrawWireSphere(transform.position + shot + Vector3.right * Mathf.Abs(spawnOffset.x), 0.15f);
+        Gizmos.DrawWireSphere(transform.position + shot + Vector3.left * Mathf.Abs(spawnOffset.x), 0.15f);
     }
 }
