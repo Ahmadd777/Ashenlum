@@ -173,15 +173,15 @@ public class PlayerCombat : MonoBehaviour {
 
         switch (health.CurrentStabilityState) {
             case StabilityState.High:
-                damage = highDamage;
+                damage = highDamage; // damage = 2
                 break;
 
             case StabilityState.Mid:
-                damage = midDamage;
+                damage = midDamage; // damage = 3
                 break;
 
             case StabilityState.Low:
-                damage = lowDamage;
+                damage = lowDamage; // damage = 5
                 break;
         }
 

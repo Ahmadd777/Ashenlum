@@ -1016,6 +1016,8 @@ MonoBehaviour:
   regenerate: 0
   regenDelay: 5
   regenRate: 5
+  deathEffect: {fileID: 4128040094184150684, guid: 7fd7780443c04d5d90836ba6a2c28a35, type: 3}
+  flashMaterial: {fileID: 2100000, guid: ce9a156d67a321b438e7060686a19437, type: 2}
 --- !u!114 &3520169302900139264
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -500,6 +500,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fe9ba080b6e60034fa9450c83eb4299b, type: 2}
   grantAbilities:
   - {fileID: 11400000, guid: a68cf47db9bbb9848b134f41bf74b828, type: 2}
+  checkpoints: {fileID: 11400000, guid: eb6e15a4307749342becd608562ca5e7, type: 2}
 --- !u!1 &5851196925059447732
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,6 +590,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   blackPanel: {fileID: 2103860490329124425}
+  deathFont: {fileID: 11400000, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
 --- !u!1 &7025487076288714975
 GameObject:
   m_ObjectHideFlags: 0

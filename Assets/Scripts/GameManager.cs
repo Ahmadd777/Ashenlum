@@ -72,7 +72,7 @@ public class GameManager : MonoBehaviour {
         int profileId = SaveSystem.UsedCount();
         if (profileId >= SaveSystem.SlotCount) return false;
 
-        activeRun = new GameRunProfile();
+        activeRun = new GameRunProfile { freshRun = true };
 
         CurrentProfileId = profileId;
         sessionStart = Time.unscaledTime;
@@ -457,7 +457,9 @@ public class GameManager : MonoBehaviour {
     }
 
     private IEnumerator RespawnRoutine(float respawnDelay) {
-        yield return new WaitForSecondsRealtime(respawnDelay);
+        // The death screen's slow fade is the pause now; respawnDelay only covers a missing fader.
+        if (SceneFader.Instance != null) yield return SceneFader.Instance.DeathScreen();
+        else yield return new WaitForSecondsRealtime(respawnDelay);
 
         if (activeRun.hasCheckpoint) {
             GoToCheckpoint();

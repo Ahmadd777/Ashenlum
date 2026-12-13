@@ -12,6 +12,9 @@ public class GameRunProfile {
     public int maxHp = 100;
     public int currentHp = -1;
 
+    // Set by New Game only and never saved, so a loaded run never shows the start hints.
+    [System.NonSerialized] public bool freshRun;
+
     // Where loading resumes. Separate from the checkpoint: dying always uses the checkpoint.
     public enum ResumeType { None, Checkpoint, Entrance }
 

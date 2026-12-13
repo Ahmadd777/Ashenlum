@@ -1,9 +1,10 @@
-﻿using Cinemachine;
+﻿using System.Collections;
+using Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Debug and presentation menu.
-//   F1 menu    F2 scene overview    F4 slow motion
+//   F1 menu    F2 scene overview (Q/E switch scenes)    F4 slow motion
 public class CheatMenu : MonoBehaviour
 {
     [Header("Hotkeys")]
@@ -11,6 +12,10 @@ public class CheatMenu : MonoBehaviour
     [SerializeField] private KeyCode overviewKey = KeyCode.F2;
     // Scroll notches in from the full fit, which sees past the background's edges.
     [SerializeField] private int overviewZoomNotches = 8;
+    [SerializeField] private KeyCode prevSceneKey = KeyCode.Q;
+    [SerializeField] private KeyCode nextSceneKey = KeyCode.E;
+    // The overview's Q/E tour, in this order.
+    [SerializeField] private string[] overviewScenes = { "Start", "Right", "Finish", "Shop" };
     [SerializeField] private KeyCode slowMoKey = KeyCode.F4;
 
     // Everything is drawn through one scale, so it stays readable on a projector.
@@ -22,13 +27,14 @@ public class CheatMenu : MonoBehaviour
     [Header("Grant")]
     [SerializeField] private ShopGood[] grantGoods;
     [SerializeField] private ActiveAbility[] grantAbilities;
+    [SerializeField] private CheckpointDirectory checkpoints;
 
     private enum Tab { Show, Player, Boss, World }
     private static readonly string[] TabNames = { "Presentation", "Player", "Boss", "World" };
 
     private const int WindowId = 7421;
     private const float WindowWidth = 340f;
-    private const string Legend = "F1 menu  F2 overview  F4 slow-mo   |   MMB: teleport";
+    private const string Legend = "F1 menu  F2 overview (Q/E scenes)  F4 slow-mo   |   MMB: teleport";
 
     // WINDOW STATE
     private bool isOpen;
@@ -42,6 +48,8 @@ public class CheatMenu : MonoBehaviour
     private bool freezeInOverview;
 
     public static bool OverviewActive { get; private set; }
+
+    private bool touring;
     private bool frozenByMenu;
     private float slowMo = 1f;
     private float zoomMult = 1f;
@@ -85,9 +93,17 @@ public class CheatMenu : MonoBehaviour
         baseFixedDelta = Time.fixedDeltaTime;
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
     private void OnDisable()
     {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+
         if (overview) SetOverview(false);
+        OverviewActive = false;
         if (frozenByMenu) { TimeManager.Release(this); frozenByMenu = false; }
 
         // Slow motion must not outlive the menu.
@@ -101,6 +117,8 @@ public class CheatMenu : MonoBehaviour
 
         if (Input.GetKeyDown(toggleKey)) ToggleMenu();
         if (Input.GetKeyDown(overviewKey)) SetOverview(!overview);
+        if (overview && Input.GetKeyDown(prevSceneKey)) TourScene(-1);
+        if (overview && Input.GetKeyDown(nextSceneKey)) TourScene(1);
         if (Input.GetKeyDown(slowMoKey)) slowMo = Mathf.Approximately(slowMo, 1f) ? slowMoScale : 1f;
 
         ApplySlowMo();
@@ -211,6 +229,39 @@ public class CheatMenu : MonoBehaviour
             if (brain != null) brain.enabled = brainWasEnabled;
             if (cameraManager != null) cameraManager.enabled = true;
         }
+    }
+
+    // Plain LoadScene, not GameManager.GoToScene: that writes the destination into the save.
+    private void TourScene(int step)
+    {
+        int i = System.Array.IndexOf(overviewScenes, SceneManager.GetActiveScene().name);
+        string next = overviewScenes[(i + step + overviewScenes.Length) % overviewScenes.Length];
+
+        touring = true;
+        SetOverview(false);
+
+        // Held through the load, or the player gets a frame of WASD in the new scene.
+        OverviewActive = true;
+        SceneManager.LoadScene(next);
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (touring) StartCoroutine(ReopenOverview());
+    }
+
+    // A frame late, so the new scene's camera and player have run Start.
+    private IEnumerator ReopenOverview()
+    {
+        yield return null;
+
+        nextRefresh = 0f;
+        RefreshRefs();
+        SetOverview(true);
+        touring = false;
+
+        // A scene without a camera manager refuses the overview; input must not stay locked.
+        if (!overview) OverviewActive = false;
     }
 
     // Arrow keys or WASD pan, scroll wheel zooms. Runs on unscaled time so it works frozen.
@@ -407,8 +458,13 @@ public class CheatMenu : MonoBehaviour
             if (Button("This room")) FitBounds(CurrentRoomBounds());
             GUILayout.EndHorizontal();
 
+            GUILayout.BeginHorizontal();
+            if (Button("< Prev scene (Q)")) TourScene(-1);
+            if (Button("Next scene (E) >")) TourScene(1);
+            GUILayout.EndHorizontal();
+
             freezeInOverview = GUILayout.Toggle(freezeInOverview, "Freeze game while in overview");
-            GUILayout.Label("Arrows / WASD pan, scroll wheel zooms.");
+            GUILayout.Label("Arrows / WASD pan, scroll wheel zooms, Q / E switch scenes.");
         }
         else if (transposer != null)
         {
@@ -712,6 +768,33 @@ public class CheatMenu : MonoBehaviour
 
         if (Button("To checkpoint")) GM.GoToCheckpoint();
         GUILayout.Label("Middle click anywhere to teleport to the cursor.");
+
+        Section("Checkpoints");
+
+        if (checkpoints == null)
+        {
+            GUILayout.Label("Assign the Checkpoint Directory on the CheatMenu.");
+        }
+        else
+        {
+            if (Button("Discover all"))
+            {
+                foreach (CheckpointDirectory.Entry entry in checkpoints.All)
+                    if (entry != null) run.openedCheckpoints.Add(entry.id);
+                GM.MarkDirty();
+            }
+
+            // Travel also discovers, so the rest menu lists it afterwards.
+            foreach (CheckpointDirectory.Entry entry in checkpoints.All)
+            {
+                if (entry == null) continue;
+                if (Button($"Go to {entry.displayName} ({entry.scene})"))
+                {
+                    run.openedCheckpoints.Add(entry.id);
+                    GM.TravelToCheckpoint(entry.scene, entry.id);
+                }
+            }
+        }
 
         Section("Scene");
 

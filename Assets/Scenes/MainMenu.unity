@@ -1945,6 +1945,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 234746925}
     m_Modifications:
+    - target: {fileID: 342808847942408133, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -473.80356
+      objectReference: {fileID: 0}
+    - target: {fileID: 342808847942408133, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 155
+      objectReference: {fileID: 0}
     - target: {fileID: 717344064257288192, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1968,6 +1976,30 @@ PrefabInstance:
     - target: {fileID: 1455996301656696516, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
       propertyPath: m_AnchorMin.x
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2053999527814147483, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -473.8036
+      objectReference: {fileID: 0}
+    - target: {fileID: 2053999527814147483, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222233112476563582, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 459.52832
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222233112476563582, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 270.8133
+      objectReference: {fileID: 0}
+    - target: {fileID: 4478783690175662092, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 523.1948
+      objectReference: {fileID: 0}
+    - target: {fileID: 4478783690175662092, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -259.3083
       objectReference: {fileID: 0}
     - target: {fileID: 4980627946715386527, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
       propertyPath: m_AnchorMax.x

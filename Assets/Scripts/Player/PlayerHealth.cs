@@ -24,6 +24,14 @@ public class PlayerHealth : MonoBehaviour {
     [SerializeField] private float regenDelay = 5f;
     [SerializeField] private float regenRate = 3f;
 
+    [Header("Death")]
+    [SerializeField] private GameObject deathEffect;
+    // Needs _FlashAmount; the player's own material has none.
+    [SerializeField] private Material flashMaterial;
+    [SerializeField] private Color deathFlashTint = new Color(0.85f, 0.7f, 1f);
+    [SerializeField, Range(0f, 1f)] private float deathFlashAmount = 0.85f;
+    [SerializeField] private float deathFlashTime = 0.3f;
+
     private float regenBuffer;
     private PlayerState state;
     private Rigidbody2D rb;
@@ -168,6 +176,29 @@ public class PlayerHealth : MonoBehaviour {
         if (rb != null) {
             rb.linearVelocity = Vector2.zero;
             rb.simulated = false;
+        }
+
+        StartCoroutine(DeathRoutine());
+    }
+
+    // The scene reloads on respawn, so the swapped material and hidden sprites never need undoing.
+    private IEnumerator DeathRoutine() {
+        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
+
+        if (flashMaterial != null) {
+            Material mat = new Material(flashMaterial);
+            foreach (SpriteRenderer sr in renderers) { sr.sharedMaterial = mat; sr.color = deathFlashTint; }
+
+            for (float t = 0f; t < deathFlashTime; t += Time.unscaledDeltaTime) {
+                mat.SetFloat("_FlashAmount", deathFlashAmount * t / deathFlashTime);
+                yield return null;
+            }
+        }
+
+        if (deathEffect != null) {
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+            // A short-lived child, like a slash, can be gone by now.
+            foreach (SpriteRenderer sr in renderers) if (sr != null) sr.enabled = false;
         }
 
         GameManager.Instance.PlayerDied(respawnDelay);

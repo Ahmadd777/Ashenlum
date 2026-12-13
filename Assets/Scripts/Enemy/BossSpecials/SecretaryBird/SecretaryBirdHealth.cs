@@ -93,7 +93,16 @@ public class SecretaryBirdHealth : MonoBehaviour, IDamageable {
 
         OnDied?.Invoke();
 
-        yield return new WaitForSeconds(deathDelay);
+        // The corpse lingers for the delay, so it must stop hurting and being hit.
+        foreach (EnemyHitbox hitbox in GetComponentsInChildren<EnemyHitbox>()) hitbox.enabled = false;
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>()) col.enabled = false;
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null) rb.simulated = false;
+
+        for (float t = 0f; t < deathDelay; t += Time.deltaTime) {
+            if (sprite != null) sprite.color = new Color(1f, 1f, 1f, 1f - t / deathDelay);
+            yield return null;
+        }
 
         Destroy(gameObject);
     }

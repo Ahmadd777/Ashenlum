@@ -15,6 +15,8 @@ public class CheckpointDirectory : ScriptableObject {
 
     [SerializeField] private Entry[] entries;
 
+    public IReadOnlyList<Entry> All => entries ?? System.Array.Empty<Entry>();
+
     public Entry Find(string id) {
         if (string.IsNullOrEmpty(id) || entries == null) return null;
 

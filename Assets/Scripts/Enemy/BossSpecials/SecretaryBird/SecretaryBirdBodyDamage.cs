@@ -19,7 +19,8 @@ public class SecretaryBirdBodyDamage : MonoBehaviour {
         // or catch the player from behind.
         bool dashing = move != null && move.IsDashing;
 
-        bool allowed = !dashing
+        bool allowed = !state.IsDead
+                       && !dashing
                        && state.CurrentState != SecretaryBirdState.BossStateType.Reposition;
 
         if (bodyHitbox.enabled != allowed)
