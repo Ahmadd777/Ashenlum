@@ -1,0 +1,83 @@
+using System.Collections;
+using UnityEngine;
+
+// Hangs from the ceiling and fires the slow-then-fast shot at the player. One hit kills it.
+public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
+    [Header("Shot")]
+    [SerializeField] private CeilingShot projectilePrefab;
+    [SerializeField] private Transform muzzle;
+    [SerializeField] private float shotSpeed = 7f;
+    [SerializeField] private int shotDamage = 15;
+
+    // The Harpy's eye glow, held for the windup.
+    [Header("Telegraph")]
+    [SerializeField] private GameObject telegraphPrefab;
+    [SerializeField] private Transform telegraphPoint;
+
+    // Random tilt either way from the point's own angle, so no two flashes match.
+    [SerializeField] private float telegraphTilt = 20f;
+
+    [Header("Rhythm")]
+    [SerializeField] private float range = 12f;
+    [SerializeField] private float windup = 0.5f;
+    [SerializeField] private float cooldown = 2.5f;
+
+    // Walls between it and the player block its sight.
+    [SerializeField] private LayerMask groundLayers;
+
+    private Transform player;
+    private Animator animator;
+    private Coroutine loop;
+    private GameObject telegraph;
+
+    private void Awake() {
+        animator = GetComponent<Animator>();
+    }
+
+    private void Start() {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null) player = p.transform;
+
+        ResetForRespawn();
+    }
+
+    public void ResetForRespawn() {
+        if (loop != null) StopCoroutine(loop);
+        if (telegraph != null) Destroy(telegraph);
+
+        loop = StartCoroutine(Shoot());
+    }
+
+    private void OnDisable() => loop = null;
+
+    private IEnumerator Shoot() {
+        while (true) {
+            while (!CanSee()) yield return null;
+
+            if (animator != null) animator.SetTrigger("Attack");
+            telegraph = Instantiate(telegraphPrefab, telegraphPoint);
+            telegraph.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-telegraphTilt, telegraphTilt));
+            yield return new WaitForSeconds(windup);
+
+            // The eye usually times itself out first.
+            if (telegraph != null) Destroy(telegraph);
+
+            CeilingShot shot = Instantiate(projectilePrefab, muzzle.position, Quaternion.identity);
+            shot.Launch(player, shotSpeed, shotDamage);
+
+            yield return new WaitForSeconds(cooldown);
+        }
+    }
+
+    private bool CanSee() {
+        if (player == null) return false;
+        if (Vector2.Distance(muzzle.position, player.position) > range) return false;
+
+        return !Physics2D.Linecast(muzzle.position, player.position, groundLayers);
+    }
+
+    private void OnDrawGizmosSelected() {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(muzzle != null ? muzzle.position : transform.position, range);
+    }
+}
