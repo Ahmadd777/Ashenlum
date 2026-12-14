@@ -433,6 +433,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2132171063285370103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6828797006055394180
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4727083456362247129}
+  - component: {fileID: 4049132138358437459}
+  m_Layer: 0
+  m_Name: Burst Glow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4727083456362247129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6828797006055394180}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2132171063285370103}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4049132138358437459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6828797006055394180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.95, b: 0.85, a: 1}
+  m_Intensity: 0
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000de26d61341971910b11e447abdf99863
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.5
+  m_PointLightOuterRadius: 7
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1 &7557990306067763043
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,6 +772,7 @@ GameObject:
   - component: {fileID: 5234061844615144275}
   - component: {fileID: 2829052459967847420}
   - component: {fileID: 7732229841669832897}
+  - component: {fileID: 2724290868773564519}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -718,6 +803,7 @@ Transform:
   - {fileID: 3954745783788957593}
   - {fileID: 3164864950749295154}
   - {fileID: 1029072755570547501}
+  - {fileID: 4727083456362247129}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8721794983676081994
@@ -911,6 +997,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   animator: {fileID: 8612358083986476671}
   state: {fileID: 9070195286219344354}
+  sprite: {fileID: 8721794983676081994}
+  burst: {fileID: 3520169302900139264}
+  activeAbility: {fileID: 7732229841669832897}
+  glow: {fileID: 4049132138358437459}
+  chargeIntensity: 3
+  flashIntensity: 12
+  flashTime: 0.35
+  burstAlpha: 0.25
+  dashFeathers: {fileID: 4380922962699991891, guid: 35f562d2e77e40e449e5ad9b0cf9dbf8, type: 3}
+  dashTrail: {fileID: 2724290868773564519}
+  dashPrepTime: 0.05
+  shadowTint: {r: 0.08, g: 0.04, b: 0.12, a: 0.6}
 --- !u!114 &9070195286219344354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1018,6 +1116,9 @@ MonoBehaviour:
   regenRate: 5
   deathEffect: {fileID: 4128040094184150684, guid: 7fd7780443c04d5d90836ba6a2c28a35, type: 3}
   flashMaterial: {fileID: 2100000, guid: ce9a156d67a321b438e7060686a19437, type: 2}
+  deathFlashTint: {r: 0.85, g: 0.7, b: 1, a: 1}
+  deathFlashAmount: 0.85
+  deathFlashTime: 0.3
 --- !u!114 &3520169302900139264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1088,3 +1189,21 @@ MonoBehaviour:
   postHitLockTime: 0.5
   recoverTime: 0.2
   slowTime: 0.5
+--- !u!114 &2724290868773564519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8849866329559990079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ad637c8f9381d347a63ef70905560ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AfterImage
+  source: {fileID: 8721794983676081994}
+  startDelay: 0
+  interval: 0.02
+  life: 0.2
+  tint: {r: 0.08, g: 0.04, b: 0.12, a: 0.45}
+  sortingOffset: -1

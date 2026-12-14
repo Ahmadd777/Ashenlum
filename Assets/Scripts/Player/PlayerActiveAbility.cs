@@ -37,6 +37,8 @@ public class PlayerActiveAbility : MonoBehaviour {
 
     public bool IsCharging => casting;
 
+    public System.Action OnReleased;
+
     public float CooldownPercent =>
         cooldownLength <= 0f ? 1f : Mathf.Clamp01((Time.time - cooldownStart) / cooldownLength);
 
@@ -68,6 +70,9 @@ public class PlayerActiveAbility : MonoBehaviour {
         chargeTimer = 0f;
         state.IsUsingAbility = true;
 
+        // No cast frames yet: he holds the idle pose while the glow builds.
+        state.CurrentState = PlayerState.PlayerStateType.Idle;
+
         if (animator != null) animator.SetBool("AbilityCharging", true);
 
         Vector2 startVelocity = rb.linearVelocity;
@@ -88,6 +93,7 @@ public class PlayerActiveAbility : MonoBehaviour {
         }
 
         ability.Fire(this);
+        OnReleased?.Invoke();
 
         readyAt = Time.time + ability.cooldown;
         cooldownStart = Time.time;

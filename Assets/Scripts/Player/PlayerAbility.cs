@@ -39,6 +39,8 @@ public class PlayerAbility : MonoBehaviour {
 
     public bool IsCharging => isCharging;
 
+    public System.Action OnReleased;
+
     public float ChargePercent =>
         burstChargeTime <= 0f ? 0f : Mathf.Clamp01(burstTimer / burstChargeTime);
 
@@ -110,6 +112,7 @@ public class PlayerAbility : MonoBehaviour {
             DoBurst();
             animator.SetTrigger("BurstRelease");
             Instantiate(wingBurstPrefab, transform.position, Quaternion.identity);
+            OnReleased?.Invoke();
             lastBurstTime = Time.time;
             StartCoroutine(FinishBurst());
         }
