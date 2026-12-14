@@ -49,6 +49,13 @@ public class PlayerCombat : MonoBehaviour {
     [SerializeField] private float midRate = 1.1f;
     [SerializeField] private float lowRate = 1.2f;
 
+    // Visual only, on top of the hitbox size.
+    [Header("Stability - slash look")]
+    [SerializeField] private float midSlashGrow = 1.05f;
+    [SerializeField] private float lowSlashGrow = 1.12f;
+    [SerializeField] private Color midSlashTint = new Color(0.94f, 0.86f, 1f);
+    [SerializeField] private Color lowSlashTint = new Color(0.86f, 0.72f, 1f);
+
     // The hitbox is live for 0.1s, too short to judge by eye.
     [SerializeField] private bool drawHitboxGizmo = true;
     [Space(2)]
@@ -452,7 +459,12 @@ public class PlayerCombat : MonoBehaviour {
         slash.transform.localRotation = rot;
 
         // Off the prefab's scale, not the instance's, so it cannot compound.
-        slash.transform.localScale = slashPrefab.transform.localScale * SizeFor(Stability);
+        StabilityState tier = Stability;
+        float grow = tier == StabilityState.High ? 1f : tier == StabilityState.Mid ? midSlashGrow : lowSlashGrow;
+        slash.transform.localScale = slashPrefab.transform.localScale * SizeFor(tier) * grow;
+
+        if (tier != StabilityState.High)
+            slash.GetComponent<SpriteRenderer>().color = tier == StabilityState.Mid ? midSlashTint : lowSlashTint;
 
         Animator anim = slash.GetComponent<Animator>();
 
