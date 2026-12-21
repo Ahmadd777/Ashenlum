@@ -52,6 +52,15 @@ flowchart TD
 - **The ending is under the start.** Light Dive breaks the floor of Ashfall straight into the
   throne, so the last ability takes you back to where the game began.
 
+## Built so far
+
+| Region | Scene | State |
+| --- | --- | --- |
+| 1 Ashfall | `Start` | Built. The Dash is earned here today, from its boss |
+| 2 Verdant Hollow | `Right` | Built. Opening to the Mire beside the money box, far right |
+| 3 Witch's Mire | `Mire` | First version, 2026-12-21: Dash gate, bog, climb, reed walk, coven hall, 2 rest points, 2 money boxes. Missing: The Witch boss and the Light Bolt; the far tunnel is closed until Cinder Works exists |
+| 8 Throne of Light | `Finish` | Built |
+
 ## Sequence breaks to allow (for speedrunners)
 
 - A pogo chain off Witch's Mire enemies can skip Wall Cling into The Dim Archive.

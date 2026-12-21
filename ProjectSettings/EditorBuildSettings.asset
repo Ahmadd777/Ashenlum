@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Shop.unity
     guid: fbe1a75b932b537409b74248b3ae0177
+  - enabled: 1
+    path: Assets/Scenes/Mire.unity
+    guid: 4a7b2685c51f22a48a0c276e03b86678
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -13,7 +13,11 @@ The hook every feature should serve: **the closer you are to death, the stronger
 
 - Unity 6, URP 2D renderer with Light2D, Cinemachine, TextMesh Pro.
 - Old Input Manager (`activeInputHandler: 0`). There is no Input System package.
-- Scenes: `MainMenu`, `Start`, `Right`, `Shop`, `Finish`.
+- Scenes: `MainMenu`, `Start`, `Right`, `Mire`, `Shop`, `Finish`.
+- Level building: a jump really rises 7 units and reaches 15 (drag eats the 10.5 in the physics
+  asset), so steps are 6 at most. After painting tiles from code call
+  `TilemapDresser.RebuildCollision`, or the player falls through; `TilemapDresser.Dress` lays the grass.
+- Playtest a level from the editor with `PlayerInput.Autoplay` (editor only): it feeds scripted input.
 - Saves: `%USERPROFILE%\AppData\LocalLow\TheCompany\Ashenlum` (`save_slot.json`, `save_run_00..02.json`).
 
 ## How the code is put together

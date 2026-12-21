@@ -19,6 +19,12 @@ MonoBehaviour:
   - id: bloomy_checkpoint
     displayName: Bloom
     scene: Right
+  - id: mire_checkpoint
+    displayName: Witch's Mire
+    scene: Mire
+  - id: mire_coven_checkpoint
+    displayName: Coven Hall
+    scene: Mire
   - id: checkpoint_king
     displayName: Sunlight
     scene: Finish

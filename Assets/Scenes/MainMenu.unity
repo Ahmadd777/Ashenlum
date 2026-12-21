@@ -179,6 +179,8 @@ MonoBehaviour:
   vsyncToggle: {fileID: 5523664368453509075}
   brightnessSlider: {fileID: 8441375312944248023}
   shakeSlider: {fileID: 1668246585}
+  runTimerToggle: {fileID: 0}
+  speedrunToggle: {fileID: 0}
   masterLabel: {fileID: 3767720747072240725}
   musicLabel: {fileID: 3767720747072240724}
   sfxLabel: {fileID: 3767720747072240723}
@@ -745,6 +747,8 @@ MonoBehaviour:
     display: AshenFall
   - scene: Right
     display: Bloom
+  - scene: Mire
+    display: Witch's Mire
   - scene: Finish
     display: Sunlight
 --- !u!1001 &963997843

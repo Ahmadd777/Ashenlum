@@ -22,6 +22,29 @@ public class PlayerInput : MonoBehaviour {
     public bool LookUpHeld { get; private set; }
     public bool LookDownHeld { get; private set; }
 
+#if UNITY_EDITOR
+    // Editor only: plays the game from a script, so a level can be tested end to end by the
+    // same code path a real key takes. Null (always, outside a test) means the real devices.
+    public struct Scripted {
+        public Vector2 move;
+        public bool jump, dash, attack;
+    }
+    public static System.Func<Scripted> Autoplay;
+    private Scripted lastScripted;
+
+    private void ReadScript() {
+        Scripted s = Autoplay();
+        Movement = s.move;
+        JumpPressed = s.jump && !lastScripted.jump;
+        JumpReleased = !s.jump && lastScripted.jump;
+        DashPressed = s.dash && !lastScripted.dash;
+        AttackPressed = s.attack && !lastScripted.attack;
+        LookUpHeld = s.move.y > 0f;
+        LookDownHeld = s.move.y < 0f;
+        lastScripted = s;
+    }
+#endif
+
     // The frame a menu closes, the press that closed it (B, A, Escape) must not also
     // dash or jump. One frame of silence after any panel is enough.
     private bool busyLastFrame;
@@ -55,6 +78,12 @@ public class PlayerInput : MonoBehaviour {
             return;
         }
 
+#if UNITY_EDITOR
+        if (Autoplay != null) {
+            ReadScript();
+            return;
+        }
+#endif
         ReadInput();
     }
 
