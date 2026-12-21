@@ -46,7 +46,7 @@ MonoBehaviour:
   dashSpeed: 30
   dashTime: 0.12
   dashRefillTime: 0.6
-  dashCooldown: 0.3
+  dashCooldown: 0.45
   coyoteTime: 0.15
   jumpInputBufferTime: 0.15
   dashInputBufferTime: 0.15

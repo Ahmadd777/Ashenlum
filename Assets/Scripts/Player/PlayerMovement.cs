@@ -61,6 +61,7 @@ public class PlayerMovement : MonoBehaviour {
     private float dashRefillTimer;
     private Vector2 lastDashDir;
     private EmberForm ember;
+    private PlayerCombat combat;
     // Speed that grows with abilities owned and moves chained (see MovementFlow).
     private MovementFlow flow;
     // Kept so a jump can end the dash early.
@@ -137,6 +138,13 @@ public class PlayerMovement : MonoBehaviour {
     private void OnEnable() {
         dashesLeft = MaxDashes;
         dashRefillTimer = 0f;
+        if (combat == null) combat = GetComponentInParent<PlayerCombat>();
+        if (combat != null) combat.Pogoed += OnPogo;
+    }
+
+    // Bouncing off an enemy is a risk taken, so it pays back one dash charge in the air.
+    private void OnPogo() {
+        if (dashesLeft < MaxDashes) dashesLeft++;
     }
 
     private void Update() {
@@ -252,7 +260,7 @@ public class PlayerMovement : MonoBehaviour {
         }
         // Jump and dash pressed together: dash first and keep the jump buffered, so it
         // becomes a dash jump a moment later instead of a jump the dash then flattens.
-        else if (LastPressedJumpTime > 0 && CanDash()) {
+        else if (LastPressedJumpTime > 0 && CanDash() && GameManager.Instance.activeRun.isDoubleJumpUnlocked) {
         }
         else if (CanWallJump() && LastPressedJumpTime > 0) {
             lastWallJumpDir = -wallDir;
@@ -273,6 +281,9 @@ public class PlayerMovement : MonoBehaviour {
     private bool TryDashJump() {
         if (LastPressedJumpTime <= 0) return false;
         if (state.IsAttacking || state.IsUsingAbility) return false;
+
+        // A later move: it comes with the Double Jump, so the opening keeps a plain dash.
+        if (!GameManager.Instance.activeRun.isDoubleJumpUnlocked) return false;
 
         bool inDash = state.IsDashing;
         bool justAfter = !inDash && Time.time - dashEndedAt <= lateDashJumpWindow;
@@ -440,6 +451,7 @@ public class PlayerMovement : MonoBehaviour {
 
         // The dash coroutine dies with a disabled object, leaving IsBusy permanent.
         if (state != null) state.IsDashing = false;
+        if (combat != null) combat.Pogoed -= OnPogo;
     }
     #endregion
 
@@ -636,6 +648,11 @@ public class PlayerMovement : MonoBehaviour {
             dashRefillTimer = 0f;
             return;
         }
+
+        // In the air the charge waits for a floor or a wall, so dashes cannot be chained
+        // forever across a gap. A pogo is the one way to earn one back mid-air (OnPogo).
+        bool touching = LastOnGroundTime > 0 || LastOnWallTime > 0;
+        if (!touching && !state.IsDashing) return;
 
         float refillTime = DashRefillTime;
         dashRefillTimer += Time.deltaTime;
