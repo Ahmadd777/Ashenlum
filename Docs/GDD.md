@@ -108,7 +108,7 @@ a 10-second clip, which is what sells a game on Steam.
 2. **Echo of your last run** ✅ (`Managers/RunEcho.cs`): your shade replays your path from the run where you died, as
    a ghost. Beat it to the shade and you get a lumen bonus. Speedrunners race themselves
    without leaving the game.
-3. **The King watches:** the King of Light reacts to how you play. Heal a lot and his
+3. **The King watches** ✅ (`Managers/KingWatch.cs`, `Enemy/LightHunter.cs`): the King of Light reacts to how you play. Heal a lot and his
    enemies get shields; stay low and he sends the Light Hunter (§7 idea 1). The world
    adapts to your style, so two players tell different stories.
 4. **Light you spend:** lumens light the dark rooms of the Dim Archive. Spend money for

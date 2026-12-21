@@ -54,6 +54,26 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
 
     private void OnDestroy() => WorldReset.Unregister(this);
 
+    // A wary King (KingWatch) wards every enemy that wakes: on load, and again after each rest.
+    private bool warded;
+    private UnityEngine.Rendering.Universal.Light2D wardGlow;
+
+    private void OnEnable() => SetWard(KingWatch.Wary);
+
+    private void SetWard(bool on) {
+        warded = on;
+
+        if (on && wardGlow == null) {
+            wardGlow = gameObject.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+            wardGlow.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Point;
+            wardGlow.color = new Color(0.7f, 0.85f, 1f);
+            wardGlow.intensity = 1.5f;
+            wardGlow.pointLightInnerRadius = 0f;
+            wardGlow.pointLightOuterRadius = 1.8f;
+        }
+        if (wardGlow != null) wardGlow.enabled = on;
+    }
+
     private void Start() {
         if (persistentObject == null)
             return;
@@ -125,6 +145,16 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
     public bool TakeDamage(int dmg, Vector2 attackerPos) {
         if (isInvincible)
             return false;
+
+        // A Light Ward (KingWatch) swallows the first hit whole.
+        if (warded) {
+            SetWard(false);
+            isInvincible = true;
+            iFrameTimer = iFrameTime;
+            if (flashCoroutine != null) StopCoroutine(flashCoroutine);
+            flashCoroutine = StartCoroutine(HitFlash());
+            return false;
+        }
 
         hp -= dmg;
 
