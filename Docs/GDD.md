@@ -97,6 +97,25 @@ further you play.** The best metroidvanias do this; Ashenlum makes it a system, 
 
 All numbers are `[SerializeField]` on `MovementFlow` for tuning in the Inspector.
 
+## 7c. Beyond the usual metroidvania (proposals, in build order)
+
+Each one grows from "the closer you are to death, the stronger you get" and can be shown in
+a 10-second clip, which is what sells a game on Steam.
+
+1. **Light Rails** (Ember tier only): at low light the player sees streaks of light on walls
+   and ceilings and can dash along them. Some shortcuts exist only for a player brave
+   enough to stay near death. One rule, a whole hidden layer of the map.
+2. **Echo of your last run:** your shade replays your path from the run where you died, as
+   a ghost. Beat it to the shade and you get a lumen bonus. Speedrunners race themselves
+   without leaving the game.
+3. **The King watches:** the King of Light reacts to how you play. Heal a lot and his
+   enemies get shields; stay low and he sends the Light Hunter (§7 idea 1). The world
+   adapts to your style, so two players tell different stories.
+4. **Light you spend:** lumens light the dark rooms of the Dim Archive. Spend money for
+   safety, or keep it and walk in the dark. Money becomes a movement choice.
+5. **Rest points that remember:** resting replays the last 10 seconds before you sat down
+   as a short highlight, so the best moments of a run show up on their own and invite a clip.
+
 ### Next signature ideas, in order
 
 1. **Light Hunter:** when your light stays low too long, the King sends a hunter that follows
