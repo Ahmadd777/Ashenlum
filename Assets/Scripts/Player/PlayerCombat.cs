@@ -99,6 +99,9 @@ public class PlayerCombat : MonoBehaviour {
 
     private HashSet<IDamageable> hitDamageables = new();
 
+    // Enemies, breakables and spikes - what any player attack can touch. EmberForm reuses it.
+    public ContactFilter2D HitFilter => filter;
+
     private AttackType currentAttackType;
     private int attackDir;
 

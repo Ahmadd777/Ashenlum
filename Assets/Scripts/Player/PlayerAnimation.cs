@@ -25,6 +25,8 @@ public class PlayerAnimation : MonoBehaviour {
     [SerializeField] private AfterImage dashTrail;
 
     private Color baseColor;
+    private Color baseGlowColor;
+    private EmberForm ember;
     private float flashTimer;
     private float flashAlpha = 1f;
     private bool dimOnFlash;
@@ -32,6 +34,7 @@ public class PlayerAnimation : MonoBehaviour {
 
     private void Awake() {
         baseColor = sprite.color;
+        if (glow != null) baseGlowColor = glow.color;
 
         burst.OnReleased += FlashBurst;
         activeAbility.OnReleased += FlashAbility;
@@ -71,7 +74,24 @@ public class PlayerAnimation : MonoBehaviour {
             if (dimOnFlash) flashAlpha = Mathf.Lerp(1f, burstAlpha, k);
         }
 
+        // Flare Dash: he burns orange for as long as it lasts.
+        if (Flaring) {
+            intensity = Mathf.Max(intensity, ember.FlareGlowIntensity);
+            glow.color = ember.FlareTint;
+        }
+        else {
+            glow.color = baseGlowColor;
+        }
+
         glow.intensity = intensity;
+    }
+
+    // EmberForm is added by PlayerMovement at runtime, so look it up lazily.
+    private bool Flaring {
+        get {
+            if (ember == null) ember = GetComponentInParent<EmberForm>();
+            return ember != null && ember.IsFlaring;
+        }
     }
 
     private void UpdateDash() {
@@ -88,8 +108,8 @@ public class PlayerAnimation : MonoBehaviour {
         // Death tints the sprite itself; leave it alone from then on.
         if (state.CurrentState == PlayerState.PlayerStateType.Dead) return;
 
-        Color c = baseColor;
-        c.a *= flashAlpha;
+        Color c = Flaring ? ember.FlareTint : baseColor;
+        c.a = baseColor.a * flashAlpha;
         sprite.color = c;
     }
 }

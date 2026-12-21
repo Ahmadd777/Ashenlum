@@ -81,4 +81,8 @@ public class RunSave {
     public int     droppedLumens;
     public string  dropScene;
     public Vector2 dropPosition;
+
+    // Older saves have no such field; JsonUtility leaves it at 0, which is right for them.
+    [Header("Timer")]
+    public double runTime;
 }

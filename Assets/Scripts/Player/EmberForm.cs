@@ -1,0 +1,136 @@
+using System.Collections.Generic;
+using UnityEngine;
+using static PlayerHealth;
+
+// Ember Form: the first piece of "the closer you are to death, the stronger you get" that
+// changes what the player can DO, not only how hard he hits.
+//
+// Below 33% light the dash turns into a Flare Dash: it burns every enemy it passes through,
+// once each, and bursts around him at the end if it touched anything. The dash itself
+// (speed, length, charges) is still PlayerMovement's; this only listens to it.
+//
+// PlayerMovement adds this component at runtime if the prefab does not have it, so it
+// works without a prefab change. Add it in the Inspector to tune the numbers.
+[DisallowMultipleComponent]
+public class EmberForm : MonoBehaviour {
+    [Header("Flare Dash (low light only)")]
+    [SerializeField] private int flareDamage = 4;
+    // Added around the player's collider while he flares, so a near miss still burns.
+    [SerializeField] private Vector2 flarePadding = new Vector2(0.4f, 0.2f);
+
+    [Header("End burst (only if the dash hit something)")]
+    [SerializeField] private int burstDamage = 3;
+    [SerializeField] private float burstRadius = 1.6f;
+
+    [Header("Look")]
+    [SerializeField] private Color flareTint = new Color(1f, 0.55f, 0.2f);
+    [SerializeField] private float flareGlowIntensity = 8f;
+
+    private PlayerMovement movement;
+    private PlayerHealth health;
+    private PlayerCombat combat;
+    private PlayerState state;
+    private Collider2D body;
+
+    // One burn per enemy per dash, however many frames it overlaps him.
+    private readonly HashSet<IDamageable> burned = new();
+    private readonly HashSet<IDamageable> burstHit = new();
+    private readonly List<Collider2D> hits = new();
+
+    private bool flaring;
+
+    public bool IsFlaring => flaring;
+    public Color FlareTint => flareTint;
+    public float FlareGlowIntensity => flareGlowIntensity;
+
+    private void Awake() {
+        movement = GetComponent<PlayerMovement>();
+        health = GetComponentInParent<PlayerHealth>();
+        combat = GetComponentInParent<PlayerCombat>();
+        state = GetComponentInParent<PlayerState>();
+        body = GetComponent<Collider2D>();
+        if (body == null) body = GetComponentInChildren<Collider2D>();
+    }
+
+    private void OnEnable() {
+        if (movement == null) return;
+        movement.DashStarted += OnDashStarted;
+        movement.DashEnded += OnDashEnded;
+    }
+
+    // A disabled player (death, scene change) must not keep the flare on.
+    private void OnDisable() {
+        if (movement != null) {
+            movement.DashStarted -= OnDashStarted;
+            movement.DashEnded -= OnDashEnded;
+        }
+        flaring = false;
+    }
+
+    private void OnDashStarted(Vector2 direction) {
+        if (health == null || combat == null || body == null) return;
+        if (health.CurrentStabilityState != StabilityState.Low) return;
+
+        flaring = true;
+        burned.Clear();
+    }
+
+    private void Update() {
+        if (!flaring) return;
+
+        // A dash cut short (hit, respawn, cutscene) never sends DashEnded; end the flare anyway.
+        if (state != null && !state.IsDashing) {
+            OnDashEnded();
+            return;
+        }
+
+        Sweep();
+    }
+
+    private void OnDashEnded() {
+        if (!flaring) return;
+
+        Sweep();
+        if (burned.Count > 0) Burst();
+
+        flaring = false;
+    }
+
+    private void Sweep() {
+        Bounds b = body.bounds;
+        Vector2 size = (Vector2)b.size + flarePadding * 2f;
+
+        hits.Clear();
+        Physics2D.OverlapBox(b.center, size, 0f, combat.HitFilter, hits);
+
+        foreach (Collider2D c in hits) {
+            if (c.transform.root == transform.root) continue;
+
+            IDamageable target = c.GetComponentInParent<IDamageable>();
+            if (target == null || !burned.Add(target)) continue;
+
+            bool destroyed = target.TakeDamage(flareDamage, transform.position);
+            SoundManager.Play(destroyed ? SoundId.Kill : SoundId.HitDealt);
+        }
+    }
+
+    private void Burst() {
+        burstHit.Clear();
+        hits.Clear();
+        Physics2D.OverlapCircle(transform.position, burstRadius, combat.HitFilter, hits);
+
+        foreach (Collider2D c in hits) {
+            if (c.transform.root == transform.root) continue;
+
+            IDamageable target = c.GetComponentInParent<IDamageable>();
+            if (target == null || !burstHit.Add(target)) continue;
+
+            target.TakeDamage(burstDamage, transform.position);
+        }
+    }
+
+    private void OnDrawGizmosSelected() {
+        Gizmos.color = flareTint;
+        Gizmos.DrawWireSphere(transform.position, burstRadius);
+    }
+}

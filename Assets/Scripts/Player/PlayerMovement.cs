@@ -94,10 +94,17 @@ public class PlayerMovement : MonoBehaviour {
     // Grounded only, so the shade never lands on a spike.
     public Vector2 LastSafeGround { get; private set; }
 
+    // Other systems react to the dash without reaching into it (EmberForm turns it into a Flare Dash).
+    public System.Action<Vector2> DashStarted;
+    public System.Action DashEnded;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         Sprite = GetComponent<SpriteRenderer>();
         input = GetComponent<PlayerInput>();
+
+        // Added here so the player prefab does not have to change; add it in the Inspector to tune it.
+        if (!TryGetComponent(out EmberForm _)) gameObject.AddComponent<EmberForm>();
     }
     private void Start() {
         SetGravityScale(physicsData.gravityScale);
@@ -489,6 +496,7 @@ public class PlayerMovement : MonoBehaviour {
         rb.linearVelocity = Vector2.zero;
         
         rb.AddForce(dir * physicsData.dashSpeed, ForceMode2D.Impulse);
+        DashStarted?.Invoke(dir);
 
         float startTime = Time.time;
 
@@ -498,6 +506,7 @@ public class PlayerMovement : MonoBehaviour {
 
         //Dash over
         state.IsDashing = false;
+        DashEnded?.Invoke();
     }
 
     // One charge at a time, never in parallel.

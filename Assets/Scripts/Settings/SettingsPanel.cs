@@ -45,7 +45,7 @@ public class SettingsPanel : MonoBehaviour {
 
     // Own panel, not the static flag - another scene's instance may have left it set.
     private void Update() {
-        if (panel != null && panel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        if (panel != null && panel.activeSelf && GameInput.CancelPressed)
             Close();
     }
 

@@ -38,6 +38,10 @@ public class GameManager : MonoBehaviour {
 
     public System.Action OnSceneReady;
 
+    // True from the fade-out before a scene load until the new scene is ready.
+    // The run timer stops for it, so a slow disk does not cost a speedrunner time.
+    public bool IsLoading { get; private set; }
+
     public int CurrentLumens => activeRun.lumens;
 
 
@@ -204,10 +208,20 @@ public class GameManager : MonoBehaviour {
     }
 
     private void Update() {
+        TickRunTimer();
+
         if (!saveDirty || Time.unscaledTime < nextSaveAt) return;
 
         nextSaveAt = Time.unscaledTime + saveInterval;
         SaveNow();
+    }
+
+    // Counts play, deaths and open panels. Stops in the main menu, during loads and while paused.
+    private void TickRunTimer() {
+        if (CurrentProfileId < 0 || IsLoading) return;
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused) return;
+
+        activeRun.runTime += Time.unscaledDeltaTime;
     }
 
     // Quitting must not undo the last few seconds.
@@ -241,6 +255,7 @@ public class GameManager : MonoBehaviour {
 
 
     private IEnumerator LoadSceneRoutine(string sceneName) {
+        IsLoading = true;
         yield return StartCoroutine(SceneFader.Instance.FadeOut(0f));
         pendingFadeIn = true;
         SceneManager.LoadScene(sceneName);
@@ -267,6 +282,7 @@ public class GameManager : MonoBehaviour {
     }
     private IEnumerator NotifySceneReady() {
         yield return null;
+        IsLoading = false;
         OnSceneReady?.Invoke();
     }
 

@@ -12,6 +12,10 @@ public class GameRunProfile {
     public int maxHp = 100;
     public int currentHp = -1;
 
+    // In-game time for this run, in seconds. Stops for loading and the pause menu
+    // (GameManager.TickRunTimer), so speedruns are fair on any machine.
+    public double runTime;
+
     // Set by New Game only and never saved, so a loaded run never shows the start hints.
     [System.NonSerialized] public bool freshRun;
 
@@ -189,7 +193,8 @@ public class GameRunProfile {
             isWallJumpUnlocked   = isWallJumpUnlocked,
             droppedLumens        = droppedLumens,
             dropScene            = dropScene,
-            dropPosition         = dropPosition
+            dropPosition         = dropPosition,
+            runTime              = runTime
         };
 
         save.openedCheckpoints.AddRange(openedCheckpoints);
@@ -242,6 +247,7 @@ public class GameRunProfile {
         droppedLumens        = save.droppedLumens;
         dropScene            = save.dropScene;
         dropPosition         = save.dropPosition;
+        runTime              = save.runTime;
 
         openedCheckpoints = new HashSet<string>(save.openedCheckpoints);
         seenEvents        = new HashSet<string>(save.seenEvents);

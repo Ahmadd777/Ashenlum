@@ -39,12 +39,13 @@ public class PauseManager : MonoBehaviour {
         if (!paused && UIState.Busy)
             return;
 
-        if (Input.GetKeyDown(KeyCode.Escape)) {
-
-            if (paused)
+        // Escape or the pad's Menu button toggles; B also backs out of the pause menu.
+        if (paused) {
+            if (GameInput.PausePressed || GameInput.CancelPressed)
                 Resume();
-            else
-                Pause();
+        }
+        else if (GameInput.PausePressed) {
+            Pause();
         }
     }
 

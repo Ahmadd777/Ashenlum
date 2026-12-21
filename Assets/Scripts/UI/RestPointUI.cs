@@ -61,7 +61,7 @@ public class RestPointUI : MonoBehaviour {
     }
 
     private void Update() {
-        if (!IsOpen || !Input.GetKeyDown(KeyCode.Escape)) return;
+        if (!IsOpen || !GameInput.CancelPressed) return;
 
         if (travelView != null && travelView.activeSelf) ShowMain();
         else                                             Close();

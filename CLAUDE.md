@@ -1,0 +1,65 @@
+# Ashenlum — instructions for Claude
+
+Ashenlum is a 2D metroidvania in the spirit of Hollow Knight, headed for a commercial Steam
+release. Ahmad develops it alone with Claude; Hamza built most of the first version (2026).
+Read `Docs/GDD.md` for what the game is and `Docs/ART_PIPELINE.md` for how art and audio
+are made (AI-generated, disclosed on Steam).
+
+The hook every feature should serve: **the closer you are to death, the stronger you get**
+(the stability system). If a new idea does not touch that risk/power trade, question it.
+
+## Engine and packages
+
+- Unity 6, URP 2D renderer with Light2D, Cinemachine, TextMesh Pro.
+- Old Input Manager (`activeInputHandler: 0`). There is no Input System package.
+- Scenes: `MainMenu`, `Start`, `Right`, `Shop`, `Finish`.
+- Saves: `%USERPROFILE%\AppData\LocalLow\TheCompany\Ashenlum` (`save_slot.json`, `save_run_00..02.json`).
+
+## How the code is put together
+
+- `Bootstrapper` runs before any scene and instantiates `Resources/Managers.prefab`
+  (GameManager, PauseManager, EventSystem with StandaloneInputModule, …).
+  Self-spawning helpers use `[RuntimeInitializeOnLoadMethod]` instead of scene edits
+  (see `Input/GamepadSupport.cs`).
+- `GameManager` owns the active run (`GameRunProfile activeRun`), scene changes,
+  checkpoints and saving (dirty flag, written at most once a second, atomic `.tmp` write).
+- `GameRunProfile` is the model; `RunSave` (Save/SaveData.cs) is the JSON DTO.
+  **Any new saved field goes in both, plus `ToSave` and `ApplySave`.** Old saves must
+  still load: new fields need a default that is correct when the field is missing.
+- **All gameplay input goes through `PlayerInput`**, which reads keys through
+  `Input/GameInput.cs` (keyboard, mouse and Xbox-layout gamepad). Menus close with
+  `GameInput.CancelPressed`, never a raw `KeyCode.Escape`.
+- `UIState.Busy` is the single gate for "something else has the screen". A new panel adds
+  its `IsOpen` to `UIState.PanelOpen` and freezes time with `TimeManager.Freeze(this)` /
+  `Release(this)` (reference counted).
+- Damage: everything hittable implements `IDamageable`. Things you press interact on derive
+  from `Interactable`. Shop items derive from `ShopGood`. Active abilities from `ActiveAbility`.
+  King attacks from `KingAttack`; `KingBrain` picks them with a weighted shuffle bag.
+- Tuning values are `[SerializeField] private` fields or ScriptableObjects, not constants in code.
+- The dash raises `PlayerMovement.DashStarted` / `DashEnded`. `EmberForm` (added to the player at
+  runtime if the prefab lacks it) listens and turns the dash into a Flare Dash below 33% health.
+- The run timer (`GameRunProfile.runTime`) stops while `GameManager.IsLoading` or paused.
+  Any new loading path must go through `LoadSceneRoutine` so the timer stays fair.
+
+## Style
+
+- Comments explain *why*, in short sentences, the way the existing files do. No comment per line.
+- Match the surrounding code: 4 spaces, braces on the same line, `private` fields camelCase.
+- Small, focused changes. Do not reformat files you are not changing.
+
+## Working rules
+
+- Work on a feature branch; never commit straight to `main`.
+- Claude cannot run Unity. Every change ends with a short **"how to test in Unity"** list
+  for Ahmad, and he confirms before merging.
+- New `.cs` files need a `.meta` next to them (`fileFormatVersion: 2` + a new random `guid`),
+  like the rest of the project, so both machines agree on the GUID.
+- Do not edit `.unity` scenes or `.prefab` files by hand unless asked; describe the
+  Inspector steps instead.
+- Bug reports: steps to reproduce + a save file if possible. Fix the one behaviour, then retest.
+
+## Steam requirements to keep in mind
+
+- Full gamepad support (Steam Deck). Button prompts should follow `GameInput.UsingGamepad`.
+- Generated art, audio and text are disclosed on the store page; keep `Docs/ASSET_LOG.md` current.
+- The first two hours decide refunds: polish the opening before anything else.

@@ -38,7 +38,7 @@ public class ShopUI : MonoBehaviour {
     }
 
     private void Update() {
-        if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
+        if (IsOpen && GameInput.CancelPressed) Close();
     }
 
     public void Open(ShopEntry[] entries) {

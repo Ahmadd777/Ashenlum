@@ -53,7 +53,7 @@ public class ConfirmModal : MonoBehaviour {
     }
 
     private void Update() {
-        if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Cancel();
+        if (IsOpen && GameInput.CancelPressed) Cancel();
     }
 
     public static void Ask(string title, string message, string confirmWord, System.Action onConfirm) {

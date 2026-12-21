@@ -65,13 +65,13 @@ public class InventoryUI : MonoBehaviour {
 
     private void Update() {
         // Ticks at timeScale 0, so the close hotkey keeps working.
-        if (Input.GetKeyDown(toggleKey)) {
+        if (GameInput.InventoryPressed(toggleKey)) {
             if (IsOpen) Close();
             else        Open();
             return;
         }
 
-        if (IsOpen && closeWithEscape && Input.GetKeyDown(KeyCode.Escape))
+        if (IsOpen && closeWithEscape && GameInput.CancelPressed)
             Close();
     }
 

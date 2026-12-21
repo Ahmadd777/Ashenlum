@@ -6,5 +6,6 @@ public static class UIInput {
         Input.GetKeyDown(KeyCode.Space) ||
         Input.GetKeyDown(KeyCode.Return) ||
         Input.GetKeyDown(KeyCode.KeypadEnter) ||
-        Input.GetMouseButtonDown(0);
+        Input.GetMouseButtonDown(0) ||
+        GameInput.ConfirmPadPressed;
 }

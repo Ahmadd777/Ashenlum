@@ -1,0 +1,129 @@
+# Ashenlum — Game Design Document
+
+Version 0.1 (2026-12-21). A proposal to argue with: every item below is a suggestion
+until Ahmad approves it. Approved items get ✅.
+
+## 1. Pitch
+
+A 2D metroidvania where **the closer you are to death, the stronger you get**.
+You play an unstable spark of light in a world of ash, ruled by a king who allows only
+perfect light to exist.
+
+- Genre: 2D action metroidvania. Reference points: Hollow Knight, Ender Lilies, Nine Sols.
+- Target: 8–12 hours for a first playthrough, more for 100%. Price around $12–15.
+- Platform: Windows on Steam, playable on Steam Deck. Keyboard/mouse and gamepad.
+
+## 2. Story
+
+Light fell from the sky. One creature took the most of it and named himself the King of
+Light. He decided that only perfect creatures may live in his world. The player is the
+opposite: a small creature whose light is unstable — what is left over, like an ember in
+ash. The name says it: *Ashen* (ash) + *Lum* (lumen, light). Money in the game is lumens,
+because it is made of light.
+
+## 3. Pillars
+
+1. **Risk is power.** Low health = stronger, bigger hits (stability tiers above 66%,
+   above 33%, below). Every system offers a choice between safety and power.
+2. **A world that opens up.** Each ability unlocks old places; shortcuts reward exploration.
+3. **Fair, readable combat.** Every enemy attack is telegraphed; every death is the player's fault.
+4. **Fast to replay.** Tight movement, skippable text, an in-game timer — friendly to speedrunners.
+
+## 4. Core loop
+
+Explore → fight → collect lumens → rest (save, heal, equip talismans) → reach a boss →
+earn an ability → open new paths. On death: lumens stay in your shade; hit it twice to
+take them back; die on the way and they are gone.
+
+## 5. Already built (December 2026)
+
+| System | Status |
+| --- | --- |
+| Movement: run, jump with coyote time and buffer, dash, double jump, wall jump, pogo | Built |
+| Stability (damage 2 / 3 / 5, bigger hitbox at low health) | Built |
+| Burst heal (hold, heals 20%, damages nearby enemies) | Built |
+| Shade on death, rest points with fast travel, 3 save slots | Built |
+| Shop: talismans, strength (3 levels), lumen bundles (insurance) | Built |
+| Bosses: Secretary Bird, King of Light (7 attacks, 3 phases, punish) | Built |
+| Enemies: Kiwi, Pigeon, Harpy, Witch, Ceiling Shooter | Built |
+| Gamepad, in-game run timer | Added on `feature/gamepad-and-timer` |
+| Music | Missing |
+| Menu navigation by gamepad, button prompts per device | Missing |
+
+## 6. World (proposal)
+
+Seven regions plus the throne. Each region brings: its own palette and light colour,
+3–5 new enemies, a boss, an ability or key, and one new hazard.
+
+| # | Region | Hazard / idea | Boss | Reward |
+| --- | --- | --- | --- | --- |
+| 1 | Ashfall (today's `Start`) | Falling ash, first lessons | — | — |
+| 2 | Verdant Hollow (today's `Right`) | Waterfalls, breakable walls | Secretary Bird | Dash |
+| 3 | Witch's Mire | Poison water, portals | The Witch | Light Bolt (projectile) |
+| 4 | Cinder Works | Steam vents that launch you, heat | Forge Warden | Wall Cling |
+| 5 | The Dim Archive | **Darkness drains your light** (the hook as a place) | The Hollow Librarian | Lantern: reveals hidden platforms |
+| 6 | Shattered Spires | Wind, long vertical climbs | Harpy Matriarch | Double Jump |
+| 7 | Mirror Lake | Enemies that copy your moves | Mirror Knight (uses your stability against you) | Light Dive (breaks floors) |
+| 8 | Throne of Light (today's `Finish`) | — | King of Light | Ending |
+
+Order of abilities = order of locks on the world map. Draw the world as boxes and arrows
+before building rooms; build rooms as grey boxes before art.
+
+## 7. Signature mechanic: Ember Forms
+
+Most games give a small damage bonus at low health. Ashenlum makes the low-health player a
+different fighter: each stability tier changes what your moves *do*.
+
+| Tier | Name | What changes | Status |
+| --- | --- | --- | --- |
+| Above 66% | Steady | Normal moves | Built |
+| 33–66% | Kindled | Faster swings, bigger slashes (built). Planned: dash refills faster | Partly built |
+| Below 33% | Ember | **Flare Dash**: the dash burns every enemy it passes through and bursts at the end if it hit anything. The player glows orange while flaring. Planned: attacks leave burning ground, pogo explodes | Flare Dash built (`Player/EmberForm.cs`) |
+
+Why this one first: it grows out of a system that already works, it reads instantly in a
+10-second clip, and it gives speedrunners a reason to stay at low light.
+
+### Next signature ideas, in order
+
+1. **Light Hunter:** when your light stays low too long, the King sends a hunter that follows
+   you between rooms and cannot be killed until you reach a rest point. Risk with a clock on it.
+2. **Darkness drains light** (the Dim Archive): dark rooms slowly take health; light sources refill it.
+3. **Shade ally:** reclaim your shade while at low light and it fights beside you for a short time.
+
+## 8. Ideas that serve the hook
+
+- Abilities that cost light (health) to use, stronger the lower you are.
+- Doors that open only when your light is low.
+- Bosses that punish healing, and bosses that punish staying weak.
+- A darkness meter in the Dim Archive: stand in light to refill.
+- Talismans that bend the stability rules (list below).
+
+### Talisman ideas (15)
+
+1. +25 max health (built). 2. +1 dash (built). 3. Stronger burst heal (built).
+4. Ember Heart: stability tiers start earlier (at 75% / 45%), you also take more damage.
+5. Last Light: at 1 hit from death, hits deal double.
+6. Ash Skin: take 1 less damage while above 66%.
+7. Lumen Magnet: pick up lumens from further away.
+8. Greedy Flame: +30% lumens, enemies hit harder.
+9. Steady Hand: no stability bonus, but healing is twice as fast.
+10. Spark Trail: dashing leaves a damaging trail at low health.
+11. Shade Pact: your shade keeps half the lumens if you die again.
+12. Swift Ember: faster attack speed below 33%.
+13. Mirror Shard: the first hit in each room is reflected.
+14. Kindling: killing an enemy below 33% restores a little health.
+15. Pathfinder: shows hidden walls on the map.
+
+## 9. Speedrun features
+
+- In-game timer without loads and pause (built; F7 shows it).
+- Speedrun mode: timer on screen, all dialogue and cutscenes skippable.
+- Per-boss best times; a boss rush unlocked after the ending.
+- Categories to publish at launch: Any%, 100%, Low Light% (never heal above 33%).
+- Allow sequence breaks that skilled players find; do not patch them out.
+
+## 10. Open questions
+
+- Final region count and names.
+- Price after demo feedback.
+- Which ending(s): one, or a second ending for the Low Light path?
