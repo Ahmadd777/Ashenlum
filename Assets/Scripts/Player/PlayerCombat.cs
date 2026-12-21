@@ -101,6 +101,10 @@ public class PlayerCombat : MonoBehaviour {
 
     // Enemies, breakables and spikes - what any player attack can touch. EmberForm reuses it.
     public ContactFilter2D HitFilter => filter;
+    public LayerMask GroundLayer => groundLayer;
+
+    // Every swing, hit or miss, with the centre of the hitbox. EmberForm lights the ground from it.
+    public System.Action<Vector2> Swung;
 
     private AttackType currentAttackType;
     private int attackDir;
@@ -210,6 +214,7 @@ public class PlayerCombat : MonoBehaviour {
         activeCollider.enabled = true;
 
         ProcessAttackHit(activeCollider, attackType);
+        Swung?.Invoke(activeCollider.bounds.center);
 
         yield return new WaitForSeconds(active);
 

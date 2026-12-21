@@ -60,15 +60,20 @@ public class PlayerMovement : MonoBehaviour {
         (GameManager.Instance != null ? GameManager.Instance.activeRun.bonusDashes : 0);
     private float dashRefillTimer;
     private Vector2 lastDashDir;
+    private EmberForm ember;
+
+    // Shorter at Kindled light and below (EmberForm), so the HUD and the refill agree.
+    private float DashRefillTime =>
+        physicsData.dashRefillTime / (ember != null ? Mathf.Max(0.01f, ember.DashRefillRate) : 1f);
 
     // For the HUD pips.
     public int DashCharges => dashesLeft;
     public int DashChargesMax => MaxDashes;
 
     public float DashRefillPercent =>
-        dashesLeft >= MaxDashes || physicsData.dashRefillTime <= 0f
+        dashesLeft >= MaxDashes || DashRefillTime <= 0f
             ? 0f
-            : Mathf.Clamp01(dashRefillTimer / physicsData.dashRefillTime);
+            : Mathf.Clamp01(dashRefillTimer / DashRefillTime);
 
         
     //Input
@@ -104,7 +109,7 @@ public class PlayerMovement : MonoBehaviour {
         input = GetComponent<PlayerInput>();
 
         // Added here so the player prefab does not have to change; add it in the Inspector to tune it.
-        if (!TryGetComponent(out EmberForm _)) gameObject.AddComponent<EmberForm>();
+        if (!TryGetComponent(out ember)) ember = gameObject.AddComponent<EmberForm>();
     }
     private void Start() {
         SetGravityScale(physicsData.gravityScale);
@@ -538,11 +543,12 @@ public class PlayerMovement : MonoBehaviour {
             return;
         }
 
+        float refillTime = DashRefillTime;
         dashRefillTimer += Time.deltaTime;
-        if (dashRefillTimer < physicsData.dashRefillTime) return;
+        if (dashRefillTimer < refillTime) return;
 
         // Carries the overshoot, so the second charge is not a frame slower.
-        dashRefillTimer -= physicsData.dashRefillTime;
+        dashRefillTimer -= refillTime;
         dashesLeft++;
     }
     #endregion

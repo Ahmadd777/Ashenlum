@@ -22,9 +22,26 @@ public class EmberForm : MonoBehaviour {
     [SerializeField] private int burstDamage = 3;
     [SerializeField] private float burstRadius = 1.6f;
 
+    [Header("Kindled and below: faster dash refill")]
+    // Refill speed multiplier at 66% light and below. 1.5 = a charge comes back in two thirds the time.
+    [SerializeField] private float kindledDashRefillRate = 1.5f;
+
+    [Header("Ember: burning ground (low light only)")]
+    [SerializeField] private int burnDamage = 1;
+    [SerializeField] private float burnTickInterval = 0.35f;
+    [SerializeField] private float burnLifetime = 1.5f;
+    [SerializeField] private Vector2 burnSize = new Vector2(2f, 0.8f);
+    // How far below the swing the floor may be and still catch fire.
+    [SerializeField] private float burnReach = 2.5f;
+    // Swinging fast must not carpet the room: oldest fire goes out first.
+    [SerializeField] private int maxBurningPatches = 3;
+    [SerializeField] private float burnGlowIntensity = 2.5f;
+
     [Header("Look")]
     [SerializeField] private Color flareTint = new Color(1f, 0.55f, 0.2f);
     [SerializeField] private float flareGlowIntensity = 8f;
+
+    private readonly Queue<BurningGround> patches = new();
 
     private PlayerMovement movement;
     private PlayerHealth health;
@@ -40,6 +57,10 @@ public class EmberForm : MonoBehaviour {
     private bool flaring;
 
     public bool IsFlaring => flaring;
+
+    // Read by PlayerMovement every frame, so it follows healing and damage with no events.
+    public float DashRefillRate =>
+        health != null && health.CurrentStabilityState != StabilityState.High ? kindledDashRefillRate : 1f;
     public Color FlareTint => flareTint;
     public float FlareGlowIntensity => flareGlowIntensity;
 
@@ -53,6 +74,7 @@ public class EmberForm : MonoBehaviour {
     }
 
     private void OnEnable() {
+        if (combat != null) combat.Swung += OnSwung;
         if (movement == null) return;
         movement.DashStarted += OnDashStarted;
         movement.DashEnded += OnDashEnded;
@@ -60,11 +82,28 @@ public class EmberForm : MonoBehaviour {
 
     // A disabled player (death, scene change) must not keep the flare on.
     private void OnDisable() {
+        if (combat != null) combat.Swung -= OnSwung;
         if (movement != null) {
             movement.DashStarted -= OnDashStarted;
             movement.DashEnded -= OnDashEnded;
         }
         flaring = false;
+    }
+
+    // Ember tier: every swing sets the floor under it alight, hit or miss.
+    private void OnSwung(Vector2 swingCentre) {
+        if (health == null || health.CurrentStabilityState != StabilityState.Low) return;
+
+        RaycastHit2D floor = Physics2D.Raycast(swingCentre, Vector2.down, burnReach, combat.GroundLayer);
+        if (floor.collider == null) return;
+
+        while (patches.Count > 0 && (patches.Peek() == null || patches.Count >= maxBurningPatches)) {
+            BurningGround old = patches.Dequeue();
+            if (old != null) Destroy(old.gameObject);
+        }
+
+        patches.Enqueue(BurningGround.Spawn(floor.point, burnSize, burnDamage, burnTickInterval,
+                                            burnLifetime, combat.HitFilter, flareTint, burnGlowIntensity));
     }
 
     private void OnDashStarted(Vector2 direction) {

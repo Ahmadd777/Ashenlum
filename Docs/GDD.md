@@ -77,8 +77,8 @@ different fighter: each stability tier changes what your moves *do*.
 | Tier | Name | What changes | Status |
 | --- | --- | --- | --- |
 | Above 66% | Steady | Normal moves | Built |
-| 33–66% | Kindled | Faster swings, bigger slashes (built). Planned: dash refills faster | Partly built |
-| Below 33% | Ember | **Flare Dash**: the dash burns every enemy it passes through and bursts at the end if it hit anything. The player glows orange while flaring. Planned: attacks leave burning ground, pogo explodes | Flare Dash built (`Player/EmberForm.cs`) |
+| 33–66% | Kindled | Faster swings, bigger slashes, dash refills 1.5× faster (also below 33%) | Built |
+| Below 33% | Ember | **Flare Dash**: the dash burns every enemy it passes through and bursts at the end if it hit anything. The player glows orange while flaring. Every swing sets the floor under it alight for 1.5 s (`Player/BurningGround.cs`, placeholder look). Planned: pogo explodes | Flare Dash and burning ground built (`Player/EmberForm.cs`) |
 
 Why this one first: it grows out of a system that already works, it reads instantly in a
 10-second clip, and it gives speedrunners a reason to stay at low light.
