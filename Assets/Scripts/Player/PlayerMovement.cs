@@ -63,6 +63,10 @@ public class PlayerMovement : MonoBehaviour {
     private EmberForm ember;
     // Speed that grows with abilities owned and moves chained (see MovementFlow).
     private MovementFlow flow;
+    // Kept so a jump can end the dash early.
+    private Coroutine dashRoutine;
+    private bool dashFromGround;
+    private const float minDashBeforeJump = 0.04f;
 
     // Shorter at Kindled light and below (EmberForm), so the HUD and the refill agree.
     private float DashRefillTime =>
@@ -233,7 +237,10 @@ public class PlayerMovement : MonoBehaviour {
         wasGroundedLastFrame = state.IsGrounded;
 
         // Jump
-        if (CanWallJump() && LastPressedJumpTime > 0) {
+        if (TryDashJump()) {
+            LastPressedJumpTime = 0;
+        }
+        else if (CanWallJump() && LastPressedJumpTime > 0) {
             lastWallJumpDir = -wallDir;
             WallJump(lastWallJumpDir);
             LastPressedJumpTime = 0;
@@ -244,6 +251,45 @@ public class PlayerMovement : MonoBehaviour {
             Jump();
             LastPressedJumpTime = 0;
         }
+    }
+
+    // Jump out of a dash: the dash ends early and part of its speed carries into the jump
+    // (MovementFlow.DashCarry). Air control then keeps it, since momentum is conserved in the air.
+    private bool TryDashJump() {
+        if (!state.IsDashing || LastPressedJumpTime <= 0) return false;
+        if (state.IsAttacking || state.IsUsingAbility) return false;
+
+        // Jump and dash pressed together is a dash then a jump, not a dash of zero length.
+        if (Time.time < lastDashTime + minDashBeforeJump) return false;
+
+        // The ground check pauses during a dash, so a dash that left the floor still owns its ground jump.
+        bool groundJump = LastOnGroundTime > 0 || dashFromGround;
+        int allowedJumps = GameManager.Instance.activeRun.isDoubleJumpUnlocked ? physicsData.jumpAmount : 1;
+        if (!groundJump && jumpNumber >= allowedJumps) return false;
+
+        EndDashEarly();
+
+        float carry = flow != null ? flow.DashCarry : 0.5f;
+        float runSpeed = physicsData.runMaxSpeed * (flow != null ? flow.SpeedMultiplier : 1f);
+        float dir = Mathf.Sign(lastDashDir.x);
+        // Never slower than a plain run, whatever the carry is tuned to.
+        float vx = dir * Mathf.Max(runSpeed, Mathf.Abs(rb.linearVelocity.x) * carry);
+        rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
+
+        jumpNumber = groundJump ? 1 : jumpNumber + 1;
+        dashFromGround = false;
+        SoundManager.Play(jumpNumber > 1 ? SoundId.DoubleJump : SoundId.Jump);
+        Jump();
+        return true;
+    }
+
+    private void EndDashEarly() {
+        if (dashRoutine != null) StopCoroutine(dashRoutine);
+        dashRoutine = null;
+
+        state.IsDashing = false;
+        state.CurrentState = PlayerStateType.Jump;
+        DashEnded?.Invoke();
     }
 
     // Dash the way you are holding, or the way you are facing if you are holding nothing.
@@ -262,7 +308,7 @@ public class PlayerMovement : MonoBehaviour {
 
             state.CurrentState = PlayerStateType.Dash;
 
-            StartCoroutine(StartDash(lastDashDir));
+            dashRoutine = StartCoroutine(StartDash(lastDashDir));
         }
     }
 
@@ -507,8 +553,10 @@ public class PlayerMovement : MonoBehaviour {
         dashesLeft--;
         lastDashTime = Time.time;
 
+        dashFromGround = LastOnGroundTime > 0f;
+
         // Air dashes only: dashing back and forth on the floor is not a chain.
-        if (flow != null && LastOnGroundTime <= 0f) flow.AddStack();
+        if (flow != null && !dashFromGround) flow.AddStack();
         float gScale = physicsData.gravityScale;
 
         rb.linearVelocity = Vector2.zero;

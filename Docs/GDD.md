@@ -92,7 +92,7 @@ further you play.** The best metroidvanias do this; Ashenlum makes it a system, 
 | --- | --- | --- |
 | Growth | Every movement ability owned: +6% run speed, +8% acceleration (start and stop sharper, so speed never feels floaty) | Built (`Player/MovementFlow.cs`) |
 | Flow | Air dash, double jump, wall jump and pogo each add a stack (max 5, +5% top speed each, eased in). Running keeps it; standing still drains it one stack at a time; any hit wipes it. Full flow shows the dash trail | Built (`Player/MovementFlow.cs`) |
-| Momentum carry | Dash into jump keeps the dash speed; a wall jump out of a dash goes further | Next |
+| Momentum carry | Jump during a dash: the dash ends and 55% of its speed carries into the jump, +10% per ability owned (never slower than a run). A ground dash keeps its ground jump | Built (`PlayerMovement.TryDashJump`) |
 | Light rails | Ember-tier only: streaks of light on walls and ceilings you can dash along | Idea |
 
 All numbers are `[SerializeField]` on `MovementFlow` for tuning in the Inspector.

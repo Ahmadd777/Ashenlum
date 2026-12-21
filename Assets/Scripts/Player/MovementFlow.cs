@@ -15,6 +15,12 @@ public class MovementFlow : MonoBehaviour {
     [SerializeField] private float speedPerAbility = 0.06f;
     [SerializeField] private float accelPerAbility = 0.08f;
 
+    // Jumping out of a dash keeps this share of the dash's speed (PlayerMovement.TryDashJump).
+    // Grows with abilities too, so the dash-jump gets longer as the game goes on.
+    [Header("Momentum carry (dash into jump)")]
+    [SerializeField] private float dashCarryBase = 0.55f;
+    [SerializeField] private float dashCarryPerAbility = 0.1f;
+
     [Header("Flow")]
     [SerializeField] private int maxStacks = 5;
     [SerializeField] private float speedPerStack = 0.05f;
@@ -43,6 +49,7 @@ public class MovementFlow : MonoBehaviour {
 
     public float SpeedMultiplier => (1f + speedPerAbility * AbilitiesOwned) * flowMultiplier;
     public float AccelMultiplier => 1f + accelPerAbility * AbilitiesOwned;
+    public float DashCarry => Mathf.Clamp01(dashCarryBase + dashCarryPerAbility * AbilitiesOwned);
 
     // Counted live from the run, so unlocking, loading and the cheat menu all apply at once.
     private static int AbilitiesOwned {
