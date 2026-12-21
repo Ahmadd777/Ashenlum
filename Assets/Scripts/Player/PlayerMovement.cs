@@ -67,6 +67,15 @@ public class PlayerMovement : MonoBehaviour {
     private Coroutine dashRoutine;
     private bool dashFromGround;
     private const float minDashBeforeJump = 0.04f;
+    // How long a dash jump holds its speed without the stick (see Run).
+    private const float dashJumpCarryTime = 0.3f;
+    private float dashJumpCarryTimer;
+    // A jump this soon after a dash ends is still a dash jump, carrying the speed it ended with.
+    private const float lateDashJumpWindow = 0.12f;
+    private float dashEndedAt = -999f;
+    private float dashEndSpeed;
+    // For tuning and the cheat menu: how many dash jumps this life.
+    public int DashJumpCount { get; private set; }
 
     // Shorter at Kindled light and below (EmberForm), so the HUD and the refill agree.
     private float DashRefillTime =>
@@ -158,6 +167,7 @@ public class PlayerMovement : MonoBehaviour {
         wallJumpTimer -= Time.deltaTime;
         wallJumpReturnTimer -= Time.deltaTime;
         wallJumpRegrabTimer -= Time.deltaTime;
+        dashJumpCarryTimer -= Time.deltaTime;
     }
 
     // Read the pad once, turn presses into buffered timers, and face the way we are going.
@@ -240,6 +250,10 @@ public class PlayerMovement : MonoBehaviour {
         if (TryDashJump()) {
             LastPressedJumpTime = 0;
         }
+        // Jump and dash pressed together: dash first and keep the jump buffered, so it
+        // becomes a dash jump a moment later instead of a jump the dash then flattens.
+        else if (LastPressedJumpTime > 0 && CanDash()) {
+        }
         else if (CanWallJump() && LastPressedJumpTime > 0) {
             lastWallJumpDir = -wallDir;
             WallJump(lastWallJumpDir);
@@ -254,30 +268,39 @@ public class PlayerMovement : MonoBehaviour {
     }
 
     // Jump out of a dash: the dash ends early and part of its speed carries into the jump
-    // (MovementFlow.DashCarry). Air control then keeps it, since momentum is conserved in the air.
+    // (MovementFlow.DashCarry). A jump just after the dash ends still counts, the way coyote
+    // time forgives a late jump off a ledge: the dash is too short to hit inside it every time.
     private bool TryDashJump() {
-        if (!state.IsDashing || LastPressedJumpTime <= 0) return false;
+        if (LastPressedJumpTime <= 0) return false;
         if (state.IsAttacking || state.IsUsingAbility) return false;
 
+        bool inDash = state.IsDashing;
+        bool justAfter = !inDash && Time.time - dashEndedAt <= lateDashJumpWindow;
+        if (!inDash && !justAfter) return false;
+
         // Jump and dash pressed together is a dash then a jump, not a dash of zero length.
-        if (Time.time < lastDashTime + minDashBeforeJump) return false;
+        if (inDash && Time.time < lastDashTime + minDashBeforeJump) return false;
 
         // The ground check pauses during a dash, so a dash that left the floor still owns its ground jump.
         bool groundJump = LastOnGroundTime > 0 || dashFromGround;
         int allowedJumps = GameManager.Instance.activeRun.isDoubleJumpUnlocked ? physicsData.jumpAmount : 1;
         if (!groundJump && jumpNumber >= allowedJumps) return false;
 
-        EndDashEarly();
+        float dashSpeed = inDash ? Mathf.Abs(rb.linearVelocity.x) : dashEndSpeed;
+        if (inDash) EndDashEarly();
+        dashEndedAt = -999f;
 
         float carry = flow != null ? flow.DashCarry : 0.5f;
         float runSpeed = physicsData.runMaxSpeed * (flow != null ? flow.SpeedMultiplier : 1f);
         float dir = Mathf.Sign(lastDashDir.x);
         // Never slower than a plain run, whatever the carry is tuned to.
-        float vx = dir * Mathf.Max(runSpeed, Mathf.Abs(rb.linearVelocity.x) * carry);
+        float vx = dir * Mathf.Max(runSpeed, dashSpeed * carry);
         rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
 
         jumpNumber = groundJump ? 1 : jumpNumber + 1;
         dashFromGround = false;
+        dashJumpCarryTimer = dashJumpCarryTime;
+        DashJumpCount++;
         SoundManager.Play(jumpNumber > 1 ? SoundId.DoubleJump : SoundId.Jump);
         Jump();
         return true;
@@ -438,6 +461,13 @@ public class PlayerMovement : MonoBehaviour {
         if (wallJumpTimer > 0f)
             accelRate *= physicsData.wallJumpRunLerp;
 
+        // Just after a dash jump the carried speed is kept even with the stick let go;
+        // only pushing the other way slows it.
+        if (dashJumpCarryTimer > 0f && LastOnGroundTime <= 0f
+            && !(Mathf.Abs(moveInput.x) > 0.01f && Mathf.Sign(moveInput.x) != Mathf.Sign(rb.linearVelocity.x))) {
+            accelRate = 0;
+        }
+
         //Conserve Momentum
         if (physicsData.doConserveMomentum && Mathf.Abs(rb.linearVelocity.x) > Mathf.Abs(targetSpeed) && Mathf.Sign(rb.linearVelocity.x) == Mathf.Sign(targetSpeed) && Mathf.Abs(targetSpeed) > 0.01f && LastOnGroundTime < 0) {
             accelRate = 0;
@@ -571,6 +601,9 @@ public class PlayerMovement : MonoBehaviour {
         }
 
         //Dash over
+        dashEndedAt = Time.time;
+        dashEndSpeed = Mathf.Abs(rb.linearVelocity.x);
+        dashRoutine = null;
         state.IsDashing = false;
         DashEnded?.Invoke();
     }
