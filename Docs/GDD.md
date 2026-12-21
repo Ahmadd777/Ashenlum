@@ -105,7 +105,7 @@ a 10-second clip, which is what sells a game on Steam.
 1. **Light Rails** (Ember tier only): at low light the player sees streaks of light on walls
    and ceilings and can dash along them. Some shortcuts exist only for a player brave
    enough to stay near death. One rule, a whole hidden layer of the map.
-2. **Echo of your last run:** your shade replays your path from the run where you died, as
+2. **Echo of your last run** ✅ (`Managers/RunEcho.cs`): your shade replays your path from the run where you died, as
    a ghost. Beat it to the shade and you get a lumen bonus. Speedrunners race themselves
    without leaving the game.
 3. **The King watches:** the King of Light reacts to how you play. Heal a lot and his

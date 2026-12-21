@@ -436,6 +436,7 @@ public class GameManager : MonoBehaviour {
         activeRun.temporaryRemoved.Clear();
 
         DropShade();
+        RunEcho.OnDeath(activeRun.HasShade);
 
         CountDeath();
         SaveNow();
@@ -468,6 +469,7 @@ public class GameManager : MonoBehaviour {
     public void CollectShade() {
         if (!activeRun.HasShade) return;
 
+        RunEcho.OnShadeCollected(activeRun.droppedLumens);
         activeRun.droppedLumens = 0;
         activeRun.dropScene     = null;
     }
