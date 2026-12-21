@@ -23,11 +23,15 @@ public static class TilemapDresser {
     // Ledges thinner than the art get a squashed strip, or its roots hang far below them.
     private const float ThinScale = 0.35f;
     private const int ThinCells = 3;
+    private const int SlimCells = 7;
+    private const float SlimScale = 0.42f;
 
     private struct Run {
         public Vector2 a, b;
         public Vector2Int normal;
         public bool thin;
+        // Rock not deep enough to hold two full edges back to back.
+        public bool slim;
     }
 
     [MenuItem("Ashenlum/Dress Selected Tilemap")]
@@ -57,7 +61,7 @@ public static class TilemapDresser {
         foreach (Run h in runs) {
             if (h.normal.y == 0) continue;
             foreach (Run v in runs) {
-                if (v.normal.x == 0 || h.thin || v.thin) continue;
+                if (v.normal.x == 0 || h.thin || v.thin || h.slim || v.slim) continue;
                 foreach (Vector2 p in new[] { h.a, h.b }) {
                     if (p != v.a && p != v.b) continue;
 
@@ -123,7 +127,7 @@ public static class TilemapDresser {
                     Vector3 offset = map.CellToWorld(Vector3Int.zero);
                     Vector2 a = horizontal ? new Vector2(start, face) : new Vector2(face, start);
                     Vector2 b = horizontal ? new Vector2(i, face) : new Vector2(face, i);
-                    runs.Add(new Run { a = a + (Vector2)offset, b = b + (Vector2)offset, normal = n, thin = Thickness(map, first, n) <= ThinCells || i - start <= 2 });
+                    runs.Add(new Run { a = a + (Vector2)offset, b = b + (Vector2)offset, normal = n, thin = Thickness(map, first, n) <= ThinCells || i - start <= 2, slim = Thickness(map, first, n) <= SlimCells || i - start < 7 });
                     start = int.MinValue;
                 }
             }
@@ -136,7 +140,7 @@ public static class TilemapDresser {
 
     private static int Thickness(Tilemap map, Vector3Int cell, Vector2Int n) {
         int depth = 0;
-        while (depth <= ThinCells && map.HasTile(cell - new Vector3Int(n.x, n.y, 0) * depth)) depth++;
+        while (depth <= SlimCells && map.HasTile(cell - new Vector3Int(n.x, n.y, 0) * depth)) depth++;
         return depth;
     }
 
@@ -147,12 +151,14 @@ public static class TilemapDresser {
         float length = (r.b - r.a).magnitude;
         int count = Mathf.Max(1, Mathf.CeilToInt(length / (StripLength * Scale)));
         float step = length / count;
-        float depth = r.thin ? ThinScale : Scale;
+        // On slim rock the top keeps its depth and the other sides become a lip laid over it.
+        bool lip = r.slim && r.normal != Vector2Int.up;
+        float depth = r.thin ? ThinScale : lip ? SlimScale : Scale;
         Vector2 dir = (r.b - r.a) / length;
 
         for (int i = 0; i < count; i++) {
             Vector2 surface = r.a + dir * (step * (i + 0.5f));
-            SpriteRenderer sr = Piece(root, sprite, surface - (Vector2)r.normal * (StripSurface * depth), r.thin ? 4 : 3, tint);
+            SpriteRenderer sr = Piece(root, sprite, surface - (Vector2)r.normal * (StripSurface * depth), r.thin || lip ? 4 : 3, tint);
             sr.transform.rotation = Quaternion.FromToRotation(Vector3.up, new Vector3(r.normal.x, r.normal.y));
             if (r.normal == Vector2Int.down) sr.transform.rotation = Quaternion.Euler(0f, 0f, 180f);
             // A little overlap hides the seams; every other piece mirrored hides the repeat.

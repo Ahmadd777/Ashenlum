@@ -7,3 +7,4 @@ for the Steam AI disclosure.
 | --- | --- | --- | --- | --- |
 | Assets/Sound/Footsteps/*.ogg | unknown | **check** | before 2026-12 | origin not recorded |
 | Assets/Sound/Dirt Jump.ogg, Dirt Land.ogg | unknown | **check** | before 2026-12 | origin not recorded |
+| Assets/Sprites/Mire/*.png | drawn as code by Claude (`Tools/art/*.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam. Redraw: run the script, then `Tools/art/render.ps1` |

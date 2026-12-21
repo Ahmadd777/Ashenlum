@@ -17,6 +17,8 @@ The hook every feature should serve: **the closer you are to death, the stronger
 - Level building: a jump really rises 7 units and reaches 15 (drag eats the 10.5 in the physics
   asset), so steps are 6 at most. After painting tiles from code call
   `TilemapDresser.RebuildCollision`, or the player falls through; `TilemapDresser.Dress` lays the grass.
+- Before building a room, enemy or boss read `Docs/DESIGN_RULES.md`. Art drawn as code lives in `Tools/art`;
+  `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path.
 - Playtest a level from the editor with `PlayerInput.Autoplay` (editor only): it feeds scripted input.
 - Saves: `%USERPROFILE%\AppData\LocalLow\TheCompany\Ashenlum` (`save_slot.json`, `save_run_00..02.json`).
 

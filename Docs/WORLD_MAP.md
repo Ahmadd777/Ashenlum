@@ -58,7 +58,7 @@ flowchart TD
 | --- | --- | --- |
 | 1 Ashfall | `Start` | Built. The Dash is earned here today, from its boss |
 | 2 Verdant Hollow | `Right` | Built. Opening to the Mire beside the money box, far right |
-| 3 Witch's Mire | `Mire` | First version, 2026-12-21: Dash gate, bog, climb, reed walk, coven hall, 2 rest points, 2 money boxes. Missing: The Witch boss and the Light Bolt; the far tunnel is closed until Cinder Works exists |
+| 3 Witch's Mire | `Mire` | Built, second version 2026-12-22: ten rooms, two new enemies, the Mire Mother, Light Bolt. See `MIRE.md` |
 | 8 Throne of Light | `Finish` | Built |
 
 ## Sequence breaks to allow (for speedrunners)

@@ -73,6 +73,8 @@ public class AbilityProjectile : MonoBehaviour {
             foreach (RaycastHit2D hit in hits) {
                 Vector2 point = hit.distance > 0f ? hit.point : from;
 
+                hit.collider.GetComponentInParent<IBurnable>()?.Burn();
+
                 IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                 if (target == null || !alreadyHit.Add(target)) continue;
 

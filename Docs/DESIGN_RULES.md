@@ -1,0 +1,82 @@
+# Ashenlum — design rules
+
+What to check before building a room, an enemy or a boss. Collected on 2026-12-21 from designers'
+own articles (list at the end) and from measuring our own game. A rule here beats a habit.
+
+## Our real numbers (measured in play, not from the physics asset)
+
+| Thing | Value |
+| --- | --- |
+| Jump height / reach | 7 up, 15 across |
+| Jump + dash reach | about 20 |
+| Run speed | 15 units a second (more with Growth and Flow) |
+| Player body | 1 wide, 2.2 tall |
+| Camera view | about 48 x 27 |
+
+## Rooms
+
+1. **Plan on paper first**: a room list, what each room teaches, and the loops, before any tile.
+2. **Every room has one job** (teach, test, twist, rest, reward). A room with no job is cut.
+3. **No two neighbours share a shape.** Wide after tall, tight after open. A plain box is a bug.
+4. **Open with a view.** The first real room shows the region's landmark, its colour and a clear path.
+5. **A gap is clearly possible or clearly not.** Up to 11 across and 5 up for a jump; 17 or more reads as
+   "come back later". Never in between.
+6. **Thick platforms** (2 cells or more). A one-cell ledge is only for places meant to feel unsafe.
+7. **Loop back.** Every branch of more than three rooms returns to a rest point through a shortcut
+   that opens from the far side.
+8. **Rest points**: one per area, never more than seven screens apart, and one right before a boss.
+9. **Secrets** leave the main path in another direction, cost a little effort, and are hinted (a crack, a
+   light, a lone plant). An empty dead end is forbidden.
+10. **Hardest first look, easy payback**: show an enemy where he is strongest, later where he is exposed.
+11. **There is always a way out**, with only the abilities needed to get in. Test it by playing back.
+
+## Enemies
+
+1. **One enemy, one question.** Each punishes one lazy habit (standing still, mashing, dashing blindly).
+2. **Wind-up, strike, recovery.** The wind-up is 0.5 s or more, the recovery fits at least one hit back.
+3. **The wind-up is a silhouette**, readable as a black shape, plus a light or a sound.
+4. **No two attacks share a wind-up pose.**
+5. **Pair enemies that cover each other** (one holds the ground, one the air), and let each be met alone first.
+
+## Bosses
+
+1. A boss is **a test of what the region taught**, plus one idea nobody else has.
+2. Wind-ups 0.6 to 1.5 s. Under that is unfair, over 2 s is counting.
+3. The opening after an attack is **one full combo, walking time included**.
+4. Phases add or combine attacks. They never only add health or speed.
+5. The arena is closed, simple and just off a shortcut and a rest point.
+6. Teach the reward: the fight uses, in a safe form, what the player is about to earn.
+7. Losing must explain itself: the player can always say what hit them.
+
+## Drawing
+
+1. **Black silhouette test** at thumbnail size, in every pose.
+2. Flat colour, hard edges, a dark outline, three values (dark, mid, rim light), one glowing accent.
+3. **Saturated colour only on what matters**: enemies, hazards, pickups. Scenery stays muted.
+4. Avoid perfect circles and symmetry. Lean, hook and taper the shapes.
+5. Depth by value: far is pale and blue, near is black. The play layer has the strongest contrast.
+6. Shadows are blue, never dead black, except the solid rock.
+7. Animation holds the wind-up and the impact, and hurries what is between them.
+8. Ashenlum creatures are **feathered, but not simply birds**.
+
+## Region identity
+
+| Region | Base | Accent | Shape language |
+| --- | --- | --- | --- |
+| Ashfall | grey blue | pale light | cracks, stalactites |
+| Verdant Hollow | green black | yellow green | grass, round leaves |
+| Witch's Mire | deep blue | marsh light, lime | reeds, hooks, drooping lines |
+
+## Sources
+
+- Enrique Colinet on Blasphemous levels: https://gamedeveloper.com/design/how-i-blasphemous-i-level-design-iterates-on-classic-metroidvanias
+- Adrian Bauer on Owlboy room shapes: https://www.gamedeveloper.com/design/level-design-room-shapes
+- Yacht Club Games, Specter of Torment: https://www.yachtclubgames.com/blog/specter-of-torment-level-design-deep-dive-5-of-5
+- Totten and Sandoval, World Design for 2D Action-Adventures: https://gamedeveloper.com/design/book-excerpt-world-design-for-2d-action-adventures
+- Mike Stout on telegraphs and on boss structure: https://gamedeveloper.com/design/enemy-attacks-and-telegraphing , https://www.gamedeveloper.com/design/boss-battle-design-and-structure
+- Mike Birkhead on bosses: https://gamedeveloper.com/design/opinion-boss-design---tips-from-a-combat-designer
+- Jerry Zhang on attack timing: https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3
+- Colin Horgan on Death of a Wish enemies: https://www.gamedeveloper.com/design/enemy-design-in-death-of-a-wish
+- Alex Kubodera on Death's Gambit bosses: https://www.gamedeveloper.com/design/die-die-die-boss-battle-design-in-i-death-s-gambit-i-
+
+The gap numbers, the recovery lengths and the region table are our own choices, fitted to our measurements.

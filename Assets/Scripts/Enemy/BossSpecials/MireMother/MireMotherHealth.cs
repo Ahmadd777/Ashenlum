@@ -1,0 +1,52 @@
+using System.Collections;
+using UnityEngine;
+
+// Sits on the hurtbox, not the root: hit effects appear at the damageable, and her root is her feet.
+public class MireMotherHealth : MonoBehaviour, IDamageable {
+    [SerializeField] private int maxHp = 190;
+    [SerializeField] private float hitFlashTime = 0.15f;
+    [SerializeField] private float iFrameTime = 0.1f;
+
+    // With the lantern out, every blow counts for more: the reward for sending her own light back.
+    [SerializeField] private float staggeredMultiplier = 1.5f;
+    [SerializeField] private SpriteRenderer sprite;
+
+    private int hp;
+    private float safeUntil;
+    private Material mat;
+    private Coroutine flash;
+
+    public bool Staggered { get; set; }
+    public bool IsDead => hp <= 0;
+    public int CurrentHP => hp;
+    public float Normalized => Mathf.Clamp01((float)hp / maxHp);
+    public System.Action OnDied;
+
+    private void Awake() {
+        hp = maxHp;
+        if (sprite != null) mat = sprite.material;
+    }
+
+    public bool TakeDamage(int damage, Vector2 attackerPos) {
+        if (IsDead || Time.time < safeUntil) return false;
+
+        hp -= Staggered ? Mathf.RoundToInt(damage * staggeredMultiplier) : damage;
+        safeUntil = Time.time + iFrameTime;
+
+        if (flash != null) StopCoroutine(flash);
+        flash = StartCoroutine(Flash());
+
+        if (!IsDead) return false;
+        OnDied?.Invoke();
+        return true;
+    }
+
+    private IEnumerator Flash() {
+        if (mat == null) yield break;
+        for (float t = 0f; t < hitFlashTime; t += Time.deltaTime) {
+            mat.SetFloat("_FlashAmount", Mathf.Sin(t / hitFlashTime * Mathf.PI));
+            yield return null;
+        }
+        mat.SetFloat("_FlashAmount", 0f);
+    }
+}
