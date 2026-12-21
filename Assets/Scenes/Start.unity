@@ -303997,6 +303997,59 @@ Transform:
   - {fileID: 866615428}
   m_Father: {fileID: 1704546197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1884370270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1884370272}
+  - component: {fileID: 1884370271}
+  m_Layer: 0
+  m_Name: Light Rail - Money Box Shortcut
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1884370271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884370270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c59891f2b93c43459085118044a94cff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightRail
+  end: {x: 7, y: 20}
+  rideSpeed: 30
+  catchRadius: 1.4
+  tint: {r: 1, g: 0.75, b: 0.35, a: 1}
+  thickness: 0.12
+  dormantAlpha: 0.12
+  glowIntensity: 2
+  glowSpacing: 3
+  fadeSpeed: 4
+--- !u!4 &1884370272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884370270}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 41, y: -5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1885392949
 GameObject:
   m_ObjectHideFlags: 0
@@ -320953,3 +321006,4 @@ SceneRoots:
   - {fileID: 7057305256449124778}
   - {fileID: 276730642}
   - {fileID: 2064569354}
+  - {fileID: 1884370272}

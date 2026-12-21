@@ -17,7 +17,7 @@ public class LightRail : MonoBehaviour {
     [SerializeField] private Vector2 end = new Vector2(8f, 0f);
     [SerializeField] private float rideSpeed = 30f;
     // How close to the line the player must be when he dashes for the rail to catch him.
-    [SerializeField] private float catchRadius = 1f;
+    [SerializeField] private float catchRadius = 1.4f;
 
     [Header("Look")]
     [SerializeField] private Color tint = new Color(1f, 0.75f, 0.35f);
