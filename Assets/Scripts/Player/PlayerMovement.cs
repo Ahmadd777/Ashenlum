@@ -61,6 +61,8 @@ public class PlayerMovement : MonoBehaviour {
     private float dashRefillTimer;
     private Vector2 lastDashDir;
     private EmberForm ember;
+    // Speed that grows with abilities owned and moves chained (see MovementFlow).
+    private MovementFlow flow;
 
     // Shorter at Kindled light and below (EmberForm), so the HUD and the refill agree.
     private float DashRefillTime =>
@@ -110,6 +112,7 @@ public class PlayerMovement : MonoBehaviour {
 
         // Added here so the player prefab does not have to change; add it in the Inspector to tune it.
         if (!TryGetComponent(out ember)) ember = gameObject.AddComponent<EmberForm>();
+        if (!TryGetComponent(out flow)) flow = gameObject.AddComponent<MovementFlow>();
     }
     private void Start() {
         SetGravityScale(physicsData.gravityScale);
@@ -376,11 +379,15 @@ public class PlayerMovement : MonoBehaviour {
     #region RUN METHODS
     private void Run() {
         //Calculate the direction we want to move in and our desired velocity
-        float targetSpeed = moveInput.x * physicsData.runMaxSpeed;
+        float speedMult = flow != null ? flow.SpeedMultiplier : 1f;
+        float targetSpeed = moveInput.x * physicsData.runMaxSpeed * speedMult;
 
 
-        //Gets an acceleration value based on if we are accelerating (includes turning) 
+        //Gets an acceleration value based on if we are accelerating (includes turning)
         float accelRate = (Mathf.Abs(targetSpeed) > 0.01f) ? physicsData.runAccelAmount : physicsData.runDeccelAmount;
+
+        // Quicker to start and stop as the player grows, so extra speed never feels floaty.
+        if (flow != null) accelRate *= flow.AccelMultiplier;
 
         if (wallJumpTimer > 0f)
             accelRate *= physicsData.wallJumpRunLerp;
@@ -408,6 +415,7 @@ public class PlayerMovement : MonoBehaviour {
 
         if (jumpNumber > 1) {
             force *= 0.8f;
+            if (flow != null) flow.AddStack();
         }
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * 0.2f);
@@ -451,6 +459,8 @@ public class PlayerMovement : MonoBehaviour {
 
         state.IsSliding = false;
         state.CurrentState = PlayerStateType.Jump;
+
+        if (flow != null) flow.AddStack();
 
         float xForce = Mathf.Abs(physicsData.wallJumpForce.x) * dir;
         rb.linearVelocity = new Vector2(xForce, physicsData.wallJumpForce.y);
@@ -496,6 +506,9 @@ public class PlayerMovement : MonoBehaviour {
 
         dashesLeft--;
         lastDashTime = Time.time;
+
+        // Air dashes only: dashing back and forth on the floor is not a chain.
+        if (flow != null && LastOnGroundTime <= 0f) flow.AddStack();
         float gScale = physicsData.gravityScale;
 
         rb.linearVelocity = Vector2.zero;

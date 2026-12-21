@@ -106,6 +106,9 @@ public class PlayerCombat : MonoBehaviour {
     // Every swing, hit or miss, with the centre of the hitbox. EmberForm lights the ground from it.
     public System.Action<Vector2> Swung;
 
+    // A down-strike bounced off something. MovementFlow counts it as a chained move.
+    public System.Action Pogoed;
+
     private AttackType currentAttackType;
     private int attackDir;
 
@@ -401,6 +404,7 @@ public class PlayerCombat : MonoBehaviour {
 
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
                 rb.AddForce(Vector2.up * force, ForceMode2D.Impulse);
+                Pogoed?.Invoke();
                 break;
 
             case AttackType.Up:

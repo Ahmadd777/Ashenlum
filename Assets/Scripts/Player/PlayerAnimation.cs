@@ -27,6 +27,8 @@ public class PlayerAnimation : MonoBehaviour {
     private Color baseColor;
     private Color baseGlowColor;
     private EmberForm ember;
+    private MovementFlow flow;
+    private bool trailOn;
     private float flashTimer;
     private float flashAlpha = 1f;
     private bool dimOnFlash;
@@ -95,13 +97,26 @@ public class PlayerAnimation : MonoBehaviour {
     }
 
     private void UpdateDash() {
-        if (state.IsDashing == wasDashing) return;
-        wasDashing = state.IsDashing;
+        if (state.IsDashing != wasDashing) {
+            wasDashing = state.IsDashing;
+            Instantiate(dashFeathers, transform.position, Quaternion.identity);
+        }
 
-        Instantiate(dashFeathers, transform.position, Quaternion.identity);
+        // The dash trail also follows him at full flow, so the player can see the speed he earned.
+        bool trail = state.IsDashing || AtFullFlow;
+        if (trail == trailOn) return;
+        trailOn = trail;
 
-        if (wasDashing) dashTrail.Play();
+        if (trailOn) dashTrail.Play();
         else dashTrail.Stop();
+    }
+
+    // MovementFlow is added by PlayerMovement at runtime, so look it up lazily, like EmberForm.
+    private bool AtFullFlow {
+        get {
+            if (flow == null) flow = GetComponentInParent<MovementFlow>();
+            return flow != null && flow.Stacks >= flow.MaxStacks && flow.MaxStacks > 0;
+        }
     }
 
     private void ApplyColor() {

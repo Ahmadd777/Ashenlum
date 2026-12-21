@@ -1,7 +1,8 @@
-# Ashenlum — world map (proposal for approval)
+# Ashenlum — world map ✅
 
 Built from `GDD.md` §6. Boxes are regions, arrows are the ways in, and the label on an
-arrow is what you need to pass. Nothing here is approved yet: approved items get ✅.
+arrow is what you need to pass. Approved by Ahmad on 2026-12-21, who left the open
+questions to Claude; the answers are at the end.
 
 ```mermaid
 flowchart TD
@@ -56,8 +57,10 @@ flowchart TD
 - A pogo chain off Witch's Mire enemies can skip Wall Cling into The Dim Archive.
 - Dash plus a pogo off a lake enemy can cross the Mirror Lake gap without Double Jump.
 
-## Open questions for Ahmad
+## Decisions (2026-12-21)
 
-1. Does the Shop stay in Verdant Hollow, or move to a hub reachable from several regions?
-2. Should Mirror Lake and Shattered Spires swap, so Double Jump comes earlier?
-3. The game already has Wall Jump and Double Jump unlocks. Wall Cling here means today's Wall Jump: agree?
+1. **The Shop stays in Verdant Hollow** for the first hour. A second shop in Cinder Works
+   (reachable from three regions by then) can come with Phase 4.
+2. **Order stays as drawn.** Double Jump late is fine now that movement grows all game
+   (`GDD.md` §7b): the early hours get faster through Growth and Flow instead.
+3. **Wall Cling is today's Wall Jump** (`isWallJumpUnlocked`). No new code.

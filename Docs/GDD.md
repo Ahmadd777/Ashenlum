@@ -83,6 +83,20 @@ different fighter: each stability tier changes what your moves *do*.
 Why this one first: it grows out of a system that already works, it reads instantly in a
 10-second clip, and it gives speedrunners a reason to stay at low light.
 
+## 7b. Movement that grows ✅
+
+Ahmad's rule (2026-12-21): **movement must keep getting faster, smoother and more fun the
+further you play.** The best metroidvanias do this; Ashenlum makes it a system, not a side effect.
+
+| Layer | What it does | Status |
+| --- | --- | --- |
+| Growth | Every movement ability owned: +6% run speed, +8% acceleration (start and stop sharper, so speed never feels floaty) | Built (`Player/MovementFlow.cs`) |
+| Flow | Air dash, double jump, wall jump and pogo each add a stack (max 5, +5% top speed each, eased in). Running keeps it; standing still drains it one stack at a time; any hit wipes it. Full flow shows the dash trail | Built (`Player/MovementFlow.cs`) |
+| Momentum carry | Dash into jump keeps the dash speed; a wall jump out of a dash goes further | Next |
+| Light rails | Ember-tier only: streaks of light on walls and ceilings you can dash along | Idea |
+
+All numbers are `[SerializeField]` on `MovementFlow` for tuning in the Inspector.
+
 ### Next signature ideas, in order
 
 1. **Light Hunter:** when your light stays low too long, the King sends a hunter that follows
