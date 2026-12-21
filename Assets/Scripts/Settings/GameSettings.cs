@@ -11,6 +11,9 @@ public static class GameSettings {
     private const string VSyncKey = "vsync";
     private const string BrightnessKey = "brightness";
     private const string ShakeKey = "screen_shake";
+    // Same key RunTimerUI used before this setting existed, so a player's F7 choice is kept.
+    private const string RunTimerKey = "ShowRunTimer";
+    private const string SpeedrunKey = "speedrun_mode";
 
     // Three modes, so a bool will not do.
     public enum WindowMode { Fullscreen, Borderless, Windowed }
@@ -28,6 +31,14 @@ public static class GameSettings {
     public static float Brightness { get; private set; } = 0.5f;
 
     public static float ScreenShake { get; private set; } = 1f;
+
+    public static bool ShowRunTimer { get; private set; }
+
+    // For players racing the clock: the timer is always on screen and any
+    // conversation can be skipped whole with Cancel.
+    public static bool SpeedrunMode { get; private set; }
+
+    public static bool RunTimerVisible => ShowRunTimer || SpeedrunMode;
 
     public static System.Action OnBrightnessChanged;
 
@@ -49,6 +60,8 @@ public static class GameSettings {
         VSync = PlayerPrefs.GetInt(VSyncKey, 1) == 1;
         Brightness = PlayerPrefs.GetFloat(BrightnessKey, 0.5f);
         ScreenShake = PlayerPrefs.GetFloat(ShakeKey, 1f);
+        ShowRunTimer = PlayerPrefs.GetInt(RunTimerKey, 0) == 1;
+        SpeedrunMode = PlayerPrefs.GetInt(SpeedrunKey, 0) == 1;
 
         ApplyScreen();
         ApplyVSync();
@@ -90,6 +103,16 @@ public static class GameSettings {
 
     public static void SetScreenShake(float v) {
         ScreenShake = Clamp(v);
+        Write();
+    }
+
+    public static void SetShowRunTimer(bool on) {
+        ShowRunTimer = on;
+        Write();
+    }
+
+    public static void SetSpeedrunMode(bool on) {
+        SpeedrunMode = on;
         Write();
     }
 
@@ -138,6 +161,8 @@ public static class GameSettings {
         PlayerPrefs.SetInt(VSyncKey, VSync ? 1 : 0);
         PlayerPrefs.SetFloat(BrightnessKey, Brightness);
         PlayerPrefs.SetFloat(ShakeKey, ScreenShake);
+        PlayerPrefs.SetInt(RunTimerKey, ShowRunTimer ? 1 : 0);
+        PlayerPrefs.SetInt(SpeedrunKey, SpeedrunMode ? 1 : 0);
 
         PlayerPrefs.Save();
     }

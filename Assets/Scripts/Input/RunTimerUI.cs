@@ -4,17 +4,14 @@ using UnityEngine;
 // The in-game timer speedrunners race against. GameManager counts the time
 // (GameRunProfile.runTime): it runs during play, deaths and menus, and stops for loading
 // screens and the pause menu, so every machine is timed the same.
-// This only shows it. Off by default; F7 turns it on and the choice is remembered.
+// This only shows it. Off by default; F7 or the Settings toggle turns it on (GameSettings
+// remembers the choice), and speedrun mode always shows it.
 public class RunTimerUI : MonoBehaviour {
-    private const string PrefKey = "ShowRunTimer";
-
     [SerializeField] private KeyCode toggleKey = KeyCode.F7;
 
     private TextMeshProUGUI label;
-    private bool visible;
 
     private void Awake() {
-        visible = PlayerPrefs.GetInt(PrefKey, 0) == 1;
         Build();
     }
 
@@ -49,15 +46,13 @@ public class RunTimerUI : MonoBehaviour {
     }
 
     private void Update() {
-        if (Input.GetKeyDown(toggleKey)) {
-            visible = !visible;
-            PlayerPrefs.SetInt(PrefKey, visible ? 1 : 0);
-        }
+        if (Input.GetKeyDown(toggleKey))
+            GameSettings.SetShowRunTimer(!GameSettings.ShowRunTimer);
 
         GameManager gm = GameManager.Instance;
         bool inRun = gm != null && gm.CurrentProfileId >= 0;
 
-        bool show = visible && inRun;
+        bool show = GameSettings.RunTimerVisible && inRun;
         if (label.gameObject.activeSelf != show) label.gameObject.SetActive(show);
 
         if (show) label.text = Format(gm.activeRun.runTime);

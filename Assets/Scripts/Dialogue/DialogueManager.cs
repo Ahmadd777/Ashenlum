@@ -59,6 +59,14 @@ public class DialogueManager : MonoBehaviour {
         if (closeRoutine != null) return;
         if (PauseManager.Instance != null && PauseManager.Instance.IsPaused) return;
 
+        // Speedrun mode: Cancel skips the whole conversation. The finished callback still
+        // runs, so bosses and the shop carry on exactly as if every line had been read.
+        if (GameSettings.SpeedrunMode && GameInput.CancelPressed) {
+            lastInputFrame = Time.frameCount;
+            EndDialogue();
+            return;
+        }
+
         if (UIInput.AdvancePressed)
             HandleAdvance();
     }

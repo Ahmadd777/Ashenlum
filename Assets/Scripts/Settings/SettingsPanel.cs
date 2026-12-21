@@ -25,6 +25,10 @@ public class SettingsPanel : MonoBehaviour {
 
     [Header("Game")]
     [SerializeField] private Slider shakeSlider;
+    // Left empty, each is made at runtime from the V-Sync toggle and placed under Camera
+    // Shake, so the scene and the UI prefab do not have to change. Assign to place them by hand.
+    [SerializeField] private Toggle runTimerToggle;
+    [SerializeField] private Toggle speedrunToggle;
 
     [Header("Value labels")]
     [SerializeField] private TMP_Text masterLabel;
@@ -65,7 +69,46 @@ public class SettingsPanel : MonoBehaviour {
 
         BuildResolutions();
         BuildWindowModes();
+        BuildGameToggles();
         Bind();
+    }
+
+    // Rows below Camera Shake, the same step apart as the rows above them.
+    private const float GameRowStep = 100f;
+    private const float ExtraLabelWidth = 220f;
+
+    private void BuildGameToggles() {
+        if (vsyncToggle == null || shakeSlider == null) return;
+
+        RectTransform shakeRow = shakeSlider.transform.parent as RectTransform;
+        if (shakeRow == null) return;
+
+        if (runTimerToggle == null) runTimerToggle = CloneToggle("Toggle - Run Timer", "Run Timer", shakeRow, 1);
+        if (speedrunToggle == null) speedrunToggle = CloneToggle("Toggle - Speedrun", "Speedrun Mode", shakeRow, 2);
+    }
+
+    private Toggle CloneToggle(string objectName, string label, RectTransform shakeRow, int rowsBelow) {
+        Toggle copy = Instantiate(vsyncToggle, shakeRow.parent, false);
+        copy.name = objectName;
+
+        // A copy keeps V-Sync's listeners only if they were added in the Inspector; drop them.
+        copy.onValueChanged = new Toggle.ToggleEvent();
+
+        // Wider than V-Sync for the longer labels, grown to the right so the box stays
+        // in line with V-Sync's.
+        RectTransform rect = (RectTransform)copy.transform;
+        RectTransform source = (RectTransform)vsyncToggle.transform;
+        rect.sizeDelta = new Vector2(source.sizeDelta.x + ExtraLabelWidth, source.sizeDelta.y);
+        rect.anchoredPosition = new Vector2(source.anchoredPosition.x + ExtraLabelWidth * (1f - rect.pivot.x),
+                                            shakeRow.anchoredPosition.y - GameRowStep * rowsBelow);
+
+        TMP_Text text = copy.GetComponentInChildren<TMP_Text>(true);
+        if (text != null) {
+            text.text = label;
+            text.rectTransform.sizeDelta += new Vector2(ExtraLabelWidth, 0f);
+        }
+
+        return copy;
     }
 
     private void Awake() {
@@ -94,6 +137,12 @@ public class SettingsPanel : MonoBehaviour {
 
         if (vsyncToggle != null)
             vsyncToggle.onValueChanged.AddListener(v => { if (!building) GameSettings.SetVSync(v); });
+
+        if (runTimerToggle != null)
+            runTimerToggle.onValueChanged.AddListener(v => { if (!building) GameSettings.SetShowRunTimer(v); });
+
+        if (speedrunToggle != null)
+            speedrunToggle.onValueChanged.AddListener(v => { if (!building) GameSettings.SetSpeedrunMode(v); });
 
         if (resolutionDropdown != null)
             resolutionDropdown.onValueChanged.AddListener(i => {
@@ -198,6 +247,8 @@ public class SettingsPanel : MonoBehaviour {
         Set(brightnessSlider, brightnessLabel, GameSettings.Brightness, BrightnessPercent);
 
         if (vsyncToggle != null) vsyncToggle.isOn = GameSettings.VSync;
+        if (runTimerToggle != null) runTimerToggle.isOn = GameSettings.ShowRunTimer;
+        if (speedrunToggle != null) speedrunToggle.isOn = GameSettings.SpeedrunMode;
 
         if (windowDropdown != null) {
             windowDropdown.SetValueWithoutNotify((int)GameSettings.Window);
