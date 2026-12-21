@@ -1,0 +1,49 @@
+# Ashenlum — the plan
+
+Owner: Ahmad (solo, with Claude). Goal: a commercial Steam release that sells thousands of
+copies and earns strong reviews. Hamza built most of the first version; get his written
+consent to the transfer of his rights before the first sale.
+
+Full plan in Arabic (store, market numbers, sources):
+https://claude.ai/artifact/CC8Z3tLC5VB52sZpYZLD6b
+
+## Targets
+
+- 8–12 hours first playthrough, price $12–15.
+- 20–30k Steam wishlists at launch.
+- Everything visual and audio is AI-generated and disclosed (see `ART_PIPELINE.md`).
+- Signature mechanic: Ember Forms (see `GDD.md` §7).
+
+## Schedule (aggressive)
+
+| Phase | When | Done when |
+| --- | --- | --- |
+| 1. Foundation | Jan 2027 | Gamepad, timer and Ember Form tested in Unity; AI art pipeline proven on one room and one character; GDD world map approved |
+| 2. First hour at final quality | Feb–Mar 2027 | First two regions + one boss with final art, music and effects; Steam page live (capsule, screenshots, short trailer) |
+| 3. Demo and Next Fest | Apr–Jun 2027 | Free demo public by mid-April; registered for Next Fest (deadline Apr 25); Next Fest June 14–21 |
+| 4. Build the rest | Jul–Sep 2027 | All regions, bosses, abilities, music; speedrun mode |
+| 5. Polish and launch | Oct 2027 | Closed beta, bug fixing, first translation, launch, patches in the first two weeks |
+
+If the June Next Fest is missed, take the next one and launch in early 2028.
+
+## Task list — Phase 1 (do these in order)
+
+1. **Open the project in Unity, let it compile, fix any errors** from commit e7245c9
+   (Input/GameInput.cs, Input/GamepadSupport.cs, Input/RunTimerUI.cs, Player/EmberForm.cs).
+2. **Test with a gamepad**: A jump, X attack, B dash, Y ability, LB heal (hold), RB interact,
+   View inventory, Menu pause; menus navigable with stick + A, closed with B.
+3. **Test the run timer** (F7): stops in pause and during scene loads, survives save/load.
+4. **Test the Flare Dash**: F1 cheat menu → health below 33% → dash through an enemy.
+5. **Button prompts per device**: `UI/ControlsHint.cs` shows pad buttons when
+   `GameInput.UsingGamepad` is true.
+6. **Settings**: a toggle for the run timer, and a "speedrun mode" toggle that makes all
+   dialogue skippable.
+7. **Release safety**: the F1 cheat menu only in the Editor and development builds
+   (`#if UNITY_EDITOR || DEVELOPMENT_BUILD`).
+8. **Ember Forms, next pieces**: Kindled tier (33–66%) dash refills faster; Ember tier
+   (below 33%) attacks leave short-lived burning ground.
+9. **AI art test**: one room and the player character through `ART_PIPELINE.md`, rigged
+   with Unity 2D Animation, logged in `ASSET_LOG.md`.
+10. **World map**: turn GDD §6 into a graph of regions and ability gates for approval.
+
+After each task: a short "how to test in Unity" note, then commit.

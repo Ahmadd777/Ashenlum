@@ -2,8 +2,9 @@
 
 Ashenlum is a 2D metroidvania in the spirit of Hollow Knight, headed for a commercial Steam
 release. Ahmad develops it alone with Claude; Hamza built most of the first version (2026).
-Read `Docs/GDD.md` for what the game is and `Docs/ART_PIPELINE.md` for how art and audio
-are made (AI-generated, disclosed on Steam).
+Read `Docs/PLAN.md` first (schedule and the current task list), then `Docs/GDD.md` for what
+the game is and `Docs/ART_PIPELINE.md` for how art and audio are made (AI-generated,
+disclosed on Steam). When asked to "continue", take the next open task in `Docs/PLAN.md`.
 
 The hook every feature should serve: **the closer you are to death, the stronger you get**
 (the stability system). If a new idea does not touch that risk/power trade, question it.
