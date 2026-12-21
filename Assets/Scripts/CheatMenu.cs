@@ -90,7 +90,14 @@ public class CheatMenu : MonoBehaviour
 
     private void Awake()
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         baseFixedDelta = Time.fixedDeltaTime;
+#else
+        // Players never get cheats. The class stays in release builds so the Managers prefab
+        // and UIState still resolve; disabled here, OnEnable never runs, so nothing hooks in.
+        enabled = false;
+        Destroy(this);
+#endif
     }
 
     private void OnEnable()
