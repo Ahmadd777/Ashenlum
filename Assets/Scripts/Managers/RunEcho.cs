@@ -28,7 +28,7 @@ public class RunEcho : MonoBehaviour {
     // Share of the dropped lumens paid on top when you beat your echo.
     private const float BonusShare = 0.25f;
 
-    private static readonly Color GhostTint = new Color(0.6f, 0.85f, 1f, 0.45f);
+    private static readonly Color GhostTint = new Color(1f, 1f, 1f, 0.5f);
 
     public static RunEcho Instance { get; private set; }
 
@@ -93,7 +93,7 @@ public class RunEcho : MonoBehaviour {
 
         int bonus = Mathf.Max(1, Mathf.CeilToInt(droppedLumens * BonusShare));
         GameManager.Instance.AddLumens(bonus);
-        Toast.Show($"You beat your echo  +{bonus}", 3f, GhostTint * 1.6f);
+        Toast.Show($"You beat your echo  +{bonus}", 3f, Color.white);
     }
 
     private void Update() {
@@ -153,7 +153,7 @@ public class RunEcho : MonoBehaviour {
         Sample last = echo[echo.Count - 1];
         if (raceClock >= last.time) {
             // The echo got there first: say so once, then let it fade.
-            Toast.Show("Your echo reached your shade first", 2.5f, GhostTint * 1.6f);
+            Toast.Show("Your echo reached your shade first", 2.5f, Color.white);
             StopRace();
             return;
         }
