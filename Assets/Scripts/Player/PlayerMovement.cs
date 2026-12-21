@@ -127,6 +127,7 @@ public class PlayerMovement : MonoBehaviour {
         // Added here so the player prefab does not have to change; add it in the Inspector to tune it.
         if (!TryGetComponent(out ember)) ember = gameObject.AddComponent<EmberForm>();
         if (!TryGetComponent(out flow)) flow = gameObject.AddComponent<MovementFlow>();
+        if (!TryGetComponent(out RailRider _)) gameObject.AddComponent<RailRider>();
     }
     private void Start() {
         SetGravityScale(physicsData.gravityScale);
@@ -150,6 +151,14 @@ public class PlayerMovement : MonoBehaviour {
     private void Update() {
         TickTimers();
         ReadInput();
+
+        // On a Light Rail the RailRider moves the body; everything else waits.
+        if (IsRiding) {
+            SetGravityScale(0);
+            UpdateState();
+            return;
+        }
+
         CheckCollisions();
         HandleJump();
         HandleDash();
@@ -382,6 +391,8 @@ public class PlayerMovement : MonoBehaviour {
     }
 
     private void FixedUpdate() {
+        if (IsRiding) return;
+
         //Handle Run
         if ((!state.IsUsingAbility || state.CurrentState == PlayerStateType.Burst) && !state.IsDashing) {
             Run();
@@ -452,6 +463,39 @@ public class PlayerMovement : MonoBehaviour {
         // The dash coroutine dies with a disabled object, leaving IsBusy permanent.
         if (state != null) state.IsDashing = false;
         if (combat != null) combat.Pogoed -= OnPogo;
+        IsRiding = false;
+    }
+
+    // Light Rails (RailRider). The ride is a dash that does not end on its timer: IsDashing stays
+    // on so the Flare Dash keeps burning, the trail stays lit and attacks stay blocked.
+    public bool IsRiding { get; private set; }
+
+    public void BeginRide() {
+        if (dashRoutine != null) StopCoroutine(dashRoutine);
+        dashRoutine = null;
+        IsRiding = true;
+        state.IsDashing = true;
+        SetGravityScale(0);
+    }
+
+    // Leaving a rail hands back a dash charge and keeps the speed, like a dash jump.
+    // Jumping off resets the air jumps, so a rail can lead into a whole new chain.
+    public void EndRide(Vector2 velocity, bool jump) {
+        if (!IsRiding) return;
+        IsRiding = false;
+        state.IsDashing = false;
+        state.CurrentState = PlayerStateType.Jump;
+        dashEndedAt = -999f;
+        rb.linearVelocity = velocity;
+        dashJumpCarryTimer = dashJumpCarryTime;
+        if (dashesLeft < MaxDashes) dashesLeft++;
+        DashEnded?.Invoke();
+
+        if (jump) {
+            jumpNumber = 1;
+            SoundManager.Play(SoundId.Jump);
+            Jump();
+        }
     }
     #endregion
 
