@@ -8,7 +8,7 @@ using UnityEngine;
 //
 // Default pad layout (close to other metroidvanias, so players do not have to relearn):
 //   A jump, X attack, B dash, Y ability, LB heal (hold), RB interact,
-//   View inventory, Menu pause, left stick or D-pad move.
+//   View inventory (tap) or map (hold), Menu pause, left stick or D-pad move.
 public static class GameInput {
     public const KeyCode PadA    = KeyCode.JoystickButton0;
     public const KeyCode PadB    = KeyCode.JoystickButton1;
@@ -41,7 +41,31 @@ public static class GameInput {
         Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(PadMenu);
 
     public static bool InventoryPressed(KeyCode keyboardKey) =>
-        Input.GetKeyDown(keyboardKey) || Input.GetKeyDown(PadView);
+        Input.GetKeyDown(keyboardKey) || ViewTapped();
+
+    public static bool MapPressed => Input.GetKeyDown(KeyCode.M) || ViewHeld();
+
+    // One button, two screens: let go early for the inventory, keep holding for the map.
+    private const float HoldTime = 0.3f;
+    private static int viewFrame = -1;
+    private static float viewDownAt;
+    private static bool viewSpent = true, viewTap, viewHold;
+
+    private static bool ViewTapped() { ReadView(); return viewTap; }
+    private static bool ViewHeld()   { ReadView(); return viewHold; }
+
+    // Once a frame, however many panels ask. Unscaled, because an open panel stops time.
+    private static void ReadView() {
+        if (viewFrame == Time.frameCount) return;
+        viewFrame = Time.frameCount;
+        viewTap = viewHold = false;
+
+        if (Input.GetKeyDown(PadView)) { viewDownAt = Time.unscaledTime; viewSpent = false; }
+        if (viewSpent) return;
+        if (Input.GetKey(PadView)) viewHold = Time.unscaledTime - viewDownAt >= HoldTime;
+        else                       viewTap = true;
+        viewSpent = viewHold || viewTap;
+    }
 
     public static bool ConfirmPadPressed => Input.GetKeyDown(PadA);
 

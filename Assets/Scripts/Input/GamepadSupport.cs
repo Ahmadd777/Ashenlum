@@ -21,6 +21,7 @@ public class GamepadSupport : MonoBehaviour {
         DontDestroyOnLoad(go);
         go.AddComponent<GamepadSupport>();
         go.AddComponent<RunTimerUI>();
+        go.AddComponent<MapUI>();
     }
 
     private void Start() {

@@ -1,0 +1,286 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// The map screen: M, or View held down on a pad. It draws the true outline of every room the player
+// has been in, and where he stands. Built from code and spawned by GamepadSupport, so no scene has
+// to know about it.
+public class MapUI : MonoBehaviour {
+    public static bool IsOpen { get; private set; }
+
+    [SerializeField] private Vector2 space = new Vector2(1640f, 760f);
+    [SerializeField] private float maxTile = 9f;
+
+    [Header("Colours")]
+    [SerializeField] private Color visited = new Color(0.17f, 0.22f, 0.4f, 1f);
+    [SerializeField] private Color current = new Color(0.27f, 0.35f, 0.6f, 1f);
+    [SerializeField] private Color charted = new Color(0.12f, 0.14f, 0.22f, 0.75f);
+    [SerializeField] private Color outline = new Color(0.62f, 0.71f, 1f, 1f);
+    [SerializeField] private Color rest = new Color(0.55f, 0.9f, 1f);
+    [SerializeField] private Color door = new Color(1f, 1f, 1f, 0.9f);
+    [SerializeField] private Color shop = new Color(1f, 0.8f, 0.4f);
+    [SerializeField] private Color lamp = new Color(0.85f, 0.96f, 0.42f);
+    [SerializeField] private Color lampDead = new Color(0.45f, 0.5f, 0.6f);
+    [SerializeField] private Color shade = new Color(0.8f, 0.5f, 1f);
+
+    private MapData data;
+    private GameObject panel;
+    private RawImage picture;
+    private RectTransform marks, you;
+    private TextMeshProUGUI title, percent, pages;
+    private Texture2D texture;
+    private readonly Dictionary<string, Sprite> shapes = new();
+    private readonly List<MapData.Area> known = new();
+    private int page;
+    private float lastMove;
+
+    private static GameRunProfile Run => GameManager.Instance != null && GameManager.Instance.CurrentProfileId >= 0 ? GameManager.Instance.activeRun : null;
+
+    private void Awake() {
+        IsOpen = false;
+        data = Resources.Load<MapData>(MapData.ResourceName);
+    }
+
+    // Torn down while open must not leave the game frozen.
+    private void OnDisable() {
+        if (IsOpen) Close();
+    }
+
+    private void Update() {
+        if (GameInput.MapPressed) {
+            if (IsOpen) Close();
+            else Open();
+            return;
+        }
+        if (!IsOpen) return;
+        if (GameInput.CancelPressed) { Close(); return; }
+
+        float x = GameInput.Move().x;
+        if (x != 0f && lastMove == 0f && known.Count > 1) {
+            page = (page + (x > 0f ? 1 : known.Count - 1)) % known.Count;
+            Draw();
+        }
+        lastMove = x;
+
+        // Unscaled: time is stopped while the map is open.
+        if (you.gameObject.activeSelf) you.localScale = Vector3.one * (1f + 0.25f * Mathf.Sin(Time.unscaledTime * 6f));
+    }
+
+    public void Open() {
+        if (IsOpen || UIState.Busy || Run == null || data == null) return;
+        if (panel == null) Build();
+
+        string here = SceneManager.GetActiveScene().name;
+        known.Clear();
+        foreach (MapData.Area a in data.areas)
+            if (a.scene == here || Explored(a) > 0 || Run.ownedAreaMaps.Contains(a.scene)) known.Add(a);
+        if (known.Count == 0) return;
+        page = Mathf.Max(0, known.FindIndex(a => a.scene == here));
+
+        IsOpen = true;
+        lastMove = GameInput.Move().x;
+        panel.SetActive(true);
+        Draw();
+        SoundManager.Play(SoundId.UIClick);
+        TimeManager.Freeze(this);
+    }
+
+    public void Close() {
+        if (!IsOpen) return;
+        IsOpen = false;
+        if (panel != null) panel.SetActive(false);
+        SoundManager.Play(SoundId.UIBack);
+        TimeManager.Release(this);
+    }
+
+    private static int Explored(MapData.Area a) {
+        int n = 0;
+        foreach (MapData.Room r in a.rooms) if (Run.visitedRooms.Contains(r.id)) n++;
+        return n;
+    }
+
+    // DRAWING
+
+    private void Draw() {
+        MapData.Area area = known[page];
+        bool charts = Run.ownedAreaMaps.Contains(area.scene);
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        bool here = player != null && SceneManager.GetActiveScene().name == area.scene;
+        int inside = here ? RoomNear(area, player.transform.position) : -1;
+
+        var seen = new bool[area.rooms.Count];
+        for (int i = 0; i < seen.Length; i++) seen[i] = i == inside || Run.visitedRooms.Contains(area.rooms[i].id);
+
+        Paint(area, seen, charts, inside);
+
+        float tile = Mathf.Min(maxTile, space.x / area.bounds.width, space.y / area.bounds.height);
+        var size = new Vector2(area.bounds.width, area.bounds.height) * tile;
+        picture.rectTransform.sizeDelta = size;
+        marks.sizeDelta = size;
+
+        for (int i = marks.childCount - 1; i >= 0; i--) if (marks.GetChild(i) != you) Destroy(marks.GetChild(i).gameObject);
+        foreach (MapData.Mark m in area.marks) {
+            int room = RoomNear(area, m.at);
+            if (room < 0 || !seen[room] && !charts) continue;
+            switch (m.kind) {
+                case MapData.MarkKind.Rest: Icon("diamond", rest, 26f, area, m.at, tile); break;
+                case MapData.MarkKind.Door: Icon("ring", door, 20f, area, m.at, tile); break;
+                case MapData.MarkKind.Shop: Icon("square", shop, 20f, area, m.at, tile); break;
+                case MapData.MarkKind.Lamp: Icon("dot", HungryLamp.IsLit(m.id) ? lamp : lampDead, 18f, area, m.at, tile); break;
+            }
+        }
+        if (Run.HasShade && Run.dropScene == area.scene) Icon("dot", shade, 22f, area, Run.dropPosition, tile);
+
+        you.gameObject.SetActive(here);
+        if (here) { Place(you, area, player.transform.position, tile); you.SetAsLastSibling(); }
+
+        int found = 0;
+        foreach (bool s in seen) if (s) found++;
+        title.text = area.title;
+        percent.text = $"{Mathf.RoundToInt(100f * found / Mathf.Max(1, seen.Length))}% explored";
+        pages.text = known.Count > 1 ? $"<   {page + 1} / {known.Count}   >" : "";
+    }
+
+    private void Paint(MapData.Area area, bool[] seen, bool charts, int inside) {
+        int w = area.bounds.width, h = area.bounds.height;
+        // Three pixels a tile: enough for a clean outline without a huge texture.
+        const int S = 3;
+        if (texture != null) Destroy(texture);
+        texture = new Texture2D(w * S, h * S, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+        var px = new Color32[w * S * h * S];
+
+        int Cell(int x, int y) {
+            if (x < 0 || y < 0 || x >= w || y >= h) return -1;
+            int r = area.cells[y * w + x] - 1;
+            return r >= 0 && (seen[r] || charts) ? r : -1;
+        }
+
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                int r = Cell(x, y);
+                if (r < 0) continue;
+                Color fill = r == inside ? current : seen[r] ? visited : charted;
+                Color edge = seen[r] ? outline : new Color(outline.r, outline.g, outline.b, 0.35f);
+                bool left = Cell(x - 1, y) < 0, right = Cell(x + 1, y) < 0, down = Cell(x, y - 1) < 0, up = Cell(x, y + 1) < 0;
+                for (int j = 0; j < S; j++)
+                    for (int i = 0; i < S; i++) {
+                        bool line = left && i == 0 || right && i == S - 1 || down && j == 0 || up && j == S - 1;
+                        px[(y * S + j) * w * S + x * S + i] = line ? edge : fill;
+                    }
+            }
+
+        texture.SetPixels32(px);
+        texture.Apply();
+        picture.texture = texture;
+    }
+
+    // Standing in a doorway or inside a ledge is still standing in the nearest room.
+    private static int RoomNear(MapData.Area area, Vector2 p) {
+        int exact = area.RoomAt(p);
+        if (exact >= 0) return exact;
+        int best = -1;
+        float nearest = 8f;
+        for (int i = 0; i < area.rooms.Count; i++) {
+            Rect r = area.rooms[i].area;
+            var on = new Vector2(Mathf.Clamp(p.x, r.xMin, r.xMax), Mathf.Clamp(p.y, r.yMin, r.yMax));
+            float d = Vector2.Distance(on, p);
+            if (d < nearest) { nearest = d; best = i; }
+        }
+        return best;
+    }
+
+    private void Icon(string shape, Color color, float size, MapData.Area area, Vector2 at, float tile) =>
+        Place(Shape(marks, shape, color, size), area, at, tile);
+
+    private static void Place(RectTransform t, MapData.Area area, Vector2 at, float tile) {
+        t.anchorMin = t.anchorMax = Vector2.zero;
+        t.anchoredPosition = (at - area.bounds.min) * tile;
+    }
+
+    // BUILDING
+
+    private void Build() {
+        var canvasGo = new GameObject("MapCanvas");
+        canvasGo.transform.SetParent(transform, false);
+        var canvas = canvasGo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 900;
+        var scaler = canvasGo.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        panel = Rect(canvasGo.transform, "Panel", Vector2.zero, Vector2.zero).gameObject;
+        var full = (RectTransform)panel.transform;
+        full.anchorMin = Vector2.zero;
+        full.anchorMax = Vector2.one;
+        var back = panel.AddComponent<Image>();
+        back.color = new Color(0.02f, 0.025f, 0.05f, 0.97f);
+
+        picture = Rect(full, "Picture", new Vector2(0f, -10f), space).gameObject.AddComponent<RawImage>();
+        picture.raycastTarget = false;
+        marks = Rect(full, "Marks", new Vector2(0f, -10f), space);
+        you = Shape(marks, "dot", new Color(1f, 0.95f, 1f), 20f);
+        Shape(you, "ring", new Color(0.85f, 0.6f, 1f), 36f);
+
+        title = Label(full, new Vector2(0f, 470f), 54f, TextAlignmentOptions.Center, 1200f);
+        percent = Label(full, new Vector2(0f, 422f), 26f, TextAlignmentOptions.Center, 600f);
+        percent.color = new Color(1f, 1f, 1f, 0.6f);
+        pages = Label(full, new Vector2(700f, 470f), 30f, TextAlignmentOptions.Right, 400f);
+
+        // What each sign means, in the order a lost player looks for them.
+        float x = -640f;
+        foreach ((string shape, Color color, string text) in new[] { ("dot", new Color(1f, 0.95f, 1f), "You"), ("diamond", rest, "Rest"), ("ring", door, "Way out"), ("square", shop, "Shop"), ("dot", lamp, "Lamp"), ("dot", shade, "Lost lumens") }) {
+            Shape(full, shape, color, 22f).anchoredPosition = new Vector2(x, -480f);
+            TextMeshProUGUI l = Label(full, new Vector2(x + 128f, -480f), 26f, TextAlignmentOptions.Left, 210f);
+            l.text = text;
+            x += 240f;
+        }
+        panel.SetActive(false);
+    }
+
+    private static RectTransform Rect(Transform parent, string name, Vector2 at, Vector2 size) {
+        var go = new GameObject(name, typeof(RectTransform));
+        var t = (RectTransform)go.transform;
+        t.SetParent(parent, false);
+        t.anchoredPosition = at;
+        t.sizeDelta = size;
+        return t;
+    }
+
+    private TextMeshProUGUI Label(Transform parent, Vector2 at, float size, TextAlignmentOptions align, float width) {
+        var l = Rect(parent, "Label", at, new Vector2(width, size * 1.6f)).gameObject.AddComponent<TextMeshProUGUI>();
+        if (data.font != null) l.font = data.font;
+        l.fontSize = size;
+        l.alignment = align;
+        l.raycastTarget = false;
+        l.enableWordWrapping = false;
+        return l;
+    }
+
+    private RectTransform Shape(Transform parent, string shape, Color color, float size) {
+        RectTransform t = Rect(parent, shape, Vector2.zero, new Vector2(size, size));
+        var img = t.gameObject.AddComponent<Image>();
+        img.sprite = ShapeSprite(shape);
+        img.color = color;
+        img.raycastTarget = false;
+        return t;
+    }
+
+    private Sprite ShapeSprite(string shape) {
+        if (shapes.TryGetValue(shape, out Sprite s) && s != null) return s;
+        const int N = 48;
+        var tex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++) {
+                float u = Mathf.Abs((x + 0.5f) / N * 2f - 1f), v = Mathf.Abs((y + 0.5f) / N * 2f - 1f);
+                float round = Mathf.Sqrt(u * u + v * v);
+                float outside = shape == "diamond" ? u + v - 0.95f : shape == "square" ? Mathf.Max(u, v) - 0.8f : shape == "ring" ? Mathf.Abs(round - 0.78f) - 0.16f : round - 0.92f;
+                tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(-outside * N * 0.5f)));
+            }
+        tex.Apply();
+        return shapes[shape] = Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f));
+    }
+}

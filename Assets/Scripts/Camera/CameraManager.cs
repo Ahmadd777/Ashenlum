@@ -114,6 +114,7 @@ public class CameraManager : MonoBehaviour {
     public void SetRoom(CameraRoomBounds room) {
         if (currentRoom == room) return;
         currentRoom = room;
+        if (GameManager.Instance != null) GameManager.Instance.VisitRoom(room.transform);
         forcingYOffset = true;
     }
 

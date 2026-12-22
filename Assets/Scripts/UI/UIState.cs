@@ -2,6 +2,7 @@
 public static class UIState {
     public static bool PanelOpen =>
         InventoryUI.IsOpen ||
+        MapUI.IsOpen ||
         RestPointUI.IsOpen ||
         ShopUI.IsOpen ||
         ConfirmModal.IsOpen ||

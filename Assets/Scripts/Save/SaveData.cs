@@ -77,6 +77,11 @@ public class RunSave {
     public List<string> brokenWalls     = new();
     public List<string> permanentRemoved = new();
 
+    // Empty in older saves, so their map fills in as they walk.
+    [Header("Map")]
+    public List<string> visitedRooms  = new();
+    public List<string> ownedAreaMaps = new();
+
     [Header("Shade")]
     public int     droppedLumens;
     public string  dropScene;

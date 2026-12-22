@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// The shape of every area, baked from the scenes by Ashenlum > Bake the map. The map screen draws
+// from this and the save, so it can show an area without loading it.
+public class MapData : ScriptableObject {
+    public const string ResourceName = "MapData";
+
+    public enum MarkKind { Rest, Door, Shop, Lamp }
+
+    [Serializable]
+    public class Room {
+        public string id;
+        public Rect area;
+    }
+
+    [Serializable]
+    public class Mark {
+        public MarkKind kind;
+        public Vector2 at;
+        // What the save calls it: lamps change once they are lit.
+        public string id;
+    }
+
+    [Serializable]
+    public class Area {
+        public string scene;
+        public string title;
+        public RectInt bounds;
+        // One byte per tile, row by row from the bottom: 0 is rock, anything else is the room's number plus one.
+        public byte[] cells;
+        public List<Room> rooms = new();
+        public List<Mark> marks = new();
+
+        public int RoomAt(Vector2 p) {
+            int x = Mathf.FloorToInt(p.x) - bounds.x, y = Mathf.FloorToInt(p.y) - bounds.y;
+            if (x < 0 || y < 0 || x >= bounds.width || y >= bounds.height) return -1;
+            return cells[y * bounds.width + x] - 1;
+        }
+    }
+
+    public TMPro.TMP_FontAsset font;
+    public List<Area> areas = new();
+
+    // Rooms are told apart by where they stand as well as by name, because most are still called "RoomBounds (n)".
+    public static string RoomId(string scene, Transform room) =>
+        $"{scene}/{room.name}@{Mathf.RoundToInt(room.position.x)},{Mathf.RoundToInt(room.position.y)}";
+
+    public Area Find(string scene) => areas.Find(a => a.scene == scene);
+}

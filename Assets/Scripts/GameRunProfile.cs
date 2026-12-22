@@ -202,6 +202,8 @@ public class GameRunProfile {
         save.defeatedBosses.AddRange(defeatedBosses);
         save.brokenWalls.AddRange(brokenWalls);
         save.permanentRemoved.AddRange(permanentRemoved);
+        save.visitedRooms.AddRange(visitedRooms);
+        save.ownedAreaMaps.AddRange(ownedAreaMaps);
 
         foreach (Talisman t in ownedTalismans)
             if (t != null) save.ownedTalismans.Add(t.Id);
@@ -255,6 +257,8 @@ public class GameRunProfile {
         brokenWalls       = new HashSet<string>(save.brokenWalls);
         permanentRemoved  = new HashSet<string>(save.permanentRemoved);
         temporaryRemoved  = new HashSet<string>();
+        visitedRooms      = new HashSet<string>(save.visitedRooms);
+        ownedAreaMaps     = new HashSet<string>(save.ownedAreaMaps);
 
         ownedTalismans = new List<Talisman>();
         equippedTalismans = new Talisman[TalismanSlots];
@@ -295,4 +299,9 @@ public class GameRunProfile {
     public HashSet<string> brokenWalls = new();
     public HashSet<string> temporaryRemoved = new();
     public HashSet<string> permanentRemoved = new();
+
+    [Header("Map")]
+    public HashSet<string> visitedRooms = new();
+    // Scene names of the areas whose chart was bought.
+    public HashSet<string> ownedAreaMaps = new();
 }

@@ -379,6 +379,11 @@ public class GameManager : MonoBehaviour {
         MarkDirty();
     }
 
+    // Called by the camera as it changes rooms: a room the camera has framed is a room on the map.
+    public void VisitRoom(Transform room) {
+        if (CurrentProfileId >= 0 && activeRun.visitedRooms.Add(MapData.RoomId(room.gameObject.scene.name, room))) MarkDirty();
+    }
+
     public bool HasSeenEvent(string eventId) {
         return !string.IsNullOrEmpty(eventId) && activeRun.seenEvents.Contains(eventId);
     }
