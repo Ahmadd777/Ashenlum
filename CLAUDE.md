@@ -20,11 +20,21 @@ The hook every feature should serve: **the closer you are to death, the stronger
 
 - One task per session. When a task is done and committed, tick it in `Docs/PLAN.md` and
   tell Ahmad to run `/clear`; the plan file remembers where we are.
-- Read only the files the task touches. Search with grep for a class before opening files.
+- Find code through the `code-map` skill (`grep` `Docs/CODEMAP.md`), then open only the files
+  the task touches.
 - Never read `.unity`, `.prefab`, `.asset` or `.meta` files whole; grep them for what you need.
 - From the Unity console take errors and warnings only, not the full log.
 - Short replies: what changed, how to test. No long recaps.
-- Do not start sub-agents or the `arena` skill unless Ahmad asks.
+- Do not start the `arena` skill unless Ahmad asks.
+
+## Which model does what (Ahmad asked for this)
+
+- **Sonnet** does the work. `opusplan` (set in `.claude/settings.json`) plans with **Opus** in
+  plan mode, so use plan mode for a new feature or region.
+- **`opus-advisor`** sub-agent: review the diff after a finished feature, or when stuck after two
+  fixes. One call, not for small changes.
+- **`haiku-helper`** sub-agent: only bulk mechanical work. Do a small job yourself; starting a
+  sub-agent costs more than doing it.
 
 # Compact instructions
 
