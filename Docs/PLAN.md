@@ -46,6 +46,18 @@ If the June Next Fest is missed, take the next one and launch in early 2028.
    with Unity 2D Animation, logged in `ASSET_LOG.md`.
 10. **World map**: turn GDD §6 into a graph of regions and ability gates for approval.
 
+## Task list — the world (Ahmad's priority, alongside Phase 1)
+
+Design: `Docs/REGIONS.md`. Order and details: `Docs/START_HERE.md` "Do now".
+
+- [ ] W1. Witch's Mire: room list → design review → greybox scene → connected → Ahmad approves
+- [ ] W2. Map screen (task 11 below)
+- [ ] W3. Cinder Works greybox
+- [ ] W4. Shattered Spires greybox
+- [ ] W5. Dim Archive greybox (darkness drain)
+- [ ] W6. Mirror Lake greybox
+- [ ] W7. Throne ascent + Ember Seal door
+
 ## Task list — Phase 1b: content systems (after Phase 1)
 
 Design: `Docs/DESIGN_COMBAT_ECONOMY.md`. Use the project skills in `.claude/skills/`.
