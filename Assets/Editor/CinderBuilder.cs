@@ -90,7 +90,7 @@ public static class CinderBuilder {
         tile = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Sprites/Tilemap/Square.asset");
         map.transform.position = Vector3.zero;
         map.ClearAllTiles();
-        Fill(-50, -50, 250, 70);
+        Fill(-50, -50, 315, 78);
 
         // 1 The Cold Gate, 2 the Slag Walk with the way up from the tunnels in its floor, 3 the First Vent.
         Carve(-24, 0, -13, 4); Carve(-12, 0, 30, 7); Carve(6, 8, 20, 9);
@@ -113,6 +113,10 @@ public static class CinderBuilder {
         // 7 Bellows Bridge, 8 Last Rest.
         Carve(151, 30, 195, 43); Carve(163, 26, 169, 29); Carve(179, 26, 184, 29);
         Carve(196, 30, 216, 37);
+
+        // The Warden's Forge, and behind it a shaft only his gift can climb.
+        Carve(217, 30, 223, 34); Carve(224, 30, 265, 45); Carve(236, 46, 254, 48);
+        Carve(266, 30, 272, 34); Carve(273, 30, 277, 58); Carve(278, 53, 296, 58);
 
         // 9 The Ember Vault, 10 the Slag Vault under the cracked floor.
         Carve(58, 30, 89, 35);
@@ -211,6 +215,9 @@ public static class CinderBuilder {
         TerrainDresser.Cave(air, new Rect(132, 12, 69, 9), new Color(0.55f, 0.31f, 0.23f), 8, 0, false);
         TerrainDresser.Cave(air, new Rect(151, 26, 45, 18), new Color(0.38f, 0.23f, 0.25f), 9, 2, true);
         TerrainDresser.Cave(air, new Rect(196, 30, 21, 8), new Color(0.43f, 0.31f, 0.35f), 10, 1, false);
+        TerrainDresser.Cave(air, new Rect(217, 30, 49, 19), new Color(0.44f, 0.24f, 0.2f), 13, 3, false);
+        TerrainDresser.Cave(air, new Rect(266, 30, 12, 29), new Color(0.36f, 0.3f, 0.36f), 14, 1, false);
+        TerrainDresser.Cave(air, new Rect(278, 53, 19, 6), new Color(0.33f, 0.31f, 0.4f), 15, 1, false);
         TerrainDresser.Cave(air, new Rect(58, 30, 32, 6), new Color(0.65f, 0.33f, 0.20f), 11, 0, false);
         TerrainDresser.Cave(air, new Rect(106, -26, 14, 13), new Color(0.59f, 0.27f, 0.25f), 12, 0, false);
     }
@@ -228,14 +235,14 @@ public static class CinderBuilder {
         foreach (float[] p in new[] { new[] { 28f, 0f, 8f }, new[] { 66f, 0f, 13f }, new[] { 73f, 0f, 27f }, new[] { 30f, -20f, -4f }, new[] { 85f, -14f, -6f }, new[] { 148f, -14f, 6f }, new[] { 93f, 18f, 41f }, new[] { 136f, 30f, 46f }, new[] { 193f, -14f, 21f }, new[] { 153f, 30f, 44f }, new[] { 212f, 30f, 38f }, new[] { 163f, -14f, 8f } })
             Pole("pipe", p[0], p[1], p[2], -9).color = new Color(0.8f, 0.76f, 0.84f);
 
-        foreach (Vector4 g in new[] { new Vector4(56f, 9f, 1.2f, 20f), new Vector4(62.5f, 11.8f, 0.7f, -34f), new Vector4(77f, 20f, 1.3f, 15f), new Vector4(100f, 31f, 1.9f, 9f), new Vector4(109f, 36f, 1.1f, -16f), new Vector4(66f, -8f, 1f, 22f), new Vector4(26f, -11f, 1.4f, -14f), new Vector4(176f, 0f, 1.7f, 11f), new Vector4(186f, 4f, 0.9f, -21f), new Vector4(174f, 38f, 1.5f, 13f), new Vector4(142f, 36f, 1.2f, -18f) }) {
+        foreach (Vector4 g in new[] { new Vector4(56f, 9f, 1.2f, 20f), new Vector4(62.5f, 11.8f, 0.7f, -34f), new Vector4(77f, 20f, 1.3f, 15f), new Vector4(100f, 31f, 1.9f, 9f), new Vector4(109f, 36f, 1.1f, -16f), new Vector4(66f, -8f, 1f, 22f), new Vector4(26f, -11f, 1.4f, -14f), new Vector4(176f, 0f, 1.7f, 11f), new Vector4(186f, 4f, 0.9f, -21f), new Vector4(174f, 38f, 1.5f, 13f), new Vector4(142f, 36f, 1.2f, -18f), new Vector4(236f, 39f, 1.6f, 12f), new Vector4(254f, 40f, 1.9f, -9f) }) {
             SpriteRenderer sr = Prop("gear", g.x, g.y, -11, g.z);
             sr.color = new Color(1.25f, 1.1f, 1.15f);
             // Turns once the furnace does: a machine nobody started should stand still.
             MireAssets.Set(sr.gameObject.AddComponent<FurnaceGear>(), "igniters", g.x < 92f ? g.y < 0f ? West : First : West + " " + East, "speed", g.w);
         }
 
-        foreach (Vector2 l in new[] { new Vector2(4, 0), new Vector2(24, 0), new Vector2(49.5f, 0), new Vector2(91.5f, 18), new Vector2(100.5f, 18), new Vector2(87, -14), new Vector2(60, -14), new Vector2(104, -14), new Vector2(156, -14), new Vector2(191.5f, -14), new Vector2(146, 30), new Vector2(161, 30), new Vector2(187, 30), new Vector2(199, 30), new Vector2(210, 30), new Vector2(155, 12) }) Lamp(l.x, l.y);
+        foreach (Vector2 l in new[] { new Vector2(4, 0), new Vector2(24, 0), new Vector2(49.5f, 0), new Vector2(91.5f, 18), new Vector2(100.5f, 18), new Vector2(87, -14), new Vector2(60, -14), new Vector2(104, -14), new Vector2(156, -14), new Vector2(191.5f, -14), new Vector2(146, 30), new Vector2(161, 30), new Vector2(187, 30), new Vector2(199, 30), new Vector2(210, 30), new Vector2(155, 12), new Vector2(221, 30), new Vector2(270, 30), new Vector2(280, 53), new Vector2(290, 53) }) Lamp(l.x, l.y);
         foreach (Vector3 h in new[] { new Vector3(12, 10, 2.5f), new Vector3(36, 13, 4), new Vector3(68, 13, 3), new Vector3(46, -6, 1.5f), new Vector3(80, -6, 1.5f), new Vector3(112, 46, 9), new Vector3(126, 46, 14), new Vector3(168, 8, 5), new Vector3(181, 8, 3), new Vector3(166, 44, 6), new Vector3(182, 44, 8), new Vector3(202, 38, 2) }) Hook(h.x, h.y, h.z);
         foreach (Vector3 h in new[] { new Vector3(14, 0, 0), new Vector3(38.5f, 0, 1), new Vector3(75.5f, 0, 0), new Vector3(69, -14, 1), new Vector3(43, -14, 0), new Vector3(27, -20, 1), new Vector3(134, -14, 1), new Vector3(144, -14, 0), new Vector3(158, -14, 0), new Vector3(157, 30, 1), new Vector3(191, 30, 0), new Vector3(117, -26, 1), new Vector3(60, 30, 0) })
             Prop(h.z > 0f ? "heap_b" : "heap_a", h.x, h.y - 0.05f, -2, 0.9f);
@@ -243,6 +250,11 @@ public static class CinderBuilder {
         Prop("warden", 214.2f, 30f, -2, 1f);
 
         foreach (Rect m in new[] { new Rect(-12, 0, 43, 8), new Rect(31, 0, 40, 13), new Rect(71, 0, 16, 26), new Rect(90, -14, 61, 54), new Rect(40, -14, 50, 8), new Rect(18, -20, 22, 15), new Rect(151, -14, 50, 21), new Rect(151, 26, 45, 17), new Rect(58, 30, 31, 6) }) Sparks(m);
+
+        // The forge itself: tools on chains, machines in the wall, and nothing on the floor he fights on.
+        foreach (Vector3 h in new[] { new Vector3(229, 46, 5), new Vector3(239, 49, 6), new Vector3(251, 49, 7), new Vector3(261, 46, 4) }) Hook(h.x, h.y, h.z);
+        foreach (float x in new[] { 226.5f, 263.5f }) Pole("pipe", x, 30f, 46f, -9).color = new Color(0.8f, 0.76f, 0.84f);
+        Sparks(new Rect(224, 30, 42, 16));
 
         // The way back runs off into the dark instead of ending at a wall.
         for (int i = 0; i < 6; i++)
@@ -346,6 +358,55 @@ public static class CinderBuilder {
         Money("cinder_money_1", 74f, 0f); Money("cinder_money_2", 24f, -20f); Money("cinder_money_3", 157f, 12f); Money("cinder_money_4", 106.8f, -26f); Money("cinder_money_5", 117.5f, -26f); Money("cinder_money_6", 188f, 12f);
         Prize("cinder_vault_strength", 61.5f, 30f, "strength", "Assets/Data/Strengths/StrengthUpgrade.asset");
         Cracked("cinder_floor_vault", 112, 116, -14);
+        Money("cinder_money_7", 282f, 53f);
+        Door("DoorToAshfall", new Vector2(286f, 54.25f), "Cinder_2", "Start", "Start_2", new Vector2(9f, 1.5f), new Vector2(2f, 7f));
+        Boss();
+    }
+
+    private static void Boss() {
+        const float left = 224f, right = 266f, floor = 30f, wide = right - left;
+        var arena = new GameObject("[Cinder] Forge");
+        Transform l = Child(arena.transform, "Left edge"), r = Child(arena.transform, "Right edge");
+        l.position = new Vector3(left, floor, 0f);
+        r.position = new Vector3(right, floor, 0f);
+
+        Transform ground = Child(arena.transform, "Forge floor");
+        ground.position = new Vector3((left + right) * 0.5f, floor, 0f);
+        SpriteRenderer belt = Picture(ground, art["belt_0"], new Vector2(0f, 0.04f), 4, new Color(0.8f, 0.76f, 0.8f), 1f);
+        belt.drawMode = SpriteDrawMode.Tiled;
+        belt.size = new Vector2(wide, belt.sprite.bounds.size.y);
+        const int n = 10;
+        var plates = new Object[n];
+        var lights = new Object[n];
+        for (int i = 0; i < n; i++) {
+            SpriteRenderer p = Picture(ground, art["hot_on"], new Vector2((i + 0.5f - n * 0.5f) * wide / n, 0.05f), 5, Color.white, 1f);
+            p.drawMode = SpriteDrawMode.Tiled;
+            p.size = new Vector2(wide / n, p.sprite.bounds.size.y);
+            p.sharedMaterial = MireAssets.Unlit;
+            plates[i] = p;
+            lights[i] = Light(p.transform, new Vector2(0f, 0.6f), 4.5f, 0f);
+        }
+        MireAssets.Set(ground.gameObject.AddComponent<WardenFloor>(), "width", wide, "playerLayers", PlayerMask, "belt", belt,
+            "frames", new Object[] { art["belt_0"], art["belt_1"], art["belt_2"], art["belt_3"] }, "plates", plates, "lights", lights);
+
+        GameObject boss = Prefab("Assets/prefabs/Cinder/Forge Warden.prefab", "Forge Warden");
+        boss.transform.position = new Vector3(250f, floor, 0f);
+        MireAssets.Set(boss.GetComponent<ForgeWarden>(), "leftEdge", l, "rightEdge", r, "ground", ground.GetComponent<WardenFloor>());
+
+        var gates = new Object[2];
+        for (int i = 0; i < 2; i++) {
+            var g = new GameObject(i == 0 ? "Gate in" : "Gate out") { layer = LayerMask.NameToLayer("Ground") };
+            g.transform.SetParent(arena.transform, false);
+            g.transform.position = new Vector3(i == 0 ? left - 1f : right + 1f, floor, 0f);
+            MireAssets.Renderer(g, art["gate"], 7, null);
+            MireAssets.Box(g, new Vector2(0f, 2.6f), new Vector2(1.7f, 5.2f), false);
+            gates[i] = g;
+        }
+        var start = arena.AddComponent<BoxCollider2D>();
+        start.isTrigger = true;
+        start.size = new Vector2(2f, 16f);
+        start.offset = new Vector2(left + 5f, floor + 8f);
+        MireAssets.Set(arena.AddComponent<ForgeEncounter>(), "boss", boss.GetComponent<ForgeWarden>(), "gates", gates);
     }
 
     private static void Hot(int a, int b, int top, float offset, bool always) {
@@ -479,7 +540,7 @@ public static class CinderBuilder {
         var list = new (string name, Rect area)[] {
             ("Cold Gate", new Rect(-24, 0, 55, 10)), ("Slag Walk", new Rect(31, -4, 40, 20)), ("First Vent", new Rect(71, 0, 19, 27)), ("The Boiler", new Rect(90, -14, 61, 60)),
             ("Igniter Room", new Rect(18, -20, 22, 15.4f)), ("Grub Tunnels", new Rect(40, -14, 50, 9.4f)), ("Bat Flue", new Rect(151, -18, 50, 26)), ("Hot Flue", new Rect(151, 8.6f, 50, 12.4f)),
-            ("Bellows Bridge", new Rect(151, 26, 45, 18)), ("Last Rest", new Rect(196, 30, 21, 8)), ("Ember Vault", new Rect(58, 30, 32, 6)), ("Slag Vault", new Rect(106, -26, 14, 11.4f)) };
+            ("Bellows Bridge", new Rect(151, 26, 45, 18)), ("Last Rest", new Rect(196, 30, 21, 8)), ("The Forge", new Rect(217, 30, 49, 19)), ("The Climb", new Rect(266, 30, 12, 29)), ("Ashfall Lift", new Rect(278, 53, 19, 6)), ("Ember Vault", new Rect(58, 30, 32, 6)), ("Slag Vault", new Rect(106, -26, 14, 11.4f)) };
         for (int i = 0; i < list.Length; i++) {
             Transform t = i == 0 ? first : Object.Instantiate(first.gameObject, rooms).transform;
             t.name = list[i].name;
@@ -491,7 +552,7 @@ public static class CinderBuilder {
             b.size = new Vector2(r.width - 1.1f, r.height);
             MireAssets.Set(t.GetComponent<CameraRoomBounds>(), "trackedYOffset", 3f, "lockX", false, "lockY", false);
         }
-        GameObject.Find("Camera/Camera Bounds").GetComponent<PolygonCollider2D>().SetPath(0, new[] { new Vector2(-40, -42), new Vector2(240, -42), new Vector2(240, 62), new Vector2(-40, 62) });
+        GameObject.Find("Camera/Camera Bounds").GetComponent<PolygonCollider2D>().SetPath(0, new[] { new Vector2(-40, -42), new Vector2(305, -42), new Vector2(305, 70), new Vector2(-40, 70) });
         foreach (string n in new[] { "VCam_Gameplay", "Camera" }) {
             Transform c = GameObject.Find("Camera/" + n).transform;
             c.position = new Vector3(-3f, 4f, c.position.z);

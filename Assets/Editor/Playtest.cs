@@ -414,6 +414,71 @@ public static class Playtest {
         return hp.intValue;
     }
 
+    // The Forge Warden. "stand" takes everything, "fight" jumps, strikes and shoots the open door.
+    // Starts him at a share of his health, so a late phase can be seen without the early ones.
+    // Logs what every move cost, and takes a picture of each move: Temp/shots/w_<Move>.png.
+    public static void Warden(string mode, float seconds, float health = 1f) {
+        System.IO.Directory.CreateDirectory("Temp/shots");
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        var hp = body.GetComponent<PlayerHealth>();
+        var user = body.GetComponentInChildren<PlayerActiveAbility>();
+        var move = body.GetComponent<PlayerMovement>();
+        var bolt = AssetDatabase.LoadAssetAtPath<ProjectileAbility>("Assets/Data/Abilities/ProjectileAbility.asset");
+        var boss = Object.FindFirstObjectByType<ForgeWarden>();
+        var his = boss.GetComponentInChildren<MireMotherHealth>();
+        while (his.Normalized > health) { his.TakeBurn(5, body.position); }
+        hp.Heal(100);
+        body.position = new Vector2(230f, 31.3f);
+        body.linearVelocity = Vector2.zero;
+        var cost = new Dictionary<string, int>();
+        var seen = new Dictionary<string, int>();
+        string doing = "";
+        int last = hp.CurrentHP, lost = 0, bolts = 0, staggers = 0;
+        float began = Time.time, since = 0f, jumpUntil = 0f, swing = 0f, shot = 0f;
+        bool done = false, pictured = true;
+        PlayerInput.Autoplay = () => {
+            var s = new PlayerInput.Scripted();
+            if (done) return s;
+            string now = boss != null ? boss.Doing : "Dead";
+            if (now != doing) {
+                doing = now; since = Time.time; pictured = now == "";
+                if (now != "") seen[now] = seen.TryGetValue(now, out int c) ? c + 1 : 1;
+                if (now == "Staggered") staggers++;
+            }
+            if (!pictured && Time.time > since + (doing == "Staggered" ? 0.8f : 1.25f)) { pictured = true; ScreenCapture.CaptureScreenshot($"Temp/shots/w_{doing}.png"); }
+            if (hp.CurrentHP < last) { lost += last - hp.CurrentHP; string k = doing == "" ? "between" : doing; cost[k] = (cost.TryGetValue(k, out int c) ? c : 0) + last - hp.CurrentHP; }
+            if (hp.CurrentHP < 40) hp.Heal(60);
+            last = hp.CurrentHP;
+            if (boss == null || his.IsDead || Time.time > began + seconds) {
+                done = true;
+                string log = "";
+                foreach (var k in seen) log += $"{k.Key} x{k.Value} cost {(cost.TryGetValue(k.Key, out int c) ? c : 0)} | ";
+                Debug.Log($"[WALK] warden {mode}: {Time.time - began:0.0}s, he has {his.CurrentHP}, player lost {lost}, between {(cost.TryGetValue("between", out int b) ? b : 0)}, bolts {bolts}, staggers {staggers}, x {body.position.x:0.0} | {log}");
+                return s;
+            }
+            if (mode == "stand") return s;
+
+            float x = body.position.x, gap = boss.transform.position.x - x, dir = Mathf.Sign(gap), far = Mathf.Abs(gap);
+            bool ground = move.LastOnGroundTime > 0.05f;
+            float want = far > 3.4f ? dir : 0f;
+            if (doing == "Slam" && far < 6f && Time.time < since + 1f) want = -dir;
+            if (doing == "Leap") want = -dir;
+            if (x < 226f) want = 1f;
+            if (x > 264f) want = -1f;
+            foreach (WardenShock w in Object.FindObjectsByType<WardenShock>(FindObjectsSortMode.None))
+                if (Mathf.Abs(w.transform.position.x - x) < 4.5f && ground) jumpUntil = Time.time + 0.4f;
+            if (boss.DoorOpen && Time.time > shot + 1.6f && Time.time > since + 0.4f) {
+                want = dir;
+                if (user.AimDirection.x * dir > 0f) { bolt.Fire(user); bolts++; shot = Time.time; }
+            }
+            if (far < 5f && want == 0f && user.AimDirection.x * dir < 0f) want = dir;
+            s.move = new Vector2(want, 0f);
+            s.jump = Time.time < jumpUntil;
+            if (far < 4.6f && Time.time > swing) { s.attack = true; swing = Time.time + 0.32f; }
+            return s;
+        };
+    }
+
     public static void Forget(params string[] events) {
         foreach (string e in events) {
             GameManager.Instance.activeRun.seenEvents.Remove(e);

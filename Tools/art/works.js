@@ -62,6 +62,11 @@ add('vent', 230, 48, vent, .5, 1 - 10 / 48); add('hot_off', 256, 52, (w, h) => h
 add('slag', 512, 128, (w, h) => slag(w, h, 6), .5, 1 - 14 / 128); add('plate', 330, 56, plate, .5, 1 - 8 / 56); for (const [n, d] of [['furnace', furnace], ['fire', fire]]) add(n, 1020, 1080, (w, h) => K.group(d(900, h), 'translate(60,0)'));
 add('puff', 128, 128, () => '<radialGradient id="pf"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><circle cx="64" cy="64" r="64" fill="url(#pf)"/>', .5, .5);
 add('warden', 300, 460, warden); add('heap_a', 240, 90, (w, h) => heap(w, h, 3)); add('heap_b', 330, 130, (w, h) => heap(w, h, 8)); add('anvil', 170, 100, anvil); add('hook', 90, 150, hook, .5, 1);
+// The Forge Warden's room: a floor that rolls (four pictures make it move), and what he sends along it.
+for (let i = 0; i < 4; i++) add('belt_' + i, 256, 52, (w, h) => { let t = K.path(`M-4 5H${w + 4}V${h - 6}H-4Z`, S.mid, 4, S.ink); for (let x = -64; x < w + 64; x += 64) t += K.path(`M${x + i * 16} 7h14l12 ${h / 2 - 7}l-12 ${h / 2 - 7}h-14l12 -${h / 2 - 7}Z`, S.edge, 2.4, S.ink); return t + K.path(`M-4 7H${w + 4}`, 'none', 4, S.rim); }, .5, 1 - 5 / 52);
+add('shock', 150, 130, (w, h) => K.glow(w * .5, h * .7, 70, S.hot, .8) + flame(w * .32, h, 54, 66, S.fire) + flame(w * .58, h, 66, 104, S.fire) + flame(w * .6, h, 42, 72, S.hot) + flame(w * .36, h, 28, 38, S.hot) + flame(w * .6, h, 20, 36, S.hotter));
+add('ember', 90, 90, (w, h) => K.glow(w / 2, h / 2, 44, S.hot, .9) + K.path('M27 47L38 28L58 27L67 45L56 64L36 62Z', S.rust, 3, S.ink) + K.path('M36 46L43 36L55 37L59 46L51 55L41 54Z', S.hot, 0, 'none'), .5, .5);
+add('gate', 120, 336, (w, h) => { let t = ''; for (const x of [22, 60, 98]) t += K.path(`M${x - 8} 4h16V${h - 26}l-8 24l-8 -24Z`, S.soft, 4, S.ink) + K.path(`M${x - 3} 8V${h - 30}`, 'none', 4, S.edge); for (const y of [44, 150, 256]) t += K.path(`M4 ${y}H${w - 4}v20H4Z`, S.mid, 4, S.ink) + rivets([[22, y + 10], [60, y + 10], [98, y + 10]]); return t; });
 for (const [i, n] of [[1, 11], [2, 8], [3, 6]]) far.push({ name: 'stacks_' + i, w: 2000, h: 700, draw: (w, h) => stacks(w, h, i * 7, n), px: .5, py: .5 });
 
 function pack(list, W, name, bg) {

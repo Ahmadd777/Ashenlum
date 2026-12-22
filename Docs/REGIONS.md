@@ -78,11 +78,11 @@ The player can do regions 4–7 partly out of order once they have the right abi
 - **Enemies:** Furnace Grub (tank, slow, armoured front), Spark Bat (flyer, swarm of 3),
   Bellows Golem (blocker that pushes you back with air). **Built 2026-12-23** (`Assets/prefabs/Cinder`), tested
   one by one; try them in play mode from the menu Ashenlum > Cinder Works. The scene is built too
-  (`CinderBuilder`, plan in `Docs/regions/CinderWorks.md`); the boss and the shortcut are not.
+  (`CinderBuilder`, plan in `Docs/regions/CinderWorks.md`), boss included.
 - **Boss:** Forge Warden — hammer slams, a conveyor-belt arena, phase 3 heats the floor
   in a pattern. Drops **Wall Jump** + Ember Seal 2.
 - **Light Bolt use:** far switches start the vents.
-- **Shortcut:** elevator down to Ashfall.
+- **Shortcut:** behind the boss a shaft that needs Wall Jump, then a door to Ashfall's lower hall (one way for now).
 
 ### 5. Shattered Spires — new scene `Spires`
 - **Light:** pale cyan. **Hazard:** wind gusts that push sideways (visible ash streams);

@@ -21,6 +21,7 @@ public static class CinderAssets {
         Grub(ArtSheetImporter.Import(Art + "FurnaceGrub.png", "Tools/art/FurnaceGrub.json", 88f), flash);
         Bat(ArtSheetImporter.Import(Art + "SparkBat.png", "Tools/art/SparkBat.json", 130f), flash);
         Golem(ArtSheetImporter.Import(Art + "BellowsGolem.png", "Tools/art/BellowsGolem.json", 118f), flash);
+        Warden(ArtSheetImporter.Import(Art + "ForgeWarden.png", "Tools/art/ForgeWarden.json", 84f), flash);
         AssetDatabase.SaveAssets();
         Debug.Log("[CinderAssets] done");
     }
@@ -115,6 +116,60 @@ public static class CinderAssets {
         M.Set(go.AddComponent<BellowsGolemAI>(), "clips", clips, "sprite", sr, "body", rb, "hammer", hammer, "belly", belly, "wind", Wind(go.transform), "groundLayers", GroundMask);
         Save(go);
     }
+
+    // The boss. His shock and his coals are drawn on the scenery sheet, so that is imported first.
+    private static void Warden(Dictionary<string, Sprite> art, Material flash) {
+        Dictionary<string, Sprite> works = ArtSheetImporter.Import(Art + "WorksScenery.png", "Tools/art/WorksScenery.json", 64f, 1.5f);
+
+        var shock = new GameObject("Warden Shock");
+        M.Renderer(shock, works["shock"], 6, M.Unlit);
+        Glow(shock.transform, "Light", new Vector2(0f, 0.7f), 4.5f, 1.2f);
+        M.Set(shock.AddComponent<WardenShock>(), "playerLayers", 1 << 7);
+        Save(shock);
+
+        var ember = new GameObject("Warden Ember");
+        SpriteRenderer Part(string name, Sprite s, int order) {
+            var p = new GameObject(name);
+            p.transform.SetParent(ember.transform, false);
+            return M.Renderer(p, s, order, M.Unlit);
+        }
+        SpriteRenderer coal = Part("Coal", works["ember"], 7), fire = Part("Fire", works["shock"], 6), mark = Part("Mark", M.Square, 5);
+        mark.transform.localScale = new Vector3(1.3f, 0.16f, 1f);
+        mark.color = new Color(Ember.r, Ember.g, Ember.b, 0f);
+        Glow(ember.transform, "Light", new Vector2(0f, 0.4f), 3.5f, 0.9f);
+        M.Set(ember.AddComponent<WardenEmber>(), "coal", coal, "fire", fire, "mark", mark, "playerLayers", 1 << 7);
+        Save(ember);
+
+        var go = new GameObject("Forge Warden") { layer = EnemyLayer };
+        var visual = new GameObject("Visual") { layer = EnemyLayer };
+        visual.transform.SetParent(go.transform, false);
+        SpriteRenderer sr = M.Renderer(visual, art["idle_0"], 1, flash);
+        SpriteClips clips = M.Clips(visual, sr, art, "idle", new Dictionary<string, (float, bool)> {
+            ["idle"] = (0.2f, true), ["walk"] = (0.17f, true), ["raise"] = (0.2f, false), ["slam"] = (0.05f, false), ["stuck"] = (0.3f, true), ["stoke"] = (0.25f, false), ["blast"] = (0.25f, false),
+            ["crouch"] = (0.2f, false), ["air"] = (0.2f, false), ["land"] = (0.15f, false), ["roar"] = (0.2f, false), ["stagger"] = (0.2f, false), ["dead"] = (0.5f, false) });
+
+        var hurt = new GameObject("Hurtbox") { layer = EnemyLayer };
+        hurt.transform.SetParent(go.transform, false);
+        BoxCollider2D hurtbox = M.Box(hurt, new Vector2(0.1f, 2.9f), new Vector2(3.6f, 5.8f), true);
+        var health = hurt.AddComponent<MireMotherHealth>();
+        M.Set(health, "sprite", sr, "maxHp", 230);
+
+        EnemyHitbox contact = M.Hitbox(go.transform, "Contact", EnemyLayer, new Vector2(0f, 2.4f), new Vector2(2.6f, 4.6f), 15);
+        EnemyHitbox hammer = M.Hitbox(visual.transform, "Hammer", EnemyAttackLayer, new Vector2(3.6f, 1.6f), new Vector2(3.4f, 3.2f), 24);
+        EnemyHitbox landing = M.Hitbox(go.transform, "Landing", EnemyAttackLayer, new Vector2(0f, 1.6f), new Vector2(4.6f, 3.2f), 24);
+        var m = new GameObject("Marker");
+        m.transform.SetParent(go.transform, false);
+        m.transform.localScale = new Vector3(4.6f, 0.2f, 1f);
+        SpriteRenderer marker = M.Renderer(m, M.Square, 11, M.Unlit);
+
+        Light2D forge = Glow(go.transform, "Forge", new Vector2(0.4f, 2.7f), 8f, 0.9f);
+        LumenDropper lumens = M.Dropper(go.transform, 55, 65);
+        M.Set(go.AddComponent<ForgeWarden>(), "clips", clips, "visual", visual.transform, "sprite", sr, "health", health, "hurtbox", hurtbox, "contact", contact, "hammer", hammer, "landing", landing,
+            "marker", marker, "forge", forge, "lumens", lumens, "shockPrefab", Load<WardenShock>("Warden Shock"), "emberPrefab", Load<WardenEmber>("Warden Ember"));
+        Save(go);
+    }
+
+    private static T Load<T>(string name) where T : Component => AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + name + ".prefab").GetComponent<T>();
 
     // Streaks of ash and a few live embers. The player has to see exactly how far the air reaches.
     private static ParticleSystem Wind(Transform parent) {

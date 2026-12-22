@@ -127,3 +127,6 @@ session, in one line, with the reason. Remove what turns out to be wrong.
 - Steam: many big thin puffs. Few small ones look like bubbles.
 - Crystal boxes are solid: they stop a walk test, and must not stand where the player lands.
 - Walk test: `x,floor,38` jumps when passing x=38; `x,floor,over,80` waits in a vent at 80 until high enough.
+- A boss made of parts (`ForgeWarden.cs`, `WardenFloor.cs`): give the region's verb a place in the fight (light into the open door),
+  and its hazard the same rule as outside (hot plates spare the dying). `MireMotherHealth` serves any boss.
+- The prize is needed in the very next room, and that room leads home.

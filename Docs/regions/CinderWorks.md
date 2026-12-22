@@ -33,4 +33,19 @@
 | 9 | Ember Vault | 60..89, 30..35 | Secret: 23 units of floor that never cools. Strength |
 | 10 | Slag Vault | 106..118, -26..-17 | Secret: Light Dive. Money |
 
-Nothing here needs more than Dash and Light Bolt. Still to come: the Forge Warden, and the way down to Ashfall.
+Nothing here needs more than Dash and Light Bolt. 
+
+## The Forge Warden (`ForgeWarden.cs`, room x 217 to 266)
+
+A shoebill smith with his forge in his breast. 230 health, three phases (68%, 34%).
+
+| Move | Phase | Answer |
+| --- | --- | --- |
+| Slam | 1 | jump the fire that runs along the floor, strike while the hammer is stuck |
+| Stoke | 1 | a Light Bolt into the open door: the forge backfires, he staggers 2.8 s and takes half more |
+| Belt | 2 | the floor rolls and turns round between blows |
+| Leap | 2 | the mark follows until he leaves the floor, then it is a promise |
+| Heat | 3 | every other plate glows, then the others. Below a third of health they do nothing |
+
+Test: `Playtest.Warden("stand" or "fight", seconds, share of health)`. A clumsy script beats him in 61 s and loses 380 health.
+He gives Wall Jump, and the shaft behind him needs it at once. The door on top leads to Ashfall.
