@@ -8,6 +8,14 @@ public class Weapon : ShopGood {
 
     public int price = 300;
 
+    // Drawn pointing right, with the grip as the pivot. Angles are for facing right: 0 is ahead, 90 is up.
+    [Header("In his hand")]
+    public Sprite held;
+    public float idleAngle = 197f;
+    public float runAngle = 172f;
+    public bool thrusts = false;
+    public Color light = new Color(0.77f, 0.42f, 1f);
+
     [Header("Shape (1 = the blade)")]
     public float reach = 1f;
     public float width = 1f;
@@ -23,6 +31,15 @@ public class Weapon : ShopGood {
     public float lungeWindow = 0f;
     public float lungeDamage = 2f;
     public float lungeSpeed = 18f;
+
+    // Patience instead of speed: hold the blade still this long and the next blow is the real one.
+    [Header("Draw cut: the first blow after standing by")]
+    public float drawDelay = 0f;
+    public float drawDamage = 2.5f;
+    public float drawReach = 1.35f;
+    public float drawStep = 14f;
+    // In ember only: the same cut lands again a moment later, for this share of it.
+    public float drawEcho = 0f;
 
     [Header("Ember lance: below a third of health, light leaves the tip")]
     public float lanceLength = 0f;

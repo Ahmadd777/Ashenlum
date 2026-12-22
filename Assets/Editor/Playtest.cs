@@ -104,6 +104,59 @@ public static class Playtest {
         EditorApplication.update += Tick;
     }
 
+    // Close pictures of each weapon carried, at full swing and near death: Temp/shots/arm_<id>_<n>.png.
+    public static void Arms(string weapons, float x, float floor) {
+        GameRunProfile run = GameManager.Instance.activeRun;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var health = player.GetComponent<PlayerHealth>();
+        string[] ids = weapons.Split(' ');
+        var eye = new GameObject("Close camera").AddComponent<Camera>();
+        foreach (Camera c in Camera.allCameras) if (c != eye) { eye.CopyFrom(c); break; }
+        eye.orthographic = true;
+        eye.orthographicSize = 4.5f;
+        eye.targetTexture = new RenderTexture(640, 400, 24);
+        eye.enabled = false;
+        System.IO.Directory.CreateDirectory("Temp/shots");
+        Time.captureFramerate = 60;
+        int i = -1, frame = 0;
+        void Shot(int n) {
+            eye.transform.position = new Vector3(body.position.x, body.position.y + 0.4f, -10f);
+            eye.Render();
+            RenderTexture.active = eye.targetTexture;
+            var tex = new Texture2D(640, 400);
+            tex.ReadPixels(new Rect(0, 0, 640, 400), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            System.IO.File.WriteAllBytes($"Temp/shots/arm_{ids[i]}_{n}.png", tex.EncodeToPNG());
+            Object.Destroy(tex);
+        }
+        int last = -1;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = frame > 80 && frame < 100 ? Vector2.right : frame > 125 ? Vector2.up : Vector2.zero, attack = frame == 60 || frame == 130 };
+        void Tick() {
+            if (!EditorApplication.isPlaying || body == null) { Time.captureFramerate = 0; EditorApplication.update -= Tick; return; }
+            if (Time.frameCount == last) return;
+            last = Time.frameCount;
+            if (i >= 0) {
+                frame++;
+                if (frame == 55) Shot(0);
+                if (frame == 64) Shot(1);
+                if (frame == 98) Shot(2);
+                if (frame == 110) health.Drain(Mathf.Max(0, health.CurrentHP - health.MaxHP / 5));
+                if (frame == 134) Shot(3);
+                if (frame < 150) return;
+            }
+            if (++i >= ids.Length) { EditorApplication.update -= Tick; PlayerInput.Autoplay = null; Time.captureFramerate = 0; run.equippedWeapon = null; Object.Destroy(eye.gameObject); Debug.Log("[ARMS] done"); return; }
+            health.Heal(9999);
+            run.equippedWeapon = ids[i] == Weapon.BladeId ? null : GameManager.Instance.Assets.FindGood<Weapon>(ids[i]);
+            body.position = new Vector2(x, floor + 1.19f);
+            body.linearVelocity = Vector2.zero;
+            player.GetComponent<PlayerState>().IsFacingRight = true;
+            frame = 0;
+        }
+        EditorApplication.update += Tick;
+    }
+
     // One swing of the held weapon from a standstill, then one straight after a dash, both to the right.
     // "[LUNGE] lumen-spear still=9 dashed=18". Spar must have run first: it leaves its targets standing.
     public static void Lunge(string weapon, float x, float floor) {

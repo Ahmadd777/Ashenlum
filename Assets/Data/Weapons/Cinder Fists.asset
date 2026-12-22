@@ -17,6 +17,11 @@ MonoBehaviour:
   description: Fast and close. Every fourth hit is triple.
   icon: {fileID: -231141291, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
   price: 350
+  held: {fileID: 1542796607, guid: b1e2a90e7ec6a3545b6a4dcce5e857cd, type: 3}
+  idleAngle: -28
+  runAngle: 10
+  thrusts: 1
+  light: {r: 1, g: 0.6, b: 0.36, a: 1}
   reach: 0.6
   width: 0.9
   damage: 0.45
@@ -26,6 +31,11 @@ MonoBehaviour:
   lungeWindow: 0
   lungeDamage: 2
   lungeSpeed: 18
+  drawDelay: 0
+  drawDamage: 2.5
+  drawReach: 1.35
+  drawStep: 14
+  drawEcho: 0
   lanceLength: 0
   lanceDamage: 0.5
   chain: 4

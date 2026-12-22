@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour {
     //Components
     public Rigidbody2D rb { get; private set; }
     private SpriteRenderer Sprite;
+    public SpriteRenderer Body => Sprite;
 
     //States
     [SerializeField] private PlayerState state;

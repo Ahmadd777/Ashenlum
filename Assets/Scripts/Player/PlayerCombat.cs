@@ -141,6 +141,12 @@ public class PlayerCombat : MonoBehaviour {
         }
     }
 
+    private WeaponView view;
+    private bool drawing;
+
+    // The katana's blow is ready. WeaponView shows it, so the player never has to count.
+    public bool DrawReady => Held != null && Held.drawDelay > 0f && Time.time >= lastAttackTime + Held.drawDelay * (Stability == StabilityState.Low ? 0.6f : 1f);
+
     private float dashEndedAt = -10f;
     private float lastHitAt = -10f;
     private int chainCount;
@@ -187,6 +193,9 @@ public class PlayerCombat : MonoBehaviour {
         input = GetComponent<PlayerInput>();
     }
 
+    // Start, not Awake: PlayerMovement finds the picture in its own Awake.
+    private void Start() => view = WeaponView.Attach(movement.Body, this, state);
+
     private enum AttackType {
         Side,
         Up,
@@ -197,6 +206,7 @@ public class PlayerCombat : MonoBehaviour {
         float cooldown = CooldownNow;
 
         if (input.AttackPressed && Time.time >= lastAttackTime + cooldown && !state.IsBusy) {
+            drawing = DrawReady;
             lastAttackTime = Time.time;
             StartCoroutine(DoAttack());
         }
@@ -236,10 +246,12 @@ public class PlayerCombat : MonoBehaviour {
 
         Weapon weapon = Held;
         bool lunging = weapon != null && attackType == AttackType.Side && Time.time < dashEndedAt + weapon.lungeWindow;
-        float weight = SpeedToSpare * (weapon == null ? 1f : weapon.damage * (lunging ? weapon.lungeDamage : 1f));
+        float weight = SpeedToSpare * (weapon == null ? 1f : weapon.damage * (lunging ? weapon.lungeDamage : 1f) * (drawing ? weapon.drawDamage : 1f));
         // Half rounds up: the engine's own rounding sends 2.5 to 2.
         damage = Mathf.Max(1, Mathf.FloorToInt(damage * weight + 0.5f));
         if (lunging) rb.linearVelocity = new Vector2(attackDir * weapon.lungeSpeed, rb.linearVelocity.y);
+
+        if (drawing && attackType == AttackType.Side) rb.linearVelocity = new Vector2(attackDir * weapon.drawStep, rb.linearVelocity.y);
 
         // Per swing, so healing, resting and loading all resolve with no wiring.
         ApplyAttackSize(SizeFor(Stability));
@@ -250,10 +262,12 @@ public class PlayerCombat : MonoBehaviour {
         SoundManager.Play(SoundId.Attack);
 
         SpawnSlash(attackType);
+        view.Swing(attackType == AttackType.Up ? 90f : attackType == AttackType.Down ? -90f : 0f, drawing);
         activeCollider.enabled = true;
 
         ProcessAttackHit(activeCollider, attackType);
         if (weapon != null && weapon.lanceLength > 0f && Stability == StabilityState.Low) ThrowLance(weapon, activeCollider, attackType);
+        if (drawing && weapon.drawEcho > 0f && Stability == StabilityState.Low) StartCoroutine(Echo(activeCollider.bounds, damage * weapon.drawEcho));
         Swung?.Invoke(activeCollider.bounds.center);
 
         yield return new WaitForSeconds(active);
@@ -273,7 +287,7 @@ public class PlayerCombat : MonoBehaviour {
 
         // Position scales too, so the arrangement grows outward instead of in place.
         // The offsets already point the right way, so one multiply covers all four.
-        float reach = Held != null ? Held.reach : 1f, width = Held != null ? Held.width : 1f;
+        float reach = Reach, width = Held != null ? Held.width : 1f;
         for (int i = 0; i < attackScalers.Length; i++) {
             if (attackScalers[i] == null) continue;
 
@@ -389,6 +403,20 @@ public class PlayerCombat : MonoBehaviour {
 
 
     // WEAPON HABITS
+
+    private float Reach => Held == null ? 1f : Held.reach * (drawing ? Held.drawReach : 1f);
+
+    // The cut that already happened, happening. Its line hangs in the air first.
+    private IEnumerator Echo(Bounds area, float dmg) {
+        Vector2 half = new Vector2(area.extents.x, area.extents.y * 0.25f);
+        LightFlash.Streak((Vector2)area.center - half, (Vector2)area.center + half, 0.12f, lowSlashTint);
+        yield return new WaitForSeconds(0.28f);
+        LightFlash.Streak((Vector2)area.center - half, (Vector2)area.center + half, 0.7f, lowSlashTint);
+        foreach (Collider2D c in Physics2D.OverlapBoxAll(area.center, area.size, 0f, filter.layerMask)) {
+            if (c.transform.root == transform) continue;
+            c.GetComponentInParent<IDamageable>()?.TakeDamage(Mathf.Max(1, Mathf.RoundToInt(dmg)), transform.position);
+        }
+    }
 
     // True on the hit that completes the chain. Too slow, and it starts over.
     private bool CountChain() {
@@ -555,7 +583,7 @@ public class PlayerCombat : MonoBehaviour {
         GameObject slash = Instantiate(slashPrefab, transform);
 
         // The slash points along its own x whichever way it is turned.
-        float reach = Held != null ? Held.reach : 1f, width = Held != null ? Held.width : 1f;
+        float reach = Reach, width = Held != null ? Held.width : 1f;
         slash.transform.localPosition = point.localPosition * reach;
         slash.transform.localRotation = rot;
 

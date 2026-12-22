@@ -17,6 +17,11 @@ MonoBehaviour:
   description: The blade you woke with. It grows as you fade.
   icon: {fileID: 1215737238, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
   price: 300
+  held: {fileID: 1715906534, guid: b1e2a90e7ec6a3545b6a4dcce5e857cd, type: 3}
+  idleAngle: 197
+  runAngle: 172
+  thrusts: 0
+  light: {r: 0.77, g: 0.42, b: 1, a: 1}
   reach: 1
   width: 1
   damage: 1
@@ -26,6 +31,11 @@ MonoBehaviour:
   lungeWindow: 0
   lungeDamage: 2
   lungeSpeed: 18
+  drawDelay: 0
+  drawDamage: 2.5
+  drawReach: 1.35
+  drawStep: 14
+  drawEcho: 0
   lanceLength: 0
   lanceDamage: 0.5
   chain: 0

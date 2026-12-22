@@ -17,6 +17,11 @@ MonoBehaviour:
   description: 'Long and slow. Strike after a dash: double.'
   icon: {fileID: -842527218, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
   price: 500
+  held: {fileID: -1309781017, guid: b1e2a90e7ec6a3545b6a4dcce5e857cd, type: 3}
+  idleAngle: 74
+  runAngle: 24
+  thrusts: 1
+  light: {r: 0.62, g: 0.8, b: 1, a: 1}
   reach: 1.6
   width: 0.55
   damage: 1.5
@@ -26,6 +31,11 @@ MonoBehaviour:
   lungeWindow: 0.3
   lungeDamage: 2
   lungeSpeed: 18
+  drawDelay: 0
+  drawDamage: 2.5
+  drawReach: 1.35
+  drawStep: 14
+  drawEcho: 0
   lanceLength: 6
   lanceDamage: 0.5
   chain: 0

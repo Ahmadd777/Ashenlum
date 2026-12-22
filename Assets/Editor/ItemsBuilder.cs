@@ -8,13 +8,14 @@ using UnityEngine;
 public static class ItemsBuilder {
     private const string Sheet = "Assets/Sprites/Icons/Items.png";
     private const string Db = "Assets/Data/Game Asset Database.asset";
-    private static Dictionary<string, Sprite> art;
+    private static Dictionary<string, Sprite> art, hands;
     private static readonly List<Object> made = new();
 
     [MenuItem("Ashenlum/Items/Build items")]
     public static void Build() {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         art = ArtSheetImporter.Import(Sheet, "Tools/art/Items.json", 100f);
+        hands = ArtSheetImporter.Import("Assets/Sprites/Player/Weapons.png", "Tools/art/Weapons.json", 128f);
         made.Clear();
 
         Chart("Start", "Chart of Ashfall", 60);
@@ -32,12 +33,19 @@ public static class ItemsBuilder {
         MireAssets.Set(fists, "price", 350, "reach", 0.6f, "width", 0.9f, "damage", 0.45f, "rate", 2f, "recoil", 0.15f, "chain", 4, "chainDamage", 3f, "emberBlast", 2.6f);
         var spear = Good<Weapon>("Weapons/Lumen Spear", "lumen-spear", "Lumen Spear", "Long and slow. Strike after a dash: double.", "spear");
         MireAssets.Set(spear, "price", 500, "reach", 1.6f, "width", 0.55f, "damage", 1.5f, "rate", 0.6f, "recoil", 0.6f, "lungeWindow", 0.3f, "lanceLength", 6f);
+        var katana = Good<Weapon>("Weapons/Moonless Katana", "moonless-katana", "Moonless Katana", "Wait, then draw: the first cut is the deadly one.", "katana");
+        MireAssets.Set(katana, "price", 650, "reach", 1.15f, "width", 0.8f, "damage", 0.8f, "rate", 1.15f, "recoil", 0.5f, "drawDelay", 0.9f, "drawEcho", 0.6f);
+        katana.slashTint = new Color(0.8f, 0.86f, 1f);
         fists.slashTint = new Color(1f, 0.82f, 0.7f);
         spear.slashTint = new Color(0.75f, 0.88f, 1f);
         var shelf = new List<Object>(made);
 
         // Not for sale: the blade is his already, and Kindling is behind the hut's door.
-        Good<Weapon>("Weapons/Ember Blade", Weapon.BladeId, "Ember Blade", "The blade you woke with. It grows as you fade.", "blade");
+        var blade = Good<Weapon>("Weapons/Ember Blade", Weapon.BladeId, "Ember Blade", "The blade you woke with. It grows as you fade.", "blade");
+        Hand(blade, "blade", 197f, 172f, false, new Color(0.77f, 0.42f, 1f));
+        Hand(katana, "katana", 203f, 168f, false, new Color(0.45f, 0.6f, 1f));
+        Hand(spear, "spear", 74f, 24f, true, new Color(0.62f, 0.8f, 1f));
+        Hand(fists, "fists", -28f, 10f, true, new Color(1f, 0.6f, 0.36f));
         Charm("Kindling", "kindling", "Near death, every kill gives back a little life.", "kindling", TalismanType.Kindling, 5f, 0);
 
         Dive();
@@ -64,6 +72,15 @@ public static class ItemsBuilder {
         EditorUtility.SetDirty(good);
         made.Add(good);
         return good;
+    }
+
+    private static void Hand(Weapon w, string sprite, float idle, float run, bool thrusts, Color light) {
+        w.held = hands[sprite];
+        w.idleAngle = idle;
+        w.runAngle = run;
+        w.thrusts = thrusts;
+        w.light = light;
+        EditorUtility.SetDirty(w);
     }
 
     private static void Chart(string scene, string title, int price) {
