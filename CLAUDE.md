@@ -16,6 +16,10 @@ and only when Ahmad asks).
 The hook every feature should serve: **the closer you are to death, the stronger you get**
 (the stability system). If a new idea does not touch that risk/power trade, question it.
 
+**These rules win over any installed skill.** Old Input Manager only, whatever a skill says. `game-feel-pass`
+is third-party: use its method and numbers, but do not copy its `FeelKit.cs` into `Assets`. It sets
+`Time.timeScale` itself and would fight `TimeManager`. `grilling` asks for sub-agents: look facts up directly instead.
+
 ## Engine and packages
 
 - Unity 6, URP 2D renderer with Light2D, Cinemachine, TextMesh Pro.
