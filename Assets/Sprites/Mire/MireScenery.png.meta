@@ -256,8 +256,8 @@ TextureImporter:
       name: fore_tree
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1368
+        x: 1026
+        y: 2292
         width: 1050
         height: 1290
       alignment: 9
@@ -278,8 +278,8 @@ TextureImporter:
       name: tree_a
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 1518
+        x: 2082
+        y: 2442
         width: 930
         height: 1140
       alignment: 9
@@ -300,8 +300,8 @@ TextureImporter:
       name: hut
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 1578
+        x: 3018
+        y: 2502
         width: 930
         height: 1080
       alignment: 9
@@ -322,8 +322,8 @@ TextureImporter:
       name: tree_b
       rect:
         serializedVersion: 2
-        x: 2928
-        y: 1728
+        x: 678
+        y: 1146
         width: 780
         height: 930
       alignment: 9
@@ -344,8 +344,8 @@ TextureImporter:
       name: fore_reeds
       rect:
         serializedVersion: 2
-        x: 0
-        y: 582
+        x: 1464
+        y: 1296
         width: 840
         height: 780
       alignment: 9
@@ -366,8 +366,8 @@ TextureImporter:
       name: gate
       rect:
         serializedVersion: 2
-        x: 846
-        y: 732
+        x: 3378
+        y: 1446
         width: 225
         height: 630
       alignment: 9
@@ -388,8 +388,8 @@ TextureImporter:
       name: door
       rect:
         serializedVersion: 2
-        x: 1077
-        y: 777
+        x: 3609
+        y: 1491
         width: 165
         height: 585
       alignment: 9
@@ -410,8 +410,8 @@ TextureImporter:
       name: hang_c
       rect:
         serializedVersion: 2
-        x: 1248
-        y: 852
+        x: 0
+        y: 585
         width: 720
         height: 510
       alignment: 9
@@ -432,8 +432,8 @@ TextureImporter:
       name: reeds_b
       rect:
         serializedVersion: 2
-        x: 1974
-        y: 867
+        x: 726
+        y: 600
         width: 420
         height: 495
       alignment: 9
@@ -454,8 +454,8 @@ TextureImporter:
       name: spear
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 912
+        x: 1152
+        y: 645
         width: 180
         height: 450
       alignment: 9
@@ -476,8 +476,8 @@ TextureImporter:
       name: hang_a
       rect:
         serializedVersion: 2
-        x: 2586
-        y: 972
+        x: 1689
+        y: 705
         width: 495
         height: 390
       alignment: 9
@@ -498,9 +498,9 @@ TextureImporter:
       name: lamp
       rect:
         serializedVersion: 2
-        x: 3087
-        y: 987
-        width: 225
+        x: 2292
+        y: 720
+        width: 345
         height: 375
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -520,8 +520,8 @@ TextureImporter:
       name: reeds_a
       rect:
         serializedVersion: 2
-        x: 3318
-        y: 1002
+        x: 2643
+        y: 735
         width: 285
         height: 360
       alignment: 9
@@ -542,8 +542,8 @@ TextureImporter:
       name: platform_5
       rect:
         serializedVersion: 2
-        x: 3609
-        y: 1017
+        x: 2934
+        y: 750
         width: 504
         height: 345
       alignment: 9
@@ -564,8 +564,8 @@ TextureImporter:
       name: platform_6
       rect:
         serializedVersion: 2
-        x: 0
-        y: 231
+        x: 3444
+        y: 750
         width: 600
         height: 345
       alignment: 9
@@ -586,8 +586,8 @@ TextureImporter:
       name: platform_7
       rect:
         serializedVersion: 2
-        x: 606
-        y: 231
+        x: 0
+        y: 234
         width: 696
         height: 345
       alignment: 9
@@ -608,8 +608,8 @@ TextureImporter:
       name: platform_8
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 231
+        x: 702
+        y: 234
         width: 792
         height: 345
       alignment: 9
@@ -630,8 +630,8 @@ TextureImporter:
       name: platform_10
       rect:
         serializedVersion: 2
-        x: 2106
-        y: 231
+        x: 1500
+        y: 234
         width: 984
         height: 345
       alignment: 9
@@ -652,8 +652,8 @@ TextureImporter:
       name: nest
       rect:
         serializedVersion: 2
-        x: 3096
-        y: 321
+        x: 2691
+        y: 324
         width: 930
         height: 255
       alignment: 9
@@ -674,8 +674,8 @@ TextureImporter:
       name: hang_b
       rect:
         serializedVersion: 2
-        x: 4032
-        y: 321
+        x: 3627
+        y: 324
         width: 315
         height: 255
       alignment: 9
@@ -696,8 +696,8 @@ TextureImporter:
       name: reeds_c
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 3948
+        y: 354
         width: 195
         height: 225
       alignment: 9
@@ -718,8 +718,8 @@ TextureImporter:
       name: wisp_0
       rect:
         serializedVersion: 2
-        x: 201
-        y: 0
+        x: 4149
+        y: 354
         width: 225
         height: 225
       alignment: 9
@@ -740,8 +740,8 @@ TextureImporter:
       name: wisp_1
       rect:
         serializedVersion: 2
-        x: 432
-        y: 0
+        x: 0
+        y: 3
         width: 225
         height: 225
       alignment: 9
@@ -762,8 +762,8 @@ TextureImporter:
       name: bog
       rect:
         serializedVersion: 2
-        x: 663
-        y: 33
+        x: 462
+        y: 36
         width: 768
         height: 192
       alignment: 9
@@ -784,8 +784,8 @@ TextureImporter:
       name: bubbles_0
       rect:
         serializedVersion: 2
-        x: 1437
-        y: 90
+        x: 2448
+        y: 93
         width: 255
         height: 135
       alignment: 9
@@ -806,8 +806,8 @@ TextureImporter:
       name: bubbles_1
       rect:
         serializedVersion: 2
-        x: 1698
-        y: 90
+        x: 2709
+        y: 93
         width: 255
         height: 135
       alignment: 9
@@ -828,8 +828,8 @@ TextureImporter:
       name: quill
       rect:
         serializedVersion: 2
-        x: 1959
-        y: 159
+        x: 3864
+        y: 162
         width: 225
         height: 66
       alignment: 9
@@ -850,8 +850,8 @@ TextureImporter:
       name: lily
       rect:
         serializedVersion: 2
-        x: 2190
-        y: 180
+        x: 4095
+        y: 183
         width: 165
         height: 45
       alignment: 9
@@ -864,6 +864,358 @@ TextureImporter:
       bones: []
       spriteID: 74067e9daf0b8554eb33d22191aa6ade
       internalID: 131274670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trunk
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2082
+        width: 630
+        height: 1500
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56d086c94753cd446b47bac74e4a0818
+      internalID: 274577631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: house_14
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 2232
+        width: 384
+        height: 1350
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d1ba844bc6e69f429998883c5f4e0e5
+      internalID: -1196664422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: house_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1101
+        width: 672
+        height: 975
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a28ff539ba01814dbf935697d9fa511
+      internalID: 1919715991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: house_7
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 1386
+        width: 672
+        height: 690
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e07d6f3ebadb8446b5488eaf92181bf
+      internalID: -1376078139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: house_4
+      rect:
+        serializedVersion: 2
+        x: 2988
+        y: 1386
+        width: 384
+        height: 690
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c6c5db691a260c47a21d61e986854bd
+      internalID: -66889130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lilypad
+      rect:
+        serializedVersion: 2
+        x: 3780
+        y: 1506
+        width: 600
+        height: 570
+      alignment: 9
+      pivot: {x: 0.5, y: 0.95789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68f4c7d2d050dda4d9bd0105885c77bc
+      internalID: -972580806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sign
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 690
+        width: 345
+        height: 405
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20f69447f66bfd142b7791ec8841cdad
+      internalID: -2061964049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: post
+      rect:
+        serializedVersion: 2
+        x: 2190
+        y: 711
+        width: 60
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d1f82d61bc05fa4e82e6aac7aaf550d
+      internalID: -695491663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope
+      rect:
+        serializedVersion: 2
+        x: 2256
+        y: 711
+        width: 30
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c6e6d2c357b6d943ac22525ef64e725
+      internalID: 339789605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cage
+      rect:
+        serializedVersion: 2
+        x: 2490
+        y: 234
+        width: 195
+        height: 345
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 835d8d754e4031a4aaea77064a404a03
+      internalID: 1069811658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_7
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 48
+        width: 750
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e3890dafd2e8148a3db39fd23454a0
+      internalID: 1510633551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_4
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 48
+        width: 450
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 028f45da37a754f4fa44eeb3663a165e
+      internalID: -390521122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_4
+      rect:
+        serializedVersion: 2
+        x: 2970
+        y: 117
+        width: 396
+        height: 111
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8513514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b9a515ed3b60ef4f895811031686838
+      internalID: -752777667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shells
+      rect:
+        serializedVersion: 2
+        x: 3372
+        y: 129
+        width: 315
+        height: 99
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac74fb11c310c9a4e9cdf278b4081993
+      internalID: 1529063635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eyes
+      rect:
+        serializedVersion: 2
+        x: 3693
+        y: 138
+        width: 165
+        height: 90
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc68cd6e952a93045b65bad898dbb08a
+      internalID: -229911770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pane
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 3
+        width: 225
+        height: 225
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea25b3171fd92b144a032f56c3b55594
+      internalID: -900123409
       vertices: []
       indices: 
       edges: []
@@ -885,29 +1237,45 @@ TextureImporter:
       bog: 1311198143
       bubbles_0: -2010496883
       bubbles_1: -852619397
+      cage: 1069811658
       door: -1343381458
+      eyes: -229911770
       fore_reeds: -2011595541
       fore_tree: 2063199751
       gate: -751815789
       hang_a: 1923079333
       hang_b: 1401385425
       hang_c: -485676930
+      house_10: 1919715991
+      house_14: -1196664422
+      house_4: -66889130
+      house_7: -1376078139
       hut: 1305492083
       lamp: 979343967
       lily: 131274670
+      lilypad: -972580806
       nest: 860098239
+      pane: -900123409
+      plank_4: -752777667
       platform_10: 1563999737
       platform_5: -1071431257
       platform_6: -121894664
       platform_7: 780550794
       platform_8: -11070952
+      post: -695491663
       quill: -795271818
       reeds_a: 2113010466
       reeds_b: -1632406970
       reeds_c: 61415673
+      roof_4: -390521122
+      roof_7: 1510633551
+      rope: 339789605
+      shells: 1529063635
+      sign: -2061964049
       spear: -2065188578
       tree_a: -116490008
       tree_b: -1248517790
+      trunk: 274577631
       wisp_0: 1877993374
       wisp_1: 811480985
   mipmapLimitGroupName: 

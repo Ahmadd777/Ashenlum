@@ -33,15 +33,16 @@ function tree(w, h, seed, flat) { // a drowned tree: hooks for branches, moss fo
     return s + moss;
 }
 function hut(w, h) { // the landmark: a crooked house on heron legs, seen from everywhere in the first cavern
-    const lit = '#cfe86a'; let s = '';
-    for (const [x, k] of [[.3, -26], [.42, 18], [.6, -14], [.72, 30]]) s += K.tube([[w * x, h * .56], [w * x + k, h * .74], [w * x - k * .4, h]], [16, 9], S.mid, 2.5);
+    let s = '';
+    for (const [x, k] of [[.18, -26], [.26, 14], [.76, -12], [.84, 26]]) s += K.tube([[w * x, h * .56], [w * x + k, h * .74], [w * x - k * .4, h]], [16, 9], S.mid, 2.5);
     s += K.path(`M${w * .22} ${h * .58}L${w * .27} ${h * .36}L${w * .74} ${h * .33}L${w * .8} ${h * .58}Z`, S.mid);
     for (let i = 0; i < 7; i++) s += K.path(`M${w * (.27 + i * .075)} ${h * .37}L${w * (.25 + i * .083)} ${h * .57}`, 'none', 2, S.dark);
     s += K.path(`M${w * .12} ${h * .42}C${w * .26} ${h * .32} ${w * .3} ${h * .2} ${w * .4} ${h * .1}C${w * .44} ${h * .03} ${w * .56} ${h * .0} ${w * .66} ${h * .05}C${w * .58} ${h * .06} ${w * .58} ${h * .12} ${w * .62} ${h * .19}C${w * .7} ${h * .29} ${w * .8} ${h * .34} ${w * .9} ${h * .37}C${w * .66} ${h * .4} ${w * .4} ${h * .4} ${w * .12} ${h * .42}Z`, S.dark);
     s += K.path(`M${w * .2} ${h * .385}C${w * .32} ${h * .3} ${w * .36} ${h * .18} ${w * .46} ${h * .08}`, 'none', 5, S.rim);
     s += K.path(`M${w * .16} ${h * .58}L${w * .86} ${h * .575}L${w * .84} ${h * .61}L${w * .18} ${h * .615}Z`, S.dark);
-    for (const [x, y, k] of [[.38, .46, 1], [.6, .45, .8]]) s += K.glow(w * x, h * y, 74 * k, P.glow, .6) + K.path(`M${f(w * x - 17 * k)} ${f(h * y + 20 * k)}L${f(w * x - 19 * k)} ${f(h * y - 10 * k)}Q${f(w * x)} ${f(h * y - 34 * k)} ${f(w * x + 17 * k)} ${f(h * y - 11 * k)}L${f(w * x + 16 * k)} ${f(h * y + 19 * k)}Z`, lit) + K.path(`M${f(w * x)} ${f(h * y - 22 * k)}L${f(w * x)} ${f(h * y + 20 * k)}M${f(w * x - 18 * k)} ${f(h * y)}L${f(w * x + 17 * k)} ${f(h * y - 1)}`, 'none', 3, S.dark);
-    s += K.path(`M${w * .8} ${h * .4}L${w * .8} ${h * .5}`, 'none', 2.4, S.ink) + K.glow(w * .8, h * .52, 40, P.glow, .7) + K.path(`M${w * .8 - 7} ${h * .5}h14l3 16h-20Z`, lit, 2);
+    // Shut and dark: it is asleep. The lit panes are pieces of their own, one for each lamp fed.
+    for (const [x, y, k] of [[.38, .46, 1], [.6, .45, .8]]) s += K.path(`M${f(w * x - 17 * k)} ${f(h * y + 20 * k)}L${f(w * x - 19 * k)} ${f(h * y - 10 * k)}Q${f(w * x)} ${f(h * y - 34 * k)} ${f(w * x + 17 * k)} ${f(h * y - 11 * k)}L${f(w * x + 16 * k)} ${f(h * y + 19 * k)}Z`, S.ink) + K.path(`M${f(w * x)} ${f(h * y - 22 * k)}L${f(w * x)} ${f(h * y + 20 * k)}M${f(w * x - 18 * k)} ${f(h * y)}L${f(w * x + 17 * k)} ${f(h * y - 1)}`, 'none', 3, S.dark);
+    s += K.path(`M${w * .8} ${h * .4}L${w * .8} ${h * .5}`, 'none', 2.4, S.ink) + K.path(`M${w * .8 - 7} ${h * .5}h14l3 16h-20Z`, S.soft, 2);
     return s;
 }
 function bog(w, h, seed) { // tileable: the ends meet
@@ -85,7 +86,7 @@ function lily(w, h) { return K.path(`M4 ${h * .5}C${w * .2} ${h * .1} ${w * .8} 
 
 add('reeds_a', 190, 240, (w, h) => reeds(w, h, 15, 3)); add('reeds_b', 280, 330, (w, h) => reeds(w, h, 22, 8)); add('reeds_c', 130, 150, (w, h) => reeds(w, h, 10, 15));
 add('tree_a', 620, 760, (w, h) => tree(w, h, 4)); add('tree_b', 520, 620, (w, h) => tree(w, h, 21));
-add('lamp', 150, 250, lamp); add('nest', 620, 170, nest); add('lily', 110, 30, lily);
+add('lamp', 230, 250, (w, h) => K.group(lamp(150, h), 'translate(40,0)')); add('nest', 620, 170, nest); add('lily', 110, 30, lily);
 add('hang_a', 330, 260, (w, h) => hanging(w, h, 5), .5, 1); add('hang_b', 210, 170, (w, h) => hanging(w, h, 9), .5, 1); add('hang_c', 480, 340, (w, h) => hanging(w, h, 14), .5, 1);
 for (const n of [5, 6, 7, 8, 10]) add(`platform_${n}`, n * 64 + 16, 230, (w, h) => platform(w, h, n * 3), .5, 1 - 20 / 230);
 add('fore_reeds', 560, 520, (w, h) => reeds(w, h, 26, 31, '#04050b')); add('fore_tree', 700, 860, (w, h) => tree(w, h, 13, '#04050b'));
@@ -107,6 +108,44 @@ function door(w, h) { // planks lashed with root: the latch and the light are bo
     return s + K.path(`M${w * .62} ${h * .4}h16v26h-16Z`, P.boneMid, 3) + K.path(`M${w * .3} ${h * .3}q14 -20 26 0q-4 18 -13 24q-11 -8 -13 -24Z`, P.glowDeep, 3);
 }
 add('door', 110, 390, door);
+// What holds things up. Nothing in the Mire floats: a ledge stands on posts or hangs on ropes.
+function post(w, h) { return K.path(`M${w * .28} -4C${w * .2} ${h * .3} ${w * .36} ${h * .6} ${w * .24} ${h + 4}L${w * .74} ${h + 4}C${w * .84} ${h * .6} ${w * .66} ${h * .3} ${w * .76} -4Z`, S.wood, 2.6, S.ink) + K.path(`M${w * .42} 0C${w * .36} ${h * .3} ${w * .48} ${h * .6} ${w * .4} ${h}`, 'none', 3, S.woodHi) + K.path(`M${w * .2} ${h * .3}q${w * .3} 9 ${w * .62} 0l0 12q${-w * .3} 9 ${-w * .62} 0Z`, S.moss, 2.2, S.ink); }
+function rope(w, h) { let s = K.path(`M${w / 2} -4L${w / 2} ${h + 4}`, 'none', 9, S.ink) + K.path(`M${w / 2} -4L${w / 2} ${h + 4}`, 'none', 5, S.woodHi); for (let y = 6; y < h; y += 16) s += K.path(`M${w / 2 - 3} ${y + 6}l6 -7`, 'none', 2, S.ink); return s; }
+function trunk(w, h, seed) { // a dead giant, too big to see the top of
+    const r = K.rng(seed), L = [], R = []; for (let i = 0; i <= 8; i++) { const y = lerp(-6, h + 6, i / 8), k = 1 + Math.pow(Math.abs(i / 8 - .45) * 1.7, 3) * .5; L.push([w / 2 - w * .27 * k + (r() - .5) * 18, y]); R.unshift([w / 2 + w * .27 * k + (r() - .5) * 18, y]); }
+    let s = K.path(K.smooth([...L, ...R], true), S.dark, 4, S.ink);
+    for (let i = 0; i < 9; i++) { const x = w * (.3 + .4 * r()), y = h * r() * .7, l = h * (.12 + r() * .2); s += K.path(`M${f(x)} ${f(y)}q${f((r() - .5) * 30)} ${f(l / 2)} ${f((r() - .5) * 16)} ${f(l)}`, 'none', 4, S.mid); }
+    s += K.path(`M${w * .44} ${h * .5}q24 -46 54 0q-6 66 -30 58q-24 -10 -24 -58Z`, S.ink, 3) + K.path(`M${w * .3} ${h * .78}q${w * .2} -34 ${w * .42} 4q-4 20 -${w * .21} 16q-${w * .19} 2 -${w * .21} -20Z`, S.moss, 3, S.ink);
+    return s;
+}
+function lilypad(w, h) { // a leaf broad enough to stand on, and the stem it rose on
+    return K.tube([[w * .5, 44], [w * .44, h * .4], [w * .55, h * .7], [w * .5, h + 6]], [26, 15], S.moss, 3) + K.path(`M6 26C${w * .2} 4 ${w * .8} 4 ${w - 6} 26C${w * .82} 66 ${w * .6} 74 ${w * .5} 76C${w * .4} 74 ${w * .18} 66 6 26Z`, S.moss, 3.4, S.ink)
+        + [.2, .35, .65, .8].map(k => K.path(`M${w * .5} 70Q${w * (k * .6 + .2)} 46 ${w * k} 22`, 'none', 2.6, S.mossHi)).join('') + K.path(`M10 25C${w * .2} 6 ${w * .8} 6 ${w - 10} 25`, 'none', 6, P.glowDeep) + K.path(`M22 21C${w * .24} 8 ${w * .76} 8 ${w - 22} 21`, 'none', 2.4, P.glow);
+}
+function house(w, h, seed) { // a drowned house: only the windows still remember
+    const r = K.rng(seed); let s = K.path(`M${w * .1} 0L${w * .9} 0L${w * .94} ${h}L${w * .05} ${h}Z`, S.mid, 3.4, S.ink);
+    for (let y = 24; y < h; y += 34) s += K.path(`M${w * .1} ${f(y + r() * 8)}L${w * .9} ${f(y + r() * 8)}`, 'none', 2, S.dark);
+    for (const x of [.13, .5, .87]) if (w > 300 || x !== .5) s += K.path(`M${w * x - 8} 0h16L${w * x + 10} ${h}h-20Z`, S.wood, 2.6, S.ink);
+    const cols = w > 300 ? [.31, .69] : [.5]; let n = 0;
+    for (let y = 92; y < h - 130; y += 170) for (const x of cols) { const on = (n++ + seed) % 3 === 0, X = w * x; s += (on ? K.glow(X, y, 82, P.glow, .5) : '') + K.path(`M${X - 27} ${y + 38}L${X - 29} ${y - 18}Q${X} ${y - 52} ${X + 28} ${y - 20}L${X + 26} ${y + 37}Z`, on ? '#cfe86a' : S.ink, 3.2, S.ink) + K.path(`M${X} ${y - 34}V${y + 36}M${X - 27} ${y + 4}H${X + 27}`, 'none', 4, S.dark); if (!on && n % 2) s += K.path(`M${X - 34} ${y - 14}L${X + 34} ${y + 20}`, 'none', 9, S.woodHi); }
+    return s + K.path(`M0 ${h}C${w * .1} ${h - 66} ${w * .3} ${h - 30} ${w * .5} ${h - 58}C${w * .7} ${h - 84} ${w * .9} ${h - 30} ${w} ${h}Z`, S.moss, 3, S.ink);
+}
+function roof(w, h) { // flat along the ridge, because someone has to run on it
+    let s = K.path(`M${w * .06} 14L${w * .94} 14L${w - 4} ${h - 10}L4 ${h - 10}Z`, S.dark, 3.4, S.ink); const n = Math.round(w / 34);
+    for (let row = 0; row < 3; row++) for (let i = 0; i <= n; i++) { const y = 30 + row * (h - 44) / 3, x = 8 + (i + (row % 2) * .5) * (w - 40) / n; s += K.path(`M${f(x)} ${f(y)}h30v18q-15 13 -30 0Z`, (i * 7 + row * 3) % 5 ? S.soft : S.moss, 2.4, S.ink); }
+    return s + K.path(`M${w * .04} 9H${w * .96}V24H${w * .04}Z`, S.woodHi, 3, S.ink) + K.path(`M${w * .06} 11H${w * .94}`, 'none', 3, S.rim);
+}
+function planks(w, h) { let s = ''; const n = Math.round(w / 60); for (let i = 0; i < n; i++) s += K.path(`M${f(4 + i * (w - 8) / n)} ${10 + (i * 5) % 7}H${f(1 + (i + 1) * (w - 8) / n)}V${44 + (i * 7) % 11}H${f(5 + i * (w - 8) / n)}Z`, i % 2 ? S.wood : S.woodHi, 3, S.ink); return s + K.path(`M2 52H${w - 2}V68H2Z`, S.wood, 3, S.ink) + K.path(`M14 12H${w - 14}`, 'none', 3, S.rim); }
+function cage(w, h) { let s = K.path(`M${w / 2} 0V${h * .3}`, 'none', 5, S.woodHi) + K.path(`M${w * .12} ${h * .5}Q${w * .5} ${h * .16} ${w * .88} ${h * .5}Z`, S.wood, 3, S.ink); for (const x of [.16, .33, .5, .67, .84]) s += K.path(`M${w * x} ${h * .48}Q${w * (x + (x - .5) * .2)} ${h * .72} ${w * x} ${h * .94}`, 'none', 5, S.woodHi); return s + K.path(`M${w * .1} ${h * .92}H${w * .9}V${h - 3}H${w * .1}Z`, S.wood, 3, S.ink) + K.path(`M${w * .4} ${h * .92}q12 -30 26 0Z`, P.boneMid, 2.4); }
+function sign(w, h) { let s = K.tube([[w * .5, h], [w * .47, h * .5], [w * .5, 6]], [20, 13], S.wood); for (const [y, d, l] of [[.16, 1, .44], [.32, -1, .4], [.48, 1, .36], [.64, -1, .42]]) s += K.path(`M${w * .5} ${h * y - 15}L${w * (.5 + d * l)} ${h * y - 12}L${w * (.5 + d * (l + .06))} ${h * y + 2}L${w * (.5 + d * l)} ${h * y + 15}L${w * .5} ${h * y + 13}Z`, S.woodHi, 3, S.ink); const g = (x, y, d) => K.path(d, 'none', 3.4, P.boneMid, `transform="translate(${f(w * x)} ${f(h * y)})"`); return s + g(.7, .16, 'M4 -7a7 7 0 1 0 5 11a8 8 0 0 1 -5 -11') + g(.32, .32, 'M-8 5q8 -16 16 0ZM-5 -5v0M5 -5v0') + g(.68, .48, 'M-8 6V-2L0 -8L8 -2V6Z') + g(.3, .64, 'M-8 -6L8 6M-8 6L8 -6M-9 0H9'); }
+function shells(w, h) { let s = ''; for (const [x, k, a] of [[.2, 1, -14], [.5, 1.3, 8], [.8, .9, 20]]) s += K.path(`M-22 0C-26 -22 -20 -34 -14 -38L-6 -28L2 -42L9 -29L17 -36C24 -22 24 -12 20 0Z`, P.boneMid, 3, S.ink, `transform="translate(${w * x} ${h}) rotate(${a}) scale(${k})"`); return s; }
+function eyes(w, h) { return [.28, .72].map(x => K.glow(w * x, h / 2, 26, P.glow, .7) + `<ellipse cx="${w * x}" cy="${h / 2}" rx="13" ry="10" fill="${P.glow}"/><ellipse cx="${w * x}" cy="${h / 2}" rx="3.6" ry="9" fill="${S.ink}"/>`).join(''); }
+add('post', 40, 256, post, .5, .5); add('rope', 20, 256, rope, .5, .5); add('trunk', 420, 1000, (w, h) => trunk(w, h, 5));
+add('lilypad', 400, 380, lilypad, .5, 1 - 16 / 380);
+add('house_7', 448, 460, (w, h) => house(w, h, 3), .5, 1); add('house_10', 448, 650, (w, h) => house(w, h, 5), .5, 1); add('house_14', 256, 900, (w, h) => house(w, h, 6), .5, 1); add('house_4', 256, 460, (w, h) => house(w, h, 7), .5, 1);
+add('roof_7', 500, 120, roof, .5, 1 - 10 / 120); add('roof_4', 300, 120, roof, .5, 1 - 10 / 120); add('plank_4', 264, 74, planks, .5, 1 - 11 / 74);
+add('pane', 150, 150, (w, h) => { const x = w / 2, y = h / 2; return K.glow(x, y, 74, P.glow, .7) + K.path(`M${x - 17} ${y + 20}L${x - 19} ${y - 10}Q${x} ${y - 34} ${x + 17} ${y - 11}L${x + 16} ${y + 19}Z`, '#cfe86a') + K.path(`M${x} ${y - 22}V${y + 20}M${x - 18} ${y}H${x + 17}`, 'none', 3, S.dark); }, .5, .5); add('cage', 130, 230, cage, .5, 1); add('sign', 230, 270, sign); add('shells', 210, 66, shells); add('eyes', 110, 60, eyes, .5, .5);
+
 function pack(list, W, file, bg) { // rows, tallest first
     let x = 0, y = 0, row = 0, s = ''; const out = [];
     for (const it of [...list].sort((a, b) => b.h - a.h)) { if (x + it.w + 4 > W) { x = 0; y += row + 4; row = 0; } s += `<svg x="${x}" y="${y}" width="${it.w}" height="${it.h}" viewBox="0 0 ${it.w} ${it.h}" overflow="hidden">${it.draw(it.w, it.h)}</svg>`; out.push({ name: it.name, x, y, w: it.w, h: it.h, px: it.px, py: it.py }); x += it.w + 4; row = Math.max(row, it.h); }

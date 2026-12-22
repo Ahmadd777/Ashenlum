@@ -1,4 +1,4 @@
-<!-- Proposal 2026-12-22, not built. One of ten designs from an arena run mike stopped to save usage; picked by reading, not by a tournament.
+<!-- Built 2026-12-22 by Assets/Editor/MireBuilder.cs. One of ten designs from an arena run mike stopped to save usage; picked by reading, not by a tournament.
 Add from another of the ten: no ledge floats. Every one stands on stilts, hangs on ropes or grows from a wall. -->
 
 # Witch's Mire: the new map
