@@ -29,6 +29,8 @@ own articles (list at the end) and from measuring our own game. A rule here beat
    light, a lone plant). An empty dead end is forbidden.
 10. **Hardest first look, easy payback**: show an enemy where he is strongest, later where he is exposed.
 11. **There is always a way out**, with only the abilities needed to get in. Test it by playing back.
+12. **Headroom**: a full jump needs 9.2 clear (7 up plus the body). A ledge overhead cuts it, so where the gap
+   is 3 or more under one, make the step 3.
 
 ## Enemies
 

@@ -38,8 +38,8 @@ She gives the Light Bolt (shown in game as "Source of light").
 ## Tested on 2026-12-22 with scripted input, Dash only
 
 The roads on foot, enemies away: the high road, the Warrens, the ways out of the bog, the Drop and back up. The Climb
-was re-cut after that and climbed three times, every rung reached. Not walked: the way back west over the Reed Walk
-and out through the Dash gate in this version. Both enemies against a player who stands still; the boss beaten twice (68 s by
+was re-cut after that and climbed three times, every rung reached. The way back
+west, from the Reed Walk to the first tunnel: no hits, never stuck. Both enemies against a player who stands still; the boss beaten twice (68 s by
 plain swinging, 118 s by using the lights) with health refilled, so **difficulty is not yet judged by a person**;
 the prize, the thorns, the cracked wall and the door are remembered.
 
