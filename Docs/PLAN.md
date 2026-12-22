@@ -46,4 +46,14 @@ If the June Next Fest is missed, take the next one and launch in early 2028.
    with Unity 2D Animation, logged in `ASSET_LOG.md`.
 10. **World map**: turn GDD §6 into a graph of regions and ability gates for approval.
 
+## Task list — Phase 1b: content systems (after Phase 1)
+
+Design: `Docs/DESIGN_COMBAT_ECONOMY.md`. Use the project skills in `.claude/skills/`.
+
+11. **Map**: baker, `MapData`, visited rooms in the save, `MapUI` (M / hold View), icons, % explored.
+12. **Weapon system**: `WeaponDefinition` + `WeaponTrait`, Ember Blade converted with no change in feel.
+13. **Economy quick fix**: talisman notches (2 → 5) and area maps in the shop.
+14. **Ash Scythe**, then the other weapons, one at a time (`/ashenlum-new-weapon`).
+15. **Ember twists** for Double Jump and Light Bolt.
+
 After each task: a short "how to test in Unity" note, then commit.
