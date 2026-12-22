@@ -16,6 +16,11 @@ and logs its result, so wait for the tag.
 | `Spar("ember-blade lumen-spear", x, floor)` | damage per weapon at 2, 4, 6 and 9 units, steady and ember | `[SPAR] done` |
 | `Lunge("lumen-spear", x, floor)` | one blow standing, one after a dash; after `Spar` | `[LUNGE]` |
 | `Dive("x,feet; ...")` | Light Dive from each spot, with pictures | `[DIVE] done` |
+| `Photo("name x y, ...")` | pictures of rooms without playing; light size and parallax are not real here | |
+| `Arms("ember-blade ...", x, floor)` | close pictures of each weapon carried, struck and near death | `[ARMS] done` |
+| `Draw(...)` | the katana's patient cut beside its normal one | `[DRAW] done` |
+| `Arena(x, floor)`, then `Duel(foes, mode, seconds, times...)` | one new enemy against a scripted player: who was hurt, when, how much | `[FIGHT]` |
+| `Cost()` | frame time with each layer of the map hidden in turn | `[FPS]` |
 | `Forget("id", ...)` | makes events and broken walls new again; load the scene after it | |
 
 One timed test at a time: two at once feed the same input and both results are rubbish. Clear spawned

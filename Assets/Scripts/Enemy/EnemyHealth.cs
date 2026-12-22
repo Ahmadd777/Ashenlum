@@ -30,6 +30,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
     private EnemyState state;
+    private IArmoured armour;
 
     private Coroutine flashCoroutine;
 
@@ -42,6 +43,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         state = GetComponent<EnemyState>();
+        armour = GetComponent<IArmoured>();
         sprite = GetComponent<SpriteRenderer>();
         mat = sprite.material = new Material(sprite.material);
         persistentObject = GetComponent<PersistentObject>();
@@ -154,6 +156,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
     public bool TakeDamage(int dmg, Vector2 attackerPos) {
         if (isInvincible)
             return false;
+
+        // Iron comes first: a blow that rings off it does not spend the ward either.
+        if (armour != null) {
+            dmg = armour.Soak(dmg, attackerPos);
+            if (dmg <= 0) return false;
+        }
 
         // A Light Ward (KingWatch) swallows the first hit whole.
         if (warded) {

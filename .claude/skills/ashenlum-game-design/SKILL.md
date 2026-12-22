@@ -40,6 +40,22 @@ The game's hook is that you get stronger as you near death. Ask of every idea ho
   ids on every enemy, box, wall, gate and rest point.
 - Nothing taller than the player's knees is drawn in front of him.
 
+### Making it look like a place, not like tiles
+
+Mike compared the second Mire with professional games and it lost. What fixed it:
+
+- **Rock, not squares.** `TerrainDresser.Skin(map, moods)` puts `TerrainSkin` on the tilemap: rock lit at the
+  surface and near black inside, grass only on floors, stone on walls, roots under roofs. A mood is a
+  rectangle and a colour, so one region can have several.
+- **Something behind every room.** `TerrainDresser.Cave(parent, room, mood, seed, shafts, open, extras)`: back
+  wall, two depths of stone, light shafts, and one landmark at most. `Strew` lays small things on floors.
+- `open: true` for a room with sky. It hangs nothing from above, because stone hanging from the sky was a bug.
+- Nothing starts with a straight edge in mid-air: light fades in, back walls blend into each other.
+- Colour of the far layers stays under the play layer in brightness, or fossils look like platforms.
+- Look with `Playtest.Photo`, but judge light and parallax only from a picture taken in play.
+- **Measure it**: `Playtest.Cost()`. The first pass doubled the frame time. Lights were half of it, and light
+  maps at quarter size (`URP_Renderer`, 0.25) look the same. Big airy drawings are imported cut to outline.
+
 ## Enemies and attacks
 
 - Write the question first. "Do you look where you land?" gave the Gulper its leap; "can you back off when
@@ -51,6 +67,11 @@ The game's hook is that you get stronger as you near death. Ask of every idea ho
 - An enemy the player cannot see must not hurt him.
 - Contact damage 10-15, attacks 15-20, against 100 health.
 - `SpriteClips` plays a clip stretched to a length, so a wind-up lasts exactly as long as its warning.
+- The hurting area is wider than the solid body (about 0.15 a side). Equal or smaller, and touching never hurts.
+- Iron things get a heavy `mass`, or the player pushes them down the road.
+- In a group only the one attacking may hurt, and it must be the bright one (`SparkBatAI` takes turns).
+- Armour and weak moments go through `IArmoured.Soak`: 0 is a clang, more than was dealt is a weak moment.
+- Run `Playtest.Duel` three ways: `stand` (is it fair?), `push` (does it hold?), `fight` (what does mashing cost?).
 - Implement `IRespawnReset` when there are coroutines. Put `PersistentObject` on the object with the health.
 
 ## Bosses
@@ -85,6 +106,9 @@ The game's hook is that you get stronger as you near death. Ask of every idea ho
 - Always log on failure and on timeout, or a stuck test looks like silence.
 - Test enemies by standing still in front of them and logging pose, time and damage.
 - A boss beaten with refilled health proves the fight works, not that it is fair. Say so.
+- Never edit a script while the game is playing: Unity recompiles, references go null, and every result after that is
+  rubbish that looks like a broken level.
+- When a route fails, first ask what is overhead and whether the save has the gate open.
 - Look at real in-game screenshots. Black boxes, hidden players and cut edges never show up in logs.
 - If a command was refused, none of it ran. Check the files before believing the next result.
 

@@ -82,7 +82,7 @@ function sheet(file, cells, cw, ch, cols, bg = 'transparent') {
     let s = '';
     cells.forEach((c, i) => { const x = (i % cols) * cw, y = Math.floor(i / cols) * ch; s += `<svg x="${x}" y="${y}" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}" overflow="hidden">${c}</svg>`; });
     fs.mkdirSync(require('path').dirname(file), { recursive: true });
-    fs.writeFileSync(file, `<!doctype html><style>html,body{margin:0;background:${bg};overflow:hidden}</style><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs([P.glow, P.glowDeep, '#8fb7ff', '#ffffff'])}${s}</svg>`);
+    fs.writeFileSync(file, `<!doctype html><style>html,body{margin:0;background:${bg};overflow:hidden}</style><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs([P.glow, P.glowDeep, '#8fb7ff', '#ffffff', '#ffb347', '#e0561f'])}${s}</svg>`);
     console.log(`${file} ${W} ${H}`);
 }
 module.exports = { P, rng, f, lerp, rad, smooth, poly, path, group, feather, cloak, tube, bezier, glow, sheet };

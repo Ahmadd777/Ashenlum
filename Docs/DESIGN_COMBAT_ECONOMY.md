@@ -37,6 +37,9 @@ a weapon is numbers (reach, width, damage, rate) plus three optional behaviours 
 | Cinder Fists | 350 | 84 / 0 | 127 / 0 |
 
 Spear: a strike straight after a dash does double (12 to 24). Run `Spar` again after touching any number.
+**Moonless Katana** (added 2026-12-22, 650 lumens): stop swinging for 0.9 s and the next cut is drawn: 2.5 times
+the damage, longer, with a step forward. Near death it is ready sooner and echoes.
+
 Still to do: Ash Scythe, Twin Shards, weapon upgrades. The plan below is the original one.
 
 ### How to build it (for Claude)

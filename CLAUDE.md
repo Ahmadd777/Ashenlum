@@ -27,9 +27,11 @@ is third-party: use its method and numbers, but do not copy its `FeelKit.cs` int
 - Scenes: `MainMenu`, `Start`, `Right`, `Mire`, `Shop`, `Finish`.
 - Level building: a jump really rises 7 units and reaches 15 (drag eats the 10.5 in the physics
   asset), so steps are 6 at most. After painting tiles from code call
-  `TilemapDresser.RebuildCollision`, or the player falls through; `TilemapDresser.Dress` lays the grass.
+  `TilemapDresser.RebuildCollision`, or the player falls through. `TerrainDresser` (editor) turns the tiles
+  into rock with `TerrainSkin` and fills the air behind each room; use it for every new region.
 - Before building a room, enemy or boss read `Docs/DESIGN_RULES.md`. Art drawn as code lives in `Tools/art`;
-  `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path.
+  `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path,
+  `CinderAssets` the shortest one for enemies. An enemy with armour or a weak moment implements `IArmoured`.
 - Playtest from the editor with `Assets/Editor/Playtest.cs` (walk a route, take pictures, measure weapons, dive).
 - Shop goods, talismans and weapons are made by `Assets/Editor/ItemsBuilder.cs`; after rebuilding a scene run
   Ashenlum > Bake the map.

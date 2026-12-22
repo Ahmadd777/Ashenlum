@@ -232,6 +232,73 @@ public static class Playtest {
         EditorApplication.update += Tick;
     }
 
+    // One lot of a new enemy against a scripted player, alone on flat ground. What the player does:
+    //   stand  nothing at all           push   runs at it
+    //   dash   runs and dashes at it    fight  runs at it and swings
+    // Says when and how much each side was hurt, and what a blow of 1 from the front and from behind
+    // does each second. Pictures at the given times: Temp/shots/duel_<n>.png.
+    public static void Duel(List<GameObject> foes, string mode, float seconds, params float[] pictures) {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var health = player.GetComponent<PlayerHealth>();
+        int Hp(GameObject foe) => foe.activeSelf ? new SerializedObject(foe.GetComponent<EnemyHealth>()).FindProperty("hp").intValue : 0;
+        var left = foes.ConvertAll(Hp);
+        float began = Time.time, startX = body.position.x, least = startX, most = startX, nextProbe = 0f;
+        int lost = 0, last = health.CurrentHP, shot = 0, frame = -1, tick = 0;
+        string log = "", probe = "";
+        Time.captureFramerate = 60;
+        PlayerInput.Autoplay = () => {
+            var s = new PlayerInput.Scripted();
+            GameObject foe = foes.Find(f => f != null && f.activeSelf);
+            if (mode == "stand" || foe == null) return s;
+            float dx = foe.transform.position.x - body.position.x;
+            s.move = new Vector2(mode == "fight" && Mathf.Abs(dx) < 2.2f ? Mathf.Sign(dx) * 0.01f : Mathf.Sign(dx), 0f);
+            s.attack = mode == "fight" && tick % 2 == 0;
+            s.dash = mode == "dash" && tick % 60 < 5;
+            return s;
+        };
+        void Tick() {
+            if (!EditorApplication.isPlaying || body == null) { Time.captureFramerate = 0; EditorApplication.update -= Tick; return; }
+            if (Time.frameCount == frame) return;
+            frame = Time.frameCount;
+            tick++;
+            float t = Time.time - began;
+            if (health.CurrentHP < last) { lost += last - health.CurrentHP; log += $"{t:0.0}s hurt {last - health.CurrentHP} | "; }
+            if (health.CurrentHP < 50) health.Heal(100);
+            last = health.CurrentHP;
+            least = Mathf.Min(least, body.position.x);
+            most = Mathf.Max(most, body.position.x);
+            for (int i = 0; i < foes.Count; i++) {
+                int hp = Hp(foes[i]);
+                if (hp < left[i]) log += hp == 0 ? $"{t:0.0}s foe {i} DEAD | " : $"{t:0.0}s foe {i} -{left[i] - hp} | ";
+                left[i] = hp;
+            }
+            if (t > nextProbe && foes[0].activeSelf && foes[0].TryGetComponent(out IArmoured iron)) {
+                nextProbe += 0.5f;
+                Vector2 me = foes[0].transform.position;
+                float side = Mathf.Sign(body.position.x - me.x);
+                probe += $"{iron.Soak(1, me + new Vector2(side * 4f, 1f))}/{iron.Soak(1, me + new Vector2(-side * 4f, 1f))} ";
+            }
+            if (shot < pictures.Length && t > pictures[shot]) ScreenCapture.CaptureScreenshot($"Temp/shots/duel_{shot++}.png");
+            if (t < seconds && foes.Exists(f => f.activeSelf)) return;
+            EditorApplication.update -= Tick;
+            PlayerInput.Autoplay = null;
+            Time.captureFramerate = 0;
+            foes.ForEach(Object.Destroy);
+            Debug.Log($"[FIGHT] {mode} {t:0.0}s, lost {lost}, player x {startX:0} went {least:0.0}..{most:0.0} | {log} blows front/behind each half second: {probe}");
+        }
+        EditorApplication.update += Tick;
+    }
+
+    // Flat ground with nobody else on it.
+    public static void Arena(float x, float floor) {
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) e.gameObject.SetActive(false);
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        player.transform.position = new Vector3(x, floor + 1.3f, 0f);
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        Physics2D.SyncTransforms();
+    }
+
     // What each layer of the map costs: a frame with everything, then with one part hidden at a time.
     public static void Cost(string root = "Mire") {
         var sets = new List<(string name, List<GameObject> parts)> { ("nothing", new List<GameObject>()) };

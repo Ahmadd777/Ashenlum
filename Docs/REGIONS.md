@@ -76,7 +76,8 @@ The player can do regions 4–7 partly out of order once they have the right abi
 - **Light:** orange. **Hazard:** steam vents that launch the player upward (timed), hot
   floors that hurt only while glowing.
 - **Enemies:** Furnace Grub (tank, slow, armoured front), Spark Bat (flyer, swarm of 3),
-  Bellows Golem (blocker that pushes you back with air).
+  Bellows Golem (blocker that pushes you back with air). **Built 2026-12-23** (`Assets/prefabs/Cinder`), tested
+  one by one; try them in play mode from the menu Ashenlum > Cinder Works.
 - **Boss:** Forge Warden — hammer slams, a conveyor-belt arena, phase 3 heats the floor
   in a pattern. Drops **Wall Jump** + Ember Seal 2.
 - **Light Bolt use:** far switches start the vents.

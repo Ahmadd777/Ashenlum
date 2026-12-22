@@ -202,7 +202,7 @@ public static class MireAssets {
         return l;
     }
 
-    private static BoxCollider2D Box(GameObject go, Vector2 offset, Vector2 size, bool trigger) {
+    public static BoxCollider2D Box(GameObject go, Vector2 offset, Vector2 size, bool trigger) {
         var b = go.AddComponent<BoxCollider2D>();
         b.offset = offset;
         b.size = size;
@@ -210,7 +210,7 @@ public static class MireAssets {
         return b;
     }
 
-    private static Rigidbody2D Body(GameObject go, float gravity) {
+    public static Rigidbody2D Body(GameObject go, float gravity) {
         var rb = go.AddComponent<Rigidbody2D>();
         rb.gravityScale = gravity;
         rb.freezeRotation = true;
@@ -219,7 +219,7 @@ public static class MireAssets {
         return rb;
     }
 
-    private static EnemyHitbox Hitbox(Transform parent, string name, int layer, Vector2 at, Vector2 size, int damage) {
+    public static EnemyHitbox Hitbox(Transform parent, string name, int layer, Vector2 at, Vector2 size, int damage) {
         var go = new GameObject(name) { layer = layer };
         go.transform.SetParent(parent, false);
         go.transform.localPosition = at;
@@ -229,13 +229,13 @@ public static class MireAssets {
         return h;
     }
 
-    private static void Health(GameObject go, int hp, bool knockable, float knock) {
+    public static void Health(GameObject go, int hp, bool knockable, float knock) {
         var h = go.AddComponent<EnemyHealth>();
         Set(h, "hp", hp, "knockbackable", knockable, "knockbackStrength", knock,
             "corpsePrefab", AssetDatabase.LoadAssetAtPath<GameObject>("Assets/prefabs/Enemies/Corpse.prefab"));
     }
 
-    private static LumenDropper Dropper(Transform parent, int min, int max) {
+    public static LumenDropper Dropper(Transform parent, int min, int max) {
         var go = new GameObject("LumenDropper");
         go.transform.SetParent(parent, false);
         go.transform.localPosition = new Vector3(0f, 1f, 0f);
@@ -244,7 +244,7 @@ public static class MireAssets {
         return d;
     }
 
-    private static SpriteClips Clips(GameObject go, SpriteRenderer target, Dictionary<string, Sprite> art, string first, Dictionary<string, (float time, bool loop)> clips) {
+    public static SpriteClips Clips(GameObject go, SpriteRenderer target, Dictionary<string, Sprite> art, string first, Dictionary<string, (float time, bool loop)> clips) {
         var c = go.AddComponent<SpriteClips>();
         var so = new SerializedObject(c);
         so.FindProperty("target").objectReferenceValue = target;
