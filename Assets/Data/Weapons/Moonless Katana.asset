@@ -35,7 +35,7 @@ MonoBehaviour:
   drawDamage: 2.5
   drawReach: 1.35
   drawStep: 14
-  drawEcho: 0.6
+  drawEcho: 0.4
   lanceLength: 0
   lanceDamage: 0.5
   chain: 0

@@ -145,7 +145,7 @@ public class PlayerCombat : MonoBehaviour {
     private bool drawing;
 
     // The katana's blow is ready. WeaponView shows it, so the player never has to count.
-    public bool DrawReady => Held != null && Held.drawDelay > 0f && Time.time >= lastAttackTime + Held.drawDelay * (Stability == StabilityState.Low ? 0.6f : 1f);
+    public bool DrawReady => Held != null && Held.drawDelay > 0f && Time.time >= lastAttackTime + Held.drawDelay * (Stability == StabilityState.Low ? 0.8f : 1f);
 
     private float dashEndedAt = -10f;
     private float lastHitAt = -10f;

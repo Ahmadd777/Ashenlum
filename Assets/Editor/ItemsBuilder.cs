@@ -34,7 +34,7 @@ public static class ItemsBuilder {
         var spear = Good<Weapon>("Weapons/Lumen Spear", "lumen-spear", "Lumen Spear", "Long and slow. Strike after a dash: double.", "spear");
         MireAssets.Set(spear, "price", 500, "reach", 1.6f, "width", 0.55f, "damage", 1.5f, "rate", 0.6f, "recoil", 0.6f, "lungeWindow", 0.3f, "lanceLength", 6f);
         var katana = Good<Weapon>("Weapons/Moonless Katana", "moonless-katana", "Moonless Katana", "Wait, then draw: the first cut is the deadly one.", "katana");
-        MireAssets.Set(katana, "price", 650, "reach", 1.15f, "width", 0.8f, "damage", 0.8f, "rate", 1.15f, "recoil", 0.5f, "drawDelay", 0.9f, "drawEcho", 0.6f);
+        MireAssets.Set(katana, "price", 650, "reach", 1.15f, "width", 0.8f, "damage", 0.8f, "rate", 1.15f, "recoil", 0.5f, "drawDelay", 0.9f, "drawEcho", 0.4f);
         katana.slashTint = new Color(0.8f, 0.86f, 1f);
         fists.slashTint = new Color(1f, 0.82f, 0.7f);
         spear.slashTint = new Color(0.75f, 0.88f, 1f);

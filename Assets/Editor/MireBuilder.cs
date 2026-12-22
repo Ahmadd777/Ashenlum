@@ -12,7 +12,6 @@ using UnityEngine.Tilemaps;
 // their own root object, not under "Mire".
 public static class MireBuilder {
     private const string ScenePath = "Assets/Scenes/Mire.unity";
-    private static readonly Color Grass = new Color(0.62f, 0.78f, 0.95f);
 
     private static Tilemap map;
     private static TileBase tile;
@@ -43,7 +42,14 @@ public static class MireBuilder {
         Terrain();
         Backdrop(bg);
         Dress();
+        Caves();
+        TerrainDresser.Finish();
         Populate();
+        TerrainDresser.Strew(Child(root, "Growth"), map, 5, p => {
+            foreach (SpriteRenderer sr in hazards.GetComponentsInChildren<SpriteRenderer>())
+                if (Mathf.Abs(p.x - sr.transform.position.x) < sr.size.x * 0.5f + 0.5f && p.y < sr.transform.position.y + 0.3f && p.y > sr.transform.position.y - sr.size.y - 1.5f) return true;
+            return false;
+        });
         Cameras();
 
         GameObject.Find("Player").transform.position = new Vector3(6f, 1.25f, 0f);
@@ -106,7 +112,6 @@ public static class MireBuilder {
 
         // The grass follows the rock only. Loose platforms wear their own roots.
         map.CompressBounds();
-        TilemapDresser.Dress(map, new BoundsInt(-13, -50, 0, 356, 110, 1), Grass, "WorldArt (auto)");
 
         // A ledge directly above another needs ten units between them, or the jump ends at its roots.
         Ledge(16, 18, -8); Ledge(11, 12, -4);
@@ -120,6 +125,11 @@ public static class MireBuilder {
         Ledge(216, 220, -16);
 
         TilemapDresser.RebuildCollision(map);
+        // Every district has its own stone: a player should know where he is with the map closed.
+        TerrainDresser.Skin(map,
+            (new Rect(30, -38, 26, 15), new Color(1.25f, 0.98f, 0.86f)), (new Rect(-8, -47, 38, 35), new Color(0.8f, 1.12f, 1.12f)), (new Rect(56, -41, 24, 12), new Color(1.2f, 0.95f, 0.95f)),
+            (new Rect(58, 27, 100, 28), new Color(0.98f, 1.1f, 0.95f)), (new Rect(84, -34, 35, 10), new Color(1.12f, 0.9f, 1.15f)), (new Rect(119, -37, 44, 26), new Color(1.1f, 0.88f, 1.2f)),
+            (new Rect(163, -25, 38, 15), new Color(0.85f, 1f, 1.2f)), (new Rect(201, -26, 41, 18), new Color(0.78f, 1.2f, 1.05f)), (new Rect(267, 1, 45, 19), new Color(1.2f, 0.88f, 1.02f)));
         foreach ((int a, int b, int top, string skin) in platforms) PlatformArt(a, b, top, skin);
     }
 
@@ -209,6 +219,34 @@ public static class MireBuilder {
             }
         }
     }
+    private static void Caves() {
+        Transform air = Child(root, "Air");
+        // Behind the treetops there are more treetops.
+        foreach (float[] t in new[] { new[] { 66f, 26f, 1.9f, 0 }, new[] { 82f, 24f, 2.3f, 1 }, new[] { 97f, 25f, 2f, 0 }, new[] { 113f, 24f, 2.4f, 1 }, new[] { 129f, 26f, 2.1f, 0 }, new[] { 146f, 27f, 2f, 1 } })
+            for (int back = 0; back < 2; back++) {
+                SpriteRenderer sr = Prop(t[3] == back ? "tree_a" : "tree_b", t[0] + back * 8f, t[1], -30 + back * 4, t[2] * (1.15f - back * 0.2f), false, back == 1);
+                sr.color = back == 0 ? new Color(0.95f, 1.05f, 1.15f) : new Color(0.62f, 0.7f, 0.82f);
+                MireAssets.Set(sr.gameObject.AddComponent<ParallaxLayer>(), "follow", back == 0 ? new Vector2(0.3f, 0.12f) : new Vector2(0.16f, 0.06f), "anchor", new Vector2(t[0], 40f));
+            }
+        TerrainDresser.Cave(air, new Rect(-14, 0, 37, 9), new Color(0.22f, 0.30f, 0.48f), 1, 2, false);
+        TerrainDresser.Cave(air, new Rect(-14, -12, 33, 11), new Color(0.25f, 0.26f, 0.42f), 2, 0, false);
+        TerrainDresser.Cave(air, new Rect(23, -3, 23, 6), new Color(0.20f, 0.29f, 0.45f), 3, 0, false);
+        TerrainDresser.Cave(air, new Rect(36, 11, 10, 6), new Color(0.19f, 0.32f, 0.39f), 4, 1, false);
+        TerrainDresser.Cave(air, new Rect(30, -38, 26, 14), new Color(0.33f, 0.26f, 0.35f), 5, 1, false, ("ribs", 43f, -38.5f, 0.95f));
+        TerrainDresser.Cave(air, new Rect(-8, -47, 38, 34), new Color(0.17f, 0.35f, 0.46f), 6, 3, false, ("arch", 13f, -45f, 2.1f));
+        TerrainDresser.Cave(air, new Rect(56, -41, 24, 12), new Color(0.32f, 0.25f, 0.35f), 7, 0, false, ("skull", 69f, -39.5f, 1.3f));
+        TerrainDresser.Cave(air, new Rect(84, -34, 35, 10), new Color(0.29f, 0.23f, 0.43f), 8, 0, false, ("arch", 101f, -34.5f, 0.95f));
+        TerrainDresser.Cave(air, new Rect(119, -37, 44, 26), new Color(0.30f, 0.25f, 0.49f), 9, 3, false, ("skull", 141f, -36f, 3.1f));
+        TerrainDresser.Cave(air, new Rect(163, -25, 38, 15), new Color(0.19f, 0.29f, 0.51f), 10, 2, false, ("arch", 182f, -25f, 1.3f));
+        TerrainDresser.Cave(air, new Rect(201, -26, 41, 18), new Color(0.16f, 0.36f, 0.42f), 11, 3, false, ("ribs", 222f, -26.5f, 1.35f));
+        TerrainDresser.Cave(air, new Rect(121, -4, 38, 13), new Color(0.22f, 0.29f, 0.48f), 12, 2, false);
+        TerrainDresser.Cave(air, new Rect(140, 10, 18, 17), new Color(0.20f, 0.32f, 0.46f), 13, 1, false);
+        TerrainDresser.Cave(air, new Rect(234, -7, 33, 17), new Color(0.25f, 0.29f, 0.48f), 14, 2, false, ("skull", 247f, 0f, 1.5f));
+        TerrainDresser.Cave(air, new Rect(267, 1, 45, 19), new Color(0.24f, 0.24f, 0.42f), 16, 2, true, ("ribs", 290f, 0f, 1.9f));
+        TerrainDresser.Cave(air, new Rect(46, -23, 75, 24), new Color(0.17f, 0.24f, 0.38f), 17, 4, true, ("skull", 66f, -21f, 2.3f));
+        TerrainDresser.Cave(air, new Rect(312, 1, 27, 10), new Color(0.28f, 0.29f, 0.46f), 15, 1, false);
+    }
+
     private static Transform Layer(Transform parent, string name, Vector2 anchor, Vector2 follow, Vector2 offset) {
         Transform t = Child(parent, name);
         t.position = anchor + offset;
@@ -284,8 +322,6 @@ public static class MireBuilder {
         Prop("nest", 289.5f, 0.9f, -3, 1.7f);
         foreach (Vector2 l in new[] { new Vector2(70, -20.95f), new Vector2(76, -20.95f), new Vector2(107, -20.95f), new Vector2(14, -44.95f), new Vector2(68, -38.95f), new Vector2(86, 30.05f), new Vector2(95, 30.05f), new Vector2(124, 30.05f), new Vector2(177, -4.95f), new Vector2(188, -4.95f), new Vector2(205, -4.95f), new Vector2(135, -34.95f), new Vector2(144, -34.95f), new Vector2(180, -22.95f) }) Swaying(Prop("lily", l.x, l.y, 9, 1f), 0f, new Vector2(0.25f, 0.05f));
 
-        // Black shapes between the player and the screen: they frame a view and never cover a jump.
-        Near("fore_tree", 47f, -21f, 1.5f); Near("fore_tree", 60f, 29f, 1.3f); Near("fore_tree", 225f, -7f, 1.5f); Near("fore_reeds", 127f, -37f, 1.3f); Near("fore_reeds", 202f, -28f, 1.4f);
 
         // Sparks of marsh light, drifting. One cloud per open room.
         foreach (Rect m in new[] { new Rect(46, -20, 74, 44), new Rect(4, -44, 25, 14), new Rect(30, -38, 25, 12), new Rect(58, 31, 91, 20), new Rect(121, -4, 37, 11), new Rect(164, -5, 62, 24), new Rect(84, -34, 34, 8), new Rect(119, -34, 43, 22), new Rect(163, -22, 37, 11), new Rect(201, -26, 32, 14), new Rect(268, 1, 42, 17), new Rect(-14, 0, 36, 7) }) Motes(m);
@@ -293,7 +329,7 @@ public static class MireBuilder {
         // The way back runs off into the dark instead of ending at a wall.
         for (int i = 0; i < 6; i++) {
             SpriteRenderer d = Picture(scenery, MireAssets.Square, new Vector2(-25f + i * 0.9f, 2f), 20, new Color(0f, 0f, 0f, i == 0 ? 1f : 0.3f), 1f);
-            d.transform.localScale = new Vector3(40f, 60f, 1f);
+            d.transform.localScale = new Vector3(40f, 28f, 1f);
         }
     }
 
@@ -338,11 +374,6 @@ public static class MireBuilder {
         var look = t.GetComponent<ParticleSystemRenderer>();
         look.sharedMaterial = MireAssets.Unlit;
         look.sortingOrder = 7;
-    }
-
-    private static void Near(string name, float x, float y, float scale) {
-        SpriteRenderer sr = Prop(name, x, y, 40, scale);
-        MireAssets.Set(sr.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(-0.22f, -0.12f), "anchor", new Vector2(x, y + 9f));
     }
 
     private static void Swaying(SpriteRenderer sr, float angle, Vector2 drift = default) =>
@@ -460,7 +491,6 @@ public static class MireBuilder {
         go.transform.localScale = new Vector3(size, size, 1f);
         var box = go.GetComponent<BoxCollider2D>();
         go.transform.position = new Vector3(x - box.offset.x * size, top - (box.offset.y + box.size.y * 0.5f) * size, 0f);
-        foreach (SpriteRenderer sr in go.GetComponentsInChildren<SpriteRenderer>()) sr.color = new Color(0.45f, 0.62f, 1f);
         foreach (Light2D l in go.GetComponentsInChildren<Light2D>()) l.color = MireAssets.MarshLight;
         MireAssets.Set(go.GetComponent<PogoTarget>(), "touchBounceForce", speed, "touchSideForce", 0f);
         if (top - ground > 3f) Stem(x, ground, top - 2f);

@@ -10,6 +10,7 @@ using UnityEngine;
 //   at    start here (teleport)          walk  just walk (or fall)
 //   jump  jump when the goal is higher   feed  stand here and feed the lamp
 //   over  stand at x = extra, go up (jump or spore cap), then steer over to x
+//   leap  jump from here onto the cap at x = extra, ride it up, then steer over to x
 //   n     jump when passing x = n; extra = seconds until a dash (0 = none)
 public static class Playtest {
     public static string Report = "";
@@ -71,6 +72,7 @@ public static class Playtest {
             dummies.Add(e);
         }
 
+        Tame();
         var rounds = new List<(string id, bool low)>();
         foreach (string id in weapons.Split(' ')) { rounds.Add((id, false)); rounds.Add((id, true)); }
         int r = -1, swings = 0;
@@ -102,6 +104,31 @@ public static class Playtest {
         PlayerInput.Autoplay = () => new PlayerInput.Scripted { attack = Time.frameCount % 2 == 0 };
         player.GetComponent<PlayerState>().IsFacingRight = true;
         EditorApplication.update += Tick;
+    }
+
+    // Pictures of the open scene without playing it: "name x y, name x y". Temp/shots/<name>.png.
+    public static void Photo(string spots, float half = 13.5f) {
+        System.IO.Directory.CreateDirectory("Temp/shots");
+        var eye = new GameObject("Photo camera").AddComponent<Camera>();
+        eye.orthographic = true;
+        eye.orthographicSize = half;
+        eye.clearFlags = CameraClearFlags.SolidColor;
+        eye.backgroundColor = Color.black;
+        eye.targetTexture = new RenderTexture(1280, 720, 24);
+        foreach (string spot in spots.Split(',')) {
+            string[] p = spot.Trim().Split(' ');
+            var c = System.Globalization.CultureInfo.InvariantCulture;
+            eye.transform.position = new Vector3(float.Parse(p[1], c), float.Parse(p[2], c), -10f);
+            eye.Render();
+            RenderTexture.active = eye.targetTexture;
+            var tex = new Texture2D(1280, 720);
+            tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            System.IO.File.WriteAllBytes($"Temp/shots/{p[0]}.png", tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+        }
+        Object.DestroyImmediate(eye.gameObject);
     }
 
     // Close pictures of each weapon carried, at full swing and near death: Temp/shots/arm_<id>_<n>.png.
@@ -164,6 +191,7 @@ public static class Playtest {
         var body = player.GetComponent<Rigidbody2D>();
         var health = player.GetComponent<PlayerHealth>();
         var dummies = new List<EnemyHealth>(Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.InstanceID));
+        Tame();
         for (int i = 0; i < dummies.Count; i++) dummies[i].transform.position = new Vector3(x + 5f + i * 4f, floor + 1.2f, 0f);
         GameManager.Instance.activeRun.equippedWeapon = GameManager.Instance.Assets.FindGood<Weapon>(weapon);
         GameManager.Instance.activeRun.isDashUnlocked = true;
@@ -200,6 +228,84 @@ public static class Playtest {
             body.linearVelocity = Vector2.zero;
             player.GetComponent<PlayerState>().IsFacingRight = true;
             began = Time.time;
+        }
+        EditorApplication.update += Tick;
+    }
+
+    // What each layer of the map costs: a frame with everything, then with one part hidden at a time.
+    public static void Cost(string root = "Mire") {
+        var sets = new List<(string name, List<GameObject> parts)> { ("nothing", new List<GameObject>()) };
+        var rocks = new List<GameObject>();
+        foreach (MeshRenderer m in Object.FindFirstObjectByType<TerrainSkin>().GetComponentsInChildren<MeshRenderer>()) rocks.Add(m.gameObject);
+        sets.Add(("Rock", rocks));
+        foreach (Transform t in GameObject.Find(root).transform) if (t.GetComponentsInChildren<Renderer>().Length > 5) sets.Add((t.name, new List<GameObject> { t.gameObject }));
+        int s = 0, f = 0, last = -1;
+        double began = 0;
+        string log = "";
+        int sync = QualitySettings.vSyncCount, target = Application.targetFrameRate;
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = -1;
+        void Tick() {
+            if (!EditorApplication.isPlaying) { EditorApplication.update -= Tick; return; }
+            if (Time.frameCount == last) return;
+            last = Time.frameCount;
+            if (f == 0) sets[s].parts.ForEach(g => g.SetActive(false));
+            if (f == 15) began = EditorApplication.timeSinceStartup;
+            if (++f < 95) return;
+            log += $"without {sets[s].name}: {(EditorApplication.timeSinceStartup - began) * 1000 / 80:0.0} ms | ";
+            sets[s].parts.ForEach(g => g.SetActive(true));
+            f = 0;
+            if (++s < sets.Count) return;
+            EditorApplication.update -= Tick;
+            QualitySettings.vSyncCount = sync;
+            Application.targetFrameRate = target;
+            Debug.Log("[FPS] " + log);
+        }
+        EditorApplication.update += Tick;
+    }
+
+    // A target must not hit back: at a fifth of his health one touch ends the test. Switching a brain
+    // off does not stop an attack already running.
+    private static void Tame() {
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (MonoBehaviour m in e.transform.root.GetComponentsInChildren<MonoBehaviour>(true)) {
+                if (m == e) continue;
+                m.StopAllCoroutines();
+                if (m is EnemyHitbox) m.enabled = false;
+            }
+    }
+
+    // The first blow after standing by, then one straight after it: "[DRAW] steady drawn=.. next=..".
+    public static void Draw(string weapon, float x, float floor) {
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var health = player.GetComponent<PlayerHealth>();
+        var dummies = new List<EnemyHealth>(Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.InstanceID));
+        Tame();
+        for (int i = 0; i < dummies.Count; i++) dummies[i].transform.position = new Vector3(x + 3f + i * 8f, floor + 1.2f, 0f);
+        GameManager.Instance.activeRun.equippedWeapon = GameManager.Instance.Assets.FindGood<Weapon>(weapon);
+        Time.captureFramerate = 60;
+        int round = 0, frame = -1, first = 0, last = -1;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { attack = frame == 100 || frame == 150 };
+        void Tick() {
+            if (!EditorApplication.isPlaying || body == null) { Time.captureFramerate = 0; EditorApplication.update -= Tick; return; }
+            if (Time.frameCount == last) return;
+            last = Time.frameCount;
+            frame++;
+            int Most() { int m = 0; foreach (EnemyHealth d in dummies) m = Mathf.Max(m, 100000 - Hp(d, -1)); return m; }
+            if (frame == 0) {
+                health.Heal(9999);
+                if (round == 1) health.Drain(Mathf.RoundToInt(health.MaxHP * 0.8f));
+                foreach (EnemyHealth d in dummies) Hp(d, 100000);
+                body.position = new Vector2(x, floor + 1.19f);
+                body.linearVelocity = Vector2.zero;
+                player.GetComponent<PlayerState>().IsFacingRight = true;
+            }
+            if (frame == 145) first = Most();
+            if (frame < 195) return;
+            Debug.Log($"[DRAW] {weapon} {(round == 1 ? "ember" : "steady")} drawn={first} next={Most() - first}");
+            frame = -1;
+            if (++round > 1) { EditorApplication.update -= Tick; PlayerInput.Autoplay = null; Time.captureFramerate = 0; GameManager.Instance.activeRun.equippedWeapon = null; Debug.Log("[DRAW] done"); }
         }
         EditorApplication.update += Tick;
     }
@@ -312,9 +418,10 @@ public static class Playtest {
             }
 
             bool risen = feet > goal.y - 0.2f;
-            float tx = goal.mode == "over" && !risen ? goal.extra : goal.x, dir = Mathf.Sign(tx - x);
+            float tx = (goal.mode == "over" || goal.mode == "leap") && !risen ? goal.extra : goal.x, dir = Mathf.Sign(tx - x);
             s.move = new Vector2(Mathf.Abs(tx - x) < 0.2f ? 0f : dir, 0f);
             bool want = goal.mode == "jump" ? goal.y > feet + 0.5f
+                : goal.mode == "leap" ? !used
                 : goal.mode == "over" ? !risen && Mathf.Abs(x - tx) < 0.5f
                 : goal.mode == "pass" && !used && (dir > 0f ? x >= goal.at && x < goal.at + 1.5f : x <= goal.at && x > goal.at - 1.5f);
             if (ground && want && Time.time > jumpUntil + 0.1f) {

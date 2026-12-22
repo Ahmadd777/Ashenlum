@@ -5092,7 +5092,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 05a906ad684d2224baff0f83bd912002, type: 3}
+  m_Sprite: {fileID: -222633003, guid: 633e2925dbc51334a89f03d9de4cbda2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5133,10 +5133,10 @@ MonoBehaviour:
   boxCollider: {fileID: 2562981115312474469}
   lumenDropper: {fileID: 1696531601168122611}
   stages:
-  - {fileID: 21300000, guid: 05a906ad684d2224baff0f83bd912002, type: 3}
-  - {fileID: 21300000, guid: 49281b4357aa51e4eace188f826819ae, type: 3}
-  - {fileID: 21300000, guid: feeba1ebd5acab941977f50a496c3bbc, type: 3}
-  - {fileID: 21300000, guid: 00faeaa91c3fcac4fbcf758fabd68563, type: 3}
+  - {fileID: -222633003, guid: 633e2925dbc51334a89f03d9de4cbda2, type: 3}
+  - {fileID: -1607822573, guid: 633e2925dbc51334a89f03d9de4cbda2, type: 3}
+  - {fileID: -1283270142, guid: 633e2925dbc51334a89f03d9de4cbda2, type: 3}
+  - {fileID: 591355436, guid: 633e2925dbc51334a89f03d9de4cbda2, type: 3}
   hitColor: {r: 1, g: 1, b: 1, a: 1}
   hitFlashTime: 0.08
   breakDelay: 0.05
@@ -5184,8 +5184,8 @@ BoxCollider2D:
   m_Offset: {x: -0.08076477, y: -0.31451178}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    pivot: {x: 0.54, y: 0.5764706}
+    oldSize: {x: 2.96875, y: 2.65625}
     newSize: {x: 5.12, y: 5.12}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -5642,7 +5642,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8261335675565381775}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1

@@ -174,7 +174,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6685656491756494725, guid: 5529ce66dc50e684f8f624414c25455d, type: 3}
+  m_Sprite: {fileID: -1109999812, guid: 633e2925dbc51334a89f03d9de4cbda2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -282,6 +282,7 @@ MonoBehaviour:
   activeAbility: {fileID: 0}
   talisman: {fileID: 0}
   strength: {fileID: 0}
+  good: {fileID: 0}
   showcase: {fileID: 5908942310869405287}
   verb: Take
 --- !u!1 &8140415809480581341

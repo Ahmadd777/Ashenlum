@@ -25,7 +25,7 @@ public static class MireAssets {
         var gulper = ArtSheetImporter.Import(Art + "Gulper.png", "Tools/art/Gulper.json", 88f);
         var moth = ArtSheetImporter.Import(Art + "Gloommoth.png", "Tools/art/Gloommoth.json", 100f);
         var scenery = ArtSheetImporter.Import(Art + "MireScenery.png", "Tools/art/MireScenery.json", 64f, 1.5f);
-        ArtSheetImporter.Import(Art + "MireFar.png", "Tools/art/MireFar.json", 40f);
+        ArtSheetImporter.Import(Art + "MireFar.png", "Tools/art/MireFar.json", 40f, 1f, false, true);
         Directory.CreateDirectory(Prefabs);
 
         Material flash = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/prefabs/Enemies/Kiwi/Kiwi.prefab")

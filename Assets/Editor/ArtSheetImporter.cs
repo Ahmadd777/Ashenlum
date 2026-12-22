@@ -24,7 +24,7 @@ public static class ArtSheetImporter {
         public float px, py;
     }
 
-    public static Dictionary<string, Sprite> Import(string png, string json, float pixelsPerUnit, float scale = 1f, bool repeat = false) {
+    public static Dictionary<string, Sprite> Import(string png, string json, float pixelsPerUnit, float scale = 1f, bool repeat = false, bool cut = false) {
         Sheet sheet = JsonUtility.FromJson<Sheet>(File.ReadAllText(json));
         var importer = (TextureImporter)AssetImporter.GetAtPath(png);
 
@@ -40,7 +40,9 @@ public static class ArtSheetImporter {
         var settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
         // Full rectangles: tiled pieces and anything with deliberate empty space need them.
-        settings.spriteMeshType = SpriteMeshType.FullRect;
+        // Cut to their outline: big shapes that are mostly air. Painting that air is what a laptop pays for.
+        settings.spriteMeshType = cut ? SpriteMeshType.Tight : SpriteMeshType.FullRect;
+        settings.spriteTessellationDetail = cut ? 0.35f : -1f;
         settings.spriteGenerateFallbackPhysicsShape = false;
         importer.SetTextureSettings(settings);
 

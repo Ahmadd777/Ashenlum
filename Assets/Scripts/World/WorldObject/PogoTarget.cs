@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PogoTarget : MonoBehaviour, IDamageable {
@@ -18,6 +19,8 @@ public class PogoTarget : MonoBehaviour, IDamageable {
     [SerializeField] private Animator animator;
     [SerializeField] private string hitTrigger = "Hit";
     [SerializeField] private ParticleSystem hitParticles;
+    // Flattened by the blow, then springs back past its own height.
+    [SerializeField] private Transform squash;
 
     private float nextBounceTime;
 
@@ -25,6 +28,23 @@ public class PogoTarget : MonoBehaviour, IDamageable {
     private void React() {
         if (animator != null) animator.SetTrigger(hitTrigger);
         if (hitParticles != null) hitParticles.Play();
+        if (squash == null || !isActiveAndEnabled) return;
+        if (spring != null) StopCoroutine(spring);
+        else rest = squash.localScale;
+        spring = StartCoroutine(Spring());
+    }
+
+    private Coroutine spring;
+    private Vector3 rest;
+
+    private IEnumerator Spring() {
+        for (float t = 0f; t < 0.6f; t += Time.deltaTime) {
+            float s = Mathf.Exp(-6f * t) * Mathf.Cos(t * 24f) * 0.32f;
+            squash.localScale = Vector3.Scale(rest, new Vector3(1f + s * 0.6f, 1f - s, 1f));
+            yield return null;
+        }
+        squash.localScale = rest;
+        spring = null;
     }
 
     private void OnCollisionEnter2D(Collision2D collision) {
