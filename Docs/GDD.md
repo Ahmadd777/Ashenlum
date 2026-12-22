@@ -52,6 +52,9 @@ take them back; die on the way and they are gone.
 
 ## 6. World (proposal)
 
+**Superseded by `Docs/REGIONS.md`** (final ability order, connections and region details).
+The table below is the first draft, kept for history.
+
 Seven regions plus the throne. Each region brings: its own palette and light colour,
 3–5 new enemies, a boss, an ability or key, and one new hazard.
 
