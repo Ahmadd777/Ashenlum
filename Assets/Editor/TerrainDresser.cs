@@ -16,7 +16,7 @@ public static class TerrainDresser {
     [MenuItem("Ashenlum/World/Import ground art")]
     public static void Import() {
         shapes = ArtSheetImporter.Import(Folder + "Depth.png", "Tools/art/GroundDepth.json", 64f, 1.5f, false, true);
-        foreach (string n in new[] { "Rock", "Edges" }) {
+        foreach (string n in new[] { "Rock", "Edges", "EdgesAsh" }) {
             var t = (TextureImporter)AssetImporter.GetAtPath(Folder + n + ".png");
             t.textureType = n == "Rock" ? TextureImporterType.Sprite : TextureImporterType.Default;
             if (n == "Rock") {
@@ -84,11 +84,14 @@ public static class TerrainDresser {
         return m;
     }
 
-    public static void Skin(Tilemap map, params (Rect area, Color tint)[] moods) {
+    public static void Skin(Tilemap map, params (Rect area, Color tint)[] moods) => Skin(map, "Edges", moods);
+
+    // "Edges" is moss, "EdgesAsh" is ash and rust.
+    public static void Skin(Tilemap map, string edges, params (Rect area, Color tint)[] moods) {
         var skin = map.GetComponent<TerrainSkin>();
         if (skin == null) skin = map.gameObject.AddComponent<TerrainSkin>();
         map.GetComponent<TilemapRenderer>().enabled = false;
-        MireAssets.Set(skin, "rock", Look("Rock"), "edges", Look("Edges"));
+        MireAssets.Set(skin, "rock", Look("Rock"), "edges", Look(edges));
         var so = new SerializedObject(skin);
         SerializedProperty list = so.FindProperty("moods");
         so.FindProperty("backs").arraySize = 0;
@@ -173,7 +176,9 @@ public static class TerrainDresser {
     // THE FLOORS AND THE STONE
 
     // Boulders in the crook of a step, small growth in clumps, and bones closed into the rock.
-    public static void Strew(Transform parent, Tilemap map, int seed, System.Func<Vector2, bool> skip) {
+    public static void Strew(Transform parent, Tilemap map, int seed, System.Func<Vector2, bool> skip, Color? stone = null) {
+        // Another stone means another region: nothing green grows there.
+        Color tint = stone ?? Color.white;
         var r = new System.Random(seed);
         BoundsInt b = map.cellBounds;
         bool Solid(int x, int y) => map.HasTile(new Vector3Int(x, y, 0));
@@ -186,14 +191,14 @@ public static class TerrainDresser {
                     var at = new Vector2(x + 0.5f, y + 1f);
                     if (skip(at)) continue;
                     bool left = Solid(x - 1, y + 1), right = Solid(x + 1, y + 1);
-                    if ((left || right) && r.Next(3) > 0) Piece(parent, Shapes[r.Next(2) == 0 ? "stones_a" : "stones_b"], at + new Vector2(right ? -0.2f : 0.2f, -0.12f), -1, Color.white, 0.8f + (float)r.NextDouble() * 0.5f, right);
-                    else if (Mathf.PerlinNoise(x * 0.23f + seed, y * 0.7f) > 0.56f && r.Next(3) == 0) Piece(parent, Shapes[new[] { "fern", "fern", "stones_b", "shrooms", "stones_a" }[r.Next(5)]], at + new Vector2(0f, -0.08f), -1, Color.white, 0.55f + (float)r.NextDouble() * 0.45f, r.Next(2) == 0);
+                    if ((left || right) && r.Next(3) > 0) Piece(parent, Shapes[r.Next(2) == 0 ? "stones_a" : "stones_b"], at + new Vector2(right ? -0.2f : 0.2f, -0.12f), -1, tint, 0.8f + (float)r.NextDouble() * 0.5f, right);
+                    else if (Mathf.PerlinNoise(x * 0.23f + seed, y * 0.7f) > 0.56f && r.Next(3) == 0) Piece(parent, Shapes[(stone == null ? new[] { "fern", "fern", "stones_b", "shrooms", "stones_a" } : new[] { "stones_a", "stones_b", "stones_a", "stones_b", "stones_b" })[r.Next(5)]], at + new Vector2(0f, -0.08f), -1, tint, 0.55f + (float)r.NextDouble() * 0.45f, r.Next(2) == 0);
                 }
                 else if (r.Next(60) == 0 && Buried(x, y, 2) && !Buried(x, y, 4)) {
                     var at = new Vector2(x + 0.5f, y + 0.5f);
                     if (bones.Exists(o => (o - at).sqrMagnitude < 24f * 24f)) continue;
                     bones.Add(at);
-                    SpriteRenderer sr = Piece(parent, Shapes[r.Next(2) == 0 ? "fossil_a" : "fossil_b"], at, 1, new Color(0.13f, 0.16f, 0.24f), 0.85f, r.Next(2) == 0);
+                    SpriteRenderer sr = Piece(parent, Shapes[r.Next(2) == 0 ? "fossil_a" : "fossil_b"], at, 1, stone == null ? new Color(0.13f, 0.16f, 0.24f) : new Color(0.25f, 0.155f, 0.15f), 0.85f, r.Next(2) == 0);
                     sr.transform.localRotation = Quaternion.Euler(0f, 0f, r.Next(-35, 35));
                 }
             }

@@ -52,7 +52,7 @@ Design: `Docs/REGIONS.md`. Order and details: `Docs/START_HERE.md` "Do now".
 
 - [ ] W1. Witch's Mire: room list ✓, design review ✓, scene ✓, connected ✓ → **waiting for Ahmad to play and approve**
 - [x] W2. Map screen (task 11 below)
-- [ ] W3. Cinder Works greybox
+- [ ] W3. Cinder Works: plan ✓ (`Docs/regions/CinderWorks.md`), scene ✓, art ✓, connected to the Mire ✓, every path walked by script ✓ → **waiting for Ahmad to play**. Left: the Forge Warden's arena behind the door, the shortcut to Ashfall
 - [ ] W4. Shattered Spires greybox
 - [ ] W5. Dim Archive greybox (darkness drain)
 - [ ] W6. Mirror Lake greybox

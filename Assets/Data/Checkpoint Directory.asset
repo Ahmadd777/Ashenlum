@@ -28,3 +28,9 @@ MonoBehaviour:
   - id: checkpoint_king
     displayName: Sunlight
     scene: Finish
+  - id: cinder_checkpoint
+    displayName: Cinder Works
+    scene: CinderWorks
+  - id: cinder_door_checkpoint
+    displayName: Warden's Door
+    scene: CinderWorks

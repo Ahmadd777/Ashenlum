@@ -751,6 +751,8 @@ MonoBehaviour:
     display: Witch's Mire
   - scene: Finish
     display: Sunlight
+  - scene: CinderWorks
+    display: Cinder Works
 --- !u!1001 &963997843
 PrefabInstance:
   m_ObjectHideFlags: 0

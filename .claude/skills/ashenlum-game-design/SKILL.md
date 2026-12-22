@@ -116,3 +116,14 @@ Mike compared the second Mire with professional games and it lost. What fixed it
 
 When something new is learned, or mike rejects something, add it here or in `DESIGN_RULES.md` in the same
 session, in one line, with the reason. Remove what turns out to be wrong.
+
+## A new region in one pass (Cinder Works)
+
+- Copy `CinderBuilder.cs`: scene from the Mire's, tiles, `TerrainDresser.Skin(map, "EdgesAsh", ...)`, air, props, life, cameras,
+  and `Register()` for build settings and rest names. Also add it to `MapBaker.Areas` and to `areaNames` on the main menu.
+- One landmark seen from the hub's every height, and it answers the player: the furnace lights when both arms burn.
+- One verb for the region (light it), one danger that turns kind near death (hot iron), and pipes that lead the eye.
+- Scenery that repeats sideways must be one picture tall, or its bright edge repeats lower down.
+- Steam: many big thin puffs. Few small ones look like bubbles.
+- Crystal boxes are solid: they stop a walk test, and must not stand where the player lands.
+- Walk test: `x,floor,38` jumps when passing x=38; `x,floor,over,80` waits in a vent at 80 until high enough.

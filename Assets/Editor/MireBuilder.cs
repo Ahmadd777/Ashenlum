@@ -105,7 +105,7 @@ public static class MireBuilder {
 
         // 15 Last Rest, 16 the nest, 17 what she was guarding.
         Carve(242, 1, 262, 9); Carve(263, 1, 267, 6); Carve(268, 1, 310, 19);
-        Carve(311, 1, 323, 6); Carve(324, 1, 338, 10);
+        Carve(311, 1, 323, 6); Carve(324, 1, 338, 10); Carve(339, 1, 350, 5);
 
         // Under two cracked floors: a drop from the street to the causeway, and a vault in the canopy's rock.
         Carve(215, -11, 219, -5); Carve(103, 25, 112, 30); Carve(107, 31, 112, 35); Fill(111, 25, 112, 29);
@@ -244,7 +244,7 @@ public static class MireBuilder {
         TerrainDresser.Cave(air, new Rect(234, -7, 33, 17), new Color(0.25f, 0.29f, 0.48f), 14, 2, false, ("skull", 247f, 0f, 1.5f));
         TerrainDresser.Cave(air, new Rect(267, 1, 45, 19), new Color(0.24f, 0.24f, 0.42f), 16, 2, true, ("ribs", 290f, 0f, 1.9f));
         TerrainDresser.Cave(air, new Rect(46, -23, 75, 24), new Color(0.17f, 0.24f, 0.38f), 17, 4, true, ("skull", 66f, -21f, 2.3f));
-        TerrainDresser.Cave(air, new Rect(312, 1, 27, 10), new Color(0.28f, 0.29f, 0.46f), 15, 1, false);
+        TerrainDresser.Cave(air, new Rect(312, 1, 39, 10), new Color(0.28f, 0.29f, 0.46f), 15, 1, false);
     }
 
     private static Transform Layer(Transform parent, string name, Vector2 anchor, Vector2 follow, Vector2 offset) {
@@ -401,6 +401,8 @@ public static class MireBuilder {
 
         Door("DoorToRight", new Vector2(6f, 1.25f), "Mire_1", "Right", "Right_3", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
         Door("DoorToAshfall", new Vector2(4f, -10.75f), "Mire_2", "Start", "Start_2", new Vector2(-10f, 1.2f), new Vector2(2f, 5f));
+
+        Door("DoorToCinder", new Vector2(337f, 2.25f), "Mire_3", "CinderWorks", "Cinder_1", new Vector2(9f, 1.5f), new Vector2(2f, 6f));
 
         Rest("mire_checkpoint", 51.5f, 0); Rest("mire_coven_checkpoint", 251f, 1);
 
@@ -735,7 +737,7 @@ public static class MireBuilder {
             ("The Sitting Hut", new Rect(46, -23, 75, 49.5f)), ("Thorn Nook", new Rect(36, 11, 10, 6)), ("Larder", new Rect(30, -38, 26, 14.4f)), ("Lamp Well", new Rect(-8, -47, 38, 34.4f)), ("Cellar", new Rect(56, -41, 24, 12)),
             ("Canopy", new Rect(58, 27.5f, 100, 27.5f)), ("The Long Fall", new Rect(140, 9.8f, 18, 17.2f)), ("Crossroads", new Rect(121, -4, 38, 13.3f)), ("Drowned Street", new Rect(159, -7, 75, 31)),
             ("Under the House", new Rect(84, -34, 35, 10.4f)), ("Root Gallery", new Rect(119, -37, 44, 26)), ("Broken Causeway", new Rect(163, -25, 38, 15)), ("Spore Hall", new Rect(201, -26, 41, 18.4f)),
-            ("Last Rest", new Rect(234, -7.2f, 33, 17.2f)), ("Nest", new Rect(267, 1, 45, 19)), ("Beyond", new Rect(312, 1, 27, 10)) };
+            ("Last Rest", new Rect(234, -7.2f, 33, 17.2f)), ("Nest", new Rect(267, 1, 45, 19)), ("Beyond", new Rect(312, 1, 36, 10)) };
         for (int i = 0; i < list.Length; i++) {
             Transform t = i == 0 ? first : Object.Instantiate(first.gameObject, rooms).transform;
             t.name = list[i].name;

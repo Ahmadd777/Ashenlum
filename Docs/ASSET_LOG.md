@@ -10,5 +10,5 @@ for the Steam AI disclosure.
 | Assets/Sprites/Mire/*.png | drawn as code by Claude (`Tools/art/*.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam. Redraw: run the script, then `Tools/art/render.ps1` |
 | Assets/Sprites/Icons/Items.png | drawn as code by Claude (`Tools/art/items.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam |
 | Assets/Sprites/Player/Weapons.png | drawn as code by Claude (`Tools/art/weapons.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam |
-| Assets/Sprites/World/Skin/*.png | drawn as code by Claude (`Tools/art/ground.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
-| Assets/Sprites/Cinder/*.png | drawn as code by Claude (`Tools/art/cinder.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
+| Assets/Sprites/World/Skin/*.png | drawn as code by Claude (`Tools/art/ground.js`, ash edges by `works.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
+| Assets/Sprites/Cinder/*.png | drawn as code by Claude (`Tools/art/cinder.js`, `works.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
