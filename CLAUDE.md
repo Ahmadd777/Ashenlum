@@ -26,7 +26,9 @@ The hook every feature should serve: **the closer you are to death, the stronger
   `TilemapDresser.RebuildCollision`, or the player falls through; `TilemapDresser.Dress` lays the grass.
 - Before building a room, enemy or boss read `Docs/DESIGN_RULES.md`. Art drawn as code lives in `Tools/art`;
   `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path.
-- Playtest a level from the editor with `PlayerInput.Autoplay` (editor only): it feeds scripted input.
+- Playtest from the editor with `Assets/Editor/Playtest.cs` (walk a route, take pictures, measure weapons, dive).
+- Shop goods, talismans and weapons are made by `Assets/Editor/ItemsBuilder.cs`; after rebuilding a scene run
+  Ashenlum > Bake the map.
 - Saves: `%USERPROFILE%\AppData\LocalLow\TheCompany\Ashenlum` (`save_slot.json`, `save_run_00..02.json`).
 
 ## How the code is put together

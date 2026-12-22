@@ -62,6 +62,12 @@ public class RunSave {
     public int          strengthLevel;
     public List<string> ownedTalismans    = new();
     public List<string> equippedTalismans = new();
+    public int          extraTalismanSlots;
+    public bool         lastLightSpent;
+
+    // Empty means the starting blade.
+    public List<string> ownedWeapons = new();
+    public string       equippedWeapon;
 
     public List<string> ownedAbilities = new();
     public string       equippedAbility;
@@ -70,6 +76,7 @@ public class RunSave {
     public bool isDashUnlocked;
     public bool isDoubleJumpUnlocked;
     public bool isWallJumpUnlocked;
+    public bool isDiveUnlocked;
 
     [Header("World")]
     public List<string> seenEvents      = new();

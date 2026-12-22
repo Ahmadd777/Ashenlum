@@ -117,7 +117,37 @@ public class PlayerCombat : MonoBehaviour {
     private Vector3[] attackBaseScales;
     private Vector3[] attackBasePositions;
 
-    private float CooldownNow => attackCooldown / (attackSpeed * RateFor(Stability));
+    // An enemy cannot be hurt for 0.1s after a hit, so swinging faster than this only wastes hits.
+    // Speed past the limit is paid out as damage instead.
+    [SerializeField] private float shortestGap = 0.125f;
+    private float SpeedToSpare => Mathf.Max(1f, shortestGap / WantedCooldown);
+    private float CooldownNow => Mathf.Max(shortestGap, WantedCooldown);
+
+    private float WantedCooldown => attackCooldown / (attackSpeed * RateFor(Stability) * (Held != null ? Held.rate : 1f) * SwiftEmber);
+
+    private static GameRunProfile Run => GameManager.Instance != null ? GameManager.Instance.activeRun : null;
+
+    // Null is the blade: every field below then keeps its own number.
+    private static Weapon Held => Run != null ? Run.equippedWeapon : null;
+
+    // What the shop's strength adds to any blow of his.
+    public int StrengthBonus => Run != null && strength != null ? Run.strengthLevel * strength.damagePerLevel : 0;
+
+    private float SwiftEmber {
+        get {
+            float worn = Run != null ? Run.Worn(TalismanType.SwiftEmber) : 0f;
+            if (worn <= 0f) return 1f;
+            return Stability == StabilityState.Low ? 1f + worn : Stability == StabilityState.High ? 0.9f : 1f;
+        }
+    }
+
+    private float dashEndedAt = -10f;
+    private float lastHitAt = -10f;
+    private int chainCount;
+
+    private void OnEnable() { if (movement != null) movement.DashEnded += OnDashEnded; }
+    private void OnDisable() { if (movement != null) movement.DashEnded -= OnDashEnded; }
+    private void OnDashEnded() => dashEndedAt = Time.time;
 
     private StabilityState Stability => health.CurrentStabilityState;
 
@@ -202,8 +232,14 @@ public class PlayerCombat : MonoBehaviour {
                 break;
         }
 
-        if (GameManager.Instance != null && strength != null)
-            damage += GameManager.Instance.activeRun.strengthLevel * strength.damagePerLevel;
+        damage += StrengthBonus;
+
+        Weapon weapon = Held;
+        bool lunging = weapon != null && attackType == AttackType.Side && Time.time < dashEndedAt + weapon.lungeWindow;
+        float weight = SpeedToSpare * (weapon == null ? 1f : weapon.damage * (lunging ? weapon.lungeDamage : 1f));
+        // Half rounds up: the engine's own rounding sends 2.5 to 2.
+        damage = Mathf.Max(1, Mathf.FloorToInt(damage * weight + 0.5f));
+        if (lunging) rb.linearVelocity = new Vector2(attackDir * weapon.lungeSpeed, rb.linearVelocity.y);
 
         // Per swing, so healing, resting and loading all resolve with no wiring.
         ApplyAttackSize(SizeFor(Stability));
@@ -217,6 +253,7 @@ public class PlayerCombat : MonoBehaviour {
         activeCollider.enabled = true;
 
         ProcessAttackHit(activeCollider, attackType);
+        if (weapon != null && weapon.lanceLength > 0f && Stability == StabilityState.Low) ThrowLance(weapon, activeCollider, attackType);
         Swung?.Invoke(activeCollider.bounds.center);
 
         yield return new WaitForSeconds(active);
@@ -236,11 +273,14 @@ public class PlayerCombat : MonoBehaviour {
 
         // Position scales too, so the arrangement grows outward instead of in place.
         // The offsets already point the right way, so one multiply covers all four.
+        float reach = Held != null ? Held.reach : 1f, width = Held != null ? Held.width : 1f;
         for (int i = 0; i < attackScalers.Length; i++) {
             if (attackScalers[i] == null) continue;
 
-            attackScalers[i].localScale = attackBaseScales[i] * scale;
-            attackScalers[i].localPosition = attackBasePositions[i] * scale;
+            // The first two boxes point sideways, the last two up and down.
+            var shape = i < 2 ? new Vector3(reach, width, 1f) : new Vector3(width, reach, 1f);
+            attackScalers[i].localScale = Vector3.Scale(attackBaseScales[i], shape) * scale;
+            attackScalers[i].localPosition = attackBasePositions[i] * (scale * reach);
         }
 
         // Overlap runs later this frame, and physics only refreshes shapes on its own step.
@@ -306,13 +346,17 @@ public class PlayerCombat : MonoBehaviour {
             if (damageable != null && !hitDamageables.Contains(damageable)) {
                 hitDamageables.Add(damageable);
 
-                bool destroyed = damageable.TakeDamage( damage, transform.position  );
+                // Once a swing, however many it touched.
+                bool blow = !recoilApplied && CountChain();
+                int dealt = blow ? Mathf.RoundToInt(damage * Held.chainDamage) : damage;
+                bool destroyed = damageable.TakeDamage(dealt, transform.position);
 
                 SoundManager.Play(destroyed ? SoundId.Kill : SoundId.HitDealt);
 
                 Transform hitTransform = ((MonoBehaviour)damageable).transform;
 
                 effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
+                if (blow) FinishChain(hitTransform.position);
 
                 if (!recoilApplied) {
                     TimeManager.Instance.HitStop(  destroyed ? killPauseTime : hitPauseTime );
@@ -343,6 +387,49 @@ public class PlayerCombat : MonoBehaviour {
 
 }
 
+
+    // WEAPON HABITS
+
+    // True on the hit that completes the chain. Too slow, and it starts over.
+    private bool CountChain() {
+        if (Held == null || Held.chain <= 0) return false;
+
+        chainCount = Time.time <= lastHitAt + Held.chainGap ? chainCount + 1 : 1;
+        lastHitAt = Time.time;
+        if (chainCount < Held.chain) return false;
+
+        chainCount = 0;
+        return true;
+    }
+
+    private void FinishChain(Vector2 at) {
+        bool ember = Stability == StabilityState.Low && Held.emberBlast > 0f;
+        LightFlash.Ring(at, ember ? Held.emberBlast : 1f, 0.35f, lowSlashTint);
+        if (ember) Strike(Physics2D.OverlapCircleAll(at, Held.emberBlast, filter.layerMask), damage);
+    }
+
+    // Light keeps going where the spear stops, through everything but rock.
+    private void ThrowLance(Weapon weapon, Collider2D box, AttackType type) {
+        Vector2 dir = type == AttackType.Up ? Vector2.up : type == AttackType.Down ? Vector2.down : Vector2.right * attackDir;
+        Vector2 from = box.bounds.center;
+        float tip = type == AttackType.Side ? box.bounds.extents.x : box.bounds.extents.y;
+
+        RaycastHit2D wall = Physics2D.Raycast(from, dir, tip + weapon.lanceLength, groundLayer);
+        float length = wall.collider != null ? wall.distance : tip + weapon.lanceLength;
+        Vector2 size = type == AttackType.Side ? new Vector2(length, 0.7f) : new Vector2(0.7f, length);
+
+        LightFlash.Streak(from, from + dir * length, 0.5f, lowSlashTint);
+        Strike(Physics2D.OverlapBoxAll(from + dir * length * 0.5f, size, 0f, filter.layerMask), Mathf.Max(1, Mathf.RoundToInt(damage * weapon.lanceDamage)));
+    }
+
+    // Whatever the swing itself already touched is left alone.
+    private void Strike(Collider2D[] found, int dmg) {
+        foreach (Collider2D c in found) {
+            if (c.transform.root == transform) continue;
+            IDamageable target = c.GetComponentInParent<IDamageable>();
+            if (target != null && hitDamageables.Add(target)) target.TakeDamage(dmg, transform.position);
+        }
+    }
 
     // getting data about which attack is happening
     private (Collider2D, AttackType) GetAttackData() {
@@ -391,7 +478,7 @@ public class PlayerCombat : MonoBehaviour {
         switch (type) {
             case AttackType.Side:
                 rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                rb.AddForce(new Vector2(-dir * recoilForceX, 0), ForceMode2D.Impulse);
+                rb.AddForce(new Vector2(-dir * recoilForceX * (Held != null ? Held.recoil : 1f), 0), ForceMode2D.Impulse);
                 break;
 
             // The target decides the launch, so pads can differ from enemies.
@@ -467,13 +554,16 @@ public class PlayerCombat : MonoBehaviour {
 
         GameObject slash = Instantiate(slashPrefab, transform);
 
-        slash.transform.localPosition = point.localPosition;
+        // The slash points along its own x whichever way it is turned.
+        float reach = Held != null ? Held.reach : 1f, width = Held != null ? Held.width : 1f;
+        slash.transform.localPosition = point.localPosition * reach;
         slash.transform.localRotation = rot;
 
         // Off the prefab's scale, not the instance's, so it cannot compound.
         StabilityState tier = Stability;
         float grow = tier == StabilityState.High ? 1f : tier == StabilityState.Mid ? midSlashGrow : lowSlashGrow;
-        slash.transform.localScale = slashPrefab.transform.localScale * SizeFor(tier) * grow;
+        slash.transform.localScale = Vector3.Scale(slashPrefab.transform.localScale, new Vector3(reach, width, 1f)) * SizeFor(tier) * grow;
+        if (Held != null) slash.GetComponent<SpriteRenderer>().color = Held.slashTint;
 
         if (tier != StabilityState.High)
             slash.GetComponent<SpriteRenderer>().color = tier == StabilityState.Mid ? midSlashTint : lowSlashTint;

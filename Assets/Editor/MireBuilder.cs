@@ -101,6 +101,9 @@ public static class MireBuilder {
         Carve(242, 1, 262, 9); Carve(263, 1, 267, 6); Carve(268, 1, 310, 19);
         Carve(311, 1, 323, 6); Carve(324, 1, 338, 10);
 
+        // Under two cracked floors: a drop from the street to the causeway, and a vault in the canopy's rock.
+        Carve(215, -11, 219, -5); Carve(103, 25, 112, 30); Carve(107, 31, 112, 35); Fill(111, 25, 112, 29);
+
         // The grass follows the rock only. Loose platforms wear their own roots.
         map.CompressBounds();
         TilemapDresser.Dress(map, new BoundsInt(-13, -50, 0, 356, 110, 1), Grass, "WorldArt (auto)");
@@ -244,8 +247,8 @@ public static class MireBuilder {
 
         // The branch in the first cavern belongs to a tree.
         Prop("tree_a", 78f, -23f, -4, 1.7f); Prop("tree_b", 115f, -4f, -5, 1.1f); Prop("tree_b", 153f, -4f, -5, 0.95f, false, true);
-        Prop("tree_a", 72f, 31f, -4, 1.3f, false, true); Prop("tree_b", 108f, 36f, -5, 1f); Prop("tree_a", 136f, 40f, -4, 0.62f);
-        Prop("tree_b", 218f, -4f, -5, 1.2f); Prop("tree_b", 258f, 1f, -5, 0.75f); Prop("tree_a", 331f, 1f, -5, 0.75f, false, true);
+        Prop("tree_a", 72f, 31f, -4, 1.3f, false, true); Prop("tree_b", 103.6f, 32f, -5, 1f); Prop("tree_a", 136f, 40f, -4, 0.62f);
+        Prop("tree_b", 222.5f, -4f, -5, 1.2f); Prop("tree_b", 258f, 1f, -5, 0.75f); Prop("tree_a", 331f, 1f, -5, 0.75f, false, true);
         Prop("tree_a", 275f, 1f, -6, 1.35f); Prop("tree_b", 304f, 1f, -6, 1.5f, false, true);
 
         // The drowned street. Every roof the player runs on is the top of a home.
@@ -396,8 +399,12 @@ public static class MireBuilder {
             Pole("rope", x - 0.25f, 35.4f, 55f, -3);
         }
 
-        Money("mire_money_3", 39f, 11f); Money("mire_money_4", 333f, 1f); Money("mire_money_5", -3f, -30f); Money("mire_money_6", 78f, -38f);
+        Money("mire_money_3", 39f, 11f); Money("mire_money_4", 328f, 1f); Money("mire_money_5", -3f, -30f); Money("mire_money_6", 78f, -38f);
         Money("mire_money_7", 142f, 13f); Money("mire_money_8", 187f, -7f); Money("mire_money_9", 205f, -7f); Money("mire_money_10", 85.5f, -34f); Money("mire_money_11", 218f, -16f);
+        Cracked("mire_floor_street", 215, 219, -4); Cracked("mire_floor_vault", 107, 112, 36);
+        Prize("mire_vault_setting", 104.5f, 25f, "good", "Assets/Data/Talismen/Talisman Slot.asset", null);
+        Money("mire_money_12", 108.5f, 25f);
+        Prize("mire_light_dive", 334f, 1f, "coreAbility", "Assets/Data/Abilities/Dive - Core.asset", null);
         Prize("mire_perch_strength", 107.5f, 49f, "strength", "Assets/Data/Strengths/StrengthUpgrade.asset", null);
 
         GameObject wall = Prefab("Assets/prefabs/Builds/BreakableWall.prefab", "[Mire] Cracked wall");
@@ -497,7 +504,9 @@ public static class MireBuilder {
             MireAssets.Light(pane.transform, "Light", Vector2.zero, 5f, 1.5f);
             windows[i] = pane.gameObject;
         }
-        MireAssets.Set(go.AddComponent<StandingHut>(), "body", body.transform, "windows", windows);
+        // Something sits in the doorway, once there is a doorway.
+        Prize("mire_hut_kindling", 93f, -16f, "talisman", "Assets/Data/Talismen/Kindling.asset", go.transform);
+        MireAssets.Set(go.AddComponent<StandingHut>(), "body", body.transform, "windows", windows, "inside", go.transform.Find("[Mire] mire_hut_kindling").gameObject);
         var so = new SerializedObject(go.GetComponent<StandingHut>());
         SerializedProperty ids = so.FindProperty("lampIds");
         string[] great = { "mire_lamp_well", "mire_lamp_canopy", "mire_lamp_street" };
@@ -511,6 +520,25 @@ public static class MireBuilder {
         go.transform.SetParent(root, false);
         go.transform.position = new Vector3(ax, ay, 0f);
         MireAssets.Set(go.AddComponent<LightRail>(), "end", new Vector2(bx - ax, by - ay));
+    }
+
+    // Only a Light Dive goes through. Its light shows from the first visit, long before he can.
+    private static void Cracked(string id, int a, int b, int top) {
+        float w = b - a + 1;
+        SpriteRenderer sr = Prop("cracked", (a + b + 1) * 0.5f, top, 5, 1f);
+        sr.name = "Cracked floor " + id;
+        sr.transform.localScale = new Vector3(w / 5f, 1f, 1f);
+        sr.gameObject.layer = LayerMask.NameToLayer("Ground");
+        MireAssets.Light(sr.transform, "Light", new Vector2(0f, -0.8f), 4f, 0.9f);
+        var box = sr.gameObject.AddComponent<BoxCollider2D>();
+        box.size = new Vector2(5f, 1.6f);
+        box.offset = new Vector2(0f, -0.8f);
+        MireAssets.Set(sr.gameObject.AddComponent<CrackedFloor>(), "floorId", id);
+        // What grows on it goes with it.
+        for (int i = scenery.childCount - 1; i >= 0; i--) {
+            Transform t = scenery.GetChild(i);
+            if (t != sr.transform && t.name.StartsWith("reeds") && t.position.x > a - 0.5f && t.position.x < b + 1.5f && Mathf.Abs(t.position.y - top) < 0.5f) t.SetParent(sr.transform, true);
+        }
     }
 
     private static void Rotten(float x, float top) {

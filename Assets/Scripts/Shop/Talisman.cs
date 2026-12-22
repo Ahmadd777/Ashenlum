@@ -3,10 +3,16 @@ using UnityEngine;
 public enum TalismanType {
     MaxHealth,
     BurstHeal,
-    Dash
+    Dash,
+    // The rest bend the stability rules instead of adding to a number.
+    EmberHeart,   // tiers start this much earlier (0.12 = 12% of health), and hits hurt more
+    LastLight,    // once per rest a killing blow leaves one health
+    GreedyFlame,  // lumens times amount in ember, half while steady
+    SwiftEmber,   // swing rate +amount in ember, a little slower while steady
+    Kindling      // a kill in ember gives back amount health, never out of ember
 }
 
-// Owned forever, two equipped. Bonuses are derived, never banked.
+// Owned forever, a few equipped. Bonuses are derived, never banked.
 [CreateAssetMenu(fileName = "New Talisman", menuName = "Ashenlum/Talisman")]
 public class Talisman : ShopGood {
     [Header("Effect")]

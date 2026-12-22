@@ -27,6 +27,14 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
         if (sprite != null) mat = sprite.material;
     }
 
+    // The safe moment belongs to blows; a burn hands it straight back.
+    public bool TakeBurn(int damage, Vector2 attackerPos) {
+        if (Time.time < safeUntil) return false;
+        bool dead = TakeDamage(damage, attackerPos);
+        safeUntil = 0f;
+        return dead;
+    }
+
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (IsDead || Time.time < safeUntil) return false;
 

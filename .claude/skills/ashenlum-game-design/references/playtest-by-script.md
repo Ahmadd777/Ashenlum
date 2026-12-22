@@ -3,6 +3,27 @@
 Runs through the Unity MCP tool `Unity_RunCommand`. `PlayerInput.Autoplay` (editor only) feeds the same
 code path a real key does, so what passes here is what a player can do.
 
+## The ready-made tool: `Assets/Editor/Playtest.cs`
+
+Use this first; the hand-written walker below is only for something it cannot do. Every call returns at once
+and logs its result, so wait for the tag.
+
+| Call | What it does | Log |
+| --- | --- | --- |
+| `Begin()`, then `Enter("Mire", "Mire_1")` until it says `ready` | plays, loads slot 3, goes to the scene | |
+| `Walk("x,floor,mode[,extra]; ...")` | walks a route; modes are listed at the top of the file | `[WALK] stuck=0` |
+| `Shoot("name,x,floor; ...")` | pictures into `Temp/shots` | |
+| `Spar("ember-blade lumen-spear", x, floor)` | damage per weapon at 2, 4, 6 and 9 units, steady and ember | `[SPAR] done` |
+| `Lunge("lumen-spear", x, floor)` | one blow standing, one after a dash; after `Spar` | `[LUNGE]` |
+| `Dive("x,feet; ...")` | Light Dive from each spot, with pictures | `[DIVE] done` |
+| `Forget("id", ...)` | makes events and broken walls new again; load the scene after it | |
+
+One timed test at a time: two at once feed the same input and both results are rubbish. Clear spawned
+pickups after counting them: 800 on the ground slow the editor to a crawl.
+
+What `Spar` caught: burn ticks gave enemies their safe moment, so half the swings near death did nothing. Small
+damage that rides along with a blow goes through `IDamageable.TakeBurn`, never `TakeDamage`.
+
 ## Steps
 
 1. Open `Assets/Scenes/MainMenu.unity`, then `Unity_ManageEditor` Play. Wait 4 s.

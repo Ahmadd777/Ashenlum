@@ -15,6 +15,7 @@ public static class WorldReset {
         // Unloaded scenes cannot be told anything; emptying the set is what revives them.
         GameRunProfile run = GameManager.Instance != null ? GameManager.Instance.activeRun : null;
         run?.temporaryRemoved.Clear();
+        if (run != null) run.lastLightSpent = false;
 
         for (int i = enemies.Count - 1; i >= 0; i--) {
             EnemyHealth enemy = enemies[i];

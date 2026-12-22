@@ -12,6 +12,8 @@ public class Reward : Interactable {
 
     // Goes through the shop asset, so the level cap lives in one place.
     [SerializeField] private StrengthUpgrade strength;
+    // Anything else a shop could sell: a weapon, a chart, a talisman setting.
+    [SerializeField] private ShopGood good;
 
     // Shows whatever is assigned above. Reading the same icon the inventory reads means the
     // pedestal cannot end up advertising something different from what it hands over.
@@ -27,7 +29,7 @@ public class Reward : Interactable {
         if (string.IsNullOrEmpty(rewardId))
             Debug.LogError($"[Reward] '{name}' has no Reward Id, so it cannot be saved.", this);
 
-        if (coreAbility == null && activeAbility == null && talisman == null && strength == null)
+        if (coreAbility == null && activeAbility == null && talisman == null && strength == null && good == null)
             Debug.LogError($"[Reward] '{name}' grants nothing.", this);
     }
 
@@ -37,6 +39,7 @@ public class Reward : Interactable {
         if (activeAbility != null) return activeAbility.icon;
         if (talisman != null) return talisman.icon;
         if (strength != null) return strength.icon;
+        if (good != null) return good.icon;
 
         return null;
     }
@@ -103,6 +106,7 @@ public class Reward : Interactable {
 
         // SoldOut is the cap check the shop already uses.
         if (strength != null && !strength.SoldOut(run)) strength.Purchase(run);
+        if (good != null && !good.SoldOut(run)) good.Purchase(run);
 
         GameManager.Instance.RegisterEvent(rewardId);
         GameManager.Instance.MarkDirty();

@@ -77,6 +77,38 @@ public class GameRunProfile {
     }
 
     public const int TalismanSlots = 2;
+    // Bought on top of the first two.
+    public int extraTalismanSlots;
+
+    public void AddTalismanSlot(TalismanSlot slot) {
+        extraTalismanSlots++;
+        System.Array.Resize(ref equippedTalismans, TalismanSlots + extraTalismanSlots);
+        Notification.Show(slot.icon, slot.DisplayName, slot.description);
+    }
+
+    // WEAPONS. Nothing equipped means the blade he starts with.
+    public List<Weapon> ownedWeapons = new();
+    public Weapon equippedWeapon;
+
+    public bool OwnsWeapon(Weapon w) => w != null && ownedWeapons.Contains(w);
+
+    // Straight into the hand: something this dear should be felt at once.
+    public void AddWeapon(Weapon w) {
+        if (w == null || ownedWeapons.Contains(w)) return;
+
+        ownedWeapons.Add(w);
+        equippedWeapon = w;
+        Notification.Show(w.icon, w.DisplayName, w.description);
+    }
+
+    // The blade, then each bought weapon, then the blade again.
+    public void NextWeapon() {
+        int i = equippedWeapon == null ? -1 : ownedWeapons.IndexOf(equippedWeapon);
+        equippedWeapon = i + 1 < ownedWeapons.Count ? ownedWeapons[i + 1] : null;
+    }
+
+    // Last Light is spent until the next rest.
+    public bool lastLightSpent;
 
     public int strengthLevel = 0;
 
@@ -123,6 +155,9 @@ public class GameRunProfile {
     public float bonusHealPercent => Sum(TalismanType.BurstHeal);
     public int bonusDashes => Mathf.RoundToInt(Sum(TalismanType.Dash));
 
+    // Zero when it is not worn, so it doubles as the question "is it on?".
+    public float Worn(TalismanType type) => Sum(type);
+
     private float Sum(TalismanType type) {
         float total = 0f;
         foreach (Talisman t in equippedTalismans)
@@ -152,6 +187,7 @@ public class GameRunProfile {
     public bool isDashUnlocked = false;
     public bool isDoubleJumpUnlocked = false;
     public bool isWallJumpUnlocked = false;
+    public bool isDiveUnlocked = false;
 
 
     public bool IsAbilityUnlocked(AbilityType ability) {
@@ -159,6 +195,7 @@ public class GameRunProfile {
             case AbilityType.Dash:       return isDashUnlocked;
             case AbilityType.DoubleJump: return isDoubleJumpUnlocked;
             case AbilityType.WallJump:   return isWallJumpUnlocked;
+            case AbilityType.Dive:       return isDiveUnlocked;
             default:                     return false;
         }
     }
@@ -168,6 +205,7 @@ public class GameRunProfile {
             case AbilityType.Dash:       isDashUnlocked       = value; break;
             case AbilityType.DoubleJump: isDoubleJumpUnlocked = value; break;
             case AbilityType.WallJump:   isWallJumpUnlocked   = value; break;
+            case AbilityType.Dive:       isDiveUnlocked       = value; break;
         }
     }
 
@@ -187,10 +225,14 @@ public class GameRunProfile {
             checkpointEntranceId = checkpointEntranceId,
             lumens               = lumens,
             strengthLevel        = strengthLevel,
+            extraTalismanSlots   = extraTalismanSlots,
+            equippedWeapon       = equippedWeapon != null ? equippedWeapon.Id : "",
+            lastLightSpent       = lastLightSpent,
             equippedAbility      = equippedAbility != null ? equippedAbility.Id : "",
             isDashUnlocked       = isDashUnlocked,
             isDoubleJumpUnlocked = isDoubleJumpUnlocked,
             isWallJumpUnlocked   = isWallJumpUnlocked,
+            isDiveUnlocked       = isDiveUnlocked,
             droppedLumens        = droppedLumens,
             dropScene            = dropScene,
             dropPosition         = dropPosition,
@@ -204,6 +246,9 @@ public class GameRunProfile {
         save.permanentRemoved.AddRange(permanentRemoved);
         save.visitedRooms.AddRange(visitedRooms);
         save.ownedAreaMaps.AddRange(ownedAreaMaps);
+
+        foreach (Weapon w in ownedWeapons)
+            if (w != null) save.ownedWeapons.Add(w.Id);
 
         foreach (Talisman t in ownedTalismans)
             if (t != null) save.ownedTalismans.Add(t.Id);
@@ -243,9 +288,12 @@ public class GameRunProfile {
         checkpointEntranceId = save.checkpointEntranceId;
         lumens               = save.lumens;
         strengthLevel        = save.strengthLevel;
+        extraTalismanSlots   = save.extraTalismanSlots;
+        lastLightSpent       = save.lastLightSpent;
         isDashUnlocked       = save.isDashUnlocked;
         isDoubleJumpUnlocked = save.isDoubleJumpUnlocked;
         isWallJumpUnlocked   = save.isWallJumpUnlocked;
+        isDiveUnlocked       = save.isDiveUnlocked;
         droppedLumens        = save.droppedLumens;
         dropScene            = save.dropScene;
         dropPosition         = save.dropPosition;
@@ -261,7 +309,9 @@ public class GameRunProfile {
         ownedAreaMaps     = new HashSet<string>(save.ownedAreaMaps);
 
         ownedTalismans = new List<Talisman>();
-        equippedTalismans = new Talisman[TalismanSlots];
+        equippedTalismans = new Talisman[TalismanSlots + extraTalismanSlots];
+        ownedWeapons = new List<Weapon>();
+        equippedWeapon = null;
         bundles = new Dictionary<LumenBundle, int>();
         ownedAbilities = new List<ActiveAbility>();
         equippedAbility = null;
@@ -272,6 +322,12 @@ public class GameRunProfile {
             Talisman t = db.FindGood<Talisman>(id);
             if (t != null) ownedTalismans.Add(t);
         }
+
+        foreach (string id in save.ownedWeapons) {
+            Weapon w = db.FindGood<Weapon>(id);
+            if (w != null) ownedWeapons.Add(w);
+        }
+        equippedWeapon = db.FindGood<Weapon>(save.equippedWeapon);
 
         for (int i = 0; i < equippedTalismans.Length && i < save.equippedTalismans.Count; i++)
             equippedTalismans[i] = db.FindGood<Talisman>(save.equippedTalismans[i]);

@@ -32,6 +32,12 @@ own articles (list at the end) and from measuring our own game. A rule here beat
 12. **Headroom**: a full jump needs 9.2 clear (7 up plus the body). A ledge overhead cuts it, so where the gap
    is 3 or more under one, make the step 3.
 
+13. **Nothing floats.** A platform hangs from a rope, stands on a post or grows from a wall. What grows on a
+   floor that breaks goes with it.
+14. **Every screen has something that answers the player**: a lamp to feed, a switch, a floor that breaks, a
+   thing that looks back. Scenery alone still reads as empty.
+15. **Walls are 3 cells or wider**, or the grass tiles do not close and the edge looks cut.
+
 ## Enemies
 
 1. **One enemy, one question.** Each punishes one lazy habit (standing still, mashing, dashing blindly).

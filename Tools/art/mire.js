@@ -146,6 +146,16 @@ add('house_7', 448, 460, (w, h) => house(w, h, 3), .5, 1); add('house_10', 448, 
 add('roof_7', 500, 120, roof, .5, 1 - 10 / 120); add('roof_4', 300, 120, roof, .5, 1 - 10 / 120); add('plank_4', 264, 74, planks, .5, 1 - 11 / 74);
 add('pane', 150, 150, (w, h) => { const x = w / 2, y = h / 2; return K.glow(x, y, 74, P.glow, .7) + K.path(`M${x - 17} ${y + 20}L${x - 19} ${y - 10}Q${x} ${y - 34} ${x + 17} ${y - 11}L${x + 16} ${y + 19}Z`, '#cfe86a') + K.path(`M${x} ${y - 22}V${y + 20}M${x - 18} ${y}H${x + 17}`, 'none', 3, S.dark); }, .5, .5); add('cage', 130, 230, cage, .5, 1); add('sign', 230, 270, sign); add('shells', 210, 66, shells); add('eyes', 110, 60, eyes, .5, .5);
 
+// A slab that light has already found the way through. 5 x 1.75 units: only a Light Dive breaks it.
+function cracked(w, h) {
+    let s = K.path(`M2 14Q${w * .25} 6 ${w * .5} 11T${w - 2} 13L${w - 6} ${h - 26}L${w * .8} ${h - 8}L${w * .62} ${h - 22}L${w * .42} ${h - 4}L${w * .2} ${h - 20}L6 ${h - 12}Z`, S.soft, 4, S.ink);
+    s += K.path(`M6 17Q${w * .25} 9 ${w * .5} 14T${w - 6} 16`, 'none', 5, S.rim);
+    const cracks = [`M${w * .5} 14L${w * .46} 40L${w * .54} 62L${w * .49} ${h - 10}`, `M${w * .47} 42L${w * .34} 52L${w * .28} 80L${w * .2} 88`, `M${w * .53} 60L${w * .68} 48L${w * .74} 74L${w * .84} 84`, `M${w * .2} 14L${w * .24} 36L${w * .16} 56`, `M${w * .8} 14L${w * .77} 34L${w * .86} 50`];
+    for (const c of cracks) s += K.path(c, 'none', 11, '#8f6bd6', 'opacity=".4"') + K.path(c, 'none', 4.5, '#ead9ff');
+    return s;
+}
+add('cracked', 320, 112, cracked, .5, 1 - 12 / 112);
+
 function pack(list, W, file, bg) { // rows, tallest first
     let x = 0, y = 0, row = 0, s = ''; const out = [];
     for (const it of [...list].sort((a, b) => b.h - a.h)) { if (x + it.w + 4 > W) { x = 0; y += row + 4; row = 0; } s += `<svg x="${x}" y="${y}" width="${it.w}" height="${it.h}" viewBox="0 0 ${it.w} ${it.h}" overflow="hidden">${it.draw(it.w, it.h)}</svg>`; out.push({ name: it.name, x, y, w: it.w, h: it.h, px: it.px, py: it.py }); x += it.w + 4; row = Math.max(row, it.h); }

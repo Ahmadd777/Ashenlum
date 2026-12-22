@@ -49,8 +49,150 @@ public static class Playtest {
         return "ready";
     }
 
+    // Swings each weapon for three seconds at four targets that never move or die, at full health
+    // and near death, and logs what each target lost: "[SPAR] weapon health: 2u=.. 4u=.. 6u=.. 9u=..".
+    // Ids separated by spaces; "ember-blade" is the starting blade.
+    public static void Spar(string weapons, float x, float floor) {
+        GameRunProfile run = GameManager.Instance.activeRun;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var health = player.GetComponent<PlayerHealth>();
+        float[] away = { 2f, 4f, 6f, 9f };
+        var dummies = new List<EnemyHealth>();
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID)) {
+            if (dummies.Count == away.Length) { e.gameObject.SetActive(false); continue; }
+            e.gameObject.SetActive(true);
+            foreach (MonoBehaviour m in e.GetComponentsInChildren<MonoBehaviour>()) if (m != e && m is not EnemyState) m.enabled = false;
+            e.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+            var so = new SerializedObject(e);
+            so.FindProperty("knockbackable").boolValue = false;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            e.transform.position = new Vector3(x + away[dummies.Count], floor + 1.2f, 0f);
+            dummies.Add(e);
+        }
+
+        var rounds = new List<(string id, bool low)>();
+        foreach (string id in weapons.Split(' ')) { rounds.Add((id, false)); rounds.Add((id, true)); }
+        int r = -1, swings = 0;
+        float until = 0f;
+        player.GetComponent<PlayerCombat>().Swung += _ => swings++;
+        // Sixty even frames a second of game time, however slowly the editor really runs.
+        Time.captureFramerate = 60;
+        void Tick() {
+            if (!EditorApplication.isPlaying || body == null) { Time.captureFramerate = 0; EditorApplication.update -= Tick; return; }
+            body.position = new Vector2(x, floor + 1.19f);
+            body.linearVelocity = Vector2.zero;
+            // Touching a target still hurts; the tier under test must hold.
+            if (r >= 0 && rounds[r].low && health.CurrentHP < health.MaxHP / 5) health.Heal(health.MaxHP / 5 - health.CurrentHP);
+            if (Time.time < until) return;
+            if (r >= 0) {
+                string line = $"[SPAR] {rounds[r].id} {(rounds[r].low ? "ember " : "steady")}: swings={swings}";
+                for (int i = 0; i < dummies.Count; i++) line += $" {away[i]}u={100000 - Hp(dummies[i], -1)}";
+                Debug.Log(line);
+            }
+            if (++r >= rounds.Count) { EditorApplication.update -= Tick; PlayerInput.Autoplay = null; run.equippedWeapon = null; Time.captureFramerate = 0; Debug.Log("[SPAR] done"); return; }
+            Weapon w = GameManager.Instance.Assets.FindGood<Weapon>(rounds[r].id);
+            run.equippedWeapon = rounds[r].id == Weapon.BladeId ? null : w;
+            health.Heal(9999);
+            if (rounds[r].low) health.Drain(Mathf.RoundToInt(health.MaxHP * 0.8f));
+            foreach (EnemyHealth d in dummies) Hp(d, 100000);
+            until = Time.time + 3f;
+            swings = 0;
+        }
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { attack = Time.frameCount % 2 == 0 };
+        player.GetComponent<PlayerState>().IsFacingRight = true;
+        EditorApplication.update += Tick;
+    }
+
+    // One swing of the held weapon from a standstill, then one straight after a dash, both to the right.
+    // "[LUNGE] lumen-spear still=9 dashed=18". Spar must have run first: it leaves its targets standing.
+    public static void Lunge(string weapon, float x, float floor) {
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var health = player.GetComponent<PlayerHealth>();
+        var dummies = new List<EnemyHealth>(Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.InstanceID));
+        for (int i = 0; i < dummies.Count; i++) dummies[i].transform.position = new Vector3(x + 5f + i * 4f, floor + 1.2f, 0f);
+        GameManager.Instance.activeRun.equippedWeapon = GameManager.Instance.Assets.FindGood<Weapon>(weapon);
+        GameManager.Instance.activeRun.isDashUnlocked = true;
+        Time.captureFramerate = 60;
+        int round = -1, still = 0;
+        float began = 0f, dashEnded = 0f;
+        var movement = player.GetComponent<PlayerMovement>();
+        System.Action ended = () => dashEnded = Time.time;
+        movement.DashEnded += ended;
+        PlayerInput.Autoplay = () => {
+            float t = Time.time - began;
+            bool dashing = round == 1;
+            return new PlayerInput.Scripted {
+                move = dashing && t < 0.6f ? Vector2.right : Vector2.zero,
+                dash = dashing && t > 0.2f && t < 0.3f,
+                attack = dashing ? dashEnded > began && Time.time < dashEnded + 0.1f : t > 0.2f && t < 0.3f
+            };
+        };
+        void Tick() {
+            if (!EditorApplication.isPlaying || body == null) { Time.captureFramerate = 0; EditorApplication.update -= Tick; return; }
+            if (round >= 0 && Time.time < began + 1.2f) return;
+            int most = 0;
+            foreach (EnemyHealth d in dummies) most = Mathf.Max(most, 100000 - Hp(d, -1));
+            if (round == 0) still = most;
+            if (++round > 1) {
+                Debug.Log($"[LUNGE] {weapon} still={still} dashed={most}");
+                EditorApplication.update -= Tick; movement.DashEnded -= ended; PlayerInput.Autoplay = null; Time.captureFramerate = 0;
+                GameManager.Instance.activeRun.equippedWeapon = null;
+                return;
+            }
+            health.Heal(9999);
+            foreach (EnemyHealth d in dummies) Hp(d, 100000);
+            body.position = new Vector2(x + (round == 0 ? 2f : -6f), floor + 1.19f);
+            body.linearVelocity = Vector2.zero;
+            player.GetComponent<PlayerState>().IsFacingRight = true;
+            began = Time.time;
+        }
+        EditorApplication.update += Tick;
+    }
+
+    // Drops the player from each "x,feet" and dives: logs where he ends up. "[DIVE] 217,-4 -> 217.0,-26.0".
+    public static void Dive(string spots) {
+        GameManager.Instance.activeRun.isDiveUnlocked = true;
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) e.gameObject.SetActive(false);
+        Time.captureFramerate = 60;
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        var dive = body.GetComponentInChildren<LightDive>();
+        System.IO.Directory.CreateDirectory("Temp/shots");
+        bool was = false;
+        string[] list = spots.Split(';');
+        int i = -1;
+        float began = 0f;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = Vector2.down, dash = Time.time > began + 0.15f && Time.time < began + 0.3f };
+        void Tick() {
+            if (!EditorApplication.isPlaying) { EditorApplication.update -= Tick; return; }
+            // A picture of every landing: Temp/shots/dive_0.png and so on.
+            if (was && !dive.Diving) ScreenCapture.CaptureScreenshot($"Temp/shots/dive_{i}.png");
+            was = dive.Diving;
+            if (i >= 0 && Time.time < began + 1.6f) return;
+            if (i >= 0) Debug.Log($"[DIVE] {list[i].Trim()} -> {body.position.x:0.0},{body.position.y - 1.19f:0.0}");
+            if (++i >= list.Length) { EditorApplication.update -= Tick; PlayerInput.Autoplay = null; Time.captureFramerate = 0; Debug.Log("[DIVE] done"); return; }
+            string[] p = list[i].Trim().Split(',');
+            body.position = new Vector2(float.Parse(p[0], CultureInfo.InvariantCulture), float.Parse(p[1], CultureInfo.InvariantCulture) + 1.19f);
+            body.linearVelocity = Vector2.zero;
+            began = Time.time;
+        }
+        EditorApplication.update += Tick;
+    }
+
+    // Reads an enemy's health, or sets it first when given one.
+    private static int Hp(EnemyHealth e, int set) {
+        var so = new SerializedObject(e);
+        SerializedProperty hp = so.FindProperty("hp");
+        if (set >= 0) { hp.intValue = set; so.ApplyModifiedPropertiesWithoutUndo(); }
+        return hp.intValue;
+    }
+
     public static void Forget(params string[] events) {
-        foreach (string e in events) GameManager.Instance.activeRun.seenEvents.Remove(e);
+        foreach (string e in events) {
+            GameManager.Instance.activeRun.seenEvents.Remove(e);
+            GameManager.Instance.activeRun.brokenWalls.Remove(e);
+        }
     }
 
     public static void Walk(string route, bool enemies = false) {

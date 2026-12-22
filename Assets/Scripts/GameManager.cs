@@ -173,7 +173,12 @@ public class GameManager : MonoBehaviour {
     // Written by SaveNow, which already rewrites the index for playTime.
     private int pendingKills;
 
-    public void CountKill() => pendingKills++;
+    public static event System.Action EnemyKilled;
+
+    public void CountKill() {
+        pendingKills++;
+        EnemyKilled?.Invoke();
+    }
 
     private ProfileEntry NewEntry(ProfileIndex index, int profileId) {
         ProfileEntry entry = new ProfileEntry {
@@ -439,6 +444,7 @@ public class GameManager : MonoBehaviour {
     // PLAYER DEATH
     public void PlayerDied(float respawnDelay) {
         activeRun.temporaryRemoved.Clear();
+        activeRun.lastLightSpent = false;
 
         DropShade();
         RunEcho.OnDeath(activeRun.HasShade);

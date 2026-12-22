@@ -24,6 +24,21 @@ decision. Weapons are bought from a smith NPC or found; equip only at rest point
 | Lumen Spear | Long reach, thrust and dash-lunge | Thrust | Lunge on attack while dashing | Thrust pierces every enemy in the line |
 | Twin Shards | Fast daggers, backstab bonus | Double damage from behind | Short invisibility after a backstab | Every hit throws a small shard forward |
 
+### What is built (2026-12-22)
+
+`Weapon : ShopGood` in `Scripts/Player/Weapons`, made by **Ashenlum > Items > Build items**. No trait classes:
+a weapon is numbers (reach, width, damage, rate) plus three optional behaviours (lunge, lance, chain), and
+`equippedWeapon == null` is the blade. Damage one target loses in 3 s, from `Playtest.Spar`, strength 3:
+
+| Weapon | Price | Full health, near / 6 units | Below 33%, near / 6 units |
+| --- | --- | --- | --- |
+| Ember Blade | start | 64 / 0 | 95 / 0 |
+| Lumen Spear | 500 | 54 / 48 | 118 / 102 (thrown, reaches 9) |
+| Cinder Fists | 350 | 84 / 0 | 127 / 0 |
+
+Spear: a strike straight after a dash does double (12 to 24). Run `Spar` again after touching any number.
+Still to do: Ash Scythe, Twin Shards, weapon upgrades. The plan below is the original one.
+
 ### How to build it (for Claude)
 
 - `WeaponDefinition : ScriptableObject` — id, name, icon, price, per-tier: damage, swing
@@ -46,7 +61,7 @@ decision. Weapons are bought from a smith NPC or found; equip only at rest point
 | Double Jump | High ledges | Second jump releases a downward flame burst | Built (twist new) |
 | Light Bolt | Far switches | Bolt pierces | Built (twist new) |
 | Light Tether | Swing from lanterns across chasms | Tether to an enemy pulls it to you | New |
-| Light Dive | Breaks cracked floors | Landing shockwave | New |
+| Light Dive | Breaks cracked floors | Landing shockwave grows: 2.5 / 3.5 / 5 units | Built, found in the Mire |
 | Lantern | Reveals hidden platforms in the dark | Lantern light burns enemies | New |
 
 Every new ability = one new lock type placed in earlier regions *before* the player has it,
@@ -58,9 +73,9 @@ so the world fills with places to come back to.
 | --- | --- | --- |
 | Weapons (4 to buy) | 300 – 900 | Big goals per region |
 | Weapon upgrades (3 per weapon) | 150 / 300 / 500 | Keeps lumens useful all game |
-| Talisman notches (start 2, up to 5) | 200 / 450 / 800 | Builds get more interesting |
+| Talisman notches (start 2; a third is 400 in the shop, a fourth is in the Mire vault) | 400 | Builds get more interesting |
 | Talismans (15, some found) | 100 – 400 | Choice of playstyle |
-| Area maps (one per region) | 80 | Cheap, early, always wanted |
+| Area charts (built, one per region) | 60 / 80 / 100 | Cheap, early, always wanted |
 | Map markers (pins for benches, shade) | 40 each | Small sink for explorers |
 | Lumen bundles (insurance) | as now | Risk management |
 

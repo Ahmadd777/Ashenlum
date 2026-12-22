@@ -27,7 +27,19 @@ public class ShopSlotUI : MonoBehaviour {
     private System.Action<ShopEntry, int> onBuy;
     private int quantity = 1;
 
+    private const float DescriptionWidth = 420f;
+    private Vector2 priceAt;
+
     private void Awake() {
+        priceAt = priceText.rectTransform.anchoredPosition;
+        if (descriptionText != null) {
+            // Narrower, from the same left edge, so it wraps before the quantity.
+            RectTransform r = descriptionText.rectTransform;
+            float cut = r.rect.width - DescriptionWidth;
+            r.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, DescriptionWidth);
+            r.anchoredPosition -= new Vector2(cut * r.pivot.x, 0f);
+        }
+
         buyButton.onClick.AddListener(() => onBuy?.Invoke(entry, quantity));
         minusButton.onClick.AddListener(() => Step(-1));
         plusButton.onClick.AddListener(() => Step(1));
@@ -64,11 +76,22 @@ public class ShopSlotUI : MonoBehaviour {
         }
 
         nameText.text = good.DisplayName;
-        if (descriptionText != null) descriptionText.text = good.description;
+        if (descriptionText != null) {
+            descriptionText.text = good.description;
+            // A second line pushes the price down instead of lying under it.
+            descriptionText.ForceMeshUpdate();
+            int extra = Mathf.Max(0, descriptionText.textInfo.lineCount - 1);
+            priceText.rectTransform.anchoredPosition = priceAt + Vector2.down * (extra * descriptionText.fontSize * 1.25f);
+        }
 
         quantityText.text = $"{quantity}/{(stock < 0 ? "∞" : stock.ToString())}";
 
         bool soldOut = entry.SoldOut(run);
+        // One of a kind, or gone: there is no quantity to choose.
+        bool choose = !soldOut && stock != 1;
+        quantityText.gameObject.SetActive(choose);
+        minusButton.gameObject.SetActive(choose);
+        plusButton.gameObject.SetActive(choose);
         bool canBuy = !soldOut && max >= quantity;
 
         priceText.text = soldOut ? "Sold" : good.TotalPrice(run, quantity).ToString();

@@ -62,3 +62,11 @@ Enemy jobs: rusher (Gulper), flyer (Gloommoth), ranged (Witch). A blocker is mis
 1. **Poison water** in place of the hit-and-return bog: new script beside `Spike`, used by `MireBuilder.Water`.
 2. **The Ashfall road**: a Dash gap in `Start`, a tunnel into the Mire, that is also the way home.
 3. **One camera room per room** in `MireBuilder.Cameras`, so the map screen can be built next.
+
+## Light Dive in the Mire (2026-12-22)
+
+- **Where:** a pedestal at (334, 1), in the room behind the boss's vines. Needs Light Bolt.
+- **Cracked floor 1:** the street at x 215 to 219. A quick way down to the lower path.
+- **Cracked floor 2:** the hill at x 107 to 112, y 36. Under it a vault with a talisman socket and lumens; a step
+  at the right leads back up through the hole.
+- **Kindling** (talisman) stands inside the witch's hut, reached once the lamps make it stand.

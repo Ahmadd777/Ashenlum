@@ -107,7 +107,7 @@ public class BurningGround : MonoBehaviour {
             IDamageable target = c.GetComponentInParent<IDamageable>();
             if (target == null || !burnedThisTick.Add(target)) continue;
 
-            target.TakeDamage(damage, transform.position);
+            target.TakeBurn(damage, transform.position);
         }
     }
 

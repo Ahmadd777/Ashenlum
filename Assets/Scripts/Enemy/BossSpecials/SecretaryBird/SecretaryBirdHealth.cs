@@ -58,6 +58,14 @@ public class SecretaryBirdHealth : MonoBehaviour, IDamageable {
         if (iFrameTimer <= 0f) isInvincible = false;
     }
 
+    // The safe moment belongs to blows; a burn hands it straight back.
+    public bool TakeBurn(int damage, Vector2 attackerPos) {
+        if (isInvincible) return false;
+        bool dead = TakeDamage(damage, attackerPos);
+        isInvincible = false;
+        return dead;
+    }
+
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (state.IsDead || isInvincible) return false;
 

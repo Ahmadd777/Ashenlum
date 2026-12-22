@@ -8,11 +8,11 @@ questions to Claude; the answers are at the end.
 flowchart TD
     A["1 Ashfall<br/>(today's Start)"]
     V["2 Verdant Hollow<br/>(today's Right)<br/>Boss: Secretary Bird → Dash"]
-    W["3 Witch's Mire<br/>Boss: The Witch → Light Bolt"]
+    W["3 Witch's Mire<br/>Boss: The Witch → Light Bolt<br/>Side room: Light Dive"]
     C["4 Cinder Works<br/>Boss: Forge Warden → Wall Cling"]
     D["5 The Dim Archive<br/>Boss: Hollow Librarian → Lantern"]
     S["6 Shattered Spires<br/>Boss: Harpy Matriarch → Double Jump"]
-    M["7 Mirror Lake<br/>Boss: Mirror Knight → Light Dive"]
+    M["7 Mirror Lake<br/>Boss: Mirror Knight → Ember Seal 5"]
     T["8 Throne of Light<br/>(today's Finish)<br/>Boss: King of Light"]
     SH["Shop<br/>(today's Shop)"]
 
@@ -23,12 +23,12 @@ flowchart TD
     C -->|Wall Cling: climb the shaft| D
     D -->|Lantern: hidden platforms| S
     S -->|Double Jump: across the lake| M
-    M -->|Light Dive: break the throne floor| T
+    M -->|five Ember Seals: the throne floor opens| T
 
     V -.->|shortcut, Dash| A
     C -.->|shortcut, Wall Cling| V
     S -.->|shortcut, Double Jump| W
-    A -.->|shortcut, Light Dive: floor of Ashfall| T
+    A -.->|shortcut, five seals + Light Dive: floor of Ashfall| T
 ```
 
 ## Ability order = lock order
@@ -40,7 +40,7 @@ flowchart TD
 | 3 | Cinder Works | Wall Cling | The Dim Archive | Shortcut from Cinder Works to Verdant Hollow; the wall-jump secret room that already exists |
 | 4 | The Dim Archive | Lantern | Shattered Spires | Hidden platforms in every earlier region |
 | 5 | Shattered Spires | Double Jump | Mirror Lake | Shortcut back to Witch's Mire |
-| 6 | Mirror Lake | Light Dive | Throne of Light | Floors in Ashfall and Cinder Works; a direct drop from Ashfall to the throne |
+| side | Witch's Mire (since 2026-12-22, was Mirror Lake) | Light Dive | Nothing on the main path | Two floors in the Mire, later Ashfall and Cinder Works; with five seals, a direct drop from Ashfall to the throne |
 
 ## Why this shape
 
@@ -49,8 +49,8 @@ flowchart TD
   From Cinder Works on, each new ability opens a shortcut back, so the world folds in on itself.
 - **The hook as a place.** The Dim Archive (darkness drains your light) sits in the middle,
   when the player has enough tools to play at low light on purpose.
-- **The ending is under the start.** Light Dive breaks the floor of Ashfall straight into the
-  throne, so the last ability takes you back to where the game began.
+- **The ending is under the start.** With the five seals placed, Light Dive breaks the floor of Ashfall
+  straight into the throne, so the end takes you back to where the game began.
 
 ## Built so far
 

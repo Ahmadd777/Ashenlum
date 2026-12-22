@@ -17,9 +17,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b645f4c1e8048ee4e817382399074a4f, type: 2}
   - {fileID: 11400000, guid: 4af91772b81c12645956489901003f37, type: 2}
   - {fileID: 11400000, guid: fe9ba080b6e60034fa9450c83eb4299b, type: 2}
+  - {fileID: 11400000, guid: 41d2d93a5f999dc428ea0eaa7cfaa8ef, type: 2}
+  - {fileID: 11400000, guid: da87a0f87b69bf542a19517b72448fd3, type: 2}
+  - {fileID: 11400000, guid: 2a5d6feae98e5304f82fd33d1ad07a68, type: 2}
+  - {fileID: 11400000, guid: 9d69e4bf19912ae4a99fdf6a8de829b0, type: 2}
+  - {fileID: 11400000, guid: 316893cfe62fe03478838f3f2cd0b671, type: 2}
+  - {fileID: 11400000, guid: 082c7fa5f47a28847a5b214209cc0c47, type: 2}
+  - {fileID: 11400000, guid: c3f28c77e2a35f548b8936e69edcd77b, type: 2}
+  - {fileID: 11400000, guid: fd2307e70b2ab4e45910eac46b10fc1e, type: 2}
+  - {fileID: 11400000, guid: 937fab847fdf76a4fb506e85d5df96d3, type: 2}
+  - {fileID: 11400000, guid: a329ecd774bc2354c81a8cfabd43693c, type: 2}
+  - {fileID: 11400000, guid: adaddc7b8ff23a84aa9842ca87920464, type: 2}
+  - {fileID: 11400000, guid: 6a5c1d5874769d5469743245f1428f84, type: 2}
   abilities:
   - {fileID: 11400000, guid: a68cf47db9bbb9848b134f41bf74b828, type: 2}
   coreAbilities:
   - {fileID: 11400000, guid: e82f0c23ff4322345a0242816c653ee6, type: 2}
   - {fileID: 11400000, guid: 99ee9059621c15c4a821aa7bf809bba0, type: 2}
   - {fileID: 11400000, guid: d9d328318c22a4f4baa6dbafb026f863, type: 2}
+  - {fileID: 11400000, guid: a17bb116caac82142bdda682e7932ff9, type: 2}

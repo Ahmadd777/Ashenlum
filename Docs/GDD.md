@@ -43,7 +43,10 @@ take them back; die on the way and they are gone.
 | Stability (damage 2 / 3 / 5, bigger hitbox at low health) | Built |
 | Burst heal (hold, heals 20%, damages nearby enemies) | Built |
 | Shade on death, rest points with fast travel, 3 save slots | Built |
-| Shop: talismans, strength (3 levels), lumen bundles (insurance) | Built |
+| Shop: talismans, strength (3 levels), lumen bundles, area charts, a third talisman socket, weapons | Built |
+| Weapons: Ember Blade, Lumen Spear, Cinder Fists | Built |
+| Light Dive (down + dash in the air): breaks cracked floors | Built |
+| Map screen (M / hold View) | Built |
 | Bosses: Secretary Bird, King of Light (7 attacks, 3 phases, punish) | Built |
 | Enemies: Kiwi, Pigeon, Harpy, Witch, Ceiling Shooter | Built |
 | Gamepad, in-game run timer | Added on `feature/gamepad-and-timer` |
@@ -66,7 +69,7 @@ Seven regions plus the throne. Each region brings: its own palette and light col
 | 4 | Cinder Works | Steam vents that launch you, heat | Forge Warden | Wall Cling |
 | 5 | The Dim Archive | **Darkness drains your light** (the hook as a place) | The Hollow Librarian | Lantern: reveals hidden platforms |
 | 6 | Shattered Spires | Wind, long vertical climbs | Harpy Matriarch | Double Jump |
-| 7 | Mirror Lake | Enemies that copy your moves | Mirror Knight (uses your stability against you) | Light Dive (breaks floors) |
+| 7 | Mirror Lake | Enemies that copy your moves | Mirror Knight (uses your stability against you) | Ember Seal 5 (Light Dive is now in the Mire) |
 | 8 | Throne of Light (today's `Finish`) | — | King of Light | Ending |
 
 Order of abilities = order of locks on the world map. Draw the world as boxes and arrows
@@ -137,17 +140,17 @@ a 10-second clip, which is what sells a game on Steam.
 ### Talisman ideas (15)
 
 1. +25 max health (built). 2. +1 dash (built). 3. Stronger burst heal (built).
-4. Ember Heart: stability tiers start earlier (at 75% / 45%), you also take more damage.
-5. Last Light: at 1 hit from death, hits deal double.
+4. Ember Heart (built): tiers start 12% earlier (78% / 45%), hits hurt 25% more.
+5. Last Light (built): once per rest, a killing blow leaves you at 1 health.
 6. Ash Skin: take 1 less damage while above 66%.
 7. Lumen Magnet: pick up lumens from further away.
-8. Greedy Flame: +30% lumens, enemies hit harder.
+8. Greedy Flame (built): double lumens below 33% health, half above 66%.
 9. Steady Hand: no stability bonus, but healing is twice as fast.
 10. Spark Trail: dashing leaves a damaging trail at low health.
 11. Shade Pact: your shade keeps half the lumens if you die again.
-12. Swift Ember: faster attack speed below 33%.
+12. Swift Ember (built): 35% faster swings below 33%, a little slower above 66%.
 13. Mirror Shard: the first hit in each room is reflected.
-14. Kindling: killing an enemy below 33% restores a little health.
+14. Kindling (built, found in the Mire hut): a kill below 33% gives 5 health, never out of ember.
 15. Pathfinder: shows hidden walls on the map.
 
 ## 9. Speedrun features

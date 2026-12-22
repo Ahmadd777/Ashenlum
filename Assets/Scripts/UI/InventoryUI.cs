@@ -148,6 +148,40 @@ public class InventoryUI : MonoBehaviour {
         }
     }
 
+    // The prefab draws three core abilities. The fourth is a copy, and the row closes up for it.
+    private void AddDiveIcon(GameAssetDatabase db) {
+        CoreAbilityInfo info = db != null ? db.FindCoreAbility(AbilityType.Dive) : null;
+        if (info == null || abilityIcons.Length == 0 || System.Array.Exists(abilityIcons, b => b.ability == AbilityType.Dive)) return;
+
+        AbilityIconBinding last = abilityIcons[^1];
+        NotificationHover holder = last.icon.GetComponentInParent<NotificationHover>();
+        Transform original = holder != null ? holder.transform : last.icon.transform;
+        Transform copy = Instantiate(original, original.parent);
+        copy.name = "Dive";
+        Image picture = copy == last.icon.transform || original == last.icon.transform ? copy.GetComponent<Image>()
+            : System.Array.Find(copy.GetComponentsInChildren<Image>(true), i => i.name == last.icon.name);
+        picture.sprite = info.icon;
+
+        System.Array.Resize(ref abilityIcons, abilityIcons.Length + 1);
+        abilityIcons[^1] = new AbilityIconBinding { ability = AbilityType.Dive, icon = picture };
+
+        // Four icons share the width three had, or the last one lands on the next column's heading.
+        if (original.parent.TryGetComponent(out HorizontalLayoutGroup layout)) {
+            int before = abilityIcons.Length - 1;
+            float width = ((RectTransform)original).rect.width;
+            layout.spacing = ((before - 1) * layout.spacing - width) / before;
+            return;
+        }
+        float middle = 0f;
+        var row = new List<RectTransform>();
+        foreach (AbilityIconBinding b in abilityIcons) {
+            NotificationHover h = b.icon.GetComponentInParent<NotificationHover>();
+            row.Add((RectTransform)(h != null ? h.transform : b.icon.transform));
+        }
+        for (int i = 0; i < row.Count - 1; i++) middle += row[i].anchoredPosition.x / (row.Count - 1);
+        for (int i = 0; i < row.Count; i++) row[i].anchoredPosition = new Vector2(middle + (i - (row.Count - 1) * 0.5f) * 150f, row[i].anchoredPosition.y);
+    }
+
     private void RefreshAbilities() {
         if (abilityIcons == null) return;
 
@@ -156,6 +190,8 @@ public class InventoryUI : MonoBehaviour {
 
         // Names and descriptions for the core three live on their CoreAbilityInfo assets.
         GameAssetDatabase db = GameManager.Instance != null ? GameManager.Instance.Assets : null;
+
+        AddDiveIcon(db);
 
         foreach (var binding in abilityIcons) {
             if (binding == null || binding.icon == null) continue;
@@ -190,6 +226,9 @@ public class InventoryUI : MonoBehaviour {
             abilitySocket.Bind(run.equippedAbility,
                 run.equippedAbility == null || !editable ? null : UnequipAbility);
 
+        FitSockets(run.equippedTalismans.Length);
+        RefreshWeapon(run, editable);
+
         for (int i = 0; i < talismanSockets.Length; i++) {
             int slot = i;
             Talisman equipped = i < run.equippedTalismans.Length ? run.equippedTalismans[i] : null;
@@ -197,6 +236,37 @@ public class InventoryUI : MonoBehaviour {
             talismanSockets[i].Bind(equipped,
                 equipped == null || !editable ? null : () => Unequip(slot));
         }
+    }
+
+    // The prefab has two sockets; bought ones are copies, and the row closes up to make room.
+    private void FitSockets(int count) {
+        while (talismanSockets.Length < count) {
+            System.Array.Resize(ref talismanSockets, talismanSockets.Length + 1);
+            talismanSockets[^1] = Instantiate(talismanSockets[0], talismanSockets[0].transform.parent);
+        }
+
+        float gap = count <= 2 ? 200f : count == 3 ? 150f : 120f;
+        for (int i = 0; i < talismanSockets.Length; i++)
+            ((RectTransform)talismanSockets[i].transform).anchoredPosition = new Vector2((i - (count - 1) * 0.5f) * gap, 0f);
+    }
+
+    [SerializeField] private Vector2 weaponSocketAt = new Vector2(-200f, 0f);
+    private TalismanSocketUI weaponSocket;
+
+    // Beside the ability. A click at a rest point takes up the next weapon owned.
+    private void RefreshWeapon(GameRunProfile run, bool editable) {
+        if (weaponSocket == null) {
+            weaponSocket = Instantiate(talismanSockets[0], abilitySocket.transform.parent);
+            weaponSocket.name = "WeaponSocket";
+            ((RectTransform)weaponSocket.transform).anchoredPosition = ((RectTransform)abilitySocket.transform).anchoredPosition + weaponSocketAt;
+        }
+
+        Weapon held = run.equippedWeapon != null ? run.equippedWeapon : GameManager.Instance.Assets.FindGood<Weapon>(Weapon.BladeId);
+        weaponSocket.Bind(held, !editable || run.ownedWeapons.Count == 0 ? null : () => {
+            run.NextWeapon();
+            GameManager.Instance.MarkDirty();
+            Refresh();
+        });
     }
 
     private void RefreshOwnedList() {

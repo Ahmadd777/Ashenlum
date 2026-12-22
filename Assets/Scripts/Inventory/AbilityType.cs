@@ -2,5 +2,6 @@
 public enum AbilityType {
     Dash,
     DoubleJump,
-    WallJump
+    WallJump,
+    Dive
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// One equipped slot on the left. Click to take the talisman off.
+// One equipped slot on the left, for a talisman or the weapon.
 public class TalismanSocketUI : MonoBehaviour {
     [SerializeField] private Image icon;
     [SerializeField] private GameObject emptyGraphic;
@@ -15,7 +15,7 @@ public class TalismanSocketUI : MonoBehaviour {
         hover = GetComponentInChildren<NotificationHover>(true);
     }
 
-    public void Bind(Talisman talisman, System.Action click) {
+    public void Bind(ShopGood talisman, System.Action click) {
         bool filled = talisman != null;
 
         icon.sprite = filled ? talisman.icon : null;

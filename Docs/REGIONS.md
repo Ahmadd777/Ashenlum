@@ -19,13 +19,15 @@ flowchart LR
     V -->|Double Jump| D[6 Dim Archive]
     S -->|Double Jump| D
     D -->|Lantern| L[7 Mirror Lake]
-    L -->|Light Dive| T[8 Throne of Light<br/>today's Finish]
+    L -->|five Ember Seals| T[8 Throne of Light<br/>today's Finish]
     C -.->|shortcut| A
     S -.->|shortcut| V
     L -.->|shortcut| M
 ```
 
-**Order of abilities:** Dash → Light Bolt → Wall Jump → Double Jump → Lantern → Light Dive.
+**Order of abilities:** Dash → Light Bolt → Wall Jump → Double Jump → Lantern.
+**Light Dive** moved on 2026-12-22 from Mirror Lake to a side room of the Mire (behind the boss, needs Light
+Bolt), so cracked floors can be used in every later region. It is never needed on the main path.
 Light Tether is optional, hidden in the Shattered Spires, and opens secrets only.
 
 **The Throne door** needs the five Ember Seals dropped by the bosses of regions 3–7.
@@ -106,12 +108,12 @@ The player can do regions 4–7 partly out of order once they have the right abi
 - **Enemies:** Mirror Mimic (copies your last attack back at you), Glass Crane (flyer,
   shatters into shards), Drowned Knight (tank).
 - **Boss:** Mirror Knight — copies the player's stability: the lower your health, the
-  stronger he gets too. Drops **Light Dive** + Ember Seal 5.
+  stronger he gets too. Drops Ember Seal 5; its own ability is open (decide with task W6).
 - **Shortcut:** back to the Mire.
 
 ### 8. Throne of Light (today's `Finish`) — the end
-- Reached by Light Diving through the sealed floor under Mirror Lake once all five seals
-  are placed. The King of Light fight exists; add a short ascent of 3–4 rooms that remixes
+- Reached through the sealed floor under Mirror Lake, which opens once all five seals are
+  placed. The seals are the lock, not Light Dive: the player has had it since the Mire. The King of Light fight exists; add a short ascent of 3–4 rooms that remixes
   every hazard once.
 
 ## 4. How to build a region (for Claude, with the Unity connection)

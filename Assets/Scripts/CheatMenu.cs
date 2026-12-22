@@ -566,12 +566,14 @@ public class CheatMenu : MonoBehaviour
         bool dash = GUILayout.Toggle(run.isDashUnlocked, "Dash");
         bool doubleJump = GUILayout.Toggle(run.isDoubleJumpUnlocked, "Double jump");
         bool wallJump = GUILayout.Toggle(run.isWallJumpUnlocked, "Wall jump");
+        bool dive = GUILayout.Toggle(run.isDiveUnlocked, "Light Dive (down + dash in the air)");
 
-        if (dash != run.isDashUnlocked || doubleJump != run.isDoubleJumpUnlocked || wallJump != run.isWallJumpUnlocked)
+        if (dash != run.isDashUnlocked || doubleJump != run.isDoubleJumpUnlocked || wallJump != run.isWallJumpUnlocked || dive != run.isDiveUnlocked)
         {
             run.isDashUnlocked = dash;
             run.isDoubleJumpUnlocked = doubleJump;
             run.isWallJumpUnlocked = wallJump;
+            run.isDiveUnlocked = dive;
             GM.MarkDirty();
         }
 

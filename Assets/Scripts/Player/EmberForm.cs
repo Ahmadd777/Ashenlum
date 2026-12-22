@@ -148,7 +148,7 @@ public class EmberForm : MonoBehaviour {
             IDamageable target = c.GetComponentInParent<IDamageable>();
             if (target == null || !burned.Add(target)) continue;
 
-            bool destroyed = target.TakeDamage(flareDamage, transform.position);
+            bool destroyed = target.TakeBurn(flareDamage, transform.position);
             SoundManager.Play(destroyed ? SoundId.Kill : SoundId.HitDealt);
         }
     }
@@ -164,7 +164,7 @@ public class EmberForm : MonoBehaviour {
             IDamageable target = c.GetComponentInParent<IDamageable>();
             if (target == null || !burstHit.Add(target)) continue;
 
-            target.TakeDamage(burstDamage, transform.position);
+            target.TakeBurn(burstDamage, transform.position);
         }
     }
 

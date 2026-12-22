@@ -61,6 +61,7 @@ public class PlayerMovement : MonoBehaviour {
     private float dashRefillTimer;
     private Vector2 lastDashDir;
     private EmberForm ember;
+    private LightDive dive;
     private PlayerCombat combat;
     // Speed that grows with abilities owned and moves chained (see MovementFlow).
     private MovementFlow flow;
@@ -127,6 +128,7 @@ public class PlayerMovement : MonoBehaviour {
         // Added here so the player prefab does not have to change; add it in the Inspector to tune it.
         if (!TryGetComponent(out ember)) ember = gameObject.AddComponent<EmberForm>();
         if (!TryGetComponent(out flow)) flow = gameObject.AddComponent<MovementFlow>();
+        if (!TryGetComponent(out dive)) dive = gameObject.AddComponent<LightDive>();
         if (!TryGetComponent(out RailRider _)) gameObject.AddComponent<RailRider>();
     }
     private void Start() {
@@ -209,7 +211,7 @@ public class PlayerMovement : MonoBehaviour {
             jumpCutQueued = true;
         }
 
-        if (input.DashPressed) {
+        if (input.DashPressed && !dive.TryStart()) {
             LastPressedDashTime = physicsData.dashInputBufferTime;
         }
 

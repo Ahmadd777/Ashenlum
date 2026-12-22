@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15d43cfe917fc9c00949924f4c3ccdf7, type: 3}
+  m_Name: Talisman Slot
+  m_EditorClassIdentifier: Assembly-CSharp::TalismanSlot
+  id: talisman-slot
+  displayName: Hollow Setting
+  description: Room to wear one more talisman.
+  icon: {fileID: -290446295, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
+  maxExtra: 2
+  baseCost: 400
+  costIncrease: 0

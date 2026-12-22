@@ -11,6 +11,10 @@ public class PlayerHealth : MonoBehaviour {
     [SerializeField] private float iFrameTime = 0.3f;
     [SerializeField] private float respawnDelay = 1.5f;
 
+    [Header("Talismans")]
+    [SerializeField] private float emberHeartHurt = 1.25f;
+    [SerializeField] private float lastLightSafeTime = 1.2f;
+
     [Header("Getting Hit")]
     [SerializeField] private float hitRecoilX = 8f;
     [SerializeField] private float hitRecoilY = 4f;
@@ -53,14 +57,31 @@ public class PlayerHealth : MonoBehaviour {
         get {
             float percent = (float)hp / maxHp;
 
-            if (percent > 0.66f)
+            if (percent > 0.66f + Worn(TalismanType.EmberHeart))
                 return StabilityState.High;
 
-            if (percent > 0.33f)
+            if (percent > LowAt)
                 return StabilityState.Mid;
 
             return StabilityState.Low;
         }
+    }
+
+    private float LowAt => 0.33f + Worn(TalismanType.EmberHeart);
+
+    private static float Worn(TalismanType type) =>
+        GameManager.Instance != null && GameManager.Instance.activeRun != null ? GameManager.Instance.activeRun.Worn(type) : 0f;
+
+    private void OnEnable() => GameManager.EnemyKilled += OnEnemyKilled;
+    private void OnDisable() => GameManager.EnemyKilled -= OnEnemyKilled;
+
+    // Kindling feeds him, but never far enough to put the ember out.
+    private void OnEnemyKilled() {
+        int give = Mathf.RoundToInt(Worn(TalismanType.Kindling));
+        if (give <= 0 || hp <= 0 || CurrentStabilityState != StabilityState.Low) return;
+
+        give = Mathf.Min(give, Mathf.FloorToInt(maxHp * LowAt) - hp);
+        if (give > 0) Heal(give);
     }
 
     private void Awake() {
@@ -111,13 +132,22 @@ public class PlayerHealth : MonoBehaviour {
 
         lastHitTime = Time.time;
         regenBuffer = 0f;
+        if (Worn(TalismanType.EmberHeart) > 0f) dmg = Mathf.CeilToInt(dmg * emberHeartHurt);
         hp -= dmg;
+
+        GameRunProfile run = GameManager.Instance?.activeRun;
+        bool saved = hp <= 0 && run != null && !run.lastLightSpent && Worn(TalismanType.LastLight) > 0f;
+        if (saved) {
+            hp = 1;
+            run.lastLightSpent = true;
+            Toast.Show("Last Light", 2f, new Color(0.86f, 0.72f, 1f));
+        }
 
         SoundManager.Play(SoundId.HitTaken);
         PlayerLightGutter.Gutter();
 
         isInvincible = true;
-        iFrameTimer = iFrameTime;
+        iFrameTimer = saved ? lastLightSafeTime : iFrameTime;
 
         SyncProfile();
 
