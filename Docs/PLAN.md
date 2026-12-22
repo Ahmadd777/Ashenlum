@@ -50,7 +50,7 @@ If the June Next Fest is missed, take the next one and launch in early 2028.
 
 Design: `Docs/REGIONS.md`. Order and details: `Docs/START_HERE.md` "Do now".
 
-- [ ] W1. Witch's Mire: room list → design review → greybox scene → connected → Ahmad approves
+- [ ] W1. Witch's Mire: room list ✓, design review ✓, scene ✓, connected ✓ → **waiting for Ahmad to play and approve**
 - [ ] W2. Map screen (task 11 below)
 - [ ] W3. Cinder Works greybox
 - [ ] W4. Shattered Spires greybox

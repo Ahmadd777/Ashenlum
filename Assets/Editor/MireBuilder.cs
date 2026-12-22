@@ -62,7 +62,9 @@ public static class MireBuilder {
         Fill(-60, -80, 400, 90);
 
         // 1 The way in: low, quiet, one lamp.
-        Carve(-14, 0, 22, 5); Carve(3, 6, 13, 8);
+        Carve(-14, 0, 22, 5); Carve(3, 6, 22, 8);
+        // Under it, the road up from Ashfall. It joins before the gate, so nobody misses the first view.
+        Carve(-14, -12, 10, -8); Carve(11, -12, 18, -1);
         // 2 The Dash gate: no room to jump, so the pit has to be dashed.
         Carve(23, 0, 45, 2); Carve(31, -3, 36, -1);
 
@@ -110,6 +112,8 @@ public static class MireBuilder {
         Ledge(60, 66, -5); Ledge(72, 78, -10); Ledge(84, 90, -6); Ledge(94, 100, -10); Ledge(105, 108, -6);
         Ledge(65, 69, -15); Ledge(81, 86, -14); Ledge(101, 104, -15);
         Ledge(93, 98, -1); Ledge(84, 89, 4); Ledge(74, 80, 8); Ledge(63, 69, 11);
+        // The Ashfall road.
+        Ledge(16, 18, -8); Ledge(11, 12, -4);
         // Warrens.
         Ledge(48, 50, -33); Ledge(53, 55, -28); Ledge(48, 50, -23);
         Ledge(104, 109, -33);
@@ -171,7 +175,7 @@ public static class MireBuilder {
         Hills(bg, far["far_3"], middle, 0.42f, -860, new Color(0.095f, 0.13f, 0.225f), 1.3f, -5.5f, 4);
 
         // Under the ground there is no horizon, only wet rock.
-        foreach (Rect r in new[] { new Rect(-60, -5, 106, 16), new Rect(30, -42, 103, 21), new Rect(132.5f, -42, 22, 66), new Rect(118, 28, 16, 12), new Rect(154, -2, 71, 12), new Rect(242, -2, 25, 12), new Rect(34, 9, 12.5f, 10), new Rect(310.5f, -2, 34, 16) }) {
+        foreach (Rect r in new[] { new Rect(-60, -17, 106, 28), new Rect(30, -42, 103, 21), new Rect(132.5f, -42, 22, 66), new Rect(118, 28, 16, 12), new Rect(154, -2, 71, 12), new Rect(242, -2, 25, 12), new Rect(34, 9, 12.5f, 10), new Rect(310.5f, -2, 34, 16) }) {
             // Laid down in widening, faint sheets, so the dark gathers instead of starting at a line.
             for (int i = 0; i < 9; i++) {
                 float grow = i * 0.9f;
@@ -220,13 +224,13 @@ public static class MireBuilder {
         Prop("tree_a", 275f, 1f, -6, 1.35f); Prop("tree_b", 304f, 1f, -6, 1.5f, false, true);
 
         // Lamps mark the way on, never a dead end.
-        foreach (Vector2 l in new[] { new Vector2(8, 0), new Vector2(41, 0), new Vector2(57, 0), new Vector2(113, -4), new Vector2(129, -4), new Vector2(157, 26), new Vector2(188, 29), new Vector2(206, 26), new Vector2(225, 26), new Vector2(243, 1), new Vector2(261, 1), new Vector2(75, -38), new Vector2(97, -38), new Vector2(130, -38), new Vector2(316, 1) }) Lamp(l.x, l.y);
+        foreach (Vector2 l in new[] { new Vector2(8, 0), new Vector2(7, -12), new Vector2(41, 0), new Vector2(57, 0), new Vector2(113, -4), new Vector2(129, -4), new Vector2(157, 26), new Vector2(188, 29), new Vector2(206, 26), new Vector2(225, 26), new Vector2(243, 1), new Vector2(261, 1), new Vector2(75, -38), new Vector2(97, -38), new Vector2(130, -38), new Vector2(316, 1) }) Lamp(l.x, l.y);
         // And one that marks a secret, by standing where no road goes.
         Lamp(49.5f, -38f, true);
 
         var r = new System.Random(7);
         // Reeds crowd the water and thin out on dry ground.
-        float[][] beds = { new[] { 47f, 66f, -20f, 7 }, new[] { 104f, 110f, -20f, 3 }, new[] { 89f, 95f, -17f, 2 }, new[] { 112f, 120f, -4f, 3 }, new[] { 10f, 21f, 0f, 2 }, new[] { 156f, 167f, 26f, 6 }, new[] { 185f, 192f, 29f, 3 }, new[] { 204f, 225f, 26f, 8 }, new[] { 180f, 197f, 1f, 7 }, new[] { 56f, 76f, -38f, 4 }, new[] { 91f, 94f, -34f, 2 }, new[] { 98f, 121f, -38f, 5 }, new[] { 228f, 240f, 1f, 2 }, new[] { 268f, 279f, 1f, 5 }, new[] { 299f, 310f, 1f, 5 }, new[] { 326f, 337f, 1f, 4 } };
+        float[][] beds = { new[] { 47f, 66f, -20f, 7 }, new[] { 104f, 110f, -20f, 3 }, new[] { 89f, 95f, -17f, 2 }, new[] { 112f, 120f, -4f, 3 }, new[] { 6.5f, 10.5f, 0f, 1 }, new[] { -8f, 8f, -12f, 3 }, new[] { 156f, 167f, 26f, 6 }, new[] { 185f, 192f, 29f, 3 }, new[] { 204f, 225f, 26f, 8 }, new[] { 180f, 197f, 1f, 7 }, new[] { 56f, 76f, -38f, 4 }, new[] { 91f, 94f, -34f, 2 }, new[] { 98f, 121f, -38f, 5 }, new[] { 228f, 240f, 1f, 2 }, new[] { 268f, 279f, 1f, 5 }, new[] { 299f, 310f, 1f, 5 }, new[] { 326f, 337f, 1f, 4 } };
         foreach (float[] b in beds)
             for (int i = 0; i < b[3]; i++)
                 Swaying(Prop(i % 4 == 0 ? "reeds_c" : new[] { "reeds_a", "reeds_b", "reeds_c" }[r.Next(3)], Mathf.Lerp(b[0] + 0.8f, b[1] - 0.8f, (i + (float)r.NextDouble() * 0.8f) / b[3]), b[2] - 0.05f,
@@ -234,7 +238,7 @@ public static class MireBuilder {
                     i % 4 == 0 ? 6 : -2, i % 4 == 0 ? 0.42f : 0.75f + (float)r.NextDouble() * 0.45f, false, r.Next(2) == 0), 1.6f);
 
         // Roots through the ceilings.
-        foreach (float[] h in new[] { new[] { 8f, 9f, 1 }, new[] { 18f, 6f, 1 }, new[] { 50f, 19f, 0 }, new[] { 66f, 27f, 2 }, new[] { 80f, 27f, 0 }, new[] { 101f, 27f, 2 }, new[] { 116f, 19f, 0 }, new[] { 58f, -32f, 1 }, new[] { 67f, -29f, 0 }, new[] { 86f, -27f, 0 }, new[] { 101f, -28f, 1 }, new[] { 115f, -28f, 0 }, new[] { 138f, 37f, 0 }, new[] { 149f, 37f, 2 }, new[] { 126f, 37f, 1 }, new[] { 160f, 47f, 2 }, new[] { 180f, 53f, 2 }, new[] { 199f, 53f, 0 }, new[] { 218f, 47f, 2 }, new[] { 188f, 10f, 2 }, new[] { 165f, 6f, 1 }, new[] { 210f, 6f, 1 }, new[] { 251f, 10f, 0 }, new[] { 276f, 20f, 2 }, new[] { 290f, 20f, 0 }, new[] { 303f, 20f, 2 }, new[] { 331f, 11f, 0 }, new[] { 52f, -5f, 1 }, new[] { 41f, 17f, 1 } })
+        foreach (float[] h in new[] { new[] { 8f, 9f, 1 }, new[] { 18f, 9f, 1 }, new[] { 50f, 19f, 0 }, new[] { 66f, 27f, 2 }, new[] { 80f, 27f, 0 }, new[] { 101f, 27f, 2 }, new[] { 116f, 19f, 0 }, new[] { 58f, -32f, 1 }, new[] { 67f, -29f, 0 }, new[] { 86f, -27f, 0 }, new[] { 101f, -28f, 1 }, new[] { 115f, -28f, 0 }, new[] { 138f, 37f, 0 }, new[] { 149f, 37f, 2 }, new[] { 126f, 37f, 1 }, new[] { 160f, 47f, 2 }, new[] { 180f, 53f, 2 }, new[] { 199f, 53f, 0 }, new[] { 218f, 47f, 2 }, new[] { 188f, 10f, 2 }, new[] { 165f, 6f, 1 }, new[] { 210f, 6f, 1 }, new[] { 251f, 10f, 0 }, new[] { 276f, 20f, 2 }, new[] { 290f, 20f, 0 }, new[] { 303f, 20f, 2 }, new[] { 331f, 11f, 0 }, new[] { 52f, -5f, 1 }, new[] { 41f, 17f, 1 } })
             Swaying(Prop(new[] { "hang_a", "hang_b", "hang_c" }[(int)h[2]], h[0], h[1] + 0.1f, 2, 1f, false, r.Next(2) == 0), 0.7f);
 
         Prop("nest", 289.5f, 0.9f, -3, 1.7f);
@@ -273,12 +277,14 @@ public static class MireBuilder {
     // LIFE
 
     private static void Populate() {
+        // The gate still throws you back: poison you can stand in would be a way past the Dash.
         Water("Gate", 31, 37, 0, 28.5f, 39.5f, 2);
-        Water("Basin left", 68, 88, -20, 64f, 91f); Water("Basin right", 97, 104, -20, 93f, 107f, 2, -17);
-        Water("Warrens", 82, 90, -34, 79.5f, 92.5f);
-        Water("Reeds left", 168, 184, 26, 165f, 187f, 2, 26, 29); Water("Reeds right", 193, 204, 26, 190f, 207f, 2, 29, 26);
+        Poison("Basin left", 68, 88, -20); Poison("Basin right", 97, 104, -20);
+        Poison("Warrens", 82, 90, -34);
+        Poison("Reeds left", 168, 184, 26); Poison("Reeds right", 193, 204, 26);
 
         Door("DoorToRight", new Vector2(6f, 1.25f), "Mire_1", "Right", "Right_3", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
+        Door("DoorToAshfall", new Vector2(4f, -10.75f), "Mire_2", "Start", "Start_2", new Vector2(-10f, 1.2f), new Vector2(2f, 5f));
 
         Rest("mire_checkpoint", 51.5f, 0); Rest("mire_coven_checkpoint", 251f, 1);
 
@@ -305,28 +311,34 @@ public static class MireBuilder {
         Boss();
     }
 
-    // The bog hurts, so its bright edge is always visible and there is always a bank to be put back on.
-    private static void Water(string name, int a, int b, int bank, float backLeft, float backRight, int depth = 2, int leftBank = int.MinValue, int rightBank = int.MinValue) {
+    // Its bright edge is always visible, whichever kind it is.
+    private static SpriteRenderer Bog(string name, int a, int b, int bank, int depth, string layer) {
         float w = b - a, surface = bank - 0.95f;
-        SpriteRenderer sr = Picture(hazards, art["bog"], new Vector2((a + b) * 0.5f, surface), 8, Color.white, 1f);
+        SpriteRenderer sr = Picture(hazards, art["bog"], new Vector2((a + b) * 0.5f, surface), 8, new Color(1f, 1f, 1f, 0.6f), 1f); // Thin enough to see yourself standing in it.
         sr.name = "Bog " + name;
-        sr.gameObject.layer = LayerMask.NameToLayer("Spike");
+        sr.gameObject.layer = LayerMask.NameToLayer(layer);
         sr.drawMode = SpriteDrawMode.Tiled;
         sr.size = new Vector2(w, depth);
         var box = sr.gameObject.AddComponent<BoxCollider2D>();
         box.isTrigger = true;
         box.size = new Vector2(w - 0.3f, depth - 0.45f);
         box.offset = new Vector2(0f, -depth * 0.5f - 0.2f);
+        for (float x = a + 3f; x < b; x += 7f) MireAssets.Light(sr.transform, "Glow", new Vector2(x - (a + b) * 0.5f, 0.3f), 4f, 0.55f);
+        return sr;
+    }
 
+    private static void Poison(string name, int a, int b, int bank) => Bog(name, a, b, bank, 2, "Water").gameObject.AddComponent<PoisonWater>();
+
+    // Strikes once and puts the player back on the bank he came from.
+    private static void Water(string name, int a, int b, int bank, float backLeft, float backRight, int depth) {
+        SpriteRenderer sr = Bog(name, a, b, bank, depth, "Spike");
         var points = new Object[2];
         for (int i = 0; i < 2; i++) {
             Transform p = Child(sr.transform, i == 0 ? "Back left" : "Back right");
-            int y = i == 0 ? leftBank : rightBank;
-            p.position = new Vector3(i == 0 ? backLeft : backRight, (y == int.MinValue ? bank : y) + 1.25f, 0f);
+            p.position = new Vector3(i == 0 ? backLeft : backRight, bank + 1.25f, 0f);
             points[i] = p;
         }
         MireAssets.Set(sr.gameObject.AddComponent<Spike>(), "damageAmount", 15, "points", points);
-        for (float x = a + 3f; x < b; x += 7f) MireAssets.Light(sr.transform, "Glow", new Vector2(x - (a + b) * 0.5f, 0.3f), 4f, 0.55f);
     }
 
     private static void Door(string name, Vector2 at, string id, string to, string target, Vector2 offset, Vector2 size) {
@@ -444,15 +456,21 @@ public static class MireBuilder {
         Transform rooms = GameObject.Find("RoomBounds").transform;
         Transform first = rooms.childCount > 0 ? rooms.GetChild(0) : null;
         for (int i = rooms.childCount - 1; i > 0; i--) Object.DestroyImmediate(rooms.GetChild(i).gameObject);
-        first.name = "Mire";
-        Room(first, new Rect(-60f, -60f, 327f, 130f), 3f, false, 0f, 0f);
-        Transform nest = Object.Instantiate(first.gameObject, rooms).transform;
-        nest.name = "Nest";
-        // Stops short of the walls, so the whole floor she fights on stays in view.
-        Room(nest, new Rect(267.2f, -10f, 44.6f, 40f), 5.5f, true, 284f, 295f);
-        Transform after = Object.Instantiate(first.gameObject, rooms).transform;
-        after.name = "Beyond";
-        Room(after, new Rect(312f, -10f, 60f, 40f), 3f, false, 0f, 0f);
+        // One box per room: the camera needs few of them, the map screen draws every one.
+        var list = new (string name, Rect area)[] {
+            ("The Way In", new Rect(-14, 0, 37, 9)), ("Ashfall Road", new Rect(-14, -12, 33, 11.3f)), ("Dash Gate", new Rect(23, -3, 23, 6)),
+            ("Sunken Basin", new Rect(46, -23, 87, 50)), ("Thorn Nook", new Rect(32, 11, 14, 6)), ("Warrens", new Rect(32, -38, 101, 14.3f)),
+            ("The Climb", new Rect(133, -38, 21, 75)), ("Hanging Ledge", new Rect(120, 31, 13, 6)), ("Reed Walk", new Rect(154, 23, 73, 30)),
+            ("The Drop", new Rect(227, 10, 14, 25)), ("Quiet Room", new Rect(154, 1, 113, 9)), ("Nest", new Rect(267, 1, 45, 19)), ("Beyond", new Rect(312, 1, 27, 10)) };
+        for (int i = 0; i < list.Length; i++) {
+            Transform t = i == 0 ? first : Object.Instantiate(first.gameObject, rooms).transform;
+            t.name = list[i].name;
+            Rect r = list[i].area;
+            bool nest = t.name == "Nest";
+            // Held a little apart, so a player in a doorway is in one room and not in two.
+            // The nest stops short of its walls, so the whole floor she fights on stays in view.
+            Room(t, new Rect(r.x + 0.55f, r.y, r.width - 1.1f, r.height), nest ? 5.5f : 3f, nest, nest ? 284f : 0f, nest ? 295f : 0f);
+        }
 
         GameObject bounds = GameObject.Find("Camera/Camera Bounds");
         bounds.GetComponent<PolygonCollider2D>().SetPath(0, new[] { new Vector2(-40, -60), new Vector2(380, -60), new Vector2(380, 70), new Vector2(-40, 70) });

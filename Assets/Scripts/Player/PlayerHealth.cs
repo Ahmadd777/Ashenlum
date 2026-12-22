@@ -129,6 +129,17 @@ public class PlayerHealth : MonoBehaviour {
         if (hp <= 0) Die();
     }
 
+    // Health that leaks away instead of being struck off: no flash, no recoil, no safe frames after.
+    // Stops at one, so a slow leak never kills. It does hold back regeneration.
+    public void Drain(int amount) {
+        if (hp <= 1) return;
+
+        hp = Mathf.Max(1, hp - amount);
+        lastHitTime = Time.time;
+        regenBuffer = 0f;
+        SyncProfile();
+    }
+
     private void Regenerate() {
         if (hp >= maxHp) return;
 

@@ -43,6 +43,9 @@ west, from the Reed Walk to the first tunnel: no hits, never stuck. Both enemies
 plain swinging, 118 s by using the lights) with health refilled, so **difficulty is not yet judged by a person**;
 the prize, the thorns, the cracked wall and the door are remembered.
 
+Later the same day, after the poison bog and the Ashfall road: that road both ways, its gate (a jump alone is hit, a
+jump and dash cross), the shaft, the opening in room 1 both ways, and the way out of every pool: nothing got stuck.
+
 ## Next
 
 Sounds of their own (today they borrow existing ones), music for the nest, a title for the Mother's
