@@ -30,7 +30,7 @@ Read this whole file before doing anything, then follow "Do now".
   (register before April 25), launch around October 2027. See `Docs/PLAN.md`.
 - **Content target:** 8 regions, 8–10 bosses, 8–12 hours, price $12–15.
 
-## Documents (read in this order)
+## Documents (read each one only when a task needs it; `PLAN.md` every session)
 
 1. `Docs/PLAN.md` — schedule and the task list. This is the source of truth for what's next.
 2. `Docs/REGIONS.md` — the whole world: 8 regions, how they connect, what goes in each.

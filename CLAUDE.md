@@ -2,11 +2,11 @@
 
 Ashenlum is a 2D metroidvania in the spirit of Hollow Knight, headed for a commercial Steam
 release. Ahmad develops it alone with Claude; Hamza built most of the first version (2026).
-Read `Docs/START_HERE.md` first (the brief and what to do now), then `Docs/PLAN.md` (schedule and
-the task list), `Docs/REGIONS.md` (the world), then `Docs/GDD.md` for what
-the game is and `Docs/ART_PIPELINE.md` for how art and audio are made (AI-generated,
-disclosed on Steam). When asked to "continue", take the next open task in `Docs/PLAN.md`.
-Weapons, abilities, items, economy and the map are specified in `Docs/DESIGN_COMBAT_ECONOMY.md`.
+In a new session read `Docs/START_HERE.md` once, then `Docs/PLAN.md` for the next task.
+Read the other docs **only when the task needs them**: `Docs/REGIONS.md` (the world),
+`Docs/DESIGN_COMBAT_ECONOMY.md` (weapons, abilities, items, economy, map), `Docs/GDD.md`
+(pitch, story, Ember Forms), `Docs/ART_PIPELINE.md` (art and audio).
+When asked to "continue", take the next open task in `Docs/PLAN.md`.
 
 Project skills in `.claude/skills/`: `ashenlum-new-weapon`, `ashenlum-new-ability`,
 `ashenlum-new-item`, `ashenlum-design-review` (use it before any big feature), and `arena`
@@ -15,6 +15,21 @@ and only when Ahmad asks).
 
 The hook every feature should serve: **the closer you are to death, the stronger you get**
 (the stability system). If a new idea does not touch that risk/power trade, question it.
+
+## Saving tokens (Ahmad's usage is limited)
+
+- One task per session. When a task is done and committed, tick it in `Docs/PLAN.md` and
+  tell Ahmad to run `/clear`; the plan file remembers where we are.
+- Read only the files the task touches. Search with grep for a class before opening files.
+- Never read `.unity`, `.prefab`, `.asset` or `.meta` files whole; grep them for what you need.
+- From the Unity console take errors and warnings only, not the full log.
+- Short replies: what changed, how to test. No long recaps.
+- Do not start sub-agents or the `arena` skill unless Ahmad asks.
+
+# Compact instructions
+
+When compacting, keep: the current task from `Docs/PLAN.md`, files changed and why,
+open errors, and the test steps still owed to Ahmad. Drop file contents already committed.
 
 ## Engine and packages
 
