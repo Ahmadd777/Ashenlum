@@ -77,3 +77,6 @@ crashlytics-build.properties
 # Unity crash-recovery scene dumps - regenerated on every crash, multiple MB each
 /[Aa]ssets/_[Rr]ecovery/
 /[Aa]ssets/_[Rr]ecovery.meta
+
+# Arena skill runs
+.arena/
