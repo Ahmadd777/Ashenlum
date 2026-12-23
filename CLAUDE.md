@@ -32,7 +32,7 @@ is third-party: use its method and numbers, but do not copy its `FeelKit.cs` int
 - Before building a room, enemy or boss read `Docs/DESIGN_RULES.md`. Art drawn as code lives in `Tools/art`;
   `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path,
   `CinderAssets` the shortest one for enemies. An enemy with armour or a weak moment implements `IArmoured`.
-- Playtest from the editor with `Assets/Editor/Playtest.cs` (walk a route, take pictures, measure weapons, dive).
+- Playtest from the editor with `Assets/Editor/Playtest.cs` (walk a route, take pictures, measure weapons, dive; `Playtest.Story()` plays a new game from the first boss to the credits in slot 3).
 - Shop goods, talismans and weapons are made by `Assets/Editor/ItemsBuilder.cs`; after rebuilding a scene run
   Ashenlum > Bake the map.
 - Saves: `%USERPROFILE%\AppData\LocalLow\TheCompany\Ashenlum` (`save_slot.json`, `save_run_00..02.json`).

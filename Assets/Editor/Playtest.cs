@@ -669,4 +669,180 @@ public static class Playtest {
             return s;
         };
     }
+
+    // A new game in slot 3, from the first scene to the credits. It meets every boss in the order of
+    // the story, through the door and the trigger the player uses, wears it down at a steady pace, then
+    // saves, loads and looks at what is left. The fights themselves are tested by Boss and Warden.
+    // One line for each step, then "[WALK] story: ..." with everything that was wrong.
+    public static void Story() {
+        Report = "running";
+        GameManager.Instance.StartCoroutine(StoryRoutine());
+    }
+
+    private static System.Collections.IEnumerator StoryRoutine() {
+        var wrong = new List<string>();
+        float began = Time.realtimeSinceStartup;
+        GameManager game = GameManager.Instance;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+        SaveSystem.SaveRun(2, new GameRunProfile { freshRun = true }.ToSave());
+        game.LoadProfile(2);
+        yield return Settle("Start");
+        void Check(bool good, string what) { Debug.Log($"[STORY] {(good ? "ok   " : "WRONG")} {what}"); if (!good) wrong.Add(what); }
+        Check(Scene() == "Start" && game.activeRun.defeatedBosses.Count == 0, "a new game opens in Ashfall with nothing beaten");
+
+        foreach ((string scene, string door, string boss, AbilityType[] gifts) in new[] {
+            ("Start", "", "", new[] { AbilityType.Dash }),
+            ("Mire", "Mire_1", "MireMother", new[] { AbilityType.Dive }),
+            ("CinderWorks", "Cinder_1", "ForgeWarden", new[] { AbilityType.WallJump }),
+            ("Spires", "Spires_1", "HarpyMatriarch", new[] { AbilityType.Glide, AbilityType.DoubleJump }),
+            ("DimArchive", "Archive_1", "HollowLibrarian", new[] { AbilityType.Lantern }),
+            ("MirrorLake", "Lake_1", "MirrorKnight", new AbilityType[0]),
+        }) {
+            game.GoToScene(scene, door);
+            yield return Settle(scene);
+            Check(Scene() == scene, "in " + scene);
+            Component arena = Arena();
+            if (arena == null) { Check(false, "no boss room in " + scene); continue; }
+            yield return Fight(arena);
+            yield return new WaitForSecondsRealtime(4f);
+            Dismiss();
+            // Light Dive is not the Mother's to give: it lies behind her.
+            if (scene == "Mire") foreach (Reward prize in Object.FindObjectsByType<Reward>(FindObjectsSortMode.None)) if (prize.name.EndsWith("mire_light_dive")) {
+                Put(prize.transform.position.x, prize.transform.position.y - 2.1f);
+                yield return new WaitForSecondsRealtime(1.5f);
+                prize.SendMessage("Interact");
+                yield return new WaitForSecondsRealtime(1.5f);
+            }
+            Dismiss();
+            string id = boss != "" ? boss : string.Join(",", game.activeRun.defeatedBosses);
+            Check(game.activeRun.defeatedBosses.Count > 0 && (boss == "" || game.activeRun.defeatedBosses.Contains(boss)), $"{scene}: '{id}' is written down");
+            foreach (AbilityType a in gifts) Check(game.activeRun.IsAbilityUnlocked(a), $"{scene} gives {a}");
+            int beaten = game.activeRun.defeatedBosses.Count;
+            game.SaveNow();
+            game.LoadProfile(2);
+            yield return Settle("");
+            Check(game.activeRun.defeatedBosses.Count == beaten, $"after loading, {beaten} beaten");
+            foreach (AbilityType a in gifts) Check(game.activeRun.IsAbilityUnlocked(a), $"after loading, still has {a}");
+            game.GoToScene(scene, door);
+            yield return Settle(scene);
+            Check(Foe() == null, $"the boss of {scene} stays dead");
+        }
+
+        // The seals, the stair, the King.
+        game.GoToScene("Right", "Right_1");
+        yield return Settle("Right");
+        SealGate gate = Object.FindFirstObjectByType<SealGate>();
+        Check(gate != null, "the seal gate stands");
+        if (gate != null) {
+            Put(gate.transform.position.x - 5f, gate.transform.position.y);
+            yield return new WaitForSeconds(9f);
+            Check(game.HasSeenEvent("seal_gate_open"), "five seals open it");
+            ScreenCapture.CaptureScreenshot("Temp/shots/story_gate.png");
+            Collider2D wall = gate == null ? null : gate.GetComponentInChildren<Collider2D>();
+            Check(wall == null || !wall.enabled || !wall.gameObject.activeInHierarchy, "nothing blocks the way behind it");
+        }
+        yield return Through("Right_2", "Ascent");
+        Check(Scene() == "Ascent", "the door behind the gate leads to the Last Stair");
+        yield return Through("Ascent_2", "Finish");
+        Check(Scene() == "Finish", "the top of the stair leads to the King");
+        KingThrone throne = Object.FindFirstObjectByType<KingThrone>();
+        Check(throne != null, "the King is on his throne");
+        if (throne != null) {
+            Put(throne.transform.position.x - 2f, throne.transform.position.y);
+            yield return new WaitForSeconds(1f);
+            throne.SendMessage("Interact");
+            yield return Fight(throne);
+            Check(game.activeRun.defeatedBosses.Contains("KingOfLum"), "the King falls and it is written down");
+            float asked = Time.realtimeSinceStartup;
+            bool shown = false, pictured = false;
+            while (Time.realtimeSinceStartup - asked < 60f) {
+                if (DialogueManager.IsDialogueActive) { yield return new WaitForSecondsRealtime(0.4f); if (DialogueManager.IsDialogueActive) DialogueManager.Instance.SendMessage("HandleAdvance"); }
+                if (UIState.CutsceneActive) { shown = true; if (!pictured) { pictured = true; yield return new WaitForSecondsRealtime(4f); ScreenCapture.CaptureScreenshot("Temp/shots/story_credits.png"); } }
+                else if (shown) break;
+                yield return null;
+            }
+            Check(shown, "the credits play");
+            Check(!UIState.CutsceneActive && Time.timeScale > 0f, "and the game is handed back");
+            game.SaveNow();
+            game.LoadProfile(2);
+            yield return Settle("");
+            Check(game.activeRun.defeatedBosses.Contains("KingOfLum"), "after loading, the King is still beaten");
+        }
+        Report = $"story: {wrong.Count} wrong, {Time.realtimeSinceStartup - began:0} s" + (wrong.Count > 0 ? " | " + string.Join(" | ", wrong) : "");
+        Debug.Log("[WALK] " + Report);
+    }
+
+    // The card of a new ability holds the world still until somebody presses.
+    private static void Dismiss() {
+        if (AbilityGetUI.IsOpen) AbilityGetUI.Instance.SendMessage("Close");
+    }
+
+    private static string Scene() => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+    private static System.Collections.IEnumerator Settle(string scene) {
+        float asked = Time.realtimeSinceStartup;
+        yield return new WaitForSecondsRealtime(0.5f);
+        while ((GameManager.Instance.IsLoading || scene != "" && Scene() != scene) && Time.realtimeSinceStartup - asked < 15f) yield return null;
+        yield return new WaitForSecondsRealtime(1f);
+    }
+
+    private static void Put(float x, float y) {
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        body.position = new Vector2(x, y + 1.3f);
+        body.linearVelocity = Vector2.zero;
+    }
+
+    // Walks into the door that belongs to an entrance, as the player would.
+    private static System.Collections.IEnumerator Through(string entrance, string to) {
+        foreach (SceneTransition t in Object.FindObjectsByType<SceneTransition>(FindObjectsSortMode.None)) {
+            var e = t.GetComponent<SceneEntrance>();
+            if (e == null || new SerializedObject(e).FindProperty("entranceId").stringValue != entrance) continue;
+            float way = Mathf.Sign(t.GetComponent<Collider2D>().bounds.center.x - t.transform.position.x);
+            Put(t.transform.position.x, t.transform.position.y - 1.2f);
+            PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(Scene() == to ? 0f : way, 0f) };
+            break;
+        }
+        yield return Settle(to);
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+    }
+
+    private static Component Arena() {
+        Component a = Object.FindFirstObjectByType<RegionEncounter>();
+        if (a == null) a = Object.FindFirstObjectByType<MireEncounter>();
+        if (a == null) a = Object.FindFirstObjectByType<ForgeEncounter>();
+        if (a == null) a = Object.FindFirstObjectByType<BossTrigger>();
+        return a;
+    }
+
+    private static Component Foe() {
+        Component f = Object.FindFirstObjectByType<MireMotherHealth>();
+        if (f == null) f = Object.FindFirstObjectByType<SecretaryBirdHealth>();
+        if (f == null) f = Object.FindFirstObjectByType<KingHealth>();
+        return f;
+    }
+
+    // Steps over the line that starts the fight, stays alive, and wears the boss down.
+    private static System.Collections.IEnumerator Fight(Component arena) {
+        if (!(arena is KingThrone)) {
+            var edge = arena.GetComponentInChildren<Collider2D>();
+            if (edge == null) { Debug.LogError("[STORY] no trigger on " + arena.name); yield break; }
+            Bounds line = edge.bounds;
+            Put(line.center.x, line.min.y);
+        }
+        var hp = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHealth>();
+        float asked = Time.realtimeSinceStartup;
+        while (Time.realtimeSinceStartup - asked < 45f) {
+            yield return new WaitForSecondsRealtime(0.3f);
+            Dismiss();
+            hp.Heal(100);
+            if (DialogueManager.IsDialogueActive) { DialogueManager.Instance.SendMessage("HandleAdvance"); continue; }
+            Component foe = Foe();
+            if (foe == null) yield break;
+            if (Time.realtimeSinceStartup - asked < 3f) continue;
+            Vector2 at = hp.transform.position;
+            if (foe is MireMotherHealth m) { if (m.IsDead) yield break; m.TakeBurn(6, at); }
+            else if (foe is SecretaryBirdHealth b) { if (b.Normalized <= 0f) yield break; b.TakeBurn(6, at); }
+            else if (foe is KingHealth k) { if (k.Normalized <= 0f) yield break; k.TakeBurn(6, at); }
+        }
+    }
 }
