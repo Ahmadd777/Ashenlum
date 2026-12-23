@@ -294,8 +294,9 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: dfb4d36fe6fce4543aa9fb6c3e11f795, type: 2}
   sfxGroup: {fileID: 4878298254615540273, guid: dfb4d36fe6fce4543aa9fb6c3e11f795, type: 2}
   musicGroup: {fileID: -7066742503689505541, guid: dfb4d36fe6fce4543aa9fb6c3e11f795, type: 2}
-  voices: 8
-  musicCrossfade: 1.5
+  voices: 24
+  near: 12
+  far: 34
   masterParam: MasterVolume
   sfxParam: SFXVolume
   musicParam: MusicVolume
@@ -488,6 +489,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CheatMenu
   toggleKey: 282
   overviewKey: 283
+  overviewZoomNotches: 8
+  prevSceneKey: 113
+  nextSceneKey: 101
+  overviewScenes:
+  - Start
+  - Right
+  - Finish
+  - Shop
   slowMoKey: 285
   uiScale: 1.6
   slowMoScale: 0.25
@@ -590,7 +599,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   blackPanel: {fileID: 2103860490329124425}
+  deathText: {fileID: 0}
   deathFont: {fileID: 11400000, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
+  deathColor: {r: 0.8, g: 0.1, b: 0.1, a: 1}
+  deathMessage: You died
+  deathDim: 0.65
+  deathPause: 0.4
+  deathFade: 0.25
+  deathHold: 0.8
 --- !u!1 &7025487076288714975
 GameObject:
   m_ObjectHideFlags: 0

@@ -97,7 +97,7 @@ public class GloommothAI : MonoBehaviour, IRespawnReset {
 
         clips.Play("burst", flashTime * 2f);
         glow.intensity = glowIntensity * 2.5f;
-        SoundManager.Play(SoundId.Heal);
+        SoundManager.PlayFrom(SoundId.MothDrain, transform.position);
         if (playerHealth != null && Vector2.Distance(player.position, transform.position) <= flashRadius
             && !Physics2D.Linecast(transform.position, player.position, groundLayers))
             playerHealth.TakeDamage(flashDamage, transform.position);

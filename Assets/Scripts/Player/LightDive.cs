@@ -54,7 +54,7 @@ public class LightDive : MonoBehaviour {
         Diving = true;
         startedAt = Time.time;
         from = rb.position;
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.Play(SoundId.DiveFall);
         movement.BeginRide();
         return true;
     }
@@ -87,7 +87,7 @@ public class LightDive : MonoBehaviour {
     private void Land(bool onEnemy) {
         Vector2 at = Feet;
         Stop(onEnemy ? Vector2.up * bounce : Vector2.zero);
-        if (!onEnemy) SoundManager.Play(SoundId.Land);
+        SoundManager.Play(SoundId.DiveLand);
         LightFlash.Streak(at, from, 0.7f, light);
         Ring(at);
         if (CameraShakeManager.Instance != null) CameraShakeManager.Instance.Shake(0.12f, 3f, 2.5f);

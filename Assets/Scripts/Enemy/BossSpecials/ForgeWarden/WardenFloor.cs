@@ -29,7 +29,7 @@ public class WardenFloor : MonoBehaviour {
     private void Awake() => Cool();
 
     public void Roll(int dir) {
-        if (dir != rolling && dir != 0) SoundManager.Play(SoundId.WallSlide);
+        if (dir != rolling && dir != 0) SoundManager.Play(SoundId.WardenFloor);
         rolling = dir;
     }
 

@@ -74,7 +74,7 @@ public class RailRider : MonoBehaviour {
 
         movement.BeginRide();
         if (flow != null) flow.AddStack();
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.Play(SoundId.RailRide);
     }
 
     private void Update() {

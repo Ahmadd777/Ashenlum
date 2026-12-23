@@ -200,8 +200,7 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
         yield return new WaitForSeconds(0.05f);
         hammer.gameObject.SetActive(true);
         Shake(0.3f, 2.4f);
-        SoundManager.Play(SoundId.Attack);
-        SoundManager.Play(SoundId.Land);
+        SoundManager.Play(SoundId.WardenSlam);
         Shock(facing, 5f);
         yield return new WaitForSeconds(0.14f);
         hammer.gameObject.SetActive(false);
@@ -226,7 +225,7 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
 
         clips.Play("blast", 0.5f);
         Shake(0.25f, 1.6f);
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.Play(SoundId.WardenStoke);
         Vector2 mouth = (Vector2)transform.position + new Vector2(facing * 0.6f, 2.4f);
         int n = embers[phase - 1];
         // A comb around the player with room to stand between the teeth, wherever he runs.
@@ -256,7 +255,7 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
                 if (contact.gameObject.activeSelf) {
                     contact.gameObject.SetActive(false);
                     clips.Play("air");
-                    SoundManager.Play(SoundId.Dash);
+                    SoundManager.Play(SoundId.WardenLeap);
                 }
                 float k = (t - crouch) / airTime;
                 transform.position = new Vector3(Mathf.Lerp(from, to, k), Floor + 4f * leapHeight * k * (1f - k), 0f);
@@ -271,7 +270,7 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
         clips.Play("land", 0.3f);
         landing.gameObject.SetActive(true);
         Shake(0.4f, 2.8f);
-        SoundManager.Play(SoundId.Land);
+        SoundManager.Play(SoundId.BossSlam);
         Shock(1, 2.4f);
         Shock(-1, 2.4f);
         yield return new WaitForSeconds(0.14f);
@@ -287,8 +286,10 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
         ground.Roll(0);
         Roar(0.6f);
         int first = Random.Range(0, 2);
+        SoundManager.Play(SoundId.WardenHeat);
         ground.Heat(first, Windup(heatWarning), heatTime);
         yield return new WaitForSeconds(Windup(heatWarning) + heatTime);
+        SoundManager.Play(SoundId.WardenHeat);
         ground.Heat(1 - first, Windup(heatWarning), heatTime);
         // He does not wait for the second half: his hammer falls while it burns.
         yield return Slam(1f);
@@ -316,7 +317,7 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
         clips.Play("stagger", 0.45f);
         if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.12f);
         Shake(0.4f, 2.6f);
-        SoundManager.Play(SoundId.Kill);
+        SoundManager.Play(SoundId.Break);
         for (float t = 0f; t < staggerTime; t += Time.deltaTime) {
             forge.intensity = forgeLight * Mathf.Lerp(5f, 0.1f, t / 0.8f);
             yield return null;
@@ -368,7 +369,7 @@ public class ForgeWarden : MonoBehaviour, IBurnable {
     private void Roar(float time) {
         clips.Play("roar", time * 0.5f);
         Shake(time, 2.2f);
-        SoundManager.Play(SoundId.Death);
+        SoundManager.Play(SoundId.WardenRoar);
     }
 
     // Whatever an interrupted attack left switched on.

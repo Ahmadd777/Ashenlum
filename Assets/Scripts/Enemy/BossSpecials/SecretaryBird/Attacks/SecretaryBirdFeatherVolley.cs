@@ -68,6 +68,7 @@ public class SecretaryBirdFeatherVolley : SecretaryBirdAttack {
 
     private void Fire(Vector2 aim) {
         if (featherPrefab == null) return;
+        SoundManager.Play(SoundId.BirdFeathers);
 
         Vector2 origin = firePoint != null ? (Vector2)firePoint.position : move.Position;
         Vector2 toAim = (aim - origin).normalized;

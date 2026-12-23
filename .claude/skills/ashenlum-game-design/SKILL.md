@@ -83,6 +83,7 @@ Mike compared the second Mire with professional games and it lost. What fixed it
 - The first attack of the fight is always the simplest.
 - Whatever an interrupted attack left switched on (hitboxes, warnings) must be cleaned in one place.
 - Use the lists: `MireMother.cs` for the brain, `MireEncounter.cs` for gates, saving and the prize.
+- Sound is made as code too (`Tools/audio`): give every new attack its own sound and every region a track, by the lines in `Docs/DESIGN_RULES.md`.
 
 ## Drawing as code
 

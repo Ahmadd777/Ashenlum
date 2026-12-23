@@ -53,6 +53,7 @@ public class SecretaryBirdStomp : SecretaryBirdAttack {
                                anticipate: false);
         hitboxes.DisableDiveHitbox();
 
+        SoundManager.Play(SoundId.BossSlam);
         SpawnShockwaves();
 
         yield return move.Hold(buriedTime);

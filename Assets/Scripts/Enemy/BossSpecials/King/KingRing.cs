@@ -91,6 +91,7 @@ public class KingRing : MonoBehaviour {
     }
 
     private IEnumerator Run(float maxRadius, float chargeTime, float growTime, float holdTime) {
+        SoundManager.Play(SoundId.KingWarn);
         float t = 0f;
         while (t < chargeTime) {
             t += Time.deltaTime;
@@ -102,6 +103,7 @@ public class KingRing : MonoBehaviour {
 
         circle.enabled = true;
         armed = true;
+        SoundManager.Play(SoundId.KingRing);
         if (line != null) line.startColor = line.endColor = activeColor;
 
         t = 0f;

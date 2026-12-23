@@ -55,8 +55,10 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
 
         // wait before hit
         enemyAnimation.TriggerPrepare();
+        SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
         yield return new WaitForSeconds(attackWindup);
         enemyAnimation.TriggerAttack();
+        SoundManager.PlayFrom(SoundId.EnemyLunge, transform.position);
 
         Collider2D active = GetActiveCollider();
 

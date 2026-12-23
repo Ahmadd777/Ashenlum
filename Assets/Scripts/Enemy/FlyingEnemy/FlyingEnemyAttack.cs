@@ -64,9 +64,11 @@ public class FlyingEnemyAttack : MonoBehaviour, IRespawnReset {
 
         rb.linearVelocity = Vector2.zero;
         enemyAnimation.TriggerPrepare();
+        SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
         yield return new WaitForSeconds(windupTime);
 
         enemyAnimation.TriggerAttack();
+        SoundManager.PlayFrom(SoundId.EnemyDive, transform.position);
         attackCollider.enabled = true;
 
         float diveTimer = 0f;

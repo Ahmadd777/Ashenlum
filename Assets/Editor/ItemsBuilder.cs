@@ -38,6 +38,7 @@ public static class ItemsBuilder {
         katana.slashTint = new Color(0.8f, 0.86f, 1f);
         fists.slashTint = new Color(1f, 0.82f, 0.7f);
         spear.slashTint = new Color(0.75f, 0.88f, 1f);
+        fists.swing = SoundId.SwingFist; spear.swing = SoundId.SwingSpear; katana.swing = SoundId.SwingKatana;
         var shelf = new List<Object>(made);
 
         // Not for sale: the blade is his already, and Kindling is behind the hut's door.

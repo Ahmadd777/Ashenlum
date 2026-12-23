@@ -669,6 +669,9 @@ public class PlayerMovement : MonoBehaviour {
 
     // One charge at a time, never in parallel.
     private void TickFootsteps() {
+        // The bank spaces these out, so asking every frame is fine.
+        if (state.CurrentState == PlayerStateType.WallSlide) SoundManager.Play(SoundId.WallSlide);
+
         bool walking = state.IsGrounded
                        && !state.IsBusy
                        && Mathf.Abs(moveInput.x) > 0.1f

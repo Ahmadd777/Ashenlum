@@ -65,6 +65,7 @@ public class AbilityGetUI : MonoBehaviour {
         acceptAt = Time.unscaledTime + inputDelay;
 
         TimeManager.Freeze(this);
+        SoundManager.Play(SoundId.Ability);
     }
 
     private void Update() {

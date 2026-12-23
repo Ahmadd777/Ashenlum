@@ -259,7 +259,7 @@ public class PlayerCombat : MonoBehaviour {
         // Before ProcessAttackHit, so a landed hit overrides it.
         ShakeSwing();
 
-        SoundManager.Play(SoundId.Attack);
+        SoundManager.Play(drawing ? SoundId.DrawCut : weapon != null ? weapon.swing : SoundId.Attack);
 
         SpawnSlash(attackType);
         view.Swing(attackType == AttackType.Up ? 90f : attackType == AttackType.Down ? -90f : 0f, drawing);
@@ -438,6 +438,7 @@ public class PlayerCombat : MonoBehaviour {
 
     // Light keeps going where the spear stops, through everything but rock.
     private void ThrowLance(Weapon weapon, Collider2D box, AttackType type) {
+        SoundManager.Play(SoundId.Lance);
         Vector2 dir = type == AttackType.Up ? Vector2.up : type == AttackType.Down ? Vector2.down : Vector2.right * attackDir;
         Vector2 from = box.bounds.center;
         float tip = type == AttackType.Side ? box.bounds.extents.x : box.bounds.extents.y;

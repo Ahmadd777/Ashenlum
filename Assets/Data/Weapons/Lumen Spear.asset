@@ -22,6 +22,7 @@ MonoBehaviour:
   runAngle: 24
   thrusts: 1
   light: {r: 0.62, g: 0.8, b: 1, a: 1}
+  swing: 26
   reach: 1.6
   width: 0.55
   damage: 1.5

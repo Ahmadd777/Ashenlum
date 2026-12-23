@@ -88,6 +88,10 @@ own articles (list at the end) and from measuring our own game. A rule here beat
 - Alex Kubodera on Death's Gambit bosses: https://www.gamedeveloper.com/design/die-die-die-boss-battle-design-in-i-death-s-gambit-i-
 
 The gap numbers, the recovery lengths and the region table are our own choices, fitted to our measurements.
+- Everything that happens has a sound of its own. A new one is a function in `Tools/audio/effects.py` (its name is its `SoundId`, added at the end
+  of the enum); then Ashenlum > Build the sound bank. Small enemies use `SoundManager.PlayFrom`, so they are heard from their side; bosses use `Play`.
+- A new region needs a track and an air in `Tools/audio/music.py` and a line in `MusicDirector.places`. Regions stay at 72 beats a minute, 24 bars, so the
+  near-death drums fit under them. A boss room calls `MusicDirector.Fight` when it shuts and `FightOver` when he falls. Check with `Tools/audio/check.py`.
 - Every way out is a great gate, 13 units tall, in the next region's colour (`DoorSign.cs`, added by `SceneTransition`), and
   arriving writes the region's name across the screen (`RegionCard.cs`). A new region needs a colour in `DoorSign.TintOf`, a line in
   `RegionCard.LineOf`, a title in `MapBaker.Areas`, and a hall 15 high and 16 long at each gate. In a lower passage the gate is cut into the rock.

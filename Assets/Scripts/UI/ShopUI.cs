@@ -158,6 +158,7 @@ public class ShopUI : MonoBehaviour {
 
     private void Buy(ShopEntry entry, int quantity) {
         var run = GameManager.Instance.activeRun;
+        int before = run.lumens;
 
         // One at a time, re-checking each step - a rising price can stop you partway.
         for (int i = 0; i < quantity; i++) {
@@ -169,6 +170,7 @@ public class ShopUI : MonoBehaviour {
             run.RecordShopSale(entry.shopId, entry.good.Id);
         }
 
+        if (run.lumens < before) SoundManager.Play(SoundId.Buy);
         GameManager.Instance.MarkDirty();
         Refresh();
     }

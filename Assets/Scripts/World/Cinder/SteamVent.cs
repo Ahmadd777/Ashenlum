@@ -43,6 +43,7 @@ public class SteamVent : MonoBehaviour {
 
     private void Blow(bool on) {
         blowing = on;
+        if (on) SoundManager.PlayFrom(SoundId.Steam, transform.position);
         ParticleSystem.EmissionModule e = steam.emission;
         e.enabled = on;
     }

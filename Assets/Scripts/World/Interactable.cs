@@ -26,7 +26,10 @@ public abstract class Interactable : MonoBehaviour {
             else           prompt.Hide();
         }
 
-        if (available && input.InteractPressed) Interact();
+        if (available && input.InteractPressed) {
+            SoundManager.Play(SoundId.Interact);
+            Interact();
+        }
     }
 
     protected virtual bool CanInteract => true;

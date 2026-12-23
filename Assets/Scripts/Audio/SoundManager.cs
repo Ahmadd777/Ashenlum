@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -19,10 +18,12 @@ public class SoundManager : MonoBehaviour {
 
     [Header("Voices")]
     // Pool, not PlayOneShot: sounds need stopping and independent pitch.
-    [SerializeField] private int voices = 8;
+    [SerializeField] private int voices = 24;
 
-    [Header("Music")]
-    [SerializeField] private float musicCrossfade = 1.5f;
+    // In units from the middle of the screen: full inside the first, silent past the second.
+    [Header("Things that happen somewhere")]
+    [SerializeField] private float near = 12f;
+    [SerializeField] private float far = 34f;
 
     // Must match the mixer's exposed names exactly.
     [Header("Mixer parameters")]
@@ -33,12 +34,17 @@ public class SoundManager : MonoBehaviour {
     private AudioSource[] pool;
     private int next;
 
-    private AudioSource musicA;
-    private AudioSource musicB;
-    private bool musicOnA;
-    private Coroutine musicRoutine;
+    private Transform ears;
+
+    public AudioMixerGroup SfxGroup => sfxGroup;
+    public AudioMixerGroup MusicGroup => musicGroup;
 
     private readonly Dictionary<SoundId, float> nextAllowed = new();
+
+#if UNITY_EDITOR
+    // For playtests by script: nobody is there to listen.
+    public static readonly Dictionary<SoundId, int> Heard = new();
+#endif
 
     // Persistent UI survives scene loads and would otherwise be hooked again.
     private static readonly HashSet<Button> hooked = new();
@@ -53,10 +59,6 @@ public class SoundManager : MonoBehaviour {
 
         pool = new AudioSource[Mathf.Max(1, voices)];
         for (int i = 0; i < pool.Length; i++) pool[i] = MakeSource($"SFX {i}", sfxGroup);
-
-        musicA = MakeSource("Music A", musicGroup);
-        musicB = MakeSource("Music B", musicGroup);
-        musicA.loop = musicB.loop = true;
 
         // Pulled, so load order with GameSettings cannot matter.
         GameSettings.Load();
@@ -107,7 +109,23 @@ public class SoundManager : MonoBehaviour {
     public static void PlayAt(SoundId id, Vector3 position) =>
         Instance?.PlayInternal(id, position);
 
-    private void PlayInternal(SoundId id, Vector3? position) {
+    // For creatures and machines: quieter and to one side the further off they are. Not 3D sound,
+    // because the camera stands so far back that everything would be equally faint.
+    public static void PlayFrom(SoundId id, Vector3 position) {
+        if (Instance == null) return;
+
+        if (Instance.ears == null) {
+            AudioListener listener = FindFirstObjectByType<AudioListener>();
+            if (listener == null) return;
+            Instance.ears = listener.transform;
+        }
+
+        Vector2 off = position - Instance.ears.position;
+        float volume = Mathf.InverseLerp(Instance.far, Instance.near, off.magnitude);
+        if (volume > 0f) Instance.PlayInternal(id, null, volume, Mathf.Clamp(off.x / Instance.far, -0.7f, 0.7f));
+    }
+
+    private void PlayInternal(SoundId id, Vector3? position, float scale = 1f, float pan = 0f) {
         if (bank == null) return;
 
         SoundBank.Entry entry = bank.Find(id);
@@ -125,7 +143,8 @@ public class SoundManager : MonoBehaviour {
         AudioSource s = Take();
 
         s.clip = clip;
-        s.volume = entry.volume;
+        s.volume = entry.volume * scale;
+        s.panStereo = pan;
         s.pitch = 1f + Random.Range(-entry.pitchVariance, entry.pitchVariance);
 
         if (position.HasValue) {
@@ -138,6 +157,9 @@ public class SoundManager : MonoBehaviour {
         }
 
         s.Play();
+#if UNITY_EDITOR
+        Heard[id] = Heard.TryGetValue(id, out int times) ? times + 1 : 1;
+#endif
     }
 
     // Steals the oldest only when every voice is busy.
@@ -153,48 +175,6 @@ public class SoundManager : MonoBehaviour {
         AudioSource oldest = pool[next];
         next = (next + 1) % pool.Length;
         return oldest;
-    }
-
-    // ── music ────────────────────────────────────────────────────────────────────
-
-    // Same clip keeps playing, so room changes do not restart the track.
-    public void PlayMusic(AudioClip clip, float fade = -1f) {
-        AudioSource current = musicOnA ? musicA : musicB;
-        if (current.clip == clip && current.isPlaying) return;
-
-        if (musicRoutine != null) StopCoroutine(musicRoutine);
-        musicRoutine = StartCoroutine(Crossfade(clip, fade < 0f ? musicCrossfade : fade));
-    }
-
-    public void StopMusic(float fade = -1f) => PlayMusic(null, fade);
-
-    private IEnumerator Crossfade(AudioClip clip, float duration) {
-        AudioSource from = musicOnA ? musicA : musicB;
-        AudioSource to = musicOnA ? musicB : musicA;
-        musicOnA = !musicOnA;
-
-        to.clip = clip;
-        to.volume = 0f;
-        if (clip != null) to.Play();
-
-        float startFrom = from.volume;
-        float t = 0f;
-
-        while (t < duration) {
-            t += Time.unscaledDeltaTime;
-            float k = duration <= 0f ? 1f : t / duration;
-
-            from.volume = Mathf.Lerp(startFrom, 0f, k);
-            to.volume = clip != null ? Mathf.Lerp(0f, 1f, k) : 0f;
-            yield return null;
-        }
-
-        from.Stop();
-        from.clip = null;
-        from.volume = 0f;
-        to.volume = clip != null ? 1f : 0f;
-
-        musicRoutine = null;
     }
 
     // ── volume, for the settings menu ────────────────────────────────────────────

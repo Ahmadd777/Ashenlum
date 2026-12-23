@@ -136,7 +136,7 @@ public class MireMother : MonoBehaviour {
         yield return Rise((leftEdge.position.x + rightEdge.position.x) * 0.5f);
         clips.Play("call", 0.7f);
         Shake(0.8f, 2.2f);
-        SoundManager.Play(SoundId.Death);
+        SoundManager.Play(SoundId.MotherCry);
         Toast.Show("The Mire Mother", 2.5f, MarshLight);
         yield return new WaitForSeconds(1.4f);
 
@@ -220,11 +220,11 @@ public class MireMother : MonoBehaviour {
 
         clips.Play("thrust", thrustTime * 0.5f);
         beak.gameObject.SetActive(true);
-        SoundManager.Play(SoundId.Attack);
+        SoundManager.Play(SoundId.MotherSpear);
         yield return new WaitForSeconds(thrustTime);
         beak.gameObject.SetActive(false);
         Shake(0.2f, 1.6f);
-        SoundManager.Play(SoundId.Land);
+        SoundManager.Play(SoundId.BossSlam);
 
         // Beak in the mud: the head is low and the whole neck can be hit.
         clips.Play("stuck");
@@ -243,7 +243,7 @@ public class MireMother : MonoBehaviour {
         clips.Play("fan", windup * 1.35f);
         yield return new WaitForSeconds(windup);
 
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.Play(SoundId.BirdFeathers);
         Vector2 hand = (Vector2)transform.position + new Vector2(facing * 2.6f, 4.4f);
         float aim = Mathf.Atan2(player.position.y - hand.y, (player.position.x - hand.x) * facing) * Mathf.Rad2Deg;
         aim = Mathf.Clamp(aim, -50f, 10f);
@@ -270,7 +270,7 @@ public class MireMother : MonoBehaviour {
                 .Begin(this, player, new Vector2(facing * (3f + i * 2f), 5f + i * 2.5f));
 
         lantern.intensity = lanternLight;
-        SoundManager.Play(SoundId.Heal);
+        SoundManager.Play(SoundId.MotherLights);
         lightsCast++;
         // Only a player who has not found it alone is told.
         if (!struckALight && lightsCast == 2) Toast.Show("Strike her light", 3f, MarshLight);
@@ -321,7 +321,7 @@ public class MireMother : MonoBehaviour {
         clips.Play("surge", 0.5f);
         beakUp.gameObject.SetActive(true);
         Shake(0.3f, 2.4f);
-        SoundManager.Play(SoundId.Attack);
+        SoundManager.Play(SoundId.MotherSpear);
         yield return new WaitForSeconds(0.22f);
         beakUp.gameObject.SetActive(false);
         yield return new WaitForSeconds(0.28f);
@@ -343,7 +343,7 @@ public class MireMother : MonoBehaviour {
     private IEnumerator Sink() {
         clips.Play("sink", sinkTime);
         contact.gameObject.SetActive(false);
-        SoundManager.Play(SoundId.WallSlide);
+        SoundManager.Play(SoundId.MotherSink);
         yield return new WaitForSeconds(sinkTime);
         Submerge();
     }
@@ -395,7 +395,7 @@ public class MireMother : MonoBehaviour {
         clips.Play("stagger", 0.35f);
         if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.12f);
         Shake(0.35f, 2.4f);
-        SoundManager.Play(SoundId.Kill);
+        SoundManager.Play(SoundId.Break);
 
         yield return new WaitForSeconds(staggerTime);
 
@@ -411,7 +411,7 @@ public class MireMother : MonoBehaviour {
     private IEnumerator PhaseTurn() {
         clips.Play("call", 0.6f);
         Shake(0.9f, 1.8f);
-        SoundManager.Play(SoundId.Death);
+        SoundManager.Play(SoundId.MotherCry);
         yield return FadeRoom(phase == 3 ? roomLight * phase3Light : roomLight, 1.2f);
     }
 

@@ -134,6 +134,7 @@ public class SecretaryBirdMovement : MonoBehaviour {
         impacted = false;
         dashing = true;
         dashDir = dir;
+        SoundManager.Play(SoundId.BirdDash);
 
         // Tilted on the same frame the dash clip starts, never before it. Aiming any earlier
         // rotates whatever pose is still on screen during the pull-back.

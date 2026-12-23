@@ -25,6 +25,18 @@ public enum SoundId {
 
     UIClick,
     UIBack,
+
+    // Saved by number: only ever add at the end. Each is a file of that name in Assets/Sound/Effects.
+    FlareDash, BurstCharge, Burst, Shot, DiveFall, DiveLand,
+    RailRide, SwingFist, SwingSpear, SwingKatana, DrawCut, Lance,
+    Clang, EnemyTell, EnemyLunge, EnemyDive, EnemyShot, BruteTell,
+    BruteCharge, WitchAim, WitchCast, WitchBlink, GulperLeap, GulperSnap,
+    MothDrain, GrubRoll, GrubFire, BatScreech, GolemBreath, GolemSlam,
+    BirdScream, BirdDash, BirdFeathers, BossSlam, MotherCry, MotherSpear,
+    MotherReed, MotherSink, MotherLights, WardenRoar, WardenSlam, WardenStoke,
+    WardenLeap, WardenFloor, WardenHeat, KingWarn, KingBeam, KingRing,
+    BossDown, Arrive, GateShut, Ignite, LampFeed, Break,
+    Steam, Ability, Buy, Paper,
 }
 
 [CreateAssetMenu(fileName = "Sound Bank", menuName = "Ashenlum/Sound Bank")]

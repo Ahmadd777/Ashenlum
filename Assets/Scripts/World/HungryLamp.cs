@@ -42,7 +42,7 @@ public class HungryLamp : Interactable {
         lit = true;
         health.Drain(price);
         GameManager.Instance.RegisterEvent(lampId);
-        SoundManager.Play(SoundId.Heal);
+        SoundManager.Play(SoundId.LampFeed);
         StartCoroutine(Kindle());
         Fed?.Invoke(lampId);
     }

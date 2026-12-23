@@ -88,6 +88,8 @@ public class SecretaryBirdBrain : MonoBehaviour {
             yield return new WaitForSeconds(introDelay);
         }
 
+        SoundManager.Play(SoundId.BirdScream);
+
         // Nested, not StartCoroutine - Deactivate's StopCoroutine(loop) must still reach it.
         yield return FightLoop();
     }

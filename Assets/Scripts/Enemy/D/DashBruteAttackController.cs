@@ -113,6 +113,7 @@ public class DashBruteAttackController : MonoBehaviour, IRespawnReset {
             state.IsFacingRight = target.position.x > transform.position.x;
 
         SpawnTelegraph();
+        SoundManager.PlayFrom(SoundId.BruteTell, transform.position);
 
         float direction = state.IsFacingRight ? 1f : -1f;
 
@@ -120,6 +121,7 @@ public class DashBruteAttackController : MonoBehaviour, IRespawnReset {
 
         ClearTelegraph();
         enemyAnimation.SetDashing(true);
+        SoundManager.PlayFrom(SoundId.BruteCharge, transform.position);
 
         if (afterImage != null) afterImage.Play();
 

@@ -61,7 +61,7 @@ public class FurnaceGrubAI : MonoBehaviour, IRespawnReset, IArmoured {
     public int Soak(int damage, Vector2 attackerPos) {
         bool front = (attackerPos.x - transform.position.x) * facing > 0f;
         if (open || !front || attackerPos.y - transform.position.y > overHead) return damage;
-        SoundManager.Play(SoundId.Land);
+        SoundManager.PlayFrom(SoundId.Clang, transform.position);
         if (CameraShakeManager.Instance != null) CameraShakeManager.Instance.Shake(0.08f, 0.5f, 3f);
         return 0;
     }
@@ -89,6 +89,7 @@ public class FurnaceGrubAI : MonoBehaviour, IRespawnReset, IArmoured {
     }
 
     private IEnumerator Turn() {
+        SoundManager.PlayFrom(SoundId.GrubRoll, transform.position);
         Move(0f);
         clips.Play("turn", turnTime * 0.5f);
         yield return new WaitForSeconds(turnTime * 0.5f);
@@ -109,7 +110,7 @@ public class FurnaceGrubAI : MonoBehaviour, IRespawnReset, IArmoured {
 
         clips.Play("fire");
         flame.gameObject.SetActive(true);
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.PlayFrom(SoundId.GrubFire, transform.position);
         yield return new WaitForSeconds(fireTime);
         flame.gameObject.SetActive(false);
 

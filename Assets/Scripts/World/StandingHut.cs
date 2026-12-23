@@ -90,7 +90,7 @@ public class StandingHut : MonoBehaviour {
             yield return step;
         }
         rb.MovePosition(down + Vector2.up * rise);
-        SoundManager.Play(SoundId.Land);
+        SoundManager.Play(SoundId.BossSlam);
         if (inside != null) inside.SetActive(true);
     }
 }

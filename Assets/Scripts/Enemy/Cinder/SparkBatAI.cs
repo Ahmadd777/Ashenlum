@@ -105,7 +105,7 @@ public class SparkBatAI : MonoBehaviour, IRespawnReset {
     private IEnumerator Dive() {
         busy = true;
         clips.Play("spark", sparkTime * 0.5f);
-        SoundManager.Play(SoundId.Interact);
+        SoundManager.PlayFrom(SoundId.BatScreech, transform.position);
         for (float t = 0f; t < sparkTime; t += Time.deltaTime) {
             glow.intensity = Mathf.Lerp(0.8f, 5f, t / sparkTime);
             if (!state.IsKnocked) body.linearVelocity = Vector2.Lerp(body.linearVelocity, Vector2.up * 1.2f, 0.2f);
@@ -117,7 +117,7 @@ public class SparkBatAI : MonoBehaviour, IRespawnReset {
         transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg + 90f);
         clips.Play("dive");
         contact.gameObject.SetActive(true);
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.PlayFrom(SoundId.EnemyDive, transform.position);
         for (float gone = 0f; gone < diveLength; gone += diveSpeed * Time.fixedDeltaTime) {
             // A blow in flight ends the dive.
             if (state.IsKnocked || Physics2D.Raycast(body.position, way, 0.9f, groundLayers)) break;

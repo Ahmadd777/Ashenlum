@@ -128,6 +128,7 @@ public class CheckPoint : Interactable {
 
     private IEnumerator Rest() {
         resting = true;
+        SoundManager.Play(SoundId.Rest);
         restingCount++;
         TimeManager.Freeze(this);
 

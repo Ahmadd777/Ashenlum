@@ -110,11 +110,13 @@ public class KingLight : MonoBehaviour {
 
     private IEnumerator Run(float telegraphTime, float activeTime) {
         // Collider off through the warning, so a telegraph cannot damage.
+        SoundManager.Play(SoundId.KingWarn);
         if (telegraphTime > 0f) yield return new WaitForSeconds(telegraphTime);
 
         if (visual != null) visual.color = activeColor;
         box.enabled = true;
         armed = true;
+        SoundManager.Play(SoundId.KingBeam);
 
         if (activeTime > 0f) yield return new WaitForSeconds(activeTime);
 

@@ -111,6 +111,7 @@ public class EmberForm : MonoBehaviour {
         if (health.CurrentStabilityState != StabilityState.Low) return;
 
         flaring = true;
+        SoundManager.Play(SoundId.FlareDash);
         burned.Clear();
     }
 

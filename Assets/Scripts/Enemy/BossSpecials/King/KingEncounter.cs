@@ -43,6 +43,8 @@ public class KingEncounter : MonoBehaviour {
         Started = true;
 
         SetDoorsClosed(true);
+        SoundManager.Play(SoundId.GateShut);
+        MusicDirector.Fight("BossKing");
 
         if (cameraSwitcher != null) cameraSwitcher.SwitchToBossCam();
 
@@ -51,6 +53,7 @@ public class KingEncounter : MonoBehaviour {
 
     private void OnKingDied() {
         Run?.defeatedBosses.Add(bossId);
+        MusicDirector.FightOver();
 
         // Least acceptable thing to lose to a crash.
         if (GameManager.Instance != null) GameManager.Instance.SaveNow();

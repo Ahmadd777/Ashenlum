@@ -164,6 +164,7 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
         while (t < aimTime) {
             if (!attacking && t >= aimTime - attackLead) {
                 attacking = true;
+                SoundManager.PlayFrom(SoundId.WitchAim, transform.position);
                 if (animator != null) animator.SetTrigger("Attack");
             }
 
@@ -197,11 +198,13 @@ public class WitchAI : MonoBehaviour, IRespawnReset {
         if (projectilePrefab == null) return;
 
         WitchProjectile shot = Instantiate(projectilePrefab, MuzzlePosition + Vector3.down * shotDrop, Quaternion.identity);
+        SoundManager.PlayFrom(SoundId.WitchCast, transform.position);
         shot.Launch(FacingRight ? Vector2.right : Vector2.left, shotSpeed, shotDamage);
     }
 
     private IEnumerator Blink() {
         busy = true;
+        SoundManager.PlayFrom(SoundId.WitchBlink, transform.position);
 
         yield return OpenPortal();
         yield return ScaleVisual(1f, 0f, vanishTime);

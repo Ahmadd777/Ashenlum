@@ -55,7 +55,7 @@ public class RegionCard : MonoBehaviour {
         float t = Time.unscaledTime - began, end = enter + stay + leave;
         // A menu opened in the middle of it wins.
         if (t > end || UIState.PanelOpen) { card.alpha = 0f; began = -1f; return; }
-        if (!sounded) { sounded = true; SoundManager.Play(SoundId.Rest); }
+        if (!sounded) { sounded = true; SoundManager.Play(SoundId.Arrive); }
 
         float grow = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / enter), 3f);
         card.alpha = Mathf.Min(grow, Mathf.Clamp01((end - t) / leave));

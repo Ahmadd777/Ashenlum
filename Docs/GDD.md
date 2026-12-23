@@ -50,7 +50,7 @@ take them back; die on the way and they are gone.
 | Bosses: Secretary Bird, King of Light (7 attacks, 3 phases, punish) | Built |
 | Enemies: Kiwi, Pigeon, Harpy, Witch, Ceiling Shooter | Built |
 | Gamepad, in-game run timer | Added on `feature/gamepad-and-timer` |
-| Music | Missing |
+| Music | First version: a track and an air per region, one per boss, drums near death (`MusicDirector`) |
 | Menu navigation by gamepad, button prompts per device | Missing |
 
 ## 6. World (proposal)

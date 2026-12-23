@@ -61,6 +61,8 @@ public class PlayerAbility : MonoBehaviour {
     }
 
     private void DoBurst() {
+        SoundManager.Play(SoundId.Burst);
+        SoundManager.Play(SoundId.Heal);
         // heal player
         float percent = burstHealPercent + (GameManager.Instance != null
             ? GameManager.Instance.activeRun.bonusHealPercent : 0f);
@@ -87,6 +89,7 @@ public class PlayerAbility : MonoBehaviour {
                 return;
 
             isCharging = true;
+            SoundManager.Play(SoundId.BurstCharge);
             state.CurrentState = PlayerStateType.Burst;
             burstStartVelocity = rb.linearVelocity;
             burstTimer = 0f;

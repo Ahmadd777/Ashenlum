@@ -18,7 +18,7 @@ public class CrackedFloor : MonoBehaviour {
             var from = new Vector2(Mathf.Lerp(b.min.x, b.max.x, (i + 0.5f) / 6f), b.max.y);
             LightFlash.Streak(from, from + new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(1.2f, 3f)), 0.3f, light);
         }
-        SoundManager.Play(SoundId.Kill);
+        SoundManager.Play(SoundId.Break);
         gameObject.SetActive(false);
     }
 }

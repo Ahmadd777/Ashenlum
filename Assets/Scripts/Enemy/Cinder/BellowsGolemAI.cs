@@ -117,7 +117,7 @@ public class BellowsGolemAI : MonoBehaviour, IRespawnReset, IArmoured {
 
         clips.Play("blow", blowTime);
         wind.Play();
-        SoundManager.Play(SoundId.Dash);
+        SoundManager.PlayFrom(SoundId.GolemBreath, transform.position);
         force = push;
         for (float t = 0f; t < blowTime; t += Time.deltaTime) {
             belly.intensity = Mathf.Lerp(4.5f, 0.3f, t / blowTime);
@@ -139,7 +139,7 @@ public class BellowsGolemAI : MonoBehaviour, IRespawnReset, IArmoured {
         yield return new WaitForSeconds(raiseTime);
         clips.Play("slam", slamTime + slamRecovery);
         hammer.gameObject.SetActive(true);
-        SoundManager.Play(SoundId.Land);
+        SoundManager.PlayFrom(SoundId.GolemSlam, transform.position);
         if (CameraShakeManager.Instance != null) CameraShakeManager.Instance.Shake(0.18f, 1f, 2f);
         yield return new WaitForSeconds(slamTime);
         hammer.gameObject.SetActive(false);

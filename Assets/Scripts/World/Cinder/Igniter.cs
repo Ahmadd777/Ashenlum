@@ -35,7 +35,7 @@ public class Igniter : MonoBehaviour, IBurnable {
         GameManager.Instance.RegisterEvent(igniterId);
         since = 0f;
         Show();
-        SoundManager.Play(SoundId.Kill);
+        SoundManager.Play(SoundId.Ignite);
         if (CameraShakeManager.Instance != null) CameraShakeManager.Instance.Shake(0.5f, 1.2f, 2f);
         Lit?.Invoke();
     }

@@ -15,6 +15,7 @@ public class Weapon : ShopGood {
     public float runAngle = 172f;
     public bool thrusts = false;
     public Color light = new Color(0.77f, 0.42f, 1f);
+    public SoundId swing = SoundId.Attack;
 
     [Header("Shape (1 = the blade)")]
     public float reach = 1f;

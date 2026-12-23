@@ -93,6 +93,7 @@ public class PlayerActiveAbility : MonoBehaviour {
         }
 
         ability.Fire(this);
+        SoundManager.Play(SoundId.Shot);
         OnReleased?.Invoke();
 
         readyAt = Time.time + ability.cooldown;

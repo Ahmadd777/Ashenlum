@@ -24,7 +24,7 @@ public class VineGate : MonoBehaviour, IBurnable {
     }
 
     private IEnumerator BurnAway() {
-        SoundManager.Play(SoundId.Kill);
+        SoundManager.Play(SoundId.Break);
         Vector3 size = sprite.transform.localScale;
         for (float t = 0f; t < burnTime; t += Time.deltaTime) {
             float k = t / burnTime;

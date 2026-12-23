@@ -39,6 +39,8 @@ public class BossEncounter : MonoBehaviour {
         if (AlreadyBeaten || boss == null) return;
 
         SetDoorsClosed(true);
+        SoundManager.Play(SoundId.GateShut);
+        MusicDirector.Fight("BossBird");
 
         if (cameraSwitcher != null) cameraSwitcher.SwitchToBossCam();
 
@@ -47,6 +49,7 @@ public class BossEncounter : MonoBehaviour {
 
     private void OnBossDied() {
         Run?.defeatedBosses.Add(bossId);
+        MusicDirector.FightOver();
 
         // A boss kill is the least acceptable thing to lose to a crash.
         if (GameManager.Instance != null) GameManager.Instance.SaveNow();

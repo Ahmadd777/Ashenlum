@@ -33,7 +33,7 @@ public class MireReed : MonoBehaviour {
             yield return null;
         }
 
-        SoundManager.Play(SoundId.Attack);
+        SoundManager.Play(SoundId.MotherReed);
         for (float t = 0f; t < riseTime + holdTime; t += Time.deltaTime) {
             float k = Mathf.Clamp01(t / riseTime);
             thorns.localScale = new Vector3(1f, k, 1f);

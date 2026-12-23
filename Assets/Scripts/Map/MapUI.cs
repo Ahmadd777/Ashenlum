@@ -86,7 +86,7 @@ public class MapUI : MonoBehaviour {
         lastMove = GameInput.Move().x;
         panel.SetActive(true);
         Draw();
-        SoundManager.Play(SoundId.UIClick);
+        SoundManager.Play(SoundId.Paper);
         TimeManager.Freeze(this);
     }
 
@@ -94,7 +94,7 @@ public class MapUI : MonoBehaviour {
         if (!IsOpen) return;
         IsOpen = false;
         if (panel != null) panel.SetActive(false);
-        SoundManager.Play(SoundId.UIBack);
+        SoundManager.Play(SoundId.Paper);
         TimeManager.Release(this);
     }
 

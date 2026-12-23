@@ -113,7 +113,7 @@ public class GulperAI : MonoBehaviour, IRespawnReset {
         body.linearVelocity = new Vector2(dx / leapTime, gravity * leapTime * 0.5f);
         throat.intensity = 0f;
         clips.Play("leap", leapTime);
-        SoundManager.Play(SoundId.Jump);
+        SoundManager.PlayFrom(SoundId.GulperLeap, transform.position);
 
         float left = Time.time;
         while (Time.time < left + 0.12f || !Grounded()) {
@@ -123,7 +123,7 @@ public class GulperAI : MonoBehaviour, IRespawnReset {
 
         body.linearVelocity = Vector2.zero;
         clips.Play("land", 0.3f);
-        SoundManager.Play(SoundId.Land);
+        SoundManager.PlayFrom(SoundId.Land, transform.position);
         if (CameraShakeManager.Instance != null && Near(14f, 10f)) CameraShakeManager.Instance.Shake(0.15f, 0.8f, 2f);
         yield return new WaitForSeconds(leapRecovery);
     }
@@ -134,7 +134,7 @@ public class GulperAI : MonoBehaviour, IRespawnReset {
 
         clips.Play("lash", lashActive + 0.18f);
         SetTongue(true);
-        SoundManager.Play(SoundId.Attack);
+        SoundManager.PlayFrom(SoundId.GulperSnap, transform.position);
         yield return new WaitForSeconds(lashActive);
         SetTongue(false);
 

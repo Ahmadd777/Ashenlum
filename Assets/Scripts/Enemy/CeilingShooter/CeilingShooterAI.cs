@@ -55,6 +55,7 @@ public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
             while (!CanSee()) yield return null;
 
             if (animator != null) animator.SetTrigger("Attack");
+            SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
             telegraph = Instantiate(telegraphPrefab, telegraphPoint);
             telegraph.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-telegraphTilt, telegraphTilt));
             yield return new WaitForSeconds(windup);
@@ -63,6 +64,7 @@ public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
             if (telegraph != null) Destroy(telegraph);
 
             CeilingShot shot = Instantiate(projectilePrefab, muzzle.position, Quaternion.identity);
+            SoundManager.PlayFrom(SoundId.EnemyShot, transform.position);
             shot.Launch(player, shotSpeed, shotDamage);
 
             yield return new WaitForSeconds(cooldown);

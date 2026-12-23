@@ -32,10 +32,13 @@ public class MireEncounter : MonoBehaviour {
         if (started || boss == null || !other.CompareTag("Player")) return;
         started = true;
         SetGates(true);
+        SoundManager.Play(SoundId.GateShut);
+        MusicDirector.Fight("BossMother");
         boss.Begin();
     }
 
     private void Won() {
+        MusicDirector.FightOver();
         SetGates(false);
         if (Run != null) Run.defeatedBosses.Add(bossId);
         if (GameManager.Instance == null) return;
