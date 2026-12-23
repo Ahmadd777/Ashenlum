@@ -93,7 +93,7 @@ public static class CinderBuilder {
         Fill(-50, -50, 315, 78);
 
         // 1 The Cold Gate, 2 the Slag Walk with the way up from the tunnels in its floor, 3 the First Vent.
-        Carve(-24, 0, -13, 4); Carve(-12, 0, 30, 7); Carve(6, 8, 20, 9);
+        Carve(-24, 0, -3, 14); Carve(-2, 0, 30, 7); Carve(6, 8, 20, 9);
         Carve(31, 0, 70, 12); Carve(46, 13, 60, 15);
         Carve(71, 0, 86, 26); Carve(87, 18, 89, 23);
 
@@ -116,7 +116,7 @@ public static class CinderBuilder {
 
         // The Warden's Forge, and behind it a shaft only his gift can climb.
         Carve(217, 30, 223, 34); Carve(224, 30, 265, 45); Carve(236, 46, 254, 48);
-        Carve(266, 30, 272, 34); Carve(273, 30, 277, 58); Carve(278, 53, 296, 58);
+        Carve(266, 30, 272, 34); Carve(273, 30, 277, 58); Carve(278, 53, 296, 67);
 
         // 9 The Ember Vault, 10 the Slag Vault under the cracked floor.
         Carve(58, 30, 89, 35);
@@ -205,7 +205,7 @@ public static class CinderBuilder {
 
     private static void Air() {
         Transform air = Child(root, "Air");
-        TerrainDresser.Cave(air, new Rect(-24, 0, 55, 9), new Color(0.35f, 0.33f, 0.40f), 1, 2, false);
+        TerrainDresser.Cave(air, new Rect(-24, 0, 55, 15), new Color(0.35f, 0.33f, 0.40f), 1, 2, false);
         TerrainDresser.Cave(air, new Rect(31, 0, 40, 16), new Color(0.52f, 0.34f, 0.31f), 2, 2, false);
         TerrainDresser.Cave(air, new Rect(71, 0, 19, 27), new Color(0.49f, 0.33f, 0.35f), 3, 1, false);
         TerrainDresser.Cave(air, new Rect(18, -20, 22, 16), new Color(0.57f, 0.31f, 0.25f), 4, 1, false);
@@ -217,7 +217,7 @@ public static class CinderBuilder {
         TerrainDresser.Cave(air, new Rect(196, 30, 21, 8), new Color(0.43f, 0.31f, 0.35f), 10, 1, false);
         TerrainDresser.Cave(air, new Rect(217, 30, 49, 19), new Color(0.44f, 0.24f, 0.2f), 13, 3, false);
         TerrainDresser.Cave(air, new Rect(266, 30, 12, 29), new Color(0.36f, 0.3f, 0.36f), 14, 1, false);
-        TerrainDresser.Cave(air, new Rect(278, 53, 19, 6), new Color(0.33f, 0.31f, 0.4f), 15, 1, false);
+        TerrainDresser.Cave(air, new Rect(278, 53, 19, 15), new Color(0.33f, 0.31f, 0.4f), 15, 1, false);
         TerrainDresser.Cave(air, new Rect(58, 30, 32, 6), new Color(0.65f, 0.33f, 0.20f), 11, 0, false);
         TerrainDresser.Cave(air, new Rect(106, -26, 14, 13), new Color(0.59f, 0.27f, 0.25f), 12, 0, false);
     }
@@ -538,9 +538,9 @@ public static class CinderBuilder {
         Transform rooms = GameObject.Find("RoomBounds").transform, first = rooms.GetChild(0);
         for (int i = rooms.childCount - 1; i > 0; i--) Object.DestroyImmediate(rooms.GetChild(i).gameObject);
         var list = new (string name, Rect area)[] {
-            ("Cold Gate", new Rect(-24, 0, 55, 10)), ("Slag Walk", new Rect(31, -4, 40, 20)), ("First Vent", new Rect(71, 0, 19, 27)), ("The Boiler", new Rect(90, -14, 61, 60)),
+            ("Cold Gate", new Rect(-24, 0, 55, 15.5f)), ("Slag Walk", new Rect(31, -4, 40, 20)), ("First Vent", new Rect(71, 0, 19, 27)), ("The Boiler", new Rect(90, -14, 61, 60)),
             ("Igniter Room", new Rect(18, -20, 22, 15.4f)), ("Grub Tunnels", new Rect(40, -14, 50, 9.4f)), ("Bat Flue", new Rect(151, -18, 50, 26)), ("Hot Flue", new Rect(151, 8.6f, 50, 12.4f)),
-            ("Bellows Bridge", new Rect(151, 26, 45, 18)), ("Last Rest", new Rect(196, 30, 21, 8)), ("The Forge", new Rect(217, 30, 49, 19)), ("The Climb", new Rect(266, 30, 12, 29)), ("Ashfall Lift", new Rect(278, 53, 19, 6)), ("Ember Vault", new Rect(58, 30, 32, 6)), ("Slag Vault", new Rect(106, -26, 14, 11.4f)) };
+            ("Bellows Bridge", new Rect(151, 26, 45, 18)), ("Last Rest", new Rect(196, 30, 21, 8)), ("The Forge", new Rect(217, 30, 49, 19)), ("The Climb", new Rect(266, 30, 12, 29)), ("Ashfall Lift", new Rect(278, 53, 19, 15.5f)), ("Ember Vault", new Rect(58, 30, 32, 6)), ("Slag Vault", new Rect(106, -26, 14, 11.4f)) };
         for (int i = 0; i < list.Length; i++) {
             Transform t = i == 0 ? first : Object.Instantiate(first.gameObject, rooms).transform;
             t.name = list[i].name;

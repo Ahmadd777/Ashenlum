@@ -15,6 +15,7 @@ public class SceneTransition : MonoBehaviour {
     private void OnTriggerEnter2D(Collider2D other) {
         if (!other.CompareTag("Player") || loading) return;
         loading = true;
+        RegionCard.Expect(sceneToLoad);
 
         GameManager.Instance.GoToScene(sceneToLoad, targetEntranceId);
     }

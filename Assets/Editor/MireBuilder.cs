@@ -68,8 +68,9 @@ public static class MireBuilder {
         Fill(-60, -80, 400, 90);
 
         // 1 The way in: low, quiet, one lamp. 2 Under it, the road up from Ashfall.
-        Carve(-14, 0, 22, 5); Carve(3, 6, 22, 8);
-        Carve(-14, -12, 10, -8); Carve(11, -12, 18, -1);
+        // Halls at the gates: each stands thirteen units tall.
+        Carve(-14, 0, 22, 5); Carve(3, 6, 22, 8); Carve(-14, 6, 8, 14);
+        Carve(-14, -12, 7, -4); Carve(8, -12, 10, -8); Carve(11, -12, 18, -1);
         // 3 The Dash gate: no room to jump, so the pit has to be dashed.
         Carve(23, 0, 45, 2); Carve(31, -3, 36, -1);
 
@@ -105,7 +106,7 @@ public static class MireBuilder {
 
         // 15 Last Rest, 16 the nest, 17 what she was guarding.
         Carve(242, 1, 262, 9); Carve(263, 1, 267, 6); Carve(268, 1, 310, 19);
-        Carve(311, 1, 323, 6); Carve(324, 1, 338, 10); Carve(339, 1, 350, 5);
+        Carve(311, 1, 323, 6); Carve(324, 1, 350, 15);
 
         // Under two cracked floors: a drop from the street to the causeway, and a vault in the canopy's rock.
         Carve(215, -11, 219, -5); Carve(103, 25, 112, 30); Carve(107, 31, 112, 35); Fill(111, 25, 112, 29);
@@ -228,7 +229,7 @@ public static class MireBuilder {
                 sr.color = back == 0 ? new Color(0.95f, 1.05f, 1.15f) : new Color(0.62f, 0.7f, 0.82f);
                 MireAssets.Set(sr.gameObject.AddComponent<ParallaxLayer>(), "follow", back == 0 ? new Vector2(0.3f, 0.12f) : new Vector2(0.16f, 0.06f), "anchor", new Vector2(t[0], 40f));
             }
-        TerrainDresser.Cave(air, new Rect(-14, 0, 37, 9), new Color(0.22f, 0.30f, 0.48f), 1, 2, false);
+        TerrainDresser.Cave(air, new Rect(-14, 0, 37, 15), new Color(0.22f, 0.30f, 0.48f), 1, 2, false);
         TerrainDresser.Cave(air, new Rect(-14, -12, 33, 11), new Color(0.25f, 0.26f, 0.42f), 2, 0, false);
         TerrainDresser.Cave(air, new Rect(23, -3, 23, 6), new Color(0.20f, 0.29f, 0.45f), 3, 0, false);
         TerrainDresser.Cave(air, new Rect(36, 11, 10, 6), new Color(0.19f, 0.32f, 0.39f), 4, 1, false);
@@ -244,7 +245,7 @@ public static class MireBuilder {
         TerrainDresser.Cave(air, new Rect(234, -7, 33, 17), new Color(0.25f, 0.29f, 0.48f), 14, 2, false, ("skull", 247f, 0f, 1.5f));
         TerrainDresser.Cave(air, new Rect(267, 1, 45, 19), new Color(0.24f, 0.24f, 0.42f), 16, 2, true, ("ribs", 290f, 0f, 1.9f));
         TerrainDresser.Cave(air, new Rect(46, -23, 75, 24), new Color(0.17f, 0.24f, 0.38f), 17, 4, true, ("skull", 66f, -21f, 2.3f));
-        TerrainDresser.Cave(air, new Rect(312, 1, 39, 10), new Color(0.28f, 0.29f, 0.46f), 15, 1, false);
+        TerrainDresser.Cave(air, new Rect(312, 1, 39, 15), new Color(0.28f, 0.29f, 0.46f), 15, 1, false);
     }
 
     private static Transform Layer(Transform parent, string name, Vector2 anchor, Vector2 follow, Vector2 offset) {
@@ -314,9 +315,9 @@ public static class MireBuilder {
                     i % 4 == 0 ? 6 : -2, i % 4 == 0 ? 0.42f : 0.75f + (float)r.NextDouble() * 0.45f, false, r.Next(2) == 0), 1.6f);
 
         // Roots through the ceilings.
-        foreach (float[] h in new[] { new[] { 8f, 9f, 1 }, new[] { 18f, 9f, 1 }, new[] { 50f, 19f, 0 }, new[] { 74f, 25f, 2 }, new[] { 86f, 25f, 0 }, new[] { 96f, 25f, 2 }, new[] { 110f, 10f, 0 }, new[] { 52f, -7f, 1 }, new[] { 41f, 17f, 1 }, new[] { 33f, -29f, 1 }, new[] { 45f, -29f, 0 }, new[] { 12f, -33f, 0 }, new[] { 24f, -7f, 1 }, new[] { -3f, -24f, 1 }, new[] { 64f, -29f, 0 }, new[] { 74f, -29f, 1 },
+        foreach (float[] h in new[] { new[] { 5f, 15f, 1 }, new[] { 18f, 9f, 1 }, new[] { 50f, 19f, 0 }, new[] { 74f, 25f, 2 }, new[] { 86f, 25f, 0 }, new[] { 96f, 25f, 2 }, new[] { 110f, 10f, 0 }, new[] { 52f, -7f, 1 }, new[] { 41f, 17f, 1 }, new[] { 33f, -29f, 1 }, new[] { 45f, -29f, 0 }, new[] { 12f, -33f, 0 }, new[] { 24f, -7f, 1 }, new[] { -3f, -24f, 1 }, new[] { 64f, -29f, 0 }, new[] { 74f, -29f, 1 },
             new[] { 80f, 55f, 2 }, new[] { 94f, 55f, 0 }, new[] { 112f, 55f, 2 }, new[] { 127f, 55f, 0 }, new[] { 142f, 49f, 2 }, new[] { 65f, 49f, 0 }, new[] { 125f, 2f, 1 }, new[] { 141f, 9f, 0 }, new[] { 175f, 24f, 2 }, new[] { 190f, 24f, 0 }, new[] { 205f, 24f, 2 }, new[] { 162f, 19f, 1 }, new[] { 221f, 19f, 0 },
-            new[] { 88f, -25f, 1 }, new[] { 104f, -25f, 0 }, new[] { 115f, -25f, 1 }, new[] { 126f, -11f, 2 }, new[] { 141f, -11f, 0 }, new[] { 155f, -11f, 2 }, new[] { 168f, -10f, 0 }, new[] { 182f, -10f, 2 }, new[] { 195f, -10f, 0 }, new[] { 208f, -11f, 2 }, new[] { 222f, -11f, 0 }, new[] { 251f, 10f, 0 }, new[] { 276f, 20f, 2 }, new[] { 290f, 20f, 0 }, new[] { 303f, 20f, 2 }, new[] { 331f, 11f, 0 } })
+            new[] { 88f, -25f, 1 }, new[] { 104f, -25f, 0 }, new[] { 115f, -25f, 1 }, new[] { 126f, -11f, 2 }, new[] { 141f, -11f, 0 }, new[] { 155f, -11f, 2 }, new[] { 168f, -10f, 0 }, new[] { 182f, -10f, 2 }, new[] { 195f, -10f, 0 }, new[] { 208f, -11f, 2 }, new[] { 222f, -11f, 0 }, new[] { 251f, 10f, 0 }, new[] { 276f, 20f, 2 }, new[] { 290f, 20f, 0 }, new[] { 303f, 20f, 2 }, new[] { 331f, 16f, 0 } })
             Swaying(Prop(new[] { "hang_a", "hang_b", "hang_c" }[(int)h[2]], h[0], h[1] + 0.1f, 2, 1f, false, r.Next(2) == 0), 0.7f);
 
         Prop("nest", 289.5f, 0.9f, -3, 1.7f);
@@ -733,11 +734,11 @@ public static class MireBuilder {
         for (int i = rooms.childCount - 1; i > 0; i--) Object.DestroyImmediate(rooms.GetChild(i).gameObject);
         // One box per room: the camera needs few of them, the map screen draws every one.
         var list = new (string name, Rect area)[] {
-            ("The Way In", new Rect(-14, 0, 37, 9)), ("Ashfall Road", new Rect(-14, -12, 33, 11.3f)), ("Dash Gate", new Rect(23, -3, 23, 6)),
+            ("The Way In", new Rect(-14, 0, 37, 15.5f)), ("Ashfall Road", new Rect(-14, -12, 33, 11.3f)), ("Dash Gate", new Rect(23, -3, 23, 6)),
             ("The Sitting Hut", new Rect(46, -23, 75, 49.5f)), ("Thorn Nook", new Rect(36, 11, 10, 6)), ("Larder", new Rect(30, -38, 26, 14.4f)), ("Lamp Well", new Rect(-8, -47, 38, 34.4f)), ("Cellar", new Rect(56, -41, 24, 12)),
             ("Canopy", new Rect(58, 27.5f, 100, 27.5f)), ("The Long Fall", new Rect(140, 9.8f, 18, 17.2f)), ("Crossroads", new Rect(121, -4, 38, 13.3f)), ("Drowned Street", new Rect(159, -7, 75, 31)),
             ("Under the House", new Rect(84, -34, 35, 10.4f)), ("Root Gallery", new Rect(119, -37, 44, 26)), ("Broken Causeway", new Rect(163, -25, 38, 15)), ("Spore Hall", new Rect(201, -26, 41, 18.4f)),
-            ("Last Rest", new Rect(234, -7.2f, 33, 17.2f)), ("Nest", new Rect(267, 1, 45, 19)), ("Beyond", new Rect(312, 1, 36, 10)) };
+            ("Last Rest", new Rect(234, -7.2f, 33, 17.2f)), ("Nest", new Rect(267, 1, 45, 19)), ("Beyond", new Rect(312, 1, 36, 15.5f)) };
         for (int i = 0; i < list.Length; i++) {
             Transform t = i == 0 ? first : Object.Instantiate(first.gameObject, rooms).transform;
             t.name = list[i].name;
