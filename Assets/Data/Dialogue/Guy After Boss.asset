@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Guy After Boss
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   speakerName: Traveler
+  voice: 76
   sentences:
   - Oh..
   - You are stronger than you look.

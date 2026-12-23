@@ -17,6 +17,10 @@ public class DialogueManager : MonoBehaviour {
     [Header("Typewriter")]
     [SerializeField] private float typeSpeed = 0.03f;
 
+    // A sound for every letter is a rattle; one for every few is speech.
+    [SerializeField] private int lettersToSyllable = 3;
+
+    private SoundId   voice;
     private string[]  sentences;
     private int       index;
     private bool      isTyping;
@@ -82,6 +86,7 @@ public class DialogueManager : MonoBehaviour {
         finished = onFinished;
 
         sentences        = conversation.sentences;
+        voice            = conversation.voice;
         index            = 0;
         IsDialogueActive = true;
         lastInputFrame   = Time.frameCount;
@@ -118,8 +123,20 @@ public class DialogueManager : MonoBehaviour {
         dialogueText.maxVisibleCharacters = 0;
 
         var wait = new WaitForSeconds(typeSpeed);
+        var breath = new WaitForSeconds(typeSpeed * 5f);
+        int spoken = 0;
         for (int shown = 1; shown <= total; shown++) {
             dialogueText.maxVisibleCharacters = shown;
+
+            char letter = dialogueText.textInfo.characterInfo[shown - 1].character;
+            if (char.IsLetterOrDigit(letter)) {
+                if (spoken++ % lettersToSyllable == 0) SoundManager.Play(voice);
+            }
+            // A breath at the end of a phrase, and the next word starts on a syllable.
+            else if (letter == '.' || letter == ',' || letter == '?' || letter == '!') {
+                spoken = 0;
+                if (shown < total) yield return breath;
+            }
             yield return wait;
         }
 

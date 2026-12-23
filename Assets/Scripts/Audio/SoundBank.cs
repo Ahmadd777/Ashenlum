@@ -37,6 +37,11 @@ public enum SoundId {
     WardenLeap, WardenFloor, WardenHeat, KingWarn, KingBeam, KingRing,
     BossDown, Arrive, GateShut, Ignite, LampFeed, Break,
     Steam, Ability, Buy, Paper,
+    VoiceSoft, VoiceDealer, VoiceBird, VoiceKing, VoiceSmith, VoiceOld, VoiceMirror,
+    WeaponPull, Temper, SealLit, SealOpen, Gust, KiteCall, KiteDive, SentinelWake,
+    SentinelThrow, MatriarchCry, MatriarchDive, MatriarchGust, LampOut, DarkDrain,
+    WraithRise, WraithGrasp, ArchivistStaff, LibrarianCry, BookThrow, LibrarianBlink,
+    Reveal, GlassBreak, CraneCall, KnightLunge, MirrorSlash, MirrorDash, MirrorSlam,
 }
 
 [CreateAssetMenu(fileName = "Sound Bank", menuName = "Ashenlum/Sound Bank")]

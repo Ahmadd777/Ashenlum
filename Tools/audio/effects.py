@@ -4,7 +4,7 @@ import os, sys
 import numpy as np
 from kit import *
 
-OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'Assets', 'Sound', 'Effects')
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'Assets', 'Sound', 'Effects'))
 SOUNDS = {}
 
 
@@ -31,7 +31,7 @@ def Dash(): return mix((air(.38, v(600), 2600, 500, .03, .3, .9), 1, 0), (thump(
 @sound(-21, 2, .2, 1.0)
 def FlareDash():
     return mix((air(.6, v(500), 3400, 300, .03, .5, 1.1), 1, 0), (thump(58, .4, .13), 1.4, 0), (rough(band(noise(.6), 900, 7000, 1), 90, .9) * hit(.6, .02, .2), .5, .02), (metal(620, .6, .25), .12, 0))
-@sound(-21, 2)
+@sound(-13, 3)
 def Kill(): return mix((crumble(.3, 16), .8, .02), (thump(95, .28, .08), 1.3, 0), (air(.35, 2600, 1200, 300, .01, .3), .8, 0), (metal(v(480), .5, .16), .16, 0))
 @sound(-19, 2)
 def HitTaken(): return mix((thump(70, .4, .12), 1.6, 0), (drive(band(noise(.16), 300, 3500, 1) * hit(.16, .001, .035), 3), .8, 0), (tone(slide(.5, [(0, 520), (.5, 170)]), None, (1, .5, .3)) * hit(.5, .005, .16), .3, .01), (metal(v(1400), .5, .16), .14, 0))
@@ -57,15 +57,20 @@ def DiveLand(): return mix((thump(48, .6, .18), 1.9, 0), (crumble(.45, 22, 150, 
 def RailRide(): return mix((sweep(noise(.9), slide(.9, [(0, 2500), (.9, 5200)]), .3) * swell(.9, .05, .5), .7, 0), (fm(slide(.9, [(0, 420), (.9, 880)]), .9, 2.01, 1.5) * swell(.9, .05, .5), .25, 0))
 
 # ── weapons ──
-@sound(-26, 3)
+# A swing has to be heard over the music every single time, and a landed blow over the swing.
+@sound(-16, 4, .06)
+def Attack(): return mix((air(.24, v(900), 3400, 900, .025, .16, .6), 1, 0), (air(.2, v(300), 900, 300, .02, .14, .7), .8, 0), (metal(v(1650), .4, .1, (1, 1.51, 2.32)), .06, .03))
+@sound(-12, 5, .08)
+def HitDealt(): return mix((thump(v(82), .22, .06, 3), 1.7, 0), (drive(band(noise(.12), 350, 4200, 1) * hit(.12, .001, .022), 3), 1, 0), (crumble(.16, 7, 700, 5000), .5, .01), (metal(v(900), .3, .06, (1, 1.47, 2.6)), .16, 0))
+@sound(-17, 3)
 def SwingFist(): return mix((air(.16, v(500), 1300, 600, .02, .1), 1, 0), (thump(v(120), .1, .03), .6, 0))
-@sound(-23, 3)
+@sound(-16, 3)
 def SwingSpear(): return mix((air(.3, v(900), 3600, 1700, .06, .15, .45), 1, 0), (metal(v(1900), .35, .09), .05, .05))
-@sound(-23, 3)
+@sound(-16, 3)
 def SwingKatana(): return mix((air(.24, v(2600), 6200, 3000, .05, .12, .4), 1, 0), (metal(v(2700), .5, .16, (1, 1.51, 2.32)), .05, .04))
-@sound(-19, 1, .35, 1.6)
+@sound(-13, 1, .3, 1.6)
 def DrawCut(): return mix((air(.4, 1800, 7800, 2500, .03, .3, .5), 1, 0), (metal(2350, 1.6, .5, (1, 1.506, 2.31, 3.1)), .16, .02), (thump(60, .35, .1), 1.1, .03))
-@sound(-22, 2, .3, 1.2)
+@sound(-16, 2, .3, 1.2)
 def Lance(): return mix((fm(slide(.5, [(0, 1500), (.5, 700)]), .5, 1.41, 1.8) * hit(.5, .004, .14), .4, 0), (air(.35, 2000, 5200, 2500, .02, .25), .8, 0))
 @sound(-20, 3, .2, .8)
 def Clang(): return mix((metal(v(760), .8, .22, (1, 1.47, 2.09, 2.56, 3.9, 5.1), .85), .5, 0), (band(noise(.05), 2500, 9000) * hit(.05, .001, .01), .8, 0), (thump(150, .1, .03), .6, 0))
@@ -189,6 +194,92 @@ def Buy(): return mix(*[(metal(v(f, .02), .6, .16, (1, 1.51, 2.7)), .4, i * .055
 def UIBack(): return mix((tone(slide(.12, [(0, 620), (.12, 400)]), None, (1, .3)) * hit(.12, .002, .03), .6, 0), (band(noise(.03), 1500, 6000) * hit(.03, .001, .006), .5, 0))
 @sound(-27, 1, .08)
 def Paper(): return mix(*[(rough(band(noise(.16), 900, 7000, 1), 110, .9) * swell(.16, .03, .09), g, s) for g, s in ((1, 0), (.7, .11), (.4, .2))])
+
+# ── voices: one short syllable for every couple of letters, so each speaker is known with the eyes shut ──
+def syllable(notes, vowels, sec, br=.06, growl=0, low=.0, bend=.12):
+    m, w = rng.choice(notes), rng.choice(list(vowels)); L = v(sec, .18)
+    f = slide(L, [(0, hz(m) * (1 + rng.uniform(-bend, bend))), (L * .4, hz(m)), (L, hz(m) * (1 - rng.uniform(0, bend)))])
+    y = voice(f, w, br)
+    if growl: y = rough(y, 34, growl)
+    tick = band(noise(.02), 1200, 6000, 1) * hit(.02, .001, .005)
+    return mix((y * swell(L, .018, L * .55), 1, 0), (tick, rng.uniform(0, .25), 0), (tone(hz(m - 12), L) * swell(L, .02, L * .6), low, 0))
+@sound(-19, 8, .12)
+def VoiceSoft(): return syllable((57, 59, 60, 62), 'oua', .13, .14)
+@sound(-19, 8, .1)
+def VoiceDealer(): return syllable((50, 52, 53, 57), 'aeo', .1, .1, .5)
+@sound(-19, 8, .15)
+def VoiceBird(): return mix((syllable((69, 71, 74, 76), 'ie', .09, .05, .35, 0, .3), 1, 0), (tone(slide(.06, [(0, v(1900, .1)), (.06, 1300)])) * hit(.06, .002, .02), .12, 0))
+@sound(-17, 8, .45, 2.2)
+def VoiceKing(): return mix((syllable((38, 41, 43), 'oa', .22, .05, .2, .5), 1, 0), (syllable((50, 53, 57), 'oa', .22, .03), .35, .01))
+@sound(-18, 8, .1)
+def VoiceSmith(): return syllable((43, 45, 46, 48), 'ao', .14, .08, .6, .3)
+@sound(-20, 8, .3, 1.4)
+def VoiceOld(): return syllable((62, 63, 65, 58), 'eui', .15, .3, .25)
+@sound(-18, 8, .4, 2)
+def VoiceMirror(): return mix((syllable((57, 60, 64), 'ou', .16, .1), 1, 0), (syllable((57, 60, 64), 'ou', .16, .1), .45, .07))
+
+# ── the weapon graves and the smith ──
+@sound(-15, 1, .4, 2.2)
+def WeaponPull(): return mix((rough(band(noise(1.0), 500, 5200, 1), 60, .8) * swell(1.0, .7, .15), .6, 0), (metal(520, 2.2, .7, (1, 1.51, 2.32, 3.1, 4.4), .8), .4, .95), (thump(46, 1, .3), 1.8, .95), (air(1.2, 3800, 1600, 300, .01, 1, 1), .5, .95))
+@sound(-15, 3, .2, .9)
+def Temper(): return mix((metal(v(690), 1.0, .26, (1, 1.47, 2.09, 2.56, 3.9), .85), .5, 0), (thump(95, .2, .05), 1.2, 0), (crumble(.25, 9, 2500, 8000), .3, .02))
+@sound(-16, 1, .5, 2.6)
+def SealLit(): return mix((metal(196, 2.6, 1.0, (1, 2.0, 2.4, 3.0, 4.5), .75), .5, 0), (thump(49, .8, .25), 1.3, 0), *[(tone(hz(m), 1.8, (1, .3)) * hit(1.8, .02, .5), .2, .1 + i * .09) for i, m in enumerate((62, 69, 74))])
+@sound(-14, 1, .5, 2.8)
+def SealOpen(): return mix((rough(band(noise(2.4), 60, 900, 1), 14, .8) * swell(2.4, .3, .8), 1, 0), (thump(41, 1.2, .4), 2, 2.2), (crumble(1.8, 40, 120, 1600), .5, .3), *[(voice(np.full(n(2.8), hz(m)), 'a', .05) * swell(2.8, 1.2, 1.2), .25, .2) for m in (50, 57, 62, 66)])
+
+# ── the Shattered Spires ──
+@sound(-23, 2, .3, 1.6)
+def Gust(): return mix((air(1.7, 400, v(1500, .2), 500, .5, 1.0, .5), 1, 0), (air(1.6, 1500, 3400, 1600, .6, .8, .15), .35, .05))
+@sound(-19, 2, .3)
+def KiteCall(): return chirp([(0, v(1050)), (.12, 1500), (.45, 820)], .45, 'i', 45)
+@sound(-18, 2, .25)
+def KiteDive(): return mix((air(.5, 900, 3600, 1400, .1, .25, .35), 1, 0), (chirp([(0, 1300), (.4, 700)], .4, 'i', 50), .25, 0))
+@sound(-18, 1, .2)
+def SentinelWake(): return mix((crumble(.7, 26, 150, 2600), 1, 0), (rough(band(noise(.6), 90, 700, 1), 18, .9) * swell(.6, .15, .2), .9, 0), (chirp([(0, 210), (.5, 150)], .5, 'o', 28), .4, .25))
+@sound(-17, 2, .2)
+def SentinelThrow(): return mix((air(.35, 700, 2400, 700, .04, .22, .6), 1, 0), (crumble(.2, 8, 400, 3500), .6, .02))
+@sound(-14, 1, .5, 2.6)
+def MatriarchCry(): return mix((chirp([(0, 420), (.25, 980), (.9, 860), (1.6, 380)], 1.6, 'a', 38, .2), 1, 0), (chirp([(0, 430), (.3, 1010), (1.6, 370)], 1.6, 'i', 50, .2), .5, .04), (air(1.5, 900, 3000, 700, .2, .9, .8), .5, 0))
+@sound(-15, 2, .25, 1.2)
+def MatriarchDive(): return mix((air(.7, 700, 3300, 600, .25, .3, .5), 1, 0), (chirp([(0, 1100), (.5, 500)], .5, 'a', 45), .3, .05), (thump(60, .3, .1), 1, .45))
+@sound(-16, 1, .4, 2)
+def MatriarchGust(): return mix((air(2.0, 250, 1300, 400, .3, 1.2, .9), 1.2, 0), (thump(50, .4, .14), 1.2, 0), (thump(50, .4, .14), 1.0, .4), (thump(50, .4, .14), .8, .8))
+
+# ── the Dim Archive ──
+@sound(-20, 2, .3, 1.4)
+def LampOut(): return mix((air(.5, 2600, 900, 200, .01, .4, .9), 1, 0), (tone(slide(.7, [(0, 392), (.7, 185)]), None, (1, .3)) * hit(.7, .01, .22), .35, 0))
+@sound(-22, 2, .4, 2)
+def DarkDrain(): return mix((voice(slide(.8, [(0, v(120)), (.8, 88)]), 'u', .5) * swell(.8, .2, .5), .6, 0), (air(.8, 900, 400, 150, .2, .5, 1), .8, 0), (thump(44, .3, .12), 1.1, 0))
+@sound(-18, 2, .4, 1.8)
+def WraithRise(): return mix((voice(slide(.9, [(0, 95), (.9, v(210))]), 'u', .7) * swell(.9, .7, .15), .8, 0), (air(.9, 200, 900, 2000, .7, .15, .8), .6, 0))
+@sound(-16, 2, .3)
+def WraithGrasp(): return mix((air(.35, 2000, 900, 300, .01, .3, .9), 1, 0), (voice(slide(.4, [(0, 260), (.4, 110)]), 'a', .6) * hit(.4, .005, .16), .6, 0), (thump(70, .2, .06), 1, 0))
+@sound(-16, 2, .3, 1.4)
+def ArchivistStaff(): return mix((thump(62, .4, .12), 1.6, 0), (metal(v(410), 1.2, .35, (1, 2.4, 3.0, 4.5)), .35, 0), (crumble(.3, 10, 200, 2400), .5, .01))
+@sound(-15, 1, .5, 2.6)
+def LibrarianCry(): return mix(*[(voice(slide(1.9, [(0, hz(m)), (.5, hz(m + 1)), (1.9, hz(m - 5))]), w, .35) * swell(1.9, .3, 1.1), .5, .03 * i) for i, (m, w) in enumerate(((45, 'o'), (51, 'e'), (57, 'u'), (62, 'i')))], (air(1.8, 500, 2500, 500, .3, 1.1, 1), .35, 0))
+@sound(-18, 3, .2)
+def BookThrow(): return mix((rough(band(noise(.3), 700, 6000, 1), 70, 1) * swell(.3, .03, .2), 1, 0), (air(.3, 600, 1900, 700, .03, .2), .8, 0))
+@sound(-18, 1, .4, 1.8)
+def LibrarianBlink(): return mix((air(.6, 300, 1400, 4200, .45, .1, .8), 1, 0), (rough(band(noise(.6), 900, 7000, 1), 90, 1) * swell(.6, .4, .15), .5, 0))
+
+# ── the Mirror Lake ──
+def glass(count, sec): return mix(*[(metal(v(2600, .5), .7, v(.12, .4), (1, 1.7, 2.9), .7), rng.uniform(.15, .5), abs(rng.exponential(sec / 3)) % sec) for _ in range(count)])
+@sound(-21, 2, .5, 2.2)
+def Reveal(): return mix(*[(tone(hz(m), 1.2, (1, .15)) * hit(1.2, .03, .35), .4, i * .05) for i, m in enumerate(rng.permutation((74, 78, 81, 86))[:3])], (glass(3, .2), .15, 0))
+@sound(-15, 2, .25, 1.2)
+def GlassBreak(): return mix((glass(14, .4), .8, 0), (band(noise(.12), 2500, 11000, 1) * hit(.12, .001, .03), 1, 0), (thump(120, .1, .03), .6, 0))
+@sound(-18, 2, .4, 1.8)
+def CraneCall(): return mix((chirp([(0, v(620)), (.15, 880), (.6, 760)], .6, 'e', 60), 1, 0), (metal(1760, 1.0, .3, (1, 2.01)), .15, .05))
+@sound(-15, 2, .25)
+def KnightLunge(): return mix((air(.5, 400, 1900, 500, .08, .3, .8), 1, 0), (metal(v(300), .7, .18, (1, 1.47, 2.09, 2.9)), .4, .1), (thump(58, .35, .1), 1.4, .12))
+@sound(-14, 3, .3, 1.3)
+def MirrorSlash(): return mix((air(.28, v(1500), 5200, 1800, .03, .18, .45), 1, 0), (metal(v(1320), .9, .25, (1, 1.51, 2.32, 3.3)), .2, .02))
+@sound(-15, 1, .3, 1.4)
+def MirrorDash(): return mix((air(.5, 600, 3000, 600, .04, .35, .7), 1, 0), (glass(5, .3), .25, .05))
+@sound(-12, 1, .35, 1.8)
+def MirrorSlam(): return mix((thump(45, .8, .22), 2, 0), (glass(12, .5), .5, .02), (band(noise(.4), 100, 1800, 1) * hit(.4, .002, .1), .9, 0))
 
 
 if __name__ == '__main__':

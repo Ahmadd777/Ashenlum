@@ -16,8 +16,11 @@ public static class AudioBuilder {
 
     // The recordings that were here first, set against everything new.
     private static readonly Dictionary<SoundId, float> recorded = new() {
-        { SoundId.Footstep, 0.4f }, { SoundId.Jump, 0.75f }, { SoundId.Land, 0.5f }, { SoundId.HitDealt, 0.28f }, { SoundId.UIClick, 0.9f },
+        { SoundId.Footstep, 0.4f }, { SoundId.Jump, 0.75f }, { SoundId.Land, 0.5f }, { SoundId.UIClick, 0.9f },
     };
+
+    // What his own hands do: never drowned by the music.
+    private static readonly HashSet<string> hands = new() { "Attack", "HitDealt", "Kill", "SwingFist", "SwingSpear", "SwingKatana", "DrawCut", "Lance" };
 
     [MenuItem("Ashenlum/Build the sound bank")]
     public static void Build() {
@@ -41,7 +44,7 @@ public static class AudioBuilder {
             }
 
             e.FindPropertyRelative("id").intValue = (int)id;
-            e.FindPropertyRelative("volume").floatValue = 0.6f;
+            e.FindPropertyRelative("volume").floatValue = hands.Contains(takes.Key) ? 1f : takes.Key.StartsWith("Voice") ? 0.8f : 0.6f;
             e.FindPropertyRelative("pitchVariance").floatValue = 0.05f;
             e.FindPropertyRelative("minInterval").floatValue = gaps.TryGetValue(takes.Key, out float gap) ? gap : 0.05f;
             SerializedProperty clips = e.FindPropertyRelative("clips");

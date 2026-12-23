@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Guy After Gift
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   speakerName: Traveler
+  voice: 76
   sentences:
   - You are stronger than you look.
   - Do not disappoint us.

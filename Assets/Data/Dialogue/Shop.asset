@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Shop
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   speakerName: Dealer
+  voice: 77
   sentences:
   - Hey.
   - Looking for something?
