@@ -29,7 +29,9 @@ public class MapUI : MonoBehaviour {
     private GameObject panel;
     private RawImage picture;
     private RectTransform marks, you;
-    private TextMeshProUGUI title, percent, pages;
+    private TextMeshProUGUI title, percent, pages, help;
+    private GameObject hint;
+    private TextMeshProUGUI hintKey, hintText;
     private Texture2D texture;
     private readonly Dictionary<string, Sprite> shapes = new();
     private readonly List<MapData.Area> known = new();
@@ -40,7 +42,7 @@ public class MapUI : MonoBehaviour {
 
     private void Awake() {
         IsOpen = false;
-        data = Resources.Load<MapData>(MapData.ResourceName);
+        data = MapData.Loaded;
     }
 
     // Torn down while open must not leave the game frozen.
@@ -49,6 +51,7 @@ public class MapUI : MonoBehaviour {
     }
 
     private void Update() {
+        ShowHint();
         if (GameInput.MapPressed) {
             if (IsOpen) Close();
             else Open();
@@ -95,6 +98,19 @@ public class MapUI : MonoBehaviour {
         TimeManager.Release(this);
     }
 
+    // The map's button stays on screen while he plays: nobody finds a key he is never told about.
+    private void ShowHint() {
+        bool show = Run != null && data != null && !UIState.Busy && data.Find(SceneManager.GetActiveScene().name) != null;
+        if (hint == null) {
+            if (!show) return;
+            BuildHint();
+        }
+        if (hint.activeSelf != show) hint.SetActive(show);
+        if (!show) return;
+        hintKey.text = GameInput.UsingGamepad ? "View" : "M";
+        hintText.text = GameInput.UsingGamepad ? "Map (hold)" : "Map";
+    }
+
     private static int Explored(MapData.Area a) {
         int n = 0;
         foreach (MapData.Room r in a.rooms) if (Run.visitedRooms.Contains(r.id)) n++;
@@ -123,10 +139,11 @@ public class MapUI : MonoBehaviour {
         for (int i = marks.childCount - 1; i >= 0; i--) if (marks.GetChild(i) != you) Destroy(marks.GetChild(i).gameObject);
         foreach (MapData.Mark m in area.marks) {
             int room = RoomNear(area, m.at);
-            if (room < 0 || !seen[room] && !charts) continue;
+            // Ways out are always drawn, even in the dark: they are what a lost player is looking for.
+            if (m.kind != MapData.MarkKind.Door && (room < 0 || !seen[room] && !charts)) continue;
             switch (m.kind) {
                 case MapData.MarkKind.Rest: Icon("diamond", rest, 26f, area, m.at, tile); break;
-                case MapData.MarkKind.Door: Icon("ring", door, 20f, area, m.at, tile); break;
+                case MapData.MarkKind.Door: Way(area, m, tile); break;
                 case MapData.MarkKind.Shop: Icon("square", shop, 20f, area, m.at, tile); break;
                 case MapData.MarkKind.Lamp: Icon("dot", HungryLamp.IsLit(m.id) ? lamp : lampDead, 18f, area, m.at, tile); break;
             }
@@ -140,6 +157,7 @@ public class MapUI : MonoBehaviour {
         foreach (bool s in seen) if (s) found++;
         title.text = area.title;
         percent.text = $"{Mathf.RoundToInt(100f * found / Mathf.Max(1, seen.Length))}% explored";
+        help.text = GameInput.UsingGamepad ? "Left / Right   other regions        B   close" : "A / D   other regions        M   close";
         pages.text = known.Count > 1 ? $"<   {page + 1} / {known.Count}   >" : "";
     }
 
@@ -194,6 +212,19 @@ public class MapUI : MonoBehaviour {
     private void Icon(string shape, Color color, float size, MapData.Area area, Vector2 at, float tile) =>
         Place(Shape(marks, shape, color, size), area, at, tile);
 
+    // A door carries the name and the colour of the place behind it, written towards the middle of the map.
+    private void Way(MapData.Area area, MapData.Mark m, float tile) {
+        Color color = string.IsNullOrEmpty(m.id) ? door : Color.Lerp(DoorSign.TintOf(m.id), Color.white, 0.2f);
+        Icon("ring", color, 26f, area, m.at, tile);
+        if (string.IsNullOrEmpty(m.id)) return;
+        bool left = m.at.x < area.bounds.center.x;
+        TextMeshProUGUI l = Label(marks, Vector2.zero, 24f, left ? TextAlignmentOptions.Left : TextAlignmentOptions.Right, 300f);
+        l.text = MapData.TitleOf(m.id);
+        l.color = color;
+        Place(l.rectTransform, area, m.at, tile);
+        l.rectTransform.anchoredPosition += new Vector2(left ? 170f : -170f, 34f);
+    }
+
     private static void Place(RectTransform t, MapData.Area area, Vector2 at, float tile) {
         t.anchorMin = t.anchorMax = Vector2.zero;
         t.anchoredPosition = (at - area.bounds.min) * tile;
@@ -201,23 +232,39 @@ public class MapUI : MonoBehaviour {
 
     // BUILDING
 
-    private void Build() {
-        var canvasGo = new GameObject("MapCanvas");
+    private void BuildHint() {
+        Transform canvas = Screen("MapHintCanvas", 40);
+        RectTransform box = Rect(canvas, "Map hint", new Vector2(-150f, -150f), Vector2.zero);
+        box.anchorMin = box.anchorMax = Vector2.one;
+        hint = box.gameObject;
+        var cap = Rect(box, "Key", new Vector2(-20f, 0f), new Vector2(64f, 40f)).gameObject.AddComponent<Image>();
+        cap.color = new Color(1f, 1f, 1f, 0.16f);
+        cap.raycastTarget = false;
+        hintKey = Label(cap.transform, Vector2.zero, 24f, TextAlignmentOptions.Center, 64f);
+        hintText = Label(box, new Vector2(106f, 0f), 24f, TextAlignmentOptions.Left, 160f);
+        hintKey.color = hintText.color = new Color(1f, 1f, 1f, 0.8f);
+    }
+
+    private Transform Screen(string name, int order) {
+        var canvasGo = new GameObject(name);
         canvasGo.transform.SetParent(transform, false);
         var canvas = canvasGo.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 900;
+        canvas.sortingOrder = order;
         var scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
+        return canvasGo.transform;
+    }
 
-        panel = Rect(canvasGo.transform, "Panel", Vector2.zero, Vector2.zero).gameObject;
+    private void Build() {
+        panel = Rect(Screen("MapCanvas", 900), "Panel", Vector2.zero, Vector2.zero).gameObject;
         var full = (RectTransform)panel.transform;
         full.anchorMin = Vector2.zero;
         full.anchorMax = Vector2.one;
         var back = panel.AddComponent<Image>();
-        back.color = new Color(0.02f, 0.025f, 0.05f, 0.97f);
+        back.color = new Color(0.02f, 0.025f, 0.05f, 0.995f);
 
         picture = Rect(full, "Picture", new Vector2(0f, -10f), space).gameObject.AddComponent<RawImage>();
         picture.raycastTarget = false;
@@ -238,6 +285,8 @@ public class MapUI : MonoBehaviour {
             l.text = text;
             x += 240f;
         }
+        help = Label(full, new Vector2(0f, -522f), 24f, TextAlignmentOptions.Center, 1200f);
+        help.color = new Color(1f, 1f, 1f, 0.6f);
         panel.SetActive(false);
     }
 

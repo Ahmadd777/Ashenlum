@@ -68,7 +68,7 @@ public static class MapBaker {
             }
 
         foreach (CheckPoint c in Object.FindObjectsByType<CheckPoint>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Rest, c, "");
-        foreach (SceneTransition t in Object.FindObjectsByType<SceneTransition>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Door, t, "");
+        foreach (SceneTransition t in Object.FindObjectsByType<SceneTransition>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Door, t, t.SceneToLoad);
         foreach (SceneDoor d in Object.FindObjectsByType<SceneDoor>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Shop, d, "");
         foreach (HungryLamp l in Object.FindObjectsByType<HungryLamp>(FindObjectsSortMode.InstanceID))
             Mark(area, MapData.MarkKind.Lamp, l, new SerializedObject(l).FindProperty("lampId").stringValue);

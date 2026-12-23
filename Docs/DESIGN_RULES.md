@@ -88,3 +88,5 @@ own articles (list at the end) and from measuring our own game. A rule here beat
 - Alex Kubodera on Death's Gambit bosses: https://www.gamedeveloper.com/design/die-die-die-boss-battle-design-in-i-death-s-gambit-i-
 
 The gap numbers, the recovery lengths and the region table are our own choices, fitted to our measurements.
+- Every way out shows itself: `SceneTransition` adds an arch, light in the next region's colour and its name (`DoorSign.cs`).
+  A new region needs a colour in `DoorSign.TintOf` and a title in `MapBaker.Areas`. Leave 5 units of clear height and visible floor there.

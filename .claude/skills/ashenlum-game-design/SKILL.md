@@ -130,3 +130,5 @@ session, in one line, with the reason. Remove what turns out to be wrong.
 - A boss made of parts (`ForgeWarden.cs`, `WardenFloor.cs`): give the region's verb a place in the fight (light into the open door),
   and its hazard the same rule as outside (hot plates spare the dying). `MireMotherHealth` serves any boss.
 - The prize is needed in the very next room, and that room leads home.
+- A door must be seen from inside its room and named on the map; test all of them by walking through each one in one run.
+  The scenes' camera is perspective and untagged: never rely on `Camera.main` or `orthographicSize`.

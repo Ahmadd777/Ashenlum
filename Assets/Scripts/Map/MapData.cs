@@ -19,7 +19,7 @@ public class MapData : ScriptableObject {
     public class Mark {
         public MarkKind kind;
         public Vector2 at;
-        // What the save calls it: lamps change once they are lit.
+        // What the save calls a lamp, which changes once it is lit. For a door, the scene behind it.
         public string id;
     }
 
@@ -46,6 +46,14 @@ public class MapData : ScriptableObject {
     // Rooms are told apart by where they stand as well as by name, because most are still called "RoomBounds (n)".
     public static string RoomId(string scene, Transform room) =>
         $"{scene}/{room.name}@{Mathf.RoundToInt(room.position.x)},{Mathf.RoundToInt(room.position.y)}";
+
+    private static MapData loaded;
+    public static MapData Loaded => loaded != null ? loaded : loaded = Resources.Load<MapData>(ResourceName);
+
+    public static string TitleOf(string scene) {
+        Area area = Loaded != null ? Loaded.Find(scene) : null;
+        return area != null ? area.title : scene;
+    }
 
     public Area Find(string scene) => areas.Find(a => a.scene == scene);
 }

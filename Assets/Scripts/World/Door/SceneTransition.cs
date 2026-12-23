@@ -8,6 +8,10 @@ public class SceneTransition : MonoBehaviour {
 
     private bool loading;
 
+    public string SceneToLoad => sceneToLoad;
+
+    private void Start() => gameObject.AddComponent<DoorSign>().Build(sceneToLoad);
+
     private void OnTriggerEnter2D(Collider2D other) {
         if (!other.CompareTag("Player") || loading) return;
         loading = true;

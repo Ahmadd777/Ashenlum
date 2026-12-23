@@ -169,10 +169,10 @@ MonoBehaviour:
       id: 
     - kind: 1
       at: {x: 175.5, y: -77.55}
-      id: 
+      id: Mire
     - kind: 1
       at: {x: 163.03857, y: -48.943176}
-      id: 
+      id: Right
   - scene: Right
     title: Verdant Hollow
     bounds:
@@ -447,13 +447,13 @@ MonoBehaviour:
       id: 
     - kind: 1
       at: {x: 474.43927, y: -70.61742}
-      id: 
+      id: Mire
     - kind: 1
       at: {x: 141.6697, y: -48.040367}
-      id: 
+      id: Start
     - kind: 1
       at: {x: 333.9, y: 10.969999}
-      id: 
+      id: Finish
     - kind: 2
       at: {x: 195.37479, y: 38.76394}
       id: 
@@ -601,20 +601,20 @@ MonoBehaviour:
         height: 34.4
     marks:
     - kind: 0
-      at: {x: 51.5, y: 3.250002}
+      at: {x: 251, y: 4.250002}
       id: 
     - kind: 0
-      at: {x: 251, y: 4.250002}
+      at: {x: 51.5, y: 3.250002}
       id: 
     - kind: 1
       at: {x: -6, y: 2.75}
-      id: 
+      id: Right
     - kind: 1
       at: {x: 346, y: 3.75}
-      id: 
+      id: CinderWorks
     - kind: 1
       at: {x: -6, y: -9.55}
-      id: 
+      id: Start
     - kind: 3
       at: {x: 224, y: -1.9749999}
       id: mire_lamp_street
@@ -750,10 +750,10 @@ MonoBehaviour:
       id: 
     - kind: 1
       at: {x: 295, y: 55.75}
-      id: 
+      id: Start
     - kind: 1
       at: {x: -18, y: 2.75}
-      id: 
+      id: Mire
   - scene: Finish
     title: Throne of Light
     bounds:
@@ -790,4 +790,4 @@ MonoBehaviour:
       id: 
     - kind: 1
       at: {x: 294.89996, y: 11.199999}
-      id: 
+      id: Right
