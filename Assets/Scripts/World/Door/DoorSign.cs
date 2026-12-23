@@ -98,8 +98,8 @@ public class DoorSign : MonoBehaviour {
         lamp.transform.localPosition = new Vector3(-1f, open * 0.45f, 0f);
         lamp.lightType = Light2D.LightType.Point;
         lamp.color = Color.Lerp(tint, Color.white, 0.2f);
-        lamp.pointLightInnerRadius = 3f;
-        lamp.pointLightOuterRadius = 19f;
+        lamp.pointLightInnerRadius = 2f;
+        lamp.pointLightOuterRadius = 13f;
 
         // Not on a board: it only comes up when somebody is close enough to be asking.
         sign = new GameObject("Name").AddComponent<TextMeshPro>();
@@ -169,7 +169,7 @@ public class DoorSign : MonoBehaviour {
         shine.color = c;
         // A shade darker than the light itself, or the bloom eats the shapes standing in it.
         glare.color = new Color(c.r * 0.7f, c.g * 0.7f, c.b * 0.7f, 1f);
-        lamp.intensity = Mathf.Lerp(0.7f, 1f, near) * breath + arrival * near * 0.8f;
+        lamp.intensity = Mathf.Lerp(0.5f, 0.8f, near) * breath + arrival * near * 0.8f;
         if (eye != null) eye.color = new Color(tint.r, tint.g, tint.b, Mathf.Lerp(0.35f, 1f, near) * breath);
         c = Color.Lerp(tint, Color.white, 0.7f);
         // Quiet while the card is still telling him where he has arrived.

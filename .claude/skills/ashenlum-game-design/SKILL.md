@@ -134,3 +134,6 @@ session, in one line, with the reason. Remove what turns out to be wrong.
 - A door must be seen from inside its room and named on the map; test all of them by walking through each one in one run.
 - Whatever is added to a room must grow out of it: its rock, its light, its side view. An object stood in front of a wall looks pasted on.
   The scenes' camera is perspective and untagged: never rely on `Camera.main` or `orthographicSize`.
+- Empty rooms: draw a small set of things in the region's colours (`Tools/art/life.js`), let `LifeDresser` lay them by rule, photograph, fix the rule,
+  not the piece. Ruins need solid rock under their whole width, or they hang over ledges.
+- When he says the look changed, compare settings and lights against the old commit and measure two pictures of the same frozen frame before blaming one.

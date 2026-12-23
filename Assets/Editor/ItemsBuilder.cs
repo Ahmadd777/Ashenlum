@@ -16,6 +16,7 @@ public static class ItemsBuilder {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         art = ArtSheetImporter.Import(Sheet, "Tools/art/Items.json", 100f);
         hands = ArtSheetImporter.Import("Assets/Sprites/Player/Weapons.png", "Tools/art/Weapons.json", 128f);
+        ArtSheetImporter.Import("Assets/Resources/Player/Arms.png", "Tools/art/Arms.json", 200f);
         made.Clear();
 
         Chart("Start", "Chart of Ashfall", 60);

@@ -100,3 +100,11 @@ The gap numbers, the recovery lengths and the region table are our own choices, 
   `StoneOf`, a `DoorFar<scene>` picture (`Tools/art/door.js`), a line in `RegionCard.LineOf`, a title in `MapBaker.Areas`, and a hall
   15 high and 16 long at each way out. Put no black squares over the end of a room: the way out hides it.
 - Sprites placed by code with one shared `Sprites/Default` material can be drawn with each other's texture. One material per picture.
+- No bare floor. `LifeDresser` (Ashenlum > Fill with life > This scene) walks the air the player can reach and lays plants, jars, birds, candles,
+  statues and far ruins along every floor and ceiling, all under "Life (auto)", and puts walkers on long floors nobody guards. Run it after
+  changing a room; a new region needs a line in `Looks`. It leaves boss rooms, doors, spikes and floors that do something clear.
+- Every screen answers the player: grass bends and can be cut, birds flee, jars break, candles light, and flowers open the closer he is to death.
+- A danger must be felt. The bog took one point a second and he read it as a bog that did nothing: take a gulp at a time, with sound and light.
+- What he holds needs a hand on it, and the hand must be paler than the body: black on black does not read.
+- Lights add up. A lamp that is always on in his hand, or a wide one at a door, washes out the room: keep both off or small at rest.
+- Light texture scale is 0.5: against 1 no pixel changes by more than 4 of 255 in Ashfall, and the Mire's frame drops from 24-32 ms to 18.

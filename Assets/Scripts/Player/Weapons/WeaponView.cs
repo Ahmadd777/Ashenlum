@@ -8,9 +8,14 @@ using static PlayerState;
 public class WeaponView : MonoBehaviour {
     private const float SwingTime = 0.1f, HoldTime = 0.07f, ReturnTime = 0.14f;
     private const float Arc = 95f;
-    private static readonly Vector2 Hand = new Vector2(0.3f, -0.38f);
+    // Measured on the drawings: where the arm leaves the cloak, standing and leaning into a run.
+    private static readonly Vector2 Shoulder = new Vector2(0.24f, -0.06f), RunShoulder = new Vector2(0.46f, -0.14f);
+    private static readonly Vector2 Hand = new Vector2(0.4f, -0.34f);
+    private const float ArmLength = 0.86f;
 
     private SpriteRenderer body, picture;
+    private SpriteRenderer arm, fist, backArm, backFist;
+    private Vector2 shoulder = Shoulder;
     private PlayerCombat combat;
     private PlayerState state;
     private Light2D glow;
@@ -29,6 +34,11 @@ public class WeaponView : MonoBehaviour {
         view.picture.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
         view.picture.sortingLayerID = body.sortingLayerID;
 
+        foreach (Sprite s in Resources.LoadAll<Sprite>("Player/Arms")) {
+            if (s.name == "arm") { view.backArm = view.Limb("Back arm", s); view.arm = view.Limb("Arm", s); }
+            else { view.backFist = view.Limb("Back fist", s); view.fist = view.Limb("Fist", s); }
+        }
+
         view.glow = new GameObject("Glow").AddComponent<Light2D>();
         view.glow.transform.SetParent(view.transform, false);
         view.glow.transform.localPosition = new Vector3(1.4f, 0f, 0f);
@@ -36,6 +46,16 @@ public class WeaponView : MonoBehaviour {
         view.glow.pointLightOuterRadius = 3.2f;
         view.glow.pointLightInnerRadius = 0.2f;
         return view;
+    }
+
+    // Beside the weapon, not under it: an arm must not turn with the blade.
+    private SpriteRenderer Limb(string name, Sprite sprite) {
+        var r = new GameObject(name).AddComponent<SpriteRenderer>();
+        r.transform.SetParent(body.transform, false);
+        r.sprite = sprite;
+        r.sharedMaterial = body.sharedMaterial;
+        r.sortingLayerID = body.sortingLayerID;
+        return r;
     }
 
     // Aim is for facing right: 0 ahead, 90 up, -90 down.
@@ -63,7 +83,7 @@ public class WeaponView : MonoBehaviour {
         PlayerStateType now = state.CurrentState;
         picture.enabled = w != null && w.held != null && now != PlayerStateType.Dead && now != PlayerStateType.Burst;
         glow.enabled = picture.enabled;
-        if (!picture.enabled) return;
+        if (!picture.enabled) { Hold(null, now, Vector2.zero, false); return; }
 
         picture.sprite = w.held;
         float t = Time.time - swingAt, carried = Carry(w, now), out01 = 0f;
@@ -84,13 +104,47 @@ public class WeaponView : MonoBehaviour {
         bool left = body.flipX;
         float a = aim * Mathf.Deg2Rad;
         // Every second punch is the other fist.
-        Vector2 at = Hand + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * kick + Vector2.up * (w.thrusts ? side * 0.12f * out01 : 0f);
+        Vector2 at = shoulder + Hand + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * kick + Vector2.up * (w.thrusts ? side * 0.12f * out01 : 0f);
         transform.localPosition = new Vector3(left ? -at.x : at.x, at.y, 0f);
         transform.localRotation = Quaternion.Euler(0f, 0f, left ? 180f - angle : angle);
         picture.flipY = left;
-        picture.sortingOrder = body.sortingOrder + 1;
+        picture.sortingOrder = body.sortingOrder + 2;
+        Hold(w, now, at, left);
 
         Shine(w, out01);
+    }
+
+    // The fist closes on the grip and the arm reaches for it. Long weapons take both hands.
+    private void Hold(Weapon w, PlayerStateType now, Vector2 at, bool left) {
+        if (arm == null || fist == null) return;
+        bool shown = w != null, gauntlet = shown && w.held.name == "fists", both = shown && (w.held.name == "spear" || w.held.name == "katana");
+        arm.enabled = shown;
+        fist.enabled = shown && !gauntlet;
+        backArm.enabled = backFist.enabled = both;
+        bool running = now == PlayerStateType.Run || now == PlayerStateType.Dash;
+        shoulder = Vector2.Lerp(shoulder, running ? RunShoulder : Shoulder, 1f - Mathf.Exp(-18f * Time.deltaTime));
+        if (!shown) return;
+
+        Reach(arm, fist, shoulder, at, left, 1);
+        if (!both) return;
+        float a = angle * Mathf.Deg2Rad;
+        Vector2 back = at - new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (w.held.name == "spear" ? 0.62f : 0.36f);
+        Reach(backArm, backFist, shoulder + new Vector2(-0.14f, -0.02f), back, left, 1);
+    }
+
+    private void Reach(SpriteRenderer limb, SpriteRenderer hand, Vector2 from, Vector2 to, bool left, int order) {
+        Vector2 d = to - from;
+        float turn = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+        limb.transform.localPosition = new Vector3(left ? -from.x : from.x, from.y, 0f);
+        limb.transform.localRotation = Quaternion.Euler(0f, 0f, left ? 180f - turn : turn);
+        limb.transform.localScale = new Vector3(Mathf.Max(0.2f, d.magnitude / ArmLength), 0.82f, 1f);
+        limb.flipY = hand.flipY = left;
+        limb.sortingOrder = body.sortingOrder + order;
+        hand.transform.localPosition = new Vector3(left ? -to.x : to.x, to.y, 0f);
+        hand.transform.localRotation = Quaternion.Euler(0f, 0f, left ? 180f - angle : angle);
+        hand.transform.localScale = Vector3.one * 0.85f;
+        hand.sortingOrder = body.sortingOrder + 3;
+        limb.color = hand.color = body.color;
     }
 
     private float Carry(Weapon w, PlayerStateType now) {
@@ -113,6 +167,7 @@ public class WeaponView : MonoBehaviour {
         float beat = ember * (0.8f + 0.2f * Mathf.Sin(Time.time * 7f));
         picture.color = Color.Lerp(new Color(0.8f, 0.8f, 0.8f), Color.white, ready ? Mathf.Max(0.6f, beat) : beat);
         glow.color = w.light;
-        glow.intensity = 0.35f + beat * 1.1f + strike * 1.2f + (ready ? 0.7f : 0f);
+        // No light of its own at rest: a lamp in his hand washed out the rooms.
+        glow.intensity = beat * 1.1f + strike * 1.2f + (ready ? 0.7f : 0f);
     }
 }
