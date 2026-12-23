@@ -409,7 +409,8 @@ public static class CinderBuilder {
         start.isTrigger = true;
         start.size = new Vector2(2f, 16f);
         start.offset = new Vector2(left + 5f, floor + 8f);
-        MireAssets.Set(arena.AddComponent<ForgeEncounter>(), "boss", boss.GetComponent<ForgeWarden>(), "gates", gates);
+        MireAssets.Set(arena.AddComponent<ForgeEncounter>(), "boss", boss.GetComponent<ForgeWarden>(), "gates", gates,
+            "instead", AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Strengths/StrengthUpgrade.asset"));
     }
 
     private static void Hot(int a, int b, int top, float offset, bool always) {

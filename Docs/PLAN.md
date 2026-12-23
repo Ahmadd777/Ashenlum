@@ -53,10 +53,11 @@ Design: `Docs/REGIONS.md`. Order and details: `Docs/START_HERE.md` "Do now".
 - [ ] W1. Witch's Mire: room list ✓, design review ✓, scene ✓, connected ✓ → **waiting for Ahmad to play and approve**
 - [x] W2. Map screen (task 11 below)
 - [ ] W3. Cinder Works: plan ✓ (`Docs/regions/CinderWorks.md`), scene ✓, art ✓, connected to the Mire ✓, every path walked by script ✓ → **waiting for Ahmad to play**. Forge Warden ✓ (gives Wall Jump), way out to Ashfall ✓ (one way). Left: Ember Seal 2 (with W7)
-- [ ] W4. Shattered Spires greybox
-- [ ] W5. Dim Archive greybox (darkness drain)
-- [ ] W6. Mirror Lake greybox
-- [ ] W7. Throne ascent + Ember Seal door
+- [ ] W4. Shattered Spires: scene, art, three enemies, boss ✓ (`Docs/regions/Spires.md`) → **waiting for Ahmad to play**
+- [ ] W5. Dim Archive: scene, art, enemies, boss ✓ (`Docs/regions/DimArchive.md`) → **waiting for Ahmad to play**
+- [ ] W6. Mirror Lake: scene, art, enemies, boss ✓ (`Docs/regions/MirrorLake.md`) → **waiting for Ahmad to play**
+- [ ] W7. Seal door ✓ (`SealGate.cs`, in the Hollow, before the King; opens after the five bosses). Left: the ascent of 3–4 rooms
+- [x] W8. Weapons stand in graves (`WeaponShrine.cs`: Hollow, Mire, Cinder Works); a smith in the Cinder Works sells strength
 
 ## Task list — Phase 1b: content systems (after Phase 1)
 

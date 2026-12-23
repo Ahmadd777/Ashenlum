@@ -7,6 +7,8 @@ public class ForgeEncounter : MonoBehaviour {
     [SerializeField] private ForgeWarden boss;
     [SerializeField] private GameObject[] gates;
     [SerializeField] private AbilityType reward = AbilityType.WallJump;
+    // The same ability also stands in the Hollow. Whoever found it there is paid with this.
+    [SerializeField] private ShopGood instead;
 
     private bool started;
 
@@ -45,7 +47,8 @@ public class ForgeEncounter : MonoBehaviour {
         if (Run != null) Run.defeatedBosses.Add(bossId);
         if (GameManager.Instance == null) return;
 
-        GameManager.Instance.GrantAbility(reward);
+        if (instead != null && Run.IsAbilityUnlocked(reward) && !instead.SoldOut(Run)) instead.Purchase(Run);
+        else GameManager.Instance.GrantAbility(reward);
         // A boss kill is the worst thing to lose to a crash.
         GameManager.Instance.SaveNow();
     }

@@ -108,3 +108,9 @@ The gap numbers, the recovery lengths and the region table are our own choices, 
 - What he holds needs a hand on it, and the hand must be paler than the body: black on black does not read.
 - Lights add up. A lamp that is always on in his hand, or a wide one at a door, washes out the room: keep both off or small at rest.
 - Light texture scale is 0.5: against 1 no pixel changes by more than 4 of 255 in Ashfall, and the Mire's frame drops from 24-32 ms to 18.
+- A weapon is won, not bought (Ahmad, 2026-12-23). It stands in a grave, takes most of his light, and he must win two waves with it in hand.
+- An enemy made during play must not carry a `PersistentObject`: all copies share one empty id, and the first to die removes the rest. Test a
+  fight by winning it, not only by starting it.
+- A gap that teaches an ability must be possible with that ability alone. Measure it by script with and without, and in both wind and calm.
+- `DoorSign` paints black rock over and under a way out. It stops at any other room in the baked map, so bake the map after moving rooms.
+- Ashenlum > Make the Windows game writes a build to `%USERPROFILE%/Ashenlum-Build`. Do it before every release claim: the editor hides missing shaders and scenes.

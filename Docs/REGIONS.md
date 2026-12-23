@@ -4,6 +4,11 @@ Version 0.1 (2026-12-22). The full world: what each region is, how they connect,
 to build in each. This file overrides the region table in `GDD.md` §6 where they differ.
 Proposal for Ahmad to approve region by region.
 
+**As built, 2026-12-23** (where it differs from below): all eight scenes exist. The Matriarch gives **Glide**, not Double Jump, which
+stands in the Hollow. The seals count beaten bosses, and the sealed door is in the Hollow, before the King. Ways between regions: Cinder
+Works → Spires → Archive → Lake, and home from the Spires to the Hollow and from the Lake to the Hollow and the Mire. The Forge Warden
+gives Wall Jump, or strength if the player already has it. Room lists: `Docs/regions/`.
+
 ## 1. World graph
 
 Arrows are paths; the label is the ability needed to pass. A dotted arrow is a shortcut

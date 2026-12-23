@@ -599187,6 +599187,7 @@ MonoBehaviour:
   - {fileID: 483007542}
   - {fileID: 1818370147}
   reward: 2
+  instead: {fileID: 11400000, guid: fe9ba080b6e60034fa9450c83eb4299b, type: 2}
 --- !u!61 &1971919438
 BoxCollider2D:
   m_ObjectHideFlags: 0
