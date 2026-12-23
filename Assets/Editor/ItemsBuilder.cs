@@ -35,18 +35,15 @@ public static class ItemsBuilder {
         MireAssets.Set(spear, "price", 500, "reach", 1.6f, "width", 0.55f, "damage", 1.5f, "rate", 0.6f, "recoil", 0.6f, "lungeWindow", 0.3f, "lanceLength", 6f);
         var katana = Good<Weapon>("Weapons/Moonless Katana", "moonless-katana", "Moonless Katana", "Wait, then draw: the first cut is the deadly one.", "katana");
         MireAssets.Set(katana, "price", 650, "reach", 1.15f, "width", 0.8f, "damage", 0.8f, "rate", 1.15f, "recoil", 0.5f, "drawDelay", 0.9f, "drawEcho", 0.4f);
-        katana.slashTint = new Color(0.8f, 0.86f, 1f);
-        fists.slashTint = new Color(1f, 0.82f, 0.7f);
-        spear.slashTint = new Color(0.75f, 0.88f, 1f);
         fists.swing = SoundId.SwingFist; spear.swing = SoundId.SwingSpear; katana.swing = SoundId.SwingKatana;
         var shelf = new List<Object>(made);
 
         // Not for sale: the blade is his already, and Kindling is behind the hut's door.
         var blade = Good<Weapon>("Weapons/Ember Blade", Weapon.BladeId, "Ember Blade", "The blade you woke with. It grows as you fade.", "blade");
-        Hand(blade, "blade", 197f, 172f, false, new Color(0.77f, 0.42f, 1f));
-        Hand(katana, "katana", 203f, 168f, false, new Color(0.45f, 0.6f, 1f));
-        Hand(spear, "spear", 74f, 24f, true, new Color(0.62f, 0.8f, 1f));
-        Hand(fists, "fists", -28f, 10f, true, new Color(1f, 0.6f, 0.36f));
+        Hand(blade, "blade", 197f, 172f, false);
+        Hand(katana, "katana", 203f, 168f, false);
+        Hand(spear, "spear", 74f, 24f, true);
+        Hand(fists, "fists", -28f, 10f, true);
         Charm("Kindling", "kindling", "Near death, every kill gives back a little life.", "kindling", TalismanType.Kindling, 5f, 0);
 
         Dive();
@@ -75,12 +72,13 @@ public static class ItemsBuilder {
         return good;
     }
 
-    private static void Hand(Weapon w, string sprite, float idle, float run, bool thrusts, Color light) {
+    private static void Hand(Weapon w, string sprite, float idle, float run, bool thrusts) {
         w.held = hands[sprite];
         w.idleAngle = idle;
         w.runAngle = run;
         w.thrusts = thrusts;
-        w.light = light;
+        // Black weapons, white light: no colour on any of them.
+        w.light = w.slashTint = Color.white;
         EditorUtility.SetDirty(w);
     }
 

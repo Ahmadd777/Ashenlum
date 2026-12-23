@@ -111,7 +111,7 @@ public class WeaponView : MonoBehaviour {
         wasReady = ready;
 
         float beat = ember * (0.8f + 0.2f * Mathf.Sin(Time.time * 7f));
-        picture.color = Color.Lerp(new Color(0.86f, 0.89f, 1f), Color.Lerp(Color.white, w.light, 0.45f), ready ? Mathf.Max(0.6f, beat) : beat);
+        picture.color = Color.Lerp(new Color(0.8f, 0.8f, 0.8f), Color.white, ready ? Mathf.Max(0.6f, beat) : beat);
         glow.color = w.light;
         glow.intensity = 0.35f + beat * 1.1f + strike * 1.2f + (ready ? 0.7f : 0f);
     }

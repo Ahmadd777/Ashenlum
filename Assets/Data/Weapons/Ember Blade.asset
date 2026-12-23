@@ -21,7 +21,8 @@ MonoBehaviour:
   idleAngle: 197
   runAngle: 172
   thrusts: 0
-  light: {r: 0.77, g: 0.42, b: 1, a: 1}
+  light: {r: 1, g: 1, b: 1, a: 1}
+  swing: 7
   reach: 1
   width: 1
   damage: 1

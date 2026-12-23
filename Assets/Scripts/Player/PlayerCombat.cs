@@ -53,8 +53,8 @@ public class PlayerCombat : MonoBehaviour {
     [Header("Stability - slash look")]
     [SerializeField] private float midSlashGrow = 1.05f;
     [SerializeField] private float lowSlashGrow = 1.12f;
-    [SerializeField] private Color midSlashTint = new Color(0.94f, 0.86f, 1f);
-    [SerializeField] private Color lowSlashTint = new Color(0.86f, 0.72f, 1f);
+    [SerializeField] private Color midSlashTint = Color.white;
+    [SerializeField] private Color lowSlashTint = Color.white;
 
     // The hitbox is live for 0.1s, too short to judge by eye.
     [SerializeField] private bool drawHitboxGizmo = true;

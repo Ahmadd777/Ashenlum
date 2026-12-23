@@ -21,14 +21,14 @@ MonoBehaviour:
   idleAngle: -28
   runAngle: 10
   thrusts: 1
-  light: {r: 1, g: 0.6, b: 0.36, a: 1}
+  light: {r: 1, g: 1, b: 1, a: 1}
   swing: 25
   reach: 0.6
   width: 0.9
   damage: 0.45
   rate: 2
   recoil: 0.15
-  slashTint: {r: 1, g: 0.82, b: 0.7, a: 1}
+  slashTint: {r: 1, g: 1, b: 1, a: 1}
   lungeWindow: 0
   lungeDamage: 2
   lungeSpeed: 18
