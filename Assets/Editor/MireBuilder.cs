@@ -84,6 +84,8 @@ public static class MireBuilder {
         // 5 The Larder, 6 the Lamp Well, 7 the Cellar.
         Carve(48, -38, 55, -21); Carve(30, -38, 47, -30); Carve(34, -29, 43, -27);
         Carve(4, -44, 29, -34); Fill(26, -44, 29, -42); Carve(10, -47, 19, -45);
+        // Behind the well: water that comes from somewhere else.
+        Carve(-12, -44, 3, -36); Carve(-32, -44, -13, -31);
         Carve(20, -33, 26, -8); Carve(19, -12, 19, -8);
         Carve(4, -33, 6, -25); Carve(-8, -30, 3, -25);
         Carve(56, -38, 58, -36); Carve(59, -38, 79, -30); Carve(63, -41, 74, -39);
@@ -128,7 +130,7 @@ public static class MireBuilder {
         TilemapDresser.RebuildCollision(map);
         // Every district has its own stone: a player should know where he is with the map closed.
         TerrainDresser.Skin(map,
-            (new Rect(30, -38, 26, 15), new Color(1.25f, 0.98f, 0.86f)), (new Rect(-8, -47, 38, 35), new Color(0.8f, 1.12f, 1.12f)), (new Rect(56, -41, 24, 12), new Color(1.2f, 0.95f, 0.95f)),
+            (new Rect(30, -38, 26, 15), new Color(1.25f, 0.98f, 0.86f)), (new Rect(-8, -47, 38, 35), new Color(0.8f, 1.12f, 1.12f)), (new Rect(-32, -44, 24, 14), new Color(0.95f, 1.15f, 1.2f)), (new Rect(56, -41, 24, 12), new Color(1.2f, 0.95f, 0.95f)),
             (new Rect(58, 27, 100, 28), new Color(0.98f, 1.1f, 0.95f)), (new Rect(84, -34, 35, 10), new Color(1.12f, 0.9f, 1.15f)), (new Rect(119, -37, 44, 26), new Color(1.1f, 0.88f, 1.2f)),
             (new Rect(163, -25, 38, 15), new Color(0.85f, 1f, 1.2f)), (new Rect(201, -26, 41, 18), new Color(0.78f, 1.2f, 1.05f)), (new Rect(267, 1, 45, 19), new Color(1.2f, 0.88f, 1.02f)));
         foreach ((int a, int b, int top, string skin) in platforms) PlatformArt(a, b, top, skin);
@@ -235,6 +237,7 @@ public static class MireBuilder {
         TerrainDresser.Cave(air, new Rect(36, 11, 10, 6), new Color(0.19f, 0.32f, 0.39f), 4, 1, false);
         TerrainDresser.Cave(air, new Rect(30, -38, 26, 14), new Color(0.33f, 0.26f, 0.35f), 5, 1, false, ("ribs", 43f, -38.5f, 0.95f));
         TerrainDresser.Cave(air, new Rect(-8, -47, 38, 34), new Color(0.17f, 0.35f, 0.46f), 6, 3, false, ("arch", 13f, -45f, 2.1f));
+        TerrainDresser.Cave(air, new Rect(-32, -44, 24, 14), new Color(0.24f, 0.36f, 0.44f), 18, 2, false);
         TerrainDresser.Cave(air, new Rect(56, -41, 24, 12), new Color(0.32f, 0.25f, 0.35f), 7, 0, false, ("skull", 69f, -39.5f, 1.3f));
         TerrainDresser.Cave(air, new Rect(84, -34, 35, 10), new Color(0.29f, 0.23f, 0.43f), 8, 0, false, ("arch", 101f, -34.5f, 0.95f));
         TerrainDresser.Cave(air, new Rect(119, -37, 44, 26), new Color(0.30f, 0.25f, 0.49f), 9, 3, false, ("skull", 141f, -36f, 3.1f));
@@ -398,6 +401,8 @@ public static class MireBuilder {
         Door("DoorToAshfall", new Vector2(4f, -10.75f), "Mire_2", "Start", "Start_2", new Vector2(-10f, 1.2f), new Vector2(2f, 5f));
 
         Door("DoorToCinder", new Vector2(337f, 2.25f), "Mire_3", "CinderWorks", "Cinder_1", new Vector2(9f, 1.5f), new Vector2(2f, 6f));
+
+        Door("DoorToLake", new Vector2(-17f, -42.75f), "Mire_4", "MirrorLake", "Lake_3", new Vector2(-13.5f, 1.5f), new Vector2(2f, 6f));
 
         Rest("mire_checkpoint", 51.5f, 0); Rest("mire_coven_checkpoint", 251f, 1);
 
@@ -729,7 +734,7 @@ public static class MireBuilder {
         // One box per room: the camera needs few of them, the map screen draws every one.
         var list = new (string name, Rect area)[] {
             ("The Way In", new Rect(-14, 0, 37, 15.5f)), ("Ashfall Road", new Rect(-14, -12, 33, 11.3f)), ("Dash Gate", new Rect(23, -3, 23, 6)),
-            ("The Sitting Hut", new Rect(46, -23, 75, 49.5f)), ("Thorn Nook", new Rect(36, 11, 10, 6)), ("Larder", new Rect(30, -38, 26, 14.4f)), ("Lamp Well", new Rect(-8, -47, 38, 34.4f)), ("Cellar", new Rect(56, -41, 24, 12)),
+            ("The Sitting Hut", new Rect(46, -23, 75, 49.5f)), ("Thorn Nook", new Rect(36, 11, 10, 6)), ("Larder", new Rect(30, -38, 26, 14.4f)), ("Lamp Well", new Rect(-8, -47, 38, 34.4f)), ("Cellar", new Rect(56, -41, 24, 12)), ("Behind the Well", new Rect(-32, -44, 24, 14)),
             ("Canopy", new Rect(58, 27.5f, 100, 27.5f)), ("The Long Fall", new Rect(140, 9.8f, 18, 17.2f)), ("Crossroads", new Rect(121, -4, 38, 13.3f)), ("Drowned Street", new Rect(159, -7, 75, 31)),
             ("Under the House", new Rect(84, -34, 35, 10.4f)), ("Root Gallery", new Rect(119, -37, 44, 26)), ("Broken Causeway", new Rect(163, -25, 38, 15)), ("Spore Hall", new Rect(201, -26, 41, 18.4f)),
             ("Last Rest", new Rect(234, -7.2f, 33, 17.2f)), ("Nest", new Rect(267, 1, 45, 19)), ("Beyond", new Rect(312, 1, 36, 15.5f)) };

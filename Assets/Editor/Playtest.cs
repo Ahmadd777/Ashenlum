@@ -538,6 +538,50 @@ public static class Playtest {
         };
     }
 
+    // Pulls the weapon out of the grave in this scene and fights for it. Ends with "shrine:".
+    public static void Shrine(float reach = 2f, float room = 8f) {
+        SoundManager.Heard.Clear();
+        var shrine = Object.FindFirstObjectByType<WeaponShrine>();
+        Arena(shrine.transform.position.x - 1f, shrine.transform.position.y);
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        var hp = body.GetComponent<PlayerHealth>();
+        float began = Time.time;
+        int tick = 0, healed = 0;
+        bool asked = false, shot = false;
+        PlayerInput.Autoplay = () => {
+            var s = new PlayerInput.Scripted();
+            tick++;
+            EnemyHealth foe = null;
+            float d = 28f;
+            foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) {
+                float k = Vector2.Distance(e.transform.position, body.position);
+                if (k < d) { d = k; foe = e; }
+            }
+            if (foe == null) return s;
+            Vector2 to = (Vector2)foe.transform.position - body.position;
+            float home = body.position.x - shrine.transform.position.x, move = Mathf.Sign(to.x) * (Mathf.Abs(to.x) < reach ? 0.01f : 1f);
+            if (home * move > 0f && Mathf.Abs(home) > room) move = 0f;
+            s.move = new Vector2(move, to.y > 2f && Mathf.Abs(to.x) < 2.5f ? 1f : 0f);
+            s.attack = tick % 2 == 0;
+            s.jump = to.y > 2.5f && tick % 50 < 20;
+            return s;
+        };
+        void Tick() {
+            if (!EditorApplication.isPlaying || body == null) { EditorApplication.update -= Tick; Debug.Log("[WALK] shrine: player gone"); return; }
+            float t = Time.time - began;
+            if (!asked && t > 1f) { asked = true; shrine.SendMessage("Interact"); }
+            if (!shot && t > 3.4f) { shot = true; ScreenCapture.CaptureScreenshot($"Temp/shots/shrine_{shrine.gameObject.scene.name}.png"); }
+            if (t > 2.5f && hp.CurrentHP < 20) { hp.Heal(20); healed++; }
+            if (t < 50f && (t < 4f || shrine.Fighting)) return;
+            EditorApplication.update -= Tick;
+            PlayerInput.Autoplay = null;
+            string heard = "";
+            foreach (var pair in SoundManager.Heard) heard += $" {pair.Key}:{pair.Value}";
+            Debug.Log($"[WALK] shrine: {t:0.0}s fighting {shrine.Fighting}, standing {shrine.Standing}, weapons {GameManager.Instance.activeRun.ownedWeapons.Count}, healed {healed}, sounds{heard}");
+        }
+        EditorApplication.update += Tick;
+    }
+
     public static void Forget(params string[] events) {
         foreach (string e in events) {
             GameManager.Instance.activeRun.seenEvents.Remove(e);

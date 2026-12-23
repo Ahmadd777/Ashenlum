@@ -111,7 +111,7 @@ public static class ArchiveBuilder {
         Enemy("DimArchive/Ink Wraith", "archive_wraith_4", 126f, -36f); Enemy("DimArchive/Ink Wraith", "archive_wraith_5", 163f, -36f);
         Enemy("DimArchive/Archivist", "archive_heron_1", 43f, 0f); Enemy("DimArchive/Archivist", "archive_heron_2", 107f, -36f); Enemy("DimArchive/Archivist", "archive_heron_3", 149f, -36f);
 
-        Money("archive_money_1", 35.5f, 18f); Money("archive_money_2", 60.5f, -19f); Money("archive_money_3", 84.5f, -31f); Money("archive_money_4", 169f, -36f); Money("archive_money_5", -21f, 0f);
+        Money("archive_money_1", 35.5f, 18f); Money("archive_money_2", 60.5f, -19f); Money("archive_money_3", 80.6f, -36f); Money("archive_money_4", 169f, -36f); Money("archive_money_5", -21f, 0f);
         Prize("archive_shelf_strength", 66f, -19f, "strength", "Assets/Data/Strengths/StrengthUpgrade.asset");
 
         GameObject boss = Arena("HollowLibrarian", "Assets/prefabs/DimArchive/Hollow Librarian.prefab", "BossLibrarian", 200f, 242f, -4f, 17f, 226f, "gate", 6, "Assets/Data/Abilities/Lantern - Core.asset", "Assets/Data/Strengths/StrengthUpgrade.asset");

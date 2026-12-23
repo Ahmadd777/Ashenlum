@@ -326,11 +326,11 @@ MonoBehaviour:
   height: 9
   diveTell: 0.75
   diveTime: 0.95
-  landed: 1.1
+  landed: 1.9
   fan: 050000000700000009000000
   featherSpeed: 15
   gustTime: 2.2
-  gustPush: 210
+  gustPush: 150
   hangTime: 0.9
 --- !u!1 &6131824150912217100
 GameObject:
@@ -879,7 +879,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc7c0c6ea8d40dba4f7b51f4db854b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MireMotherHealth
-  maxHp: 270
+  maxHp: 215
   hitFlashTime: 0.15
   iFrameTime: 0.1
   staggeredMultiplier: 1.5

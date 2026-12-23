@@ -4,6 +4,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 using M = MireAssets;
 
 // What stands in the world and belongs to no region's builder: the graves that hold the weapons, the
@@ -22,6 +23,9 @@ public static class WorldBuilder {
         Open("Right");
         Grave("Lumen Spear", 263f, "Enemies/Kiwi/Kiwi|Enemies/Kiwi/Kiwi", "Enemies/Harpy/Harpy|Enemies/Kiwi/Kiwi", -36f);
         Gate(322f, 10f);
+        // Over the shop, up into the wind; and past the deep shaft, down to the water.
+        Hall("DoorToSpires", 206f, 225f, 32.4f, 13f, "Right_4", "Spires", "Spires_3", "back1 (6)");
+        Hall("DoorToLake", 355f, 373f, -19.6f, 12f, "Right_5", "MirrorLake", "Lake_2", "back1 (8)");
         Save();
 
         Open("Mire");
@@ -52,6 +56,42 @@ public static class WorldBuilder {
         RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, above), Vector2.down, 40f, 1 << 3);
         if (!hit) Debug.LogError($"[WorldBuilder] no floor under {x}, {above} in {scene.name}");
         return hit ? hit.point.y : above;
+    }
+
+    // A way out cut into the right-hand wall of a room that was drawn by hand: the rock opens, the
+    // old edges on that wall go to sleep, and the new hall gets the same grass.
+    private static void Hall(string name, float wall, float end, float floor, float tall, string id, string to, string target, string back) {
+        var map = GameObject.Find("Grid/Tilemap").GetComponent<Tilemap>();
+        Vector3Int a = map.WorldToCell(new Vector3(wall + 0.5f, floor + 0.5f, 0f)), b = map.WorldToCell(new Vector3(end - 0.5f, floor + tall - 0.5f, 0f));
+        for (int x = a.x; x <= b.x; x++) for (int y = a.y; y <= b.y; y++) map.SetTile(new Vector3Int(x, y, 0), null);
+        // Roofs line up, or the edge on the old ceiling ends in the air.
+        var rock = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Sprites/Tilemap/Square.asset");
+        for (int x = a.x; x <= b.x; x++) for (int y = b.y + 1; y <= b.y + 5; y++) map.SetTile(new Vector3Int(x, y, 0), rock);
+        TilemapDresser.RebuildCollision(map);
+
+        Transform grid = map.transform.parent;
+        string art = "WorldArt (" + name + ")";
+        var open = Rect.MinMaxRect(wall - 1.2f, floor - 1f, end, floor + tall + 1f);
+        foreach (SpriteRenderer sr in grid.GetComponentsInChildren<SpriteRenderer>()) {
+            if (sr.transform.parent.name.StartsWith("WorldArt (")) continue;
+            Bounds box = sr.bounds;
+            bool edge = sr.sprite != null && sr.sprite.name.StartsWith("GroundGrass"), black = sr.transform.parent.name == "BlackSides" || sr.transform.parent.name == "Back";
+            if (edge && open.Contains(box.center) || black && box.min.x > wall - 3f && box.min.x < end && box.min.y < floor + tall && box.max.y > floor - 1.5f) sr.gameObject.SetActive(false);
+        }
+        TilemapDresser.Dress(map, new BoundsInt(a.x - 6, a.y - 2, 0, b.x - a.x + 9, b.y - a.y + 5, 1), Color.white, art);
+
+        // The old backdrop stops at the old wall. One more of it, a hall further on.
+        Transform far = grid.Find("Background/" + back), more = grid.Find("Background/" + back + " " + id);
+        if (more != null) Object.DestroyImmediate(more.gameObject);
+        more = Object.Instantiate(far.gameObject, far.parent).transform;
+        more.name = back + " " + id;
+        more.position += new Vector3(end + 6f - far.GetComponent<SpriteRenderer>().bounds.max.x, 0f, 0.02f);
+
+        var door = new GameObject("[World] " + name);
+        door.transform.position = new Vector3(end - 13f, floor + 1.25f, 0f);
+        M.Set(door.AddComponent<SceneEntrance>(), "entranceId", id);
+        M.Set(door.AddComponent<SceneTransition>(), "sceneToLoad", to, "targetEntranceId", target);
+        M.Box(door, new Vector2(10.5f, 1.5f), new Vector2(2f, 6f), true);
     }
 
     private static GameObject Prompt(Transform parent, Vector2 at) {
@@ -99,7 +139,10 @@ public static class WorldBuilder {
             for (int i = 0; i < n; i++) {
                 var s = new GameObject("Spot");
                 s.transform.SetParent(go.transform, false);
-                s.transform.localPosition = new Vector3((i % 2 == 0 ? 8f : -8f) + (i / 2) * 2f, 0.6f, 0f);
+                // As far as the floor goes, and no further.
+                float side = i % 2 == 0 ? 1f : -1f, reach = 8f - (i / 2) * 2f;
+                while (reach > 2f && !Physics2D.Raycast(new Vector2(x + side * (reach + 1.5f), go.transform.position.y + 1f), Vector2.down, 2f, 1 << 3)) reach -= 0.5f;
+                s.transform.localPosition = new Vector3(side * reach, 0.6f, 0f);
                 spots[i] = s.transform;
             }
             return spots;

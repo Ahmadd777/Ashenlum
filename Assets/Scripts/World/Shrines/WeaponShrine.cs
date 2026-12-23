@@ -102,16 +102,43 @@ public class WeaponShrine : Interactable {
             LightFlash.Streak(at + Vector3.up * 12f, at, 1.1f, Color.white);
             LightFlash.Ring(at + Vector3.up, 1.8f, 0.3f, Color.white);
             SoundManager.PlayFrom(SoundId.EnemyLunge, at);
-            foes.Add(Instantiate(kinds[i], at, Quaternion.identity));
+            GameObject foe = Instantiate(kinds[i], at, Quaternion.identity);
+            // It belongs to this fight, not to the world: the save must not remember it as already dead.
+            foreach (PersistentObject p in foe.GetComponentsInChildren<PersistentObject>(true)) DestroyImmediate(p);
+            foes.Add(foe);
             yield return new WaitForSeconds(0.35f);
         }
         while (true) {
-            // A dead one switches itself off or is destroyed, depending on its kind.
-            foes.RemoveAll(f => f == null || !f.activeInHierarchy || (f.GetComponentInChildren<EnemyState>() is EnemyState s && s.IsDead));
+            foes.RemoveAll(f => {
+                if (Body(f) != null) return false;
+                // Gone for good, or the next rest would wake it here.
+                if (f != null) Destroy(f, 3f);
+                return true;
+            });
+            // One that fell where he cannot follow comes back: nobody loses a weapon to a hole in the floor.
+            foreach (GameObject f in foes) {
+                Transform b = Body(f);
+                Vector2 off = b.position - transform.position;
+                if (off.y > -7f && off.y < 16f && Mathf.Abs(off.x) < leash * 0.8f) continue;
+                Vector3 at = spots[0].position;
+                b.position = at;
+                if (b.TryGetComponent(out Rigidbody2D rb)) rb.linearVelocity = Vector2.zero;
+                LightFlash.Ring(at + Vector3.up, 1.8f, 0.3f, Color.white);
+            }
             if (foes.Count == 0) yield break;
             if (player == null || Vector2.Distance(player.position, transform.position) > leash) { GiveUp(); yield break; }
             yield return null;
         }
+    }
+
+    // Some kinds are the enemy itself, some are a parent with the enemy under it. A dead one is
+    // switched off or destroyed, so a kind with no living part left is gone.
+    private static Transform Body(GameObject foe) {
+        if (foe == null || !foe.activeInHierarchy) return null;
+        EnemyHealth h = foe.GetComponentInChildren<EnemyHealth>();
+        if (h == null) return null;
+        var s = h.GetComponent<EnemyState>();
+        return s != null && s.IsDead ? null : h.transform;
     }
 
     private void GiveUp() {

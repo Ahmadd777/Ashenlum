@@ -15,6 +15,8 @@ public class InkWraithAI : Foe {
 
     protected override void Quiet() {
         grasp.gameObject.SetActive(false);
+        // Ink runs under his feet. A body that shoves him would never get there.
+        solid.excludeLayers = LayerMask.GetMask("Player");
         Lie(true);
     }
 

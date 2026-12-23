@@ -185,7 +185,7 @@ public static class RegionFoes {
         M.Set(shock.AddComponent<WardenShock>(), "playerLayers", PlayerMask);
         Save(shock);
 
-        HarpyMatriarch boss = Boss<HarpyMatriarch>("Harpy Matriarch", Art("HarpyMatriarch", 56f), new Vector2(0.2f, 2.4f), new Vector2(2.8f, 4.6f), 270, "The Harpy Matriarch", SoundId.MatriarchCry, 2.6f, new Dictionary<string, (float, bool)> {
+        HarpyMatriarch boss = Boss<HarpyMatriarch>("Harpy Matriarch", Art("HarpyMatriarch", 56f), new Vector2(0.2f, 2.4f), new Vector2(2.8f, 4.6f), 215, "The Harpy Matriarch", SoundId.MatriarchCry, 2.6f, new Dictionary<string, (float, bool)> {
             ["idle"] = (0.2f, true), ["fly"] = (0.08f, true), ["tell"] = (0.2f, false), ["dive"] = (0.09f, true), ["tired"] = (0.2f, true), ["throw"] = (0.12f, false), ["beat"] = (0.09f, true), ["fall"] = (0.2f, true), ["cry"] = (0.2f, false), ["stagger"] = (0.2f, false), ["dead"] = (0.4f, false) }, out Transform visual);
         M.Set(boss, "talons", M.Hitbox(visual, "Talons", EnemyAttackLayer, new Vector2(0.6f, 1.3f), new Vector2(3.4f, 2.2f), 22), "landing", M.Hitbox(boss.transform, "Landing", EnemyAttackLayer, new Vector2(0f, 1.4f), new Vector2(4.4f, 2.8f), 24),
             "featherPrefab", feather, "shockPrefab", Load<WardenShock>("Feather Shock"), "wind", Wind(visual, new Vector2(1f, 3f), new Vector2(34f, 6f), 30f, 90f));
@@ -251,6 +251,9 @@ public static class RegionFoes {
         Upthrust glass = Column("Glass Column", things["glass"], new Vector2(1.5f, 3.4f), 20, SoundId.GlassBreak);
         MirrorKnight boss = Boss<MirrorKnight>("Mirror Knight", Art("MirrorKnight", 62f), new Vector2(0f, 2.1f), new Vector2(1.8f, 4f), 300, "The Mirror Knight", SoundId.KnightLunge, 2.4f, new Dictionary<string, (float, bool)> {
             ["idle"] = (0.2f, true), ["run"] = (0.075f, true), ["draw"] = (0.16f, false), ["cut"] = (0.05f, false), ["spent"] = (0.2f, true), ["aim"] = (0.2f, false), ["dash"] = (0.06f, true), ["crouch"] = (0.14f, false), ["air"] = (0.12f, true), ["land"] = (0.1f, false), ["cry"] = (0.2f, false), ["stagger"] = (0.3f, false), ["dead"] = (0.45f, false) }, out Transform visual);
+        // White under his own light burns out. A shade darker, and the lines are there again.
+        boss.GetComponentInChildren<SpriteRenderer>().color = new Color(0.66f, 0.74f, 0.8f);
+        foreach (UnityEngine.Rendering.Universal.Light2D l in boss.GetComponentsInChildren<UnityEngine.Rendering.Universal.Light2D>()) l.intensity *= 0.5f;
         SpriteRenderer other = Part(boss.transform, "Reflection", boss.GetComponentInChildren<SpriteRenderer>().sprite, 0);
         M.Set(boss, "cut", M.Hitbox(visual, "Cut", EnemyAttackLayer, new Vector2(2.4f, 1.9f), new Vector2(4.2f, 3.4f), 20), "dash", M.Hitbox(visual, "Dash", EnemyAttackLayer, new Vector2(1f, 1.7f), new Vector2(4.4f, 2.6f), 22),
             "landing", M.Hitbox(boss.transform, "Landing", EnemyAttackLayer, new Vector2(0f, 1.2f), new Vector2(4f, 2.4f), 22), "other", other, "otherDash", M.Hitbox(other.transform, "Dash", EnemyAttackLayer, new Vector2(1f, 1.7f), new Vector2(4.4f, 2.6f), 22),

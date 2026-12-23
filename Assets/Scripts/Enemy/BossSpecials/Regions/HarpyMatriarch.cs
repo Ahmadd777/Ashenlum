@@ -27,7 +27,7 @@ public class HarpyMatriarch : RegionBoss {
 
     [Header("Gust")]
     [SerializeField] private float gustTime = 2.2f;
-    [SerializeField] private float gustPush = 210f;
+    [SerializeField] private float gustPush = 150f;
 
     [Header("Drop")]
     [SerializeField] private float hangTime = 0.9f;
@@ -141,7 +141,7 @@ public class HarpyMatriarch : RegionBoss {
         for (float t = 0f; t < gustTime; t += Time.deltaTime) {
             if (t > next) {
                 // Low, then high: jump one, stand under the other.
-                next += 0.62f;
+                next += 0.85f;
                 float y = low++ % 2 == 0 ? 0.9f : 3.6f;
                 Instantiate(featherPrefab, new Vector3(transform.position.x - side * 2f, Floor + y, 0f), Quaternion.identity).Launch(new Vector2(-side * featherSpeed, 0f));
             }

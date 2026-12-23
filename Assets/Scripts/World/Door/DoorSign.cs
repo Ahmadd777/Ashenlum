@@ -82,6 +82,17 @@ public class DoorSign : MonoBehaviour {
             if (low >= roof) over = Mathf.Min(over, low - roof);
             if (high <= floor) under = Mathf.Min(under, floor - high);
         }
+        // Nor any other room that happens to lie over or under it.
+        MapData.Area area = MapData.Loaded != null ? MapData.Loaded.Find(gameObject.scene.name) : null;
+        bool Rock(float y) {
+            for (float x = 0.5f; x < StripWidth; x += 1f)
+                if (area.RoomAt(new Vector2(root.position.x + inward * (x - Outside), y)) >= 0) return false;
+            return true;
+        }
+        if (area != null) {
+            for (float d = 1.5f; d < over; d++) if (!Rock(roof + d)) over = d - 1f;
+            for (float d = 1.5f; d < under; d++) if (!Rock(floor - d)) under = d - 1f;
+        }
         Picture("Shade", 12, new Vector3(middle, open + over * 0.5f), new Vector3(1f, over / 0.32f, 1f), Color.white);
         under = Mathf.Max(under - 0.15f, 0.1f);
         Picture("Shade", 12, new Vector3(middle, -under * 0.5f - 0.15f), new Vector3(1f, under / 0.32f, 1f), Color.white);
