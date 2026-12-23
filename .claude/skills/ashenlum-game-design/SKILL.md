@@ -132,4 +132,5 @@ session, in one line, with the reason. Remove what turns out to be wrong.
   and its hazard the same rule as outside (hot plates spare the dying). `MireMotherHealth` serves any boss.
 - The prize is needed in the very next room, and that room leads home.
 - A door must be seen from inside its room and named on the map; test all of them by walking through each one in one run.
+- Whatever is added to a room must grow out of it: its rock, its light, its side view. An object stood in front of a wall looks pasted on.
   The scenes' camera is perspective and untagged: never rely on `Camera.main` or `orthographicSize`.

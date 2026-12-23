@@ -12,6 +12,7 @@ for the Steam AI disclosure.
 | Assets/Sprites/Player/Weapons.png | drawn as code by Claude (`Tools/art/weapons.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam |
 | Assets/Sprites/World/Skin/*.png | drawn as code by Claude (`Tools/art/ground.js`, ash edges by `works.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sprites/Cinder/*.png | drawn as code by Claude (`Tools/art/cinder.js`, `works.js`, `warden.js`, `door.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
+| Assets/Resources/Door/*.png | drawn as code by Claude (`Tools/art/door.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sound/Effects/*.wav | made as code by Claude (`Tools/audio/effects.py`, numpy), no samples | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam. Again: `py -3 Tools/audio/effects.py [Name]`, then Ashenlum > Build the sound bank |
 | Assets/Resources/Music/*.mp3 | composed and played as code by Claude (`Tools/audio/music.py`, numpy), no samples | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam. Again: `music.py [Track]`, then `encode.ps1` |
 | Assets/Sound/Attack.wav, Hit.wav, book_open.wav, TakeMoney.mp3, Click/*.mp3 | unknown | **check** | before 2026-12 | origin not recorded |

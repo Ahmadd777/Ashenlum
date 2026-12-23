@@ -93,6 +93,10 @@ The gap numbers, the recovery lengths and the region table are our own choices, 
 - A new region needs a track and an air in `Tools/audio/music.py` and a line in `MusicDirector.places`. Regions stay at 72 beats a minute, 24 bars, so the
   near-death drums fit under them. A boss room calls `MusicDirector.Fight` when it shuts and `FightOver` when he falls. Check with `Tools/audio/check.py`.
 - Weapons are black with a pale rim, and their light and slashes are white: no colour on any weapon (Ahmad, 2026-12-23).
-- Every way out is a great gate, 13 units tall, in the next region's colour (`DoorSign.cs`, added by `SceneTransition`), and
-  arriving writes the region's name across the screen (`RegionCard.cs`). A new region needs a colour in `DoorSign.TintOf`, a line in
-  `RegionCard.LineOf`, a title in `MapBaker.Areas`, and a hall 15 high and 16 long at each gate. In a lower passage the gate is cut into the rock.
+- A way out is not an object. The room runs on into light of the next region's colour, with that region's shapes standing in it,
+  between ragged black rock (`DoorSign.cs`, added by `SceneTransition`). An arch stood in front of a wall was tried: seen from the
+  side nobody walks through it, and it looks pasted on. The name has no board and fades in only when he is near.
+- Arriving writes the region's name across the screen (`RegionCard.cs`). A new region needs a colour in `DoorSign.TintOf` and
+  `StoneOf`, a `DoorFar<scene>` picture (`Tools/art/door.js`), a line in `RegionCard.LineOf`, a title in `MapBaker.Areas`, and a hall
+  15 high and 16 long at each way out. Put no black squares over the end of a room: the way out hides it.
+- Sprites placed by code with one shared `Sprites/Default` material can be drawn with each other's texture. One material per picture.

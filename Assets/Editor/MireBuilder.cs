@@ -326,12 +326,6 @@ public static class MireBuilder {
 
         // Sparks of marsh light, drifting. One cloud per open room.
         foreach (Rect m in new[] { new Rect(46, -20, 74, 44), new Rect(4, -44, 25, 14), new Rect(30, -38, 25, 12), new Rect(58, 31, 91, 20), new Rect(121, -4, 37, 11), new Rect(164, -5, 62, 24), new Rect(84, -34, 34, 8), new Rect(119, -34, 43, 22), new Rect(163, -22, 37, 11), new Rect(201, -26, 32, 14), new Rect(268, 1, 42, 17), new Rect(-14, 0, 36, 7) }) Motes(m);
-
-        // The way back runs off into the dark instead of ending at a wall.
-        for (int i = 0; i < 6; i++) {
-            SpriteRenderer d = Picture(scenery, MireAssets.Square, new Vector2(-25f + i * 0.9f, 2f), 20, new Color(0f, 0f, 0f, i == 0 ? 1f : 0.3f), 1f);
-            d.transform.localScale = new Vector3(40f, 28f, 1f);
-        }
     }
 
     private static void Lamp(float x, float y, bool flip = false) {

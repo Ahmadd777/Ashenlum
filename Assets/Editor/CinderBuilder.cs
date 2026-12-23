@@ -255,10 +255,6 @@ public static class CinderBuilder {
         foreach (Vector3 h in new[] { new Vector3(229, 46, 5), new Vector3(239, 49, 6), new Vector3(251, 49, 7), new Vector3(261, 46, 4) }) Hook(h.x, h.y, h.z);
         foreach (float x in new[] { 226.5f, 263.5f }) Pole("pipe", x, 30f, 46f, -9).color = new Color(0.8f, 0.76f, 0.84f);
         Sparks(new Rect(224, 30, 42, 16));
-
-        // The way back runs off into the dark instead of ending at a wall.
-        for (int i = 0; i < 6; i++)
-            Picture(scenery, MireAssets.Square, new Vector2(-35f + i * 0.9f, 2f), 20, new Color(0f, 0f, 0f, i == 0 ? 1f : 0.3f), 1f).transform.localScale = new Vector3(40f, 28f, 1f);
     }
 
     private static void Lamp(float x, float y) => Light(Prop("lamp", x, y - 0.03f, -1).transform, new Vector2(0f, 3f), 7.5f, 1.3f);
