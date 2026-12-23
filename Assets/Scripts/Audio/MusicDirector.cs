@@ -29,6 +29,7 @@ public class MusicDirector : MonoBehaviour {
         { "MirrorLake", new Place("Lake", "AirLake") },
         { "Shop", new Place("Shop", "AirShop", false) },
         { "Finish", new Place("Throne", "AirThrone") },
+        { "Ascent", new Place("Throne", "AirThrone") },
     };
 
     // Seconds from one round to the next: bars x 240 / beats a minute, as in the score.

@@ -38,6 +38,7 @@ public static class LifeDresser {
         ["Spires"] = new Look { set = "sky", glow = new Color(0.75f, 0.95f, 1f), area = Rect.MinMaxRect(-34, -12, 356, 92), sparse = true, low = new[] { "rubble", "bones", "graves" } },
         ["DimArchive"] = new Look { set = "ash", glow = new Color(0.8f, 0.78f, 1f), area = Rect.MinMaxRect(-34, -60, 330, 92), sparse = true, low = new[] { "candles", "skull", "rubble" } },
         ["MirrorLake"] = new Look { set = "ash", glow = new Color(0.85f, 1f, 1f), area = Rect.MinMaxRect(-34, -60, 330, 92), sparse = true, low = new[] { "bones", "graves", "skull" } },
+        ["Ascent"] = new Look { set = "sky", glow = new Color(1f, 0.76f, 0.42f), area = Rect.MinMaxRect(-34, -12, 276, 78), sparse = true, low = new[] { "candles", "graves", "skull" } },
     };
 
     private struct Run { public float a, b, y, room; public bool thin; }

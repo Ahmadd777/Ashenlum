@@ -104,13 +104,13 @@ public static class SpiresBuilder {
         Arena("HarpyMatriarch", "Assets/prefabs/Spires/Harpy Matriarch.prefab", "BossMatriarch", 235f, 278f, 64f, 18f, 262f, "gate", 6, "Assets/Data/Abilities/Glide - Core.asset", "Assets/Data/Abilities/DoubleJump - Core.asset", "Assets/Data/Strengths/StrengthUpgrade.asset");
     }
 
-    private static void Loose(int a, int b, int top) {
+    public static void Loose(int a, int b, int top) {
         SpriteRenderer sr = Slab(Hazards, a, b, top);
         sr.name = "Loose slab " + a;
         sr.gameObject.AddComponent<Crumble>();
     }
 
-    private static void Gust(Rect r, float push, float offset) {
+    public static void Gust(Rect r, float push, float offset) {
         Transform t = Child(Hazards, "Gust " + r.x);
         t.position = r.center;
         ParticleSystem wind = RegionFoes.Wind(t, new Vector2(-Mathf.Sign(push) * r.width * 0.5f, 0f), r.size, Mathf.Sign(push) * 26f, r.height * 6f);
@@ -118,7 +118,7 @@ public static class SpiresBuilder {
     }
 
     // A column of rising air. The same thing as steam, without the heat.
-    private static void Lift(float x, float floor, float wide, float tall, float rest) {
+    public static void Lift(float x, float floor, float wide, float tall, float rest) {
         Transform t = Child(Root, "Rising air " + x);
         t.position = new Vector3(x, floor, 0f);
         const float speed = 24f;

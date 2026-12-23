@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MirrorLake.unity
     guid: 0c64297df3bbaa04586682204eae091c
+  - enabled: 1
+    path: Assets/Scenes/Ascent.unity
+    guid: 90a7c2d45b252404592e3c2ed63b547b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

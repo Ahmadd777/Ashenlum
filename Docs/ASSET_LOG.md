@@ -5,8 +5,8 @@ for the Steam AI disclosure.
 
 | File | Tool | Plan / licence | Date | Prompt or source |
 | --- | --- | --- | --- | --- |
-| Assets/Sound/Footsteps/*.ogg | unknown | **check** | before 2026-12 | origin not recorded |
-| Assets/Sound/Dirt Jump.ogg, Dirt Land.ogg | unknown | **check** | before 2026-12 | origin not recorded |
+| Assets/Sound/Footsteps/*.ogg | unknown | replaced | before 2026-12 | origin not recorded; no longer used by the game or shipped (2026-12-23), replaced by Effects/ made with Tools/audio/effects.py |
+| Assets/Sound/Dirt Jump.ogg, Dirt Land.ogg | unknown | replaced | before 2026-12 | origin not recorded; no longer used by the game or shipped (2026-12-23), replaced by Effects/ made with Tools/audio/effects.py |
 | Assets/Sprites/Mire/*.png | drawn as code by Claude (`Tools/art/*.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam. Redraw: run the script, then `Tools/art/render.ps1` |
 | Assets/Sprites/Icons/Items.png | drawn as code by Claude (`Tools/art/items.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam |
 | Assets/Sprites/Player/Weapons.png | drawn as code by Claude (`Tools/art/weapons.js`), rendered with Chrome | ours, no third-party source | 2026-12-22 | AI-made: disclose on Steam |
@@ -16,7 +16,7 @@ for the Steam AI disclosure.
 | Assets/Sprites/World/Life/Life.png, Assets/Resources/Player/Arms.png | drawn as code by Claude (`Tools/art/life.js`, `Tools/art/hand.js`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sound/Effects/*.wav | made as code by Claude (`Tools/audio/effects.py`, numpy), no samples | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam. Again: `py -3 Tools/audio/effects.py [Name]`, then Ashenlum > Build the sound bank |
 | Assets/Resources/Music/*.mp3 | composed and played as code by Claude (`Tools/audio/music.py`, numpy), no samples | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam. Again: `music.py [Track]`, then `encode.ps1` |
-| Assets/Sound/Attack.wav, Hit.wav, book_open.wav, TakeMoney.mp3, Click/*.mp3 | unknown | **check** | before 2026-12 | origin not recorded |
+| Assets/Sound/Attack.wav, Hit.wav, book_open.wav, TakeMoney.mp3, Click/*.mp3 | unknown | replaced | before 2026-12 | origin not recorded; no longer used by the game or shipped (2026-12-23), replaced by Effects/ made with Tools/audio/effects.py |
 | Assets/Sprites/Spires/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sprites/DimArchive/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sprites/MirrorLake/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |

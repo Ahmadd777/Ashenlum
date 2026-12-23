@@ -32,6 +32,7 @@ public class DoorSign : MonoBehaviour {
         "Spires"      => new Color(0.56f, 0.91f, 1f),
         "DimArchive"  => new Color(0.62f, 0.58f, 1f),
         "MirrorLake"  => new Color(0.8f, 0.97f, 0.98f),
+        "Ascent"      => new Color(1f, 0.74f, 0.36f),
         "Finish"      => new Color(1f, 0.85f, 0.45f),
         _             => Color.white,
     };
@@ -45,6 +46,7 @@ public class DoorSign : MonoBehaviour {
         "Spires"      => new Color(0.66f, 0.74f, 0.82f),
         "DimArchive"  => new Color(0.46f, 0.45f, 0.62f),
         "MirrorLake"  => new Color(0.6f, 0.72f, 0.78f),
+        "Ascent"      => new Color(0.74f, 0.6f, 0.46f),
         "Finish"      => new Color(0.8f, 0.68f, 0.5f),
         _             => Color.gray,
     };

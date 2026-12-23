@@ -21,6 +21,20 @@ def crumble(sec, count, lo=200, hi=2500):
 
 
 # ── the player ──
+# Bare talons on packed earth: a soft low knock, then the grit under it.
+@sound(-36, 5, .06)
+def Footstep(): return mix((thump(v(105, .12), .09, .022, 2), 1.2, 0), (band(noise(.07), v(500), v(2600), 1) * hit(.07, .001, .014), .7, 0), (crumble(.06, 4, 900, 4500), .35, .012))
+@sound(-31, 2, .08)
+def Jump(): return mix((air(.22, v(420), 1500, 700, .015, .16, .7), 1, 0), (crumble(.1, 6, 500, 3200), .5, 0), (thump(v(130), .1, .025, 1.6), .6, 0))
+@sound(-32, 2, .1)
+def Land(): return mix((thump(v(72), .2, .055, 2.2), 1.6, 0), (band(noise(.14), 180, 1700, 1) * hit(.14, .002, .035), .9, 0), (crumble(.18, 10, 400, 3200), .5, .015))
+# Lumens are drops of light, so they ring like glass and not like coins.
+@sound(-21, 3, .2, .8)
+def Pickup():
+    m = rng.choice((81, 83, 86))
+    return mix((tone(hz(m), .5, (1, .12, .2)) * hit(.5, .003, .1), .6, 0), (tone(hz(m + 7), .6, (1, .1)) * hit(.6, .003, .14), .5, .055), (metal(v(3100), .3, .06, (1, 1.51)), .06, 0))
+@sound(-30, 2, .05)
+def UIClick(): return mix((tone(slide(.08, [(0, 520), (.08, 760)]), None, (1, .25)) * hit(.08, .001, .02), .6, 0), (band(noise(.03), 1800, 7000) * hit(.03, .001, .005), .5, 0))
 @sound(-24, 2)
 def DoubleJump():  # wings opening: a soft beat and a glint
     return mix((air(0.32, v(500), 1500, 700, .05, .2), 1, 0), (band(noise(.2), 90, 500) * hit(.2, .01, .05), .9, 0), (tone(slide(.35, [(0, 700), (.35, 1250)]), None, (1, .3)) * swell(.35, .03, .3), .16, .02))

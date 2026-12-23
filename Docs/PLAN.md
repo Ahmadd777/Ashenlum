@@ -56,7 +56,7 @@ Design: `Docs/REGIONS.md`. Order and details: `Docs/START_HERE.md` "Do now".
 - [ ] W4. Shattered Spires: scene, art, three enemies, boss ✓ (`Docs/regions/Spires.md`) → **waiting for Ahmad to play**
 - [ ] W5. Dim Archive: scene, art, enemies, boss ✓ (`Docs/regions/DimArchive.md`) → **waiting for Ahmad to play**
 - [ ] W6. Mirror Lake: scene, art, enemies, boss ✓ (`Docs/regions/MirrorLake.md`) → **waiting for Ahmad to play**
-- [ ] W7. Seal door ✓ (`SealGate.cs`, in the Hollow, before the King; opens after the five bosses). Left: the ascent of 3–4 rooms
+- [x] W7. Seal door ✓ (`SealGate.cs`, in the Hollow, before the King; opens after the five bosses). The Last Stair (`AscentBuilder.cs`, scene `Ascent`): one room for every region he crossed
 - [x] W9. Gentle Mode in Settings (hits hurt half as much); no stagger costs a late boss more than a sixth of its health; pictures compressed
 - [x] W8. Weapons stand in graves (`WeaponShrine.cs`: Hollow, Mire, Cinder Works); a smith in the Cinder Works sells strength
 

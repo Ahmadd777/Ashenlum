@@ -30,6 +30,7 @@ public class RegionCard : MonoBehaviour {
         "Spires"      => "The wind kept its promises",
         "DimArchive"  => "Read quietly. It is listening.",
         "MirrorLake"  => "Somebody down there is still you",
+        "Ascent"      => "Everything you crossed, once more",
         "Finish"      => "What is left of the sun",
         _             => "",
     };

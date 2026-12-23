@@ -11,12 +11,7 @@ public static class AudioBuilder {
 
     // Asked for every frame, or by a whole row of things at once.
     private static readonly Dictionary<string, float> gaps = new() {
-        { "WallSlide", 0.32f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "Interact", 0.15f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
-    };
-
-    // The recordings that were here first, set against everything new.
-    private static readonly Dictionary<SoundId, float> recorded = new() {
-        { SoundId.Footstep, 0.4f }, { SoundId.Jump, 0.75f }, { SoundId.Land, 0.5f }, { SoundId.UIClick, 0.9f },
+        { "Footstep", 0.3f }, { "Jump", 0.3f }, { "Land", 0.3f }, { "Pickup", 0.01f }, { "UIClick", 0f }, { "WallSlide", 0.32f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "Interact", 0.15f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
     };
 
     // What his own hands do: never drowned by the music.
@@ -52,11 +47,6 @@ public static class AudioBuilder {
             clips.arraySize = files.Length;
             for (int i = 0; i < files.Length; i++) clips.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(files[i]);
             made++;
-        }
-
-        for (int i = 0; i < entries.arraySize; i++) {
-            SerializedProperty e = entries.GetArrayElementAtIndex(i);
-            if (recorded.TryGetValue((SoundId)e.FindPropertyRelative("id").intValue, out float volume)) e.FindPropertyRelative("volume").floatValue = volume;
         }
 
         so.ApplyModifiedPropertiesWithoutUndo();
