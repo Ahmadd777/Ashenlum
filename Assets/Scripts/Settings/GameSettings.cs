@@ -14,6 +14,7 @@ public static class GameSettings {
     // Same key RunTimerUI used before this setting existed, so a player's F7 choice is kept.
     private const string RunTimerKey = "ShowRunTimer";
     private const string SpeedrunKey = "speedrun_mode";
+    private const string GentleKey = "gentle";
 
     // Three modes, so a bool will not do.
     public enum WindowMode { Fullscreen, Borderless, Windowed }
@@ -37,6 +38,7 @@ public static class GameSettings {
     // For players racing the clock: the timer is always on screen and any
     // conversation can be skipped whole with Cancel.
     public static bool SpeedrunMode { get; private set; }
+    public static bool GentleMode { get; private set; }
 
     public static bool RunTimerVisible => ShowRunTimer || SpeedrunMode;
 
@@ -62,6 +64,7 @@ public static class GameSettings {
         ScreenShake = PlayerPrefs.GetFloat(ShakeKey, 1f);
         ShowRunTimer = PlayerPrefs.GetInt(RunTimerKey, 0) == 1;
         SpeedrunMode = PlayerPrefs.GetInt(SpeedrunKey, 0) == 1;
+        GentleMode = PlayerPrefs.GetInt(GentleKey, 0) == 1;
 
         ApplyScreen();
         ApplyVSync();
@@ -116,6 +119,11 @@ public static class GameSettings {
         Write();
     }
 
+    public static void SetGentleMode(bool on) {
+        GentleMode = on;
+        Write();
+    }
+
     // -1 to +1 EV around neutral.
     public static float BrightnessExposure => (Brightness - 0.5f) * 2f;
 
@@ -163,6 +171,7 @@ public static class GameSettings {
         PlayerPrefs.SetFloat(ShakeKey, ScreenShake);
         PlayerPrefs.SetInt(RunTimerKey, ShowRunTimer ? 1 : 0);
         PlayerPrefs.SetInt(SpeedrunKey, SpeedrunMode ? 1 : 0);
+        PlayerPrefs.SetInt(GentleKey, GentleMode ? 1 : 0);
 
         PlayerPrefs.Save();
     }

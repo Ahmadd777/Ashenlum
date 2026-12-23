@@ -16,6 +16,8 @@ public abstract class RegionBoss : MonoBehaviour {
     [SerializeField] protected SpriteRenderer marker;
     [SerializeField] protected Light2D glow;
     [SerializeField] protected LumenDropper lumens;
+    // The share of its health one stagger may cost it.
+    [SerializeField, Range(0.05f, 1f)] private float staggerWorth = 0.17f;
 
     [Header("Arena")]
     [SerializeField] protected Transform leftEdge;
@@ -153,7 +155,10 @@ public abstract class RegionBoss : MonoBehaviour {
         if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.12f);
         Shake(0.4f, 2.6f);
         SoundManager.Play(SoundId.Break);
+        float left = health.Normalized;
         for (float t = 0f; t < seconds; t += Time.deltaTime) {
+            // One opening is worth so much and no more, or quick weapons skip a whole phase.
+            if (left - health.Normalized >= staggerWorth) break;
             // If it was in the air it comes down first.
             Vector3 p = transform.position;
             transform.position = new Vector3(Inside(p.x), Mathf.MoveTowards(p.y, Floor, 30f * Time.deltaTime), 0f);

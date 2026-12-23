@@ -133,6 +133,8 @@ public class PlayerHealth : MonoBehaviour {
         lastHitTime = Time.time;
         regenBuffer = 0f;
         if (Worn(TalismanType.EmberHeart) > 0f) dmg = Mathf.CeilToInt(dmg * emberHeartHurt);
+        // For whoever wants the world more than the fight. Everything else stays as it is.
+        if (GameSettings.GentleMode) dmg = Mathf.CeilToInt(dmg * 0.5f);
         hp -= dmg;
 
         GameRunProfile run = GameManager.Instance?.activeRun;

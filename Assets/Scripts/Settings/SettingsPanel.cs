@@ -29,6 +29,7 @@ public class SettingsPanel : MonoBehaviour {
     // Shake, so the scene and the UI prefab do not have to change. Assign to place them by hand.
     [SerializeField] private Toggle runTimerToggle;
     [SerializeField] private Toggle speedrunToggle;
+    [SerializeField] private Toggle gentleToggle;
 
     [Header("Value labels")]
     [SerializeField] private TMP_Text masterLabel;
@@ -73,8 +74,8 @@ public class SettingsPanel : MonoBehaviour {
         Bind();
     }
 
-    // Rows below Camera Shake, the same step apart as the rows above them.
-    private const float GameRowStep = 100f;
+    // Rows below Camera Shake, close enough together that the last one clears the Return button.
+    private const float GameRowStep = 60f;
     private const float ExtraLabelWidth = 220f;
 
     private void BuildGameToggles() {
@@ -85,6 +86,7 @@ public class SettingsPanel : MonoBehaviour {
 
         if (runTimerToggle == null) runTimerToggle = CloneToggle("Toggle - Run Timer", "Run Timer", shakeRow, 1);
         if (speedrunToggle == null) speedrunToggle = CloneToggle("Toggle - Speedrun", "Speedrun Mode", shakeRow, 2);
+        if (gentleToggle == null) gentleToggle = CloneToggle("Toggle - Gentle", "Gentle Mode", shakeRow, 3);
     }
 
     private Toggle CloneToggle(string objectName, string label, RectTransform shakeRow, int rowsBelow) {
@@ -143,6 +145,9 @@ public class SettingsPanel : MonoBehaviour {
 
         if (speedrunToggle != null)
             speedrunToggle.onValueChanged.AddListener(v => { if (!building) GameSettings.SetSpeedrunMode(v); });
+
+        if (gentleToggle != null)
+            gentleToggle.onValueChanged.AddListener(v => { if (!building) GameSettings.SetGentleMode(v); });
 
         if (resolutionDropdown != null)
             resolutionDropdown.onValueChanged.AddListener(i => {
@@ -249,6 +254,7 @@ public class SettingsPanel : MonoBehaviour {
         if (vsyncToggle != null) vsyncToggle.isOn = GameSettings.VSync;
         if (runTimerToggle != null) runTimerToggle.isOn = GameSettings.ShowRunTimer;
         if (speedrunToggle != null) speedrunToggle.isOn = GameSettings.SpeedrunMode;
+        if (gentleToggle != null) gentleToggle.isOn = GameSettings.GentleMode;
 
         if (windowDropdown != null) {
             windowDropdown.SetValueWithoutNotify((int)GameSettings.Window);
