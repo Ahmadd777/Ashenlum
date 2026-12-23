@@ -77,6 +77,8 @@ public class RunSave {
     public bool isDoubleJumpUnlocked;
     public bool isWallJumpUnlocked;
     public bool isDiveUnlocked;
+    public bool isGlideUnlocked;
+    public bool isLanternUnlocked;
 
     [Header("World")]
     public List<string> seenEvents      = new();

@@ -16,7 +16,7 @@ public static class TerrainDresser {
     [MenuItem("Ashenlum/World/Import ground art")]
     public static void Import() {
         shapes = ArtSheetImporter.Import(Folder + "Depth.png", "Tools/art/GroundDepth.json", 64f, 1.5f, false, true);
-        foreach (string n in new[] { "Rock", "Edges", "EdgesAsh" }) {
+        foreach (string n in new[] { "Rock", "Edges", "EdgesAsh", "EdgesFrost", "EdgesInk", "EdgesSilver" }) {
             var t = (TextureImporter)AssetImporter.GetAtPath(Folder + n + ".png");
             t.textureType = n == "Rock" ? TextureImporterType.Sprite : TextureImporterType.Default;
             if (n == "Rock") {

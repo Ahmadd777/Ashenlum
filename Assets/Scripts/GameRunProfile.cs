@@ -188,6 +188,8 @@ public class GameRunProfile {
     public bool isDoubleJumpUnlocked = false;
     public bool isWallJumpUnlocked = false;
     public bool isDiveUnlocked = false;
+    public bool isGlideUnlocked = false;
+    public bool isLanternUnlocked = false;
 
 
     public bool IsAbilityUnlocked(AbilityType ability) {
@@ -196,6 +198,8 @@ public class GameRunProfile {
             case AbilityType.DoubleJump: return isDoubleJumpUnlocked;
             case AbilityType.WallJump:   return isWallJumpUnlocked;
             case AbilityType.Dive:       return isDiveUnlocked;
+            case AbilityType.Glide:      return isGlideUnlocked;
+            case AbilityType.Lantern:    return isLanternUnlocked;
             default:                     return false;
         }
     }
@@ -206,6 +210,8 @@ public class GameRunProfile {
             case AbilityType.DoubleJump: isDoubleJumpUnlocked = value; break;
             case AbilityType.WallJump:   isWallJumpUnlocked   = value; break;
             case AbilityType.Dive:       isDiveUnlocked       = value; break;
+            case AbilityType.Glide:      isGlideUnlocked      = value; break;
+            case AbilityType.Lantern:    isLanternUnlocked    = value; break;
         }
     }
 
@@ -233,6 +239,8 @@ public class GameRunProfile {
             isDoubleJumpUnlocked = isDoubleJumpUnlocked,
             isWallJumpUnlocked   = isWallJumpUnlocked,
             isDiveUnlocked       = isDiveUnlocked,
+            isGlideUnlocked      = isGlideUnlocked,
+            isLanternUnlocked    = isLanternUnlocked,
             droppedLumens        = droppedLumens,
             dropScene            = dropScene,
             dropPosition         = dropPosition,
@@ -294,6 +302,8 @@ public class GameRunProfile {
         isDoubleJumpUnlocked = save.isDoubleJumpUnlocked;
         isWallJumpUnlocked   = save.isWallJumpUnlocked;
         isDiveUnlocked       = save.isDiveUnlocked;
+        isGlideUnlocked      = save.isGlideUnlocked;
+        isLanternUnlocked    = save.isLanternUnlocked;
         droppedLumens        = save.droppedLumens;
         dropScene            = save.dropScene;
         dropPosition         = save.dropPosition;

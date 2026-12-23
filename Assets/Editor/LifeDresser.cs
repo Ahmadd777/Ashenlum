@@ -34,7 +34,10 @@ public static class LifeDresser {
             ruins = new[] { "far_bird", "far_arch", "far_tower" }, tall = new[] { "statue", "pillar", "statue", "statue_broken" }, low = new[] { "candles", "graves", "candles", "skull" } },
         // Drawn dense already: only what answers the player is added.
         ["Mire"] = new Look { set = "moss", glow = new Color(0.86f, 1f, 0.5f), area = Rect.MinMaxRect(-40, -60, 380, 70), sparse = true, low = new[] { "skull", "candles", "bones" } },
-        ["CinderWorks"] = new Look { set = "sky", glow = new Color(1f, 0.76f, 0.42f), area = Rect.MinMaxRect(-40, -42, 305, 70), sparse = true, low = new[] { "candles", "rubble", "bones" } },
+        ["CinderWorks"] = new Look { set = "sky", glow = new Color(1f, 0.76f, 0.42f), area = Rect.MinMaxRect(-40, -42, 312, 90), sparse = true, low = new[] { "candles", "rubble", "bones" } },
+        ["Spires"] = new Look { set = "sky", glow = new Color(0.75f, 0.95f, 1f), area = Rect.MinMaxRect(-34, -12, 356, 92), sparse = true, low = new[] { "rubble", "bones", "graves" } },
+        ["DimArchive"] = new Look { set = "ash", glow = new Color(0.8f, 0.78f, 1f), area = Rect.MinMaxRect(-34, -60, 330, 92), sparse = true, low = new[] { "candles", "skull", "rubble" } },
+        ["MirrorLake"] = new Look { set = "ash", glow = new Color(0.85f, 1f, 1f), area = Rect.MinMaxRect(-34, -60, 330, 92), sparse = true, low = new[] { "bones", "graves", "skull" } },
     };
 
     private struct Run { public float a, b, y, room; public bool thin; }
@@ -124,7 +127,7 @@ public static class LifeDresser {
     private static List<Bounds> Arenas() {
         var list = new List<Bounds>();
         void Add(Component c) { if (c != null) list.Add(new Bounds(c.transform.position, new Vector3(52f, 30f, 100f))); }
-        foreach (string boss in new[] { "King", "MireMother", "ForgeWarden", "SecretaryBird" })
+        foreach (string boss in new[] { "King", "MireMother", "ForgeWarden", "SecretaryBird", "HarpyMatriarch", "HollowLibrarian", "MirrorKnight" })
             foreach (MonoBehaviour m in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (m.GetType().Name == boss + "Health" || m.GetType().Name == boss) Add(m);
         return list;

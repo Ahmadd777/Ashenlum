@@ -567,13 +567,17 @@ public class CheatMenu : MonoBehaviour
         bool doubleJump = GUILayout.Toggle(run.isDoubleJumpUnlocked, "Double jump");
         bool wallJump = GUILayout.Toggle(run.isWallJumpUnlocked, "Wall jump");
         bool dive = GUILayout.Toggle(run.isDiveUnlocked, "Light Dive (down + dash in the air)");
+        bool glide = GUILayout.Toggle(run.isGlideUnlocked, "Glide (hold jump while falling)");
+        bool lantern = GUILayout.Toggle(run.isLanternUnlocked, "Lantern (always on)");
 
-        if (dash != run.isDashUnlocked || doubleJump != run.isDoubleJumpUnlocked || wallJump != run.isWallJumpUnlocked || dive != run.isDiveUnlocked)
+        if (dash != run.isDashUnlocked || doubleJump != run.isDoubleJumpUnlocked || wallJump != run.isWallJumpUnlocked || dive != run.isDiveUnlocked || glide != run.isGlideUnlocked || lantern != run.isLanternUnlocked)
         {
             run.isDashUnlocked = dash;
             run.isDoubleJumpUnlocked = doubleJump;
             run.isWallJumpUnlocked = wallJump;
             run.isDiveUnlocked = dive;
+            run.isGlideUnlocked = glide;
+            run.isLanternUnlocked = lantern;
             GM.MarkDirty();
         }
 

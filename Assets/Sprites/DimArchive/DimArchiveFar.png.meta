@@ -1,0 +1,243 @@
+fileFormatVersion: 2
+guid: ec3a9477c3b651542921a5e9da7ed906
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4358609749153636946
+    second: DimArchiveFar_0
+  - first:
+      213: -97661524345990836
+    second: DimArchiveFar_1
+  - first:
+      213: -6944361638251422872
+    second: DimArchiveFar_2
+  - first:
+      213: -3703228747426908232
+    second: DimArchiveFar_3
+  - first:
+      213: 4289452589881035599
+    second: DimArchiveFar_4
+  - first:
+      213: 6849748978865068536
+    second: DimArchiveFar_5
+  - first:
+      213: -5098843036584617243
+    second: DimArchiveFar_6
+  - first:
+      213: 3622615231628567087
+    second: DimArchiveFar_7
+  - first:
+      213: 1485716620757058906
+    second: DimArchiveFar_8
+  - first:
+      213: 7993694577301853913
+    second: DimArchiveFar_9
+  - first:
+      213: -1202409244114420458
+    second: DimArchiveFar_10
+  - first:
+      213: -4522293916878448743
+    second: DimArchiveFar_11
+  - first:
+      213: 2139653269185486305
+    second: DimArchiveFar_12
+  - first:
+      213: 212140800819774140
+    second: DimArchiveFar_13
+  - first:
+      213: 7000343417532397655
+    second: DimArchiveFar_14
+  - first:
+      213: -816474903856360583
+    second: DimArchiveFar_15
+  - first:
+      213: 90664501326885727
+    second: DimArchiveFar_16
+  - first:
+      213: 7641487485158376148
+    second: DimArchiveFar_17
+  - first:
+      213: -6300159784133141339
+    second: DimArchiveFar_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: 0.35
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: halls_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1260
+        width: 1200
+        height: 620
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ceda0193d94cb64eaaac313156b8b46
+      internalID: 1177270757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: halls_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 632
+        width: 1200
+        height: 620
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e5b4f22cdeaeb45937e9cf723f2170
+      internalID: 1640947630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: halls_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 1200
+        height: 620
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbae1381736e35e418270301f803f5af
+      internalID: 1984718313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cc41dde50a37a924d9d36b27ac4916d7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      halls_1: 1177270757
+      halls_2: 1640947630
+      halls_3: 1984718313
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

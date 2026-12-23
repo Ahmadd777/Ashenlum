@@ -26,5 +26,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CinderWorks.unity
     guid: c991b3a39c7ce684090d21c7670e5fda
+  - enabled: 1
+    path: Assets/Scenes/Spires.unity
+    guid: 3655dca9223e8204a862c85e31655fdd
+  - enabled: 1
+    path: Assets/Scenes/DimArchive.unity
+    guid: c759e1db126aed94dbd1275b19ee8c92
+  - enabled: 1
+    path: Assets/Scenes/MirrorLake.unity
+    guid: 0c64297df3bbaa04586682204eae091c
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -9,6 +9,7 @@ public class PlayerInput : MonoBehaviour {
 
     public bool JumpPressed { get; private set; }
     public bool JumpReleased { get; private set; }
+    public bool JumpHeld { get; private set; }
 
     public bool DashPressed { get; private set; }
 
@@ -37,6 +38,7 @@ public class PlayerInput : MonoBehaviour {
         Movement = s.move;
         JumpPressed = s.jump && !lastScripted.jump;
         JumpReleased = !s.jump && lastScripted.jump;
+        JumpHeld = s.jump;
         DashPressed = s.dash && !lastScripted.dash;
         AttackPressed = s.attack && !lastScripted.attack;
         LookUpHeld = s.move.y > 0f;
@@ -62,6 +64,7 @@ public class PlayerInput : MonoBehaviour {
 
             JumpPressed = false;
             JumpReleased = false;
+            JumpHeld = false;
 
             DashPressed = false;
 
@@ -94,6 +97,7 @@ public class PlayerInput : MonoBehaviour {
 
         JumpPressed  = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(GameInput.PadA);
         JumpReleased = Input.GetKeyUp(KeyCode.Space)   || Input.GetKeyUp(GameInput.PadA);
+        JumpHeld     = Input.GetKey(KeyCode.Space)     || Input.GetKey(GameInput.PadA);
 
         DashPressed = Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(GameInput.PadB);
 

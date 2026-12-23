@@ -24,6 +24,9 @@ public class MusicDirector : MonoBehaviour {
         { "Right", new Place("Verdant", "AirVerdant") },
         { "Mire", new Place("Mire", "AirMire") },
         { "CinderWorks", new Place("Cinder", "AirCinder") },
+        { "Spires", new Place("Spires", "AirSpires") },
+        { "DimArchive", new Place("Archive", "AirArchive") },
+        { "MirrorLake", new Place("Lake", "AirLake") },
         { "Shop", new Place("Shop", "AirShop", false) },
         { "Finish", new Place("Throne", "AirThrone") },
     };
@@ -31,6 +34,7 @@ public class MusicDirector : MonoBehaviour {
     // Seconds from one round to the next: bars x 240 / beats a minute, as in the score.
     private static readonly Dictionary<string, float> loops = new() {
         { "BossBird", 32f * 240f / 144f }, { "BossMother", 64f }, { "BossWarden", 32f * 240f / 108f }, { "BossKing", 32f * 240f / 132f },
+        { "BossMatriarch", 32f * 240f / 144f }, { "BossLibrarian", 64f }, { "BossMirror", 32f * 240f / 132f },
     };
 
     private static MusicDirector instance;

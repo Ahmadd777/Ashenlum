@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Lumen Spear
   description: 'Long and slow. Strike after a dash: double.'
   icon: {fileID: -842527218, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
-  price: 500
+  price: 0
   held: {fileID: -1309781017, guid: b1e2a90e7ec6a3545b6a4dcce5e857cd, type: 3}
   idleAngle: 74
   runAngle: 24

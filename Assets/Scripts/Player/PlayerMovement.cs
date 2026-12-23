@@ -63,6 +63,7 @@ public class PlayerMovement : MonoBehaviour {
     private Vector2 lastDashDir;
     private EmberForm ember;
     private LightDive dive;
+    private Glide glide;
     private PlayerCombat combat;
     // Speed that grows with abilities owned and moves chained (see MovementFlow).
     private MovementFlow flow;
@@ -131,6 +132,8 @@ public class PlayerMovement : MonoBehaviour {
         if (!TryGetComponent(out flow)) flow = gameObject.AddComponent<MovementFlow>();
         if (!TryGetComponent(out dive)) dive = gameObject.AddComponent<LightDive>();
         if (!TryGetComponent(out RailRider _)) gameObject.AddComponent<RailRider>();
+        if (!TryGetComponent(out glide)) glide = gameObject.AddComponent<Glide>();
+        if (!TryGetComponent(out PlayerLantern _)) gameObject.AddComponent<PlayerLantern>();
     }
     private void Start() {
         SetGravityScale(physicsData.gravityScale);
@@ -371,6 +374,10 @@ public class PlayerMovement : MonoBehaviour {
         }
         else if (state.CurrentState == PlayerStateType.Dash) {
             SetGravityScale(0);
+        }
+        else if (glide.Holds(input.JumpHeld)) {
+            SetGravityScale(physicsData.gravityScale * 0.5f);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -glide.FallSpeed));
         }
         else if (rb.linearVelocity.y < 0 && moveInput.y < 0) {
             //Much higher gravity if holding down

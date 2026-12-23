@@ -30,6 +30,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: adaddc7b8ff23a84aa9842ca87920464, type: 2}
   - {fileID: 11400000, guid: 6a5c1d5874769d5469743245f1428f84, type: 2}
   - {fileID: 11400000, guid: 7c02a7fb8dedfbe4c98c0376a3906953, type: 2}
+  - {fileID: 11400000, guid: c1043542a99efed4abdf1522ee603aad, type: 2}
+  - {fileID: 11400000, guid: a253b85b8af11634e8c4aecf441ec947, type: 2}
+  - {fileID: 11400000, guid: 605d7eaaa858537429955937ea92c2b5, type: 2}
+  - {fileID: 11400000, guid: b7a977c8ff34d18489ecc8c9ba11fe5f, type: 2}
   abilities:
   - {fileID: 11400000, guid: a68cf47db9bbb9848b134f41bf74b828, type: 2}
   coreAbilities:
@@ -37,3 +41,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 99ee9059621c15c4a821aa7bf809bba0, type: 2}
   - {fileID: 11400000, guid: d9d328318c22a4f4baa6dbafb026f863, type: 2}
   - {fileID: 11400000, guid: a17bb116caac82142bdda682e7932ff9, type: 2}
+  - {fileID: 11400000, guid: 4c21e34e6df00c742b2e6ae9e61b9119, type: 2}
+  - {fileID: 11400000, guid: 4fef4d911099f3c4bae9eb57041bee35, type: 2}

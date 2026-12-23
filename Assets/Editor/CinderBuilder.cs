@@ -90,7 +90,7 @@ public static class CinderBuilder {
         tile = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Sprites/Tilemap/Square.asset");
         map.transform.position = Vector3.zero;
         map.ClearAllTiles();
-        Fill(-50, -50, 315, 78);
+        Fill(-50, -50, 318, 98);
 
         // 1 The Cold Gate, 2 the Slag Walk with the way up from the tunnels in its floor, 3 the First Vent.
         Carve(-24, 0, -3, 14); Carve(-2, 0, 30, 7); Carve(6, 8, 20, 9);
@@ -105,6 +105,8 @@ public static class CinderBuilder {
         // 5 The Grub Tunnels and the igniter at their end.
         Carve(40, -14, 89, -7); Carve(60, -6, 72, -4);
         Carve(18, -20, 39, -5); Carve(33, -4, 37, -1);
+        // Behind the igniter, the grave of the one who wore the Cinder Fists.
+        Carve(-8, -20, 17, -10);
 
         // 6 The Bat Flue, the shaft at its end, and the hot flue home.
         Carve(151, -14, 160, -5); Carve(161, -14, 190, 7); Carve(166, -18, 189, -15);
@@ -117,6 +119,8 @@ public static class CinderBuilder {
         // The Warden's Forge, and behind it a shaft only his gift can climb.
         Carve(217, 30, 223, 34); Carve(224, 30, 265, 45); Carve(236, 46, 254, 48);
         Carve(266, 30, 272, 34); Carve(273, 30, 277, 58); Carve(278, 53, 296, 67);
+        // The same shaft goes on, up into the open air and the Spires.
+        Carve(273, 59, 277, 85); Carve(278, 71, 304, 86);
 
         // 9 The Ember Vault, 10 the Slag Vault under the cracked floor.
         Carve(58, 30, 89, 35);
@@ -216,7 +220,9 @@ public static class CinderBuilder {
         TerrainDresser.Cave(air, new Rect(151, 26, 45, 18), new Color(0.38f, 0.23f, 0.25f), 9, 2, true);
         TerrainDresser.Cave(air, new Rect(196, 30, 21, 8), new Color(0.43f, 0.31f, 0.35f), 10, 1, false);
         TerrainDresser.Cave(air, new Rect(217, 30, 49, 19), new Color(0.44f, 0.24f, 0.2f), 13, 3, false);
-        TerrainDresser.Cave(air, new Rect(266, 30, 12, 29), new Color(0.36f, 0.3f, 0.36f), 14, 1, false);
+        TerrainDresser.Cave(air, new Rect(266, 30, 12, 57), new Color(0.36f, 0.3f, 0.36f), 14, 1, false);
+        TerrainDresser.Cave(air, new Rect(278, 71, 27, 16), new Color(0.36f, 0.42f, 0.5f), 16, 1, false);
+        TerrainDresser.Cave(air, new Rect(-8, -20, 26, 11), new Color(0.5f, 0.27f, 0.23f), 17, 1, false);
         TerrainDresser.Cave(air, new Rect(278, 53, 19, 15), new Color(0.33f, 0.31f, 0.4f), 15, 1, false);
         TerrainDresser.Cave(air, new Rect(58, 30, 32, 6), new Color(0.65f, 0.33f, 0.20f), 11, 0, false);
         TerrainDresser.Cave(air, new Rect(106, -26, 14, 13), new Color(0.59f, 0.27f, 0.25f), 12, 0, false);
@@ -242,7 +248,7 @@ public static class CinderBuilder {
             MireAssets.Set(sr.gameObject.AddComponent<FurnaceGear>(), "igniters", g.x < 92f ? g.y < 0f ? West : First : West + " " + East, "speed", g.w);
         }
 
-        foreach (Vector2 l in new[] { new Vector2(4, 0), new Vector2(24, 0), new Vector2(49.5f, 0), new Vector2(91.5f, 18), new Vector2(100.5f, 18), new Vector2(87, -14), new Vector2(60, -14), new Vector2(104, -14), new Vector2(156, -14), new Vector2(191.5f, -14), new Vector2(146, 30), new Vector2(161, 30), new Vector2(187, 30), new Vector2(199, 30), new Vector2(210, 30), new Vector2(155, 12), new Vector2(221, 30), new Vector2(270, 30), new Vector2(280, 53), new Vector2(290, 53) }) Lamp(l.x, l.y);
+        foreach (Vector2 l in new[] { new Vector2(4, 0), new Vector2(24, 0), new Vector2(49.5f, 0), new Vector2(91.5f, 18), new Vector2(100.5f, 18), new Vector2(87, -14), new Vector2(60, -14), new Vector2(104, -14), new Vector2(156, -14), new Vector2(191.5f, -14), new Vector2(146, 30), new Vector2(161, 30), new Vector2(187, 30), new Vector2(199, 30), new Vector2(210, 30), new Vector2(155, 12), new Vector2(221, 30), new Vector2(270, 30), new Vector2(280, 53), new Vector2(290, 53), new Vector2(282, 71), new Vector2(-5.5f, -20), new Vector2(13, -20) }) Lamp(l.x, l.y);
         foreach (Vector3 h in new[] { new Vector3(12, 10, 2.5f), new Vector3(36, 13, 4), new Vector3(68, 13, 3), new Vector3(46, -6, 1.5f), new Vector3(80, -6, 1.5f), new Vector3(112, 46, 9), new Vector3(126, 46, 14), new Vector3(168, 8, 5), new Vector3(181, 8, 3), new Vector3(166, 44, 6), new Vector3(182, 44, 8), new Vector3(202, 38, 2) }) Hook(h.x, h.y, h.z);
         foreach (Vector3 h in new[] { new Vector3(14, 0, 0), new Vector3(38.5f, 0, 1), new Vector3(75.5f, 0, 0), new Vector3(69, -14, 1), new Vector3(43, -14, 0), new Vector3(27, -20, 1), new Vector3(134, -14, 1), new Vector3(144, -14, 0), new Vector3(158, -14, 0), new Vector3(157, 30, 1), new Vector3(191, 30, 0), new Vector3(117, -26, 1), new Vector3(60, 30, 0) })
             Prop(h.z > 0f ? "heap_b" : "heap_a", h.x, h.y - 0.05f, -2, 0.9f);
@@ -356,6 +362,7 @@ public static class CinderBuilder {
         Cracked("cinder_floor_vault", 112, 116, -14);
         Money("cinder_money_7", 282f, 53f);
         Door("DoorToAshfall", new Vector2(286f, 54.25f), "Cinder_2", "Start", "Start_2", new Vector2(9f, 1.5f), new Vector2(2f, 7f));
+        Door("DoorToSpires", new Vector2(293f, 72.25f), "Cinder_3", "Spires", "Spires_1", new Vector2(10f, 1.5f), new Vector2(2f, 7f));
         Boss();
     }
 
@@ -536,7 +543,7 @@ public static class CinderBuilder {
         var list = new (string name, Rect area)[] {
             ("Cold Gate", new Rect(-24, 0, 55, 15.5f)), ("Slag Walk", new Rect(31, -4, 40, 20)), ("First Vent", new Rect(71, 0, 19, 27)), ("The Boiler", new Rect(90, -14, 61, 60)),
             ("Igniter Room", new Rect(18, -20, 22, 15.4f)), ("Grub Tunnels", new Rect(40, -14, 50, 9.4f)), ("Bat Flue", new Rect(151, -18, 50, 26)), ("Hot Flue", new Rect(151, 8.6f, 50, 12.4f)),
-            ("Bellows Bridge", new Rect(151, 26, 45, 18)), ("Last Rest", new Rect(196, 30, 21, 8)), ("The Forge", new Rect(217, 30, 49, 19)), ("The Climb", new Rect(266, 30, 12, 29)), ("Ashfall Lift", new Rect(278, 53, 19, 15.5f)), ("Ember Vault", new Rect(58, 30, 32, 6)), ("Slag Vault", new Rect(106, -26, 14, 11.4f)) };
+            ("Bellows Bridge", new Rect(151, 26, 45, 18)), ("Last Rest", new Rect(196, 30, 21, 8)), ("The Forge", new Rect(217, 30, 49, 19)), ("The Climb", new Rect(266, 30, 12, 57)), ("Spire Foot", new Rect(278, 71, 27, 15.5f)), ("Grave of the Fists", new Rect(-8, -20, 26, 11)), ("Ashfall Lift", new Rect(278, 53, 19, 15.5f)), ("Ember Vault", new Rect(58, 30, 32, 6)), ("Slag Vault", new Rect(106, -26, 14, 11.4f)) };
         for (int i = 0; i < list.Length; i++) {
             Transform t = i == 0 ? first : Object.Instantiate(first.gameObject, rooms).transform;
             t.name = list[i].name;
@@ -548,7 +555,7 @@ public static class CinderBuilder {
             b.size = new Vector2(r.width - 1.1f, r.height);
             MireAssets.Set(t.GetComponent<CameraRoomBounds>(), "trackedYOffset", 3f, "lockX", false, "lockY", false);
         }
-        GameObject.Find("Camera/Camera Bounds").GetComponent<PolygonCollider2D>().SetPath(0, new[] { new Vector2(-40, -42), new Vector2(305, -42), new Vector2(305, 70), new Vector2(-40, 70) });
+        GameObject.Find("Camera/Camera Bounds").GetComponent<PolygonCollider2D>().SetPath(0, new[] { new Vector2(-40, -42), new Vector2(305, -42), new Vector2(312, 90), new Vector2(-40, 90) });
         foreach (string n in new[] { "VCam_Gameplay", "Camera" }) {
             Transform c = GameObject.Find("Camera/" + n).transform;
             c.position = new Vector3(-3f, 4f, c.position.z);

@@ -34,3 +34,21 @@ MonoBehaviour:
   - id: cinder_door_checkpoint
     displayName: Warden's Door
     scene: CinderWorks
+  - id: spires_checkpoint
+    displayName: Shattered Spires
+    scene: Spires
+  - id: spires_high_checkpoint
+    displayName: Under the Nest
+    scene: Spires
+  - id: archive_checkpoint
+    displayName: Dim Archive
+    scene: DimArchive
+  - id: archive_desk_checkpoint
+    displayName: Before the Last Desk
+    scene: DimArchive
+  - id: lake_checkpoint
+    displayName: Mirror Lake
+    scene: MirrorLake
+  - id: lake_mirror_checkpoint
+    displayName: Before the Mirror
+    scene: MirrorLake

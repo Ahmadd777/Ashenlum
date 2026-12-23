@@ -479,6 +479,65 @@ public static class Playtest {
         };
     }
 
+    // Any boss of the later regions, whichever is in the scene. "stand" takes everything, "fight"
+    // closes in, strikes and jumps what runs along the floor. Pictures: Temp/shots/b_<Move>.png.
+    public static void Boss(string mode, float seconds, float share = 1f) {
+        System.IO.Directory.CreateDirectory("Temp/shots");
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        var hp = body.GetComponent<PlayerHealth>();
+        var user = body.GetComponentInChildren<PlayerActiveAbility>();
+        var move = body.GetComponent<PlayerMovement>();
+        var boss = Object.FindFirstObjectByType<RegionBoss>();
+        while (boss.Health.Normalized > share) boss.Health.TakeBurn(5, body.position);
+        Bounds door = Object.FindFirstObjectByType<RegionEncounter>().GetComponent<Collider2D>().bounds;
+        float left = door.min.x + 1f, right = left + 34f;
+        hp.Heal(100);
+        body.position = new Vector2(door.center.x, door.min.y + 1.3f);
+        body.linearVelocity = Vector2.zero;
+        var cost = new Dictionary<string, int>();
+        var seen = new Dictionary<string, int>();
+        string doing = "";
+        int last = hp.CurrentHP, lost = 0, blows = 0, his = boss.Health.CurrentHP, near = 0, ticks = 0;
+        float began = Time.time, since = 0f, jumpUntil = 0f, swing = 0f;
+        bool done = false, pictured = true;
+        PlayerInput.Autoplay = () => {
+            var s = new PlayerInput.Scripted();
+            if (done) { if (hp != null && hp.CurrentHP < 60) hp.Heal(100); return s; }
+            string now = boss != null ? boss.Doing : "Dead";
+            if (now != doing) {
+                doing = now; since = Time.time; pictured = now == "";
+                if (now != "") seen[now] = seen.TryGetValue(now, out int c) ? c + 1 : 1;
+            }
+            if (!pictured && Time.time > since + 0.9f) { pictured = true; ScreenCapture.CaptureScreenshot($"Temp/shots/b_{doing}.png"); }
+            if (boss != null && boss.Health.CurrentHP < his) { blows++; his = boss.Health.CurrentHP; }
+            if (boss != null) { ticks++; if (Mathf.Abs(boss.transform.position.x - body.position.x) < 4.6f && boss.transform.position.y - body.position.y < 2f) near++; }
+            if (hp.CurrentHP < last) { lost += last - hp.CurrentHP; string k = doing == "" ? "between" : doing; cost[k] = (cost.TryGetValue(k, out int c) ? c : 0) + last - hp.CurrentHP; }
+            if (hp.CurrentHP < 40) hp.Heal(60);
+            last = hp.CurrentHP;
+            if (boss == null || boss.Health.IsDead || Time.time > began + seconds) {
+                done = true;
+                string log = "";
+                foreach (var k in seen) log += $"{k.Key} x{k.Value} cost {(cost.TryGetValue(k.Key, out int c) ? c : 0)} | ";
+                Debug.Log($"[WALK] boss {mode}: {Time.time - began:0.0}s, it has {(boss != null ? boss.Health.CurrentHP : 0)}, player lost {lost}, blows {blows}, in reach {100 * near / Mathf.Max(1, ticks)}%, between {(cost.TryGetValue("between", out int b) ? b : 0)}, x {body.position.x:0.0} | {log}");
+                return s;
+            }
+            if (mode == "stand") return s;
+            float x = body.position.x, gap = boss.transform.position.x - x, dir = Mathf.Sign(gap), far = Mathf.Abs(gap);
+            float want = far > 3f ? dir : 0f;
+            if (x < left) want = 1f;
+            if (x > right) want = -1f;
+            foreach (WardenShock w in Object.FindObjectsByType<WardenShock>(FindObjectsSortMode.None))
+                if (Mathf.Abs(w.transform.position.x - x) < 4.5f && move.LastOnGroundTime > 0.05f) jumpUntil = Time.time + 0.4f;
+            foreach (Upthrust u in Object.FindObjectsByType<Upthrust>(FindObjectsSortMode.None))
+                if (Mathf.Abs(u.transform.position.x - x) < 1.8f) want = Mathf.Sign(x - u.transform.position.x + 0.01f);
+            if (far < 5f && want == 0f && user.AimDirection.x * dir < 0f) want = dir;
+            s.move = new Vector2(want, 0f);
+            s.jump = Time.time < jumpUntil;
+            if (far < 4.6f && Time.time > swing) { s.attack = true; swing = Time.time + 0.32f; }
+            return s;
+        };
+    }
+
     public static void Forget(params string[] events) {
         foreach (string e in events) {
             GameManager.Instance.activeRun.seenEvents.Remove(e);

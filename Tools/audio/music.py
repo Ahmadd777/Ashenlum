@@ -192,6 +192,38 @@ def Cinder():  # a factory that forgot to stop
     s.tune(CALL + ANSWER, brass, 8, .5, 0, wet=.4); s.tune(CALL + ANSWER, strings, 16, .5, 1); s.tune(CALL + ANSWER, brass, 16, .35, 0, wet=.4); s.chords(choir, C8, .3, octave=1, steps=(0, 4))
     return s, 2.2
 
+@track(-26)
+def Spires():  # high up, thin air: the tune is thrown from one tower to the next
+    s = Score(52, DORIAN, 72, 24)
+    s.figure(glass, range(24), .3, (0, None, 7, None, 11, None, 9, 14), octave=2, wet=.7, pan=.5)
+    s.chords(pad, range(24), .3, octave=1, steps=(0, 4)); s.chords(choir, [*B8, *C8], .25, octave=1, steps=(0, 4))
+    s.figure(harp, [*B8, *C8], .4, (0, 4, 9, 11, 14, 11, 9, 4), octave=1, length=1.4)
+    s.tune(CALL, flute, 0, .6, 2, -.5, .8); s.tune(ANSWER, ocarina, 4, .55, 2, .5, .8)
+    s.tune(CALL + ANSWER, flute, 8, .55, 2, -.3, .7); s.tune(CALL + ANSWER, strings, 16, .5, 2); s.tune(CALL + ANSWER, flute, 16, .35, 3, .4, .8)
+    s.beatline(taiko, range(0, 24, 2), .4, (0, (2.5, .5))); s.beatline(frame, C8, .4, (0, 1, 1.5, (3, .6)))
+    return s, 4.0
+
+@track(-28)
+def Archive():  # a clock, a page, something breathing between the shelves
+    s = Score(43, PHRYGIAN, 72, 24)
+    for b in range(0, 24, 4): s.put((drone, 31, 16), b, 0, .6, 0, .4)
+    s.beatline(stick, range(24), .35, (0, (1, .5), 2, (3, .5)), .6, .5)
+    s.figure(piano, range(24), .3, (0, None, None, 5, None, 4, None, None), WAIT * 3, 1, wet=.6)
+    s.chords(oohs, [*B8, *C8], .4, WAIT * 3, 0, (0, 4)); s.tune(CALL, glass, 4, .4, 3, .4, .9)
+    s.tune(CALL + ANSWER, cello, 8, .6, 1, -.2, .5); s.tune(CALL + ANSWER, piano, 16, .5, 2, .2, .7); s.tune(CALL + ANSWER, choir, 16, .25, 1, 0, .8)
+    for b in (3, 7, 11, 15, 19, 23): s.put((bell, s.note(0, 0), 4), b, 2, .3, -.4, .9)
+    return s, 4.0
+
+@track(-27)
+def Lake():  # the tune and its own reflection, one bar behind
+    s = Score(49, LYDIAN, 72, 24)
+    s.chords(pad, range(24), .35, octave=0, steps=(0, 4)); s.chords(oohs, [*C8], .3, octave=1, steps=(0, 4, 9))
+    s.figure(harp, range(24), .35, (0, 4, 8, 11, None, 11, 8, 4), octave=1, length=1.6, wet=.6)
+    s.tune(CALL + ANSWER, piano, 0, .55, 2, -.4, .5); s.tune(CALL + ANSWER, glass, 1, .4, 3, .6, .9)
+    s.tune(CALL + ANSWER, strings, 8, .45, 1, -.3); s.tune(CALL + ANSWER, glass, 9, .4, 3, .6, .9)
+    s.tune(CALL + ANSWER, choir, 16, .45, 2, -.2, .7); s.tune(CALL, bell, 17, .25, 3, .6, .9); s.tune(CALL + ANSWER, cello, 16, .4, 1)
+    return s, 4.2
+
 @track(-28)
 def Shop():  # somebody lit a fire and put a kettle on it
     s = Score(53, MAJOR, 72, 24)
@@ -247,6 +279,20 @@ def BossKing():
     s.chords(organ, range(32), .25, SONG, 0, (0, 4, 9)); s.figure(bell, [*C8, *D8], .25, (0, None, None, None, 4, None, None, None), SONG, 2, wet=.8); return s, 3.4
 
 
+@track(-23)
+def BossMatriarch():
+    s = Score(50, DORIAN, 144, 32); war(s, (0, 7, 11, 7, 0, 9, 7, 4), flute, strings, brass, (0, (.5, .5), 1.5, 2, 3, (3.5, .6)))
+    s.figure(glass, [*C8, *D8], .3, (0, 7, 4, 11, 7, 14, 11, 7), SONG, 2, wet=.6, pan=.5); return s, 2.8
+@track(-23)
+def BossLibrarian():
+    s = Score(43, PHRYGIAN, 120, 32); war(s, (0, None, 1, 0, 5, None, 4, 1), cello, organ, oohs, (0, 1.5, (2, .6), 3), None, oohs)
+    s.beatline(stick, range(32), .5, (0, 1, 2, 3), .6, .4); s.figure(piano, [*B8, *D8], .4, (0, 1, 0, 4, 0, 5, 4, 1), SONG, 2, wet=.4); return s, 3.2
+@track(-23)
+def BossMirror():  # his own tune, played back at him a beat late
+    s = Score(50, HARMONIC, 132, 32); war(s, (0, 4, 0, 7, 0, 4, 7, 9), piano, strings, choir, (0, (.75, .6), 1.5, 2.5, 3))
+    s.tune(CALL + ANSWER, glass, 9, .5, 3, .6, .7); s.tune(CALL + ANSWER, glass, 25, .5, 3, .6, .7); return s, 3.0
+
+
 # ── the air of each place: no notes, only what is out there ──
 def bed(sec, *layers):
     y = np.zeros((n(sec + TAIL), 2))
@@ -290,6 +336,20 @@ def AirShop(): return air_loop(bed(28, (wind(28, 120, 300, .8, 15), .6, 0, 0), *
 def AirThrone():
     s = 28 + TAIL; hum = sum(tone(hz(m) * (1 + .002 * np.sin(2 * np.pi * .1 * t(s) + m)), None, (1, .2)) for m in (58, 65, 70, 77)) * .12
     return air_loop(bed(28, (wind(28, 250, 700, .5, 17), .5, 0, -.4), (hum, .5, 0, 0), (wind(28, 900, 2600, .3, 18), .2, 0, .5)), .5, 3.4), None
+
+@track(-35)
+def AirSpires():
+    flap = lambda r: mix(*[(band(r.standard_normal(n(.07)), 200, 1800, 1) * swell(.07, .01, .04), .6, i * r.uniform(.07, .12)) for i in range(r.integers(4, 9))])
+    return air_loop(bed(28, (wind(28, 200, 900, .5, 21), 1, 0, -.5), (wind(28, 700, 2200, .3, 22), .55, 0, .6), (wind(28, 60, 140, .9, 23), 1, 0, 0), *scatter(flap, 5, 27, .2, 24)), .4, 3.0), None
+@track(-38)
+def AirArchive():
+    page = lambda r: band(r.standard_normal(n(.35)), 1800, 6500, 1) * swell(.35, .12, .2)
+    creak = lambda r: rough(saw(np.linspace(r.uniform(90, 150), r.uniform(70, 120), n(.8)), .8, 6, 1), 23, .9) * swell(.8, .2, .4)
+    return air_loop(bed(28, (wind(28, 50, 130, .8, 25), 1, 0, 0), (wind(28, 1500, 2500, .4, 26), .06, 0, .5), *scatter(page, 7, 27, .14, 27), *scatter(creak, 4, 27, .12, 28)), .6, 3.6), None
+@track(-37)
+def AirLake():
+    drop = lambda r: (lambda a: tone(slide(.3, [(0, a), (.3, a * 1.25)])) * hit(.3, .002, .07))(r.uniform(900, 2300))
+    return air_loop(bed(28, (wind(28, 120, 400, .8, 29), .5, 0, -.3), (wind(28, 350, 800, .5, 30), .3, 0, .5), *scatter(drop, 18, 27, .3, 31)), .7, 4.0), None
 
 
 if __name__ == '__main__':

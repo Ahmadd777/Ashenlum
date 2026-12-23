@@ -29,6 +29,9 @@ public class DoorSign : MonoBehaviour {
         "Right"       => new Color(0.62f, 0.95f, 0.42f),
         "Mire"        => new Color(0.3f, 0.9f, 0.75f),
         "CinderWorks" => new Color(1f, 0.55f, 0.22f),
+        "Spires"      => new Color(0.56f, 0.91f, 1f),
+        "DimArchive"  => new Color(0.62f, 0.58f, 1f),
+        "MirrorLake"  => new Color(0.8f, 0.97f, 0.98f),
         "Finish"      => new Color(1f, 0.85f, 0.45f),
         _             => Color.white,
     };
@@ -39,6 +42,9 @@ public class DoorSign : MonoBehaviour {
         "Right"       => new Color(0.4f, 0.52f, 0.4f),
         "Mire"        => new Color(0.5f, 0.6f, 0.85f),
         "CinderWorks" => new Color(0.72f, 0.56f, 0.5f),
+        "Spires"      => new Color(0.66f, 0.74f, 0.82f),
+        "DimArchive"  => new Color(0.46f, 0.45f, 0.62f),
+        "MirrorLake"  => new Color(0.6f, 0.72f, 0.78f),
         "Finish"      => new Color(0.8f, 0.68f, 0.5f),
         _             => Color.gray,
     };

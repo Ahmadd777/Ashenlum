@@ -17501,8 +17501,6 @@ MonoBehaviour:
   stock:
   - good: {fileID: 11400000, guid: f1a0a4aafbc945949ad5905e5ec9afa0, type: 2}
     limit: 1
-  - good: {fileID: 11400000, guid: fe9ba080b6e60034fa9450c83eb4299b, type: 2}
-    limit: 1
   - good: {fileID: 11400000, guid: 4af91772b81c12645956489901003f37, type: 2}
     limit: 0
   - good: {fileID: 11400000, guid: 41d2d93a5f999dc428ea0eaa7cfaa8ef, type: 2}
@@ -17521,11 +17519,13 @@ MonoBehaviour:
     limit: 0
   - good: {fileID: 11400000, guid: fd2307e70b2ab4e45910eac46b10fc1e, type: 2}
     limit: 0
-  - good: {fileID: 11400000, guid: 937fab847fdf76a4fb506e85d5df96d3, type: 2}
+  - good: {fileID: 11400000, guid: c1043542a99efed4abdf1522ee603aad, type: 2}
     limit: 0
-  - good: {fileID: 11400000, guid: a329ecd774bc2354c81a8cfabd43693c, type: 2}
+  - good: {fileID: 11400000, guid: a253b85b8af11634e8c4aecf441ec947, type: 2}
     limit: 0
-  - good: {fileID: 11400000, guid: 7c02a7fb8dedfbe4c98c0376a3906953, type: 2}
+  - good: {fileID: 11400000, guid: 605d7eaaa858537429955937ea92c2b5, type: 2}
+    limit: 0
+  - good: {fileID: 11400000, guid: b7a977c8ff34d18489ecc8c9ba11fe5f, type: 2}
     limit: 0
 --- !u!61 &2063716216
 BoxCollider2D:

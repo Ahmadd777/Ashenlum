@@ -1,0 +1,753 @@
+fileFormatVersion: 2
+guid: 09f6f0c0f16987d488b4417b527a7585
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3682378144516233100
+    second: MirrorLakeScenery_0
+  - first:
+      213: -2805790855432092875
+    second: MirrorLakeScenery_1
+  - first:
+      213: -352730665519224833
+    second: MirrorLakeScenery_2
+  - first:
+      213: 8513337548914832318
+    second: MirrorLakeScenery_3
+  - first:
+      213: 19395517899954621
+    second: MirrorLakeScenery_4
+  - first:
+      213: 627582193434223549
+    second: MirrorLakeScenery_5
+  - first:
+      213: 8676563253010147475
+    second: MirrorLakeScenery_6
+  - first:
+      213: 52485649407362856
+    second: MirrorLakeScenery_7
+  - first:
+      213: 1055740563503468103
+    second: MirrorLakeScenery_8
+  - first:
+      213: -3403463977995912872
+    second: MirrorLakeScenery_9
+  - first:
+      213: -1618793425094751092
+    second: MirrorLakeScenery_10
+  - first:
+      213: 4085233508374146411
+    second: MirrorLakeScenery_11
+  - first:
+      213: 4824968456780718246
+    second: MirrorLakeScenery_12
+  - first:
+      213: -4510698383140527376
+    second: MirrorLakeScenery_13
+  - first:
+      213: -6875283952299004784
+    second: MirrorLakeScenery_14
+  - first:
+      213: -6198312627680801198
+    second: MirrorLakeScenery_15
+  - first:
+      213: -2731209613324006908
+    second: MirrorLakeScenery_16
+  - first:
+      213: -1214261323566087061
+    second: MirrorLakeScenery_17
+  - first:
+      213: -1101788018503909092
+    second: MirrorLakeScenery_18
+  - first:
+      213: 3316209694802463308
+    second: MirrorLakeScenery_19
+  - first:
+      213: -2078718509482535844
+    second: MirrorLakeScenery_20
+  - first:
+      213: -3235913806904392646
+    second: MirrorLakeScenery_21
+  - first:
+      213: 8968743162561099068
+    second: MirrorLakeScenery_22
+  - first:
+      213: 157176715725470845
+    second: MirrorLakeScenery_23
+  - first:
+      213: -544277628866619726
+    second: MirrorLakeScenery_24
+  - first:
+      213: -1281775013636613202
+    second: MirrorLakeScenery_25
+  - first:
+      213: 6260224841325374610
+    second: MirrorLakeScenery_26
+  - first:
+      213: -122819699733124250
+    second: MirrorLakeScenery_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arch
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 414
+        width: 690
+        height: 750
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe605e2729545df4bbfe0060f591c716
+      internalID: -792597807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: column
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 534
+        width: 225
+        height: 630
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b259b999dc4ef41bfba60e0b07c8f7
+      internalID: 849883767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 534
+        width: 345
+        height: 630
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3db8550031c0bc448e16513b5c22147
+      internalID: 1936780444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 588
+        width: 180
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca03f7568915c04fa9f9a2b95abfa6b
+      internalID: -1247376305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 774
+        width: 165
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 956e866fd99460441aed94f2c94da4a7
+      internalID: 240218201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 774
+        width: 285
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7594643e4e24f0f478b1f629228b14fe
+      internalID: 582423254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glass
+      rect:
+        serializedVersion: 2
+        x: 1968
+        y: 789
+        width: 195
+        height: 375
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9842fa0cad1f1994e97e647ceed9110a
+      internalID: -1697070409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword
+      rect:
+        serializedVersion: 2
+        x: 2175
+        y: 834
+        width: 135
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9eb85a9c7b9d640af978bc973f71d6
+      internalID: -504996490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reeds
+      rect:
+        serializedVersion: 2
+        x: 2322
+        y: 849
+        width: 285
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0be5ace86a4108a43a7c1dcf073d631e
+      internalID: -801402071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boat
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 177
+        width: 630
+        height: 225
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 907e73842a1428145948ef84bc80e711
+      internalID: -2041233747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: column_low
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 177
+        width: 255
+        height: 225
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3754017494529e41a9bb5a14dada153
+      internalID: -1955211781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: post
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 210
+        width: 60
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6feefda4b2fd8694f99d40365ff70cfe
+      internalID: 1586444547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 210
+        width: 36
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73e3e6aeb6a28844889f821167d6e30
+      internalID: 655719890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_4
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 258
+        width: 384
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9270833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43faac3cc245b7748b3310cb915cdc85
+      internalID: -142252279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_6
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 258
+        width: 576
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9270833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f065181921036447a6ad378b524fd23
+      internalID: -1014436563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_9
+      rect:
+        serializedVersion: 2
+        x: 2019
+        y: 258
+        width: 864
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9270833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48a50eb3370e85a4daffd28f9f5bb94e
+      internalID: 184287559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_4
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 60
+        width: 384
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 478317491013f0e4eb586ae707ecbf53
+      internalID: 1787873507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_6
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 60
+        width: 576
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aeac91e4b1d8844ea2b4321a4ed4ebc
+      internalID: -1617308730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_9
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 60
+        width: 864
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d9936988061ef647bd89c5e46f5b01b
+      internalID: 59373119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spikes
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 75
+        width: 384
+        height: 90
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa4c9d9f1febfb438750515a7945f87
+      internalID: 776676366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rubble
+      rect:
+        serializedVersion: 2
+        x: 2262
+        y: 75
+        width: 285
+        height: 90
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65858b0da715e7f4793f6dd2bcafbd46
+      internalID: 148217132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: piece
+      rect:
+        serializedVersion: 2
+        x: 2559
+        y: 99
+        width: 66
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72a925140b0683f4f8a176f601a68608
+      internalID: 1661259600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: splinter
+      rect:
+        serializedVersion: 2
+        x: 2637
+        y: 123
+        width: 138
+        height: 42
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5873bf757fd862a4d8f9840596df566c
+      internalID: 206987262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ripple
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 9
+        width: 360
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d0ab0defa5a1204791c387befd0fe0a
+      internalID: 2009252431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 77b9e0194048ae44fa0532e93d621287
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arch: -792597807
+      boat: -2041233747
+      chain: 655719890
+      column: 849883767
+      column_low: -1955211781
+      gate: -1247376305
+      glass: -1697070409
+      knight: 582423254
+      lamp: 240218201
+      mirror: 1936780444
+      mirror_4: 1787873507
+      mirror_6: -1617308730
+      mirror_9: 59373119
+      piece: 1661259600
+      plat_4: -142252279
+      plat_6: -1014436563
+      plat_9: 184287559
+      post: 1586444547
+      reeds: -801402071
+      ripple: 2009252431
+      rubble: 148217132
+      spikes: 776676366
+      splinter: 206987262
+      sword: -504996490
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

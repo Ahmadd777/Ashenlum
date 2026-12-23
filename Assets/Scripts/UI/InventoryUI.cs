@@ -148,24 +148,24 @@ public class InventoryUI : MonoBehaviour {
         }
     }
 
-    // The prefab draws three core abilities. The fourth is a copy, and the row closes up for it.
-    private void AddDiveIcon(GameAssetDatabase db) {
-        CoreAbilityInfo info = db != null ? db.FindCoreAbility(AbilityType.Dive) : null;
-        if (info == null || abilityIcons.Length == 0 || System.Array.Exists(abilityIcons, b => b.ability == AbilityType.Dive)) return;
+    // The prefab draws three core abilities. The later ones are copies, and the row closes up for them.
+    private void AddIcon(GameAssetDatabase db, AbilityType ability) {
+        CoreAbilityInfo info = db != null ? db.FindCoreAbility(ability) : null;
+        if (info == null || abilityIcons.Length == 0 || System.Array.Exists(abilityIcons, b => b.ability == ability)) return;
 
         AbilityIconBinding last = abilityIcons[^1];
         NotificationHover holder = last.icon.GetComponentInParent<NotificationHover>();
         Transform original = holder != null ? holder.transform : last.icon.transform;
         Transform copy = Instantiate(original, original.parent);
-        copy.name = "Dive";
+        copy.name = ability.ToString();
         Image picture = copy == last.icon.transform || original == last.icon.transform ? copy.GetComponent<Image>()
             : System.Array.Find(copy.GetComponentsInChildren<Image>(true), i => i.name == last.icon.name);
         picture.sprite = info.icon;
 
         System.Array.Resize(ref abilityIcons, abilityIcons.Length + 1);
-        abilityIcons[^1] = new AbilityIconBinding { ability = AbilityType.Dive, icon = picture };
+        abilityIcons[^1] = new AbilityIconBinding { ability = ability, icon = picture };
 
-        // Four icons share the width three had, or the last one lands on the next column's heading.
+        // They share the width three had, or the last one lands on the next column's heading.
         if (original.parent.TryGetComponent(out HorizontalLayoutGroup layout)) {
             int before = abilityIcons.Length - 1;
             float width = ((RectTransform)original).rect.width;
@@ -179,7 +179,7 @@ public class InventoryUI : MonoBehaviour {
             row.Add((RectTransform)(h != null ? h.transform : b.icon.transform));
         }
         for (int i = 0; i < row.Count - 1; i++) middle += row[i].anchoredPosition.x / (row.Count - 1);
-        for (int i = 0; i < row.Count; i++) row[i].anchoredPosition = new Vector2(middle + (i - (row.Count - 1) * 0.5f) * 150f, row[i].anchoredPosition.y);
+        for (int i = 0; i < row.Count; i++) row[i].anchoredPosition = new Vector2(middle + (i - (row.Count - 1) * 0.5f) * Mathf.Min(150f, 620f / row.Count), row[i].anchoredPosition.y);
     }
 
     private void RefreshAbilities() {
@@ -191,7 +191,9 @@ public class InventoryUI : MonoBehaviour {
         // Names and descriptions for the core three live on their CoreAbilityInfo assets.
         GameAssetDatabase db = GameManager.Instance != null ? GameManager.Instance.Assets : null;
 
-        AddDiveIcon(db);
+        AddIcon(db, AbilityType.Dive);
+        AddIcon(db, AbilityType.Glide);
+        AddIcon(db, AbilityType.Lantern);
 
         foreach (var binding in abilityIcons) {
             if (binding == null || binding.icon == null) continue;

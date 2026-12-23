@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Cinder Fists
   description: Fast and close. Every fourth hit is triple.
   icon: {fileID: -231141291, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
-  price: 350
+  price: 0
   held: {fileID: 1542796607, guid: b1e2a90e7ec6a3545b6a4dcce5e857cd, type: 3}
   idleAngle: -28
   runAngle: 10

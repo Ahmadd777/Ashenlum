@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Moonless Katana
   description: 'Wait, then draw: the first cut is the deadly one.'
   icon: {fileID: -1937268413, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
-  price: 650
+  price: 0
   held: {fileID: 950376207, guid: b1e2a90e7ec6a3545b6a4dcce5e857cd, type: 3}
   idleAngle: 203
   runAngle: 168

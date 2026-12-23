@@ -1,0 +1,487 @@
+fileFormatVersion: 2
+guid: ac31a61036d620c40a9603c42b3b412f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2719117343864504358
+    second: GaleKite_0
+  - first:
+      213: 5821224653784665993
+    second: GaleKite_1
+  - first:
+      213: -7171156932249988224
+    second: GaleKite_2
+  - first:
+      213: -8480144291209143584
+    second: GaleKite_3
+  - first:
+      213: 2876240064063472549
+    second: GaleKite_4
+  - first:
+      213: -3990787810012378977
+    second: GaleKite_5
+  - first:
+      213: 2524247008567186231
+    second: GaleKite_6
+  - first:
+      213: 4673790686526789088
+    second: GaleKite_7
+  - first:
+      213: 8907525524869619833
+    second: GaleKite_8
+  - first:
+      213: -2832685889062908214
+    second: GaleKite_9
+  - first:
+      213: 1862778899343633350
+    second: GaleKite_10
+  - first:
+      213: 8687842670100933010
+    second: GaleKite_11
+  - first:
+      213: -6805404661274676667
+    second: GaleKite_12
+  - first:
+      213: 5926342484811973481
+    second: GaleKite_13
+  - first:
+      213: -1953596521211030200
+    second: GaleKite_14
+  - first:
+      213: 227054624003582135
+    second: GaleKite_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: glide_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 920
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: febaea90576e4f446a30a41bbd7bf89e
+      internalID: 26078403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_1
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 920
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e0d12549f35ac428b33d0aae22fdd9
+      internalID: 157489083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_2
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 920
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa1bf032f05092545a94dd9c16e46727
+      internalID: -1365494883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_3
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 920
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731ab3eece3ac544cb05a387a29cf9cf
+      internalID: -345561039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 920
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb5f66457910f4846a031b03b68fb9fb
+      internalID: -1760803378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_5
+      rect:
+        serializedVersion: 2
+        x: 2550
+        y: 920
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61cc46f3666e3ae4d8f4e1c29c405447
+      internalID: 224232664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: call_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 460
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8503c38b2f01b043aa81222e26a3535
+      internalID: 1684454849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: call_1
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 460
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6e02c86ab0201849ae5636721106634
+      internalID: -2035865846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swoop_0
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 460
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475c21e7fa7add542a44e2de90cbe26d
+      internalID: 1299443328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swoop_1
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 460
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0e563c26c5847a4db2a4ce3e049cd2d
+      internalID: -1049499802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tired_0
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 460
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0586dd27b671d54c8ccb938fae19052
+      internalID: 1393367213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tired_1
+      rect:
+        serializedVersion: 2
+        x: 2550
+        y: 460
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8c6ce67df19e774bbf9dd078a651afb
+      internalID: 104625115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tired_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919c9b2df81a3c04ab7b1af20b2b15a1
+      internalID: -1186298968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tired_3
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 510
+        height: 460
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e71719fa90b660b4bb967803ecc99a12
+      internalID: -450123402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5bebe13101f754749b116caec8fd5ebb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      call_0: 1684454849
+      call_1: -2035865846
+      glide_0: 26078403
+      glide_1: 157489083
+      glide_2: -1365494883
+      glide_3: -345561039
+      glide_4: -1760803378
+      glide_5: 224232664
+      swoop_0: 1299443328
+      swoop_1: -1049499802
+      tired_0: 1393367213
+      tired_1: 104625115
+      tired_2: -1186298968
+      tired_3: -450123402
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

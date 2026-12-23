@@ -12,7 +12,8 @@ public static class MapBaker {
 
     // In the order the player meets them, which is the order of the map's pages.
     private static readonly (string scene, string title)[] Areas = {
-        ("Start", "Ashfall"), ("Right", "Verdant Hollow"), ("Mire", "Witch's Mire"), ("CinderWorks", "Cinder Works"), ("Finish", "Throne of Light"),
+        ("Start", "Ashfall"), ("Right", "Verdant Hollow"), ("Mire", "Witch's Mire"), ("CinderWorks", "Cinder Works"),
+        ("Spires", "Shattered Spires"), ("DimArchive", "Dim Archive"), ("MirrorLake", "Mirror Lake"), ("Finish", "Throne of Light"),
     };
 
     [MenuItem("Ashenlum/Bake the map")]
@@ -22,7 +23,8 @@ public static class MapBaker {
 
         // Scenes first: opening one unloads any asset held here.
         var read = new List<MapData.Area>();
-        foreach ((string scene, string title) in Areas) read.Add(Read(scene, title));
+        foreach ((string scene, string title) in Areas)
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>($"Assets/Scenes/{scene}.unity") != null) read.Add(Read(scene, title));
 
         var data = AssetDatabase.LoadAssetAtPath<MapData>(AssetPath);
         if (data == null) {

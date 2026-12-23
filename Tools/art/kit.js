@@ -85,4 +85,27 @@ function sheet(file, cells, cw, ch, cols, bg = 'transparent') {
     fs.writeFileSync(file, `<!doctype html><style>html,body{margin:0;background:${bg};overflow:hidden}</style><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs([P.glow, P.glowDeep, '#8fb7ff', '#ffffff', '#ffb347', '#e0561f'])}${s}</svg>`);
     console.log(`${file} ${W} ${H}`);
 }
-module.exports = { P, rng, f, lerp, rad, smooth, poly, path, group, feather, cloak, tube, bezier, glow, sheet };
+
+// A sheet of loose pieces. list: { name, w, h, draw(w, h), px, py }, pivots in Unity's sense (0,0 is bottom left).
+function pack(list, W, name, colors, bg = 'transparent') {
+    let x = 4, y = 4, row = 0, s = ''; const out = [];
+    for (const it of [...list].sort((a, b) => b.h - a.h)) {
+        if (x + it.w + 4 > W) { x = 4; y += row + 8; row = 0; }
+        s += `<svg x="${x}" y="${y}" width="${it.w}" height="${it.h}" viewBox="0 0 ${it.w} ${it.h}" overflow="hidden">${it.draw(it.w, it.h)}</svg>`;
+        out.push({ name: it.name, x, y, w: it.w, h: it.h, px: it.px ?? .5, py: it.py ?? 0 }); x += it.w + 8; row = Math.max(row, it.h);
+    }
+    const H = Math.ceil((y + row + 4) / 4) * 4;
+    fs.mkdirSync('Temp/art', { recursive: true });
+    fs.writeFileSync(`Temp/art/${name}.html`, `<!doctype html><style>html,body{margin:0;background:${bg};overflow:hidden}</style><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs(colors)}${s}</svg>`);
+    fs.writeFileSync(`Tools/art/${name}.json`, JSON.stringify({ items: out })); console.log(`Temp/art/${name}.html ${W} ${H}`);
+}
+
+// A creature: draw(pose) for every pose of every clip, all on one ground line. c: { w, h, x, y, cols }.
+function creature(name, draw, clips, c, colors, bg = 'transparent') {
+    const order = Object.entries(clips).flatMap(([k, v]) => v.map((p, i) => [`${k}_${i}`, p])), cols = c.cols || 6, rows = Math.ceil(order.length / cols), W = c.w * cols, H = c.h * rows;
+    let s = ''; order.forEach(([, p], i) => { s += `<svg x="${i % cols * c.w}" y="${Math.floor(i / cols) * c.h}" width="${c.w}" height="${c.h}" viewBox="0 0 ${c.w} ${c.h}" overflow="hidden">${group(draw(p), `translate(${c.x} ${c.y})`)}</svg>`; });
+    fs.mkdirSync('Temp/art', { recursive: true });
+    fs.writeFileSync(`Temp/art/${name}.html`, `<!doctype html><style>html,body{margin:0;background:${bg};overflow:hidden}</style><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs(colors)}${s}</svg>`);
+    fs.writeFileSync(`Tools/art/${name}.json`, JSON.stringify({ cw: c.w, ch: c.h, cols, px: c.x, py: c.y, names: order.map(o => o[0]) })); console.log(`Temp/art/${name}.html ${W} ${H}`);
+}
+module.exports = { P, rng, f, lerp, rad, smooth, poly, path, group, feather, cloak, tube, bezier, glow, defs, sheet, pack, creature };

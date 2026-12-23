@@ -17,6 +17,8 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     private Coroutine flash;
 
     public bool Staggered { get; set; }
+    // Half there: a blow counts for half (the Hollow Librarian, away from lamplight).
+    public bool Veiled { get; set; }
     public bool IsDead => hp <= 0;
     public int CurrentHP => hp;
     public float Normalized => Mathf.Clamp01((float)hp / maxHp);
@@ -38,7 +40,7 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (IsDead || Time.time < safeUntil) return false;
 
-        hp -= Staggered ? Mathf.RoundToInt(damage * staggeredMultiplier) : damage;
+        hp -= Staggered ? Mathf.RoundToInt(damage * staggeredMultiplier) : Veiled ? Mathf.Max(1, damage / 2) : damage;
         safeUntil = Time.time + iFrameTime;
 
         if (flash != null) StopCoroutine(flash);
