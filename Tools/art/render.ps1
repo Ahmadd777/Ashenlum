@@ -10,4 +10,4 @@ $full = [IO.Path]::GetFullPath((Join-Path (Get-Location) $Png)); if ([IO.Path]::
 $p = Start-Process -PassThru -WindowStyle Hidden $chrome -ArgumentList "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--user-data-dir=`"$profileDir`"", "--default-background-color=00000000", "--force-device-scale-factor=$Scale", "--window-size=$Width,$Height", "--screenshot=`"$full`"", "`"$url`""
 if (-not $p.WaitForExit(60000)) { taskkill /PID $p.Id /T /F | Out-Null }
 Remove-Item -Recurse -Force $profileDir -ErrorAction SilentlyContinue
-if (Test-Path $full) { "{0} {1:n0} KB" -f $Png, ((Get-Item $full).Length / 1KB) } else { throw "render failed: $Html" }
+if (Test-Path $full) { py -3 (Join-Path $PSScriptRoot "pad.py") $full; "{0} {1:n0} KB" -f $Png, ((Get-Item $full).Length / 1KB) } else { throw "render failed: $Html" }

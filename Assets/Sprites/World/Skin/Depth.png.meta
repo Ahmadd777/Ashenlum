@@ -167,7 +167,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 1554
+        y: 1556
         width: 630
         height: 1350
       alignment: 9
@@ -189,7 +189,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 648
-        y: 1944
+        y: 1946
         width: 630
         height: 960
       alignment: 9
@@ -211,7 +211,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1290
-        y: 1974
+        y: 1976
         width: 570
         height: 930
       alignment: 9
@@ -233,7 +233,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1872
-        y: 2124
+        y: 2126
         width: 360
         height: 780
       alignment: 9
@@ -255,7 +255,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 852
+        y: 854
         width: 1350
         height: 690
       alignment: 9
@@ -277,7 +277,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1368
-        y: 852
+        y: 854
         width: 960
         height: 690
       alignment: 9
@@ -299,7 +299,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2340
-        y: 912
+        y: 914
         width: 540
         height: 630
       alignment: 9
@@ -321,7 +321,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 390
+        y: 392
         width: 780
         height: 450
       alignment: 9
@@ -343,7 +343,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 798
-        y: 390
+        y: 392
         width: 630
         height: 450
       alignment: 9
@@ -365,7 +365,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1440
-        y: 450
+        y: 452
         width: 390
         height: 390
       alignment: 9
@@ -387,7 +387,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2124
-        y: 555
+        y: 557
         width: 690
         height: 285
       alignment: 9
@@ -409,7 +409,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2163
-        y: 183
+        y: 185
         width: 285
         height: 195
       alignment: 9
@@ -431,7 +431,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2460
-        y: 213
+        y: 215
         width: 195
         height: 165
       alignment: 9
@@ -453,7 +453,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2667
-        y: 252
+        y: 254
         width: 165
         height: 126
       alignment: 9
@@ -475,7 +475,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 6
+        y: 8
         width: 255
         height: 105
       alignment: 9
@@ -497,7 +497,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1842
-        y: 525
+        y: 527
         width: 270
         height: 315
       alignment: 9
@@ -519,7 +519,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 123
+        y: 125
         width: 285
         height: 255
       alignment: 9
@@ -541,7 +541,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 303
-        y: 123
+        y: 125
         width: 285
         height: 255
       alignment: 9
@@ -563,7 +563,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 600
-        y: 123
+        y: 125
         width: 285
         height: 255
       alignment: 9
@@ -585,7 +585,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 897
-        y: 123
+        y: 125
         width: 285
         height: 255
       alignment: 9
@@ -607,7 +607,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1194
-        y: 153
+        y: 155
         width: 750
         height: 225
       alignment: 9
@@ -629,7 +629,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1956
-        y: 168
+        y: 170
         width: 195
         height: 210
       alignment: 9

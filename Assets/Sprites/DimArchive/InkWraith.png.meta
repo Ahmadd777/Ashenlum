@@ -236,7 +236,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 740
+        y: 742
         width: 330
         height: 370
       alignment: 9
@@ -258,7 +258,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 330
-        y: 740
+        y: 742
         width: 330
         height: 370
       alignment: 9
@@ -280,7 +280,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 660
-        y: 740
+        y: 742
         width: 330
         height: 370
       alignment: 9
@@ -302,7 +302,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 990
-        y: 740
+        y: 742
         width: 330
         height: 370
       alignment: 9
@@ -324,7 +324,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1320
-        y: 740
+        y: 742
         width: 330
         height: 370
       alignment: 9
@@ -346,7 +346,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1650
-        y: 740
+        y: 742
         width: 330
         height: 370
       alignment: 9
@@ -368,7 +368,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 370
+        y: 372
         width: 330
         height: 370
       alignment: 9
@@ -390,7 +390,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 330
-        y: 370
+        y: 372
         width: 330
         height: 370
       alignment: 9
@@ -412,7 +412,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 660
-        y: 370
+        y: 372
         width: 330
         height: 370
       alignment: 9
@@ -434,7 +434,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 990
-        y: 370
+        y: 372
         width: 330
         height: 370
       alignment: 9
@@ -456,7 +456,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1320
-        y: 370
+        y: 372
         width: 330
         height: 370
       alignment: 9
@@ -478,7 +478,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1650
-        y: 370
+        y: 372
         width: 330
         height: 370
       alignment: 9
@@ -500,7 +500,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 2
         width: 330
         height: 370
       alignment: 9
@@ -522,7 +522,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 330
-        y: 0
+        y: 2
         width: 330
         height: 370
       alignment: 9
@@ -544,7 +544,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 660
-        y: 0
+        y: 2
         width: 330
         height: 370
       alignment: 9
@@ -566,7 +566,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 990
-        y: 0
+        y: 2
         width: 330
         height: 370
       alignment: 9
