@@ -5,7 +5,7 @@
 // One call of the browser tool ends after 45 seconds, so never ask for more than 38 at a time.
 // It draws a sheet over the page: the pictures with their times, and under each row its sound, low notes at the
 // bottom, loudness as a white line. Take a screenshot to read it. It returns the hits: moments the sound jumps.
-window.watch = async (from, secs, every = 0.5, cols = 8) => {
+window.watch = async (from, secs, every = 0.5, cols = 8, S = 70) => { // S: height of the sound strip, 40 for long sheets
   const v = document.querySelector('video');
   if (document.querySelector('.ad-showing')) return 'an advert is playing, wait';
   document.getElementById('sheet')?.remove();
@@ -19,11 +19,11 @@ window.watch = async (from, secs, every = 0.5, cols = 8) => {
   // Quiet for the person at the desk. The numbers are scaled back below.
   v.muted = false; v.volume = 0.02; v.playbackRate = 1; v.currentTime = from;
   await new Promise(r => v.addEventListener('seeked', r, { once: true })); await v.play();
-  const W = 240, H = 135, S = 70, rows = Math.ceil(secs / every / cols), sheet = document.createElement('canvas');
+  const W = 240, H = 135, rows = Math.ceil(secs / every / cols), sheet = document.createElement('canvas');
   sheet.width = W * cols; sheet.height = rows * (H + S); const g = sheet.getContext('2d'); g.fillRect(0, 0, sheet.width, sheet.height);
   const bins = new Uint8Array(an.frequencyBinCount), wave = new Float32Array(an.fftSize), sound = []; let n = 0;
   const X = t => { const k = (t - from) / every, r = Math.floor(k / cols); return [(k - r * cols) * W, r * (H + S)]; };
-  for (const t0 = performance.now(); v.currentTime < from + secs && performance.now() - t0 < (secs + 8) * 1000;) {
+  for (const t0 = performance.now(); v.currentTime < from + secs && performance.now() - t0 < 40000;) {
     const t = v.currentTime; an.getByteFrequencyData(bins); an.getFloatTimeDomainData(wave);
     let s = 0; for (const x of wave) s += x * x; s = Math.sqrt(s / wave.length); sound.push([t, s]);
     const [x, y] = X(t);
@@ -37,6 +37,17 @@ window.watch = async (from, secs, every = 0.5, cols = 8) => {
   for (let i = 4; i < sound.length; i++) { const before = (sound[i - 2][1] + sound[i - 3][1] + sound[i - 4][1]) / 3; if (sound[i][1] > before * 1.6 && sound[i][1] > top * 0.3 && (!hits.length || sound[i][0] - hits[hits.length - 1] > 0.12)) hits.push(+sound[i][0].toFixed(2)); }
   sheet.id = 'sheet'; sheet.style.cssText = 'position:fixed;left:0;top:0;width:100vw;z-index:99999'; document.body.appendChild(sheet);
   return { pictures: n, loudest: +top.toFixed(3), quietest: +Math.min(...sound.map(s => s[1])).toFixed(4), hits };
+};
+// A whole video in a minute, without sound: jumps to every `step`th second and takes a picture. For counting shots.
+window.skim = async (from, step, count, cols = 10) => {
+  const v = document.querySelector('video'); if (document.querySelector('.ad-showing')) return 'an advert is playing, wait';
+  document.getElementById('sheet')?.remove(); v.muted = true; v.pause();
+  const W = 192, H = 108, c = document.createElement('canvas'); c.width = W * cols; c.height = Math.ceil(count / cols) * H; const g = c.getContext('2d'), t0 = performance.now(); let n = 0;
+  for (; n < count && performance.now() - t0 < 36000; n++) {
+    v.currentTime = from + n * step; await new Promise(r => { const k = setTimeout(r, 1500); v.addEventListener('seeked', () => { clearTimeout(k); setTimeout(r, 40); }, { once: true }); });
+    const x = n % cols * W, y = Math.floor(n / cols) * H; g.drawImage(v, x, y, W, H); g.fillStyle = '#ff0'; g.font = 'bold 15px sans-serif'; g.fillText(String(Math.round(from + n * step)), x + 4, y + 15);
+  }
+  c.id = 'sheet'; c.style.cssText = 'position:fixed;left:0;top:0;width:100vw;z-index:99999'; document.body.appendChild(c); return { n, last: from + (n - 1) * step, length: v.duration };
 };
 // What is said in it, without the times. Opens the transcript panel first.
 window.said = async () => {

@@ -9,7 +9,7 @@ Ahmad is the owner. The main Claude is the director: decides, integrates, talks 
 | Team | Lead | Makers |
 | --- | --- | --- |
 | Design | `design-lead` | the director builds the grey rooms |
-| Story and films | `story-lead` | `artist` for the shots |
+| Story and films (`ashenlum-films`) | `story-lead` | `artist` for the shots |
 | Art | `art-lead` | `artist` |
 | Code | `code-lead` | `coder` |
 | Testing | `qa-lead` | `Playtest`, `Watcher` |

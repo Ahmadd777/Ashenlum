@@ -51,25 +51,31 @@ you burn through, when enough of the shell is gone.
    - **Give:** you hold the button until nothing is left of you. The game lets you do what it never let you do before: give the last point. Black. Silence. Then a morning, in colour, and you are Wick,
      walking through it, and in the ash lies something small and warm.
 
-## 5. The opening film: 50 seconds, 13 drawings, no words
+## 5. The opening film: 65 seconds, 14 shots, no words
 
-One drawing for each shot, one thing moves in it. It can be skipped by holding a key.
+It exists as a moving sketch with sound: `Docs/concept/film.html` (open it in a browser). Two people who knew nothing saw it silent. How films are made: skill `ashenlum-films`.
+One drawing for each shot, one thing moves in it. A tap shows how to skip, holding for a second skips.
 
 | s | Shot | Moves | Heard |
 | --- | --- | --- | --- |
-| 4 | Black. A heartbeat of light, very small | The light | One low note for each beat |
-| 5 | The light is a great bird asleep in the crown of a green tree | It breathes | The tune of the light, five notes, once |
-| 3 | Hundreds of small birds on the branches, faces lit | Heads turn to it | Birds |
-| 4 | One of them, apart, looks at the dark sky behind it | Its shadow gets longer | The birds stop |
-| 3 | The great light begins to fade, as it always does | It dims | The tune, slower, unfinished |
-| 4 | Everyone sleeps. One pair of eyes open | The eyes | Nothing |
-| 4 | A hand of feathers closes around the light | It closes | A hit, then nothing |
-| 5 | Black | | **Silence** |
-| 4 | The tree, grey. Leaves turn to ash as they fall | Ash | Wind |
-| 4 | Far up, a cage of gold with fire in it. A crown | The fire pulls at the bars | The tune, broken |
-| 3 | One spark slips between the bars | It falls | A single high note |
-| 4 | It falls past dead branches, frozen birds, for a long time | Everything goes up past it | The note goes down |
-| 3 | It hits a hill of ash and goes out | Ash closes over it | A thump. The film becomes the game here |
+| 3.6 | Black. A heartbeat of light, very small | The light | One low note for each beat |
+| 6 | The light is a great bird asleep on a green tree | It breathes, the camera creeps in | The tune of the light, five notes, once |
+| 4.5 | Small birds on the branches | One after another turns to the light | Birds |
+| 6 | One of them, with three tall feathers. Behind him the dark comes along the branch | He shakes, his breath freezes, he jumps back into the light | The birds stop. Wind, frost cracking |
+| 4.4 | The same tree. The light fades, as it always does | It dims | Three notes of the tune. It breaks off |
+| 3.6 | His eye, with the flame in it | The flame shrinks, the pupil grows | A heart, faster |
+| 4.6 | Everyone sleeps. He does not | He walks toward the last glow | Small steps |
+| 3.6 | He stands before the sleeping bird, the fire in its chest | His wing reaches for it | Rising |
+| 2.6 | Feathers close around the fire | They close | A hit |
+| 3 | Black | | **Silence** |
+| 6 | The same tree, grey | Leaves turn to ash as they fall, birds freeze | Wind |
+| 5.6 | The fire in a gold cage. Before it he, his three feathers now gold: a crown. He is still shaking | The camera pulls back | The tune, wrong |
+| 4.2 | One spark slips out between the bars, past his beak | His eye snaps open | One high note |
+| 7 | It falls past dead branches and frozen birds | Everything goes up past it, it gets smaller | The note goes down |
+| | A hill of ash. It goes out. **From here it is the game**: three presses wake him | He waits for you | Your presses play the notes that were missing |
+
+What the two viewers told us: the first took the thief for greedy, so the dark now visibly comes for him, and the theft is one clear picture. The second said without being told: "I am the escaped bit of the fire", and wanted to climb
+the tree and bring the green back. Still weak: whose eye it is takes a second look. Neither heard the sound or saw it move; Ahmad is the first who does.
 
 ## 6. The first ten minutes
 

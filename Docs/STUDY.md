@@ -213,3 +213,32 @@ Would he go on? A little. Would he pay 12 dollars? **No.**
 - He was in the menu for the last five turns, but that is our tool: his hands had no mouse. The two times he "held right and did not move" are the tool as well (its clock jumped after a pause). Both are corrected, and checked in the running game, in
   `Hands.cs`; neither counts against the game.
 - He missed from our own list: enemies out of nowhere. He met only one. Ahmad met more, later on the road.
+
+## 11. Films in games (2026-12-24)
+
+**Gris, opening (seen with sound, 2g9_d713gJo).** No words. 0-13 s is *one* shot: a stone hand, the camera only creeps closer. Then a face (4 s), the mouth (7 s), feet (3 s), and wide again.
+Shots get shorter until the hand breaks (1-2 s each, 38-67). Then the break, and one single shot of falling that lasts a minute, in which she gets smaller and smaller until she is a dot. White, one note, the first step.
+- Wide says where, close says who. They take turns. After every close one we know again where we are.
+- What she loses (her voice) is shown by hands at a throat, not by a sentence.
+
+**Ori, prologue (skimmed, wabStOmmzMI).** Ten minutes, filmed in the game's own side view, so nobody can say where film ends and game begins. The same cave three times: warm and full, then empty, then dark.
+The colour tells the time: blue night, yellow summer, brown hunger, blue again. The title comes at 9:54, after the loss.
+
+**Hollow Knight, every film in the game (skimmed, 6M8UjgOjMlA).** All of them together: 8 minutes 28. Three of them are the same film with one thing changed. The endings share most of their shots.
+Close-ups of eyes carry the feeling. Many shots are one drawing in a black frame. That is what two people could draw.
+
+**Cutting (Every Frame a Painting 3Q3eITC01Fg; animatic timing O2Sk2vLvlDI).** The eyes tell the feeling: show the eye, then what it looks at. A feeling needs time *after* the event, twice as long as the way up to it.
+Fast action 0.25-0.5 s a shot, a reaction 1-2 s, a new place 2-4 s. A drawing that stands still always feels too long to its maker; it stands for a movement, so do not cut it.
+
+**Unity (Timeline talk by Unity, gsEe0_o_934, first part).** A video file does not grow with the screen and costs space; a film inside the engine does neither. Timeline is good for what always runs the same, because you can drag through it.
+A signal at its end gives control back to the player. Small scenes between birds need no Timeline: a line of talk, a call, wait for it, next line.
+
+**What I found out by making ours** (`film.html` in `Docs/concept`, 14 shots, 65 s, sound written against the same seconds):
+- Give the one the film is about a mark nobody else has. Three tall feathers. The same three feathers are his crown later, and nobody has to be told who that is.
+- The same tree in the same place on the screen, three times: green, fading, dead. The picture explains itself by comparison.
+- Every picture as a function of the second. Then the film can be laid out on one sheet and judged (`Tools/watch/filmsheet.sh`), and nothing depends on luck.
+- Play it to the end in the real thing before showing it. The sheet was perfect and the player was black: it asked for a picture 0.15 s before the first one.
+- What the maker means is not what is seen. We had written "he is afraid"; the first viewer saw "plain greed or envy". A feeling has to have a cause on the screen: the dark has to come for him.
+- Three different birds had head feathers, so the mark that should have told him apart told nothing. A mark belongs to one.
+- "Who does it to whom" belongs in one wide picture. Close-ups of hands alone were read as a flame growing wings.
+- The cold viewers are not fully cold: the project's own notes come with their session. They say so in their reports; count only what they tie to a second of the film.
