@@ -20,6 +20,8 @@ public class TerrainSkin : MonoBehaviour {
     [SerializeField] private Material edges;
     [SerializeField] private Color surface = new Color(0.42f, 0.52f, 0.72f);
     [SerializeField] private Color deep = new Color(0.05f, 0.065f, 0.12f);
+    // How fast the stone goes dark behind its edge. 1 shows the stones, 3 leaves only a lit rim.
+    [SerializeField] private float falloff = 1f;
     [SerializeField] private int rockOrder = 0;
     [SerializeField] private int edgeOrder = 1;
     [SerializeField] private int floorOrder = 3;
@@ -142,7 +144,7 @@ public class TerrainSkin : MonoBehaviour {
         // Uneven, so the light does not end along a ruler.
         float t = Mathf.Clamp01((d * 0.25f - 0.4f + (Noise(p.x * 0.17f, p.y * 0.17f) - 0.5f) * 1.8f) / (MaxDepth - 1.6f));
         if (d >= MaxDepth * 4) t = 1f;
-        Color c = Color.Lerp(surface * Mathf.Lerp(1.15f, 0.72f, top / 16f), deep, 1f - (1f - t) * (1f - t)) * Tint(p);
+        Color c = Color.Lerp(surface * Mathf.Lerp(1.15f, 0.72f, top / 16f), deep, 1f - Mathf.Pow(1f - t, 2f * falloff)) * Tint(p);
         c.a = 1f;
         return c;
     }

@@ -38,38 +38,39 @@ public static class EmberBuilder {
         Ledge(105, 109, -3); Ledge(118, 123, -1); Ledge(112, 116, 4);
         Ledge(-22, -18, -19); Ledge(-14, -10, -14); Ledge(-22, -17, -9); Ledge(-12, -10, -5);
         Ledge(30, 35, -20);
-        Skin("EdgesFrost", new Color(0.72f, 0.6f, 0.53f), new Color(0.13f, 0.09f, 0.09f),
-            (new Rect(-70, -10, 300, 90), new Color(1.3f, 1.0f, 0.8f)), (new Rect(-70, -60, 300, 50), new Color(1.2f, 0.85f, 0.7f)));
+        Skin("EdgesFrost", new Color(0.36f, 0.27f, 0.26f), new Color(0.008f, 0.005f, 0.008f), 2.6f,
+            (new Rect(-70, -10, 300, 90), new Color(0.62f, 0.5f, 0.45f)), (new Rect(-70, -60, 300, 50), new Color(0.55f, 0.42f, 0.4f)));
 
         var middle = new Vector2(30f, 14f);
-        Heaven(new Color(0.78f, 0.62f, 0.55f), middle, new Color(1f, 0.95f, 0.9f));
+        Heaven(new Color(0.15f, 0.085f, 0.095f), middle, new Color(1f, 0.95f, 0.9f));
         // The place the whole game climbs to. It hardly moves, so it is there in every open room.
         Transform tree = Child(Sky, "The tree");
         tree.position = new Vector3(18f, -16f, 0f);
         MireAssets.Set(tree.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(0.9f, 0.8f), "anchor", new Vector2(4f, 9f));
-        Picture(tree, Far["tree"], Vector2.zero, -905, new Color(0.55f, 0.42f, 0.4f), 1.5f);
+        Picture(tree, Far["tree"], Vector2.zero, -905, new Color(0.5f, 0.27f, 0.21f), 1.5f);
         SpriteRenderer crown = Picture(tree, Art["ember"], new Vector2(0f, 32.6f), -904, Color.white, 1.2f);
         crown.sharedMaterial = MireAssets.Unlit;
-        Strip("ridge_1", middle, 0.72f, -890, new Color(0.62f, 0.48f, 0.44f), 1.6f, -7f);
-        Strip("ridge_2", middle, 0.5f, -870, new Color(0.45f, 0.34f, 0.33f), 1.6f, -13f);
+        Strip("ridge_1", middle, 0.72f, -890, new Color(0.19f, 0.11f, 0.115f), 1.6f, -7f);
+        Strip("ridge_2", middle, 0.5f, -870, new Color(0.1f, 0.06f, 0.068f), 1.6f, -13f);
+        Frame();
 
         Transform air = Child(Root, "Air");
-        TerrainDresser.Cave(air, new Rect(-3, 0, 30, 35), new Color(0.6f, 0.48f, 0.44f), 1, 0, true);
-        TerrainDresser.Cave(air, new Rect(-3, 35, 9, 28), new Color(0.5f, 0.4f, 0.37f), 2, 1, false);
-        TerrainDresser.Cave(air, new Rect(-40, 12, 18, 9), new Color(0.44f, 0.34f, 0.33f), 3, 0, false);
-        TerrainDresser.Cave(air, new Rect(27, 5, 26, 11), new Color(0.68f, 0.54f, 0.49f), 4, 1, false);
-        TerrainDresser.Cave(air, new Rect(53, 5, 34, 20), new Color(0.7f, 0.55f, 0.5f), 5, 2, false);
-        TerrainDresser.Cave(air, new Rect(101, -9, 31, 30), new Color(0.6f, 0.48f, 0.44f), 6, 0, true);
-        TerrainDresser.Cave(air, new Rect(132, -6, 32, 17), new Color(0.7f, 0.53f, 0.47f), 7, 2, false);
-        TerrainDresser.Cave(air, new Rect(164, -28, 25, 38), new Color(0.52f, 0.46f, 0.52f), 8, 1, false);
-        TerrainDresser.Cave(air, new Rect(61, -24, 32, 14), new Color(0.66f, 0.47f, 0.44f), 9, 1, false);
-        TerrainDresser.Cave(air, new Rect(-9, -24, 70, 11), new Color(0.62f, 0.44f, 0.43f), 10, 0, false);
-        TerrainDresser.Cave(air, new Rect(-22, -24, 5, 19), new Color(0.62f, 0.46f, 0.44f), 11, 1, false);
+        TerrainDresser.Cave(air, new Rect(-3, 0, 30, 35), new Color(0.216f, 0.139f, 0.141f), 1, 0, true);
+        TerrainDresser.Cave(air, new Rect(-3, 35, 9, 28), new Color(0.180f, 0.116f, 0.118f), 2, 1, false);
+        TerrainDresser.Cave(air, new Rect(-40, 12, 18, 9), new Color(0.158f, 0.099f, 0.106f), 3, 0, false);
+        TerrainDresser.Cave(air, new Rect(27, 5, 26, 11), new Color(0.245f, 0.157f, 0.157f), 4, 1, false);
+        TerrainDresser.Cave(air, new Rect(53, 5, 34, 20), new Color(0.252f, 0.160f, 0.160f), 5, 2, false);
+        TerrainDresser.Cave(air, new Rect(101, -9, 31, 30), new Color(0.216f, 0.139f, 0.141f), 6, 0, true);
+        TerrainDresser.Cave(air, new Rect(132, -6, 32, 17), new Color(0.252f, 0.154f, 0.150f), 7, 2, false);
+        TerrainDresser.Cave(air, new Rect(164, -28, 25, 38), new Color(0.187f, 0.133f, 0.166f), 8, 1, false);
+        TerrainDresser.Cave(air, new Rect(61, -24, 32, 14), new Color(0.238f, 0.136f, 0.141f), 9, 1, false);
+        TerrainDresser.Cave(air, new Rect(-9, -24, 70, 11), new Color(0.223f, 0.128f, 0.138f), 10, 0, false);
+        TerrainDresser.Cave(air, new Rect(-22, -24, 5, 19), new Color(0.223f, 0.133f, 0.141f), 11, 1, false);
         TerrainDresser.Finish();
 
         Dress();
         Populate();
-        TerrainDresser.Strew(Child(Root, "Stones"), Map, 5, q => q.x > 174f && q.x < 185f, new Color(1.2f, 1f, 0.88f));
+        TerrainDresser.Strew(Child(Root, "Stones"), Map, 5, q => q.x > 174f && q.x < 185f, new Color(0.3f, 0.23f, 0.22f));
         Cameras(new Rect(-46, -36, 245, 102),
             ("The Landing", new Rect(-22, 0, 49, 62)), ("The Nook", new Rect(-46, 9, 24, 14)), ("The Low Road", new Rect(27, 4, 26, 13)), ("The First Hearth", new Rect(53, 4, 34, 21)),
             ("The Broken Bough", new Rect(87, -10, 45, 31)), ("The Sleeper", new Rect(132, -7, 32, 18)), ("The Old Road", new Rect(164, -32, 30, 42)),
@@ -78,8 +79,31 @@ public static class EmberBuilder {
         End(new Vector2(1f, 30f), ("ember_checkpoint", "Emberfall"));
     }
 
+    // What the eye needs and a room does not: light behind him, dark at the edge of the glass, and
+    // black shapes in front that slide faster than the ground.
+    private static void Frame() {
+        Transform t = Child(Root, "Frame");
+        SpriteRenderer pool = Picture(t, Far["pool"], Vector2.zero, -19, new Color(0.95f, 0.5f, 0.3f, 0.62f), 2f);
+        // Just in front of the back wall, so every spire is a shape against the light.
+        pool.transform.localPosition = new Vector3(0f, 0f, -0.2f);
+        pool.sharedMaterial = MireAssets.Unlit;
+        pool.gameObject.AddComponent<HeroGlow>();
+        SpriteRenderer dark = Picture(t, Far["dark"], Vector2.zero, 60, Color.white, 2.9f);
+        dark.sharedMaterial = MireAssets.Unlit;
+        MireAssets.Set(dark.gameObject.AddComponent<ParallaxLayer>(), "follow", Vector2.one, "anchor", Vector2.zero);
+        foreach (var (x, y) in new[] { (15f, 0f), (40f, 5f), (72f, 5f), (120f, -6f), (148f, -6f), (76f, -24f), (30f, -24f) }) Near("mounds", x, y - 1.15f);
+        foreach (var (x, y) in new[] { (40f, 16f), (148f, 11f), (76f, -10f), (30f, -13f) }) Near("drape", x, y + 1.5f);
+
+        void Near(string shape, float x, float y) {
+            Transform n = Child(t, "Near " + shape);
+            n.position = new Vector3(x, y, 0f);
+            MireAssets.Set(n.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(-0.16f, 0f), "anchor", new Vector2(x, y));
+            Picture(n, Far[shape], Vector2.zero, 50, Color.white, 0.8f).sharedMaterial = MireAssets.Unlit;
+        }
+    }
+
     private static void Dress() {
-        Prop("shell", 1f, -0.1f, -3, 1.5f);
+        Prop("shell", 1f, -0.1f, -3, 1.1f).color = new Color(0.62f, 0.5f, 0.46f);
         foreach (Vector3 s in new[] { new Vector3(14, 0, 1), new Vector3(47, 5, 0.8f), new Vector3(82, 5, 0), new Vector3(126, -6, 1), new Vector3(70, -24, 1), new Vector3(8, -24, 0.9f), new Vector3(172, -6, 0.8f) })
             if (s.z > 0f) Prop("stump", s.x, s.y - 0.05f, -4, s.z, s.x % 2f > 0.5f);
         Prop("branch", -18f, -0.1f, -5, 1.3f); Prop("branch", 128f, -6.1f, -5, 1.4f, true); Prop("branch", 55f, 4.9f, -5, 1.1f); Prop("branch", 54f, -24.1f, -5, 1.1f, true);

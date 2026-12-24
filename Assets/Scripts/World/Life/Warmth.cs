@@ -15,6 +15,7 @@ public class Warmth : MonoBehaviour {
 
     private readonly List<CheckPoint> hearths = new();
     private Volume volume;
+    private LiftGammaGain tone;
     private Transform player;
     private float warm = 1f;
     private bool snap;
@@ -34,7 +35,7 @@ public class Warmth : MonoBehaviour {
         ColorAdjustments color = profile.Add<ColorAdjustments>();
         color.saturation.Override(ColdSaturation);
         // Lifted greys, so a dark bird stands out from cold ground.
-        LiftGammaGain tone = profile.Add<LiftGammaGain>();
+        tone = profile.Add<LiftGammaGain>();
         tone.gamma.Override(new Vector4(0.94f, 0.98f, 1.06f, 0.35f));
 
         volume = gameObject.AddComponent<Volume>();
@@ -58,6 +59,9 @@ public class Warmth : MonoBehaviour {
         hearths.AddRange(FindObjectsByType<CheckPoint>(FindObjectsSortMode.None));
         PlayerHealth health = FindFirstObjectByType<PlayerHealth>();
         player = health != null ? health.transform : null;
+        // Where light already follows him the blacks must stay black.
+        bool lit = FindFirstObjectByType<HeroGlow>() != null;
+        tone.gamma.Override(new Vector4(0.94f, 0.98f, 1.06f, lit ? 0.04f : 0.35f));
         // A region walked into is already what it is. Only lighting a hearth is seen happening.
         snap = true;
     }

@@ -198,7 +198,7 @@ public static class TerrainDresser {
                     var at = new Vector2(x + 0.5f, y + 0.5f);
                     if (bones.Exists(o => (o - at).sqrMagnitude < 24f * 24f)) continue;
                     bones.Add(at);
-                    SpriteRenderer sr = Piece(parent, Shapes[r.Next(2) == 0 ? "fossil_a" : "fossil_b"], at, 1, stone == null ? new Color(0.13f, 0.16f, 0.24f) : new Color(0.25f, 0.155f, 0.15f), 0.85f, r.Next(2) == 0);
+                    SpriteRenderer sr = Piece(parent, Shapes[r.Next(2) == 0 ? "fossil_a" : "fossil_b"], at, 1, stone == null ? new Color(0.13f, 0.16f, 0.24f) : new Color(tint.r * 0.21f, tint.g * 0.155f, tint.b * 0.17f), 0.85f, r.Next(2) == 0);
                     sr.transform.localRotation = Quaternion.Euler(0f, 0f, r.Next(-35, 35));
                 }
             }

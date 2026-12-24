@@ -110,7 +110,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 580
+        y: 1696
         width: 1430
         height: 1300
       alignment: 9
@@ -132,7 +132,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 272
+        y: 472
         width: 1400
         height: 300
       alignment: 9
@@ -154,7 +154,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 4
+        y: 204
         width: 1400
         height: 260
       alignment: 9
@@ -167,6 +167,94 @@ TextureImporter:
       bones: []
       spriteID: c51b4c9b4cd5d834f8e2c162c6bab63d
       internalID: 768604919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pool
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1088
+        width: 600
+        height: 600
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 806b8807a7b74ff47acf90ac7abedb5a
+      internalID: 1484054734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1208
+        width: 800
+        height: 480
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a8df427ca7d1b540a44e144dcf76e79
+      internalID: 600541163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drape
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 780
+        width: 1200
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac329c2fa5ca4a945801bbb41f85d8bc
+      internalID: 2014722792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mounds
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 1200
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf0ffc8468fa05c469f34400d79b0946
+      internalID: 360483882
       vertices: []
       indices: 
       edges: []
@@ -185,6 +273,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      dark: 600541163
+      drape: 2014722792
+      mounds: 360483882
+      pool: 1484054734
       ridge_1: -471433568
       ridge_2: 768604919
       tree: 1541625938

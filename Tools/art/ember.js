@@ -36,13 +36,22 @@ add('branch', 460, 330, (w, h) => K.tube([[20, h], [70, h * .62], [170, h * .36]
 add('sprout', 90, 110, (w, h) => ln(`M45 ${h}Q40 70 46 44`, C.stoneDark, 6) + p('M46 50Q12 48 10 16Q42 18 46 50Z', C.edge, 3) + p('M46 54Q80 46 82 20Q50 20 46 54Z', C.stone, 3) + K.glow(46, 34, 26, C.glow, .5));
 K.pack(items, 2040, 'EmberfallScenery', colors, bg);
 
+// Far and near things are out of focus, so only the plane he stands on is sharp.
+function soft(s, b) { return `<filter id="s${b}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${b}"/></filter><g filter="url(#s${b})">${s}</g>`; }
+const radial = (id, stops) => `<radialGradient id="${id}">${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+far.push({ name: 'pool', w: 600, h: 600, draw: () => radial('pool', [[0, '#fff', .95], [.25, '#fff', .62], [.55, '#fff', .22], [.8, '#fff', .05], [1, '#fff', 0]]) + '<circle cx="300" cy="300" r="300" fill="url(#pool)"/>', px: .5, py: .5 });
+far.push({ name: 'dark', w: 800, h: 480, draw: () => radial('dark', [[0, '#000', 0], [.45, '#000', 0], [.72, '#000', .42], [1, '#000', .94]]) + '<rect width="800" height="480" fill="url(#dark)" transform="translate(400 240) scale(1.42) translate(-400 -240)"/>', px: .5, py: .5 });
+// Black shapes between him and the glass: mounds with dead grass, and roots from above.
+far.push({ name: 'mounds', w: 1200, h: 190, draw: (w, h) => { const r = K.rng(31); let d = `M12 ${h - 8}`; for (let x = 12; x < w - 90; x += 88) d += `Q${x + 44} ${f(h * (.42 + r() * .42))} ${x + 88} ${h - 8}`; let s = `<path d="${d}Z" fill="#000"/>`; for (let i = 0; i < 26; i++) { const x = 60 + r() * (w - 120), l = 60 + r() * 84; s += `<path d="M${f(x)} ${h - 10}q${f((r() - .5) * 20)} ${f(-l * .6)} ${f((r() - .5) * 70)} ${f(-l)}" fill="none" stroke="#000" stroke-width="${f(4 + r() * 5)}" stroke-linecap="round"/>`; } return soft(s, 3); }, px: .5, py: 0 });
+far.push({ name: 'drape', w: 1200, h: 300, draw: (w, h) => { const r = K.rng(44); let s = ''; for (let i = 0; i < 22; i++) { const x = 60 + i * 50 + r() * 26, l = 70 + r() * 190; s += `<path d="M${f(x - 22)} 6Q${f(x - 6)} ${f(l * .5)} ${f(x + (r() - .5) * 30)} ${f(l)}Q${f(x + 10)} ${f(l * .5)} ${f(x + 26)} 6Z" fill="#000"/>`; } return soft(s, 3); }, px: .5, py: 1 });
+
 // THE TREE. White: the builder gives the colour. Its crown is broken off, and one light burns in the break.
 function tree(w, h) { const r = K.rng(12); let s = ''; const q = (pts, a, b) => { s += K.tube(pts, [a, b], '#fff', 0).replace(/stroke="[^"]*"/, 'stroke="none"'); };
     s += `<path d="M${w * .3} ${h}Q${w * .43} ${h * .8} ${w * .425} ${h * .5}T${w * .44} ${h * .12}L${w * .465} ${h * .15}L${w * .485} ${h * .07}L${w * .51} ${h * .14}L${w * .535} ${h * .06}L${w * .56} ${h * .13}Q${w * .57} ${h * .4} ${w * .58} ${h * .52}T${w * .72} ${h}Z" fill="#fff"/>`;
     const limb = (x, y, a, len, wd, deep) => { const e = [x + Math.cos(rad(a)) * len, y + Math.sin(rad(a)) * len], m = [x + Math.cos(rad(a + 16)) * len * .55, y + Math.sin(rad(a + 16)) * len * .55]; q([[x, y], m, e], wd, wd * .42); if (deep) for (const d of [-26, 20]) limb(e[0], e[1], a + d + (r() - .5) * 22, len * (.56 + r() * .2), wd * .42, deep - 1); };
     limb(w * .45, h * .56, 196, 300, 74, 4); limb(w * .55, h * .42, -22, 310, 78, 4); limb(w * .45, h * .32, 212, 220, 52, 3); limb(w * .55, h * .24, -40, 190, 46, 3); limb(w * .56, h * .66, -6, 210, 44, 3);
     return K.group(s, `translate(${w * .11} ${h * .2}) scale(.8)`); }
-far.push({ name: 'tree', w: 1430, h: 1300, draw: tree, px: .5, py: 0 });
+far.push({ name: 'tree', w: 1430, h: 1300, draw: (w, h) => soft(tree(w, h), 5), px: .5, py: 0 });
 function ridge(w, h, seed) { const r = K.rng(seed); let d = `M0 ${h}V${h * .6}`; for (let x = 0; x < w; x += 70) d += `Q${x + 20} ${f(h * (.25 + r() * .4))} ${x + 70} ${f(x + 70 >= w ? h * .6 : h * (.4 + r() * .35))}`; return `<path d="${d}V${h}Z" fill="#fff"/>`; }
-far.push({ name: 'ridge_1', w: 1400, h: 300, draw: (w, h) => ridge(w, h, 5), px: .5, py: .5 }, { name: 'ridge_2', w: 1400, h: 260, draw: (w, h) => ridge(w, h, 8), px: .5, py: .5 });
+far.push({ name: 'ridge_1', w: 1400, h: 300, draw: (w, h) => soft(ridge(w, h, 5), 7), px: .5, py: .5 }, { name: 'ridge_2', w: 1400, h: 260, draw: (w, h) => soft(ridge(w, h, 8), 4), px: .5, py: .5 });
 K.pack(far, 1440, 'EmberfallFar', [], bg);

@@ -93,12 +93,14 @@ public static class RegionKit {
     public static void Ledge(int a, int b, int top) => platforms.Add((a, b, top));
 
     // After the last Carve: gives the rock its body and its skin, then hangs the platforms.
-    public static void Skin(string edges, Color surface, Color deep, params (Rect, Color)[] moods) {
+    public static void Skin(string edges, Color surface, Color deep, params (Rect, Color)[] moods) => Skin(edges, surface, deep, 1f, moods);
+    public static void Skin(string edges, Color surface, Color deep, float falloff, params (Rect, Color)[] moods) {
         Map.CompressBounds();
         TilemapDresser.RebuildCollision(Map);
         var skin = new SerializedObject(Map.GetComponent<TerrainSkin>());
         skin.FindProperty("surface").colorValue = surface;
         skin.FindProperty("deep").colorValue = deep;
+        skin.FindProperty("falloff").floatValue = falloff;
         skin.ApplyModifiedPropertiesWithoutUndo();
         TerrainDresser.Skin(Map, edges, moods);
         foreach ((int a, int b, int top) in platforms) Platform(a, b, top);

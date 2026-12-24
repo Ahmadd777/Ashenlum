@@ -114,3 +114,33 @@ The gap numbers, the recovery lengths and the region table are our own choices, 
 - A gap that teaches an ability must be possible with that ability alone. Measure it by script with and without, and in both wind and calm.
 - `DoorSign` paints black rock over and under a way out. It stops at any other room in the baked map, so bake the map after moving rooms.
 - Ashenlum > Make the Windows game writes a build to `%USERPROFILE%/Ashenlum-Build`. Do it before every release claim: the editor hides missing shaders and scenes.
+
+## What the Hollow Knight videos taught us (2026-12-24)
+
+Read in full: Overanalyzing Hallownest Ep. 0 (King's Pass), Boss Keys on Hollow Knight, The Subtle Details, Breaking down
+the art style, How to Design GREAT Metroidvania Levels. Looked at: stills of one longplay (minutes 7 to 37) and one boss fight every 0.1 s.
+We take the methods, never the pictures or the places.
+
+**Light.** Measured on 16 stills of that longplay (compressed video, so roughly): the middle pixel is 1 to 29 of 255, 37 to 83% of the
+picture is black (under 16) and at most 2.1% is bright (over 160). Our old Emberfall was 83 to 135 in the middle, and 14 to 32% bright: everything shouted.
+- Target for a room: middle 15 to 35, bright under 3%, black 30% or more. Measure a screenshot before calling a room finished.
+- Solid rock is black. Only its edge is lit (`TerrainSkin.falloff` 2.6). Stones drawn all through the rock pull the eye off the player.
+- Our hero is black where theirs is white, so ours needs light behind him: `HeroGlow`. The brightest place on screen is where he stands.
+- Far things are lighter, hazier and blurred; near things are black and blurred; only his own plane is sharp. The glass is dark at its edges.
+- One strong colour is kept for danger, and nothing harmless wears it.
+
+**The first room.** It teaches one thing at a time, by a place that cannot be passed without it, then a safe test of it, then an enemy.
+Words appear only if he hesitates, except for what no other game has. For us that is Give.
+- The first strange thing (their blue cocoon) comes right after he feels he understands. Leave it unexplained.
+- A secret a few steps the wrong way from the start teaches him to look everywhere.
+- A hard way across that is possible but not asked for makes the player tell a friend about it.
+
+**The map.** A narrow start, then one ability opens many places at once. Every important place has at least two ways in.
+- One room of the old region already wears the next one's leaves, sound and light. Colour changes inside that room, never at a door.
+- The first pass goes the long way round; a gate opened from the far side makes the second pass short.
+- The way folds back on itself. An S packs into a square and gives neighbours to join; a line gives nothing.
+
+**The order of work.** Write each room's purpose, enemies, obstacles, reward and exits. Build it in plain blocks. Walk it until it is good.
+Only then draw it. We drew first and asked later, which is why rooms looked full and played empty.
+
+**Touch.** Everything he hits answers, and leaves something behind. Boss hits: a white cross, one burst of colour, then calm again in about 0.4 s.

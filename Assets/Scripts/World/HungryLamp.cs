@@ -33,7 +33,7 @@ public class HungryLamp : Interactable {
     }
 
     protected override bool CanInteract => !lit;
-    protected override string PromptVerb => $"{verb} ({price} health)";
+    protected override string PromptVerb => $"{verb} ({price})";
 
     protected override void Interact() {
         PlayerHealth health = Player.GetComponentInParent<PlayerHealth>();
