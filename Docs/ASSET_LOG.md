@@ -20,3 +20,5 @@ for the Steam AI disclosure.
 | Assets/Sprites/Spires/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sprites/DimArchive/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 | Assets/Sprites/MirrorLake/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
+
+- 2026-12-24 `Assets/Sprites/Emberfall/*.png`: scenery and far tree of Emberfall, drawn as code by Claude (`Tools/art/ember.js`).

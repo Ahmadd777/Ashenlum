@@ -714,6 +714,9 @@ public static class Playtest {
             bool ground = move.LastOnGroundTime > 0.1f;
             bool there = ground && Mathf.Abs(x - goal.x) < 1.4f && Mathf.Abs(feet - goal.y) < 0.6f;
             if (there && goal.mode == "feed")
+                foreach (CheckPoint c in Object.FindObjectsByType<CheckPoint>(FindObjectsSortMode.None))
+                    if (!c.Discovered && Mathf.Abs(c.transform.position.x - goal.x) < 2f && Mathf.Abs(c.transform.position.y - goal.y) < 6f) c.SendMessage("Interact");
+            if (there && goal.mode == "feed")
                 foreach (HungryLamp l in Object.FindObjectsByType<HungryLamp>(FindObjectsSortMode.None))
                     if (Mathf.Abs(l.transform.position.x - goal.x) < 2f && Mathf.Abs(l.transform.position.y - goal.y) < 2f) l.SendMessage("Interact");
             if (there) { Next(); return s; }
@@ -760,9 +763,9 @@ public static class Playtest {
         PlayerInput.Autoplay = () => new PlayerInput.Scripted();
         SaveSystem.SaveRun(2, new GameRunProfile { freshRun = true }.ToSave());
         game.LoadProfile(2);
-        yield return Settle("Start");
+        yield return Settle("Emberfall");
         void Check(bool good, string what) { Debug.Log($"[STORY] {(good ? "ok   " : "WRONG")} {what}"); if (!good) wrong.Add(what); }
-        Check(Scene() == "Start" && game.activeRun.defeatedBosses.Count == 0, "a new game opens in Ashfall with nothing beaten");
+        Check(Scene() == "Emberfall" && game.activeRun.defeatedBosses.Count == 0, "a new game opens in Emberfall with nothing beaten");
 
         foreach ((string scene, string door, string boss, AbilityType[] gifts) in new[] {
             ("Start", "", "", new[] { AbilityType.Dash }),

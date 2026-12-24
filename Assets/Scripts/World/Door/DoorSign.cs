@@ -25,6 +25,7 @@ public class DoorSign : MonoBehaviour {
     private Color tint;
 
     public static Color TintOf(string scene) => scene switch {
+        "Emberfall"   => new Color(1f, 0.78f, 0.5f),
         "Start"       => new Color(0.62f, 0.72f, 1f),
         "Right"       => new Color(0.62f, 0.95f, 0.42f),
         "Mire"        => new Color(0.3f, 0.9f, 0.75f),
@@ -39,6 +40,7 @@ public class DoorSign : MonoBehaviour {
 
     // The bird is cut from the rock of the room it stands in.
     private static Color StoneOf(string scene) => scene switch {
+        "Emberfall"   => new Color(0.6f, 0.5f, 0.46f),
         "Start"       => new Color(0.42f, 0.44f, 0.54f),
         "Right"       => new Color(0.4f, 0.52f, 0.4f),
         "Mire"        => new Color(0.5f, 0.6f, 0.85f),

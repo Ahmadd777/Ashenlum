@@ -20,6 +20,7 @@ public class MusicDirector : MonoBehaviour {
 
     private static readonly Dictionary<string, Place> places = new() {
         { "MainMenu", new Place("Menu", null, false) },
+        { "Emberfall", new Place("Ashfall", "AirAshfall") },
         { "Start", new Place("Ashfall", "AirAshfall") },
         { "Right", new Place("Verdant", "AirVerdant") },
         { "Mire", new Place("Mire", "AirMire") },

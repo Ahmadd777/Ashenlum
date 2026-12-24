@@ -26,6 +26,7 @@ public static class LifeDresser {
     }
 
     private static readonly Dictionary<string, Look> Looks = new Dictionary<string, Look> {
+        ["Emberfall"] = new Look { set = "ash", glow = new Color(1f, 0.8f, 0.52f), area = Rect.MinMaxRect(-50, -34, 200, 66), sparse = true, low = new[] { "bones", "skull", "rubble" } },
         ["Start"] = new Look { set = "ash", far = new Color(0.25f, 0.33f, 0.44f), glow = new Color(0.62f, 0.9f, 1f), area = Rect.MinMaxRect(-102, -103, 185, 33), foes = true,
             ruins = new[] { "far_arch", "far_ribs", "far_tower", "far_bird" }, tall = new[] { "statue", "pillar", "statue_broken", "graves" }, low = new[] { "bones", "skull", "candles", "graves" } },
         ["Right"] = new Look { set = "moss", far = new Color(0.22f, 0.37f, 0.28f), glow = new Color(0.86f, 1f, 0.5f), area = Rect.MinMaxRect(123, -133, 479, 74), foes = true,

@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour {
     public GameAssetDatabase Assets => assetDatabase;
 
     // Default Spawn Scene
-    private string startingScene = "Start";
+    private string startingScene = "Emberfall";
 
     // Or Continue loads straight back into the menu.
     [SerializeField] private string menuScene = "MainMenu";

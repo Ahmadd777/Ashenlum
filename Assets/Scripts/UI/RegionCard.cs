@@ -23,6 +23,7 @@ public class RegionCard : MonoBehaviour {
     public static void Expect(string scene) => expected = scene;
 
     private static string LineOf(string scene) => scene switch {
+        "Emberfall"   => "Where you fell",
         "Start"       => "Where the last light fell",
         "Right"       => "The wood that still breathes",
         "Mire"        => "Every lamp here is hungry",

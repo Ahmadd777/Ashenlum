@@ -38,5 +38,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ascent.unity
     guid: 90a7c2d45b252404592e3c2ed63b547b
+  - enabled: 1
+    path: Assets/Scenes/Emberfall.unity
+    guid: 9a9130f466fa76c43b8241080266f46f
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

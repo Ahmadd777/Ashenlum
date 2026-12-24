@@ -106,6 +106,9 @@ Each step ends with a walk by keys from its first door to its last, no moving th
 - [x] The first piece of Give: a cold hearth takes 25 health and the colour of its surroundings returns for good
   (`Warmth.cs`, `CheckPoint.cs`). Seen working in the Garden. Ashfall's only hearth is about 55 units below the
   first room, so the opening stays grey too long: the new Ashfall puts one within the first minute
+- [x] Emberfall, a new first region before the old Ashfall (`EmberBuilder.cs`): the fall, the tree in the sky, the first
+  hearth in the third room, roots that open for light, the first bird, a loop home, a hole down to the old road.
+  Walked by keys with enemies on. Still missing: the bird's words and its place in the village, an enemy of its own
 - [ ] 1. Ashfall again: Give, colour coming back, the ember left at death, the first bird saved
 - [ ] 2. The Trunk and the village; all doors moved to it
 - [ ] 3. The Garden, with the first boss inside the story

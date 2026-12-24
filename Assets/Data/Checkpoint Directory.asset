@@ -55,3 +55,6 @@ MonoBehaviour:
   - id: ascent_checkpoint
     displayName: The Last Stair
     scene: Ascent
+  - id: ember_checkpoint
+    displayName: Emberfall
+    scene: Emberfall
