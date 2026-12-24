@@ -2,6 +2,7 @@
 
 Ashenlum is a 2D metroidvania in the spirit of Hollow Knight, headed for a commercial Steam
 release. Ahmad develops it alone with Claude; Hamza built most of the first version (2026).
+**`Docs/REDESIGN.md` is the current plan (2026-12-24) and wins over every other design document.**
 Read `Docs/START_HERE.md` first (the brief and what to do now), then `Docs/PLAN.md` (schedule and
 the task list), `Docs/REGIONS.md` (the world), then `Docs/GDD.md` for what
 the game is and `Docs/ART_PIPELINE.md` for how art and audio are made (AI-generated,
