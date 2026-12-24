@@ -51,31 +51,26 @@ you burn through, when enough of the shell is gone.
    - **Give:** you hold the button until nothing is left of you. The game lets you do what it never let you do before: give the last point. Black. Silence. Then a morning, in colour, and you are Wick,
      walking through it, and in the ash lies something small and warm.
 
-## 5. The opening film: 65 seconds, 14 shots, no words
+## 5. The opening: a manga in plain English
 
-It exists as a moving sketch with sound: `Docs/concept/film.html` (open it in a browser). Two people who knew nothing saw it silent. How films are made: skill `ashenlum-films`.
-One drawing for each shot, one thing moves in it. A tap shows how to skip, holding for a second skips.
+**Ahmad saw the wordless film on 2026-12-24 and understood nothing.** He asked for English and for manga. So the story is now told in words anyone can read, and drawn as a manga:
+`Docs/concept/manga.html` (open it in a browser). The wordless one stays in `film.html` only as a record. How it is made: skill `ashenlum-films`.
 
-| s | Shot | Moves | Heard |
-| --- | --- | --- | --- |
-| 3.6 | Black. A heartbeat of light, very small | The light | One low note for each beat |
-| 6 | The light is a great bird asleep on a green tree | It breathes, the camera creeps in | The tune of the light, five notes, once |
-| 4.5 | Small birds on the branches | One after another turns to the light | Birds |
-| 6 | One of them, with three tall feathers. Behind him the dark comes along the branch | He shakes, his breath freezes, he jumps back into the light | The birds stop. Wind, frost cracking |
-| 4.4 | The same tree. The light fades, as it always does | It dims | Three notes of the tune. It breaks off |
-| 3.6 | His eye, with the flame in it | The flame shrinks, the pupil grows | A heart, faster |
-| 4.6 | Everyone sleeps. He does not | He walks toward the last glow | Small steps |
-| 3.6 | He stands before the sleeping bird, the fire in its chest | His wing reaches for it | Rising |
-| 2.6 | Feathers close around the fire | They close | A hit |
-| 3 | Black | | **Silence** |
-| 6 | The same tree, grey | Leaves turn to ash as they fall, birds freeze | Wind |
-| 5.6 | The fire in a gold cage. Before it he, his three feathers now gold: a crown. He is still shaking | The camera pulls back | The tune, wrong |
-| 4.2 | One spark slips out between the bars, past his beak | His eye snaps open | One high note |
-| 7 | It falls past dead branches and frozen birds | Everything goes up past it, it gets smaller | The note goes down |
-| | A hill of ash. It goes out. **From here it is the game**: three presses wake him | He waits for you | Your presses play the notes that were missing |
+The reader turns it himself, one panel for each press. Black ink on white paper. **Only fire has a colour**: when it is stolen the page has none, and the gutters turn from white to black.
 
-What the two viewers told us: the first took the thief for greedy, so the dark now visibly comes for him, and the theft is one clear picture. The second said without being told: "I am the escaped bit of the fire", and wanted to climb
-the tree and bring the green back. Still weak: whose eye it is takes a second look. Neither heard the sound or saw it move; Ahmad is the first who does.
+| Page | Panels | Words |
+| --- | --- | --- |
+| 1 | The tree and the Phoenix; four warm birds; it sleeps | AT THE TOP OF A GREAT TREE LIVED THE PHOENIX, THE BIRD OF FIRE. / ITS FIRE KEPT EVERY BIRD WARM. / ONCE A YEAR, THE PHOENIX SLEPT FOR ONE DARK NIGHT. |
+| 2 | Morning; the magpie shakes; his eyes with the fire in them | IN THE MORNING, IT ALWAYS WOKE UP. / BUT ONE BIRD WAS AFRAID OF THE DARK. "WHAT IF IT NEVER WAKES UP?" / "I WILL TAKE ITS FIRE." |
+| 3 | He tiptoes; SNATCH! | SO, WHILE THE PHOENIX SLEPT... / ...HE STOLE ITS FIRE! "MINE!" |
+| 4 | The same three pictures as page 1, dead | WITHOUT ITS FIRE, THE PHOENIX TURNED TO ASH. AND THE TREE DIED. / EVERY BIRD FROZE. / AND THE MORNING NEVER CAME. |
+| 5 | King, crown, cage; the spark; his rage | HE LOCKED THE FIRE IN A CAGE, AND CALLED HIMSELF KING. "NOW IT IS MINE. FOREVER!" / BUT ONE SMALL SPARK GOT AWAY. / "COME BACK!" |
+| 6 | The fall; a small bird in ice; BA-DUMP | IT FELL DOWN, AND DOWN, AND DOWN. / DOWN THERE WAS A LITTLE FROZEN BIRD. / THE SPARK WENT INTO ITS HEART. |
+| 7 | You, one whole page | THIS IS YOU. |
+| 8 | The whole way on one picture: you below, the King above | CLIMB THE TREE. TAKE THE FIRE BACK. |
+
+The last page grows until it is the first room. In the game the Keeper is called **the King**: one short word everybody knows. He is a magpie with three tall feathers, and wears a crown.
+**You have a flame on your head** where he has feathers: two black birds with a tuft were taken for the same one. The flame is also the best place to show how strong you are: the less shell, the higher it burns.
 
 ## 6. The first ten minutes
 

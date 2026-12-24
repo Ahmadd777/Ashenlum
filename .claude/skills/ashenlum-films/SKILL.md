@@ -12,9 +12,18 @@ If the player can do it himself, he does it. A film is only for what he cannot d
 
 | Kind | Length | Where it runs |
 | --- | --- | --- |
-| Film (opening, turn, endings) | 40-70 s | Its own drawings, ends in the picture the game begins with |
+| Story pages (opening, turn, endings) | 6-8 pages, about a minute, turned by the player | Manga, ends in the picture the game begins with |
 | Entrance (boss, new region) | 3-6 s | In the room, the camera moves, he stands. Second time: under 1 s |
 | Small scene (a bird wakes) | 2-8 s | In the room, he can still move |
+
+## How Ashenlum tells its story (Ahmad, 2026-12-24)
+
+- **Manga pages in plain English**, turned by the player. The worked example is `Docs/concept/manga.html`; `FILM=manga bash Tools/watch/filmsheet.sh "3:3,8:2"` lays out panel 3 after 3 s and panel 8 after 2 s.
+- Black ink, white paper, dots for grey. Only fire has a colour. White gutters while the world is alive, black ones after the theft.
+- Every panel: one idea, one sentence of at most nine easy words. The story must be complete when only the words are read, *and* when only the pictures are seen.
+- Say who the player is and what he has to do, in those words, with a picture of the whole way.
+- At most three panels on a page, one of them big. No text over a face, over the thing the panel is about, or under the sign for the next page.
+- A Claude viewer finds faults; it never proves that something is clear. That takes Ahmad or another person.
 
 ## Making one
 
@@ -27,11 +36,11 @@ If the player can do it himself, he does it. A film is only for what he cannot d
 
 ## Rules
 
-- The Keeper always has three tall feathers, later golden: the crown. No other bird has them.
+- The King is a magpie with three tall feathers, later with a crown. No other bird has them. The player is the smallest bird, all black, with fire in its cracks. The others are round and white.
 - The great tree always stands in the same place on the screen.
 - Warm is alive, grey is cold. Colour in a film means what it means in the game.
 - The light has one tune, five notes. In a film it is broken off. It is finished by the player.
-- No words, or eight at most. Nobody explains.
+- Short words, said plainly. The film without words was understood by nobody who counts.
 - Nothing flashes more than three times in a second.
 
 ## Into Unity

@@ -242,3 +242,29 @@ A signal at its end gives control back to the player. Small scenes between birds
 - Three different birds had head feathers, so the mark that should have told him apart told nothing. A mark belongs to one.
 - "Who does it to whom" belongs in one wide picture. Close-ups of hands alone were read as a flame growing wings.
 - The cold viewers are not fully cold: the project's own notes come with their session. They say so in their reports; count only what they tie to a second of the film.
+
+## 12. The film nobody understood, and manga (2026-12-25)
+
+**What happened.** Two Claude viewers retold the wordless film almost completely. Ahmad, the first real person, wrote that he understood nothing. The viewers were given a sheet of stills and told to interpret; that is a task, and they are good at it.
+A player does not interpret, he waits to be told. **From now on a Claude viewer can only find faults. It can never prove that something is clear.** Only people can.
+- "No words" is a style for makers who have a hundred drawings for one feeling. With fourteen we have to say it.
+- Say it in this order: who lives here, what is good, who breaks it, what it costs, who are you, what do you do now.
+- Our player may read English as a third language: one short sentence for each panel, words from the first year of school, no name that is not needed.
+
+**Manga (6 rules, iOshrMPg_S0; effects, 1eH9VRHbeqE; search: clipstudio.net/how-to-draw/archives/160963, globalcomix.com/news/details/260).**
+- Few panels: fewer and larger means slower and stronger. One panel on each page is the big one and holds what matters. A single picture on a page is a shout.
+- One idea in a panel. The line from balloon to balloon is the way the eye goes: corner first, answer lower down. We read left to right, because the words are English.
+- Stay on one side of two characters. The one who looks right goes on looking right.
+- Silence is a panel too. The last panel of a page asks, the first of the next one answers.
+- Lines that run to one point start thick at the edge and thin out before the thing that matters; they come in bundles and are not all equally long. Grey is made of dots. A sound is drawn, not written.
+
+**Games.** Gravity Rush (skimmed, w4aC5F3yq_0) tells its talking scenes as comic pages: one panel fills most of the screen, its neighbours look in from the edges, a small sign in the corner waits for the button. Big moments are played in the engine.
+inFamous (making of, WplrwsW0UzE): rough words, sketches, a rough voice, all on one timeline; drawings only after that works; painted in layers, moved a little in depth.
+
+**Found out by making it.**
+- One colour does more than twenty. With fire alone in colour, the theft needs no explanation: the page goes grey.
+- Showing page 1 again, dead, in the same three frames says more than any sentence about the disaster.
+- A black bird on black needs a white edge drawn round it. A black brow must stay on the head, or it floats as a bar.
+- The reader who looked for faults found: hero and thief looked alike (now one has a flame, the other feathers); "go out" next to "got out"; "it" for two different things; names in speech balloons, as if the birds said them; a tree that was a cloud; an eye alone, and nobody knew whose.
+- A finished panel stands still. Only the newest one moves, and that also halves the cost.
+- Letters drawn with the same pen look the same on every machine and cost no licence.
