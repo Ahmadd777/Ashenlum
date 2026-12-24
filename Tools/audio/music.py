@@ -1,4 +1,5 @@
-# The score. One tune, the Ember motif, dressed for every region; bosses play it faster and angrier.
+# The score. One tune, the Ember motif. Between fights there is almost nothing: a low note held, a voice far off, the
+# tune once and slowly. That is why a boss is loud: nobody has heard music for ten minutes. (Learned from Dark Souls, 2026-12-24.)
 # Run: py -3 Tools/audio/music.py [track ...]  (writes wav to Temp/audio/music; encode.ps1 makes the mp3)
 # Every region runs at 72 beats a minute, so the Ember drums fit under any of them when health is low.
 # A file is its loop plus TAIL seconds of ringing: the game starts the next round under the tail.
@@ -66,7 +67,7 @@ class Score:
                 b, g = h if isinstance(h, tuple) else (h, 1)
                 self.put((inst, None, 0), bar, b, gain * g, pan, wet, .004)
 
-    def finish(self, hall_sec=2.6, dark=4500):
+    def finish(self, hall_sec=2.6, dark=2300):
         ir = room(hall_sec, dark)
         w = np.stack([fftconvolve(self.wet[:, i], ir[:, i])[:len(self.dry)] for i in (0, 1)], 1)
         y = self.dry + w
@@ -125,6 +126,19 @@ def snare(): return (band(noise(.3), 900, 7000, 1) * hit(.3, .001, .06) + tone(s
 def anvil(): return metal(698, 1.3, .3, (1, 1.47, 2.09, 2.56, 3.9), .8) * .35
 def chain(): return sum(np.roll(fit(metal(kit.v2(1900), .1, .03, (1, 1.7, 2.6)), n(.5)), n(.07 * i)) for i in range(5)) * .15
 def heart(): return mix((tone(slide(.3, [(0, 90), (.3, 42)])) * hit(.3, .004, .07), 1.2, 0), (tone(slide(.3, [(0, 80), (.3, 40)])) * hit(.3, .004, .06), .8, .24))
+@wide
+def basso(m, s): s += 1.2; y = saw(drift(m, s, 3.6, .003, .8), None, 30, .95) + .10 * noise(s); return band(band(y, 38, None, 1), None, 620, 1) * swell(s, .8, 1.1) * (.8 + .2 * lazy(s, 3, 0, 1)) * .5
+def monks(m, s): return men((m,), s + 1.8, 1.3, 1.9, 'o', .1, .10) * .55
+def dirge(m, s): return men((m, m - 12), s + 1.2, .5, 1.3, 'a', .1, .08) * .6
+@wide
+def shiver(m, s): s += 1.5; return band(saw(drift(m, s, 6.3, .006, 0), None, 12, 1.1) * (.6 + .4 * np.sin(2 * np.pi * 9.7 * t(s))), 300, 1500, 1) * swell(s, 1.6, 1.6) * .16
+def horn(m, s):
+    s += .5; e = swell(s, .28, .6); y = saw(drift(m, s, 4.2, .004, .5), None, 18, .9); return drive(band(y, None, 300, 1) * (1 - e) + band(y, None, 850, 1) * e, 1.8) * e * .5
+def gong(m, s): return iron(hz(m), 7, 2.4, .5) * .4
+def boom(): return sub(36, 2.2, .55, 2.2, 2.2) * .9 + fit(thud(50, 420, .5, .09), n(2.2)) * .7
+def plate(): return fit(iron(110, 2., .4, .7), n(2.)) * .35 + fit(thud(200, 2000, .08, .015), n(2.)) * .4
+def groan(): r = kit.rng; return creak(1.8, [(0, r.uniform(8, 14)), (.9, r.uniform(20, 34)), (1.8, 9)], (90, 190, 380), .2) * swell(1.8, .4, .8) * .8
+def slow(line): return [(a, b * 2) for a, b in line]
 kit.v2 = lambda x: x * (1 + rng.uniform(-.1, .1))
 
 A8, B8, C8, D8 = range(0, 8), range(8, 16), range(16, 24), range(24, 32)
@@ -136,121 +150,47 @@ def track(level):
 
 
 # ── regions, all at 72 ──
-@track(-25)
-def Menu():  # the whole tune, plainly: a piano in an empty hall
-    s = Score(50, MINOR, 72, 24)
-    s.chords(pad, range(24), .5); s.chords(oohs, [*B8, *C8], .35, octave=1, steps=(0, 4))
-    s.figure(piano, A8, .5, (0, 4, 7, 9, 11, 9, 7, 4), length=2)
-    s.figure(piano, [*B8, *C8], .3, (0, 4, 7, 4, 9, 4, 7, 4), octave=0, length=2)
-    s.tune(CALL + ANSWER, piano, 8, .8, 2); s.tune(CALL + ANSWER, strings, 16, .55, 1); s.tune(CALL + ANSWER, glass, 16, .3, 3, .3, .7)
-    return s, 3.4
+def night(tonic, scale, first, second, roots=(0, 0, 5, 0, 1, 0), voices=(0, 4), cold=0., extra=None):
+    """A held low note that moves every four bars, two or three voices over it, the tune once at half speed, and room."""
+    s = Score(tonic, scale, 72, 24)
+    for i, q in enumerate(roots):
+        q -= 7 if q > 4 else 0; s.put((basso, s.note(q, -1), 16), i * 4, 0, .75, 0, .4); s.put((drone, s.note(q, -1), 16), i * 4, 0, .30, 0, .4)
+        if i in (1, 3, 4, 5): [s.put((monks, s.note(q + k, 0), 12), i * 4, 2, .42, (-1) ** j * .4, .7) for j, k in enumerate(voices)]
+        if cold and i % 2: s.put((shiver, s.note(q + 7, 2), 10), i * 4 + 1, 0, cold, .5, .8); s.put((shiver, s.note(q + 8, 2), 8), i * 4 + 1, 2, cold * .8, -.5, .8)
+    s.tune(slow(CALL), first, 6, .55, 0, -.2, .6); s.tune(slow(ANSWER)[:9], second, 15, .5, 0, .25, .7)
+    for b, q in ((0, 0), (14, 0)): s.put((boom, None, 0), b, 0, .5, 0, .6); s.put((gong, s.note(q, -1), 4), b, 0, .5, -.2, .8)
+    if extra: extra(s)
+    return s
 
-@track(-27)
-def Ashfall():  # cold and nearly empty, the tune only half remembered
-    s = Score(45, MINOR, 72, 24)
-    for b in range(0, 24, 4): s.put((drone, 33, 16), b, 0, .7, 0, .4)
-    s.chords(pad, [*A8], .4, WAIT, 1); s.chords(pad, [*B8, *C8], .4, SONG, 1)
-    for b in A8:
-        r = WAIT[b]; r -= 7 if r > 4 else 0
-        s.put((piano, s.note(r, 1), 3), b, 0, .6, -.2, .6); s.put((piano, s.note(r + 4, 2), 2), b, 1.5 if b % 2 else 2.5, .4, .3, .6)
-        if b % 4 == 3: s.put((glass, s.note(r + 8, 3), 2), b, 3, .3, .5, .8)
-    s.tune(CALL, piano, 8, .75, 2, wet=.6); s.tune(ANSWER, piano, 12, .7, 2, wet=.6); s.figure(piano, B8, .3, (0, None, 4, None, 9, None, 7, None), octave=1)
-    s.tune(CALL + ANSWER, cello, 16, .6, 1, -.15, .5); s.figure(harp, C8, .22, (0, 4, 7, 9, 11, 9, 7, 4), octave=2)
-    return s, 3.6
+@track(-29)
+def Menu():
+    s = night(38, MINOR, cello, dirge, (0, 0, 5, 3, 0, 0), (0, 4, 9)); s.tune(slow(CALL), monks, 6, .35, 0, .3, .8); return s, 4.6
+@track(-33)
+def Ashfall(): return night(33 + 12, MINOR, cello, cello, (0, 0, 5, 0, 3, 0), (0, 4)), 4.6
+@track(-32)
+def Verdant(): return night(38, PHRYGIAN, cello, monks, (0, 0, 1, 0, 5, 0), (0, 4), .25, lambda s: [s.put((groan, None, 0), b, 1, .5, p, .7) for b, p in ((3, -.6), (11, .5), (20, -.2))]), 4.0
+@track(-32)
+def Mire(): return night(40, PHRYGIAN, dirge, cello, (0, 1, 0, 0, 1, 0), (0, 1, 4), .3), 5.0
+@track(-31)
+def Cinder(): return night(36, HARMONIC, horn, cello, (0, 0, 5, 5, 1, 0), (0, 4), 0, lambda s: (s.beatline(plate, range(1, 24, 4), .5, (2, (3.5, .4)), .3, .6), s.beatline(boom, range(3, 24, 4), .4, (0,)))), 3.6
+@track(-32)
+def Spires(): return night(40, MINOR, monks, cello, (0, 5, 0, 3, 0, 0), (0, 4, 9), .35), 5.4
+@track(-33)
+def Archive(): return night(43, PHRYGIAN, cello, dirge, (0, 0, 1, 0, 0, 1), (0, 1), .3, lambda s: ([s.put((groan, None, 0), b, 2, .5, p, .8) for b, p in ((5, .6), (13, -.5), (21, .2))], [s.put((piano, s.note(0, -1), 6), b, 0, .4, -.3, .9) for b in (2, 10, 18)])), 5.0
+@track(-33)
+def Lake(): return night(37 + 12, MINOR, monks, monks, (0, 0, 3, 0, 5, 0), (0, 4, 8), .4), 6.0
+@track(-31)
+def Shop(): # the one warm room, and even here somebody hums it in a low voice
+    s = Score(41, MINOR, 72, 24)
+    for i, q in enumerate((0, 3, 5, 0, 3, 4)): q -= 7 if q > 4 else 0; s.put((basso, s.note(q, -1), 16), i * 4, 0, .5, 0, .2); [s.put((piano, s.note(q + k, 1), 6), i * 4 + j, 0, .35, .2, .4) for j, k in enumerate((0, 4, 7))]
+    s.tune(slow(CALL), oohs, 6, .5, 0, .2, .3); s.tune(slow(ANSWER)[:9], cello, 15, .5, 0, -.2, .3); return s, 2.0
+@track(-30)
+def Throne(): return night(34, HARMONIC, dirge, horn, (0, 0, 5, 1, 4, 0), (0, 4, 7, 9), .3, lambda s: s.chords(organ, [*range(8, 12), *range(16, 24)], .22, (0,) * 8, 0, (0, 4))), 5.6
 
-@track(-26)
-def Verdant():  # the wood still breathes: harp running, a flute on top
-    s = Score(50, DORIAN, 72, 24)
-    s.figure(harp, range(24), .5, (0, 4, 7, 9, 11, 9, 7, 4), octave=1); s.figure(harp, [*B8, *C8], .22, (None, 11, None, 14, None, 16, None, 11), octave=2, pan=-.5)
-    s.chords(pad, range(24), .32); s.chords(strings, C8, .28, octave=1, steps=(0, 4, 9))
-    s.figure(bass, range(24), .35, (0, None, None, None, 4, None, 0, None), octave=-1, length=.9, wet=.1)
-    s.tune([(None, 0)][:0] + CALL + ANSWER, flute, 8, .6, 2, .15, .5); s.tune(CALL + ANSWER, ocarina, 16, .5, 2, -.2, .5)
-    s.tune([(2, 3), (4, 1), (5, 3), (4, 1), (5, 2), (7, 2), (6, 4), (4, 3), (2, 1), (4, 3), (3, 1), (2, 2), (4, 2), (2, 4)], flute, 16, .32, 2, .4, .5)
-    s.beatline(frame, [*B8, *C8], .35, (0, 1.5, (2.5, .6))); s.beatline(shaker, [*B8, *C8], .5, [(i * .5, 1 if i % 2 else .5) for i in range(8)], .4)
-    for b in (1, 3, 5, 7): s.tune([(9, .25), (11, .25), (9, .25), (13, .75)], flute, b, .16, 2, .5, .8)
-    return s, 2.6
-
-@track(-26)
-def Mire():  # wrong notes under water; the lamps answer
-    s = Score(40, PHRYGIAN, 72, 24)
-    for b in range(0, 24, 4): s.put((drone, 28, 16), b, 0, .8, 0, .4)
-    s.figure(marimba, range(24), .5, (0, None, 4, 5, None, 4, 1, None), (0, 0, 1, 0, 0, 0, 5, 1), 1, wet=.5)
-    s.chords(oohs, range(24), .5, (0, 0, 1, 0, 0, 0, 5, 1), 1, (0, 4, 8))
-    s.tune(CALL + ANSWER, cello, 8, .6, 1, -.2, .5); s.tune(CALL + ANSWER, glass, 16, .55, 3, .2, .8); s.tune(CALL + ANSWER, choir, 16, .35, 1, wet=.6)
-    for b in A8: s.put((glass, s.note((11, 8, 12, 9)[b % 4], 2), 2), b, 1 + b % 3, .35, .5 * (-1) ** b, .9)
-    s.beatline(frame, [*B8, *C8], .4, (0, (.75, .4), 2, (3.5, .5))); s.beatline(taiko, C8, .35, (0,))
-    return s, 3.4
-
-@track(-25)
-def Cinder():  # a factory that forgot to stop
-    s = Score(48, HARMONIC, 72, 24)
-    s.figure(spicc, range(24), .55, (0, 0, 7, 0, 0, 4, 0, 2) * 2, SONG, 0, .25, .3, .25)
-    s.figure(bass, range(24), .5, (0, None, None, 0, None, None, 4, None), octave=-1, length=.7, wet=.1)
-    s.beatline(taiko, range(24), .55, (0, (1.75, .5), 2.5)); s.beatline(anvil, range(24), .4, (1, 3), .35, .5); s.beatline(chain, range(0, 24, 2), .5, (3.5,), -.5, .5)
-    s.beatline(stick, [*B8, *C8], .5, [i * .25 for i in (2, 3, 6, 10, 11, 14)], -.3)
-    s.chords(brass, [0, 2, 4, 6], .3, octave=-1, steps=(0, 4), beats=6)
-    s.tune(CALL + ANSWER, brass, 8, .5, 0, wet=.4); s.tune(CALL + ANSWER, strings, 16, .5, 1); s.tune(CALL + ANSWER, brass, 16, .35, 0, wet=.4); s.chords(choir, C8, .3, octave=1, steps=(0, 4))
-    return s, 2.2
-
-@track(-26)
-def Spires():  # high up, thin air: the tune is thrown from one tower to the next
-    s = Score(52, DORIAN, 72, 24)
-    s.figure(glass, range(24), .3, (0, None, 7, None, 11, None, 9, 14), octave=2, wet=.7, pan=.5)
-    s.chords(pad, range(24), .3, octave=1, steps=(0, 4)); s.chords(choir, [*B8, *C8], .25, octave=1, steps=(0, 4))
-    s.figure(harp, [*B8, *C8], .4, (0, 4, 9, 11, 14, 11, 9, 4), octave=1, length=1.4)
-    s.tune(CALL, flute, 0, .6, 2, -.5, .8); s.tune(ANSWER, ocarina, 4, .55, 2, .5, .8)
-    s.tune(CALL + ANSWER, flute, 8, .55, 2, -.3, .7); s.tune(CALL + ANSWER, strings, 16, .5, 2); s.tune(CALL + ANSWER, flute, 16, .35, 3, .4, .8)
-    s.beatline(taiko, range(0, 24, 2), .4, (0, (2.5, .5))); s.beatline(frame, C8, .4, (0, 1, 1.5, (3, .6)))
-    return s, 4.0
-
-@track(-28)
-def Archive():  # a clock, a page, something breathing between the shelves
-    s = Score(43, PHRYGIAN, 72, 24)
-    for b in range(0, 24, 4): s.put((drone, 31, 16), b, 0, .6, 0, .4)
-    s.beatline(stick, range(24), .35, (0, (1, .5), 2, (3, .5)), .6, .5)
-    s.figure(piano, range(24), .3, (0, None, None, 5, None, 4, None, None), WAIT * 3, 1, wet=.6)
-    s.chords(oohs, [*B8, *C8], .4, WAIT * 3, 0, (0, 4)); s.tune(CALL, glass, 4, .4, 3, .4, .9)
-    s.tune(CALL + ANSWER, cello, 8, .6, 1, -.2, .5); s.tune(CALL + ANSWER, piano, 16, .5, 2, .2, .7); s.tune(CALL + ANSWER, choir, 16, .25, 1, 0, .8)
-    for b in (3, 7, 11, 15, 19, 23): s.put((bell, s.note(0, 0), 4), b, 2, .3, -.4, .9)
-    return s, 4.0
-
-@track(-27)
-def Lake():  # the tune and its own reflection, one bar behind
-    s = Score(49, LYDIAN, 72, 24)
-    s.chords(pad, range(24), .35, octave=0, steps=(0, 4)); s.chords(oohs, [*C8], .3, octave=1, steps=(0, 4, 9))
-    s.figure(harp, range(24), .35, (0, 4, 8, 11, None, 11, 8, 4), octave=1, length=1.6, wet=.6)
-    s.tune(CALL + ANSWER, piano, 0, .55, 2, -.4, .5); s.tune(CALL + ANSWER, glass, 1, .4, 3, .6, .9)
-    s.tune(CALL + ANSWER, strings, 8, .45, 1, -.3); s.tune(CALL + ANSWER, glass, 9, .4, 3, .6, .9)
-    s.tune(CALL + ANSWER, choir, 16, .45, 2, -.2, .7); s.tune(CALL, bell, 17, .25, 3, .6, .9); s.tune(CALL + ANSWER, cello, 16, .4, 1)
-    return s, 4.2
-
-@track(-28)
-def Shop():  # somebody lit a fire and put a kettle on it
-    s = Score(53, MAJOR, 72, 24)
-    P = (0, 5, 3, 4, 2, 5, 1, 4)
-    s.figure(dulcimer, range(24), .4, (0, None, 7, 9, None, 7, 11, None), P, 0, wet=.25); s.figure(bass, range(24), .4, (0, None, None, None, 4, None, None, None), P, -1, length=1.2, wet=.05)
-    s.chords(pad, range(24), .22, P, 0, (0, 4, 9, 13))
-    T = [(4, 1), (7, 1), (6, .5), (7, .5), (9, 1), (8, 1.5), (7, .5), (5, 2), (5, 1), (7, 1), (9, .5), (10, .5), (9, 1), (8, 4), (9, 1.5), (8, .5), (6, 2), (7, 1.5), (5, .5), (4, 2), (3, 1), (5, 1), (8, 1), (7, 1), (6, 3), (None, 1)]
-    T = [(0 if a is None else a, b) for a, b in T]
-    s.tune(T[:-1], ocarina, 8, .5, 1, .2); s.tune(T[:-1], piano, 16, .6, 1, -.1); s.beatline(shaker, [*B8, *C8], .35, (1, (1.5, .5), 3, (3.5, .5)), .3)
-    return s, 1.4
-
-@track(-26)
-def Throne():  # too much light
-    s = Score(46, LYDIAN, 72, 24)
-    P = (0, 1, 0, 1, 5, 4, 1, 0)
-    s.chords(organ, range(24), .3, P, 0, (0, 4, 9)); s.chords(choir, range(24), .4, P, 1, (0, 4, 9)); s.chords(strings, [*B8, *C8], .25, P, 2, (0, 2))
-    s.figure(bell, range(24), .22, (0, None, 4, None, 8, None, 11, None), P, 2, wet=.8, pan=.6); s.figure(harp, C8, .3, (0, 4, 7, 9, 11, 14, 11, 9), P, 1)
-    s.tune(CALL + ANSWER, choir, 8, .5, 2, wet=.7); s.tune(CALL + ANSWER, strings, 16, .55, 2); s.tune(CALL + ANSWER, bell, 16, .35, 3, .3, .8)
-    s.beatline(taiko, range(8, 24, 2), .3, (0,))
-    return s, 4.0
-
-@track(-24)
+@track(-23)
 def Ember():  # drums only, no notes: laid under any region when he is close to death
     s = Score(50, MINOR, 72, 8)
-    s.beatline(heart, range(8), .7, (0, 2), 0, .1); s.beatline(tom, range(8), .5, ((.75, .6), 1.5, (1.75, .6), (3, .7), 3.5, (3.75, .7)), -.2)
-    s.beatline(taiko, range(8), .6, (0, (2.5, .7))); s.beatline(shaker, range(8), .8, [(i * .25, (1, .4, .7, .4)[i % 4]) for i in range(16)], .3); s.beatline(tom, (3, 7), .6, (2, 2.25, 2.5, 2.75, 3.25), .3)
-    return s, 1.6
+    s.beatline(heart, range(8), 1.0, (0, 2), 0, .2); s.beatline(boom, range(8), .45, (0, (2.5, .6)), 0, .4); s.beatline(tom, range(8), .35, ((1.5, .6), (3.5, .8), (3.75, .5)), -.2, .4); return s, 2.6
 
 # ── bosses ──
 def war(s, riff, lead, second, low, drums, metal_hits=None, chorus=choir):
@@ -258,39 +198,39 @@ def war(s, riff, lead, second, low, drums, metal_hits=None, chorus=choir):
     s.figure(bass, [*A8, *B8, *D8], .55, (0, 0, None, 0, 0, None, 0, None), SONG, -1, length=.45, wet=.05)
     s.chords(low, [*A8, *D8], .35, SONG, 0, (0, 4)); s.chords(chorus, C8, .55, SONG, 1, (0, 4, 9)); s.chords(chorus, D8, .4, SONG, 1, (0, 4))
     s.tune(CALL + ANSWER, lead, 8, .65, 1); s.tune(CALL + ANSWER, second, 16, .6, 1, wet=.5); s.tune(CALL + ANSWER, lead, 24, .65, 1); s.tune(CALL + ANSWER, strings, 24, .5, 2)
-    s.beatline(taiko, [*A8, *B8, *D8], .75, drums); s.beatline(taiko, C8, .6, (0, (2, .5))); s.beatline(snare, [*B8, *D8], .4, (1, 3, (3.75, .5)), .1)
-    s.beatline(shaker, [*B8, *D8], .7, [(i * .5, .6 + .4 * (i % 2)) for i in range(8)], .4)
+    s.beatline(taiko, [*A8, *B8, *D8], .75, drums); s.beatline(taiko, C8, .6, (0, (2, .5))); s.beatline(plate, [*B8, *D8], .35, (1, 3), .1); s.beatline(boom, range(32), .7, (0,), 0, .4)
+    s.chords(dirge, [*B8, *D8], .45, SONG, 0, (0, 4)); s.chords(monks, A8, .4, SONG, 0, (0, 4, 7)); s.chords(basso, range(32), .5, SONG, -1, (0,)); s.put((gong, s.note(0, -1), 4), 0, 0, .7, 0, .7); s.put((gong, s.note(0, -1), 4), 16, 0, .7, 0, .7)
     s.beatline(tom, (7, 15, 23, 31), .8, [2 + i * .25 for i in range(8)], -.2)
     if metal_hits: s.beatline(anvil, [*A8, *B8, *D8], .4, metal_hits, .3, .4)
 
 @track(-23)
 def BossBird():
-    s = Score(50, MINOR, 144, 32); war(s, (0, 7, 4, 7, 0, 7, 5, 4), strings, flute, brass, (0, 1.5, (2.5, .7), 3)); return s, 2.0
+    s = Score(45, MINOR, 144, 32); war(s, (0, 7, 4, 7, 0, 7, 5, 4), strings, dirge, horn, (0, 1.5, (2.5, .7), 3)); return s, 3.2
 @track(-23)
 def BossMother():
-    s = Score(40, PHRYGIAN, 120, 32); war(s, (0, 0, 1, 0, 4, 0, 1, None), choir, cello, oohs, (0, (.75, .6), 1.5, 2, (3.5, .8)), None, oohs)
-    s.figure(marimba, range(32), .5, (0, 4, None, 5, 4, None, 1, None), SONG, 1, wet=.4); return s, 2.6
+    s = Score(40, PHRYGIAN, 120, 32); war(s, (0, 0, 1, 0, 4, 0, 1, None), dirge, cello, monks, (0, (.75, .6), 1.5, 2, (3.5, .8)), None, dirge)
+    s.figure(cello, range(32), .35, (0, None, None, 1, None, None, 0, None), SONG, -1, wet=.4); return s, 3.6
 @track(-23)
 def BossWarden():
-    s = Score(48, HARMONIC, 108, 32); war(s, (0, 0, 7, 0, 0, 6, 0, 4), brass, strings, brass, (0, (.5, .6), 1, 2, (2.75, .7), 3), (1, 3, (3.5, .6))); return s, 1.8
+    s = Score(43, HARMONIC, 108, 32); war(s, (0, 0, 7, 0, 0, 6, 0, 4), horn, strings, horn, (0, (.5, .6), 1, 2, (2.75, .7), 3), (1, 3, (3.5, .6))); return s, 2.8
 @track(-23)
 def BossKing():
-    s = Score(45, HARMONIC, 132, 32); war(s, (0, 4, 7, 9, 7, 4, 7, 4), brass, choir, organ, (0, 1, (1.5, .7), 2, 3, (3.5, .7)))
-    s.chords(organ, range(32), .25, SONG, 0, (0, 4, 9)); s.figure(bell, [*C8, *D8], .25, (0, None, None, None, 4, None, None, None), SONG, 2, wet=.8); return s, 3.4
+    s = Score(41, HARMONIC, 132, 32); war(s, (0, 4, 7, 9, 7, 4, 7, 4), horn, dirge, organ, (0, 1, (1.5, .7), 2, 3, (3.5, .7)))
+    s.chords(organ, range(32), .25, SONG, 0, (0, 4, 9)); s.figure(bell, [*C8, *D8], .25, (0, None, None, None, 4, None, None, None), SONG, 1, wet=.8); return s, 4.2
 
 
 @track(-23)
 def BossMatriarch():
-    s = Score(50, DORIAN, 144, 32); war(s, (0, 7, 11, 7, 0, 9, 7, 4), flute, strings, brass, (0, (.5, .5), 1.5, 2, 3, (3.5, .6)))
-    s.figure(glass, [*C8, *D8], .3, (0, 7, 4, 11, 7, 14, 11, 7), SONG, 2, wet=.6, pan=.5); return s, 2.8
+    s = Score(45, MINOR, 144, 32); war(s, (0, 7, 11, 7, 0, 9, 7, 4), strings, dirge, horn, (0, (.5, .5), 1.5, 2, 3, (3.5, .6)))
+    s.figure(spicc, [*C8, *D8], .3, (0, 7, 4, 11, 7, 14, 11, 7), SONG, 1, wet=.6, pan=.5); return s, 3.4
 @track(-23)
 def BossLibrarian():
-    s = Score(43, PHRYGIAN, 120, 32); war(s, (0, None, 1, 0, 5, None, 4, 1), cello, organ, oohs, (0, 1.5, (2, .6), 3), None, oohs)
-    s.beatline(stick, range(32), .5, (0, 1, 2, 3), .6, .4); s.figure(piano, [*B8, *D8], .4, (0, 1, 0, 4, 0, 5, 4, 1), SONG, 2, wet=.4); return s, 3.2
+    s = Score(43, PHRYGIAN, 120, 32); war(s, (0, None, 1, 0, 5, None, 4, 1), cello, organ, monks, (0, 1.5, (2, .6), 3), None, dirge)
+    s.figure(piano, [*B8, *D8], .5, (0, None, 1, None, 0, None, 4, None), SONG, -1, wet=.5); return s, 4.0
 @track(-23)
 def BossMirror():  # his own tune, played back at him a beat late
-    s = Score(50, HARMONIC, 132, 32); war(s, (0, 4, 0, 7, 0, 4, 7, 9), piano, strings, choir, (0, (.75, .6), 1.5, 2.5, 3))
-    s.tune(CALL + ANSWER, glass, 9, .5, 3, .6, .7); s.tune(CALL + ANSWER, glass, 25, .5, 3, .6, .7); return s, 3.0
+    s = Score(45, HARMONIC, 132, 32); war(s, (0, 4, 0, 7, 0, 4, 7, 9), cello, strings, dirge, (0, (.75, .6), 1.5, 2.5, 3))
+    s.tune(CALL + ANSWER, choir, 9, .4, 1, .6, .8); s.tune(CALL + ANSWER, choir, 25, .4, 1, .6, .8); return s, 4.0
 
 
 # ── the air of each place: no notes, only what is out there ──
@@ -314,42 +254,36 @@ def scatter(make, count, sec, gain, seed):
     return [(make(r), gain * r.uniform(.4, 1), r.uniform(1, sec), r.uniform(-.9, .9)) for _ in range(count)]
 def crackle(r): return band(r.standard_normal(n(.03)), 1500, 9000, 1) * hit(.03, .0005, .003)
 
-@track(-38)
-def AirAshfall(): return air_loop(bed(28, (wind(28, 180, 520, .5, 1), .8, 0, -.4), (wind(28, 300, 900, .35, 2), .5, 0, .5), (wind(28, 60, 120, .8, 3), .8, 0, 0))), None
-@track(-38)
-def AirVerdant():
-    call = lambda r: (lambda a: mix(*[(bird([(0, a), (.05, a * 1.25), (.12, a * .95)], .13), .5, i * .17) for i in range(r.integers(2, 5))]))(r.uniform(1700, 3400))
-    return air_loop(bed(28, (wind(28, 400, 1400, .9, 4), .35, 0, -.3), (wind(28, 1500, 4000, .7, 5), .16, 0, .4), *scatter(call, 16, 27, .22, 6)), .5), None
-@track(-37)
-def AirMire():
-    drip = lambda r: (lambda a: tone(slide(.12, [(0, a), (.12, a * 1.9)])) * hit(.12, .002, .025))(r.uniform(450, 1100))
-    frog = lambda r: mix(*[(rough(voice(np.full(n(.13), r.uniform(85, 130)), 'o', .3), 45, .9) * swell(.13, .02, .08), .7, i * .2) for i in range(r.integers(1, 4))])
-    return air_loop(bed(28, (wind(28, 90, 240, .7, 7), .9, 0, 0), (wind(28, 500, 900, .4, 8), .15, 0, .5), *scatter(drip, 26, 27, .5, 9), *scatter(frog, 7, 27, .3, 10)), .6, 3.0), None
-@track(-36)
-def AirCinder():
-    clank = lambda r: metal(r.uniform(180, 420), 1.2, .3, (1, 1.6, 2.4, 3.3, 4.7), .7)
-    s = 28 + TAIL; hum = band(saw(49, s, 8, 1) + saw(49.4, s, 8, 1), None, 220, 1) * .25
-    return air_loop(bed(28, (wind(28, 70, 160, 1, 11), 1, 0, 0), (hum, .8, 0, 0), (wind(28, 2500, 5000, .5, 12), .12, 0, -.6), *scatter(clank, 9, 27, .16, 13), *scatter(crackle, 60, 27, .5, 14)), .6, 3.0), None
-@track(-38)
-def AirShop(): return air_loop(bed(28, (wind(28, 120, 300, .8, 15), .6, 0, 0), *scatter(crackle, 170, 27, .9, 16)), .12, .6), None
-@track(-38)
-def AirThrone():
-    s = 28 + TAIL; hum = sum(tone(hz(m) * (1 + .002 * np.sin(2 * np.pi * .1 * t(s) + m)), None, (1, .2)) for m in (58, 65, 70, 77)) * .12
-    return air_loop(bed(28, (wind(28, 250, 700, .5, 17), .5, 0, -.4), (hum, .5, 0, 0), (wind(28, 900, 2600, .3, 18), .2, 0, .5)), .5, 3.4), None
+# Something is out there, and it is far away: one of these every ten or twenty seconds, never closer.
+def far_fall(r): return fit(sub(r.uniform(38, 52), 1.6, .3), n(3)) + fit(grains(1.2, 14, 60, 500, .03, .4), n(3)) * .6
+def far_groan(r): a = r.uniform(7, 13); return creak(2.6, [(0, a), (1.2, a * 2.4), (2.6, a)], (r.uniform(80, 120), r.uniform(170, 240), 400), .1) * swell(2.6, .7, 1.2)
+def far_throat(r): a = r.uniform(42, 60); return throat([(0, a), (.7, a * 1.5), (2.2, a * .8)], 2.2, 'uo', .8, .6, 1.9) * swell(2.2, .7, 1.2) * .5
+def far_drop(r): a = r.uniform(180, 420); return tone(slide(.3, [(0, a), (.3, a * 1.5)])) * hit(.3, .003, .05)
+LONG = 56
+def place(low, lo, hi, *things, wet=.9, size=4.5, seed=1, more=()):
+    """The room itself: a hum between 100 and 250 Hz that wanders, a little wind over it, and the far things."""
+    parts = [(wind(LONG, 95, 240, .7, seed), 1., 0, 0), (wind(LONG, 38, 80, .8, seed + 1), low, 0, 0), (wind(LONG, lo, hi, .5, seed + 2), .22, 0, -.5), (wind(LONG, lo * 1.3, hi * 1.2, .4, seed + 3), .16, 0, .5), *more]
+    for i, (make, count, gain) in enumerate(things): parts += scatter(make, count, LONG - 3, gain, seed + 10 + i)
+    y = bed(LONG, *parts); y = np.stack([band(y[:, c], None, 1700, 1) for c in (0, 1)], 1); return air_loop(y, wet, size), None
 
-@track(-35)
-def AirSpires():
-    flap = lambda r: mix(*[(band(r.standard_normal(n(.07)), 200, 1800, 1) * swell(.07, .01, .04), .6, i * r.uniform(.07, .12)) for i in range(r.integers(4, 9))])
-    return air_loop(bed(28, (wind(28, 200, 900, .5, 21), 1, 0, -.5), (wind(28, 700, 2200, .3, 22), .55, 0, .6), (wind(28, 60, 140, .9, 23), 1, 0, 0), *scatter(flap, 5, 27, .2, 24)), .4, 3.0), None
-@track(-38)
-def AirArchive():
-    page = lambda r: band(r.standard_normal(n(.35)), 1800, 6500, 1) * swell(.35, .12, .2)
-    creak = lambda r: rough(saw(np.linspace(r.uniform(90, 150), r.uniform(70, 120), n(.8)), .8, 6, 1), 23, .9) * swell(.8, .2, .4)
-    return air_loop(bed(28, (wind(28, 50, 130, .8, 25), 1, 0, 0), (wind(28, 1500, 2500, .4, 26), .06, 0, .5), *scatter(page, 7, 27, .14, 27), *scatter(creak, 4, 27, .12, 28)), .6, 3.6), None
+@track(-36)
+def AirAshfall(): return place(.9, 260, 620, (far_groan, 3, .8), (far_fall, 2, .6), seed=101)
 @track(-37)
-def AirLake():
-    drop = lambda r: (lambda a: tone(slide(.3, [(0, a), (.3, a * 1.25)])) * hit(.3, .002, .07))(r.uniform(900, 2300))
-    return air_loop(bed(28, (wind(28, 120, 400, .8, 29), .5, 0, -.3), (wind(28, 350, 800, .5, 30), .3, 0, .5), *scatter(drop, 18, 27, .3, 31)), .7, 4.0), None
+def AirVerdant(): return place(.6, 300, 800, (far_groan, 6, .8), (far_throat, 2, .5), (far_fall, 1, .5), seed=121)
+@track(-36)
+def AirMire(): return place(.8, 160, 380, (far_drop, 16, .5), (far_throat, 3, .55), seed=141)
+@track(-35)
+def AirCinder(): return place(1.2, 200, 500, (far_fall, 4, .8), (lambda r: iron(r.uniform(60, 130), 3., .8, .6), 5, .35), seed=161, more=((fire(LONG + TAIL, .8, 90), .5, 0, .2),))
+@track(-37)
+def AirShop(): return place(.3, 200, 400, wet=.3, size=1.2, seed=181, more=((fire(LONG + TAIL, 1., 260), 1.1, 0, .1),))
+@track(-36)
+def AirThrone(): return place(.9, 220, 520, (far_throat, 2, .6), (far_fall, 2, .6), seed=201, more=((men((34, 41), LONG + TAIL, 6, 6, 'u', .08, .1).mean(1), .5, 0, 0),))
+@track(-35)
+def AirSpires(): return place(1., 380, 1100, (far_groan, 3, .5), (far_throat, 1, .4), seed=221, size=5.5)
+@track(-37)
+def AirArchive(): return place(1., 180, 340, (far_groan, 5, .9), (far_fall, 1, .5), (lambda r: breath(2.4, 1., 1.3, 'uh', 1.4, .5), 2, .35), seed=241)
+@track(-37)
+def AirLake(): return place(.7, 200, 460, (far_drop, 10, .5), (far_groan, 2, .6), seed=261, size=6.)
 
 
 if __name__ == '__main__':

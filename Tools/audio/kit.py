@@ -167,3 +167,59 @@ def save(path, x, level=None, peak=0.89):
         x = np.where(over, np.sign(x) * (knee + (peak - knee) * np.tanh((np.abs(x) - knee) / (peak - knee))), x)
     wavfile.write(path, SR, (x * 32767).astype(np.int16))
     return loud(x), np.abs(x).max()
+
+
+# ── the dark set ──
+# Measured in Souls games and in Resident Evil 7: a heavy blow has most of itself under 90 Hz and needs half a second or
+# more to die; the sound of dying has nothing above 1000 Hz; a frightening room is a hum at 120 to 250 Hz with one far
+# creak in it. So: low, long, dull, and few. High and short is what made the old set sound like toys.
+VOWELS = {'a': (700, 1080, 2300), 'o': (420, 780, 2300), 'u': (310, 640, 2200), 'e': (480, 1700, 2300), 'h': (560, 1300, 2100), 'r': (360, 1050, 1550)}
+
+
+def vary(x, by=0.06): return x * (1 + rng.uniform(-by, by))
+def lazy(sec, rate, lo, hi):
+    """A value that wanders."""
+    k = max(4, int(sec * rate) + 3); return np.interp(t(sec), np.linspace(0, sec, k), rng.uniform(lo, hi, k))
+def sub(f, sec, decay, drop=2.4, k=2.4):
+    """Weight. Driven, so that small speakers have something to play too."""
+    return drive(tone(slide(sec, [(0, f * drop), (.05, f * 1.1), (sec, f * .82)])) * hit(sec, .003, decay), k)
+def thud(lo, hi, sec, decay, attack=.002): return band(noise(sec), lo, hi, 1) * hit(sec, attack, decay)
+def grains(sec, count, lo, hi, width=.035, late=.33):
+    return mix(*[(band(noise(width * 3), vary(lo, .4), vary(hi, .4), 1) * hit(width * 3, .001, vary(width, .5)), rng.uniform(.25, 1), abs(rng.exponential(sec * late)) % sec) for _ in range(count)])
+def flesh(sec=.3, count=9): return mix((grains(sec, count, 160, 900, .022, .2), 1, 0), (sweep(noise(sec), slide(sec, [(0, 900), (sec, 170)]), .5) * hit(sec, .004, sec * .3), 1.1, 0))
+def bone(f, sec=.16): return mix((metal(vary(f, .1), sec, .016, (1, 1.53, 2.31, 3.1), .7), 1, 0), (band(noise(.02), 900, 5000, 1) * hit(.02, .0004, .003), 1.2, 0))
+def iron(f, sec, decay, bright=.62):
+    """Heavy iron: pairs of notes so close that they beat against each other."""
+    return metal(f, sec, decay, (1, 1.006, 1.48, 1.94, 1.95, 2.52, 3.37, 4.21), bright)
+def creak(sec, rate, body=(210, 470, 820), wet=.6):
+    """Wood or rope under load: it sticks and lets go, sticks and lets go. rate: (time, times a second) pairs."""
+    r = curve(sec, rate) * np.maximum(.2, 1 + .35 * lazy(sec, 30, -1, 1)); p = np.floor(np.cumsum(r) / SR); y = np.zeros(n(sec)); y[1:] = np.diff(p) * rng.uniform(.5, 1, n(sec) - 1)
+    return sum(band(y, c * .94, c * 1.06, 1) * g for c, g in zip(body, (1, .8, .5))) * 14 + band(y, 100, 3000, 1) * wet * 2
+def throat(points, sec, say='or', grit=.7, breathy=.35, size=1.25, half=.6):
+    """A large animal. The throat shakes too slowly to be a note, the mouth moves from one vowel to another."""
+    f = slide(sec, points) * (1 + .05 * lazy(sec, 26, -1, 1)); s = saw(f, None, 44, .8) + half * saw(f * .5, None, 44, .7) * (1 + .3 * lazy(sec, 40, -1, 1))
+    pulse = .35 + .65 * (np.cumsum(f) / SR % 1 < .45); s = s * (1 - grit * .5 + grit * .5 * lazy(sec, 55, -1, 1)) + breathy * noise(sec) * pulse * 2.2
+    a, b = VOWELS[say[0]], VOWELS[say[-1]]; u = np.clip(t(sec) / sec * 1.3, 0, 1); y = sum(sweep(s, (x + (z - x) * u) / size, .34) * g for x, z, g in zip(a, b, (1, .55, .22)))
+    return drive(y / (np.abs(y).max() + 1e-9) * 1.6, 1.6)
+def breath(sec, up, down, say='h', size=1.2, rasp=.4):
+    """Air through a mouth, in or out, with a little spit in it."""
+    s = noise(sec) * (1 - rasp + rasp * lazy(sec, 70, 0, 1.6)); a, b = VOWELS[say[0]], VOWELS[say[-1]]; u = t(sec) / sec
+    return sum(sweep(s, (x + (z - x) * u) / size, .4) * g for x, z, g in zip(a, b, (1, .7, .3))) * swell(sec, up, down)
+def whoosh(sec, a, b, c, up, down, octv=.8): return sweep(noise(sec), slide(sec, [(0, a), (sec * .45, b), (sec, c)]), octv) * swell(sec, up, down)
+def fire(sec, roar=1., snaps=14):
+    y = band(noise(sec), 60, 420, 1) * lazy(sec, 9, .35, 1) * roar * 1.5 + band(noise(sec), 400, 1800, 1) * lazy(sec, 22, .0, .6) * roar * .4
+    return fit(mix((y, 1, 0), *[(band(noise(.04), vary(700, .5), vary(3200, .4), 1) * hit(.04, .0005, vary(.005, .5)), rng.uniform(.4, 1.6), rng.uniform(0, sec - .05)) for _ in range(snaps)]), n(sec))
+def men(notes, sec, up, down, say='o', width=.09, air=.06):
+    """A choir of low voices far off, each a little out of tune."""
+    y = np.zeros((n(sec), 2))
+    for m in notes:
+        for k in range(3):
+            f = hz(m + rng.uniform(-width, width)) * (1 + .004 * np.sin(2 * np.pi * rng.uniform(4, 5.4) * t(sec) + rng.uniform(0, 6))); x = voice(f, say, air) * swell(sec, up * rng.uniform(.8, 1.2), down); pan = rng.uniform(.2, .8); y += np.stack([x * np.sqrt(1 - pan), x * np.sqrt(pan)], 1)
+    return y / (len(notes) * 3) ** .5
+def both(x): return x if x.ndim == 2 else np.stack([x, x], 1)
+def lay(*parts): return mix2([(both(x), g, s) for x, g, s in parts])
+def mix2(parts):
+    y = np.zeros((max(n(s) + len(x) for x, g, s in parts), 2))
+    for x, g, s in parts: i = int(round(s * SR)); y[i:i + len(x)] += g * x
+    return y
+def dull(y, cut=3200): return np.stack([band(both(y)[:, i], None, cut, 1) for i in (0, 1)], 1)

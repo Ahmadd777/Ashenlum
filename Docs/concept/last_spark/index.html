@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Spark</title>
+<meta name="claude:search" content="The opening story of a dark 2D game, told as a short manga in simple English. White strokes scratched out of black, lit only by fire, with heavy dark sound. Press for the next picture. A bird afraid of the dark steals the fire that keeps everyone alive and makes himself king; one spark gets away and wakes the player.">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark}
+html,body{height:100%}
+body{background:#050507;color:#d9d2c3;font:500 17px/1.4 Georgia,"Times New Roman",serif;overflow:hidden}
+#stage{position:fixed;inset:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bar{position:absolute;inset-inline:0;bottom:7%;display:flex;justify-content:center;pointer-events:none}
+#bar.left{justify-content:flex-start;padding-inline-start:6.5%}
+#bar[hidden]{display:none}
+button{font:inherit;font-size:19px;letter-spacing:.14em;color:#ffb25e;background:#050507;border:1px solid #8a5a2c;min-height:56px;padding:8px 34px;cursor:pointer;pointer-events:auto;transition:background .3s,color .3s}
+button:hover{background:#ff9a3d;color:#050507}
+button:focus-visible{outline:3px solid #ffd9a0;outline-offset:4px}
+#hint{position:absolute;top:3%;inset-inline:0;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#hint span{background:#050507;padding:6px 18px;border:1px solid #4a4238}
+#hint.on{opacity:1}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (orientation:portrait){#bar.left{justify-content:center;padding:0}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="c" role="img" aria-label="The story, one picture at a time"></canvas>
+<div id="say" aria-live="polite"></div>
+<div id="hint"><span>Keep holding to skip</span></div>
+<div id="bar" class="left"><button id="go">BEGIN</button></div>
+</div>
+<script>
+{
+// The opening. The reader turns it himself, because nobody can know how fast he reads. The pictures come from
+// Tools/art/dark/story.py, the sounds from Tools/audio/story.py. draw(step, seconds) always gives the same picture.
+const W = 1600, H = 900, TAU = Math.PI * 2, BONE = '#e6dfd0', EMBER = '#ff9a3d', NIGHT = '#050507';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const lerp = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = (t, a, b) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// ---- The pages. rect: where the picture hangs. fire: [x, y, how far it reaches, how much it moves], in the picture's own pixels.
+// look: the point the eye goes to (also what a phone held upright shows). words: [x, y, text, options] on the page.
+const FULL = [24, 24, 1552, 852];
+const PAGES = [
+    { night: 1, panels: [{ pic: 'away', rect: [484, 24, 1116, 852], fire: [[330, 640, 420, 1], [742, 236, 260, .8]], look: [742, 330], title: 1, say: 'The Last Spark' }] },
+    { panels: [{ pic: 'world', rect: FULL, fire: [[780, 210, 560, .8]], look: [780, 330], air: 'ember', words: [[52, 846, 'AT THE TOP OF A GREAT TREE|LIVED THE BIRD OF FIRE.', { up: 1 }]] }] },
+    { panels: [{ pic: 'warm', rect: [24, 24, 960, 852], fire: [[480, 600, 420, 1.1]], look: [480, 560], air: 'ember', words: [[52, 52, 'ITS FIRE KEPT|EVERY BIRD ALIVE.']] },
+        { pic: 'asleep', rect: [1000, 24, 576, 852], fire: [[300, 480, 300, .5]], look: [300, 460], breathe: 1, words: [[1548, 846, 'BUT ONCE A YEAR|IT SLEPT, FOR ONE|DARK NIGHT.', { up: 1, right: 1 }]] }] },
+    { panels: [{ pic: 'afraid', rect: [24, 24, 900, 852], look: [560, 360], shiver: 1, air: 'ash', words: [[896, 846, 'ONE BIRD WAS AFRAID|OF THE DARK.', { up: 1, right: 1 }]] },
+        { pic: 'greed', rect: [940, 24, 636, 852], fire: [[335, 425, 120, 1.6], [500, 500, 400, .5]], look: [335, 430], words: [[1258, 124, '"WHAT IF IT|NEVER WAKES UP?"', { mid: 1, voice: 1 }]] }] },
+    { panels: [{ pic: 'theft', rect: FULL, fire: [[1020, 540, 620, 1.2]], look: [900, 450], hit: 1, air: 'ember', words: [[52, 52, 'SO HE STOLE|THE FIRE.', { big: 1 }]] }] },
+    { panels: [{ pic: 'ash', rect: [24, 24, 700, 852], look: [450, 330], air: 'ash', words: [[52, 846, 'WITHOUT ITS FIRE, THE BIRD|OF FIRE TURNED TO ASH.', { up: 1 }]] },
+        { pic: 'dead', rect: [740, 24, 836, 418], look: [420, 230], hit: .5, air: 'ash', words: [[1548, 52, 'THE TREE DIED.', { right: 1 }]] },
+        { pic: 'frozen', rect: [740, 458, 836, 418], look: [380, 200], air: 'ash', words: [[1548, 846, 'THE BIRDS FROZE. AND THE|MORNING NEVER CAME BACK.', { up: 1, right: 1 }]] }] },
+    { panels: [{ pic: 'king', rect: FULL, fire: [[1145, 690, 560, 1.1]], look: [640, 400], hit: .7, air: 'ember', words: [[52, 52, 'HE LOCKED THE FIRE IN A CAGE,|AND CALLED HIMSELF KING.']] },
+        { again: 1, sound: 0, say: 'It is mine. Forever.', look: [840, 420], words: [[770, 172, '"IT IS MINE.|FOREVER."', { voice: 1, big: 1 }]] }] },
+    { panels: [{ pic: 'away', rect: [24, 24, 1116, 852], fire: [[330, 640, 420, 1], [742, 236, 300, 1.4]], look: [600, 420], air: 'ember', words: [[52, 52, 'BUT ONE SPARK|GOT AWAY.']] },
+        { pic: 'falling', rect: [1156, 24, 420, 852], fire: [[125, 360, 260, 1.5]], look: [190, 400], fall: 1, words: [[1548, 846, 'IT FELL.|DOWN,|AND DOWN,|AND DOWN.', { up: 1, right: 1 }]] }] },
+    { panels: [{ pic: 'below', rect: FULL, fire: [[1088, 250, 420, 1.3]], look: [980, 440], air: 'ash', words: [[52, 846, 'AT THE VERY BOTTOM|LAY A LITTLE DEAD BIRD.', { up: 1 }]] }] },
+    { panels: [{ pic: 'heart', rect: FULL, fire: [[985, 580, 330, 0]], beat: 1, look: [940, 480], air: 'ash', words: [[52, 846, 'THE SPARK WENT|INTO ITS HEART.', { up: 1 }]] },
+        { pic: 'awake', rect: FULL, over: 1, fire: [[840, 220, 520, 1.3], [985, 580, 260, .8]], look: [890, 400], hit: 1.2, flash: 1, air: 'ember', words: [[96, 560, 'THIS IS YOU.', { huge: 1, late: 1.5 }]] }] },
+    { panels: [{ pic: 'climb', rect: FULL, fire: [[1090, 140, 520, 1], [240, 680, 200, 1.3]], look: [1130, 330], from: [250, 640], pan: 1, air: 'ember', words: [[240, 586, 'YOU', { tag: 1 }], [1372, 96, 'THE KING', { tag: 1 }], [420, 660, 'CLIMB THE TREE.', { bare: 1, late: 1.6 }], [420, 728, 'TAKE THE FIRE BACK.', { bare: 1, late: 3.6, hot: 1 }]] }] }];
+const STEPS = PAGES.flatMap((p, i) => p.panels.map((q, j) => ({ page: i, panel: j })));
+STEPS.push({ page: PAGES.length - 1, panel: 0, end: 1 }); const LAST = STEPS.length - 1;
+PAGES.forEach(p => p.panels.forEach((q, j) => { if (q.again) { const b = p.panels[j - 1]; Object.assign(q, { pic: b.pic, rect: b.rect, fire: b.fire, air: b.air, was: b.words }); } q.say ??= q.words.map(w => w[2].replaceAll('|', ' ').toLowerCase()).join('. '); }));
+
+// ---- Pictures, and the light of each on a layer of its own, so that the fire can breathe
+const pics = {}, lit = new Map();
+const names = [...new Set(PAGES.flatMap(p => p.panels.map(q => q.pic)))]; let got = 0;
+const ready = Promise.all(names.map(n => { const m = pics[n] = new Image(); m.src = n + '.webp'; return m.decode().then(() => got++, () => got++); }));
+function glow(q) {
+    if (lit.has(q)) return lit.get(q); const m = pics[q.pic]; if (!m.naturalWidth) return null;
+    const c = document.createElement('canvas'), k = .5; c.width = m.naturalWidth * k; c.height = m.naturalHeight * k; const x = c.getContext('2d');
+    const all = q.fire.map(([fx, fy, r]) => { const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; const y = d.getContext('2d'); y.drawImage(m, 0, 0, c.width, c.height); y.globalCompositeOperation = 'multiply'; y.fillStyle = '#ff7a3a'; y.fillRect(0, 0, d.width, d.height); y.globalCompositeOperation = 'destination-in'; const a = y.createRadialGradient(fx * k, fy * k, 0, fx * k, fy * k, r * k); a.addColorStop(0, '#fff'); a.addColorStop(.35, 'rgba(255,255,255,.7)'); a.addColorStop(1, 'rgba(255,255,255,0)'); y.fillStyle = a; y.fillRect(0, 0, d.width, d.height); return d; });
+    lit.set(q, all); return all;
+}
+
+// ---- Letters, scratched with the same pen as the pictures
+function curve(p, closed) {
+    const out = [], n = p.length, cr = (a, b, c, d, last) => { const k = Math.max(5, Math.min(22, Math.hypot(c[0] - b[0], c[1] - b[1]) / 5 | 0)); for (let j = 0; j < k + (last ? 1 : 0); j++) { const t = j / k, q = t * t, r = q * t; out.push([0, 1].map(i => .5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * q + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * r))); } };
+    if (closed) { const c = p.findIndex(q => q[2]); if (c < 0) { for (let i = 0; i < n; i++) cr(p[(i + n - 1) % n], p[i], p[(i + 1) % n], p[(i + 2) % n]); return out; } p = [...p.slice(c), ...p.slice(0, c), p[c]]; }
+    let run = [p[0]]; for (let i = 1; i < p.length; i++) { run.push(p[i]); if (p[i][2] || i === p.length - 1) { for (let j = 0; j < run.length - 1; j++) cr(run[j - 1] || run[j], run[j], run[j + 1], run[j + 2] || run[j + 1], j === run.length - 2); run = [p[i]]; } }
+    return out;
+}
+// A line that swells and thins like a nib. Closed lines are heavier below and to the right, as if lit from the upper left.
+const G = { A: '10|0,14 5,0 10,14|2,9.5 8,9.5', B: '8.6|0,0 0,14|~0,0 5,0 7.8,3.2 5,6.5 0,6.8|~0,6.8 5.6,7 8.8,10.4 5.6,13.8 0,14', C: '9|~9,2.6 5.6,0 1.6,2.4 0,7 1.6,11.6 5.6,14 9,11.4', D: '9|0,0 0,14|~0,0 5.6,.8 9,7 5.6,13.2 0,14', E: '7.6|7.6,0 0,0 0,14 7.6,14|0,7 6.4,7', F: '7.6|7.6,0 0,0 0,14|0,7 6.2,7', G: '9.6|~9,2.6 5.6,0 1.6,2.4 0,7 1.6,11.6 5.6,14 9.4,12.4|6,8 9.6,8 9.6,14', H: '9|0,0 0,14|9,0 9,14|0,7 9,7', I: '0|0,0 0,14', J: '6.6|~6.6,0 6.6,9.6 5,13.4 2.2,13.8 0,11', K: '9|0,0 0,14|8.4,0 0,8.6|3,5.8 9,14', L: '7|0,0 0,14 7,14', M: '11.6|0,14 1,0 5.8,9 10.6,0 11.6,14', N: '9|0,14 0,0 9,14 9,0', O: '10|~5,0 1.5,2 0,7 1.5,12 5,14 8.5,12 10,7 8.5,2 5,0', P: '8.4|0,14 0,0|~0,0 5.4,.2 8.4,3.9 5.4,7.7 0,8', Q: '10|~5,0 1.5,2 0,7 1.5,12 5,14 8.5,12 10,7 8.5,2 5,0|6,10 10.5,15.4', R: '9|0,14 0,0|~0,0 5.4,.2 8.4,3.9 5.4,7.7 0,8|4,8 9,14', S: '8.4|~8,2.4 5,0 1.4,1 .7,4.2 4.2,6.6 7.8,8.8 8,12.2 4.6,14 0,11.8', T: '9.6|0,0 9.6,0|4.8,0 4.8,14', U: '9.2|~0,0 0,9 1.4,12.8 4.6,14 7.8,12.8 9.2,9 9.2,0', V: '10|0,0 5,14 10,0', W: '13.6|0,0 3.2,14 6.8,3.4 10.4,14 13.6,0', X: '9|0,0 9,14|9,0 0,14', Y: '9.6|0,0 4.8,7.2 9.6,0|4.8,7.2 4.8,14', Z: '8.6|0,0 8.6,0 0,14 8.6,14', '.': '0|0,13.6 0,14', ',': '1|.9,13 0,16.6', '!': '0|0,0 0,9|0,13.6 0,14', '?': '7.4|~0,3.2 1.8,.4 5.4,.2 7.4,3.4 5.6,6.4 3.7,8 3.7,9.8|3.7,13.7 3.7,14', "'": '.6|.6,0 0,3.6', '-': '5|0,7.6 5,7.6', '"': '3.4|.6,0 0,4|3.4,0 2.8,4' };
+const PEN = 7; // each stroke is seven scratches side by side, none of them quite as long as the letter
+for (const k in G) { const [w, ...st] = G[k].split('|'), p = Array.from({ length: PEN }, () => new Path2D()), r = rng(k.charCodeAt(0) * 131 + 7); for (let q of st) { const soft = q[0] === '~'; q = q.replace('~', '').split(' ').map(v => v.split(',').map(Number)); let c = soft ? curve(q) : q; const fine = []; c.forEach((v, i) => { if (!i) return fine.push(v); const a = c[i - 1], n = Math.max(1, Math.round(Math.hypot(v[0] - a[0], v[1] - a[1]) / .7)); for (let j = 1; j <= n; j++) fine.push([lerp(a[0], v[0], j / n), lerp(a[1], v[1], j / n)]); });
+    p.forEach((path, m) => { if (st.length && fine.length < 4) { const [x, y] = fine[0], a = m / PEN * TAU; path.moveTo(x + Math.cos(a) * .55, y - .3 + Math.sin(a) * .55); path.lineTo(x - Math.cos(a) * .5, y - .3 - Math.sin(a) * .5); return; } const off = (m / (PEN - 1) - .5) * 1.7, cut = Math.abs(off) * 1.2, a = Math.floor(r() * 2 * cut), b = fine.length - Math.floor(r() * 3 * cut); let ph = r() * 9; for (let i = a; i < b; i++) { const u = fine[Math.max(0, i - 1)], v = fine[Math.min(fine.length - 1, i + 1)], l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, d = off * (1 + .22 * Math.sin(i * .5 + ph)) + .1 * (r() - .5), x = fine[i][0] - (v[1] - u[1]) / l * d, y = fine[i][1] + (v[0] - u[0]) / l * d; i === a || r() < .012 ? path.moveTo(x, y) : path.lineTo(x, y); } }); } G[k] = { w: +w, p }; }
+const wide = s => [...s].reduce((a, c) => a + (c === ' ' ? 6.8 : G[c].w + 4.6), -4.6);
+function letters(s, x, y, size, col, lw = .34) { const k = size / 14; g.save(); g.translate(x, y); g.scale(k, k); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = Math.max(lw, .42 - size * .0012); let q = 0, i = 0; for (const ch of s) { if (ch !== ' ') { const e = G[ch]; g.save(); g.translate(q + e.w / 2, 7); g.rotate(.022 * Math.sin(i * 2.7 + s.length)); g.translate(-e.w / 2, -7); e.p.forEach(p => g.stroke(p)); g.restore(); q += e.w + 4.6; } else q += 6.8; i++; } g.restore(); }
+function words(t, now) { for (const [x, y, text, o = {}] of t) {
+    const u = ease(now, (o.late || .35), (o.late || .35) + .7); if (u <= 0) continue; const size = o.huge ? 74 : o.big ? 42 : o.bare ? 36 : o.tag ? 21 : 29, l = text.split('|'), k = size / 14, w = Math.max(...l.map(wide)) * k, lh = size * 1.72, pad = o.huge || o.bare ? 0 : o.tag ? 11 : size * .72, h = l.length * lh - lh + size;
+    let X = o.right ? x - w - pad * 2 : o.mid ? x - w / 2 - pad : x, Y = o.up ? y - h - pad * 2 : y; g.save(); g.globalAlpha = u; if (o.voice) { X += Math.sin(now * 21) * .7; Y += Math.sin(now * 17) * .7; }
+    if (pad) { g.fillStyle = 'rgba(5,5,7,.94)'; g.fillRect(X, Y, w + pad * 2, h + pad * 2); if (!o.voice && !o.tag) { g.strokeStyle = '#6d6557'; g.lineWidth = 1.6; g.strokeRect(X + 5, Y + 5, w + pad * 2 - 10, h + pad * 2 - 10); } }
+    else { g.shadowColor = NIGHT; g.shadowBlur = 24; }
+    l.forEach((s, i) => letters(s, X + pad + (o.mid || o.voice ? (w - wide(s) * k) / 2 : 0), Y + pad + i * lh, size, o.voice || o.hot ? EMBER : o.tag ? '#cfc6b4' : BONE)); g.restore(); } }
+
+// ---- What moves over a picture
+function drift(kind, x, y, w, h, t, seed) { const r = rng(seed * 97 + 11), n = Math.round(w * h / 26000); for (let i = 0; i < n; i++) { const a = r(), b = r(), v = r(), z = r(); if (kind === 'ember') { const life = (t * (.05 + v * .09) + b) % 1, px = x + ((a * w + Math.sin(t * (.4 + v) + i) * 30 + t * 9 * v) % w), py = y + h - life * h; g.fillStyle = z > .5 ? '#ffb45a' : '#ff7a26'; g.globalAlpha = Math.sin(life * Math.PI) * (.35 + .5 * Math.abs(Math.sin(t * (2 + v * 5) + i))); const s = 1.2 + z * 2.4; g.fillRect(px, py, s, s * (1 + v)); } else { const life = (t * (.02 + v * .04) + b) % 1, px = x + ((a * w + Math.sin(t * (.3 + v * .6) + i) * 40 + w) % w), py = y + life * h, s = 1.4 + z * 3.4, q = t * (v - .5) * 2 + i; g.globalAlpha = Math.sin(life * Math.PI) * (.25 + z * .4); g.fillStyle = '#b9b6b2'; g.beginPath(); g.moveTo(px + Math.cos(q) * s, py + Math.sin(q) * s); g.lineTo(px + Math.cos(q + 2) * s * .7, py + Math.sin(q + 2) * s * .7); g.lineTo(px + Math.cos(q + 4) * s, py + Math.sin(q + 4) * s); g.fill(); } } g.globalAlpha = 1; }
+const flicker = (t, i) => .5 + .22 * Math.sin(t * 7.3 + i * 2) + .16 * Math.sin(t * 13.1 + i) + .12 * Math.sin(t * 23.7 + i * 5);
+function picture(q, t, live, seed) {
+    const [x, y, w, h] = q.rect, m = pics[q.pic]; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = NIGHT; g.fillRect(x, y, w, h);
+    if (m.naturalWidth) { const u = still ? 0 : q.pan ? ease(t, 0, 7) : 1 - Math.exp(-t / 9), z = 1 + .07 * (q.pan ? 1 - u : u), [lx, ly] = q.look, bx = q.breathe ? Math.sin(t * 1.25) * 3 : 0, sx = q.shiver && !still ? Math.sin(t * 47) * 1.1 * (Math.sin(t * 1.7) > .2 ? 1 : 0) : 0, fy = q.fall ? Math.sin(t * 1.6) * 8 : 0;
+        g.translate(x + lx + sx, y + ly + bx + fy); g.scale(z * w / m.naturalWidth, z * h / m.naturalHeight); if (q.breathe) g.scale(1, 1 + Math.sin(t * 1.25) * .006); g.translate(-lx, -ly); if (q.fall) g.drawImage(m, -10, -10, m.naturalWidth + 20, m.naturalHeight + 20); else g.drawImage(m, 0, 0);
+        const L = q.fire && glow(q); if (L) { g.globalCompositeOperation = 'lighter'; q.fire.forEach(([, , , k], i) => { const b = q.beat ? [0, .27].reduce((a, o, j) => { const p = ((t - .05 - o) % 1.35 + 1.35) % 1.35; return a + (t > o ? Math.exp(-p * 5) * (j ? .5 : .8) : 0); }, 0) : .55 * k * flicker(still ? 0 : t, i); g.globalAlpha = clamp(b); g.drawImage(L[i], 0, 0, m.naturalWidth, m.naturalHeight); }); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; } }
+    g.setTransform(...base); if (q.air && !still) drift(q.air, x, y, w, h, t + 20, seed); if (!live) { g.fillStyle = 'rgba(5,5,7,.45)'; g.fillRect(x, y, w, h); } g.restore();
+    g.strokeStyle = live ? '#8d8474' : '#3a362f'; g.lineWidth = 2; g.strokeRect(x, y, w, h);
+}
+let base = [1, 0, 0, 1, 0, 0]; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const set = m => { base = m; g.setTransform(...m); };
+function draw(i, t) {
+    const S = STEPS[i], P = PAGES[S.page], q = P.panels[S.panel], cw = cv.width, ch = cv.height, tall = ch > cw * 1.05; set([1, 0, 0, 1, 0, 0]); g.globalAlpha = 1; g.fillStyle = NIGHT; g.fillRect(0, 0, cw, ch);
+    const kick = q.hit && !S.end && !still ? Math.exp(-t * 6) * q.hit * 15 : 0, jx = kick * Math.sin(t * 71), jy = kick * Math.sin(t * 57 + 1), show = S.end ? 1 : q.again ? 1 : ease(t, q.hit ? 0 : .05, q.hit ? .08 : .9);
+    if (tall) { // held upright: one picture fills the width, the words stand under it
+        const [x, y, w, h] = q.rect, box = ch * .60, s = Math.max(cw / w, box / h), vis = cw / s, go = q.from ? ease(t, 1, 6) : 1, eye = q.from && !S.end ? q.from.map((v, n) => lerp(v, q.look[n], go)) : q.look, px = clamp(eye[0] + (still ? 0 : Math.sin(t * .22) * (w - vis) * .16) - vis / 2, 0, w - vis), py = clamp(eye[1] - box / s / 2, 0, h - box / s); g.save(); g.beginPath(); g.rect(0, 0, cw, box); g.clip(); set([s, 0, 0, s, -(x + px) * s + jx * s, -(y + py) * s + jy * s]); g.globalAlpha = 1; picture(q, q.again ? t + 9 : t, true, i); g.restore();
+        set([1, 0, 0, 1, 0, 0]); const f = g.createLinearGradient(0, box * .82, 0, box + 1); f.addColorStop(0, 'rgba(5,5,7,0)'); f.addColorStop(1, NIGHT); g.fillStyle = f; g.fillRect(0, box * .8, cw, box * .2 + 2); if (show < 1) { g.globalAlpha = 1 - show; g.fillStyle = NIGHT; g.fillRect(0, 0, cw, box); g.globalAlpha = 1; }
+        if (q.title) { const k = cw * .80 / wide('THE LAST') ; letters('THE LAST', cw * .1, box + ch * .015, k * 14, BONE); letters('SPARK', cw * .1, box + ch * .015 + k * 24, cw * .80 / wide('SPARK') * 14, EMBER); return; }
+        const now = S.end ? 99 : t; let Y = box + ch * .035; for (const [, , text, o = {}] of q.words) { if (o.tag) continue; const l = text.split('|'), size = Math.min(cw * .84 / Math.max(...l.map(wide)) * 14, ch * (o.huge ? .05 : .032)); g.globalAlpha = ease(now, o.late || .35, (o.late || .35) + .7); l.forEach((s, n) => letters(s, (cw - wide(s) * size / 14) / 2, Y + n * size * 1.75, size, o.voice || o.hot ? EMBER : BONE)); Y += l.length * size * 1.75 + ch * .012; } g.globalAlpha = 1; more(t); return;
+    }
+    const s = Math.min(cw / W, ch / H), m = [s, 0, 0, s, (cw - W * s) / 2 + jx * s, (ch - H * s) / 2 + jy * s]; set(m);
+    if (q.title) { picture({ ...q }, t, true, 1); set(m); const f = g.createLinearGradient(470, 0, 1000, 0); f.addColorStop(0, NIGHT); f.addColorStop(1, 'rgba(5,5,7,0)'); g.fillStyle = f; g.fillRect(460, 0, 560, H); g.fillStyle = NIGHT; for (const [a, b, c, d] of [[460, 0, 1200, 27], [460, 873, 1200, 40], [1574, 0, 60, H]]) g.fillRect(a, b, c, d); g.shadowColor = NIGHT; g.shadowBlur = 40; letters('THE LAST', 104, 250, 84, BONE); letters('SPARK', 104, 396, 148, EMBER); g.shadowBlur = 0; return; }
+    P.panels.forEach((b, j) => { if (j >= S.panel || (q.over || q.again) && j === S.panel - 1) return; picture(b, 30 + t, false, j); g.globalAlpha = .75; words(b.words, 99); g.globalAlpha = 1; });
+    if (q.over && show < 1) picture(P.panels[S.panel - 1], 30 + t, true, 0);
+    g.globalAlpha = 1; picture(q, S.end || q.again ? t + 9 : t, true, i); if (show < 1 && !q.over) { g.fillStyle = `rgba(5,5,7,${1 - show})`; const [x, y, w, h] = q.rect; g.fillRect(x - 1, y - 1, w + 2, h + 2); }
+    if (q.flash && t < 1.2) { g.fillStyle = `rgba(255,190,110,${.8 * Math.exp(-t * 5)})`; g.fillRect(...q.rect); }
+    if (q.was) words(q.was, 99); words(q.words, S.end ? 99 : t); more(t);
+    function more(t) { if (S.end || t < 1.8) return; set([1, 0, 0, 1, 0, 0]); const z = Math.max(9, Math.min(cw, ch) * .013), X = cw - z * 2.6, Y = ch - z * (tall ? 4 : 2.6) + (still ? 0 : Math.sin(t * 2.4) * z * .25); g.globalAlpha = ease(t, 1.8, 2.8) * .9; g.fillStyle = EMBER; g.shadowColor = NIGHT; g.shadowBlur = 12; g.beginPath(); g.moveTo(X, Y - z); g.lineTo(X + z * .7, Y); g.lineTo(X, Y + z); g.lineTo(X - z * .7, Y); g.fill(); g.shadowBlur = 0; g.globalAlpha = 1; }
+}
+window.film = { draw, STEPS, ready, at: v => { const [i, t] = v.split(':').map(Number); draw(i, t); }, stop: () => { frozen = true; } };
+
+// ---- Sound: one file for each picture over one room that never goes quiet
+let ac, out, roomGain, playing = null, frozen = false; const files = {}, bufs = {};
+for (const n of [...names, 'air', 'turn']) files[n] = fetch('sound/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+const load = n => bufs[n] ??= files[n].then(b => b && ac.decodeAudioData(b)).catch(() => null);
+async function setUp() { ac = new (window.AudioContext || webkitAudioContext)(); out = ac.createGain(); out.gain.value = 1; const lim = ac.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 12; lim.attack.value = .003; out.connect(lim).connect(ac.destination); roomGain = ac.createGain(); roomGain.gain.value = 0; roomGain.connect(out); Object.keys(files).forEach(load); const b = await load('air'); if (b) { const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; s.connect(roomGain); s.start(); roomGain.gain.setTargetAtTime(1.8, ac.currentTime, 1.5); } }
+async function play(n, vol = 1, alone = true) { const mine = cur, b = await load(n); if (!b || alone && mine !== cur) return; const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = b; v.gain.value = vol; s.connect(v).connect(out); s.start(); if (alone) playing = v; }
+const hush = sec => { if (playing) playing.gain.setTargetAtTime(0, ac.currentTime, sec); playing = null; };
+
+// ---- Turning the pages
+const $ = i => document.getElementById(i), stage = $('stage'), bar = $('bar'), go = $('go'), hint = $('hint'), say = $('say');
+let at0 = performance.now(), cur = 0, hold = 0, drawn = 0;
+const size = () => { const k = Math.min(devicePixelRatio || 1, 2, 2000 / Math.max(innerWidth, innerHeight)); cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k); }; addEventListener('resize', size); size();
+function show(i) { if (i < 0 || i > LAST) return; const S = STEPS[i], q = PAGES[S.page].panels[S.panel]; cur = i; at0 = performance.now(); say.textContent = S.end ? 'The end of the opening.' : q.say; bar.hidden = i > 0 && i < LAST; bar.classList.toggle('left', i === 0); go.textContent = i ? 'AGAIN' : 'BEGIN'; if (ac && i && !S.end && q.sound !== 0) { hush(.35); if (!q.hit) play('turn', 1, false); play(q.pic); } }
+function start() { if (!ac) setUp(); ac.resume(); show(1); }
+const next = () => { if (cur === 0) start(); else if (cur < LAST && performance.now() - at0 > 350) show(cur + 1); };
+const down = () => { if (cur === 0 || cur >= LAST) return; clearTimeout(hold); hold = setTimeout(() => { hint.classList.add('on'); hold = setTimeout(() => { hold = -1; hint.classList.remove('on'); show(LAST - 1); }, 900); }, 350); }, up = () => { const held = hint.classList.contains('on') || hold === -1; clearTimeout(hold); hold = 0; hint.classList.remove('on'); return held; };
+go.addEventListener('click', e => { e.stopPropagation(); start(); go.blur(); });
+stage.addEventListener('pointerdown', e => { if (e.target !== go) down(); }); stage.addEventListener('pointerup', e => { if (e.target !== go && !up() && cur < LAST) next(); }); stage.addEventListener('pointercancel', up); stage.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab' || e.target === go) return; if (e.key === 'ArrowLeft' || e.key === 'Backspace') { if (cur > 1) show(cur - 1); return; } e.preventDefault(); down(); });
+addEventListener('keyup', e => { if (e.key === 'Tab' || e.key === 'ArrowLeft' || e.key === 'Backspace' || e.target === go) return; if (!up() && cur < LAST && !e.ctrlKey && !e.metaKey && !e.altKey) next(); });
+(function loop(n) { requestAnimationFrame(loop); if (frozen || n - drawn < (still ? 200 : 15)) return; drawn = n; draw(cur, Math.max(0, (n - at0) / 1000)); })(performance.now());
+}
+</script>
+</body>
+</html>
