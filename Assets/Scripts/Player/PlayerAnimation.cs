@@ -119,12 +119,17 @@ public class PlayerAnimation : MonoBehaviour {
         }
     }
 
+    private PlayerHealth health;
+
     private void ApplyColor() {
         // Death tints the sprite itself; leave it alone from then on.
         if (state.CurrentState == PlayerState.PlayerStateType.Dead) return;
 
         Color c = Flaring ? ember.FlareTint : baseColor;
         c.a = baseColor.a * flashAlpha;
+        // Nothing used to show that a blow leaves him safe for a moment, so the end of it felt random.
+        if (health == null) health = GetComponentInParent<PlayerHealth>();
+        if (health != null && health.IsSafe && Mathf.Repeat(Time.time, 0.16f) < 0.08f) c.a *= 0.3f;
         sprite.color = c;
     }
 }

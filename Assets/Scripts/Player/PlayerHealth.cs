@@ -46,6 +46,7 @@ public class PlayerHealth : MonoBehaviour {
     public int CurrentHP => hp;
     public int MaxHP => maxHp;
     public float LastHitTime => lastHitTime;
+    public bool IsSafe => isInvincible;
 
     public enum StabilityState {
         High,
@@ -127,8 +128,9 @@ public class PlayerHealth : MonoBehaviour {
         }
     }
 
-    public void TakeDamage(int dmg, Vector2 attackerPos) {
-        if (hp <= 0 || isInvincible) return;
+    // False when it did nothing, so whoever struck knows the blow was not spent.
+    public bool TakeDamage(int dmg, Vector2 attackerPos) {
+        if (hp <= 0 || isInvincible) return false;
 
         lastHitTime = Time.time;
         regenBuffer = 0f;
@@ -159,6 +161,7 @@ public class PlayerHealth : MonoBehaviour {
         ApplyHitRecoil(attackerPos);
 
         if (hp <= 0) Die();
+        return true;
     }
 
     // Health that leaks away instead of being struck off: no flash, no recoil, no safe frames after.

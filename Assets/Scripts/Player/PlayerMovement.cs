@@ -37,6 +37,11 @@ public class PlayerMovement : MonoBehaviour {
     [SerializeField] private float stepDistance = 2.2f;
     private float stepTravelled;
 
+    // What we stand on may be moving. Its speed is added to ours and taken off again before
+    // the next step, so running, stopping and turning feel the same on it as on rock.
+    private MovingPlatform ride;
+    private Vector2 carried;
+
     //Jump
     private int jumpNumber;
     public int JumpNumber => jumpNumber;
@@ -226,7 +231,9 @@ public class PlayerMovement : MonoBehaviour {
     private void CheckCollisions() {
         if (state.CurrentState != PlayerStateType.Dash) {
             //Ground Check
-            if (Physics2D.OverlapBox(_groundCheckPoint.position, _groundCheckSize, 0, _groundLayer)) {
+            Collider2D under = Physics2D.OverlapBox(_groundCheckPoint.position, _groundCheckSize, 0, _groundLayer);
+            ride = under != null ? under.GetComponentInParent<MovingPlatform>() : null;
+            if (under != null) {
                 LastOnGroundTime = physicsData.coyoteTime;
                 LastSafeGround = transform.position;
             }
@@ -403,10 +410,23 @@ public class PlayerMovement : MonoBehaviour {
     private void FixedUpdate() {
         if (IsRiding) return;
 
+        bool aboard = ride != null && !state.IsDashing && rb.linearVelocity.y <= Mathf.Max(0f, ride.Velocity.y) + 0.1f;
+        if (state.IsDashing) carried = Vector2.zero;
+        rb.linearVelocity -= new Vector2(carried.x, 0f);
+        // A jump keeps the ride's speed, so straight up from a moving slab lands on it again.
+        if (aboard) carried = ride.Velocity;
+        else if (LastOnGroundTime > 0f && ride == null) carried = Vector2.zero;
+        else carried = new Vector2(Mathf.MoveTowards(carried.x, 0f, (Mathf.Abs(moveInput.x) > 0.01f ? 20f : 1f) * Time.fixedDeltaTime), 0f);
+
         //Handle Run
         if ((!state.IsUsingAbility || state.CurrentState == PlayerStateType.Burst) && !state.IsDashing) {
             Run();
         }
+
+        // Going down with it too, or every descent is a row of tiny falls.
+        // The body's drag takes its share of every speed, and of this one it must not.
+        float held = 1f + rb.linearDamping * Time.fixedDeltaTime;
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x + carried.x * held, carried.y < 0f ? Mathf.Min(rb.linearVelocity.y, carried.y) : rb.linearVelocity.y);
 
         HandleWallJumpReturnAssist();
 

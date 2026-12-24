@@ -174,7 +174,7 @@ public static class RegionFoes {
 
         StoneSentinelAI sentinel = Creature<StoneSentinelAI>("Stone Sentinel", Art("StoneSentinel", 94f), "sleep", 3f, new Vector2(0f, 1.6f), new Vector2(1.8f, 3.2f), 40, false, 0, new Vector2Int(14, 18), new Dictionary<string, (float, bool)> {
             ["sleep"] = (0.5f, true), ["wake"] = (0.25f, false), ["idle"] = (0.22f, true), ["lift"] = (0.2f, false), ["throw"] = (0.12f, false), ["open"] = (0.2f, false), ["raise"] = (0.2f, false), ["stamp"] = (0.08f, false) }, out side);
-        EnemyHitbox stamp = M.Hitbox(sentinel.transform, "Stamp", EnemyAttackLayer, new Vector2(0f, 0.9f), new Vector2(7f, 1.8f), 22);
+        EnemyHitbox stamp = M.Hitbox(sentinel.transform, "Stamp", EnemyAttackLayer, new Vector2(0f, 0.9f), new Vector2(5f, 1.4f), 22);
         M.Set(sentinel, "stamp", stamp, "stonePrefab", Load<WardenEmber>("Sentinel Stone"), "lifted", Part(side, "Lifted stone", things["stone"], 3), "heart", Glow(sentinel.transform, new Vector2(0f, 1.9f), 5f, 0f));
         Save(sentinel.gameObject);
 

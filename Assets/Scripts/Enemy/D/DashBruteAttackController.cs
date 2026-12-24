@@ -25,12 +25,14 @@ public class DashBruteAttackController : MonoBehaviour, IRespawnReset {
     [Header("Dash Attack")]
     [SerializeField] private float dashWindup = 0.45f;
     [SerializeField] private float dashSpeed = 13f;
+    [SerializeField] private float drawBack = 3f;
 
     // Multiplies dashSpeed across the dash. Front loaded, or it reads as sliding.
     [SerializeField] private AnimationCurve dashSpeedCurve =
         new AnimationCurve(new Keyframe(0f, 1.6f), new Keyframe(0.35f, 1f), new Keyframe(1f, 0.15f));
     [SerializeField] private float dashDuration = 0.45f;
     [SerializeField] private float dashEndLag = 0.25f;
+    [SerializeField] private float pictureLead = 0.06f;
 
 
     private EnemyState state;
@@ -117,7 +119,12 @@ public class DashBruteAttackController : MonoBehaviour, IRespawnReset {
 
         float direction = state.IsFacingRight ? 1f : -1f;
 
-        yield return new WaitForSeconds(dashWindup);
+        // He draws back before he comes. Eyes alone were a warning nobody saw.
+        for (float t = 0f; t < dashWindup; t += Time.deltaTime) {
+            float pull = Mathf.Sin(Mathf.Clamp01(t / dashWindup) * Mathf.PI) * drawBack;
+            rb.linearVelocity = new Vector2(-direction * pull, rb.linearVelocity.y);
+            yield return null;
+        }
 
         ClearTelegraph();
         enemyAnimation.SetDashing(true);
@@ -126,8 +133,6 @@ public class DashBruteAttackController : MonoBehaviour, IRespawnReset {
         if (afterImage != null) afterImage.Play();
 
         Collider2D activeHitbox = state.IsFacingRight ? rightDashHitbox : leftDashHitbox;
-
-        activeHitbox.enabled = true;
 
         float boundaryX = direction > 0f ? combatZone.pointB.position.x : combatZone.pointA.position.x;
 
@@ -141,6 +146,8 @@ public class DashBruteAttackController : MonoBehaviour, IRespawnReset {
                 break;
 
             timer += Time.deltaTime;
+            // The picture needs a moment to become the dash. Before that nobody could know he had begun.
+            if (timer >= pictureLead) activeHitbox.enabled = true;
 
             float speed = dashSpeed * dashSpeedCurve.Evaluate(timer / dashDuration);
             rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);

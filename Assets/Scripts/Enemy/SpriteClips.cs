@@ -17,6 +17,7 @@ public class SpriteClips : MonoBehaviour {
     [SerializeField] private string playOnEnable = "idle";
 
     private Clip current;
+    public string Now => current != null ? current.name : "";
     private float frameTime;
     private float clock;
     private bool backwards;

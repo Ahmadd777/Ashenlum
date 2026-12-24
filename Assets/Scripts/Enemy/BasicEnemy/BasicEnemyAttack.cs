@@ -12,6 +12,7 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
     [SerializeField] private float attackWindup = 0.2f;
     [SerializeField] private float attackDuration = 0.1f;
     [SerializeField] private float lungeForce = 3f;
+    [SerializeField] private float pictureLead = 0.06f;
 
     private float lastAttackTime;
 
@@ -67,7 +68,8 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
 
         rb.AddForce(new Vector2(dir * lungeForce, 0f), ForceMode2D.Impulse);
 
-        // Handle the collider
+        // Never before the picture of the lunge is on the screen.
+        yield return new WaitForSeconds(pictureLead);
         active.enabled = true;
 
         yield return new WaitForSeconds(attackDuration);

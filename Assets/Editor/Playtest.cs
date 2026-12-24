@@ -50,6 +50,80 @@ public static class Playtest {
         return "ready";
     }
 
+    // Stands on every moving platform of the scene with nothing pressed, then jumps straight up on it.
+    // "[RIDE] name: moved=.. drift=.. on=.. jump=.."; ends "[WALK] ride done".
+    public static void Ride(float seconds = 7f) {
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>().StartCoroutine(RideRoutine(seconds));
+    }
+
+    private static System.Collections.IEnumerator RideRoutine(float seconds) {
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) e.gameObject.SetActive(false);
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        var feet = body.GetComponent<BoxCollider2D>();
+        foreach (MovingPlatform slab in Object.FindObjectsByType<MovingPlatform>(FindObjectsSortMode.InstanceID)) {
+            Collider2D top = slab.GetComponent<Collider2D>();
+            body.position = new Vector2(top.bounds.center.x, top.bounds.max.y + 1.4f);
+            body.linearVelocity = Vector2.zero;
+            yield return new WaitForSeconds(0.6f);
+            float start = body.position.x - slab.transform.position.x, drift = 0f, low = 9999f, high = -9999f, lowY = 9999f, highY = -9999f;
+            int off = 0, steps = 0;
+            for (float t = 0f; t < seconds; t += Time.fixedDeltaTime) {
+                yield return new WaitForFixedUpdate();
+                Vector2 at = slab.GetComponent<Rigidbody2D>().position;
+                low = Mathf.Min(low, at.x); high = Mathf.Max(high, at.x); lowY = Mathf.Min(lowY, at.y); highY = Mathf.Max(highY, at.y);
+                drift = Mathf.Max(drift, Mathf.Abs(body.position.x - at.x - start));
+                steps++;
+                if (Mathf.Abs(feet.bounds.min.y - top.bounds.max.y) > 0.25f) off++;
+            }
+            PlayerInput.Autoplay = () => new PlayerInput.Scripted { jump = true };
+            yield return null;
+            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(1.1f);
+            PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+            bool back = Mathf.Abs(feet.bounds.min.y - top.bounds.max.y) < 0.3f;
+            Debug.Log($"[RIDE] {slab.transform.parent?.name} {(Vector2)slab.transform.position}: moved={high - low:0.0}x{highY - lowY:0.0} drift={drift:0.00} off={off}/{steps} jump={(back ? "landed on it" : "MISSED")}");
+        }
+        Debug.Log("[WALK] ride done");
+    }
+
+    // Stands beside one enemy of each name and takes what it gives. For every blow: how far its picture
+    // was from the player at that moment, and a photograph. "[BLOW] ..."; ends "[WALK] blows done".
+    public static void Blows(string names, float seconds = 6f) {
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>().StartCoroutine(BlowsRoutine(names, seconds));
+    }
+
+    private static System.Collections.IEnumerator BlowsRoutine(string names, float seconds) {
+        var body = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        var health = body.GetComponent<PlayerHealth>();
+        var skin = body.GetComponent<BoxCollider2D>();
+        foreach (string name in names.Split(' ')) {
+            EnemyHealth foe = null;
+            foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.InstanceID)) if (e.name.StartsWith(name) || e.transform.root.name.StartsWith(name)) { foe = e; break; }
+            if (foe == null) { Debug.Log($"[BLOW] no {name} here"); continue; }
+            SpriteRenderer picture = foe.GetComponentInChildren<SpriteRenderer>();
+            health.Heal(500);
+            body.position = new Vector2(foe.transform.position.x + 3.5f, foe.transform.position.y + (name == "Pegion" ? -4f : 0.5f));
+            body.linearVelocity = Vector2.zero;
+            int last = health.CurrentHP, blows = 0;
+            float lastBlow = -9f;
+            for (float t = 0f; t < seconds && foe != null; t += Time.deltaTime) {
+                yield return null;
+                if (health.CurrentHP < last) {
+                    Bounds a = skin.bounds, b = picture.bounds;
+                    float gx = Mathf.Max(0f, Mathf.Max(a.min.x - b.max.x, b.min.x - a.max.x)), gy = Mathf.Max(0f, Mathf.Max(a.min.y - b.max.y, b.min.y - a.max.y));
+                    Debug.Log($"[BLOW] {name} {t:0.00}s took {last - health.CurrentHP}, picture away {gx:0.00},{gy:0.00}, since the last {(lastBlow < 0f ? "-" : (t - lastBlow).ToString("0.00"))}, doing {foe.GetComponentInChildren<EnemyState>()?.CurrentState}, sprite {picture.sprite.name}");
+                    if (blows++ < 2) ScreenCapture.CaptureScreenshot($"Temp/shots/blow_{name}_{blows}.png");
+                    lastBlow = t;
+                    if (health.CurrentHP < 60) health.Heal(500);
+                }
+                last = health.CurrentHP;
+            }
+        }
+        Debug.Log("[WALK] blows done");
+    }
+
     // Swings each weapon for three seconds at four targets that never move or die, at full health
     // and near death, and logs what each target lost: "[SPAR] weapon health: 2u=.. 4u=.. 6u=.. 9u=..".
     // Ids separated by spaces; "ember-blade" is the starting blade.

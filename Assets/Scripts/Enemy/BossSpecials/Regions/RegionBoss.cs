@@ -78,6 +78,9 @@ public abstract class RegionBoss : MonoBehaviour {
         Quiet();
     }
 
+    // The opening after a move is the player's. Its body must not hurt whoever comes in to use it.
+    protected virtual void Update() => contact.enabled = clips.Now != "spent" && clips.Now != "tired" && clips.Now != "stagger";
+
     protected virtual void OnDestroy() {
         if (health != null) health.OnDied -= Die;
     }

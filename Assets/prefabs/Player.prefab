@@ -1103,7 +1103,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hp: 120
   baseMaxHp: 100
-  iFrameTime: 0.7
+  iFrameTime: 1
   respawnDelay: 0.3
   hitRecoilX: 50
   hitRecoilY: 10

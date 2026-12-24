@@ -5,15 +5,17 @@ public class EnemyHitbox : MonoBehaviour {
     [SerializeField] private float hitCooldown = 0.5f;
     [SerializeField] private LayerMask playerLayer;
 
-    private float lastHitTime;
+    private float lastHitTime = -999f;
 
     private Collider2D bodyCollider;
+    private BoxCollider2D box;
 
     private ContactFilter2D filter;
-    private Collider2D[] results = new Collider2D[5];
+    private readonly Collider2D[] results = new Collider2D[5];
 
     private void Awake() {
         bodyCollider = GetComponent<Collider2D>();
+        box = bodyCollider as BoxCollider2D;
 
         filter = new ContactFilter2D();
         filter.SetLayerMask(playerLayer);
@@ -21,20 +23,31 @@ public class EnemyHitbox : MonoBehaviour {
     }
 
     private void Update() {
-        if (Time.time < lastHitTime + hitCooldown)
+        if (!bodyCollider.enabled || Time.time < lastHitTime + hitCooldown)
             return;
 
-        int count = bodyCollider.Overlap(filter, results);
+        int count = Touching();
 
         for (int i = 0; i < count; i++) {
             PlayerHealth player =
                 results[i].GetComponentInParent<PlayerHealth>();
 
-            if (player != null) {
+            // Only a blow that landed starts the wait. One spent on a player who was still safe
+            // used to come back half a second later, with no attack anywhere to be seen.
+            if (player != null && player.TakeDamage(damage, transform.root.position)) {
                 lastHitTime = Time.time;
-
-                player.TakeDamage(damage, transform.root.position);
+                return;
             }
         }
+    }
+
+    // Asked where the picture is now. The collider itself is up to a physics step behind anything
+    // moved by its transform, which at a boss's dash is most of a body length.
+    private int Touching() {
+        if (box == null) return bodyCollider.Overlap(filter, results);
+
+        Vector3 scale = transform.lossyScale;
+        var size = new Vector2(Mathf.Abs(box.size.x * scale.x), Mathf.Abs(box.size.y * scale.y));
+        return Physics2D.OverlapBox(transform.TransformPoint(box.offset), size, transform.eulerAngles.z, filter, results);
     }
 }

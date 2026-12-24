@@ -39,7 +39,8 @@ public class HollowLibrarian : RegionBoss {
         OilLamp.WasLit -= Burnt;
     }
 
-    private void Update() {
+    protected override void Update() {
+        base.Update();
         // Veiled is half there. It has to look like it.
         bool veiled = Fighting && !health.IsDead && !health.Staggered && !OilLamp.InLight(transform.position);
         health.Veiled = veiled;
