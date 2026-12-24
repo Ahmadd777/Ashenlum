@@ -1,5 +1,7 @@
 # Redesign
 
+**`GAME.md` is newer and wins where the two differ.** The rules for rooms and enemies below still hold.
+
 Started 2026-12-24, after Ahmad played the whole game. **Where this file disagrees with `GDD.md`,
 `REGIONS.md` or `PLAN.md`, this file wins.** It is a plan: only what is marked Done exists.
 

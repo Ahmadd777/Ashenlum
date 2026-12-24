@@ -2,7 +2,8 @@
 
 Ashenlum is a 2D metroidvania in the spirit of Hollow Knight, headed for a commercial Steam
 release. Ahmad develops it alone with Claude; Hamza built most of the first version (2026).
-**`Docs/REDESIGN.md` is the current plan (2026-12-24) and wins over every other design document.**
+**`Docs/GAME.md` is the complete idea of the game (2026-12-24) and wins over every other design document; `Docs/REDESIGN.md` holds the rules for rooms and enemies.**
+`Docs/STUDY.md` is what we learned and from where. Nothing is made without the steps in the skill `ashenlum-studio`.
 Read `Docs/START_HERE.md` first (the brief and what to do now), then `Docs/PLAN.md` (schedule and
 the task list), `Docs/REGIONS.md` (the world), then `Docs/GDD.md` for what
 the game is and `Docs/ART_PIPELINE.md` for how art and audio are made (AI-generated,
@@ -33,6 +34,7 @@ is third-party: use its method and numbers, but do not copy its `FeelKit.cs` int
 - Before building a room, enemy or boss read `Docs/DESIGN_RULES.md`. Art drawn as code lives in `Tools/art`;
   `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path,
   `CinderAssets` the shortest one for enemies. An enemy with armour or a weak moment implements `IArmoured`.
+- Any save slot can be Ahmad's own game: `bash Tools/watch/saves.sh keep` before play mode, `back` after it. `Hands.cs` lets a test player who knows nothing play by pictures; `Watcher.cs` with `Tools/watch/sheet.py` records our game with its sound; `Tools/watch/watch.js` does the same for a video in the browser.
 - Playtest from the editor with `Assets/Editor/Playtest.cs` (walk a route, take pictures, measure weapons, dive; `Playtest.Story()` plays a new game from the first boss to the credits in slot 3).
 - Shop goods, talismans and weapons are made by `Assets/Editor/ItemsBuilder.cs`; after rebuilding a scene run
   Ashenlum > Bake the map.
