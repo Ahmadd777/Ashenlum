@@ -5,6 +5,7 @@ using System.IO;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 // A pair of hands for a test player who has never seen the game. He names real keys, they are pressed for
 // that long, the game stops, and he gets one picture: three moments on the way and how it ended.
@@ -43,7 +44,7 @@ public static class Hands {
         foreach (string part in keys.Split(',')) {
             string[] p = part.Trim().Split(' ');
             var held = new HashSet<string>(p[0].ToLowerInvariant().Split('+'));
-            foreach (string k in held) if (!known.Contains(k)) return $"these hands cannot press '{k}' yet";
+            foreach (string k in held) if (!known.Contains(k) && !k.StartsWith("click:")) return $"these hands cannot press '{k}' yet";
             plan.Add((held, p.Length > 1 ? Mathf.Clamp(float.Parse(p[1], CultureInfo.InvariantCulture), 0.05f, 6f) : 0.15f));
         }
 
@@ -65,15 +66,18 @@ public static class Hands {
 
         var sheet = new Texture2D(Wide, High + SmallHigh, TextureFormat.RGB24, false);
         sheet.SetPixels32(new Color32[Wide * (High + SmallHigh)]);
-        float started = Time.unscaledTime;
+        // Counted by hand: after a pause the clock jumps by as long as he was thinking, and the press would be over at once.
+        float gone = 0f;
         int small = 0;
 
         foreach (var (keys, time) in plan) {
             now = keys;
             if (keys.Contains("e")) Use();
-            for (float until = Time.unscaledTime + time; Time.unscaledTime < until;) {
+            foreach (string k in keys) if (k.StartsWith("click:")) Click(k);
+            for (float until = gone + time; gone < until;) {
                 yield return new WaitForEndOfFrame();
-                if (small < 3 && Time.unscaledTime - started >= total * (small + 0.5f) / 3.5f) Paste(sheet, small++ * (SmallWide + 1), High, SmallWide, SmallHigh);
+                gone += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                if (small < 3 && gone >= total * (small + 0.5f) / 3.5f) Paste(sheet, small++ * (SmallWide + 1), High, SmallWide, SmallHigh);
             }
         }
 
@@ -86,6 +90,17 @@ public static class Hands {
         Object.Destroy(sheet);
         moving = false;
         EditorApplication.isPaused = true;
+    }
+
+    // "click:640:700" is a spot on the picture he was given, small pictures included.
+    private static void Click(string spot) {
+        string[] p = spot.Split(':');
+        var pointer = new PointerEventData(EventSystem.current) {
+            position = new Vector2(float.Parse(p[1], CultureInfo.InvariantCulture) / Wide * Screen.width, (1f - (float.Parse(p[2], CultureInfo.InvariantCulture) - SmallHigh) / High) * Screen.height)
+        };
+        var hit = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointer, hit);
+        if (hit.Count > 0) ExecuteEvents.ExecuteHierarchy(hit[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
     }
 
     // The key itself cannot be faked, so the thing in reach is told directly, under the same conditions.

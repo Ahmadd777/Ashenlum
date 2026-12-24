@@ -14,7 +14,7 @@ One turn at the game is these three calls in one message:
 2. Bash: `cd /c/Users/user/OneDrive/Desktop/Ashenlum; for i in $(seq 20); do [ -s Temp/hands/NNN.png ] && break; sleep 0.5; done; sleep 0.3`
 3. Read `C:\Users\user\OneDrive\Desktop\Ashenlum\Temp\hands\NNN.png` (NNN counts up from 001)
 
-The picture shows three moments on the way (top, small) and how it ended (large). Keys your hands can press: a d w s space shift mouse1 e, and `wait`.
+The picture shows three moments on the way (top, small) and how it ended (large). Keys your hands can press: a d w s space shift mouse1 e, and `wait`. For a menu, `click:640:700` clicks that spot of the picture.
 A key alone is a tap; a number is seconds held; `+` presses together. The game stands still while you think. Do not change anything else in Unity.
 
 Play like a person: go where the picture pulls you, press what the screen tells you to press, try things when it tells you nothing, get bored, give up.

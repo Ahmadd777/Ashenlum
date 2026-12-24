@@ -198,3 +198,18 @@ Every failure so far has the same shape: the one who built it was the one who sa
 3. A picture is not a test and a walking script is not a player. The cold player has only the pictures, the sounds and the keys.
 4. One small piece finished to the end (the first ten minutes) before any other piece is touched.
 5. A fault seen is a fault told, the same hour.
+
+## 10. The first cold player (2026-12-24, an agent that saw only pictures and chose keys, 16 of 30 turns)
+
+What he thought the game was: "a small feathered thing with a huge sword ... giving up some of my top bar to plants, which turns the grey into colour, but nothing told me where to go or why."
+Would he go on? A little. Would he pay 12 dollars? **No.**
+
+- **The best moment was giving**: grey turned orange and the eyes of the hero lit up. It was also an accident: he pressed E out of curiosity, did not know that "light" was his bar, and did not know what he got for it.
+- He did not know whether he was falling or flying at the start, and there was nothing to do for three turns.
+- A bright bud on a mound hangs over the health bar and looks like part of the display. Straight pale bands and hard square edges of the light show in the background (pictures 007, 008).
+- The diamond, the small circle, the "1" and the "5" with a star: never understood. Nor pots, sprouts, crowned skull, "Teleport", "Loadout".
+- He killed the first kiwi before it ever struck. It taught him nothing.
+- The rest menu opens in the most beautiful second of the region, covers it, and shows no keys.
+- He was in the menu for the last five turns, but that is our tool: his hands had no mouse. The two times he "held right and did not move" are the tool as well (its clock jumped after a pause). Both are corrected, and checked in the running game, in
+  `Hands.cs`; neither counts against the game.
+- He missed from our own list: enemies out of nowhere. He met only one. Ahmad met more, later on the road.

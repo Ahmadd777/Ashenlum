@@ -1,5 +1,7 @@
 # Ashenlum — the plan
 
+**2026-12-24: the order of work is now section 10 of `GAME.md`. What is below is the older plan and only holds where that section says nothing.**
+
 Owner: Ahmad (solo, with Claude). Goal: a commercial Steam release that sells thousands of
 copies and earns strong reviews. Hamza built most of the first version; get his written
 consent to the transfer of his rights before the first sale.

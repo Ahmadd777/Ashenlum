@@ -1,5 +1,7 @@
 # Start here — brief for Claude Code
 
+**2026-12-24: the order of work is now section 10 of `GAME.md`. What is below is the older plan and only holds where that section says nothing.**
+
 Written by Claude (the planning chat) for Claude Code on Ahmad's computer, 2026-12-22.
 Read this whole file before doing anything, then follow "Do now".
 
