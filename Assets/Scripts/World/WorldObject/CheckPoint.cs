@@ -27,6 +27,9 @@ public class CheckPoint : Interactable {
     [SerializeField] private float riseDelay = 0.1f;
     [SerializeField] private float riseTime = 0.6f;
 
+    // What a cold hearth asks for. Drain never takes the last point, so it cannot kill.
+    [SerializeField] private int price = 25;
+
     private bool resting;
     private bool discovering;
 
@@ -50,12 +53,12 @@ public class CheckPoint : Interactable {
 
     public string CheckpointEntranceId => checkpointEntranceId;
 
-    private bool Discovered =>
+    public bool Discovered =>
         GameManager.Instance.activeRun.openedCheckpoints.Contains(checkpointEntranceId);
 
     protected override bool CanInteract => !resting && !discovering;
 
-    protected override string PromptVerb => Discovered ? "Rest" : "Discover";
+    protected override string PromptVerb => Discovered ? "Rest" : $"Give light ({price})";
 
     // Start, not Awake: GameManager is up by then, so the saved state can be read.
     private void Start() => Apply(true);
@@ -112,6 +115,10 @@ public class CheckPoint : Interactable {
         if (!Discovered) {
             GameManager.Instance.activeRun.openedCheckpoints.Add(checkpointEntranceId);
             GameManager.Instance.MarkDirty();
+
+            PlayerHealth giver = Player != null ? Player.GetComponentInParent<PlayerHealth>() : null;
+            if (giver != null) giver.Drain(price);
+            SoundManager.Play(SoundId.LampFeed);
 
             // First visit only lights it. Resting is the second press.
             Apply(false);

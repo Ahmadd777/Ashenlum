@@ -103,6 +103,9 @@ ways to go. The Last Stair is removed once the climb exists.
 Each step ends with a walk by keys from its first door to its last, no moving the player by code.
 
 - [x] 0. Platforms carry the player. Blows land with their picture
+- [x] The first piece of Give: a cold hearth takes 25 health and the colour of its surroundings returns for good
+  (`Warmth.cs`, `CheckPoint.cs`). Seen working in the Garden. Ashfall's only hearth is about 55 units below the
+  first room, so the opening stays grey too long: the new Ashfall puts one within the first minute
 - [ ] 1. Ashfall again: Give, colour coming back, the ember left at death, the first bird saved
 - [ ] 2. The Trunk and the village; all doors moved to it
 - [ ] 3. The Garden, with the first boss inside the story

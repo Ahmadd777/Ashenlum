@@ -27,6 +27,8 @@ public class BrightnessApplier : MonoBehaviour {
 
         foreach (Volume v in FindObjectsByType<Volume>(FindObjectsSortMode.None)) {
             if (v.profile == null || !v.isGlobal) continue;
+            // The cold has a Volume of its own, and its exposure must stay unset.
+            if (v.GetComponent<Warmth>() != null) continue;
             if (v.profile.TryGet(out colorAdjustments)) break;
         }
 
