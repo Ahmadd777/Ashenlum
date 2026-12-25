@@ -16,8 +16,8 @@ These come first, because two different roads led to the same place.
 | 5 | All rooms are one room, all regions one region | Ahmad; `maps.md` F1, F4; `story` C2 (28 % of bad reviews name it) | A shape word for each room before any tile; a way of moving for each region | Open |
 | 6 | It looks like Hollow Knight | Ahmad; `story` C2 (23 %); `art.md` E | The body that breaks open into fire must be readable in the first picture | Open, needs the new hero |
 | 7 | What matters stands in a corner | `players.md` B, lost 5 | The body itself shows how broken he is. The bar appears when he is first hurt | Open |
-| 8 | Drawn for children | Ahmad; `art.md` C, D 6-9; `story` 7.9 | Draw hero and bosses anew from real birds | In practice, `art_practice.md` |
-| 9 | One cannot tell whether a blow landed | `players.md` lost 9; `story` C2 (22 % say clumsy or floaty) | See `motion.md` | Being learned |
+| 8 | Drawn for children | Ahmad; `art.md` C, D 6-9; `story` 7.9 | Draw hero and bosses anew from real birds | **Practised.** King, scavenger, hero and one room in `Docs/study/practice/`, recipes in `art_practice.md`. Still pictures only: nothing has moved, nothing is in the game, no stranger has looked |
+| 9 | One cannot tell whether a blow landed | `players.md` lost 9; `story` C2 (22 % say clumsy or floaty) | `motion.md` F. White at once, the blade inside the enemy in the frozen picture, the dead stay, air does not shake | **Done** for ordinary enemies and the flash of the bosses. Waits for Ahmad's hands. `Docs/concept/clear/strike.jpg` |
 | 10 | Nobody new knows that holding jumps higher (4 of 4) | `players.md` B | The first step that needs a full jump shows the key **held**, and nothing else is asked there | Open |
 
 Seen tonight with the test player's new menu keys: the map is blue and purple, which nothing else in the game is; the bag shows three large
@@ -49,10 +49,11 @@ The aim of steps 1 to 7 is **two short pieces good enough to sell**, and nothing
 
 | Step | What | Who | Passed when |
 | --- | --- | --- | --- |
-| 1 | **The hands.** Running, jumping, the blow, being hit, on one flat grey floor with one kiwi | coder, design-lead | The numbers in `motion.md` are met; Ahmad plays it and does not say slippery |
+| 1 | **The hands.** Running, jumping, the blow, being hit, on one flat grey floor with one kiwi | coder, design-lead | The numbers in `motion.md` are met; Ahmad plays it and does not say slippery. **Measured (`Playtest.Feel`): run 0.30 → 0.08 s, stop 0.30 → 0.06, turn 0.38 → 0.12, thrown when hit 5.6 → 1.9 units, jump unchanged 7.2 / 15.0. Only his hands are missing** |
 | 1b | **Three grey rooms from the middle:** all he can do is there from the start: give, break, burn, dash. Kiwis, a pigeon, one big one | design-lead, coder | The veteran wants another go. Fighting cracked is chosen on purpose at least once. If not, the idea changes here, while it is cheap |
 | 2 | **The first ten minutes in grey:** 14 rooms, plans in `maps.md` G. Own scene, the old start stays playable | design-lead, coder | Every room has its shape word; no flat floor over 24 units; every way out is the lightest hole; nobody can be stranded |
 | 3 | **Cold test:** newcomer, then veteran, then buyer | the three players, then qa-lead | The newcomer says by himself "I break, and I get stronger", finds each way out in 10 s, and can say where he is going |
+| 3b | **Does a drawing by code hold when it moves?** The scavenger walks, warns and bites in the game (12-16 pictures). May run beside steps 1b-3, it touches no room | artist, art-lead | No flicker at the size of the game; the warning is told from the walk in black. If it fails: code for still things only, and Ahmad chooses between a human artist and an image generator |
 | 4 | **The hero** in three states, then the first enemy, then the Gate Warden | art-lead, artist | `art.md` E tests 2, 3 and 5; told apart in black at the size of the game |
 | 5 | **Both pieces dressed:** air, light, sound, the film in front. One finished room first: with it the Steam page and the first moving picture can go up (Ahmad decides when) | artist, story-lead | `study_values.py` inside the limits; the blur test finds hero and way out |
 | 6 | **Real people.** Ahmad first, then five who have never seen it, watched in silence | Ahmad | 4 of 5 say who they are, what was taken and what to do. Nobody asks for a key twice. 4 of 5 want to go on. If not, the idea changes and not the decoration |

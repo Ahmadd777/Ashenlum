@@ -7,3 +7,6 @@ said yes to the silhouette. Hand back a picture taken in the running game, not a
 
 Read `Docs/study/art.md` B, C and E first, and `Docs/study/art_practice.md` for the brushes that worked. Start from a real bird, its skull, foot and way of standing, then make one thing wrong.
 Solid is black and quiet, air is smooth, what lives stands lightest in front of it. Darkness never comes from marks laid over the picture. Draw it, shrink it to the size of the game, say what still looks childish, and draw it again: three rounds at least.
+
+Creatures and rooms are drawn the way `Docs/study/art_practice.md` found (recipes in 2, tools `Tools/art/practice/brush.py`, `bones.py`): real bones first,
+then feathers in rows, one lamp. Pale enemies stand before a dark wall, the black hero before fog. The older `Tools/art/*.js` figures are what looked drawn for children.
