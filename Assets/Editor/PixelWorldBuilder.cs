@@ -40,6 +40,9 @@ public static class PixelWorldBuilder {
     private static string ReadBook(string name) => File.ReadAllText(Notes + name + ".json");
 
     private static void Import(string name) {
+        // One dark dot field for everything that lies too deep to be drawn. Without its measure every such place is a hole.
+        var deep = (TextureImporter)AssetImporter.GetAtPath(Art + "dark.png");
+        if (deep.spritePixelsPerUnit != Dots || deep.spriteImportMode != SpriteImportMode.Single) Sharp(deep, SpriteAlignment.BottomLeft);
         foreach (string file in Directory.GetFiles(Art + name, "*.png")) {
             string path = file.Replace('\\', '/');
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;

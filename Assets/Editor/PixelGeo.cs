@@ -51,6 +51,14 @@ public static class PixelGeo {
             o.Append(gap + $"{{\"name\":{Q(r.name)},\"box\":{Box(r.GetComponent<Collider2D>().bounds)}}}");
             gap = ",\n";
         }
+        // Where the way runs on into the next region.
+        o.Append("],\n\"doors\":[");
+        gap = "";
+        foreach (SceneTransition door in Object.FindObjectsByType<SceneTransition>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+            DoorSign.Passage(door, out float inner, out float inward, out float floor, out float roof, out bool down);
+            o.Append(gap + $"{{\"name\":{Q(door.name)},\"box\":{Box(door.GetComponent<Collider2D>().bounds)},\"inner\":{N(inner)},\"inward\":{N(inward)},\"floor\":{N(floor)},\"roof\":{N(roof)},\"down\":{(down ? 1 : 0)}}}");
+            gap = ",\n";
+        }
         // Everything with a collider or with a mind of its own.
         o.Append("],\n\"things\":[");
         gap = "";

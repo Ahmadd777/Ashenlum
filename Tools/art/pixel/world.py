@@ -9,7 +9,12 @@ OUT = 'Assets/Sprites/Pixel/World'; U = 16; SQ = 512
 def load(name):                                          # True is solid; row 0 is the highest; x0, y1: the upper left corner in units
     d = json.load(open(f'Temp/geo/{name}.json', encoding='utf-8-sig')); m = max((a for a in d['maps'] if a['solid']), key=lambda a: len(a['rows']) * len(a['rows'][0])); g = np.array([[c == '#' for c in r] for r in m['rows'][::-1]]); x0, y1 = m['x'], m['y'] + len(m['rows'])
     air = [r['box'] for r in d['rooms']] or [[x0, m['y'], x0 + g.shape[1], y1]]; a = int(np.floor(min(b[0] for b in air) - 22 - x0)); b = int(np.ceil(max(b[2] for b in air) + 22 - x0)); t = int(np.floor(y1 - max(b[3] for b in air) - 14)); e = int(np.ceil(y1 - min(b[1] for b in air) + 14))
-    big = np.ones((e - t, b - a), bool); ya, xa = max(0, t), max(0, a); yb, xb = min(g.shape[0], e), min(g.shape[1], b); big[ya - t:yb - t, xa - a:xb - a] = g[ya:yb, xa:xb]; return d, big, x0 + a, y1 - t
+    big = np.ones((e - t, b - a), bool); ya, xa = max(0, t), max(0, a); yb, xb = min(g.shape[0], e), min(g.shape[1], b); big[ya - t:yb - t, xa - a:xb - a] = g[ya:yb, xa:xb]
+    for q in d.get('doors', []):                         # a way out does not end in a wall: it runs on, and DoorSign.cs hangs the view of the next region into it
+        X, Y = lambda v: int(round(v - x0 - a)), lambda v: int(round(y1 - t - v))
+        if q['down']: big[max(0, Y(q['box'][3]) - 1):big.shape[0] - 1, X(q['box'][0]):X(q['box'][2])] = False; continue
+        u, v = sorted((X(q['inner']) + int(q['inward']), X(q['inner'] - q['inward'] * 21))); big[Y(min(q['roof'], q['floor'] + 16)):Y(q['floor']), max(1, u):min(v, big.shape[1] - 1)] = False
+    return d, big, x0 + a, y1 - t
 def run_from(m, axis, back=False):                       # for every solid dot: how many solid dots lie before it in this direction (0: it touches the air)
     q = m if not back else np.flip(m, axis); n = q.shape[axis]; i = np.arange(n).reshape((-1, 1) if axis == 0 else (1, -1)); last = np.maximum.accumulate(np.where(~q, i, -999), axis); o = np.where(q, i - last - 1, -1); return o if not back else np.flip(o, axis)
 def lift(m):                                             # for every dot of air: how high it hangs over the next floor

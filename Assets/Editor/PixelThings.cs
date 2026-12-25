@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using Object = UnityEngine.Object;
 
 // Everything one can touch, in dots (Tools/art/pixel: ledges.py, things.py, singles.py).
@@ -46,7 +47,17 @@ public static class PixelThings {
             Whole(path, s.ppu, new Vector2(s.px, s.py));
             n++;
         }
+        Doors();
         Debug.Log($"[THINGS] {Sheets.Length} sheets, {Regions.Length} sets of ledges and {n} single pictures are in");
+    }
+
+    // The ways out (doors.py): views and haze hang from their lower left corner, ravens stand on their feet.
+    public static void Doors() {
+        foreach (string file in Directory.GetFiles("Assets/Resources/Door", "*.png")) {
+            string path = file.Replace('\\', '/'), name = Path.GetFileNameWithoutExtension(path);
+            AssetDatabase.ImportAsset(path);
+            Whole(path, Dots, name == "Eye" ? new Vector2(0.5f, 0.5f) : name.StartsWith("View") || name == "Haze" ? Vector2.zero : new Vector2(0.5f, 0f));
+        }
     }
 
     private static void Cut(string png, string json) {
@@ -143,6 +154,9 @@ public static class PixelThings {
             Bed(spike, vine, plain);
             thorns++;
         }
+        // It only threw a shadow, and lay hidden behind the painted rock.
+        foreach (ShadowCaster2D caster in All<ShadowCaster2D>()) if (caster.TryGetComponent(out SpriteRenderer r) && r.sprite != null && r.sprite.name == "Square") r.enabled = false;
+        foreach (SpriteRenderer r in All<SpriteRenderer>()) if (r.sprite != null && r.sprite.name.StartsWith("gate000")) r.color = Color.white;
         int plains = 0;
         foreach (SpriteRenderer r in All<SpriteRenderer>()) if (Ours(r.sprite) && r.sharedMaterial != plain) { r.sharedMaterial = plain; plains++; }
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
@@ -247,6 +261,28 @@ public static class PixelThings {
         return r;
     }
 
+    // What was a plain disc from the engine: where it hangs in the prefab, and what it is now.
+    private static readonly (string prefab, string child, string art)[] Discs = {
+        ("Assets/prefabs/Enemies/CeilingShooter/CeilingShot.prefab", "Circle", "shot_thorn"),
+        ("Assets/prefabs/Enemies/Witch/ProjectileAbilityForEnemy.prefab", "Circle", "shot_witch"),
+        ("Assets/prefabs/Enemies/Witch/Portal.prefab", "Core", "portal"),
+        ("Assets/prefabs/PlayerRelated/ProjectileAbility.prefab", "Circle", "shot_light"),
+    };
+
+    private static void Shots(Material plain) {
+        foreach ((string path, string child, string art) in Discs) {
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            foreach (SpriteRenderer r in root.GetComponentsInChildren<SpriteRenderer>(true)) {
+                if (r.name != child) continue;
+                r.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(One + art + ".png");
+                r.sharedMaterial = plain;
+                r.color = Color.white;
+            }
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     // Prefabs that carry one of the pictures.
     [MenuItem("Ashenlum/Pixel world/Things 3: prefabs in plain colours")]
     public static void Prefabs() {
@@ -261,6 +297,7 @@ public static class PixelThings {
             PrefabUtility.SaveAsPrefabAsset(root, path);
             PrefabUtility.UnloadPrefabContents(root);
         }
+        Shots(plain);
         Debug.Log($"[THINGS] {n} pictures in prefabs are plain");
     }
 }

@@ -84,6 +84,13 @@ put('feather_black', tint(feather('cloak'), cloak=C('08080d 14141d 23242f 3a3c4a
 def orb(R, key, spokes):
     n = int(R * 2 + 14); d = Dots(n, n); c = n / 2; [d.flat([(c + R * .8 * np.cos(a - .3), c + R * .8 * np.sin(a - .3)), (c + (R + 5) * np.cos(a), c + (R + 5) * np.sin(a)), (c + R * .8 * np.cos(a + .3), c + R * .8 * np.sin(a + .3))], key, 1.2, amb=.4, shade=0) for a in np.arange(spokes) * 2 * np.pi / max(1, spokes)]; d.bone((c, c), (c, c), R, R, key, amb=.22, shade=0); d.bone((c - R * .1, c - R * .1), (c - R * .1, c - R * .1), R * .55, R * .55, key, amb=.95, shade=0); return d.done(rim=0)
 vio = C('2a1a44 4a2f74 7a54b0 b08ae0 dcc4fa ffffff'); put('shot_witch', tint(orb(9, 'moss', 7), moss=vio), 16, 16, ppu=80.); put('shot_thorn', tint(orb(4.4, 'blood', 5)), 11.4, 11.4, ppu=16 * .3)
+put('shot_light', tint(orb(7, 'fire', 4)), 14, 14, ppu=80.)
+def portal():                                            # a hole with a rim of violet feathers that turn into it
+    n = 88; d = Dots(n, n); c = n / 2
+    for ring, (R, l, m, add) in enumerate(((30, 11, 18, -.12), (25, 9, 14, .1))):
+        for i in range(m): t = i * 2 * np.pi / m + ring * .2; u, v = v2(np.cos(t), np.sin(t)), v2(-np.sin(t), np.cos(t)); o = v2(c, c) + u * R; d.flat([tuple(o - v * 4.4), tuple(o + u * l * .7 - v * 1 + v * 5), tuple(o + u * l + v * 9), tuple(o + v * 5)], 'moss', 1.6, amb=.2, add=add, shade=.2)
+    d.bone((c, c), (c, c), 28, 28, 'cloak', amb=-.4, add=-.5, shade=0); t = np.linspace(0, 9, 40); [d.crease([(c + (4 + q * 2.4) * np.cos(q + p), c + (4 + q * 2.4) * np.sin(q + p)) for q in t], 1., .34) for p in (0, 2.1, 4.2)]; return tint(d.done(), moss=vio, cloak=C('08060e 100c1c 1c1530 33255a 5a4590 9478cc'))
+put('portal', portal(), 44, 44, ppu=64.)
 def wave(): d = Dots(24, 40); d.flat([(1, 39), (4, 22), (12, 0), (18, 16), (23, 39)], 'bone', 5, amb=.3); d.flat([(6, 39), (9, 26), (13, 12), (17, 28), (19, 39)], 'bone', 2, amb=.8, shade=0); return tint(d.done())
 put('wave', wave(), 12, 40 + (500 - 549) * .16, 'Assets/Sprites/Bosses/Secretery/Wave.png'); put('chip', tint(pebble(np.random.default_rng(1)), stone=st)[6:16, 2:14], 6, 5, 'Assets/Sprites/World/LumenRock/rock.png', 20.); put('ash', np.full((3, 3, 4), 255, 'u1'), 1.5, 1.5, 'Assets/Sprites/World/Background/AshParticle.png', 6.)
 def puff(): d = Dots(44, 40); [d.bone((x, y), (x + 1, y), k, k, 'ash', amb=.3, shade=.1) for x, y, k in ((14, 24, 10), (28, 25, 11), (21, 16, 10), (33, 15, 7), (9, 15, 6))]; a = tint(d.done(), ash=C('8c9296 a4aaac bac0c0 ced2d0 e2e4e0 f6f6f0')); a[..., 3] = a[..., 3] // 255 * 200; return a

@@ -358,6 +358,20 @@
 "py": 0.4818181818181818
 },
 {
+"name": "shot_light",
+"over": "",
+"ppu": 80.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "portal",
+"over": "",
+"ppu": 64.0,
+"px": 0.5,
+"py": 0.5
+},
+{
 "name": "wave",
 "over": "Assets/Sprites/Bosses/Secretery/Wave.png",
 "ppu": 16.0,

@@ -3,22 +3,22 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// What a way out looks like: the room does not end, it runs on into the light of the next region,
-// with that region's shapes standing in it. Ragged rock closes over the top and the bottom, and a
-// stone bird watches the border. SceneTransition adds it, so no door in any scene can be forgotten.
+// What a way out looks like: the room does not end, it runs on, and one sees the next region standing in its own light, with
+// shafts of it reaching into the room. A stone raven watches the border. SceneTransition adds it, so no door can be forgotten.
+// The rock over and under the way belongs to the picture of the region (Tools/art/pixel/world.py), the rest is doors.py.
 public class DoorSign : MonoBehaviour {
-    // The strips are drawn 50 pixels to a unit, with the end of the room this far from their left side.
-    private const float Outside = 24f, StripWidth = 38f;
-    // The light is whole a little past the line that changes the scene.
+    // The end of the room is this far from the left side of the pictures.
+    private const float Outside = 24f, StripWidth = 38f, Highest = 16f;
+    // The view is whole a little past the line that changes the scene.
     private const float Past = 1.5f;
-    private const float WatcherAt = 9.5f, WatcherTall = 9f, NameAt = 4.5f;
-    // A lower way than this has no room for the bird.
-    private const float RoomForWatcher = 7f;
+    private const float WatcherAt = 9.5f, NameAt = 4.5f;
+    // A lower way than this has no room for the raven, and one lower than that only for the small one.
+    private const float RoomForWatcher = 7f, RoomForBig = 11.5f;
 
     // One material for each picture: when they share one, Unity draws some with another's texture.
     private static readonly Dictionary<string, Material> materials = new();
 
-    private SpriteRenderer shine, glare, eye, plate;
+    private SpriteRenderer haze, eye, plate;
     private Light2D lamp;
     private TextMeshPro sign, shadow;
     private Transform player, root;
@@ -45,87 +45,41 @@ public class DoorSign : MonoBehaviour {
         _             => Color.white,
     };
 
-    // The bird is cut from the rock of the room it stands in.
-    private static Color StoneOf(string scene) => scene switch {
-        "Emberfall"   => new Color(0.6f, 0.5f, 0.46f),
-        "Start"       => new Color(0.42f, 0.44f, 0.54f),
-        "Right"       => new Color(0.4f, 0.52f, 0.4f),
-        "Mire"        => new Color(0.5f, 0.6f, 0.85f),
-        "CinderWorks" => new Color(0.72f, 0.56f, 0.5f),
-        "Spires"      => new Color(0.66f, 0.74f, 0.82f),
-        "DimArchive"  => new Color(0.46f, 0.45f, 0.62f),
-        "MirrorLake"  => new Color(0.6f, 0.72f, 0.78f),
-        "Ascent"      => new Color(0.74f, 0.6f, 0.46f),
-        "Finish"      => new Color(0.8f, 0.68f, 0.5f),
-        _             => Color.gray,
-    };
-
     public void Build(string scene) {
         var box = GetComponent<Collider2D>();
-        if (box == null || Art("Light") == null) return;
+        if (box == null || Art("View" + scene) == null) return;
         tint = TintOf(scene);
 
-        Passage(this, out float inner, out float inward, out float floor, out float roof);
-        float open = Mathf.Min(roof - floor, 16f);
+        Passage(this, out float inner, out float inward, out float floor, out float roof, out bool down);
+        float open = Mathf.Min(roof - floor, Highest);
 
         // Everything is drawn with the outside on the left; a door on the right is its mirror image.
         root = new GameObject("Way out").transform;
         root.SetParent(transform, false);
-        root.position = new Vector3(inner - inward * Past, floor, 0f);
+        root.position = down ? new Vector3(box.bounds.center.x, box.bounds.min.y, 0f) : new Vector3(inner - inward * Past, floor, 0f);
         Place = new Vector4(inner - inward * 7f, floor + open * 0.45f, 12f, Mathf.Max(6f, open * 0.8f));
         All.Add(this);
         Vector3 own = transform.lossyScale;
         root.localScale = new Vector3(inward / own.x, 1f / own.y, 1f);
 
-        float middle = StripWidth * 0.5f - Outside;
-        shine = Picture("Light", -3, new Vector3(middle, open * 0.5f + 0.25f), new Vector3(1f, (open + 0.5f) / 16f, 1f), Color.white);
-        Color far = tint * 0.34f;
-        far.a = 0.75f;
-        glare = Picture("Glare", 21, new Vector3(middle, open * 0.5f), new Vector3(1f, (open - 0.1f) / 0.32f, 1f), Color.white);
-        float grown = Mathf.Min(1f, open / 11f);
-        Picture("Far" + scene, 22, new Vector3(-9f, 7f * grown), Vector3.one * grown, far);
-
-        // The picture stops where the room does. Black rock hides that, over and under the way.
-        // Where two ways lie one above the other, neither may bury the other.
-        float over = 30f, under = 30f;
-        foreach (SceneTransition other in FindObjectsByType<SceneTransition>(FindObjectsSortMode.None)) {
-            if (other.gameObject == gameObject) continue;
-            Passage(other, out float x, out _, out float low, out float high);
-            if (Mathf.Abs(x - inner) > StripWidth) continue;
-            if (low >= roof) over = Mathf.Min(over, low - roof);
-            if (high <= floor) under = Mathf.Min(under, floor - high);
+        if (down) {
+            // A shaft that falls into the next region: its light stands in it like water.
+            haze = Picture("Rise", -11, Vector3.zero, new Vector2(box.bounds.size.x + 2f, 10f));
         }
-        // Nor any other room that happens to lie over or under it.
-        MapData.Area area = MapData.Loaded != null ? MapData.Loaded.Find(gameObject.scene.name) : null;
-        bool Rock(float y) {
-            for (float x = 0.5f; x < StripWidth; x += 1f)
-                if (area.RoomAt(new Vector2(root.position.x + inward * (x - Outside), y)) >= 0) return false;
-            return true;
-        }
-        if (area != null) {
-            for (float d = 1.5f; d < over; d++) if (!Rock(roof + d)) over = d - 1f;
-            for (float d = 1.5f; d < under; d++) if (!Rock(floor - d)) under = d - 1f;
-        }
-        Picture("Shade", 12, new Vector3(middle, open + over * 0.5f), new Vector3(1f, over / 0.32f, 1f), Color.white);
-        under = Mathf.Max(under - 0.15f, 0.1f);
-        Picture("Shade", 12, new Vector3(middle, -under * 0.5f - 0.15f), new Vector3(1f, under / 0.32f, 1f), Color.white);
-        float heavy = Mathf.Clamp(open / 12f, 0.35f, 1f);
-        Picture("Lip", 30, new Vector3(middle, open + 0.1f - 2f * heavy), new Vector3(1f, heavy, 1f), Color.white);
-        SpriteRenderer sill = Picture("Sill", 30, new Vector3(middle, 0.1f), Vector3.one, Color.white);
-        sill.flipY = true;
-
-        if (open >= RoomForWatcher) {
-            float size = Mathf.Min(1f, open * 0.8f / WatcherTall);
-            var at = new Vector3(WatcherAt, WatcherTall * 0.5f * size - 0.15f);
-            SpriteRenderer watcher = Picture("Watcher", -1, at, Vector3.one * size, StoneOf(gameObject.scene.name));
-            // This one belongs to the room, so the room's lamps light it.
-            watcher.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Lit-Default"));
-            eye = Picture("Eye", -1, at + Vector3.back * 0.01f, Vector3.one * size, tint);
+        else {
+            Picture("View" + scene, -11, new Vector3(-Outside, 0f), new Vector2(StripWidth, open));
+            haze = Picture("Haze", 21, new Vector3(-Outside, 0f), new Vector2(StripWidth, open));
+            if (open >= RoomForWatcher) {
+                bool big = open >= RoomForBig;
+                var at = new Vector3(WatcherAt, -0.1f);
+                Picture((big ? "Watcher" : "WatcherLow") + gameObject.scene.name, -1, at, Vector2.zero);
+                eye = Picture("Eye", 0, at + new Vector3(1.62f, 7.5f) * (big ? 1f : 0.66f), Vector2.zero);
+            }
         }
 
         lamp = new GameObject("Light").AddComponent<Light2D>();
         lamp.transform.SetParent(root, false);
-        lamp.transform.localPosition = new Vector3(-1f, open * 0.45f, 0f);
+        lamp.transform.localPosition = new Vector3(down ? 0f : -1f, down ? 2f : open * 0.45f, 0f);
         lamp.lightType = Light2D.LightType.Point;
         lamp.color = Color.Lerp(tint, Color.white, 0.2f);
         lamp.pointLightInnerRadius = 2f;
@@ -136,7 +90,7 @@ public class DoorSign : MonoBehaviour {
         sign.transform.SetParent(root, false);
         sign.transform.localScale = new Vector3(inward, 1f, 1f);
         sign.rectTransform.sizeDelta = new Vector2(12f, 1.4f);
-        sign.transform.localPosition = new Vector3(NameAt, Mathf.Min(open - 1.4f, 10.4f), 0f);
+        sign.transform.localPosition = down ? new Vector3(0f, 9f, 0f) : new Vector3(NameAt, Mathf.Min(open - 1.4f, 10.4f), 0f);
         MapData map = MapData.Loaded;
         if (map != null && map.font != null) sign.font = map.font;
         sign.text = MapData.TitleOf(scene);
@@ -159,29 +113,31 @@ public class DoorSign : MonoBehaviour {
     }
 
     // The trigger lies at the edge of the picture. The entrance beside it says which way is in.
-    private static void Passage(Component door, out float inner, out float inward, out float floor, out float roof) {
+    public static void Passage(Component door, out float inner, out float inward, out float floor, out float roof, out bool down) {
         Bounds b = door.GetComponent<Collider2D>().bounds;
         inward = door.transform.position.x >= b.center.x ? 1f : -1f;
         inner = b.center.x + inward * b.extents.x;
         int ground = LayerMask.GetMask("Ground");
         var probe = new Vector2(inner + inward * 2f, b.center.y);
-        RaycastHit2D down = Physics2D.Raycast(probe, Vector2.down, 12f, ground), up = Physics2D.Raycast(probe, Vector2.up, 30f, ground);
-        floor = down ? down.point.y : b.min.y;
+        RaycastHit2D under = Physics2D.Raycast(probe, Vector2.down, 12f, ground), up = Physics2D.Raycast(probe, Vector2.up, 30f, ground);
+        floor = under ? under.point.y : b.min.y;
         roof = up ? up.point.y : floor + 16f;
+        // Nothing to stand on and wider than high: he falls through this one.
+        down = !under && b.size.x > b.size.y * 1.5f;
     }
 
-    private static Sprite Art(string name) => Resources.Load<Sprite>("Door/Door" + name);
+    private static Sprite Art(string name) => Resources.Load<Sprite>("Door/" + name);
 
-    private SpriteRenderer Picture(string name, int order, Vector3 at, Vector3 scale, Color color) {
+    // A size cuts the picture off instead of stretching it: the way is not always as high as the picture.
+    private SpriteRenderer Picture(string name, int order, Vector3 at, Vector2 size) {
         var r = new GameObject(name).AddComponent<SpriteRenderer>();
         r.transform.SetParent(root, false);
         r.transform.localPosition = at;
-        r.transform.localScale = scale;
         r.sprite = Art(name);
+        if (size != Vector2.zero) { r.drawMode = SpriteDrawMode.Tiled; r.size = size; }
         if (!materials.TryGetValue(name, out Material own) || own == null) materials[name] = own = new Material(Shader.Find("Sprites/Default"));
         r.sharedMaterial = own;
         r.sortingOrder = order;
-        r.color = color;
         return r;
     }
 
@@ -199,11 +155,9 @@ public class DoorSign : MonoBehaviour {
 
     private void Show(float near, float arrival) {
         float breath = 0.94f + 0.06f * Mathf.Sin(Time.time * 1.4f);
-        Color c = Color.Lerp(tint, Color.white, 0.12f + arrival * near * 0.4f);
-        c.a = Mathf.Lerp(0.6f, 0.78f, near) * breath;
-        shine.color = c;
-        // A shade darker than the light itself, or the bloom eats the shapes standing in it.
-        glare.color = new Color(c.r * 0.7f, c.g * 0.7f, c.b * 0.7f, 1f);
+        Color c = Color.Lerp(tint, Color.white, 0.4f + arrival * near * 0.4f);
+        c.a = Mathf.Lerp(0.6f, 0.85f, near) * breath + arrival * near * 0.15f;
+        haze.color = c;
         lamp.intensity = Mathf.Lerp(0.5f, 0.8f, near) * breath + arrival * near * 0.8f;
         if (eye != null) eye.color = new Color(tint.r, tint.g, tint.b, Mathf.Lerp(0.35f, 1f, near) * breath);
         c = Color.Lerp(tint, Color.white, 0.8f);
