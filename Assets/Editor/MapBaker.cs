@@ -12,7 +12,7 @@ public static class MapBaker {
 
     // In the order the player meets them, which is the order of the map's pages.
     private static readonly (string scene, string title)[] Areas = {
-        ("Emberfall", "Emberfall"), ("Start", "Ashfall"), ("Right", "Verdant Hollow"), ("Mire", "Witch's Mire"), ("CinderWorks", "Cinder Works"),
+        ("Emberfall", "Emberfall"), ("Town", "The Hanging Town"), ("Start", "Ashfall"), ("Right", "Verdant Hollow"), ("Mire", "Witch's Mire"), ("CinderWorks", "Cinder Works"),
         ("Spires", "Shattered Spires"), ("DimArchive", "Dim Archive"), ("MirrorLake", "Mirror Lake"), ("Ascent", "The Last Stair"), ("Finish", "Throne of Light"),
     };
 
@@ -61,12 +61,15 @@ public static class MapBaker {
         var rock = new List<Tilemap>();
         foreach (Tilemap t in Object.FindObjectsByType<Tilemap>(FindObjectsSortMode.InstanceID))
             if (t.gameObject.layer == LayerMask.NameToLayer("Ground")) rock.Add(t);
+        // A place without tiles (PlaceBuilder) hangs in the air: the map shows what he can stand on, and a little around it.
+        bool hangs = rock.TrueForAll(t => !t.TryGetComponent(out TilemapRenderer r) || !r.enabled);
+        var bridges = Object.FindObjectsByType<SagBridge>(FindObjectsSortMode.InstanceID);
         if (rock.Count == 0) Debug.LogWarning($"[MapBaker] {scene} has no tilemap on the Ground layer.");
         for (int y = 0; y < area.bounds.height; y++)
             for (int x = 0; x < area.bounds.width; x++) {
                 var p = new Vector2(area.bounds.x + x + 0.5f, area.bounds.y + y + 0.5f);
                 int room = Smallest(area.rooms, p);
-                if (room >= 0 && !rock.Exists(t => t.HasTile(t.WorldToCell(p)))) area.cells[y * area.bounds.width + x] = (byte)(room + 1);
+                if (room >= 0 && (hangs ? Physics2D.OverlapCircle(p, 1.7f, RegionKit.GroundMask) != null || System.Array.Exists(bridges, b => b.Near(p, 1.7f)) : !rock.Exists(t => t.HasTile(t.WorldToCell(p))))) area.cells[y * area.bounds.width + x] = (byte)(room + 1);
             }
 
         foreach (CheckPoint c in Object.FindObjectsByType<CheckPoint>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Rest, c, "");

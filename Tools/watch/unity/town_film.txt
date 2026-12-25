@@ -1,0 +1,43 @@
+slot 2
+scene Emberfall
+put 156 -5
+wait 1.5
+film Temp/town/town.mp4
+stills Temp/town/film
+wait 0.3
+run 179.3
+cross Town
+land
+wait 0.8
+run 30.4
+leap 35.5
+wait 0.3
+run 45.6
+run 43.4
+wait 0.75
+run 45.3
+strike 5
+wait 0.4
+run 58.6
+leap 66
+leap 73.6
+leap 78.4
+wait 0.7
+hold -1 0.07
+wait 0.3
+hop 0.12
+strike 1
+wait 2.6
+leap 74.6
+run 67
+wait 0.8
+put 121.5 42
+wait 0.8
+leap 116.2
+leap 121.8
+leap 115.7
+hop 0.5
+wait 0.7
+run 121
+wait 0.8
+cut

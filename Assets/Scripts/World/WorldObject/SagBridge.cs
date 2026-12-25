@@ -52,6 +52,13 @@ public class SagBridge : MonoBehaviour {
         if (cloth != null) Destroy(cloth);
     }
 
+    // Is this place on the bridge as it hangs with nobody on it? For the map.
+    public bool Near(Vector2 p, float reach) {
+        if (p.x < from.x || p.x > to.x) return false;
+        float u = Mathf.InverseLerp(from.x, to.x, p.x);
+        return Mathf.Abs(Mathf.Lerp(from.y, to.y, u) - sag * 4f * u * (1f - u) - p.y) < reach;
+    }
+
     // Something struck it: a bell, a heavy foot.
     public void Shake(float push) {
         speed -= push;

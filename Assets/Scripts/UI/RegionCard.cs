@@ -24,6 +24,7 @@ public class RegionCard : MonoBehaviour {
 
     private static string LineOf(string scene) => scene switch {
         "Emberfall"   => "Where you fell",
+        "Town"        => "Nobody here has touched the ground in years",
         "Start"       => "Where the last light fell",
         "Right"       => "The wood that still breathes",
         "Mire"        => "Every lamp here is hungry",

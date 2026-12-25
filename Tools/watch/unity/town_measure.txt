@@ -1,0 +1,9 @@
+slot 2
+scene Emberfall
+put 166 -5
+wait 1.5
+watch Temp/town/seam.txt
+run 179.3
+cross Town
+land
+cut

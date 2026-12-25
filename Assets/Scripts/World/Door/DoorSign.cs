@@ -33,6 +33,7 @@ public class DoorSign : MonoBehaviour {
 
     public static Color TintOf(string scene) => scene switch {
         "Emberfall"   => new Color(1f, 0.78f, 0.5f),
+        "Town"        => new Color(1f, 0.68f, 0.35f),
         "Start"       => new Color(0.62f, 0.72f, 1f),
         "Right"       => new Color(0.62f, 0.95f, 0.42f),
         "Mire"        => new Color(0.3f, 0.9f, 0.75f),
