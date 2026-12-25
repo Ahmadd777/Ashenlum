@@ -4,6 +4,8 @@ description: How Ashenlum looks and sounds - dark in theme and mood, for adults,
 ---
 # The dark look and sound
 
+**Since 2026-12-25 the game is drawn in pixel art: `Docs/study/pixel.md`, tools in `Tools/art/pixel`.** Fog, light and sound below still hold; brushes and painted bodies do not.
+
 Ahmad asked for DARK (2026-12-24). We laid black ink strokes over everything, and he saw nothing any more. On 2026-12-25 he corrected us: **dark is the theme, for adults, not a picture nobody can see, and not a children's drawing.** The study behind this page: `Docs/study/art.md` (13 dark games measured, 25 rules).
 
 ## The picture: ash fog

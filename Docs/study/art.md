@@ -1,5 +1,7 @@
 # Art school (2026-12-25)
 
+> The way we draw is now pixel art: `pixel.md`. The lessons here on light, fog and what must stay bright still hold.
+
 Question of the night: how dark is a dark game really, and what does it keep bright?
 Marks: *seen* (picture or number from the footage), *heard* (what the person says), *read* (article), "guess" (nobody checked).
 

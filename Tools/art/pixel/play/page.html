@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashenlum pixel room</title>
+<meta name="claude:search" content="A small playable pixel art room from a dark side-scrolling action game. The player moves a raven-skulled figure with a burning head, jumps, and fights a bent old vulture with a hook in a burnt hall. Keyboard, mouse and touch buttons. A metroidvania look and movement test.">
+<style>
+:root{color-scheme:dark;--bg:#0a0b11;--ink:#d9d4bd;--dim:#8a9384;--line:#363f46;--fire:#ffb03c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans",ui-monospace,Consolas,monospace;overflow:hidden;display:grid;grid-template-rows:1fr auto;touch-action:none;user-select:none;-webkit-user-select:none}
+main{display:grid;place-items:center;overflow:hidden}
+canvas{display:block;outline:none}
+footer{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;align-items:center;padding:10px 16px 14px}
+footer span{color:var(--dim)}kbd{font:inherit;color:var(--ink);border:2px solid var(--line);padding:1px 8px;margin-right:4px}
+button{font:inherit;color:var(--ink);background:#1a1e27;border:2px solid var(--line);min-height:44px;padding:4px 16px;cursor:pointer}button:hover{border-color:var(--dim)}button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+#pad{display:none;width:100%;justify-content:space-between;gap:10px}#pad div{display:flex;gap:10px}#pad button{width:68px;height:60px;padding:0;touch-action:none}#pad button.on{background:var(--line);border-color:var(--fire)}
+@media(pointer:coarse){#pad{display:flex}footer .k{display:none}}
+</style></head><body>
+<main id="m"><canvas id="c" width="640" height="360" tabindex="0" aria-label="The playable room"></canvas></main>
+<footer>
+<span class="k"><kbd>A</kbd><kbd>D</kbd>move</span><span class="k"><kbd>Space</kbd>jump</span><span class="k"><kbd>J</kbd>or left mouse button: strike</span>
+<div id="pad"><div><button id="bl" aria-label="Left">&larr;</button><button id="br" aria-label="Right">&rarr;</button></div><div><button id="bj">Jump</button><button id="bs">Strike</button></div></div>
+<button id="near">Start near death</button><button id="again">Start again</button>
+</footer>
+<script>/*SIM*/</script>
+<script>{
+const BOOK = /*BOOK*/, PIC = /*PIC*/;
+const cv = document.getElementById('c'), box = document.getElementById('m'), out = cv.getContext('2d', { alpha: false }), buf = document.createElement('canvas'), img = {}, white = {}; buf.width = 640; buf.height = 360; const x = buf.getContext('2d', { alpha: false }); x.imageSmoothingEnabled = false;
+let vw = 640, off = 0;       // on a tall screen only the part round him is shown, but bigger
+const fit = () => { const r = devicePixelRatio || 1, w = box.clientWidth * r, h = box.clientHeight * r; vw = Math.round(Math.min(640, Math.max(330, 360 * w / h)) / 2) * 2; let k = Math.min(w / vw, h / 360); if (k >= 3) k = Math.floor(k); const n = Math.max(1, Math.ceil(k - .001)); if (cv.width !== vw * n || cv.height !== 360 * n) { cv.width = vw * n; cv.height = 360 * n; } out.imageSmoothingEnabled = false; cv.style.width = vw * k / r + 'px'; cv.style.height = 360 * k / r + 'px'; }; const ro = new ResizeObserver(fit); ro.observe(box);
+const paint = l => { for (const q of l) switch (q[0]) {
+  case 'l': x.drawImage(img[q[1]], q[2], 0, 640, 360, 0, 0, 640, 360); break;
+  case 'g': { const i = img[q[1]], R = i.width >> 1; x.globalCompositeOperation = 'lighter'; x.globalAlpha = q[4]; x.drawImage(i, q[2] - R, q[3] - R); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; break; }
+  case 's': { if (q[2] === 'pip' || q[2] === 'out') q[4] += off; const f = BOOK[q[1]][q[2]][q[3]], i = q[7] ? white[q[1]] : img[q[1]]; if (q[6]) { x.save(); x.translate(q[4], q[5]); x.scale(-1, 1); x.drawImage(i, f[0], f[1], f[2], f[3], f[4], f[5], f[2], f[3]); x.restore(); } else x.drawImage(i, f[0], f[1], f[2], f[3], q[4] + f[4], q[5] + f[5], f[2], f[3]); break; }
+  case 'p': x.fillStyle = q[4]; x.fillRect(q[1], q[2], q[3], q[3]); break;
+  case 'f': x.globalAlpha = Math.min(1, q[1]); x.fillStyle = '#07080d'; x.fillRect(0, 0, 640, 360); x.globalAlpha = 1; } };
+const held = {}, tap = {}, map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', KeyJ: 'strike', KeyX: 'strike', KeyZ: 'jump' };
+const down = k => { if (!held[k]) tap[k] = 1; held[k] = 1; }, up = k => { held[k] = 0; };
+addEventListener('keydown', e => { const k = map[e.code]; if (!k || e.ctrlKey || e.metaKey) return; if (e.target.tagName !== 'BUTTON' || e.code !== 'Space') { e.preventDefault(); down(k); } }); addEventListener('keyup', e => map[e.code] && up(map[e.code])); addEventListener('blur', () => { for (const k in held) held[k] = 0; });
+cv.addEventListener('pointerdown', e => { cv.focus(); if (e.pointerType === 'mouse' && e.button === 0) { down('strike'); up('strike'); } });
+for (const [id, k] of [['bl', 'left'], ['br', 'right'], ['bj', 'jump'], ['bs', 'strike']]) { const b = document.getElementById(id); b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(k); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, () => { b.classList.remove('on'); up(k); }); }
+let g, last = 0, acc = 0; const start = hp => { g = Game(BOOK, Date.now() & 65535); g.hero.hp = hp; cv.focus(); }; document.getElementById('near').onclick = () => start(1); document.getElementById('again').onclick = () => start(5);
+const loop = t => { acc += Math.min(.1, (t - last) / 1000); last = t; while (acc >= 1 / 60) { acc -= 1 / 60; g.step({ left: held.left, right: held.right, jump: tap.jump, hold: held.jump, strike: tap.strike }); tap.jump = tap.strike = 0; } off = Math.round(Math.max(0, Math.min(640 - vw, g.hero.x - g.cam + (g.lead || 0) * .5 - vw / 2))); paint(g.draw()); out.drawImage(buf, off, 0, vw, 360, 0, 0, cv.width, cv.height); requestAnimationFrame(loop); };
+Promise.all(Object.entries(PIC).map(async ([n, d]) => { const i = new Image(); i.src = d; await i.decode(); img[n] = i; if (n === 'mourner') { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const y = c.getContext('2d'); y.drawImage(i, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fbf4d6'; y.fillRect(0, 0, c.width, c.height); white[n] = c; } })).then(() => { start(5); window.game = () => g; requestAnimationFrame(t => { last = t; loop(t); }); });
+}</script></body></html>
