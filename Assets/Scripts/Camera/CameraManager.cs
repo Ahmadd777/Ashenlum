@@ -16,6 +16,9 @@ public class CameraManager : MonoBehaviour {
 
     public CameraRoomBounds CurrentRoom => currentRoom;
 
+    // Whoever looks up or down may see past the rims of the room (PixelFrame).
+    public float LookOffset => lookOffsetY;
+
     [Header("X Offset Settings")]
     [SerializeField] private float flipSpeed = 5f;
     [SerializeField] private float howFar = 1f;

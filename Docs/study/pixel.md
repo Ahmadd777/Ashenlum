@@ -2,7 +2,7 @@
 
 Ahmad chose it: "from my side it should be pixel art, easier for drawing and animation". The painted style and its concept are rejected.
 This page is how we draw from now on. It wins over `art.md` and `art_practice.md` where they speak of brush, stone texture or painted bodies; their lessons on
-light, fog and readability still hold. **State: one sample room. Nothing of it is in Unity, and Ahmad has not judged it yet.**
+light, fog and readability still hold. **State: Ahmad ordered the whole game into pixel art (2026-12-25). The plan and where we stand: `PIXEL_PLAN.md`.**
 
 Sample: `Docs/concept/pixel/room.html` (play it), `room.mp4` (watch it). Tools: `Tools/art/pixel/`.
 

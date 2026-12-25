@@ -8,7 +8,11 @@ BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
 C = lambda s: np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], 'f4')
 SKY = C('1b2430 232f3b 2e3d48 3d4f57 52655f 6c7a69 8d9276 b2aa82 d6c594 f0dfae'); FOG = C('7d8874')[0]
 def bay(h, w): return np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
-def bands(f, n, mix=.8): h, w = f.shape; return np.clip(np.floor(np.clip(f, 0, .9999) * n + (bay(h, w) - .5) * mix), 0, n - 1).astype('i4')      # a smooth field in n flat steps, with a woven edge
+JAG = {}
+def jag(h, w):                                           # small clumps instead of a checker weave: nobody lays a weave over large areas (pixel_picture.md 5)
+    if (h, w) not in JAG: q = np.random.default_rng(77); g = nd.zoom(q.random((h // 3 + 2, w // 4 + 2)), (3, 4), order=1)[:h, :w]; JAG[h, w] = (g - g.min()) / (np.ptp(g) + 1e-6)
+    return JAG[h, w]
+def bands(f, n, mix=.8): h, w = f.shape; return np.clip(np.floor(np.clip(f, 0, .9999) * n + (jag(h, w) - .5) * mix * .55), 0, n - 1).astype('i4')      # a smooth field in n flat steps, whose borders are ragged by two dots
 def noise(h, w, s, r=rng, oct=3):
     o = np.zeros((h, w)); a = 1.; t = 0
     for i in range(oct): g = r.random((int(h / s) + 3, int(w / s) + 3)); o += a * nd.zoom(g, s, order=1)[:h, :w]; t += a; a *= .5; s = max(1, s // 2)

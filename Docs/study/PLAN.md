@@ -4,7 +4,7 @@ One page out of all the lessons. The proof for every line stands in the file nam
 where this page is newer (order of work, look, first ten minutes) this page wins.
 
 > **Newer than everything below (2026-12-25, noon): the game becomes pixel art.** Ahmad finds the whole drawing and its concept wrong and chose pixel art himself.
-> The way of drawing is `pixel.md`, the sample is `Docs/concept/pixel/room.html`. Rows 6 and 8, and steps 3b, 4 and 5, speak of the painted pictures: they stay in the game
+> The way of drawing is `pixel.md`, the sample is `Docs/concept/pixel/room.html`. **The work of now is `PIXEL_PLAN.md`: everything into pixel art.** Rows 6 and 8, and steps 3b, 4 and 5, speak of the painted pictures: they stay in the game
 > only until the pixel pictures replace them. No more painted work is begun. What is about hands, rooms, story and testing still holds.
 
 ## 1. Faults that more than one team found without asking each other
