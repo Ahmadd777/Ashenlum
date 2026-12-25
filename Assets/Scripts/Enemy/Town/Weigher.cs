@@ -23,7 +23,8 @@ public class Weigher : RegionBoss {
     [SerializeField] private float above = 22f;
     [SerializeField] private float shadowTime = 0.9f;
     [SerializeField] private float fallTime = 0.26f;
-    [Tooltip("How long her bill is stuck after the last one")] [SerializeField] private float stuckTime = 1.6f;
+    [Tooltip("How long her bill is stuck after the last one. Whoever was thrown is in the air for almost two seconds, and has to come down in time to use it")]
+    [SerializeField] private float stuckTime = 2.6f;
     [SerializeField] private float betweenDrops = 0.45f;
 
     [Header("Scoop")]
@@ -44,7 +45,7 @@ public class Weigher : RegionBoss {
     protected override float Floor => scales.Top(side);
     protected override float Left => scales.Centre(side) - Scales.HalfPan;
     protected override float Right => scales.Centre(side) + Scales.HalfPan;
-    protected override float Margin => 1.6f;
+    protected override float Margin => 2.2f;
 
     protected override string[] Moves(int phase) => new[] { "Drop", "Near" };
     protected override string Opener(int phase) => "Drop";
@@ -70,7 +71,7 @@ public class Weigher : RegionBoss {
 
     protected override void Update() {
         base.Update();
-        if (clips.Now == "stuck" || !stands) contact.enabled = false;
+        if (clips.Now == "stuck" || clips.Now == "free" || !stands) contact.enabled = false;
         if (Phase == 3) scales.Sway = lastSway;
     }
 
@@ -113,16 +114,20 @@ public class Weigher : RegionBoss {
         for (float t = 0f; t < Windup(shadowTime); t += Time.deltaTime) {
             // It follows him for the first half, then it lies where it lies.
             if (t < Windup(shadowTime) * 0.45f && scales.SideOf(player.position.x) == side) x = Inside(player.position.x);
-            Mark(x, Mathf.Clamp01(t / Windup(shadowTime)));
+            Mark(x, Mathf.Lerp(0.4f, 1f, t / Windup(shadowTime)));
             yield return null;
         }
         Show(true);
-        Face(player.position.x >= x ? 1 : -1);
+        // Near the rim she turns inward: her bill has to hit wicker, not air.
+        float off = x - scales.Centre(side);
+        Face(Mathf.Abs(off) > 2f ? (off > 0f ? -1 : 1) : player.position.x >= x ? 1 : -1);
         clips.Play("fall");
         SoundManager.Play(SoundId.MatriarchDive);
         for (float t = 0f; t < fallTime; t += Time.deltaTime) {
             float k = t / fallTime;
             transform.position = new Vector3(x, Mathf.Lerp(Floor + above, Floor, k * k), 0f);
+            // It hangs on her, and would come down with her.
+            Mark(x, 1f);
             yield return null;
         }
         marker.enabled = false;

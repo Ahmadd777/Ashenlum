@@ -362,7 +362,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 4.5, y: 0.5}
+  m_Size: {x: 5, y: 0.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -459,7 +459,7 @@ MonoBehaviour:
   above: 22
   shadowTime: 0.9
   fallTime: 0.26
-  stuckTime: 1.6
+  stuckTime: 2.6
   betweenDrops: 0.45
   drawTime: 0.8
   scoopSpeed: 25
@@ -546,7 +546,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.2, y: 2.4}
+  m_Size: {x: 5, y: 2.4}
   m_EdgeRadius: 0
 --- !u!114 &322483492603732202
 MonoBehaviour:
@@ -868,7 +868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc7c0c6ea8d40dba4f7b51f4db854b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MireMotherHealth
-  maxHp: 130
+  maxHp: 84
   hitFlashTime: 0.15
   iFrameTime: 0.1
   staggeredMultiplier: 1.5

@@ -13,6 +13,14 @@ public class PixelFrame : CinemachineExtension {
     [SerializeField] private float fallTime = 0.3f;
     [SerializeField] private float fallSpeed = 15f, fallAhead = 11.5f, aheadIn = 0.4f, aheadOut = 0.3f;
 
+    // A fight whose place is just one picture wide: the camera stands still in its middle, so nothing that matters is ever outside.
+    public static void HoldStill(Vector2 middle) { still = middle; holds = true; }
+    public static void LetGo() => holds = false;
+    private static Vector2 still;
+    private static bool holds;
+    private float stillness, stillSpeed;
+    private const float StillIn = 0.35f, StillOut = 0.6f;
+
     private const float HalfWide = 20f, HalfHigh = 11.25f;
     private const int Far = 44;
 
@@ -49,6 +57,9 @@ public class PixelFrame : CinemachineExtension {
         float x = Hold(at.x, held.x - besideWall + HalfWide, held.z + besideWall - HalfWide);
         float y = Hold(at.y, held.y - underFloor + HalfHigh + Mathf.Min(0f, look), held.w + overRoof - HalfHigh + Mathf.Max(0f, look));
         Throat.Frame(eye.Follow.position, at, ref x, ref y);
+        if (deltaTime > 0f) stillness = Mathf.SmoothDamp(stillness, holds ? 1f : 0f, ref stillSpeed, holds ? StillIn : StillOut, Mathf.Infinity, deltaTime);
+        else stillness = holds ? 1f : 0f;
+        if (stillness > 0.001f) { x = Mathf.Lerp(x, still.x, stillness); y = Mathf.Lerp(y, still.y, stillness); }
         state.PositionCorrection += new Vector3(x - at.x, y - at.y, 0f);
     }
 

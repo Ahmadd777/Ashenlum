@@ -274,7 +274,7 @@ public static class PlaceBuilder {
         room.position = new Vector3(a.trigger[0], a.trigger[1], 0f);
         MireAssets.Box(room.gameObject, Vector2.zero, new Vector2(5f, 26f), true);
         var meets = room.gameObject.AddComponent<RegionEncounter>();
-        MireAssets.Set(meets, "bossId", "Weigher", "boss", boss.GetComponent<Weigher>(), "music", "BossBird");
+        MireAssets.Set(meets, "bossId", "Weigher", "boss", boss.GetComponent<Weigher>(), "music", "BossBird", "stillPicture", true, "middle", new Vector2((a.left + a.right) * 0.5f, a.level + 0.5f));
         var so = new SerializedObject(meets);
         SerializedProperty list = so.FindProperty("gates");
         list.arraySize = 2;

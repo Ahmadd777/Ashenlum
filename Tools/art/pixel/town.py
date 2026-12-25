@@ -173,7 +173,7 @@ piece('iron', 25, 23, iron_)
 def gate(p):
     m = (w.xx > 1) & (w.xx < 18); [p.put(m & ((w.xx * v + w.yy) % 12 < 1.5), c) for v, c in ((1, 'c08748'), (-1, '8a5530'))]; [p.put(np.abs(w.xx - c) < 1.5, INK) for c in (1.5, 18)]; [p.put(np.hypot(w.xx - 9.5, w.yy - y) < 4, c) for y in (3, 300) for c in ('c08748',)]
 piece('gate', 20, 304, gate)
-piece('her_shadow', 72, 8, lambda p: (p.put(np.hypot((w.xx - 35.5) / 36, (w.yy - 3.5) / 4) < 1, '2a1518'), p.put(np.hypot((w.xx - 35.5) / 24, (w.yy - 3.5) / 2.6) < 1, '14090e')))
+piece('her_shadow', 80, 8, lambda p: (p.put(np.hypot((w.xx - 39.5) / 40, (w.yy - 3.5) / 4) < 1, '2a1518'), p.put(np.hypot((w.xx - 39.5) / 27, (w.yy - 3.5) / 2.6) < 1, '14090e')))
 safety((133., 50.5), (171., 50.5), 2.6); book['bridges'][-1]['throws'] = True; [post(x, 50.5) for x in (133., 171.)]; step(134.6, 55.8); step(169.4, 55.8)
 book['scales'] = dict(left=144., right=160., level=57., top=69.6, boss=[163., 57.], trigger=[141., 57.], gates=[133.2, 170.8], gate_top=69.6)
 # every one of them hangs on the branch, not on the air

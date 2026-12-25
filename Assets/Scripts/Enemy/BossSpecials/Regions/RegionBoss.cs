@@ -84,6 +84,7 @@ public abstract class RegionBoss : MonoBehaviour {
 
     protected virtual void OnDestroy() {
         if (health != null) health.OnDied -= Die;
+        if (Fighting) BossBar.Hide();
     }
 
     public void Begin() {
@@ -98,7 +99,7 @@ public abstract class RegionBoss : MonoBehaviour {
         yield return new WaitForSeconds(0.5f);
         Face();
         Cry(0.8f);
-        Toast.Show(title, 2.5f, tint);
+        BossBar.Show(title, () => health == null || health.IsDead ? 0f : health.Normalized, phase2At, phase3At);
         yield return new WaitForSeconds(1.5f);
         contact.gameObject.SetActive(true);
 
@@ -182,6 +183,7 @@ public abstract class RegionBoss : MonoBehaviour {
 
     private IEnumerator Death() {
         Doing = "Dead";
+        BossBar.Hide();
         Still();
         contact.gameObject.SetActive(false);
         hurtbox.enabled = false;

@@ -9,6 +9,9 @@ public class RegionEncounter : MonoBehaviour {
     [SerializeField] private GameObject[] gates;
     [SerializeField] private string music;
     [SerializeField] private Object[] gifts;
+    [Tooltip("The whole place fits into one picture: the camera stands still at this point while they fight")]
+    [SerializeField] private bool stillPicture;
+    [SerializeField] private Vector2 middle;
 
     private bool started;
 
@@ -29,6 +32,7 @@ public class RegionEncounter : MonoBehaviour {
     }
 
     private void OnDestroy() {
+        if (stillPicture) PixelFrame.LetGo();
         if (boss != null) boss.OnDied -= Won;
     }
 
@@ -36,6 +40,7 @@ public class RegionEncounter : MonoBehaviour {
         if (started || boss == null || !other.CompareTag("Player")) return;
         started = true;
         SetGates(true);
+        if (stillPicture) PixelFrame.HoldStill(middle);
         SoundManager.Play(SoundId.GateShut);
         MusicDirector.Fight(music);
         boss.Begin();
@@ -43,6 +48,7 @@ public class RegionEncounter : MonoBehaviour {
 
     private void Won() {
         MusicDirector.FightOver();
+        if (stillPicture) PixelFrame.LetGo();
         SetGates(false);
         if (Run == null) return;
         Run.defeatedBosses.Add(bossId);

@@ -24,7 +24,14 @@ public static class Route {
     private static int frame;
     private static StringBuilder notes;
 
+    [UnityEditor.InitializeOnLoadMethod]
+    private static void Restore() => UnityEditor.EditorApplication.playModeStateChanged += how => {
+        if (how == UnityEditor.PlayModeStateChange.EnteredEditMode && UnityEditor.PlayerSettings.runInBackground) UnityEditor.PlayerSettings.runInBackground = false;
+    };
+
     public static void Play(string file) {
+        // Without it the game stands still as soon as another window is in front. It belongs to the test, not to the project: see Restore.
+        Application.runInBackground = true;
         log = file + ".log";
         File.WriteAllText(log, "");
         way = 0f;

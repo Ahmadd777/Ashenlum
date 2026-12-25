@@ -19,6 +19,8 @@ public static class Playtest {
     public static void Begin() {
         EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
         begun = false;
+        // Or it stands still as soon as another window is in front. Route.Restore takes it back when play mode ends.
+        PlayerSettings.runInBackground = true;
         EditorApplication.isPlaying = true;
     }
 
