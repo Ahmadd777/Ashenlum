@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: d5d60ab6e48cbd340a28d4dc4ace9bf1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1816204973167441902
+    second: StoneSentinel_0
+  - first:
+      213: 1699603149345110014
+    second: StoneSentinel_1
+  - first:
+      213: -2371542253820859821
+    second: StoneSentinel_2
+  - first:
+      213: 6830125415650847286
+    second: StoneSentinel_3
+  - first:
+      213: 3752571163132517639
+    second: StoneSentinel_4
+  - first:
+      213: -6985388467254225324
+    second: StoneSentinel_5
+  - first:
+      213: 171569424065710153
+    second: StoneSentinel_6
+  - first:
+      213: 6417221835833742833
+    second: StoneSentinel_7
+  - first:
+      213: -6083802747803924557
+    second: StoneSentinel_8
+  - first:
+      213: 4684481179713059629
+    second: StoneSentinel_9
+  - first:
+      213: -2209095161190364753
+    second: StoneSentinel_10
+  - first:
+      213: -1878475191966668743
+    second: StoneSentinel_11
+  - first:
+      213: 6067322002898288046
+    second: StoneSentinel_12
+  - first:
+      213: 9195628992289370889
+    second: StoneSentinel_13
+  - first:
+      213: -268805526732103011
+    second: StoneSentinel_14
+  - first:
+      213: 4270101219309726766
+    second: StoneSentinel_15
+  - first:
+      213: -8188136345225022221
+    second: StoneSentinel_16
+  - first:
+      213: 7684104905496385859
+    second: StoneSentinel_17
+  - first:
+      213: 3410341029433277364
+    second: StoneSentinel_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StoneSentinel_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 172
+        width: 38
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2188e07133b8bc6e0800000000000000
+      internalID: -1816204973167441902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 172
+        width: 38
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef7b9d73f04369710800000000000000
+      internalID: 1699603149345110014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_2
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 173
+        width: 41
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35aad2792e6961fd0800000000000000
+      internalID: -2371542253820859821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_3
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 173
+        width: 57
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a6c33c0ea79ce50800000000000000
+      internalID: 6830125415650847286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_4
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 173
+        width: 43
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d53e4479fc31430800000000000000
+      internalID: 3752571163132517639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_5
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 173
+        width: 43
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456933ff23aee0f90800000000000000
+      internalID: -6985388467254225324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_6
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 173
+        width: 43
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94841cf6b79816200800000000000000
+      internalID: 171569424065710153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_7
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 173
+        width: 43
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f510c1824d8e0950800000000000000
+      internalID: 6417221835833742833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_8
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 89
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b70a9d52adf19ba0800000000000000
+      internalID: -6083802747803924557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_9
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 89
+        width: 73
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bbcc140de920140800000000000000
+      internalID: 4684481179713059629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_10
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 89
+        width: 48
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9c63ab7a7b751e0800000000000000
+      internalID: -2209095161190364753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_11
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 89
+        width: 64
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9386177f3c05ee5e0800000000000000
+      internalID: -1878475191966668743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_12
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 89
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadf9a03735733450800000000000000
+      internalID: 6067322002898288046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_13
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 89
+        width: 59
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903f0b319df6d9f70800000000000000
+      internalID: 9195628992289370889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_14
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 89
+        width: 75
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92a8713cc2054cf0800000000000000
+      internalID: -268805526732103011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_15
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 89
+        width: 63
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c2beb5f62724b30800000000000000
+      internalID: 4270101219309726766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_16
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 5
+        width: 44
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4b56a6065ed5e80800000000000000
+      internalID: -8188136345225022221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_17
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 5
+        width: 45
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349d2fc03bc63aa60800000000000000
+      internalID: 7684104905496385859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneSentinel_18
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 4
+        width: 41
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bb7f46f817f35f20800000000000000
+      internalID: 3410341029433277364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StoneSentinel_0: -1816204973167441902
+      StoneSentinel_1: 1699603149345110014
+      StoneSentinel_10: -2209095161190364753
+      StoneSentinel_11: -1878475191966668743
+      StoneSentinel_12: 6067322002898288046
+      StoneSentinel_13: 9195628992289370889
+      StoneSentinel_14: -268805526732103011
+      StoneSentinel_15: 4270101219309726766
+      StoneSentinel_16: -8188136345225022221
+      StoneSentinel_17: 7684104905496385859
+      StoneSentinel_18: 3410341029433277364
+      StoneSentinel_2: -2371542253820859821
+      StoneSentinel_3: 6830125415650847286
+      StoneSentinel_4: 3752571163132517639
+      StoneSentinel_5: -6985388467254225324
+      StoneSentinel_6: 171569424065710153
+      StoneSentinel_7: 6417221835833742833
+      StoneSentinel_8: -6083802747803924557
+      StoneSentinel_9: 4684481179713059629
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

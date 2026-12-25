@@ -5,8 +5,8 @@ HB = 440                                                 # a sheet is 80 dots hi
 def P2(pts, dx): return [(2 * (x + dx), 2 * y) for x, y in pts]
 def sky(cols, sun=None, low=300, cloud=.16, w=640, seed=1, squash=5, dirn=1):
     r = np.random.default_rng(seed); s = Sheet(w, HB); yy, xx = np.mgrid[0:HB, 0:w]; f = np.clip(yy / low, 0, 1.15) ** 1.2 * .72; f = f if dirn > 0 else .8 - f; st = nd.zoom(wrapnoise(HB // squash + 2, w, 90, r, 2), (squash, 1), order=1)[:HB]; f = f + cloud * 2 * (st - .5)
-    if sun: x, y, k, glow = sun[:4]; d = np.hypot((xx - x) * .85, yy - y); f = f + glow * np.exp(-(d / (k * 4.)) ** 1.3)
-    s.c = cols[bands(f, len(cols), .8)]; s.a[:] = True
+    if sun: x, y, k, glow = sun[:4]; d = np.hypot((abs((xx - x + w / 2) % w - w / 2)) * .85, yy - y); f = f + glow * np.exp(-(d / (k * 4.)) ** 1.3)
+    e = wrapnoise(HB, w, 4, r, 2); n = len(cols); s.c = cols[np.clip(np.floor(np.clip(f, 0, .9999) * n + (e - .5) * .8), 0, n - 1).astype('i4')]; s.a[:] = True      # ragged borders, but the same on both edges
     if sun and not (sun[4] == cols[-1]).all(): s.c[np.hypot(xx - x, yy - y) < k] = sun[4]      # under the earth there is a glow, but no sun
     return s
 def ragged(m, k, r):                                     # an edge of leaves instead of a line

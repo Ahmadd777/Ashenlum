@@ -17,7 +17,7 @@ public class PixelAir : MonoBehaviour {
     [SerializeField] private Rect[] underRooms;
     [SerializeField] private float bottom, top;
 
-    private const float Dot = 1f / PixelWorld.DotsPerUnit, ViewHeight = 22.5f, FadeTime = 0.35f;
+    private const float Dot = 1f / PixelWorld.DotsPerUnit, ViewWidth = 40f, ViewHeight = 22.5f, FadeTime = 0.35f;
     private Transform view;
     private float under = -1f;
 
@@ -42,7 +42,8 @@ public class PixelAir : MonoBehaviour {
             s.picture.color = new Color(1f, 1f, 1f, seen);
             float slid = Snap(Mathf.Repeat(eye.x * (1f - s.follow), s.width));
             float spare = s.height - ViewHeight;
-            s.picture.transform.position = new Vector3(Snap(eye.x) - slid + s.width / 2f, Snap(eye.y + spare * (0.5f - high)), 0f);
+            // The left edge of a sheet lies on the left edge of the screen, the way it was drawn: a sun meant for the middle is in the middle.
+            s.picture.transform.position = new Vector3(Snap(eye.x) - slid + (s.picture.size.x - ViewWidth) / 2f, Snap(eye.y + spare * (0.5f - high)), 0f);
         }
     }
 

@@ -82,7 +82,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -96,7 +96,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 96
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -120,7 +120,7 @@ TextureImporter:
     maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -149,11 +149,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 920
-        width: 510
-        height: 460
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -170,12 +170,12 @@ TextureImporter:
       name: glide_1
       rect:
         serializedVersion: 2
-        x: 510
-        y: 920
-        width: 510
-        height: 460
+        x: 104
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -192,12 +192,12 @@ TextureImporter:
       name: glide_2
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 920
-        width: 510
-        height: 460
+        x: 208
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -214,12 +214,12 @@ TextureImporter:
       name: glide_3
       rect:
         serializedVersion: 2
-        x: 1530
-        y: 920
-        width: 510
-        height: 460
+        x: 312
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -236,12 +236,12 @@ TextureImporter:
       name: glide_4
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 920
-        width: 510
-        height: 460
+        x: 416
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -258,12 +258,12 @@ TextureImporter:
       name: glide_5
       rect:
         serializedVersion: 2
-        x: 2550
-        y: 920
-        width: 510
-        height: 460
+        x: 520
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -280,12 +280,12 @@ TextureImporter:
       name: call_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 460
-        width: 510
-        height: 460
+        x: 624
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -302,12 +302,12 @@ TextureImporter:
       name: call_1
       rect:
         serializedVersion: 2
-        x: 510
-        y: 460
-        width: 510
-        height: 460
+        x: 728
+        y: 92
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -324,12 +324,12 @@ TextureImporter:
       name: swoop_0
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 460
-        width: 510
-        height: 460
+        x: 0
+        y: 0
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -346,12 +346,12 @@ TextureImporter:
       name: swoop_1
       rect:
         serializedVersion: 2
-        x: 1530
-        y: 460
-        width: 510
-        height: 460
+        x: 104
+        y: 0
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -368,12 +368,12 @@ TextureImporter:
       name: tired_0
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 460
-        width: 510
-        height: 460
+        x: 208
+        y: 0
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -390,12 +390,12 @@ TextureImporter:
       name: tired_1
       rect:
         serializedVersion: 2
-        x: 2550
-        y: 460
-        width: 510
-        height: 460
+        x: 312
+        y: 0
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -412,12 +412,12 @@ TextureImporter:
       name: tired_2
       rect:
         serializedVersion: 2
-        x: 0
+        x: 416
         y: 0
-        width: 510
-        height: 460
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -434,12 +434,12 @@ TextureImporter:
       name: tired_3
       rect:
         serializedVersion: 2
-        x: 510
+        x: 520
         y: 0
-        width: 510
-        height: 460
+        width: 104
+        height: 92
       alignment: 9
-      pivot: {x: 0.49019608, y: 0.47826087}
+      pivot: {x: 0.48076922, y: 0.47826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

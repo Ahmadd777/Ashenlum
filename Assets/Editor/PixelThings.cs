@@ -66,7 +66,7 @@ public static class PixelThings {
         Sharp((TextureImporter)AssetImporter.GetAtPath(png));
     }
 
-    private static void Sharp(TextureImporter importer) {
+    internal static void Sharp(TextureImporter importer) {
         importer.filterMode = FilterMode.Point;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.mipmapEnabled = false;

@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 5abdced926be1c142925bac71ff6e5de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7005745348500672354
+    second: BellowsGolem_0
+  - first:
+      213: -5388183272412255455
+    second: BellowsGolem_1
+  - first:
+      213: -4516597302797478056
+    second: BellowsGolem_2
+  - first:
+      213: -8721892609550659611
+    second: BellowsGolem_3
+  - first:
+      213: -2865741471956067224
+    second: BellowsGolem_4
+  - first:
+      213: 493481101092142598
+    second: BellowsGolem_5
+  - first:
+      213: -5667628210107480214
+    second: BellowsGolem_6
+  - first:
+      213: -5091634244117121834
+    second: BellowsGolem_7
+  - first:
+      213: 6402505569033808920
+    second: BellowsGolem_8
+  - first:
+      213: -2065879917119685301
+    second: BellowsGolem_9
+  - first:
+      213: -3778561709471807910
+    second: BellowsGolem_10
+  - first:
+      213: 7681945901040625695
+    second: BellowsGolem_11
+  - first:
+      213: 7079158027922180595
+    second: BellowsGolem_12
+  - first:
+      213: 768192816804766263
+    second: BellowsGolem_13
+  - first:
+      213: -2948330468320499090
+    second: BellowsGolem_14
+  - first:
+      213: 5089812957536275685
+    second: BellowsGolem_15
+  - first:
+      213: -8702452637719566620
+    second: BellowsGolem_16
+  - first:
+      213: 7019869096950347256
+    second: BellowsGolem_17
+  - first:
+      213: -3545987886534519481
+    second: BellowsGolem_18
+  - first:
+      213: -2829149878319343489
+    second: BellowsGolem_19
+  - first:
+      213: 8238380237436874291
+    second: BellowsGolem_20
+  - first:
+      213: 4006582277002183145
+    second: BellowsGolem_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BellowsGolem_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 191
+        width: 53
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90b5cb39b796ce90800000000000000
+      internalID: -7005745348500672354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 191
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b6a2f8cd35935b0800000000000000
+      internalID: -5388183272412255455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_2
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 191
+        width: 53
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857d44ddea2d151c0800000000000000
+      internalID: -4516597302797478056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 191
+        width: 56
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5efc0a6d1ec95f680800000000000000
+      internalID: -8721892609550659611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_4
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 191
+        width: 53
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c14f98057da38d0800000000000000
+      internalID: -2865741471956067224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_5
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 191
+        width: 52
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e37f5627239d600800000000000000
+      internalID: 493481101092142598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_6
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 191
+        width: 53
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a678f89db2a8851b0800000000000000
+      internalID: -5667628210107480214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_7
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 191
+        width: 56
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d43f21b1a1e659b0800000000000000
+      internalID: -5091634244117121834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_8
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 99
+        width: 54
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c68b2a4e44ad850800000000000000
+      internalID: 6402505569033808920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_9
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 99
+        width: 54
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4db77f29258453e0800000000000000
+      internalID: -2065879917119685301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_10
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 99
+        width: 54
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a564a09152adf8bc0800000000000000
+      internalID: -3778561709471807910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_11
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 99
+        width: 54
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f186b47a811cb9a60800000000000000
+      internalID: 7681945901040625695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_12
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 99
+        width: 56
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9082b28b83e3260800000000000000
+      internalID: 7079158027922180595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_13
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 99
+        width: 54
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732a7acfb4b29aa00800000000000000
+      internalID: 768192816804766263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_14
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 99
+        width: 54
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6aab4b5f0d6517d0800000000000000
+      internalID: -2948330468320499090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_15
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 99
+        width: 53
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec412bfae5a2a640800000000000000
+      internalID: 5089812957536275685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_16
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 0
+        width: 51
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6601efe6daa3780800000000000000
+      internalID: -8702452637719566620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_17
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 2
+        width: 51
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5b77530c59b6160800000000000000
+      internalID: 7019869096950347256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_18
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 7
+        width: 66
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745954dfdce1acec0800000000000000
+      internalID: -3545987886534519481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_19
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 7
+        width: 51
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f789f66dc27dcb8d0800000000000000
+      internalID: -2829149878319343489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 7
+        width: 65
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ee5095d2b945270800000000000000
+      internalID: 8238380237436874291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BellowsGolem_21
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 7
+        width: 63
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e147186a5d3a9730800000000000000
+      internalID: 4006582277002183145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BellowsGolem_0: -7005745348500672354
+      BellowsGolem_1: -5388183272412255455
+      BellowsGolem_10: -3778561709471807910
+      BellowsGolem_11: 7681945901040625695
+      BellowsGolem_12: 7079158027922180595
+      BellowsGolem_13: 768192816804766263
+      BellowsGolem_14: -2948330468320499090
+      BellowsGolem_15: 5089812957536275685
+      BellowsGolem_16: -8702452637719566620
+      BellowsGolem_17: 7019869096950347256
+      BellowsGolem_18: -3545987886534519481
+      BellowsGolem_19: -2829149878319343489
+      BellowsGolem_2: -4516597302797478056
+      BellowsGolem_20: 8238380237436874291
+      BellowsGolem_21: 4006582277002183145
+      BellowsGolem_3: -8721892609550659611
+      BellowsGolem_4: -2865741471956067224
+      BellowsGolem_5: 493481101092142598
+      BellowsGolem_6: -5667628210107480214
+      BellowsGolem_7: -5091634244117121834
+      BellowsGolem_8: 6402505569033808920
+      BellowsGolem_9: -2065879917119685301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

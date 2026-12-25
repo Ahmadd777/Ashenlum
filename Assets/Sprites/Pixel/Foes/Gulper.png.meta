@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: a15ef528a01789c479ee1d0991a93128
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 330881865992498100
+    second: Gulper_0
+  - first:
+      213: 2061739574590763787
+    second: Gulper_1
+  - first:
+      213: 1376325197227602703
+    second: Gulper_2
+  - first:
+      213: -2849216275034779996
+    second: Gulper_3
+  - first:
+      213: -7411048895468533173
+    second: Gulper_4
+  - first:
+      213: 4183958371191751066
+    second: Gulper_5
+  - first:
+      213: 8561522619221498791
+    second: Gulper_6
+  - first:
+      213: 821842848219211655
+    second: Gulper_7
+  - first:
+      213: 7837969867427188891
+    second: Gulper_8
+  - first:
+      213: 3012444791678399188
+    second: Gulper_9
+  - first:
+      213: 4901375100237528332
+    second: Gulper_10
+  - first:
+      213: 8679728776335991784
+    second: Gulper_11
+  - first:
+      213: 1775572127444849190
+    second: Gulper_12
+  - first:
+      213: -1038662743485939735
+    second: Gulper_13
+  - first:
+      213: -7848543006669463284
+    second: Gulper_14
+  - first:
+      213: 7039885705903786514
+    second: Gulper_15
+  - first:
+      213: -5213266890850262255
+    second: Gulper_16
+  - first:
+      213: 6891816300637217140
+    second: Gulper_17
+  - first:
+      213: 3669294415310547676
+    second: Gulper_18
+  - first:
+      213: 4480797609299386497
+    second: Gulper_19
+  - first:
+      213: 491068396070600157
+    second: Gulper_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gulper_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 242
+        width: 69
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbe915dd47879400800000000000000
+      internalID: 330881865992498100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_1
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 242
+        width: 69
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03f8d23835cc9c10800000000000000
+      internalID: 2061739574590763787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_2
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 242
+        width: 75
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03bb2c8970b91310800000000000000
+      internalID: 1376325197227602703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_3
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 242
+        width: 81
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ae4a46c4ec8578d0800000000000000
+      internalID: -2849216275034779996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_4
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 243
+        width: 72
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a0c848b4aa62990800000000000000
+      internalID: -7411048895468533173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_5
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 242
+        width: 72
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9108e598f7601a30800000000000000
+      internalID: 4183958371191751066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_6
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 243
+        width: 72
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab5b271673a0d670800000000000000
+      internalID: 8561522619221498791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_7
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 243
+        width: 72
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7872d4557b5c76b00800000000000000
+      internalID: 821842848219211655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 129
+        width: 72
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90963c211016cc60800000000000000
+      internalID: 7837969867427188891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_9
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 124
+        width: 72
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d27771d39a5ec920800000000000000
+      internalID: 3012444791678399188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_10
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 122
+        width: 72
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d3a906fae250440800000000000000
+      internalID: 4901375100237528332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_11
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 129
+        width: 65
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e32e3cb557947870800000000000000
+      internalID: 8679728776335991784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_12
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 141
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6225f69417914a810800000000000000
+      internalID: 1775572127444849190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_13
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 153
+        width: 75
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef7615ecbde591f0800000000000000
+      internalID: -1038662743485939735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_14
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 130
+        width: 72
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01271308bf541390800000000000000
+      internalID: -7848543006669463284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_15
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 132
+        width: 72
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21aceb720c2b2b160800000000000000
+      internalID: 7039885705903786514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_16
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 23
+        width: 71
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113a0934261c6a7b0800000000000000
+      internalID: -5213266890850262255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_17
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 20
+        width: 70
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4716ab83966a4af50800000000000000
+      internalID: 6891816300637217140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_18
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 23
+        width: 115
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdae8e874d3fbe230800000000000000
+      internalID: 3669294415310547676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_19
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 23
+        width: 97
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180a5b47fadfe2e30800000000000000
+      internalID: 4480797609299386497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gulper_20
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 17
+        width: 68
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd753cba10a0d600800000000000000
+      internalID: 491068396070600157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gulper_0: 330881865992498100
+      Gulper_1: 2061739574590763787
+      Gulper_10: 4901375100237528332
+      Gulper_11: 8679728776335991784
+      Gulper_12: 1775572127444849190
+      Gulper_13: -1038662743485939735
+      Gulper_14: -7848543006669463284
+      Gulper_15: 7039885705903786514
+      Gulper_16: -5213266890850262255
+      Gulper_17: 6891816300637217140
+      Gulper_18: 3669294415310547676
+      Gulper_19: 4480797609299386497
+      Gulper_2: 1376325197227602703
+      Gulper_20: 491068396070600157
+      Gulper_3: -2849216275034779996
+      Gulper_4: -7411048895468533173
+      Gulper_5: 4183958371191751066
+      Gulper_6: 8561522619221498791
+      Gulper_7: 821842848219211655
+      Gulper_8: 7837969867427188891
+      Gulper_9: 3012444791678399188
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

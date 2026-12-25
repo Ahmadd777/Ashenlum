@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: c515d25737d68954e95097b907313c37
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -834597141669029037
+    second: GlassCrane_0
+  - first:
+      213: -6151928299782225990
+    second: GlassCrane_1
+  - first:
+      213: 690542084640256250
+    second: GlassCrane_2
+  - first:
+      213: -2414196729657965484
+    second: GlassCrane_3
+  - first:
+      213: -1000111444136795082
+    second: GlassCrane_4
+  - first:
+      213: -7999240016837547118
+    second: GlassCrane_5
+  - first:
+      213: 3118094556029698068
+    second: GlassCrane_6
+  - first:
+      213: -2321444477315045075
+    second: GlassCrane_7
+  - first:
+      213: -2291055475433075192
+    second: GlassCrane_8
+  - first:
+      213: -5169313450373883972
+    second: GlassCrane_9
+  - first:
+      213: -5344840626338705326
+    second: GlassCrane_10
+  - first:
+      213: -6370286842467497217
+    second: GlassCrane_11
+  - first:
+      213: 12735962132084599
+    second: GlassCrane_12
+  - first:
+      213: -6063718391952100425
+    second: GlassCrane_13
+  - first:
+      213: -1609866777652021560
+    second: GlassCrane_14
+  - first:
+      213: 1202326949145479453
+    second: GlassCrane_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GlassCrane_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bd240525aea64f0800000000000000
+      internalID: -834597141669029037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 96
+        width: 44
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfbecf3ec5ff9aa0800000000000000
+      internalID: -6151928299782225990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 96
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0b0790e5c459900800000000000000
+      internalID: 690542084640256250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_3
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 96
+        width: 46
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454c3d68ddc0f7ed0800000000000000
+      internalID: -2414196729657965484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_4
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 96
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6346c6cb0f3ee12f0800000000000000
+      internalID: -1000111444136795082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_5
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 96
+        width: 43
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bee43269dfcf090800000000000000
+      internalID: -7999240016837547118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_6
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 96
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410ca347a72b54b20800000000000000
+      internalID: 3118094556029698068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_7
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 96
+        width: 44
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2928d32c8298cfd0800000000000000
+      internalID: -2321444477315045075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_8
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 15
+        width: 44
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e09120f298430e0800000000000000
+      internalID: -2291055475433075192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_9
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 19
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7d0d91ec8e248b0800000000000000
+      internalID: -5169313450373883972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_10
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 12
+        width: 32
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250510eb4cf43d5b0800000000000000
+      internalID: -5344840626338705326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_11
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 12
+        width: 35
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa41653ed13897a0800000000000000
+      internalID: -6370286842467497217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_12
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 12
+        width: 89
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77771c24a4f3d2000800000000000000
+      internalID: 12735962132084599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_13
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 12
+        width: 92
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b331bddf3859dba0800000000000000
+      internalID: -6063718391952100425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_14
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 11
+        width: 86
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c63956f1ba98a9e0800000000000000
+      internalID: -1609866777652021560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlassCrane_15
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 11
+        width: 86
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1902b37df58fa010800000000000000
+      internalID: 1202326949145479453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GlassCrane_0: -834597141669029037
+      GlassCrane_1: -6151928299782225990
+      GlassCrane_10: -5344840626338705326
+      GlassCrane_11: -6370286842467497217
+      GlassCrane_12: 12735962132084599
+      GlassCrane_13: -6063718391952100425
+      GlassCrane_14: -1609866777652021560
+      GlassCrane_15: 1202326949145479453
+      GlassCrane_2: 690542084640256250
+      GlassCrane_3: -2414196729657965484
+      GlassCrane_4: -1000111444136795082
+      GlassCrane_5: -7999240016837547118
+      GlassCrane_6: 3118094556029698068
+      GlassCrane_7: -2321444477315045075
+      GlassCrane_8: -2291055475433075192
+      GlassCrane_9: -5169313450373883972
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

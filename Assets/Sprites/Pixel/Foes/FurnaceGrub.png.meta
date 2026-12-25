@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 6a145af6eae760f429518990b0949592
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -206842899677247209
+    second: FurnaceGrub_0
+  - first:
+      213: 8555269456528104062
+    second: FurnaceGrub_1
+  - first:
+      213: 81582697449206271
+    second: FurnaceGrub_2
+  - first:
+      213: -4476419553478803313
+    second: FurnaceGrub_3
+  - first:
+      213: 7493425813835330856
+    second: FurnaceGrub_4
+  - first:
+      213: 2824646189699923200
+    second: FurnaceGrub_5
+  - first:
+      213: -6722371386850567559
+    second: FurnaceGrub_6
+  - first:
+      213: 4622274222902522874
+    second: FurnaceGrub_7
+  - first:
+      213: -1572924873180933401
+    second: FurnaceGrub_8
+  - first:
+      213: 6444045749193383189
+    second: FurnaceGrub_9
+  - first:
+      213: -3636856553815688602
+    second: FurnaceGrub_10
+  - first:
+      213: 7065151330396681704
+    second: FurnaceGrub_11
+  - first:
+      213: 2617004992414205882
+    second: FurnaceGrub_12
+  - first:
+      213: -6417083239321264836
+    second: FurnaceGrub_13
+  - first:
+      213: 252472919115084277
+    second: FurnaceGrub_14
+  - first:
+      213: 7251584471299696917
+    second: FurnaceGrub_15
+  - first:
+      213: 8071461646966881765
+    second: FurnaceGrub_16
+  - first:
+      213: 4297650122221450642
+    second: FurnaceGrub_17
+  - first:
+      213: -8781764967013039697
+    second: FurnaceGrub_18
+  - first:
+      213: 7834982822404767626
+    second: FurnaceGrub_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FurnaceGrub_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 128
+        width: 93
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7190d688a75212df0800000000000000
+      internalID: -206842899677247209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_1
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 129
+        width: 93
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a5b123e3c6ab670800000000000000
+      internalID: 8555269456528104062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_2
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 128
+        width: 93
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff13745f707d12100800000000000000
+      internalID: 81582697449206271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_3
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 127
+        width: 93
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f808849122090e1c0800000000000000
+      internalID: -4476419553478803313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_4
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 127
+        width: 93
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825b568631ffdf760800000000000000
+      internalID: 7493425813835330856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_5
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 127
+        width: 93
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d79317eb8233720800000000000000
+      internalID: 2824646189699923200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_6
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 128
+        width: 76
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a958e17d655b2a0800000000000000
+      internalID: -6722371386850567559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_7
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 128
+        width: 56
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3bc867aed952040800000000000000
+      internalID: 4622274222902522874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_8
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 67
+        width: 99
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e29cab5929db2ae0800000000000000
+      internalID: -1572924873180933401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_9
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 68
+        width: 103
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d99058779dd6950800000000000000
+      internalID: 6444045749193383189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_10
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 68
+        width: 104
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ab3c2bb3a478dc0800000000000000
+      internalID: -3636856553815688602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_11
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 68
+        width: 104
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e53ca4c3b57c0260800000000000000
+      internalID: 7065151330396681704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_12
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 68
+        width: 135
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7c544dc28715420800000000000000
+      internalID: 2617004992414205882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_13
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 68
+        width: 180
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d94220bc0f1f6a0800000000000000
+      internalID: -6417083239321264836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_14
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 68
+        width: 158
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1b24348c6f08300800000000000000
+      internalID: 252472919115084277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_15
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 68
+        width: 111
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519ae86f7adc2a460800000000000000
+      internalID: 7251584471299696917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_16
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 6
+        width: 104
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed76ad7a97930070800000000000000
+      internalID: 8071461646966881765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_17
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 3
+        width: 92
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2957ce7240254ab30800000000000000
+      internalID: 4297650122221450642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_18
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 11
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa1c7305a47e02680800000000000000
+      internalID: -8781764967013039697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FurnaceGrub_19
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 4
+        width: 95
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f39be8d537bbc60800000000000000
+      internalID: 7834982822404767626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FurnaceGrub_0: -206842899677247209
+      FurnaceGrub_1: 8555269456528104062
+      FurnaceGrub_10: -3636856553815688602
+      FurnaceGrub_11: 7065151330396681704
+      FurnaceGrub_12: 2617004992414205882
+      FurnaceGrub_13: -6417083239321264836
+      FurnaceGrub_14: 252472919115084277
+      FurnaceGrub_15: 7251584471299696917
+      FurnaceGrub_16: 8071461646966881765
+      FurnaceGrub_17: 4297650122221450642
+      FurnaceGrub_18: -8781764967013039697
+      FurnaceGrub_19: 7834982822404767626
+      FurnaceGrub_2: 81582697449206271
+      FurnaceGrub_3: -4476419553478803313
+      FurnaceGrub_4: 7493425813835330856
+      FurnaceGrub_5: 2824646189699923200
+      FurnaceGrub_6: -6722371386850567559
+      FurnaceGrub_7: 4622274222902522874
+      FurnaceGrub_8: -1572924873180933401
+      FurnaceGrub_9: 6444045749193383189
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

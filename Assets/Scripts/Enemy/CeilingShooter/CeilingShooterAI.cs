@@ -26,12 +26,12 @@ public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
     [SerializeField] private LayerMask groundLayers;
 
     private Transform player;
-    private Animator animator;
+    private SpriteClips clips;
     private Coroutine loop;
     private GameObject telegraph;
 
     private void Awake() {
-        animator = GetComponent<Animator>();
+        clips = GetComponent<SpriteClips>();
     }
 
     private void Start() {
@@ -45,6 +45,7 @@ public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
         if (loop != null) StopCoroutine(loop);
         if (telegraph != null) Destroy(telegraph);
 
+        if (clips != null) clips.Play("idle");
         loop = StartCoroutine(Shoot());
     }
 
@@ -54,7 +55,7 @@ public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
         while (true) {
             while (!CanSee()) yield return null;
 
-            if (animator != null) animator.SetTrigger("Attack");
+            if (clips != null) clips.Play("shoot");
             SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
             telegraph = Instantiate(telegraphPrefab, telegraphPoint);
             telegraph.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-telegraphTilt, telegraphTilt));
@@ -66,6 +67,7 @@ public class CeilingShooterAI : MonoBehaviour, IRespawnReset {
             CeilingShot shot = Instantiate(projectilePrefab, muzzle.position, Quaternion.identity);
             SoundManager.PlayFrom(SoundId.EnemyShot, transform.position);
             shot.Launch(player, shotSpeed, shotDamage);
+            if (clips != null) clips.Play("idle");
 
             yield return new WaitForSeconds(cooldown);
         }

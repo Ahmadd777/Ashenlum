@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 7ea32770802eb0e48857f4aa30814bcc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1425381293659397481
+    second: DrownedKnight_0
+  - first:
+      213: -557571317896340608
+    second: DrownedKnight_1
+  - first:
+      213: -6174634983443203373
+    second: DrownedKnight_2
+  - first:
+      213: 1922494703513430682
+    second: DrownedKnight_3
+  - first:
+      213: 6522861701174942100
+    second: DrownedKnight_4
+  - first:
+      213: -5499111424967020450
+    second: DrownedKnight_5
+  - first:
+      213: -6893622764198245003
+    second: DrownedKnight_6
+  - first:
+      213: 6842995773595031088
+    second: DrownedKnight_7
+  - first:
+      213: 2436574495095202364
+    second: DrownedKnight_8
+  - first:
+      213: 6609566938211996109
+    second: DrownedKnight_9
+  - first:
+      213: -3306369837966315616
+    second: DrownedKnight_10
+  - first:
+      213: -7358282243782986777
+    second: DrownedKnight_11
+  - first:
+      213: 8528088235895022462
+    second: DrownedKnight_12
+  - first:
+      213: 6019249594764210420
+    second: DrownedKnight_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DrownedKnight_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 101
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792e1f1f347083ce0800000000000000
+      internalID: -1425381293659397481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_1
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 101
+        width: 63
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b97db27db1348f0800000000000000
+      internalID: -557571317896340608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_2
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 101
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dafa2a723a4f4aa0800000000000000
+      internalID: -6174634983443203373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_3
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 101
+        width: 59
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9aec7d3fb21eaa10800000000000000
+      internalID: 1922494703513430682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_4
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 101
+        width: 42
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4995889582cd58a50800000000000000
+      internalID: 6522861701174942100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_5
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 101
+        width: 27
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e507c866b4b3fa3b0800000000000000
+      internalID: -5499111424967020450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_6
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 101
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57dca64be9ee450a0800000000000000
+      internalID: -6893622764198245003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_7
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 101
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03691ac766437fe50800000000000000
+      internalID: 6842995773595031088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_8
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 9
+        width: 79
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c322de0089370d120800000000000000
+      internalID: 2436574495095202364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_9
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 9
+        width: 80
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1da4f7c16e9bb50800000000000000
+      internalID: 6609566938211996109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_10
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 8
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0afa3f7762a6d12d0800000000000000
+      internalID: -3306369837966315616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_11
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 8
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3304ef84122e990800000000000000
+      internalID: -7358282243782986777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_12
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 7
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73e5b9111bd95670800000000000000
+      internalID: 8528088235895022462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DrownedKnight_13
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 8
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0b5567d9ba88350800000000000000
+      internalID: 6019249594764210420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DrownedKnight_0: -1425381293659397481
+      DrownedKnight_1: -557571317896340608
+      DrownedKnight_10: -3306369837966315616
+      DrownedKnight_11: -7358282243782986777
+      DrownedKnight_12: 8528088235895022462
+      DrownedKnight_13: 6019249594764210420
+      DrownedKnight_2: -6174634983443203373
+      DrownedKnight_3: 1922494703513430682
+      DrownedKnight_4: 6522861701174942100
+      DrownedKnight_5: -5499111424967020450
+      DrownedKnight_6: -6893622764198245003
+      DrownedKnight_7: 6842995773595031088
+      DrownedKnight_8: 2436574495095202364
+      DrownedKnight_9: 6609566938211996109
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

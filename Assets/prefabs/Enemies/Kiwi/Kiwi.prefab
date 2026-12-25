@@ -554,7 +554,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ce9a156d67a321b438e7060686a19437, type: 2}
+  - {fileID: 2100000, guid: 024a2f54a7695ac46aad39213c40b4fe, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -577,7 +577,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4913982344839117222, guid: 7cf71611302828046b1382ff6231382e, type: 3}
+  m_Sprite: {fileID: 1226136323, guid: 45114bc3711cc244f9b288e7a197607a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -651,8 +651,8 @@ BoxCollider2D:
   m_Offset: {x: 0.16215682, y: -0.046989918}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.28, y: 1.81}
+    pivot: {x: 0.4722222, y: 0.5416667}
+    oldSize: {x: 4.5, y: 3}
     newSize: {x: 2.28, y: 1.81}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -688,6 +688,7 @@ MonoBehaviour:
   pointB: {fileID: 6106696457269589702}
   patrolSpeed: 1.5
   arriveDistance: 0.1
+  headAhead: 0
 --- !u!114 &8315657031742050058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -701,6 +702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   corpsePrefab: {fileID: 7912412954191203423, guid: c78c2af8ac924354e9982845ae93e6d5, type: 3}
+  deadPicture: {fileID: 0}
   hp: 6
   knockbackable: 1
   knockbackStrength: 6
@@ -743,6 +745,7 @@ MonoBehaviour:
   attackWindup: 0.85
   attackDuration: 0.22
   lungeForce: 13
+  pictureLead: 0.06
 --- !u!95 &4419327351716935001
 Animator:
   serializedVersion: 7

@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: dfc5a82d3460516429d8123ffd55da5a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4051635059044465220
+    second: Archivist_0
+  - first:
+      213: -5531799172825183888
+    second: Archivist_1
+  - first:
+      213: -9218036203470621688
+    second: Archivist_2
+  - first:
+      213: 4264180434328922863
+    second: Archivist_3
+  - first:
+      213: 6619912684223662992
+    second: Archivist_4
+  - first:
+      213: 4142125915736341078
+    second: Archivist_5
+  - first:
+      213: 916490130338938852
+    second: Archivist_6
+  - first:
+      213: 8257644605913596297
+    second: Archivist_7
+  - first:
+      213: 5373751483834257118
+    second: Archivist_8
+  - first:
+      213: -8261890643161198632
+    second: Archivist_9
+  - first:
+      213: 8361436338228313044
+    second: Archivist_10
+  - first:
+      213: 3389665361747169718
+    second: Archivist_11
+  - first:
+      213: 5152637492480919635
+    second: Archivist_12
+  - first:
+      213: 4725538864980770195
+    second: Archivist_13
+  - first:
+      213: -6286156776320381963
+    second: Archivist_14
+  - first:
+      213: -4503733410699661100
+    second: Archivist_15
+  - first:
+      213: 1626951203190026780
+    second: Archivist_16
+  - first:
+      213: 5069662591451238317
+    second: Archivist_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Archivist_0
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 190
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a3dd5ae9c4a3830800000000000000
+      internalID: 4051635059044465220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_1
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 190
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07984f606f91b33b0800000000000000
+      internalID: -5531799172825183888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_2
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 190
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804717589e4f21080800000000000000
+      internalID: -9218036203470621688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_3
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 190
+        width: 39
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feaa85e23896d2b30800000000000000
+      internalID: 4264180434328922863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_4
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 190
+        width: 40
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b01433387aedb50800000000000000
+      internalID: 6619912684223662992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_5
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 190
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a776e0399cb7930800000000000000
+      internalID: 4142125915736341078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_6
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 190
+        width: 40
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eff003fae608bc00800000000000000
+      internalID: 916490130338938852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_7
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 190
+        width: 41
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98186e8a40c099270800000000000000
+      internalID: 8257644605913596297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 98
+        width: 38
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede4b21d086639a40800000000000000
+      internalID: 5373751483834257118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_9
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 98
+        width: 53
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dfc041cb3ed75d80800000000000000
+      internalID: -8261890643161198632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_10
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 98
+        width: 81
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db34208c0ac90470800000000000000
+      internalID: 8361436338228313044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_11
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 98
+        width: 80
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1d262ffa28a0f20800000000000000
+      internalID: 3389665361747169718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_12
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 98
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3584fa3ef78d18740800000000000000
+      internalID: 5152637492480919635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_13
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 98
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d3b7b8f8c749140800000000000000
+      internalID: 4725538864980770195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_14
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 98
+        width: 56
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb4209a7b513c8a0800000000000000
+      internalID: -6286156776320381963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_15
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 98
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0303423568f71c0800000000000000
+      internalID: -4503733410699661100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 6
+        width: 56
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c123905df77149610800000000000000
+      internalID: 1626951203190026780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivist_17
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 6
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf8986444f0b5640800000000000000
+      internalID: 5069662591451238317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Archivist_0: 4051635059044465220
+      Archivist_1: -5531799172825183888
+      Archivist_10: 8361436338228313044
+      Archivist_11: 3389665361747169718
+      Archivist_12: 5152637492480919635
+      Archivist_13: 4725538864980770195
+      Archivist_14: -6286156776320381963
+      Archivist_15: -4503733410699661100
+      Archivist_16: 1626951203190026780
+      Archivist_17: 5069662591451238317
+      Archivist_2: -9218036203470621688
+      Archivist_3: 4264180434328922863
+      Archivist_4: 6619912684223662992
+      Archivist_5: 4142125915736341078
+      Archivist_6: 916490130338938852
+      Archivist_7: 8257644605913596297
+      Archivist_8: 5373751483834257118
+      Archivist_9: -8261890643161198632
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

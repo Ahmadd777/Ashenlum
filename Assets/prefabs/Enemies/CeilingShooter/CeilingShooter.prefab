@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 1063186719580706421}
   - component: {fileID: 3479494657082162381}
   - component: {fileID: 2167227473244279470}
+  - component: {fileID: 7094610953305819385}
   m_Layer: 6
   m_Name: CeilingShooter
   m_TagString: Untagged
@@ -186,7 +187,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ce9a156d67a321b438e7060686a19437, type: 2}
+  - {fileID: 2100000, guid: 024a2f54a7695ac46aad39213c40b4fe, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -209,7 +210,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ed65dff09aa405447954a96bbd07792f, type: 3}
+  m_Sprite: {fileID: -1695737064, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -365,6 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   corpsePrefab: {fileID: 7912412954191203423, guid: c78c2af8ac924354e9982845ae93e6d5, type: 3}
+  deadPicture: {fileID: 0}
   hp: 1
   knockbackable: 0
   knockbackStrength: 5
@@ -425,6 +427,35 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &7094610953305819385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8140075443847303861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e4da154e2ca48fcbc33b16ae14f6068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteClips
+  target: {fileID: 1355820208616938526}
+  clips:
+  - name: idle
+    frames:
+    - {fileID: -1695737064, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
+    - {fileID: -2081328568, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
+    - {fileID: -584943136, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
+    - {fileID: 530925327, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
+    frameTime: 0.24
+    loop: 1
+  - name: shoot
+    frames:
+    - {fileID: 20047874, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
+    - {fileID: -1594051726, guid: 53ada269a1d0dbd4a804f823f5e57135, type: 3}
+    frameTime: 0.12
+    loop: 1
+  playOnEnable: idle
 --- !u!1 &8586710933111737381
 GameObject:
   m_ObjectHideFlags: 0
