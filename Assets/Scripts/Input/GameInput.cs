@@ -34,16 +34,26 @@ public static class GameInput {
 
     // MENUS
 
+#if UNITY_EDITOR
+    // A real key cannot be faked, so the test player's hands (Assets/Editor/Hands.cs) press menu keys here.
+    private static KeyCode handKey;
+    private static int handFrame = -1;
+    public static void PressNextFrame(KeyCode key) { handKey = key; handFrame = Time.frameCount + 1; }
+    private static bool Down(KeyCode key) => Input.GetKeyDown(key) || (handFrame == Time.frameCount && handKey == key);
+#else
+    private static bool Down(KeyCode key) => Input.GetKeyDown(key);
+#endif
+
     public static bool CancelPressed =>
-        Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(PadB);
+        Down(KeyCode.Escape) || Input.GetKeyDown(PadB);
 
     public static bool PausePressed =>
-        Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(PadMenu);
+        Down(KeyCode.Escape) || Input.GetKeyDown(PadMenu);
 
     public static bool InventoryPressed(KeyCode keyboardKey) =>
-        Input.GetKeyDown(keyboardKey) || ViewTapped();
+        Down(keyboardKey) || ViewTapped();
 
-    public static bool MapPressed => Input.GetKeyDown(KeyCode.M) || ViewHeld();
+    public static bool MapPressed => Down(KeyCode.M) || ViewHeld();
 
     // One button, two screens: let go early for the inventory, keep holding for the map.
     private const float HoldTime = 0.3f;

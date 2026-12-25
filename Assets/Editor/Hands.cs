@@ -17,7 +17,7 @@ public static class Hands {
     private const string Folder = "Temp/hands";
     private const int Wide = 1280, High = 720, SmallWide = 426, SmallHigh = 240;
 
-    private static readonly HashSet<string> known = new() { "a", "d", "w", "s", "space", "shift", "mouse1", "e", "wait" };
+    private static readonly HashSet<string> known = new() { "a", "d", "w", "s", "space", "shift", "mouse1", "e", "m", "tab", "esc", "wait" };
     private static int step;
     private static bool moving;
 
@@ -73,6 +73,9 @@ public static class Hands {
         foreach (var (keys, time) in plan) {
             now = keys;
             if (keys.Contains("e")) Use();
+            if (keys.Contains("m")) GameInput.PressNextFrame(KeyCode.M);
+            if (keys.Contains("tab")) GameInput.PressNextFrame(KeyCode.Tab);
+            if (keys.Contains("esc")) GameInput.PressNextFrame(KeyCode.Escape);
             foreach (string k in keys) if (k.StartsWith("click:")) Click(k);
             for (float until = gone + time; gone < until;) {
                 yield return new WaitForEndOfFrame();
