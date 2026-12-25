@@ -45,19 +45,21 @@ Bringing back the morning wakes your child and will cost him his. Whole text: `s
 ## 4. Order of work
 
 No step begins before the one above it has passed. "Cold" means a player who is told nothing.
+The aim of steps 1 to 7 is **two short pieces good enough to sell**, and nothing else (`production.md`): ten minutes that teach, and a stretch from the middle where everything works.
 
 | Step | What | Who | Passed when |
 | --- | --- | --- | --- |
 | 1 | **The hands.** Running, jumping, the blow, being hit, on one flat grey floor with one kiwi | coder, design-lead | The numbers in `motion.md` are met; Ahmad plays it and does not say slippery |
+| 1b | **Three grey rooms from the middle:** all he can do is there from the start: give, break, burn, dash. Kiwis, a pigeon, one big one | design-lead, coder | The veteran wants another go. Fighting cracked is chosen on purpose at least once. If not, the idea changes here, while it is cheap |
 | 2 | **The first ten minutes in grey:** 14 rooms, plans in `maps.md` G. Own scene, the old start stays playable | design-lead, coder | Every room has its shape word; no flat floor over 24 units; every way out is the lightest hole; nobody can be stranded |
 | 3 | **Cold test:** newcomer, then veteran, then buyer | the three players, then qa-lead | The newcomer says by himself "I break, and I get stronger", finds each way out in 10 s, and can say where he is going |
 | 4 | **The hero** in three states, then the first enemy, then the Gate Warden | art-lead, artist | `art.md` E tests 2, 3 and 5; told apart in black at the size of the game |
-| 5 | **The ten minutes dressed:** air, light, sound, the film in front | artist, story-lead | `study_values.py` inside the limits; the blur test finds hero and way out |
-| 6 | **Real people.** Ahmad first, then five who have never seen it, watched in silence | Ahmad | 4 of 5 say who they are, what was taken and what to do. Nobody asks for a key twice |
+| 5 | **Both pieces dressed:** air, light, sound, the film in front. One finished room first: with it the Steam page and the first moving picture can go up (Ahmad decides when) | artist, story-lead | `study_values.py` inside the limits; the blur test finds hero and way out |
+| 6 | **Real people.** Ahmad first, then five who have never seen it, watched in silence | Ahmad | 4 of 5 say who they are, what was taken and what to do. Nobody asks for a key twice. 4 of 5 want to go on. If not, the idea changes and not the decoration |
 | 7 | The Marshal and the village: the demo, 25-30 minutes | all | Half the players pass minute 15 |
 | 8 | One region at a time, the weakest old one first, each joined by a mixed room, a throat and a view | all | `maps.md` C and E |
 
-What we do **not** do before step 6 has passed: new regions, new weapons, new bosses, more decoration in old rooms.
+What we do **not** do before step 6 has passed: new regions, weapons, bosses, talismans or shop goods, more decoration in old rooms. What exists stays, and is left alone.
 
 ## 5. The company
 
@@ -67,6 +69,7 @@ What we do **not** do before step 6 has passed: new regions, new weapons, new bo
 | Picture | art-lead | artist | `art.md`: 13 dark games measured, 25 rules; `art_practice.md` |
 | Movement and blows | code-lead | coder | `motion.md` |
 | Story and shop | story-lead | story-lead | `story_and_buyers.md`: 280 bad reviews counted |
+| Finishing it | the director | the director | `production.md`: five people who finished a game alone or nearly alone |
 | Players | qa-lead | newcomer, veteran, buyer | `players.md`: 13 real people; `players_2.md` |
 
 A lead signs a piece only against the rules in his own file, with the number of the rule. A picture without a measurement, or a room without a cold

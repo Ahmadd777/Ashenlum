@@ -12,6 +12,7 @@ So before anything more is built, each team learns its trade from people who do 
 | `motion.md` | movement and blows | how fast, how long, how heavy, and how an enemy warns |
 | `players_2.md` | the testers, second lesson | faces and hands, what makers saw in their own tests, why people stop |
 | `art_practice.md` | the artists, second lesson | real birds, and drawing them until they are not childish |
+| `production.md` | the director | how one person gets a game finished and seen |
 | **`PLAN.md`** | everybody | **read this one first:** what it all means for our game, and in which order |
 
 Rules for every line: say the video or page and the second. *Seen* (picture), *heard* (what the person says), *read* (article). What nobody checked is marked "guess".
