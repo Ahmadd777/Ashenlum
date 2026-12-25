@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 
 // Plays a way through the game from a few lines of text and films it. In play mode (Playtest.Begin first): Route.Play("Temp/route.txt").
 //   slot 2 | scene Town | scene Right Right_2 (by that entrance) | put 16 60 | wait 1.5 | film Temp/a.mp4 | stills Temp/a | watch Temp/a.txt | cut (ends film, stills and watch)
+//   lack Dash (he does not have it) | win (every boss here falls) | tell (what he owns, who is beaten, which gates are shut) | card (he puts the ability card away) | look 2 (real seconds, also while the game stands)
 //   duel 90 (fights the Weigher that long, or until one of them is down) | run 34 | leap 66 | hop 0.4 | hold 1 0.5 | strike 3 | land | cross Town
 // What happened stands in <route>.log, a line for every step, and DONE at the end.
 public static class Route {
@@ -37,6 +38,19 @@ public static class Route {
         way = 0f;
         jump = strike = watching = false;
         GameManager.Instance.StartCoroutine(Run(File.ReadAllLines(file)));
+    }
+
+    // What he owns, who is beaten, which gates of a boss's room are shut.
+    private static void Tell() {
+        GameRunProfile run = GameManager.Instance.activeRun;
+        var s = new StringBuilder("OWNS");
+        foreach (AbilityType a in System.Enum.GetValues(typeof(AbilityType))) if (run.IsAbilityUnlocked(a)) s.Append(" " + a);
+        s.Append(" | BEATEN " + string.Join(",", run.defeatedBosses) + " | card " + AbilityGetUI.IsOpen + " | bosses here " + Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None).Length + " | shut");
+        foreach (RegionEncounter e in Object.FindObjectsByType<RegionEncounter>(FindObjectsSortMode.None)) {
+            var gates = new UnityEditor.SerializedObject(e).FindProperty("gates");
+            for (int i = 0; i < gates.arraySize; i++) if (gates.GetArrayElementAtIndex(i).objectReferenceValue is GameObject g && g.activeInHierarchy) s.Append(" " + i);
+        }
+        Note(s.ToString());
     }
 
     private static bool Find() {
@@ -81,6 +95,11 @@ public static class Route {
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
                 case "land": yield return Land(); break;
                 case "duel": yield return Duel(Number(w[1])); break;
+                case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
+                case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) b.Health.TakeDamage(9999, hero.position); break;
+                case "tell": Tell(); break;
+                case "card": foreach (AbilityGetUI c in Object.FindObjectsByType<AbilityGetUI>(FindObjectsSortMode.None)) if (AbilityGetUI.IsOpen) c.SendMessage("Close"); break;
+                case "look": yield return new WaitForSecondsRealtime(Number(w[1])); break;
                 case "cross": while (SceneManager.GetActiveScene().name != w[1]) yield return null; hero = null; yield return null; break;
                 default: continue;
             }
