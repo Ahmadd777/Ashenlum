@@ -41,5 +41,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Emberfall.unity
     guid: 9a9130f466fa76c43b8241080266f46f
+  - enabled: 1
+    path: Assets/Scenes/Town.unity
+    guid: 829a26d9f12bc1f40830693d5ae0531a
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

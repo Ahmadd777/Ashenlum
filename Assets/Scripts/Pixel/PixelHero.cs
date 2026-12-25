@@ -26,6 +26,8 @@ public class PixelHero : MonoBehaviour {
     private float clock, way, landed, fell, sinking, lastCut = -9f;
     private bool back;
     private bool wasGrounded = true;
+    private PlayerMovement moves;
+    private SpriteRenderer lower;
 
     public static PixelHero Attach(SpriteRenderer body, PlayerState state) {
         var hero = body.gameObject.AddComponent<PixelHero>();
@@ -33,6 +35,7 @@ public class PixelHero : MonoBehaviour {
         hero.state = state;
         hero.health = state.GetComponent<PlayerHealth>();
         hero.rb = state.GetComponent<Rigidbody2D>();
+        hero.moves = state.GetComponent<PlayerMovement>();
         hero.lastHp = hero.health.CurrentHP;
         // His colours are chosen dot by dot. No lamp may mix new ones.
         body.sharedMaterial = PixelWorld.Plain;
@@ -93,6 +96,29 @@ public class PixelHero : MonoBehaviour {
 
         var looks = health.CurrentStabilityState == StabilityState.Low ? burning : whole;
         body.sprite = looks[now].frames[frame];
+        SetDown();
+    }
+
+    // On a roof or a bridge his body, a box, hangs a little over the ground. Then a second picture of him is shown that far lower.
+    private void SetDown() {
+        float gap = moves != null && health.CurrentHP > 0 ? Mathf.Round(moves.FootGap * PixelWorld.DotsPerUnit) / PixelWorld.DotsPerUnit : 0f;
+        body.forceRenderingOff = gap > 0f;
+        if (gap <= 0f) {
+            if (lower != null) lower.enabled = false;
+            return;
+        }
+        if (lower == null) {
+            lower = new GameObject("Lower").AddComponent<SpriteRenderer>();
+            lower.transform.SetParent(body.transform, false);
+        }
+        lower.enabled = body.enabled;
+        lower.sprite = body.sprite;
+        lower.flipX = body.flipX;
+        lower.color = body.color;
+        lower.sharedMaterial = body.sharedMaterial;
+        lower.sortingLayerID = body.sortingLayerID;
+        lower.sortingOrder = body.sortingOrder;
+        lower.transform.position = body.transform.position + Vector3.down * gap;
     }
 
     // Struck dead in the air, he comes down before he lies there. His body no longer falls by itself.

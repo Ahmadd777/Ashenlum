@@ -7,14 +7,15 @@ from scipy import ndimage as nd
 import small as sm
 W, H = 640, 360; OUT = os.path.join(sm.ROOT, 'Temp', 'worlds'); os.makedirs(OUT, exist_ok=True)
 hx = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4)); yy, xx = np.mgrid[0:H, 0:W]
-def noise(k, o=2, seed=0, w=W, h=H):
-    r = np.random.default_rng(seed + k * 7); a = np.zeros((h, w)); t = 0; g = 1.
+def size(w, h): global W, H, yy, xx; W, H = w, h; yy, xx = np.mgrid[0:H, 0:W]
+def noise(k, o=2, seed=0, w=None, h=None):
+    w, h = w or W, h or H; r = np.random.default_rng(seed + k * 7); a = np.zeros((h, w)); t = 0; g = 1.
     for _ in range(o): z = r.random((h // k + 3, w // k + 3)); a += g * nd.zoom(z, k, order=1)[:h, :w]; t += g; g *= .5; k = max(2, k // 2)
     a /= t; return (a - a.min()) / np.ptp(a)
 class Pic:                                               # a picture painted straight in colours
-    def __init__(s, c): s.a = np.zeros((H, W, 3), 'u1'); s.a[:] = hx(c)
+    def __init__(s, c=None): s.a = np.zeros((H, W, 3), 'u1'); s.m = np.zeros((H, W), bool); s.a[:] = hx(c or '000000')
     def mask(s, f): im = Image.new('1', (W, H)); f(ImageDraw.Draw(im)); return np.asarray(im).copy()
-    def put(s, m, c): s.a[m] = hx(c) if isinstance(c, str) else c
+    def put(s, m, c): m = np.broadcast_to(m, (H, W)); s.a[m] = hx(c) if isinstance(c, str) else c; s.m |= m
     def line(s, p, c, w=1): m = s.mask(lambda d: d.line([tuple(q) for q in p], fill=1, width=w)); s.put(m, c); return m
     def poly(s, p, c=None): m = s.mask(lambda d: d.polygon([tuple(q) for q in p], fill=1)); c and s.put(m, c); return m
     def fig(s, grid, who, x, y, flip=False, foot=None):   # x: middle, y: the row he stands on

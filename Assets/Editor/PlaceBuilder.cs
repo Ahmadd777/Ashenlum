@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+// Builds a scene straight from its picture (Docs/study/WORLDS.md). A Python file per region (Tools/art/pixel/town.py is the first) draws every
+// piece and says in one list where it hangs, where he can stand, what moves and who lives there. No tiles, so the ground can be anything.
+public static class PlaceBuilder {
+    private const string Art = "Assets/Sprites/Pixel/Places/", Notes = "Tools/art/pixel/place_", Plain = "Assets/mats/Pixel.mat";
+    private const float Dots = PixelWorld.DotsPerUnit;
+
+    [Serializable] private class Piece { public string file; public float[] at; public int order; public float follow; }
+    [Serializable] private class Solid { public string name; public float[] line; public bool through, closed; }
+    [Serializable] private class Bridge { public string strip; public float[] from, to; public float sag, give, landing; public int foot, order; }
+    [Serializable] private class Lift { public string name; public float[] wheel, knot; public float gap, high, low; }
+    [Serializable] private class Room { public string name; public float[] at; }
+    [Serializable] private class Door { public string name, id, to, target; public float[] at, offset, size; }
+    [Serializable] private class Thing { public string kind, id, what; public float x, y; }
+    [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach; }
+    [Serializable] private class Book {
+        public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
+        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public float[] edge, deep;
+    }
+
+    private static string folder;
+    private static Material plain;
+    private static readonly Dictionary<string, Transform> made = new();
+
+    [MenuItem("Ashenlum/Places/The hanging town")]
+    public static void Town() {
+        TownAssets.Build();
+        Build("Town");
+    }
+
+    // What one region has and no other: called after the list is built, with every named piece of it.
+    public static readonly Dictionary<string, Action<Dictionary<string, Transform>>> Own = new();
+
+    public static void Build(string name) {
+        folder = Art + name + "/";
+        plain = AssetDatabase.LoadAssetAtPath<Material>(Plain);
+        made.Clear();
+        Import();
+        var book = JsonUtility.FromJson<Book>(File.ReadAllText(Notes + name + ".json"));
+        // The player, the camera and the managers come with the scene it is copied from. Its rock does not.
+        RegionKit.Begin(name, "Assets/Sprites/Mire/Mire", Color.white, new Rect(0, 0, -1, -1));
+        GameObject old = GameObject.Find("Pixel");
+        if (old != null) Object.DestroyImmediate(old);
+        foreach (var map in Object.FindObjectsByType<UnityEngine.Tilemaps.TilemapRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None)) map.enabled = false;
+        // An empty map still remembers the rock of the scene it came from.
+        foreach (Collider2D rock in RegionKit.Map.GetComponents<Collider2D>()) rock.enabled = false;
+
+        Transform pixel = new GameObject("Pixel").transform;
+        pixel.gameObject.AddComponent<PixelWorld>();
+        Air(pixel, book);
+        foreach (Piece p in book.pieces) {
+            SpriteRenderer r = Picture(RegionKit.Scenery, p.file, p.at[0], p.at[1], p.order);
+            if (p.follow != 0f) MireAssets.Set(r.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(p.follow, p.follow), "anchor", new Vector2(p.at[0], p.at[1]));
+        }
+        Transform ground = RegionKit.Child(RegionKit.Root, "Ground");
+        foreach (Solid s in book.solids) Stand(ground, s);
+        foreach (Bridge b in book.bridges) Hang(b);
+        foreach (Lift l in book.lifts) Pair(l);
+        foreach (Door d in book.doors) RegionKit.Door(d.name, new Vector2(d.at[0], d.at[1]), d.id, d.to, d.target, new Vector2(d.offset[0], d.offset[1]), new Vector2(d.size[0], d.size[1]));
+        var rests = new List<(string, string)>();
+        foreach (Thing t in book.things)
+            switch (t.kind) {
+                case "foe": RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
+                case "money": RegionKit.Money(t.id, t.x, t.y); break;
+                case "rest": RegionKit.Rest(t.id, t.x, t.y); rests.Add((t.id, t.what)); break;
+                default: Debug.LogError("[PLACE] nobody knows a " + t.kind); break;
+            }
+        // How far the camera may see. It can be a little more than the place.
+        float[] rim = book.edge != null && book.edge.Length == 4 ? book.edge : book.box;
+        Rect all = Rect.MinMaxRect(rim[0], rim[1], rim[2], rim[3]);
+        if (book.deep != null && book.deep.Length == 4) Deep(Rect.MinMaxRect(book.deep[0], book.deep[1], book.deep[2], book.deep[3]));
+        RegionKit.Cameras(all, book.rooms.Select(r => (r.name, new Rect(r.at[0], r.at[1], r.at[2], r.at[3]))).ToArray());
+        foreach (Way t in book.throats ?? new Way[0])
+            ThroatBuilder.Set(t.picture, t.above, new Vector2(t.at[0], t.at[1]), new Vector2(t.way[0], t.way[1]), t.id, t.to, t.target, new Vector2(t.enter[0], t.enter[1]), t.reach);
+        if (Own.TryGetValue(name, out var own)) own(made);
+        PixelWorldBuilder.View();
+        RegionKit.End(new Vector2(book.start[0], book.start[1]), rests.ToArray());
+        Debug.Log($"[PLACE] {name}: {book.pieces.Length} pictures, {book.solids.Length} places to stand, {book.bridges.Length} bridges, {book.lifts.Length} lifts");
+    }
+
+    private static void Import() {
+        AssetDatabase.Refresh();
+        foreach (string file in Directory.GetFiles(folder, "*.png")) {
+            string path = file.Replace('\\', '/'), name = Path.GetFileName(path);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            bool sheet = name.StartsWith("back_"), strip = name.StartsWith("strip_");
+            TextureWrapMode wrap = sheet || strip ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            if (importer.spritePixelsPerUnit == Dots && importer.filterMode == FilterMode.Point && importer.wrapMode == wrap && importer.isReadable == strip) continue;
+            importer.isReadable = strip;
+            PixelWorldBuilder.Sharp(importer, sheet ? SpriteAlignment.Center : SpriteAlignment.BottomLeft, sheet || strip);
+        }
+    }
+
+    private static Sprite Load(string file) {
+        var s = AssetDatabase.LoadAssetAtPath<Sprite>(folder + file + ".png");
+        if (s == null) Debug.LogError("[PLACE] no picture " + file);
+        return s;
+    }
+
+    private static SpriteRenderer Picture(Transform parent, string file, float x, float y, int order) {
+        var r = new GameObject(file).AddComponent<SpriteRenderer>();
+        r.transform.SetParent(parent, false);
+        r.transform.position = new Vector3(x, y, 0f);
+        r.sprite = Load(file);
+        r.sharedMaterial = plain;
+        r.sortingOrder = order;
+        made[file] = r.transform;
+        return r;
+    }
+
+    private static void Air(Transform root, Book book) {
+        var so = new SerializedObject(root.gameObject.AddComponent<PixelAir>());
+        SerializedProperty list = so.FindProperty("sheets");
+        list.arraySize = book.back.Length;
+        for (int i = 0; i < book.back.Length; i++) {
+            PixelWorldBuilder.Sheet s = book.back[i];
+            SpriteRenderer r = Picture(root, s.name, 0f, 0f, -60 + i);
+            r.drawMode = SpriteDrawMode.Tiled;
+            r.size = new Vector2((Mathf.CeilToInt((40f + s.w / Dots) / (s.w / Dots)) + 1) * s.w / Dots, s.h / Dots);
+            SerializedProperty p = list.GetArrayElementAtIndex(i);
+            p.FindPropertyRelative("picture").objectReferenceValue = r;
+            p.FindPropertyRelative("follow").floatValue = s.follow;
+            p.FindPropertyRelative("width").floatValue = s.w / Dots;
+            p.FindPropertyRelative("height").floatValue = s.h / Dots;
+        }
+        so.FindProperty("bottom").floatValue = book.box[1];
+        so.FindProperty("top").floatValue = book.box[3];
+        so.ApplyModifiedPropertiesWithoutUndo();
+        foreach (PixelWorldBuilder.Drift d in book.drift) PixelWorldBuilder.Motes(root, d, plain);
+    }
+
+    // WHERE HE CAN STAND
+
+    private static void Stand(Transform parent, Solid s) {
+        Transform t = RegionKit.Child(parent, s.name);
+        t.gameObject.layer = LayerMask.NameToLayer("Ground");
+        var line = new Vector2[s.line.Length / 2];
+        for (int i = 0; i < line.Length; i++) line[i] = new Vector2(s.line[i * 2], s.line[i * 2 + 1]);
+        Collider2D c;
+        if (s.closed) { var p = t.gameObject.AddComponent<PolygonCollider2D>(); p.SetPath(0, line); c = p; } else { var e = t.gameObject.AddComponent<EdgeCollider2D>(); e.points = line; c = e; }
+        if (s.through) Through(c);
+    }
+
+    // Nothing holds him down here. It costs him some light and puts him back where he last stood.
+    private static void Deep(Rect r) {
+        Transform t = RegionKit.Child(RegionKit.Hazards, "The deep");
+        t.position = r.center;
+        t.gameObject.layer = LayerMask.NameToLayer("Spike");
+        MireAssets.Box(t.gameObject, Vector2.zero, r.size, true);
+        MireAssets.Set(t.gameObject.AddComponent<Spike>(), "damageAmount", 10);
+    }
+
+    // From below he comes up through it.
+    private static void Through(Collider2D c) {
+        c.usedByEffector = true;
+        var e = c.gameObject.AddComponent<PlatformEffector2D>();
+        e.useOneWay = true;
+        e.surfaceArc = 150f;
+        e.useSideFriction = e.useSideBounce = false;
+    }
+
+    private static void Hang(Bridge b) {
+        Transform t = RegionKit.Child(RegionKit.Root, "Bridge " + b.from[0]);
+        t.gameObject.layer = LayerMask.NameToLayer("Ground");
+        var r = t.gameObject.AddComponent<SpriteRenderer>();
+        r.sharedMaterial = plain;
+        r.sortingOrder = b.order;
+        Through(t.gameObject.AddComponent<EdgeCollider2D>());
+        MireAssets.Set(t.gameObject.AddComponent<SagBridge>(), "from", new Vector2(b.from[0], b.from[1]), "to", new Vector2(b.to[0], b.to[1]), "sag", b.sag, "give", b.give, "landing", b.landing,
+            "strip", AssetDatabase.LoadAssetAtPath<Texture2D>(folder + b.strip + ".png"), "foot", b.foot);
+    }
+
+    private static void Pair(Lift l) {
+        Transform t = RegionKit.Child(RegionKit.Root, l.name);
+        SpriteRenderer wheel = Centred("wheel_0", l.wheel[0], l.wheel[1], 1);
+        LiftBasket Basket(float x, float y, out SpriteRenderer rope) {
+            rope = Picture(t, "rope", x, y, -2);
+            rope.drawMode = SpriteDrawMode.Tiled;
+            SpriteRenderer hooks = Centred("basket_hooks", 0f, 0f, -1), body = Centred("basket_open", 0f, 0f, 3);
+            var go = new GameObject("Basket") { layer = LayerMask.NameToLayer("Ground") };
+            go.transform.SetParent(t, false);
+            go.transform.position = new Vector3(x, y, 0f);
+            hooks.transform.SetParent(go.transform, false);
+            hooks.transform.localPosition = new Vector3(0f, 0.85f, 0f);
+            body.transform.SetParent(go.transform, false);
+            body.transform.localPosition = new Vector3(0f, -0.45f, 0f);
+            var rb = go.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false);
+            return go.AddComponent<LiftBasket>();
+        }
+        LiftBasket a = Basket(l.wheel[0] - l.gap, l.low, out SpriteRenderer ra), b = Basket(l.wheel[0] + l.gap, l.high, out SpriteRenderer rb2);
+        var lift = t.gameObject.AddComponent<BasketLift>();
+        MireAssets.Set(lift, "left", a, "right", b, "leftRope", ra, "rightRope", rb2, "wheel", wheel, "high", l.high, "low", l.low);
+        var so = new SerializedObject(lift);
+        SerializedProperty turns = so.FindProperty("turns");
+        turns.arraySize = 4;
+        for (int i = 0; i < 4; i++) turns.GetArrayElementAtIndex(i).objectReferenceValue = Middle("wheel_" + i);
+        SerializedProperty shards = so.FindProperty("shards");
+        shards.arraySize = 3;
+        for (int i = 0; i < 3; i++) shards.GetArrayElementAtIndex(i).objectReferenceValue = Middle("shard_" + i);
+        so.ApplyModifiedPropertiesWithoutUndo();
+        SpriteRenderer jar = Picture(t, "jar", l.wheel[0] + l.gap, l.high + 5f, 2), tied = Picture(t, "knot_tied", l.knot[0], l.knot[1], 3);
+        jar.sprite = Held("jar", new Vector2(0.5f, 0f));
+        // It swings from the point where the rope comes down.
+        tied.sprite = Held("knot_tied", new Vector2(0.5f, 1f));
+        tied.gameObject.layer = LayerMask.NameToLayer("Breakable");
+        MireAssets.Box(tied.gameObject, new Vector2(0f, -1f), new Vector2(1.4f, 1.8f), true);
+        var knot = tied.gameObject.AddComponent<LiftKnot>();
+        MireAssets.Set(knot, "lift", lift, "picture", tied, "tied", tied.sprite, "loose", Held("knot_loose", new Vector2(0.5f, 1f)));
+        MireAssets.Set(lift, "knot", knot, "jar", jar);
+
+        SpriteRenderer Centred(string file, float x, float y, int order) {
+            SpriteRenderer r = Picture(t, file, x, y, order);
+            r.sprite = Middle(file);
+            return r;
+        }
+    }
+
+    // Things that turn or ride are held by their middle, others by the point they hang from or stand on.
+    private static Sprite Middle(string file) => Held(file, new Vector2(0.5f, 0.5f));
+
+    private static Sprite Held(string file, Vector2 at) {
+        string path = folder + file + ".png";
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        var how = new TextureImporterSettings();
+        importer.ReadTextureSettings(how);
+        if (how.spriteAlignment != (int)SpriteAlignment.Custom || how.spritePivot != at) {
+            how.spriteAlignment = (int)SpriteAlignment.Custom;
+            how.spritePivot = at;
+            importer.SetTextureSettings(how);
+            importer.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    }
+}

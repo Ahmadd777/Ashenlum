@@ -259,14 +259,32 @@ public class GameManager : MonoBehaviour {
     }
 
 
+    // A scene that is let in only to get it out of the way (Throat). Nothing in it counts.
+    public string Passing { get; set; }
+
+    // Through a Throat: the scene is loaded already and nothing fades, he runs on.
+    public void Cross(string sceneName, string entranceId, AsyncOperation ready) {
+        activeRun.targetEntranceId = entranceId;
+        activeRun.isTransitioningScenes = true;
+        activeRun.currentArea = sceneName;
+        SetResume(GameRunProfile.ResumeType.Entrance, sceneName, entranceId);
+        SaveNow();
+        RegionCard.Expect(sceneName);
+        IsLoading = true;
+        pendingFadeIn = false;
+        ready.allowSceneActivation = true;
+    }
+
     private IEnumerator LoadSceneRoutine(string sceneName) {
         IsLoading = true;
         yield return StartCoroutine(SceneFader.Instance.FadeOut(0f));
+        yield return Throat.LetGo();
         pendingFadeIn = true;
         SceneManager.LoadScene(sceneName);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
+        if (Passing == scene.name) return;
         if (scene.name != menuScene) activeRun.currentArea = scene.name;
         TimeManager.ReleaseAll();
         CheckPoint.ClearResting();

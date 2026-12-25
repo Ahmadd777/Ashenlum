@@ -1,0 +1,1325 @@
+{
+"box": [
+0,
+0,
+128,
+72
+],
+"start": [
+16.5,
+60
+],
+"back": [
+{
+"name": "back_0",
+"set": "",
+"follow": 1.0,
+"w": 640,
+"h": 480
+},
+{
+"name": "back_1",
+"set": "",
+"follow": 0.82,
+"w": 1024,
+"h": 520
+},
+{
+"name": "back_2",
+"set": "",
+"follow": 0.62,
+"w": 1120,
+"h": 620
+}
+],
+"drift": [
+{
+"colour": "f6e0b0",
+"count": 26,
+"x": -0.5,
+"y": 0.12,
+"size": 1
+},
+{
+"colour": "8a3f3a",
+"count": 12,
+"x": -0.8,
+"y": -0.25,
+"size": 2
+}
+],
+"pieces": [
+{
+"file": "branch_0",
+"at": [
+0.0,
+56.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "branch_1",
+"at": [
+64.0,
+56.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "branch_end",
+"at": [
+-4.0,
+56.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+3.6875,
+11.0
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+31.6875,
+11.0
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "house_clay",
+"at": [
+32.25,
+9.25
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "market",
+"at": [
+57.25,
+10.75
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_wicker",
+"at": [
+83.75,
+30.25
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_lit",
+"at": [
+57.25,
+32.25
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_torn",
+"at": [
+31.5,
+29.25
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_clay",
+"at": [
+108.75,
+32.75
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+119.875,
+39.25
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+114.375,
+44.25
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+120.375,
+49.25
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+113.875,
+54.25
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+98.575,
+55.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+78.875,
+7.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+33.6875,
+7.0
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+75.6875,
+7.0
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+84.6875,
+8.5
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+120.6875,
+8.5
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+43.875,
+18.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+48.875,
+23.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+44.675,
+28.55
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+24.875,
+36.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "tray",
+"at": [
+20.675,
+25.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "washing",
+"at": [
+46.0,
+37.9375
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "washing",
+"at": [
+98.0,
+44.9375
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "washing",
+"at": [
+18.5,
+18.9375
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "bell",
+"at": [
+53.25,
+46.125
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "bell",
+"at": [
+55.05,
+49.125
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "bell",
+"at": [
+75.25,
+48.125
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "bell",
+"at": [
+97.75,
+24.125
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "bell",
+"at": [
+27.75,
+18.125
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "near_dark",
+"at": [
+26.5,
+45.875
+],
+"order": 50,
+"follow": -0.16
+},
+{
+"file": "near_dark",
+"at": [
+68.5,
+42.875
+],
+"order": 50,
+"follow": -0.16
+},
+{
+"file": "near_dark",
+"at": [
+106.5,
+19.875
+],
+"order": 50,
+"follow": -0.16
+},
+{
+"file": "hang_589",
+"at": [
+36.4375,
+27.375
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_565",
+"at": [
+66.4375,
+28.875
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_253",
+"at": [
+88.4375,
+48.375
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_221",
+"at": [
+61.9375,
+50.375
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_269",
+"at": [
+35.9375,
+47.375
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_117",
+"at": [
+112.9375,
+50.875
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_223",
+"at": [
+121.4375,
+44.25
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_184",
+"at": [
+115.9375,
+49.25
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_63",
+"at": [
+121.9375,
+54.25
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_24",
+"at": [
+115.4375,
+59.25
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_823",
+"at": [
+80.4375,
+12.75
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_647",
+"at": [
+45.4375,
+23.75
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_567",
+"at": [
+50.4375,
+28.75
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_490",
+"at": [
+46.2375,
+33.55
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_359",
+"at": [
+26.4375,
+41.75
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_535",
+"at": [
+22.2375,
+30.75
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_195",
+"at": [
+53.9375,
+52.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_147",
+"at": [
+55.7375,
+55.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_163",
+"at": [
+75.9375,
+54.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_517",
+"at": [
+98.4375,
+30.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_643",
+"at": [
+28.4375,
+24.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_307",
+"at": [
+80.4375,
+45.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_720",
+"at": [
+76.5375,
+19.2
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_368",
+"at": [
+82.3375,
+41.2
+],
+"order": -9,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "branch left",
+"line": [
+0.0,
+72.0,
+0.0,
+64.8,
+13.5,
+65.4,
+13.5,
+72.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "branch",
+"line": [
+19.6,
+72.0,
+19.6,
+65.4,
+97.0,
+64.2,
+103.0,
+58.0,
+103.0,
+61.2,
+105.5,
+61.2,
+105.5,
+72.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "hall floor",
+"line": [
+103.0,
+61.0,
+113.6,
+61.0,
+113.6,
+57.8,
+103.0,
+57.8
+],
+"through": false,
+"closed": true
+},
+{
+"name": "hall floor 2",
+"line": [
+117.4,
+61.0,
+128.0,
+61.0,
+128.0,
+57.8,
+117.4,
+57.8
+],
+"through": false,
+"closed": true
+},
+{
+"name": "hatch",
+"line": [
+113.6,
+61.0,
+117.4,
+61.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "hall roof",
+"line": [
+105.0,
+69.2,
+128.0,
+69.4,
+128.0,
+72.0,
+105.0,
+72.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "left end",
+"line": [
+-0.5,
+0.0,
+-0.5,
+72.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "throat left",
+"line": [
+8.0,
+114.0,
+12.5,
+114.0,
+12.5,
+82.0,
+13.5,
+72.0,
+8.0,
+72.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "throat right",
+"line": [
+20.5,
+114.0,
+25.0,
+114.0,
+25.0,
+72.0,
+19.6,
+72.0,
+20.5,
+82.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "right end",
+"line": [
+128.5,
+0.0,
+128.5,
+61.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "deck house_clay 36.5",
+"line": [
+33.0,
+13.0,
+40.0,
+13.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_clay 36.5",
+"line": [
+34.8725,
+16.0312,
+35.7125,
+16.7188,
+36.5,
+16.9375,
+37.2875,
+16.7188,
+38.1275,
+16.0312
+],
+"through": true,
+"closed": false
+},
+{
+"name": "deck market 66.5",
+"line": [
+58.0,
+14.5,
+75.0,
+14.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof market 66.5",
+"line": [
+58.98,
+16.9375,
+61.125,
+18.875,
+62.5,
+19.985,
+63.875,
+18.875,
+66.02,
+16.9375
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof market 66.5",
+"line": [
+69.1587,
+17.5625,
+69.9155,
+18.2555,
+70.625,
+18.476,
+71.3345,
+18.2555,
+72.0913,
+17.5625
+],
+"through": true,
+"closed": false
+},
+{
+"name": "deck house_wicker 88.5",
+"line": [
+84.5,
+34.0,
+92.5,
+34.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_wicker 88.5",
+"line": [
+84.9,
+36.5625,
+87.0938,
+38.5625,
+88.5,
+39.7,
+89.9062,
+38.5625,
+92.1,
+36.5625
+],
+"through": true,
+"closed": false
+},
+{
+"name": "deck house_lit 62.0",
+"line": [
+58.0,
+36.0,
+66.0,
+36.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_lit 62.0",
+"line": [
+58.4,
+38.5625,
+60.5938,
+40.5625,
+62.0,
+41.7,
+63.4062,
+40.5625,
+65.6,
+38.5625
+],
+"through": true,
+"closed": false
+},
+{
+"name": "deck house_torn 36.0",
+"line": [
+32.25,
+33.0,
+39.75,
+33.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_torn 36.0",
+"line": [
+32.48,
+35.4375,
+34.625,
+37.375,
+36.0,
+38.485,
+37.375,
+37.375,
+39.52,
+35.4375
+],
+"through": true,
+"closed": false
+},
+{
+"name": "deck house_clay 113.0",
+"line": [
+109.5,
+36.5,
+116.5,
+36.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_clay 113.0",
+"line": [
+111.3725,
+39.5312,
+112.2125,
+40.2188,
+113.0,
+40.4375,
+113.7875,
+40.2188,
+114.6275,
+39.5312
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 121.5",
+"line": [
+119.95,
+40.5,
+123.05,
+40.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 116.0",
+"line": [
+114.45,
+45.5,
+117.55,
+45.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 122.0",
+"line": [
+120.45,
+50.5,
+123.55,
+50.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 115.5",
+"line": [
+113.95,
+55.5,
+117.05,
+55.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 100.2",
+"line": [
+98.65,
+57.0,
+101.75,
+57.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 80.5",
+"line": [
+78.95,
+9.0,
+82.05,
+9.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 45.5",
+"line": [
+43.95,
+20.0,
+47.05,
+20.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 50.5",
+"line": [
+48.95,
+25.0,
+52.05,
+25.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 46.3",
+"line": [
+44.75,
+29.8,
+47.85,
+29.8
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 26.5",
+"line": [
+24.95,
+38.0,
+28.05,
+38.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tray 22.3",
+"line": [
+20.75,
+27.0,
+23.85,
+27.0
+],
+"through": true,
+"closed": false
+}
+],
+"bridges": [
+{
+"strip": "strip_net",
+"from": [
+4.0,
+11.5
+],
+"to": [
+32.0,
+11.5
+],
+"sag": 3.2,
+"give": 2.2,
+"landing": 0.34,
+"foot": 27,
+"order": 4
+},
+{
+"strip": "strip_bridge",
+"from": [
+40.0,
+13.0
+],
+"to": [
+58.0,
+14.5
+],
+"sag": 3.0,
+"give": 1.1,
+"landing": 0.12,
+"foot": 5,
+"order": 4
+},
+{
+"strip": "strip_bridge",
+"from": [
+66.0,
+36.0
+],
+"to": [
+76.3,
+35.0
+],
+"sag": 1.6,
+"give": 0.8,
+"landing": 0.12,
+"foot": 5,
+"order": 4
+},
+{
+"strip": "strip_bridge",
+"from": [
+39.75,
+33.0
+],
+"to": [
+58.0,
+36.0
+],
+"sag": 3.0,
+"give": 1.1,
+"landing": 0.12,
+"foot": 5,
+"order": 4
+},
+{
+"strip": "strip_bridge",
+"from": [
+92.5,
+34.0
+],
+"to": [
+109.5,
+36.5
+],
+"sag": 2.8,
+"give": 1.1,
+"landing": 0.12,
+"foot": 5,
+"order": 4
+},
+{
+"strip": "strip_net",
+"from": [
+34.0,
+7.5
+],
+"to": [
+76.0,
+7.5
+],
+"sag": 3.0,
+"give": 2.2,
+"landing": 0.34,
+"foot": 27,
+"order": 4
+},
+{
+"strip": "strip_net",
+"from": [
+85.0,
+9.0
+],
+"to": [
+121.0,
+9.0
+],
+"sag": 3.0,
+"give": 2.2,
+"landing": 0.34,
+"foot": 27,
+"order": 4
+}
+],
+"lifts": [
+{
+"name": "Lift",
+"wheel": [
+80.5,
+44.0
+],
+"gap": 1.9,
+"high": 34.0,
+"low": 15.0,
+"knot": [
+76.6,
+19.2
+]
+}
+],
+"rooms": [
+{
+"name": "The Hanging Town",
+"at": [
+0,
+0,
+128,
+72
+]
+}
+],
+"doors": [
+{
+"name": "Way to the glass house",
+"id": "Town_1",
+"to": "Right",
+"target": "Right_1",
+"at": [
+124.0,
+63.1
+],
+"offset": [
+3.0,
+0
+],
+"size": [
+2.0,
+6.0
+]
+}
+],
+"things": [
+{
+"kind": "rest",
+"id": "town_checkpoint",
+"what": "The Hanging Town",
+"x": 62.6,
+"y": 36.0
+},
+{
+"kind": "foe",
+"id": "town_kiwi_1",
+"what": "Enemies/Kiwi/Kiwi",
+"x": 70.0,
+"y": 15.7
+},
+{
+"kind": "foe",
+"id": "town_scav_1",
+"what": "Enemies/Scavenger/Scavenger",
+"x": 62.0,
+"y": 15.7
+},
+{
+"kind": "foe",
+"id": "town_kiwi_2",
+"what": "Enemies/Kiwi/Kiwi",
+"x": 89.0,
+"y": 35.2
+},
+{
+"kind": "foe",
+"id": "town_scav_2",
+"what": "Enemies/Scavenger/Scavenger",
+"x": 112.0,
+"y": 37.7
+},
+{
+"kind": "foe",
+"id": "town_weaver_1",
+"what": "Enemies/Town/Weaver",
+"x": 48.2,
+"y": 23.0
+},
+{
+"kind": "foe",
+"id": "town_weaver_2",
+"what": "Enemies/Town/Weaver",
+"x": 52.5,
+"y": 44.0
+},
+{
+"kind": "foe",
+"id": "town_weaver_3",
+"what": "Enemies/Town/Weaver",
+"x": 101.0,
+"y": 44.0
+},
+{
+"kind": "money",
+"id": "town_money_1",
+"what": "",
+"x": 35.0,
+"y": 33.0
+},
+{
+"kind": "money",
+"id": "town_money_2",
+"what": "",
+"x": 26.5,
+"y": 38.0
+}
+],
+"edge": [
+-4,
+0,
+128,
+72
+],
+"throats": [
+{
+"picture": "Emberfall_Town",
+"at": [
+16.5,
+98.0
+],
+"above": 36.0,
+"way": [
+0,
+1
+],
+"id": "Town_0",
+"to": "",
+"target": "",
+"enter": [
+16.5,
+60.0
+],
+"reach": 30.0
+}
+],
+"deep": [
+-20,
+-9,
+150,
+3.5
+]
+}

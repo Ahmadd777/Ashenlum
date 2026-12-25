@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Moved by physics and not by its transform, so it has a velocity. PlayerMovement reads that
 // and adds it to its own, which is what keeps somebody standing here standing here.
-public class MovingPlatform : MonoBehaviour {
+public class MovingPlatform : MonoBehaviour, ICarries {
     [Header("References")]
     [SerializeField] private Transform pointA;
     [SerializeField] private Transform pointB;

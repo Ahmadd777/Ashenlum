@@ -58,3 +58,6 @@ MonoBehaviour:
   - id: ember_checkpoint
     displayName: Emberfall
     scene: Emberfall
+  - id: town_checkpoint
+    displayName: The Hanging Town
+    scene: Town

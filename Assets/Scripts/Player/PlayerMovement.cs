@@ -39,7 +39,14 @@ public class PlayerMovement : MonoBehaviour {
 
     // What we stand on may be moving. Its speed is added to ours and taken off again before
     // the next step, so running, stopping and turning feel the same on it as on rock.
-    private MovingPlatform ride;
+    private ICarries ride;
+    private Collider2D box;
+    private bool standing;
+    // His speed up or down along ground that leans, and what is more than that: a jump, a blow.
+    private float climb;
+    private const float Thrown = 2.5f;
+    // How far his feet hang over ground that leans. His picture is set down by this much.
+    public float FootGap { get; private set; }
     private Vector2 carried;
 
     //Jump
@@ -146,11 +153,24 @@ public class PlayerMovement : MonoBehaviour {
         LastSafeGround = transform.position;
     }
 
+    public bool FacesRight => facingDir != -1;
+
+    // Out of a Throat, in the middle of a step or a fall.
+    public void Arrive(Vector2 at, Vector2 velocity, bool right) {
+        rb.position = at;
+        rb.linearVelocity = velocity;
+        facingDir = right ? 1 : -1;
+        state.IsFacingRight = right;
+        Sprite.flipX = !right;
+        LastSafeGround = at;
+    }
+
     // dashesLeft defaults to 0, so without this you spawn with none. Also covers respawn.
     private void OnEnable() {
         dashesLeft = MaxDashes;
         dashRefillTimer = 0f;
         if (combat == null) combat = GetComponentInParent<PlayerCombat>();
+        box = GetComponent<Collider2D>();
         if (combat != null) combat.Pogoed += OnPogo;
     }
 
@@ -232,7 +252,10 @@ public class PlayerMovement : MonoBehaviour {
         if (state.CurrentState != PlayerStateType.Dash) {
             //Ground Check
             Collider2D under = Physics2D.OverlapBox(_groundCheckPoint.position, _groundCheckSize, 0, _groundLayer);
-            ride = under != null ? under.GetComponentInParent<MovingPlatform>() : null;
+            // On his way up through a rope bridge he is not standing on it.
+            if (under != null && under.usedByEffector && rb.linearVelocity.y > Mathf.Max(0f, climb) + Thrown) under = null;
+            ride = under != null ? under.GetComponentInParent<ICarries>() : null;
+            standing = under != null;
             if (under != null) {
                 LastOnGroundTime = physicsData.coyoteTime;
                 LastSafeGround = transform.position;
@@ -427,11 +450,34 @@ public class PlayerMovement : MonoBehaviour {
         float held = 1f + rb.linearDamping * Time.fixedDeltaTime;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x + carried.x * held, carried.y < 0f ? Mathf.Min(rb.linearVelocity.y, carried.y) : rb.linearVelocity.y);
 
+        FollowGround();
         HandleWallJumpReturnAssist();
 
         //Handle Slide
         if (state.CurrentState == PlayerStateType.WallSlide)
             Slide();
+    }
+
+    // Roofs, feathers, hanging bridges. On ground that leans he walks along it, and standing still he stays: his body is a box
+    // without friction, so left alone he would hop downhill and creep. On flat ground nothing here does anything.
+    private void FollowGround() {
+        float was = climb;
+        climb = 0f;
+        FootGap = Mathf.MoveTowards(FootGap, 0f, 4f * Time.fixedDeltaTime);
+        if (!standing || state.IsDashing || rb.linearVelocity.y > Mathf.Max(0f, was) + Thrown) return;
+
+        Vector2 feet = _groundCheckPoint.position;
+        RaycastHit2D hit = Physics2D.Raycast(feet + Vector2.up * 0.5f, Vector2.down, 1.4f, _groundLayer);
+        if (!hit || hit.normal.y > 0.998f || hit.normal.y < 0.6f) return;
+
+        float lean = -hit.normal.x / hit.normal.y, half = box.bounds.extents.x;
+        // The corner of the box touches first, so his middle always stands this far over the ground.
+        float over = box.bounds.min.y - hit.point.y, rest = half * Mathf.Abs(lean);
+        climb = rb.linearVelocity.x * lean;
+        float carry = ride != null ? ride.Velocity.y : 0f;
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, climb + carry - Mathf.Clamp((over - rest) * 18f, -3f, 9f));
+        FootGap = Mathf.Clamp(over, 0f, 0.6f);
+        SetGravityScale(0f);
     }
 
     void UpdateState() {

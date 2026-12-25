@@ -17,10 +17,10 @@ public static class PixelWorldBuilder {
     private const float Dots = PixelWorld.DotsPerUnit;
 
     [Serializable] private class Square { public string name; public float[] at; }
-    [Serializable] private class Sheet { public string name, set; public float follow; public int w, h; }
+    [Serializable] internal class Sheet { public string name, set; public float follow; public int w, h; }
     [Serializable] private class Place { public string name; public float[] at; public int order; }
     [Serializable] private class Places { public Place[] places; }
-    [Serializable] private class Drift { public string colour; public float count, x, y, size; }
+    [Serializable] internal class Drift { public string colour; public float count, x, y, size; }
     [Serializable] private class Book { public Square[] squares; public Sheet[] back; public string[] under; public float[] box; public int[] dark; public Drift[] drift; }
 
     // Moves by itself or hangs there, but nobody can touch it and nothing waits for it.
@@ -207,7 +207,7 @@ public static class PixelWorldBuilder {
     }
 
     // Ash, seeds, sparks: square dots that drift through the picture. They hang on the camera and live in the world.
-    private static void Motes(Transform root, Drift d, Material plain) {
+    internal static void Motes(Transform root, Drift d, Material plain) {
         var ps = new GameObject("Drift " + d.colour).AddComponent<ParticleSystem>();
         ps.transform.SetParent(root, false);
         ps.gameObject.AddComponent<FollowsEye>();
@@ -247,7 +247,7 @@ public static class PixelWorldBuilder {
 
     // THE EYE
 
-    private static void View() {
+    internal static void View() {
         foreach (Light2D day in Object.FindObjectsByType<Light2D>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
             if (day.lightType != Light2D.LightType.Global) continue;
             day.color = Color.white;

@@ -1,0 +1,1 @@
+// Body of a RunCommand test: plays a scene by a list of steps, films it and writes where he was. Fill in SCENE, FROM, STEPS, OUT.

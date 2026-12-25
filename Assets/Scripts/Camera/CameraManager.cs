@@ -40,6 +40,16 @@ public class CameraManager : MonoBehaviour {
         transposer = cam.GetCinemachineComponent<CinemachineFramingTransposer>();
     }
 
+    // For a Throat: it takes him and his camera over into the next scene.
+    public Vector3 Tracked => transposer.m_TrackedObjectOffset;
+
+    public void Carry(Vector2 to, Vector3 tracked) {
+        transposer.m_TrackedObjectOffset = tracked;
+        cam.ForceCameraPosition(new Vector3(to.x, to.y, cam.transform.position.z), cam.transform.rotation);
+    }
+
+    public void Shift(Vector2 by) => cam.OnTargetObjectWarped(player, by);
+
     private void LateUpdate() {
         xAxis();
         yAxis();

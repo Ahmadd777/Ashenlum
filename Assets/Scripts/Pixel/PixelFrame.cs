@@ -8,6 +8,10 @@ using UnityEngine.Tilemaps;
 public class PixelFrame : CinemachineExtension {
     [SerializeField] private float underFloor = 3.5f, overRoof = 2.5f, besideWall = 3.5f;
     [SerializeField] private float settle = 0.28f;
+    [Header("A long fall")]
+    [Tooltip("He falls faster than the camera and would hang at the lower rim. After this long it goes ahead of him, so he sees where he lands")]
+    [SerializeField] private float fallTime = 0.3f;
+    [SerializeField] private float fallSpeed = 15f, fallAhead = 11.5f, aheadIn = 0.4f, aheadOut = 0.3f;
 
     private const float HalfWide = 20f, HalfHigh = 11.25f;
     private const int Far = 44;
@@ -18,6 +22,8 @@ public class PixelFrame : CinemachineExtension {
     // Left, bottom, right, top of the air around him: as measured, and as the camera already believes it.
     private Vector4 air, held, speed;
     private bool started;
+    private Rigidbody2D body;
+    private float falling, ahead, aheadSpeed;
 
     protected override void PostPipelineStageCallback(CinemachineVirtualCameraBase eye, CinemachineCore.Stage stage, ref CameraState state, float deltaTime) {
         if (stage != CinemachineCore.Stage.Body || !Application.isPlaying || eye.Follow == null) return;
@@ -37,10 +43,22 @@ public class PixelFrame : CinemachineExtension {
         }
 
         Vector3 at = state.CorrectedPosition;
+        at.y -= Ahead(eye.Follow, deltaTime);
+        state.PositionCorrection -= new Vector3(0f, ahead, 0f);
         float look = manager != null ? manager.LookOffset : 0f;
         float x = Hold(at.x, held.x - besideWall + HalfWide, held.z + besideWall - HalfWide);
         float y = Hold(at.y, held.y - underFloor + HalfHigh + Mathf.Min(0f, look), held.w + overRoof - HalfHigh + Mathf.Max(0f, look));
+        Throat.Frame(eye.Follow.position, at, ref x, ref y);
         state.PositionCorrection += new Vector3(x - at.x, y - at.y, 0f);
+    }
+
+    private float Ahead(Transform hero, float deltaTime) {
+        if (body == null) body = hero.GetComponentInParent<Rigidbody2D>();
+        if (body == null || deltaTime <= 0f) return ahead;
+        falling = body.linearVelocity.y < -fallSpeed ? falling + deltaTime : 0f;
+        bool goes = falling > fallTime;
+        ahead = Mathf.SmoothDamp(ahead, goes ? fallAhead : 0f, ref aheadSpeed, goes ? aheadIn : aheadOut, Mathf.Infinity, deltaTime);
+        return ahead;
     }
 
     private static float Hold(float v, float low, float high) => low > high ? (low + high) / 2f : Mathf.Clamp(v, low, high);
