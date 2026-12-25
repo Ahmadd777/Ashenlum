@@ -26,6 +26,17 @@ public static class PixelFoes {
 
     [Serializable] private class Clip { public string sheet, clip; public bool loop; public int end; public string[] frames; public int[] at; }
     [Serializable] private class Book { public Clip[] items; }
+    // k: its size beside its painted self, 0 is as before. reach: how far the blow goes from its middle, in dots. below, above: where it lands, from the middle down and up.
+    [Serializable] private class Size { public float k, reach, below, above; }
+
+    // Distances of a brain that grow and shrink with the body. How far it sees does not.
+    private static readonly string[] Distances = { "playerStopCheckRange", "headAhead" };
+
+    private static Size SizeOf(string name) {
+        var size = JsonUtility.FromJson<Size>(File.ReadAllText(Notes + name + ".json"));
+        if (size.k <= 0f) size.k = 1f;
+        return size;
+    }
 
     [MenuItem("Ashenlum/Pixel world/Foes: bring them in and dress the prefabs")]
     public static void Build() {
@@ -52,7 +63,11 @@ public static class PixelFoes {
 
     private static Dictionary<string, Sprite> Cut(string png, string name) {
         ArtSheetImporter.Import(png, Notes + name + ".json", PixelWorld.DotsPerUnit);
-        PixelThings.Sharp((TextureImporter)AssetImporter.GetAtPath(png));
+        var importer = (TextureImporter)AssetImporter.GetAtPath(png);
+        PixelThings.Sharp(importer);
+        // The root of a small creature is small too, so that its boxes follow. Its dots must stay as big as all others.
+        importer.spritePixelsPerUnit = PixelWorld.DotsPerUnit * SizeOf(name).k;
+        importer.SaveAndReimport();
         return ArtSheetImporter.Load(png);
     }
 
@@ -83,6 +98,7 @@ public static class PixelFoes {
                 foreach ((string name, string prefab, string first) in Animated) {
                     if (path != "Assets/prefabs/Enemies/" + prefab + ".prefab") continue;
                     r.sprite = art[name][first];
+                    Fit(root, SizeOf(name));
                     r.color = Color.white;
                     if (life.TryGetComponent(out Animator animator) && animator.runtimeAnimatorController is AnimatorController brain)
                         foreach (AnimatorControllerLayer layer in brain.layers)
@@ -95,5 +111,56 @@ public static class PixelFoes {
             PrefabUtility.SaveAsPrefabAsset(root, path);
             PrefabUtility.UnloadPrefabContents(root);
         }
+    }
+
+    // Can be run again: what was already made small is measured against what it is now.
+    private static void Fit(GameObject root, Size size) {
+        float grow = size.k / root.transform.localScale.x;
+        root.transform.localScale = new Vector3(size.k, size.k, 1f);
+        if (!Mathf.Approximately(grow, 1f))
+            foreach (MonoBehaviour part in root.GetComponentsInChildren<MonoBehaviour>(true)) {
+                if (part == null) continue;
+                var so = new SerializedObject(part);
+                foreach (string name in Distances)
+                    if (so.FindProperty(name) is { propertyType: SerializedPropertyType.Float } p) p.floatValue *= grow;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        if (size.reach <= 0f) return;
+        // The box that hits ends where the picture of the blow ends, a little before it.
+        foreach (BoxCollider2D box in root.GetComponentsInChildren<BoxCollider2D>(true)) {
+            if (box.name != "AttackPointRight" && box.name != "AttackPointLeft") continue;
+            float side = box.name == "AttackPointRight" ? 1f : -1f, at = box.transform.localPosition.x;
+            float near = side * (at + box.offset.x) - box.size.x * 0.5f, far = size.reach / PixelWorld.DotsPerUnit / size.k;
+            float dot = 1f / PixelWorld.DotsPerUnit / size.k;
+            box.size = new Vector2(far - near, (size.above + size.below) * dot);
+            box.offset = new Vector2(side * (far + near) * 0.5f - at, (size.above - size.below) * 0.5f * dot - box.transform.localPosition.y);
+        }
+    }
+
+    // The hero at his small size (Tools/art/pixel/small_hero.py, brought in by small_in.py). What he can jump and how fast he runs stays as it was.
+    private const float HeroSize = 0.68f;
+
+    [MenuItem("Ashenlum/Pixel world/Hero: bring the small one in")]
+    public static void Hero() {
+        foreach (string sheet in new[] { "Hero", "HeroHot" }) {
+            string png = "Assets/Resources/Pixel/" + sheet + ".png";
+            AssetDatabase.ImportAsset(png, ImportAssetOptions.ForceUpdate);
+            ArtSheetImporter.Import(png, "Tools/art/pixel/" + sheet + ".json", PixelWorld.DotsPerUnit);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(png);
+            PixelThings.Sharp(importer);
+            importer.spritePixelsPerUnit = PixelWorld.DotsPerUnit * HeroSize;
+            importer.SaveAndReimport();
+        }
+        const string Path = "Assets/prefabs/Player.prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(Path);
+        float grow = HeroSize / root.transform.localScale.x;
+        root.transform.localScale = new Vector3(HeroSize, HeroSize, 1f);
+        var so = new SerializedObject(root.GetComponent<PlayerMovement>());
+        foreach (string name in new[] { "_groundCheckSize", "_wallCheckSize" }) so.FindProperty(name).vector2Value *= grow;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        PrefabUtility.SaveAsPrefabAsset(root, Path);
+        PrefabUtility.UnloadPrefabContents(root);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[HERO] {HeroSize}, was {HeroSize / grow}");
     }
 }

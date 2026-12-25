@@ -26,6 +26,8 @@ public class PixelWorld : MonoBehaviour {
             if (lamp.GetComponentInParent<PlayerState>() != null) lamp.targetSortingLayers = System.Array.Empty<int>();
             else PixelLamp.Over(lamp);
         }
+        // The same for everything that lives: some come into the room only later.
+        foreach (EnemyHealth foe in FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) PixelShadow.Under(foe.gameObject, foe.GetComponentInChildren<SpriteRenderer>());
     }
 
 #if UNITY_EDITOR

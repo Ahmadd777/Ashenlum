@@ -4,71 +4,71 @@
 "name": "hearth_0",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0000.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_1",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0001.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_2",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0002.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_3",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0003.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_4",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0004.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_5",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0005.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_6",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0006.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_7",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0007.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_8",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0008.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "hearth_9",
 "over": "Assets/Sprites/World/checkpoint/Checkpoint0009.png",
 "ppu": 16.0,
-"px": 0.5,
-"py": 0.6428571428571428
+"px": 0.484375,
+"py": 0.8452380952380952
 },
 {
 "name": "bossgate_0",

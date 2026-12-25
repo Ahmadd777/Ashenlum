@@ -18,6 +18,8 @@ public static class PixelWorldBuilder {
 
     [Serializable] private class Square { public string name; public float[] at; }
     [Serializable] private class Sheet { public string name, set; public float follow; public int w, h; }
+    [Serializable] private class Place { public string name; public float[] at; public int order; }
+    [Serializable] private class Places { public Place[] places; }
     [Serializable] private class Drift { public string colour; public float count, x, y, size; }
     [Serializable] private class Book { public Square[] squares; public Sheet[] back; public string[] under; public float[] box; public int[] dark; public Drift[] drift; }
 
@@ -141,6 +143,12 @@ public static class PixelWorldBuilder {
         }
         Transform ground = Group("Ground");
         foreach (Square s in book.squares) Picture(ground, s.name, Art + name + "/" + s.name + ".png", new Vector2(s.at[0], s.at[1]), -10);
+        // Rooms drawn as places (Tools/art/pixel/places.py): the hall behind him with the light in it, and what grows in front of him.
+        string list0 = "Tools/art/pixel/places_" + name + ".json";
+        if (File.Exists(list0)) {
+            Transform places = Group("Places");
+            foreach (Place p in JsonUtility.FromJson<Places>(File.ReadAllText(list0)).places) Picture(places, p.name, Art + name + "/" + p.name + ".png", new Vector2(p.at[0], p.at[1]), p.order);
+        }
         // What lies deeper than any picture is one dark colour, a bit bigger than the region, behind the ground and before the air.
         // It is left out where there is a picture: those pictures are partly clear.
         var dark = new Color32((byte)book.dark[0], (byte)book.dark[1], (byte)book.dark[2], 255);

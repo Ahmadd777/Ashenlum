@@ -83,6 +83,7 @@ public class MapUI : MonoBehaviour {
         page = Mathf.Max(0, known.FindIndex(a => a.scene == here));
 
         IsOpen = true;
+        Run.seenEvents.Add(Used);
         lastMove = GameInput.Move().x;
         panel.SetActive(true);
         Draw();
@@ -98,9 +99,11 @@ public class MapUI : MonoBehaviour {
         TimeManager.Release(this);
     }
 
-    // The map's button stays on screen while he plays: nobody finds a key he is never told about.
+    private const string Used = "map_used";
+
+    // The map's button stands on the screen until he has used it once: nobody finds a key he is never told about.
     private void ShowHint() {
-        bool show = Run != null && data != null && !UIState.Busy && data.Find(SceneManager.GetActiveScene().name) != null;
+        bool show = Run != null && !Run.seenEvents.Contains(Used) && data != null && !UIState.Busy && data.Find(SceneManager.GetActiveScene().name) != null;
         if (hint == null) {
             if (!show) return;
             BuildHint();
@@ -234,14 +237,18 @@ public class MapUI : MonoBehaviour {
 
     private void BuildHint() {
         Transform canvas = Screen("MapHintCanvas", 40);
-        RectTransform box = Rect(canvas, "Map hint", new Vector2(-150f, -150f), Vector2.zero);
-        box.anchorMin = box.anchorMax = Vector2.one;
+        // Lower right and small: the picture belongs to the room. One black dot (3 units) around the key, like everything else on the screen.
+        RectTransform box = Rect(canvas, "Map hint", new Vector2(-96f, 42f), Vector2.zero);
+        box.anchorMin = box.anchorMax = new Vector2(1f, 0f);
         hint = box.gameObject;
-        var cap = Rect(box, "Key", new Vector2(-20f, 0f), new Vector2(64f, 40f)).gameObject.AddComponent<Image>();
-        cap.color = new Color(1f, 1f, 1f, 0.16f);
+        var edge = Rect(box, "Edge", new Vector2(-27f, 0f), new Vector2(45f, 36f)).gameObject.AddComponent<Image>();
+        edge.color = new Color(0.66f, 0.61f, 0.53f);
+        edge.raycastTarget = false;
+        var cap = Rect(box, "Key", new Vector2(-27f, 0f), new Vector2(39f, 30f)).gameObject.AddComponent<Image>();
+        cap.color = new Color(0.05f, 0.045f, 0.06f);
         cap.raycastTarget = false;
-        hintKey = Label(cap.transform, Vector2.zero, 24f, TextAlignmentOptions.Center, 64f);
-        hintText = Label(box, new Vector2(106f, 0f), 24f, TextAlignmentOptions.Left, 160f);
+        hintKey = Label(cap.transform, Vector2.zero, 19f, TextAlignmentOptions.Center, 64f);
+        hintText = Label(box, new Vector2(84f, 0f), 19f, TextAlignmentOptions.Left, 160f);
         hintKey.color = hintText.color = new Color(1f, 1f, 1f, 0.8f);
     }
 

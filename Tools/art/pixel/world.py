@@ -82,13 +82,18 @@ def wrapmask(w, h, f, pad=400):                          # f(d, dx) draws with e
     im = Image.new('L', ((w + 2 * pad) * 2, h * 2)); f(ImageDraw.Draw(im), pad); m = np.asarray(im.resize((w + 2 * pad, h), Image.BOX)) > 120; o = m[:, pad:pad + w].copy(); o[:, w - pad:] |= m[:, :pad]; o[:, :pad] |= m[:, w + pad:]; return o
 def wacross(m): w = m.shape[1]; u, k = across(np.concatenate([m, m, m], 1)); return u[:, w:2 * w], k[:, w:2 * w]
 
+def wipe(name, s, X0, Y1):                               # where a place is drawn (places.py) the common ground steps back
+    f = f'Tools/art/pixel/places_{name}.json'
+    for p in json.load(open(f))['places'] if os.path.exists(f) else []: x, y, w, h = p['clear']; x, y = int(round((x - X0) * U)), int(round((Y1 - y - h) * U)); s.al[max(0, y):y + int(h * U), max(0, x):x + int(w * U)] = 0.; s.c[max(0, y):y + int(h * U), max(0, x):x + int(w * U)] = 0.
+def dim(p, i, k):                                        # the sky steps back behind the fire; the sheets in front of it lose the teeth on their edges
+    a = np.asarray(Image.open(p).convert('RGBA')).astype('f4').copy(); a = nd.median_filter(a, (9, 3, 1), mode='wrap') if i == 1 else a; a[..., :3] *= np.array([k * .98, k, k * 1.03]); Image.fromarray(np.clip(a, 0, 255).astype('u1')).save(p, optimize=True)
 if __name__ == '__main__':
     import themes
     name = sys.argv[1]; T0 = themes.of(name); do = sys.argv[2:] or ['ground', 'back']; o = f'{OUT}/{name}'; os.makedirs(o, exist_ok=True); p = f'Tools/art/pixel/world_{name}.json'; book = json.load(open(p)) if os.path.exists(p) else {}
-    if 'ground' in do: s, solid, X0, Y1, d = ground(name, T0); lst, blk = save_ground(name, s, X0, Y1); book.update(squares=lst, black=blk, box=[X0, Y1 - s.h / U, X0 + s.w / U, Y1], dark=[int(v) for v in T0['rock'][0]], drift=[dict(colour=c, count=n, x=x, y=y, size=k) for c, n, x, y, k in T0.get('drift', [])]); print(name, 'ground', s.w, s.h, len(lst), 'squares', len(blk), 'black', flush=True)
+    if 'ground' in do: s, solid, X0, Y1, d = ground(name, T0); wipe(name, s, X0, Y1); lst, blk = save_ground(name, s, X0, Y1); book.update(squares=lst, black=blk, box=[X0, Y1 - s.h / U, X0 + s.w / U, Y1], dark=[int(v) for v in T0['rock'][0]], drift=[dict(colour=c, count=n, x=x, y=y, size=k) for c, n, x, y, k in T0.get('drift', [])]); print(name, 'ground', s.w, s.h, len(lst), 'squares', len(blk), 'black', flush=True)
     if 'back' in do:
         book['back'] = []; book['under'] = T0.get('under', []); [os.remove(f'{o}/{f}') for f in os.listdir(o) if f.startswith('back_') and f.endswith('.png')]
         for st, sheets in T0['back'].items():             # a region has more than one kind of air: 'open' and what its rooms under the earth look at
-            for i, (follow, f) in enumerate(sheets): q = f(); n = f'back_{st}_{i}'; q.save(f'{o}/{n}.png'); book['back'].append(dict(name=n, set=st, follow=follow, w=q.w, h=q.h))
+            for i, (follow, f) in enumerate(sheets): q = f(); n = f'back_{st}_{i}'; q.save(f'{o}/{n}.png'); dim(f'{o}/{n}.png', i, T0.get('dim', 1.)); book['back'].append(dict(name=n, set=st, follow=follow, w=q.w, h=q.h))
             print(name, 'air', st, len(sheets), flush=True)
     json.dump(book, open(p, 'w'))

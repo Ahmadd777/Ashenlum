@@ -5,13 +5,15 @@ using static PlayerState;
 
 // The hero in dots. Cloak, fire, blade and the arc of the blow are all in the picture, so this one renderer takes the place
 // of HeroBody, HeroFire and WeaponView. The animator still runs, because other code reads it; its picture is
-// replaced here. The drawings come from Tools/art/pixel/hero.py.
+// replaced here. The drawings come from Tools/art/pixel/small_hero.py.
 public class PixelHero : MonoBehaviour {
     // One round of two steps covers this much ground. The picture follows the way he went and not the clock: no foot slides.
-    private const float Stride = 97f / PixelWorld.DotsPerUnit;
+    private const float Stride = 88f / PixelWorld.DotsPerUnit;
     // The blow lands when the key is pressed, so the picture begins where the arc is out. What comes before it is for the store film.
     private const int HitFrame = 2;
     private const float LandTime = 0.13f, HardLanding = -9f;
+    // Two cuts in a row are not the same picture twice: the second comes back the way the first went.
+    private const float NextCut = 0.7f;
 
     private Dictionary<string, PixelSheet.Move> whole, burning;
     private SpriteRenderer body;
@@ -21,7 +23,8 @@ public class PixelHero : MonoBehaviour {
 
     private string now = "", blow;
     private int frame, lastHp;
-    private float clock, way, landed, fell, sinking;
+    private float clock, way, landed, fell, sinking, lastCut = -9f;
+    private bool back;
     private bool wasGrounded = true;
 
     public static PixelHero Attach(SpriteRenderer body, PlayerState state) {
@@ -35,12 +38,18 @@ public class PixelHero : MonoBehaviour {
         body.sharedMaterial = PixelWorld.Plain;
         hero.whole = PixelSheet.Load("Hero");
         hero.burning = PixelSheet.Load("HeroHot");
+        PixelShadow.Under(state.gameObject, body);
         return hero;
     }
 
     // Aim: 0 ahead, 90 up, -90 down, as for the weapons.
     public void Swing(float aim) {
         blow = aim > 45f ? "up" : aim < -45f ? "down" : "strike";
+        if (blow == "strike") {
+            back = !back && Time.time - lastCut < NextCut && whole.ContainsKey("strike2");
+            lastCut = Time.time;
+            if (back) blow = "strike2";
+        }
         now = "";
     }
 
@@ -88,11 +97,11 @@ public class PixelHero : MonoBehaviour {
 
     // Struck dead in the air, he comes down before he lies there. His body no longer falls by itself.
     private void Sink(float dt) {
-        const float Feet = 1.18f;
+        float feet = 1.18f * transform.root.localScale.y;
         RaycastHit2D ground = Physics2D.Raycast(rb.position, Vector2.down, 40f, LayerMask.GetMask("Ground"));
-        if (!ground || ground.distance <= Feet) return;
+        if (!ground || ground.distance <= feet) return;
         sinking = Mathf.Min(sinking + 60f * dt, 24f);
-        transform.root.position += Vector3.down * Mathf.Min(sinking * dt, ground.distance - Feet);
+        transform.root.position += Vector3.down * Mathf.Min(sinking * dt, ground.distance - feet);
     }
 
     private bool Over(string move) => frame >= whole[move].frames.Length - 1 && clock >= whole[move].times[frame];

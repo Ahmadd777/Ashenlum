@@ -1,1 +1,1 @@
-{"cw": 72, "ch": 48, "cols": 8, "px": 34, "py": 22, "names": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "warn_0", "warn_1", "warn_2", "stab_0", "stab_1", "stab_2"]}
+{"cw": 84, "ch": 44, "cols": 6, "px": 40, "py": 29, "names": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "warn_0", "warn_1", "warn_2", "stab_0", "stab_1", "stab_2"], "k": 0.6, "reach": 28, "below": 7, "above": 6}

@@ -11,7 +11,7 @@ def emberfall():                                         # word: THE DEAD TREE. 
             for y, an, l, t in ((70, -2.75, 420, 44), (120, -.40, 460, 48), (10, -2.1, 260, 30), (40, -.95, 280, 34), (215, -.12, 300, 24), (200, 3.1, 250, 22)): bough(d, dx, 700, y, an, l, t, r)
         b = sheet(1920, big, C('77827b 828c82 8f9789'), fog, 190, 400, .85, 5, 3, .7, 4); over(a, b); [glow(a, x, y, C('f6b45c')[0], k) for x, y, k in ((704, 42, 4), (640, 96, 2), (770, 120, 2))]; return a
     def mid():
-        ends = []; f = lambda d, dx, r: [trunk(d, dx, x, w, r, t, b, 1.6, .10, ends) for x, w, t, b in ((90, 26, -10, 3), (260, 15, 60, 2), (560, 34, -10, 4), (690, 13, 110, 2), (1010, 22, -10, 3), (1120, 12, 90, 2))]; s = sheet(1280, f, C('55646a 607072 6e7e7b'), fog, 170, 390, .9, 5, 2, .66, 8); return s
+        ends = []; f = lambda d, dx, r: [trunk(d, dx, x, w, r, t, b, 1.6, .10, ends) for x, w, t, b in ((90, 26, -10, 3), (260, 15, -10, 2), (560, 34, -10, 4), (690, 13, -10, 2), (1010, 22, -10, 3), (1120, 12, -10, 2))]; s = sheet(1280, f, C('55646a 607072 6e7e7b'), fog, 170, 390, .9, 5, 2, .66, 8); return s
     def near():
         f = lambda d, dx, r: [trunk(d, dx, x, w, r, -10, b, 1.4, .06) for x, w, b in ((180, 46, 2), (860, 62, 2), (1330, 30, 3))]; return sheet(1500, f, C('36424b 3f4d54 4d5c60'), fog, 230, 410, .85, 5, 2, .7, 21)
     f2 = C('46505a')[0]
@@ -24,9 +24,9 @@ def emberfall():                                         # word: THE DEAD TREE. 
                 for j in (4, 7, 9): limbs(d, pts[j][0] + dx, pts[j][1], np.pi / 2 + r.uniform(-.8, .8), 90, k * .45, r, [], 2, .3)
         return sheet(w, f, cols, f2, 240, 420, .8, 5, 2, .7, seed)
     g = C('6b7264 878b75 a5a489')
-    return dict(rock=C('0b0c12 13151d 1d222b 2a3139 3b444b 545d5e 767c74'), lip=C('5e6764 8b8f80 b9b79c e2dcbd'), fog=C('aaaa90')[0], stone=cells(26, 17, .42, 10), jag=5, haze=(.62, 105.), under=['The Climb', 'The Under-root', 'The Hollow Root', 'The Old Road'], seed=3, drift=[('e9e2c4', 70, -.7, -.9, 1), ('5a666a', 26, -1.3, -1.2, 2)], bone=C('3f4448 5d6260 85866f aba88b d3ccaa ece5c6'),
+    return dict(dim=.84, rock=C('0b0c12 13151d 1d222b 2a3139 3b444b 545d5e 767c74'), lip=C('5e6764 8b8f80 b9b79c e2dcbd'), fog=C('aaaa90')[0], stone=cells(26, 17, .42, 10), jag=5, haze=(.62, 105.), under=['The Climb', 'The Under-root', 'The Hollow Root', 'The Old Road'], seed=3, drift=[('e9e2c4', 70, -.7, -.9, 1), ('5a666a', 26, -1.3, -1.2, 2)], bone=C('3f4448 5d6260 85866f aba88b d3ccaa ece5c6'),
         grow=grow([(.30, grass(g, 3, 9)), (.05, thing(pebble, 'rock')), (.018, thing(boulder, 'rock', 6)), (.020, thing(stump, C('0d0f15 171a22 252b33 38414a 4f5a5f 6a7572'), 7)), (.012, thing(swords)), (.010, thing(ribs, 'bone')), (.008, thing(skull, 'bone'))], [(.16, hang(C('2a3139 3b444b 4a5353'), 8, 44)), (.016, thing(nest, C('10131a 1b2028 2b323a 414a50 5b6563 7d8478'), 5, 0, True))]),
-        back=dict(open=[(1, lambda: sky(sk, (470, 150, 24, .5, C('f7f0d6')[0]), 330, .10)), (.90, far), (.72, mid), (.45, near)], under=[(1, hollow), (.80, lambda: arcs(1280, 6, 20, 5, C('222c37 28333e 323e48'), 0)), (.55, lambda: arcs(1500, 4, 34, 9, C('161c25 1b222c 27303a'), 0))]))
+        back=dict(open=[(1, lambda: sky(sk, (320, 150, 24, .5, C('f7f0d6')[0]), 330, .10)), (.90, far), (.72, mid)], under=[(1, hollow), (.80, lambda: arcs(1280, 6, 20, 5, C('222c37 28333e 323e48'), 0)), (.55, lambda: arcs(1500, 4, 34, 9, C('161c25 1b222c 27303a'), 0))]))
 
 W = np.array
 def start():                                             # word: NEST TOWN. Pots with pointed roofs, heaped up on poles, in a violet evening

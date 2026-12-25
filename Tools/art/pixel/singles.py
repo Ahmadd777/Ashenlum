@@ -1,25 +1,27 @@
 # Pictures that are files of their own: the hearth, the boss gate, the traveller, walls that break, thorns, what is thrown.      py -3 singles.py
 #   -> Assets/Sprites/Pixel/Things/One/<name>.png and Tools/art/pixel/sheets/Singles.json: which old file each one lies over, how many dots are one unit, where its foot point is.
 from things import *
+from PIL import Image, ImageDraw
 ONE = f'{OUTT}/One'; LIST = []
 def put(name, a, fx, fy, over=None, ppu=16.): os.makedirs(ONE, exist_ok=True); Image.fromarray(a).save(f'{ONE}/{name}.png', optimize=True); LIST.append(dict(name=name, over=over or '', ppu=ppu, px=fx / a.shape[1], py=1 - fy / a.shape[0]))
 st = C('101118 1e212b 343945 545b67 818a92 bcc4c4')
 
-def hearth(heat):                                        # two wings of stone round a bowl of ash. heat 0..1: his fire climbs through the feathers
-    d = Dots(176, 112); cx, by = 81, 106                 # the middle of the bowl, the ground
-    d.flat([(6, by + 2), (14, by - 4), (40, by - 7), (120, by - 7), (150, by - 4), (166, by + 2)], 'stone', 3, amb=.06)
-    def wing(s, n, tall):
-        for i in range(n):
-            u = i / (n - 1); a = -np.pi / 2 + s * (.12 + 1.02 * u); l = tall * (1 - .56 * u); o = v2(cx + s * (23 + 9 * u), by - 6 - 7 * (1 - u)); mid = step(o, a + s * .16, l * .55); tip = step(mid, a - s * .20, l * .47); q = 4.6 - 1.2 * u; e = tip - mid; e = e / np.hypot(*e); nn = v2(-e[1], e[0])
-            d.flat([o - v2(q * .8, 0), mid - nn * q, tip - nn * q * .75 - e * 5, tip, tip + nn * q * .75 - e * 6, mid + nn * q, o + v2(q * .8, 0)], 'stone', 2.6, amb=.10, add=.05 * (i % 2)); d.crease([tuple(o), tuple(mid), tuple(tip)], .7, -.26)
-            [d.crease([tuple(mid + (tip - mid) * k), tuple(mid + (tip - mid) * k + nn * q * z - e * 3)], .5, -.2) for k in (.1, .4, .7) for z in (-1, 1)]
-    wing(-1, 9, 84); wing(1, 9, 66)
-    d.flat([(cx - 27, by - 14), (cx - 20, by - 3), (cx + 20, by - 3), (cx + 27, by - 14), (cx + 18, by - 11), (cx - 18, by - 11)], 'stone', 4, amb=.14); d.flat([(cx - 27, by - 14), (cx - 17, by - 18), (cx + 17, by - 18), (cx + 27, by - 14), (cx + 17, by - 10.6), (cx - 17, by - 10.6)], 'stone', 1.6, amb=.36); d.flat([(cx - 21, by - 14), (cx - 14, by - 16.4), (cx + 14, by - 16.4), (cx + 21, by - 14), (cx + 14, by - 12), (cx - 14, by - 12)], 'ash', 1.6, amb=.02, add=-.1)
-    [d.bone((x, by - k * .5), (x + 3, by - k * .5), k, k * .8, 'stone', amb=.12) for x, k in ((20, 4), (32, 3), (cx - 30, 4), (cx + 29, 4.4), (128, 3.4), (143, 4))]; c = d.done(); a = tint(c, stone=st)
-    if heat > 0:                                         # cracks that glow: the dark seams near the bowl first, the tips last
-        dark = (c >= 0) & np.isin(c, [KEYS.index('stone') * N + k for k in (0, 1)]); yy, xx = np.mgrid[0:112, 0:176]; far = np.hypot((xx - cx) / 78., (yy - by + 10) / 88.); g = np.random.default_rng(3).random(c.shape) * .12; m = dark & (far + g < heat * 1.15) & (yy < by - 3); a[m, :3] = C('7c1a14 c23c16 f0761e')[2 if heat > .8 else 1 if heat > .4 else 0]; m2 = m & (far + g < heat * .72); a[m2, :3] = C('ffb03c')[0] if heat > .7 else C('f0761e')[0]; m3 = (c >= KEYS.index('ash') * N) & (c < KEYS.index('ash') * N + N); a[m3, :3] = C('4a2a22 c23c16 ffb03c')[min(2, int(heat * 3))]
+def hearth(heat):                                        # two wings of stone round a bowl of ash, few feathers and big ones. heat 0..1: his fire climbs through them
+    w, h, cx, by = 128, 84, 62, 79; sc = Image.new('L', (w * 4, h * 4)); lay = np.full((h, w), -1.); yy, xx = np.mgrid[0:h, 0:w]     # lay: a tone between 0 and 1, colours only at the end
+    def shape(p): im = Image.new('L', (w * 4, h * 4)); ImageDraw.Draw(im).polygon([(x * 4, y * 4) for x, y in p], fill=255); return np.asarray(im.resize((w, h), Image.BOX)) > 127
+    warm = np.zeros((h, w))
+    def feather(s, u, tall):
+        a = -np.pi / 2 + s * (.10 + 1.04 * u); l = tall * (1 - .52 * u); o = np.array([cx + s * (17 + 7 * u), by - 5 - 6 * (1 - u)]); m = o + l * .55 * np.array([np.cos(a + s * .16), np.sin(a + s * .16)]); t = m + l * .47 * np.array([np.cos(a - s * .20), np.sin(a - s * .20)]); q = 4.4 - 1.1 * u; e = (t - m) / np.hypot(*(t - m)); n = np.array([-e[1], e[0]]); k = shape([o - (q * .7, 0), m - n * q, t - n * q * .7 - e * 5, t, t + n * q * .7 - e * 6, m + n * q, o + (q * .7, 0)])
+        d = (xx - m[0]) * n[0] + (yy - m[1]) * n[1]; lit = d * (1 if n[0] < 0 or n[1] < 0 else -1); lay[k] = .40; lay[k & (d * np.sign(-n[1] if abs(n[1]) > .3 else -n[0]) > q * .25)] = .60; r = k & ~np.roll(k, 1, 0); lay[r] = .74 if s < 0 else .62; b = k & ~(np.roll(k, -1, 0) & np.roll(k, -s, 1)); lay[b] = .16; inner = k & ~np.roll(k, s, 1); warm[k] = 0; warm[inner] = 1 - u * .8
+    [feather(-1, u, 62) for u in np.linspace(1, 0, 7)]; [feather(1, u, 49) for u in np.linspace(1, 0, 7)]
+    base = shape([(4, by + 3), (12, by - 2), (30, by - 5), (94, by - 5), (112, by - 2), (122, by + 3)]); lay[base] = .30; lay[base & ~np.roll(base, 1, 0)] = .58; lay[base & (yy >= by + 1)] = .12; warm[base] = 0
+    for x in (20, 36, 88, 104): lay[by - 3:by + 1, x] = .10
+    bowl = shape([(cx - 20, by - 12), (cx - 14, by - 1), (cx + 14, by - 1), (cx + 20, by - 12)]); lay[bowl] = .34; lay[bowl & (xx < cx - 8)] = .48; lay[bowl & (xx > cx + 7)] = .20; warm[bowl] = 0; lip = shape([(cx - 21, by - 14), (cx + 21, by - 14), (cx + 21, by - 10.6), (cx - 21, by - 10.6)]); lay[lip] = .62; lay[lip & (yy > by - 12)] = .26; ash = shape([(cx - 16, by - 14), (cx - 9, by - 16), (cx + 9, by - 16), (cx + 16, by - 14)]); lay[ash] = .5; warm[lip | ash] = 0
+    P = C('0b0c12 191c24 2b303a 414854 5c656f 7f8990 a6adac c9ccc2'); a = np.zeros((h, w, 4), 'u1'); on = lay >= 0; a[on, :3] = P[np.clip((lay[on] * 8).astype(int), 0, 7)]; a[on, 3] = 255; far = np.hypot((xx - cx) / 56., (yy - by + 8) / 62.); f = heat * 1.25 - far
+    if heat > 0:                                         # the sides that look at the fire catch it, the nearest first
+        e = on & (warm > .15) & (f > 0); a[e & (f > 0), :3] = C('7c2a16')[0]; a[e & (f > .30), :3] = C('d0581c')[0]; a[e & (f > .62), :3] = C('ffb03c')[0]; a[ash & on, :3] = C('4a2a22 c23c16 ffb03c')[min(2, int(heat * 3))]; g = lip & (yy <= by - 13) & on; a[g, :3] = (a[g, :3] * (1 - .6 * heat) + C('ffb03c')[0] * .6 * heat).astype('u1')
     return a
-for i in range(10): put(f'hearth_{i}', hearth(i / 9.), 88, 40, f'Assets/Sprites/World/checkpoint/Checkpoint000{i}.png')
+for i in range(10): put(f'hearth_{i}', hearth(i / 9.), 62, 13, f'Assets/Sprites/World/checkpoint/Checkpoint000{i}.png')
 
 def bossgate(k):                                         # black iron feathers that fall shut. 0, 1: coming down, 2: shut, 3: drawn up again
     d = Dots(32, 128); cx, top = 16, 6; l = (51, 82, 108, 0)[k]; off = 0 if k < 3 else -86; l = l or 108

@@ -790,7 +790,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.2999992, y: -3.7999992, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.68, y: 0.68, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5536131726053437439}
@@ -952,7 +952,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.41, y: 2.44}
+    oldSize: {x: 2.56, y: 2.56}
     newSize: {x: 1.41, y: 2.44}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -976,10 +976,10 @@ MonoBehaviour:
   state: {fileID: 9070195286219344354}
   stepDistance: 2.2
   _groundCheckPoint: {fileID: 8719789730045427767}
-  _groundCheckSize: {x: 0.9, y: 0.1}
+  _groundCheckSize: {x: 0.612, y: 0.068}
   _frontWallCheckPoint: {fileID: 7813412877864477775}
   _backWallCheckPoint: {fileID: 3954745783788957593}
-  _wallCheckSize: {x: 0.32, y: 2}
+  _wallCheckSize: {x: 0.2176, y: 1.36}
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -1007,8 +1007,6 @@ MonoBehaviour:
   burstAlpha: 0.25
   dashFeathers: {fileID: 4380922962699991891, guid: 35f562d2e77e40e449e5ad9b0cf9dbf8, type: 3}
   dashTrail: {fileID: 2724290868773564519}
-  dashPrepTime: 0.05
-  shadowTint: {r: 0.08, g: 0.04, b: 0.12, a: 0.6}
 --- !u!114 &9070195286219344354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1059,6 +1057,10 @@ MonoBehaviour:
   highRate: 1
   midRate: 1.1
   lowRate: 1.2
+  midSlashGrow: 1.05
+  lowSlashGrow: 1.12
+  midSlashTint: {r: 1, g: 1, b: 1, a: 1}
+  lowSlashTint: {r: 1, g: 1, b: 1, a: 1}
   drawHitboxGizmo: 1
   recoilForceX: 6
   recoilForceY: 3
@@ -1071,12 +1073,6 @@ MonoBehaviour:
   killShakeDuration: 0.08
   killShakeAmplitude: 4
   killShakeFrequency: 2
-  midSwingDuration: 0.05
-  midSwingAmplitude: 2
-  midSwingFrequency: 2
-  lowSwingDuration: 0.07
-  lowSwingAmplitude: 3
-  lowSwingFrequency: 2
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -1089,6 +1085,7 @@ MonoBehaviour:
   spikeLayer:
     serializedVersion: 2
     m_Bits: 2048
+  shortestGap: 0.125
 --- !u!114 &2934515355638856455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1105,6 +1102,8 @@ MonoBehaviour:
   baseMaxHp: 100
   iFrameTime: 1
   respawnDelay: 0.3
+  emberHeartHurt: 1.25
+  lastLightSafeTime: 1.2
   hitRecoilX: 12
   hitRecoilY: 10
   damagedPauseTime: 0.2
@@ -1119,6 +1118,7 @@ MonoBehaviour:
   deathFlashTint: {r: 0.85, g: 0.7, b: 1, a: 1}
   deathFlashAmount: 0.85
   deathFlashTime: 0.3
+  staggerTime: 0.17
 --- !u!114 &3520169302900139264
 MonoBehaviour:
   m_ObjectHideFlags: 0
