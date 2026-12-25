@@ -194,7 +194,11 @@ public class PlayerCombat : MonoBehaviour {
     }
 
     // Start, not Awake: PlayerMovement finds the picture in its own Awake.
-    private void Start() => view = WeaponView.Attach(movement.Body, this, state);
+    private void Start() {
+        // First: it changes what he is drawn with, and the arms take the same.
+        HeroFire.Attach(movement.Body, state);
+        view = WeaponView.Attach(movement.Body, this, state);
+    }
 
     private enum AttackType {
         Side,

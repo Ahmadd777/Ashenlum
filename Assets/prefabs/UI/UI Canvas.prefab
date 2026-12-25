@@ -216,14 +216,14 @@ MonoBehaviour:
   lowShakeAmplitude: 0.6
   shakeDuration: 0.15
   shakeFrequency: 2
-  highColor: {r: 1, g: 1, b: 1, a: 1}
-  midColor: {r: 0.8524469, g: 0.6367924, b: 1, a: 1}
-  lowColor: {r: 0.6, g: 0.1, b: 0.8, a: 1}
+  highColor: {r: 0.93, g: 0.9, b: 0.84, a: 1}
+  midColor: {r: 1, g: 0.7, b: 0.34, a: 1}
+  lowColor: {r: 1, g: 0.36, b: 0.07, a: 1}
   stabilityIcon: {fileID: 6073234408906083215}
   highIcon: {fileID: 21300000, guid: 3ddea0331f6021247a18059aa3be92a7, type: 3}
   midIcon: {fileID: 21300000, guid: 8b0c3f98d22b663428d3d3be7f70b29a, type: 3}
   lowIcon: {fileID: 21300000, guid: ddff3f3f6fc560b4fa083aee0e6a8abe, type: 3}
-  vignetteColor: {r: 0.8303774, g: 0.52812386, b: 0.8679245, a: 1}
+  vignetteColor: {r: 0.3, g: 0.07, b: 0.01, a: 1}
   midPulseIntensity: 0.6
   lowPulseIntensity: 0.8
   midPulseSpeed: 5
@@ -1137,6 +1137,7 @@ MonoBehaviour:
   dialogueText: {fileID: 3252720713892161528}
   nameText: {fileID: 4528814484787254829}
   typeSpeed: 0.03
+  lettersToSyllable: 3
 --- !u!1 &888389424968165120
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,6 +1798,7 @@ MonoBehaviour:
   bundleListParent: {fileID: 3782235749897792676}
   entryPrefab: {fileID: 4557193680646735825, guid: 3887fe9d33eaa3648a8f782489642050, type: 3}
   lumenUI: {fileID: 8592094175562486098}
+  weaponSocketAt: {x: -200, y: 0}
 --- !u!1 &1311656814271115473
 GameObject:
   m_ObjectHideFlags: 0
@@ -2006,6 +2008,8 @@ MonoBehaviour:
   slotParent: {fileID: 5521808142975728828}
   slotPrefab: {fileID: 4365724858998809652, guid: 41b990c8f7d80e8469efc2796257a849, type: 3}
   lumenUI: {fileID: 8592094175562486098}
+  rowsPerPage: 3
+  pagerY: -300
 --- !u!1 &1523999494581799733
 GameObject:
   m_ObjectHideFlags: 0
@@ -10032,6 +10036,9 @@ MonoBehaviour:
   vsyncToggle: {fileID: 2259844817713264262}
   brightnessSlider: {fileID: 7813675937258701037}
   shakeSlider: {fileID: 4745912189701163736}
+  runTimerToggle: {fileID: 0}
+  speedrunToggle: {fileID: 0}
+  gentleToggle: {fileID: 0}
   masterLabel: {fileID: 3406180977925015602}
   musicLabel: {fileID: 5448391961501928450}
   sfxLabel: {fileID: 45460548095498210}

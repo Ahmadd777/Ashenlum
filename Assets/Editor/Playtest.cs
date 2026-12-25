@@ -41,6 +41,54 @@ public static class Playtest {
         EditorApplication.update += Tick;
     }
 
+    // One look at every region as it is played, into Temp/tour: where he comes in, at two hearths and beside two enemies.
+    // share: how much life he has, because the light changes with it. Silent, slot 3. Ends "[TOUR] done".
+    public static void Tour(string scenes = "Emberfall,Start,Right,Mire,CinderWorks,Spires,DimArchive,MirrorLake,Ascent,Shop,Finish", float share = 1f) {
+        Application.runInBackground = true;
+        AudioListener.volume = 0f;
+        System.IO.Directory.CreateDirectory("Temp/tour");
+        GameManager.Instance.StartCoroutine(TourRoutine(scenes.Split(','), share));
+    }
+
+    private static void Live(GameObject player, float share) {
+        var health = player.GetComponent<PlayerHealth>();
+        var saved = new SerializedObject(health);
+        saved.FindProperty("hp").intValue = Mathf.Max(1, Mathf.RoundToInt(health.MaxHP * share));
+        saved.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static System.Collections.IEnumerator TourRoutine(string[] scenes, float share) {
+        if (!begun) { begun = true; GameManager.Instance.LoadProfile(2); yield return new WaitForSecondsRealtime(5f); }
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+        foreach (string scene in scenes) {
+            GameManager.Instance.GoToScene(scene, "");
+            yield return new WaitForSecondsRealtime(5f);
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null) continue;
+            var spots = new List<Vector3> { player.transform.position };
+            foreach (CheckPoint c in Object.FindObjectsByType<CheckPoint>(FindObjectsSortMode.InstanceID)) if (spots.Count < 3) spots.Add(c.transform.position + Vector3.up);
+            EnemyHealth[] foes = Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.InstanceID);
+            for (int i = 0; i < foes.Length && spots.Count < 5; i += Mathf.Max(1, foes.Length / 2)) spots.Add(foes[i].transform.position + new Vector3(-4f, 1f, 0f));
+            for (int i = 0; i < spots.Count; i++) {
+                // Whoever fell in the last place is somebody new in this one.
+                player = GameObject.FindGameObjectWithTag("Player");
+                if (player == null) { yield return new WaitForSecondsRealtime(4f); player = GameObject.FindGameObjectWithTag("Player"); }
+                if (player == null) break;
+                Live(player, 1f);
+                var body = player.GetComponent<Rigidbody2D>();
+                body.position = spots[i];
+                body.linearVelocity = Vector2.zero;
+                yield return new WaitForSecondsRealtime(1.4f);
+                if (player == null) continue;
+                Live(player, share);
+                yield return new WaitForSecondsRealtime(0.5f);
+                ScreenCapture.CaptureScreenshot($"Temp/tour/{scene}_{i}.png");
+                yield return new WaitForSecondsRealtime(0.3f);
+            }
+        }
+        Debug.Log("[TOUR] done");
+    }
+
     // Call again until it says ready: each call does the next step.
     public static string Enter(string scene, string entrance) {
         if (!EditorApplication.isPlaying) return "not playing yet";

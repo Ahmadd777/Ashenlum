@@ -9,6 +9,10 @@ public class MusicDirector : MonoBehaviour {
     // Every file rings on for this long after its loop. The next round starts under the ringing.
     private const float Tail = 4f;
     private const float EmberLoop = 80f / 3f;
+    private const float AirLoop = 56f;
+    // Out in the world the tune comes once and then leaves him alone with the wind for a while. Music that never stops
+    // is wallpaper, and a boss has nothing left to add. Two rounds of the drums, so they stay on the beat.
+    private const float Hush = 2f * EmberLoop;
     // Under the blows, not over them.
     private const float MusicVolume = 0.62f;
 
@@ -92,12 +96,12 @@ public class MusicDirector : MonoBehaviour {
 
         string want = fight ?? place.track;
         if (track == null || track.Name != want) {
-            Swap(ref track, want, loops.TryGetValue(want ?? "", out float l) ? l : 80f, 1f, fade);
+            Swap(ref track, want, loops.TryGetValue(want ?? "", out float l) ? l : place.danger ? 80f + Hush : 80f, 1f, fade);
             // Started on the same beat as its region and kept silent, so it is always in time.
             Swap(ref ember, fight == null && place.danger ? "Ember" : null, EmberLoop, 0f, 1f);
         }
 
-        if (air == null || air.Name != place.air) Swap(ref air, place.air, 28f, 1f, fade, true);
+        if (air == null || air.Name != place.air) Swap(ref air, place.air, AirLoop, 1f, fade, true);
     }
 
     private void Swap(ref Loop slot, string name, float length, float level, float fade, bool effect = false) {

@@ -181,6 +181,7 @@ MonoBehaviour:
   shakeSlider: {fileID: 1668246585}
   runTimerToggle: {fileID: 0}
   speedrunToggle: {fileID: 0}
+  gentleToggle: {fileID: 0}
   masterLabel: {fileID: 3767720747072240725}
   musicLabel: {fileID: 3767720747072240724}
   sfxLabel: {fileID: 3767720747072240723}
@@ -222,7 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.28, g: 0.28, b: 0.28, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -400,7 +401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2178,6 +2179,18 @@ PrefabInstance:
     - target: {fileID: 8138512213756160358, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8186750315373630022, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_Color.b
+      value: 0.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 8186750315373630022, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_Color.g
+      value: 0.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 8186750315373630022, guid: 010c43313187157489e9d5c44c1b1b05, type: 3}
+      propertyPath: m_Color.r
+      value: 0.28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

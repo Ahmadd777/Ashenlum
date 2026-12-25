@@ -24,6 +24,13 @@ public class DoorSign : MonoBehaviour {
     private Transform player, root;
     private Color tint;
 
+    // The ink leaves these alone: a way out is the one light that is always seen from far away.
+    public static readonly List<DoorSign> All = new();
+    public Color Tint => tint;
+    public Vector4 Place { get; private set; }
+
+    private void OnDestroy() => All.Remove(this);
+
     public static Color TintOf(string scene) => scene switch {
         "Emberfall"   => new Color(1f, 0.78f, 0.5f),
         "Start"       => new Color(0.62f, 0.72f, 1f),
@@ -65,6 +72,8 @@ public class DoorSign : MonoBehaviour {
         root = new GameObject("Way out").transform;
         root.SetParent(transform, false);
         root.position = new Vector3(inner - inward * Past, floor, 0f);
+        Place = new Vector4(inner - inward * 7f, floor + open * 0.45f, 12f, Mathf.Max(6f, open * 0.8f));
+        All.Add(this);
         Vector3 own = transform.lossyScale;
         root.localScale = new Vector3(inward / own.x, 1f / own.y, 1f);
 
