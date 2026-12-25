@@ -171,3 +171,21 @@ What it showed: next to it the old skulls, pots, sprouts and platforms look draw
 6. A flame of eight pictures goes round without a jump when its noise wraps (`mode='wrap'`, then `grid-wrap`) and moves up by exactly one height.
 
 What it showed: the table, pots, eggshell, flowers and stumps with their thick outlines are now the oldest thing in the picture.
+
+## 7. Everything that stands around him (same day)
+
+`props.py` draws 112 things and lays each into **the same rectangle of the same sheet** as the old drawing. Names, sizes and pivots stay, so no scene is touched
+and every region has them at once. `py -3 props.py <sheet> <old.png> <new.png> [names]` draws only the names given.
+
+1. **One recipe for all:** modelled in clay, one lamp, dry brush, a thin light on what looks up. No outline anywhere.
+2. **Where one can stand is the lightest thing of its kind.** The first platforms were as dark as the wall behind them. The top got a pale edge and the stone twice the light.
+3. **Far things have little between light and dark** (`far()`: a quarter to two fifths of the contrast, brightness as in the old sheet). The first tower was drawn as well as the hero and looked as near as he.
+4. **What slides must be able to hang in the air.** The feet of the rock needles melt away, because the layers move against each other and a cut foot shows.
+5. **Breath of colour only.** Three sets (ash, moss, sky) differ by a few hundredths. The light of the region does the rest.
+6. Money, urns, lamps and flowers are the only things that glow. All of them can be used. Nothing else may.
+
+**A fault the pictures found:** a hard rectangle in the sky was the dark edge of the glass, standing still. `ParallaxLayer` asked for `Camera.main`, our camera
+has no such tag, so **no background in the game had ever moved**. Now they do: there is a moon over the Mire and a burning tree over Emberfall that nobody had seen.
+Lesson: a picture with a strange line is a fault in the code until shown otherwise.
+
+What it showed: the smooth rock walls with their round stones, the hearth stone, the big bird statues at the borders and the townspeople are now the oldest things.

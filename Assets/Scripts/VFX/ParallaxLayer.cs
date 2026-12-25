@@ -8,6 +8,7 @@ public class ParallaxLayer : MonoBehaviour {
     // Where the camera is when the layer sits exactly where it was placed.
     [SerializeField] private Vector2 anchor;
 
+    private const float Reach = 2f;
     private Vector3 home;
     private Transform view;
 
@@ -16,10 +17,14 @@ public class ParallaxLayer : MonoBehaviour {
     // After Cinemachine has moved the camera, or the layer trembles.
     private void LateUpdate() {
         if (view == null) {
-            if (Camera.main == null) return;
-            view = Camera.main.transform;
+            // The game's camera does not carry the MainCamera tag, so Camera.main alone finds nothing.
+            Camera cam = Camera.main != null ? Camera.main : FindFirstObjectByType<Camera>();
+            if (cam == null) return;
+            view = cam.transform;
         }
-        Vector2 moved = (Vector2)view.position - anchor;
-        transform.position = home + new Vector3(moved.x * follow.x, moved.y * follow.y, 0f);
+        Vector2 shift = Vector2.Scale((Vector2)view.position - anchor, follow);
+        // Stone right behind one room comes softly to a stop, or it slides out into the room next door.
+        if (follow.x > 0f && follow.x < 0.3f) shift = new Vector2(Reach * (float)System.Math.Tanh(shift.x / Reach), Reach * (float)System.Math.Tanh(shift.y / Reach));
+        transform.position = home + (Vector3)shift;
     }
 }

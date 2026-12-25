@@ -27,6 +27,8 @@ Ahmad asked for DARK (2026-12-24). We laid black ink strokes over everything, an
 - Smoothing may only take light away. Lifting the dark beside a light edge leaves specks round every body.
 - `unity_OrthoParams` is wrong inside a full-screen pass. World places come from `_InkView`, set for each camera in `beginCameraRendering`.
 - Words in the world go on the layer "Words" with `WorldWords.LiftOverInk(go)`, drawn after the dark; `WorldWords.Plate` lays soft dark behind them.
+- The game's camera has no MainCamera tag: `Camera.main` is null. Until 2026-12-25 no `ParallaxLayer` moved because of it. Fall back to `FindFirstObjectByType<Camera>()`.
+- Props: `Tools/art/practice/props.py` paints into the old rectangles of the sheets, so scenes stay as they are. Far shapes keep a quarter of the contrast, or they look near.
 - A new game begins with a fall of 27 units. Whatever belongs to the place where he wakes waits until he has landed (`ControlsHint`).
 
 ## The sound
