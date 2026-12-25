@@ -250,12 +250,16 @@ public class PlayerHealth : MonoBehaviour {
         GameManager.Instance.PlayerDied(respawnDelay);
     }
 
+    // Thrown, and the keys do nothing: long enough to be felt as a blow, too short to be a second one.
+    [SerializeField] private float staggerTime = 0.17f;
+
     private void ApplyHitRecoil(Vector2 attackerPos) {
         Vector2 dir = (transform.position - (Vector3)attackerPos).normalized;
 
         if (rb != null) {
             rb.linearVelocity = Vector2.zero;
             rb.AddForce(new Vector2(dir.x * hitRecoilX, hitRecoilY), ForceMode2D.Impulse);
+            GetComponent<PlayerMovement>()?.Stagger(staggerTime);
         }
     }
 }

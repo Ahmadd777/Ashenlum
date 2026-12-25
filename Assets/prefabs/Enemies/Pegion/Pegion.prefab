@@ -360,8 +360,8 @@ MonoBehaviour:
   attackCollider: {fileID: 8236239988615984560}
   enemyAnimation: {fileID: 8224065377358211043}
   flyingAI: {fileID: 8956153485314941060}
-  attackCooldown: 2
-  windupTime: 0.4
+  attackCooldown: 2.2
+  windupTime: 0.8
   diveSpeed: 12
   diveDuration: 0.6
   attackTriggerHeight: 4

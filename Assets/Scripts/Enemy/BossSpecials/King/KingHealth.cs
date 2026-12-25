@@ -189,16 +189,10 @@ public class KingHealth : MonoBehaviour, IDamageable {
     private IEnumerator HitFlash() {
         if (mat == null) yield break;
 
-        float half = hitFlashTime * 0.5f;
-
-        for (int phase = 0; phase < 2; phase++) {
-            float t = 0f;
-            while (t < half) {
-                t += Time.deltaTime;
-                float k = t / half;
-                mat.SetFloat("_FlashAmount", phase == 0 ? k : 1f - k);
-                yield return null;
-            }
+        // White at once: the blow stops the clock in this very frame.
+        for (float t = 0f; t < hitFlashTime; t += Time.deltaTime) {
+            mat.SetFloat("_FlashAmount", 1f - t / hitFlashTime);
+            yield return null;
         }
 
         mat.SetFloat("_FlashAmount", 0f);

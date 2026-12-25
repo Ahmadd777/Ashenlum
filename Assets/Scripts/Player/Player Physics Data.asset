@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
   gravityStrength: -49.704147
   gravityScale: 5.0666814
-  fallGravityMult: 1
+  fallGravityMult: 1.35
   maxFallSpeed: 20
-  runMaxSpeed: 15
-  runAcceleration: 2
-  runAccelAmount: 6.6666665
-  runDecceleration: 2
-  runDeccelAmount: 6.6666665
+  runMaxSpeed: 13.8
+  runAcceleration: 6
+  runAccelAmount: 20
+  runDecceleration: 7.5
+  runDeccelAmount: 25
   accelInAir: 1
   deccelInAir: 1
   doConserveMomentum: 1
@@ -28,8 +28,8 @@ MonoBehaviour:
   jumpHeight: 10.5
   jumpTimeToApex: 0.65
   jumpForce: 32.307693
-  jumpHangGravityMult: 1
-  jumpHangTimeThreshold: 1
+  jumpHangGravityMult: 0.6
+  jumpHangTimeThreshold: 4
   jumpCutMultiplier: 0.5
   jumpHangAccelerationMult: 1
   jumpHangMaxSpeedMult: 1

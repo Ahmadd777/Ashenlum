@@ -739,8 +739,8 @@ MonoBehaviour:
   attackColliderRight: {fileID: 3367003179185095028}
   attackColliderLeft: {fileID: 1683763772434396877}
   enemyAnimation: {fileID: 2075596660489478733}
-  attackCooldown: 1
-  attackWindup: 0.4
+  attackCooldown: 1.9
+  attackWindup: 0.85
   attackDuration: 0.22
   lungeForce: 13
 --- !u!95 &4419327351716935001

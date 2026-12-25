@@ -33,7 +33,52 @@ public class Corpse : MonoBehaviour {
         if (particles != null) particles.Play();
     }
 
+    // The body itself falls over and stays until the room is left. What simply vanishes was never alive.
+    public void Leave(SpriteRenderer was, Vector2 direction) {
+        if (was == null || was.sprite == null) return;
+
+        float side = direction.x >= 0f ? 1f : -1f;
+        Vector2 size = was.bounds.size;
+
+        body = new GameObject("Body") { layer = gameObject.layer }.AddComponent<Rigidbody2D>();
+        body.transform.SetParent(transform);
+        body.transform.SetPositionAndRotation(was.bounds.center, Quaternion.identity);
+        body.gravityScale = 5f;
+        body.freezeRotation = true;
+        body.linearVelocity = new Vector2(side * 7f, 6f);
+
+        // Turns with the body, so it is measured standing.
+        var box = body.gameObject.AddComponent<BoxCollider2D>();
+        box.size = new Vector2(size.x * 0.62f, size.y * 0.6f);
+        box.excludeLayers = ~LayerMask.GetMask("Ground");
+
+        look = new GameObject("Look").AddComponent<SpriteRenderer>();
+        look.transform.SetParent(body.transform, false);
+        look.transform.localScale = was.transform.lossyScale;
+        look.transform.position += was.transform.position - was.bounds.center;
+        look.sprite = was.sprite;
+        look.flipX = was.flipX;
+        look.sortingLayerID = was.sortingLayerID;
+        look.sortingOrder = was.sortingOrder - 1;
+        // Something small rolls onto its back, legs up. Something big falls on its side.
+        fallTo = -side * (size.y < 3.5f ? 168f : 84f);
+    }
+
+    private Rigidbody2D body;
+    private SpriteRenderer look;
+    private float fallTo, fallen;
+
+    // Over in a third of a second, and the light goes out of it more slowly.
+    private void Fall() {
+        if (look == null || fallen >= 1f) return;
+        fallen = Mathf.Min(1f, fallen + Time.deltaTime / 0.9f);
+        float over = Mathf.Clamp01(fallen * 2.7f);
+        body.transform.rotation = Quaternion.Euler(0f, 0f, fallTo * over * over);
+        look.color = Color.Lerp(Color.white, new Color(0.42f, 0.42f, 0.46f), fallen);
+    }
+
     private void Update() {
+        Fall();
         if (frozen || Time.time < freezeAt) return;
 
         frozen = true;

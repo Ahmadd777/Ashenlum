@@ -939,6 +939,170 @@ public static class Playtest {
         Debug.Log("[TOUR] bosses done");
     }
 
+    // How the hero answers the hand, in seconds and units, on a bare floor far from the level: start, stop, turn, jump, being hit.
+    // Compare with Docs/study/motion.md: 0.10 to run, 0.08 to stop, 0.10 to turn. "[FEEL] ..."
+    public static void Feel() => GameManager.Instance.StartCoroutine(FeelRoutine());
+
+    private static System.Collections.IEnumerator FeelRoutine() {
+        const float floor = 600f;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var ground = new GameObject("Feel floor") { layer = LayerMask.NameToLayer("Ground") };
+        ground.transform.position = new Vector3(0f, floor - 1f);
+        ground.AddComponent<BoxCollider2D>().size = new Vector2(600f, 2f);
+        Vector2 home = body.position;
+        float move = 0f; bool jump = false;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(move, 0f), jump = jump };
+        var step = new WaitForFixedUpdate();
+        string said = "";
+
+        System.Collections.IEnumerator Stand() {
+            move = 0f; jump = false;
+            body.position = new Vector2(0f, floor + 1.3f);
+            body.linearVelocity = Vector2.zero;
+            for (int i = 0; i < 40; i++) yield return step;
+        }
+        // Seconds until the speed to the right passes a mark, counted from now.
+        float took = 0f;
+        System.Collections.IEnumerator Until(System.Func<bool> there, float most) {
+            float from = Time.fixedTime;
+            while (!there() && Time.fixedTime - from < most) yield return step;
+            took = Time.fixedTime - from;
+        }
+
+        yield return Stand();
+        move = 1f;
+        for (int i = 0; i < 75; i++) yield return step;
+        float top = body.linearVelocity.x;
+        yield return Stand();
+        move = 1f;
+        yield return Until(() => body.linearVelocity.x >= top * 0.9f, 2f);
+        said += $"top={top:0.0} start={took:0.00}";
+        for (int i = 0; i < 50; i++) yield return step;
+        float x = body.position.x;
+        move = 0f;
+        yield return Until(() => body.linearVelocity.x <= top * 0.1f, 2f);
+        said += $" stop={took:0.00}";
+        for (int i = 0; i < 50; i++) yield return step;
+        said += $" slid={body.position.x - x:0.0}";
+        move = 1f;
+        for (int i = 0; i < 50; i++) yield return step;
+        move = -1f;
+        yield return Until(() => body.linearVelocity.x <= -top * 0.9f, 2f);
+        said += $" turn={took:0.00}";
+
+        yield return Stand();
+        float low = body.position.y, high = low;
+        jump = true;
+        float left = Time.fixedTime;
+        for (int i = 0; i < 100 && (i < 8 || body.position.y > low + 0.05f); i++) { yield return step; high = Mathf.Max(high, body.position.y); }
+        said += $" up={high - low:0.0} air={Time.fixedTime - left:0.00}";
+        yield return Stand();
+        jump = true;
+        yield return step; yield return step; yield return step;
+        jump = false;
+        high = low;
+        for (int i = 0; i < 60; i++) { yield return step; high = Mathf.Max(high, body.position.y); }
+        said += $" tap={high - low:0.0}";
+        yield return Stand();
+        move = 1f;
+        for (int i = 0; i < 50; i++) yield return step;
+        x = body.position.x;
+        jump = true;
+        for (int i = 0; i < 100 && (i < 8 || body.position.y > low + 0.05f); i++) yield return step;
+        said += $" across={body.position.x - x:0.0}";
+
+        foreach (float held in new[] { 0f, 1f }) {
+            yield return Stand();
+            yield return new WaitForSeconds(1.2f);
+            x = body.position.x;
+            player.GetComponent<PlayerHealth>().TakeDamage(1, body.position + Vector2.right);
+            move = held;
+            float furthest = 0f;
+            for (int i = 0; i < 25; i++) { yield return step; furthest = Mathf.Min(furthest, body.position.x - x); }
+            said += held == 0f ? $" pushed={-furthest:0.0}" : $" pushedAgainst={-furthest:0.0}";
+        }
+
+        move = 0f; jump = false;
+        body.position = home;
+        body.linearVelocity = Vector2.zero;
+        Object.Destroy(ground);
+        PlayerInput.Autoplay = null;
+        Debug.Log("[FEEL] " + said);
+    }
+
+    // One enemy, photographed where it counts: its warning, the frozen picture of the first blow, the one that kills, and the
+    // body a second later. Can you see in each that something happened? Temp/shots/strike_<name>.png, "[STRIKE] ...".
+    public static void Strike(string foe) => GameManager.Instance.StartCoroutine(StrikeRoutine(foe));
+
+    private static System.Collections.IEnumerator StrikeRoutine(string foe) {
+        System.IO.Directory.CreateDirectory("Temp/shots");
+        EnemyHealth target = null;
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) if (e.name.Contains(foe)) { target = e; break; }
+        if (target == null) { Debug.Log("[STRIKE] no " + foe + " here"); yield break; }
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var body = player.GetComponent<Rigidbody2D>();
+        var health = player.GetComponent<PlayerHealth>();
+        bool attack = false;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { attack = attack };
+        var frame = new WaitForEndOfFrame();
+        var pictures = new List<Texture2D>();
+        string said = "";
+
+        void Shot() {
+            Texture2D whole = ScreenCapture.CaptureScreenshotAsTexture();
+            Vector3 at = Camera.allCameras[0].WorldToScreenPoint(body.position);
+            int w = Mathf.Min(whole.width, whole.height * 3 / 5), h = w * 3 / 4;
+            int x = Mathf.Clamp((int)at.x - w / 3, 0, whole.width - w), y = Mathf.Clamp((int)at.y - h / 3, 0, whole.height - h);
+            var part = new Texture2D(w, h, TextureFormat.RGB24, false);
+            part.SetPixels(whole.GetPixels(x, y, w, h));
+            pictures.Add(part);
+            Object.Destroy(whole);
+        }
+
+        body.position = (Vector2)target.transform.position + new Vector2(-4f, 1f);
+        body.linearVelocity = Vector2.zero;
+        player.GetComponent<PlayerState>().IsFacingRight = true;
+        yield return new WaitForSeconds(0.4f);
+        var mind = target.GetComponent<EnemyState>();
+        float from = Time.time;
+        while (!mind.IsAttacking && Time.time - from < 4f) yield return frame;
+        said += $"noticed after {Time.time - from:0.0}";
+        yield return new WaitForSeconds(0.45f);
+        yield return frame;
+        Shot();
+        int blows = 0;
+        Vector3 fell = target.transform.position;
+        while (target != null && target.gameObject.activeSelf && blows < 30) {
+            health.Heal(999);
+            fell = target.transform.position;
+            body.position = (Vector2)fell + new Vector2(-1.9f, 0.4f);
+            body.linearVelocity = Vector2.zero;
+            player.GetComponent<PlayerState>().IsFacingRight = true;
+            attack = true;
+            float asked = Time.realtimeSinceStartup;
+            while (Time.timeScale > 0f && Time.realtimeSinceStartup - asked < 0.6f) yield return frame;
+            attack = false;
+            blows++;
+            bool dead = target == null || !target.gameObject.activeSelf;
+            if (Time.timeScale <= 0f && (blows == 1 || dead)) { yield return frame; Shot(); }
+            while (Time.timeScale <= 0f) yield return frame;
+            if (blows == 1) { yield return new WaitForSeconds(0.05f); yield return frame; Shot(); }
+            yield return new WaitForSeconds(0.5f);
+        }
+        yield return new WaitForSeconds(1f);
+        yield return frame;
+        Shot();
+        PlayerInput.Autoplay = null;
+        if (pictures.Count == 0) yield break;
+        int wide = pictures[0].width, high = pictures[0].height;
+        var sheet = new Texture2D(wide * pictures.Count, high, TextureFormat.RGB24, false);
+        for (int i = 0; i < pictures.Count; i++) { sheet.SetPixels(i * wide, 0, wide, high, pictures[i].GetPixels()); Object.Destroy(pictures[i]); }
+        System.IO.File.WriteAllBytes($"Temp/shots/strike_{foe}.png", sheet.EncodeToPNG());
+        Object.Destroy(sheet);
+        Debug.Log($"[STRIKE] {foe}: {said}, {blows} blows, {pictures.Count} pictures");
+    }
+
     // The card of a new ability holds the world still until somebody presses.
     private static void Dismiss() {
         if (AbilityGetUI.IsOpen) AbilityGetUI.Instance.SendMessage("Close");

@@ -75,16 +75,6 @@ public class PlayerCombat : MonoBehaviour {
     [SerializeField] private float killShakeAmplitude = 3f;
     [SerializeField] private float killShakeFrequency = 2.5f;
 
-    // Every swing, hit or miss. Below hitShakeAmplitude, so connecting still steps up.
-    [Header("Swing Shake - by stability")]
-    [SerializeField] private float midSwingDuration = 0.05f;
-    [SerializeField] private float midSwingAmplitude = 0.8f;
-    [SerializeField] private float midSwingFrequency = 2f;
-
-    [SerializeField] private float lowSwingDuration = 0.07f;
-    [SerializeField] private float lowSwingAmplitude = 1.5f;
-    [SerializeField] private float lowSwingFrequency = 2.5f;
-
     [Header("Layers")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask enemyLayer;
@@ -206,10 +196,20 @@ public class PlayerCombat : MonoBehaviour {
         Down
     }
 
+    private const float AskedFor = 0.12f;
+    private float askedAt = -1f;
+
+    // This swing already threw him back, off a body or off a wall.
+    private bool struck, rang;
+
     private void Update() {
         float cooldown = CooldownNow;
 
-        if (input.AttackPressed && Time.time >= lastAttackTime + cooldown && !state.IsBusy) {
+        // A press a moment too early is meant, not lost.
+        if (input.AttackPressed) askedAt = Time.time;
+
+        if (Time.time - askedAt <= AskedFor && Time.time >= lastAttackTime + cooldown && !state.IsBusy) {
+            askedAt = -1f;
             drawing = DrawReady;
             lastAttackTime = Time.time;
             StartCoroutine(DoAttack());
@@ -231,6 +231,7 @@ public class PlayerCombat : MonoBehaviour {
         state.CurrentState = GetStateFromAttack(attackType);
 
         hitDamageables.Clear();
+        struck = rang = false;
 
         switch (health.CurrentStabilityState) {
             case StabilityState.High:
@@ -253,15 +254,14 @@ public class PlayerCombat : MonoBehaviour {
         float weight = SpeedToSpare * (weapon == null ? 1f : weapon.damage * (lunging ? weapon.lungeDamage : 1f) * (drawing ? weapon.drawDamage : 1f));
         // Half rounds up: the engine's own rounding sends 2.5 to 2.
         damage = Mathf.Max(1, Mathf.FloorToInt(damage * weight + 0.5f));
-        if (lunging) rb.linearVelocity = new Vector2(attackDir * weapon.lungeSpeed, rb.linearVelocity.y);
+        if (lunging) { rb.linearVelocity = new Vector2(attackDir * weapon.lungeSpeed, rb.linearVelocity.y); movement.Carry(0.25f); }
 
-        if (drawing && attackType == AttackType.Side) rb.linearVelocity = new Vector2(attackDir * weapon.drawStep, rb.linearVelocity.y);
+        if (drawing && attackType == AttackType.Side) { rb.linearVelocity = new Vector2(attackDir * weapon.drawStep, rb.linearVelocity.y); movement.Carry(0.25f); }
 
         // Per swing, so healing, resting and loading all resolve with no wiring.
         ApplyAttackSize(SizeFor(Stability));
 
-        // Before ProcessAttackHit, so a landed hit overrides it.
-        ShakeSwing();
+        // The screen shakes when something was hit, never for a swing through air: a shake has to mean contact.
 
         SoundManager.Play(drawing ? SoundId.DrawCut : weapon != null ? weapon.swing : SoundId.Attack);
 
@@ -274,7 +274,11 @@ public class PlayerCombat : MonoBehaviour {
         if (drawing && weapon.drawEcho > 0f && Stability == StabilityState.Low) StartCoroutine(Echo(activeCollider.bounds, damage * weapon.drawEcho));
         Swung?.Invoke(activeCollider.bounds.center);
 
-        yield return new WaitForSeconds(active);
+        // Looked at every step while the blade is out, so what steps into the swing is hit as well.
+        for (float until = Time.time + active; Time.time < until;) {
+            yield return new WaitForFixedUpdate();
+            ProcessAttackHit(activeCollider, attackType);
+        }
 
         activeCollider.enabled = false;
         state.IsAttacking = false;
@@ -351,8 +355,6 @@ public class PlayerCombat : MonoBehaviour {
 
     // Process the attack
     private void ProcessAttackHit(Collider2D activeCollider, AttackType attackType) {
-        bool recoilApplied = false;
-
         int count = activeCollider.Overlap(filter, results);
 
         for (int i = 0; i < count; i++) {
@@ -365,7 +367,7 @@ public class PlayerCombat : MonoBehaviour {
                 hitDamageables.Add(damageable);
 
                 // Once a swing, however many it touched.
-                bool blow = !recoilApplied && CountChain();
+                bool blow = !struck && CountChain();
                 int dealt = blow ? Mathf.RoundToInt(damage * Held.chainDamage) : damage;
                 bool destroyed = damageable.TakeDamage(dealt, transform.position);
 
@@ -376,14 +378,14 @@ public class PlayerCombat : MonoBehaviour {
                 effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
                 if (blow) FinishChain(hitTransform.position);
 
-                if (!recoilApplied) {
+                if (!struck) {
                     TimeManager.Instance.HitStop(  destroyed ? killPauseTime : hitPauseTime );
 
                     ShakeHit(destroyed);
 
                     ApplyRecoil(attackType, damageable);
 
-                    recoilApplied = true;
+                    struck = true;
                 }
             }
         }
@@ -397,9 +399,9 @@ public class PlayerCombat : MonoBehaviour {
             if (currentAttackType == AttackType.Down || currentAttackType == AttackType.Up)
                 continue;
 
-            if (!recoilApplied) {
+            if (!struck && !rang) {
                 ApplyWallRecoil();
-                recoilApplied = true;
+                rang = true;
             }
         }
 
@@ -477,21 +479,6 @@ public class PlayerCombat : MonoBehaviour {
         return (attackDir == 1 ? attackColliderRight : attackColliderLeft, AttackType.Side);
     }
 
-    // Fires on the swing, hit or miss.
-    private void ShakeSwing() {
-        if (CameraShakeManager.Instance == null) return;
-
-        switch (Stability) {
-            case StabilityState.Mid:
-                CameraShakeManager.Instance.Shake(midSwingDuration, midSwingAmplitude, midSwingFrequency);
-                break;
-
-            case StabilityState.Low:
-                CameraShakeManager.Instance.Shake(lowSwingDuration, lowSwingAmplitude, lowSwingFrequency);
-                break;
-        }
-    }
-
     // shake screen
     private void ShakeHit(bool isKill) {
         if (CameraShakeManager.Instance == null) return;
@@ -512,6 +499,7 @@ public class PlayerCombat : MonoBehaviour {
             case AttackType.Side:
                 rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
                 rb.AddForce(new Vector2(-dir * recoilForceX * (Held != null ? Held.recoil : 1f), 0), ForceMode2D.Impulse);
+                movement.Carry(0.12f);
                 break;
 
             // The target decides the launch, so pads can differ from enemies.
@@ -542,6 +530,7 @@ public class PlayerCombat : MonoBehaviour {
         
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         rb.AddForce(new Vector2(-dir * recoilForceX, 0), ForceMode2D.Impulse);
+        movement.Carry(0.12f);
     }
 
     // Get state

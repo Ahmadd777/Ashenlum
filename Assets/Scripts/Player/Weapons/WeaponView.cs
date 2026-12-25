@@ -58,12 +58,16 @@ public class WeaponView : MonoBehaviour {
         return r;
     }
 
+    // The blow lands in the frame the key is pressed and stops the clock there, so the blade starts with half its arc
+    // behind it: in that frozen picture it has to be in the enemy, not on its way.
+    private const float Lead = 0.03f;
+
     // Aim is for facing right: 0 ahead, 90 up, -90 down.
     public void Swing(float aim, bool deep) {
         this.aim = aim;
         this.deep = deep;
         side = -side;
-        swingAt = Time.time;
+        swingAt = Time.time - Lead;
     }
 
     private Weapon Held {

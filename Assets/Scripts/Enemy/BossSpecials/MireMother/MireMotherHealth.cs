@@ -51,10 +51,11 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
         return true;
     }
 
+    // White at once: the blow stops the clock in this very frame.
     private IEnumerator Flash() {
         if (mat == null) yield break;
         for (float t = 0f; t < hitFlashTime; t += Time.deltaTime) {
-            mat.SetFloat("_FlashAmount", Mathf.Sin(t / hitFlashTime * Mathf.PI));
+            mat.SetFloat("_FlashAmount", 1f - t / hitFlashTime);
             yield return null;
         }
         mat.SetFloat("_FlashAmount", 0f);

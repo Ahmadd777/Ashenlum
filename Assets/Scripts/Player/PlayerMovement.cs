@@ -387,10 +387,9 @@ public class PlayerMovement : MonoBehaviour {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -glide.FallSpeed));
         }
         else if (rb.linearVelocity.y < 0 && moveInput.y < 0) {
-            //Much higher gravity if holding down
-            SetGravityScale(physicsData.gravityScale);
-            //Caps maximum fall speed, so when falling over large distances we don't accelerate to insanely high speeds
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y));
+            // Holding down asks to be on the ground sooner. The top speed stays the same, so no drop becomes a surprise.
+            SetGravityScale(physicsData.gravityScale * Mathf.Max(physicsData.fallGravityMult, 1.8f));
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -physicsData.maxFallSpeed));
         }
         else if ((state.CurrentState == PlayerStateType.Jump || state.CurrentState == PlayerStateType.Fall) && Mathf.Abs(rb.linearVelocity.y) < physicsData.jumpHangTimeThreshold) {
             SetGravityScale(physicsData.gravityScale * physicsData.jumpHangGravityMult);
@@ -532,7 +531,18 @@ public class PlayerMovement : MonoBehaviour {
 
     //MOVEMENT METHODS
     #region RUN METHODS
+    // Running answers at once, but a lunge, a recoil or a blow taken has to carry him a little: for that long the legs
+    // pull no harder than they always did.
+    private const float LooseLegs = 6.67f;
+    private float looseUntil, helplessUntil;
+    public void Carry(float seconds) => looseUntil = Mathf.Max(looseUntil, Time.time + seconds);
+
+    // Struck: for this long the keys do nothing.
+    public void Stagger(float seconds) { helplessUntil = Time.time + seconds; Carry(seconds); }
+
     private void Run() {
+        if (Time.time < helplessUntil) return;
+
         //Calculate the direction we want to move in and our desired velocity
         float speedMult = flow != null ? flow.SpeedMultiplier : 1f;
         float targetSpeed = moveInput.x * physicsData.runMaxSpeed * speedMult;
@@ -543,6 +553,7 @@ public class PlayerMovement : MonoBehaviour {
 
         // Quicker to start and stop as the player grows, so extra speed never feels floaty.
         if (flow != null) accelRate *= flow.AccelMultiplier;
+        if (Time.time < looseUntil) accelRate = Mathf.Min(accelRate, LooseLegs);
 
         if (wallJumpTimer > 0f)
             accelRate *= physicsData.wallJumpRunLerp;

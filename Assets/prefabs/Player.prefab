@@ -1105,7 +1105,7 @@ MonoBehaviour:
   baseMaxHp: 100
   iFrameTime: 1
   respawnDelay: 0.3
-  hitRecoilX: 50
+  hitRecoilX: 12
   hitRecoilY: 10
   damagedPauseTime: 0.2
   hitShakeDuration: 0.1

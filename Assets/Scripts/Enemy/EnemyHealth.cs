@@ -116,7 +116,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
         }
 
         flashCoroutine = null;
-        if (mat != null) mat.SetFloat("_FlashAmount", 0f);
+        if (mat != null) { mat.SetFloat("_FlashAmount", 0f); mat.SetFloat("_Lean", 0f); }
 
         // Active first: implementors may restart coroutines, which throws on an inactive object.
         gameObject.SetActive(true);
@@ -180,9 +180,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
         isInvincible = true;
         iFrameTimer = iFrameTime;
 
+        lastHitDirection = (transform.position - (Vector3)attackerPos).normalized;
+
         // Knockback
         if (knockbackable) {
-            lastHitDirection = (transform.position - (Vector3)attackerPos).normalized;
             rb.AddForce(lastHitDirection * knockbackStrength, ForceMode2D.Impulse);
 
             knockbackTimer = knockbackTime;
@@ -220,6 +221,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
             GameObject corpse = Instantiate(corpsePrefab, transform.position, transform.rotation);
 
             corpse.GetComponent<Corpse>()?.Pop(lastHitDirection);
+            corpse.GetComponent<Corpse>()?.Leave(sprite, lastHitDirection);
         }
 
         if (persistentObject != null) {
@@ -241,29 +243,17 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
 
 
 
-    // white flash when hit
+    // Struck: white at once and thrown back out of his shape, then both fade. At once, because the blow stops the clock
+    // in this very frame, and that frozen picture is the one the player sees.
     private IEnumerator HitFlash() {
-        float halfTime = hitFlashTime * 0.5f;
-        float timer = 0f;
-
-        // fade in
-        while (timer < halfTime) {
-            timer += Time.deltaTime;
-            float t = timer / halfTime; // 0 -> 1
-            mat.SetFloat("_FlashAmount", t);
-            yield return null;
-        }
-
-        timer = 0f;
-
-        // fade out
-        while (timer < halfTime) {
-            timer += Time.deltaTime;
-            float t = 1f - (timer / halfTime); // 1 -> 0
-            mat.SetFloat("_FlashAmount", t);
+        float lean = lastHitDirection.x >= 0f ? 0.35f : -0.35f;
+        for (float left = 1f; left > 0f; left -= Time.deltaTime / hitFlashTime) {
+            mat.SetFloat("_FlashAmount", left);
+            mat.SetFloat("_Lean", lean * left);
             yield return null;
         }
 
         mat.SetFloat("_FlashAmount", 0f);
+        mat.SetFloat("_Lean", 0f);
     }
 }

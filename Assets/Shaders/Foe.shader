@@ -7,6 +7,7 @@ Shader "Ashenlum/Foe" {
         _MaskTex ("Mask", 2D) = "white" {}
         _NormalMap ("Normal Map", 2D) = "bump" {}
         _FlashAmount ("Flash Amount", Range(0, 1)) = 0
+        _Lean ("Thrown back by a blow, to the right", Range(-1, 1)) = 0
         _EdgeLight ("Edge", Range(0, 1)) = 0.45
         _Own ("Its own colours, seen without any lamp", Range(0, 1)) = 0.3
         _EdgeWidth ("Edge in pixels at 1080 lines", Range(0, 6)) = 2.6
@@ -44,13 +45,14 @@ Shader "Ashenlum/Foe" {
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own;
+                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own, _Lean;
             CBUFFER_END
 
             Varyings LitVertex(Attributes input) {
                 UNITY_SKINNED_VERTEX_COMPUTE(input);
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
+                input.positionOS.x += _Lean * input.positionOS.y * sign(UNITY_MATRIX_M._m00);
                 Varyings o = CommonLitVertex(input);
                 o.color = input.color * _Color * unity_SpriteColor;
                 return o;
@@ -107,7 +109,7 @@ Shader "Ashenlum/Foe" {
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own;
+                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own, _Lean;
             CBUFFER_END
 
             Varyings UnlitVertex(Attributes input) {
