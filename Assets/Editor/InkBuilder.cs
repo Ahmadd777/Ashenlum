@@ -35,6 +35,10 @@ public static class InkBuilder {
         pass.passMaterial = material;
         EditorUtility.SetDirty(pass);
         EditorUtility.SetDirty(data);
+        // Every enemy and boss shares this one material, so all of them get their edge at once.
+        var foes = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/EnemyFlashLit.mat");
+        foes.shader = Shader.Find("Ashenlum/Foe");
+        EditorUtility.SetDirty(foes);
         AssetDatabase.SaveAssets();
         Debug.Log("[InkBuilder] the ink is on");
     }

@@ -897,6 +897,48 @@ public static class Playtest {
         Debug.Log("[WALK] " + Report);
     }
 
+    // Stands in every fight with nothing pressed and photographs it, to see whether a blow can be seen coming.
+    // Temp/tour/Boss<scene>_<n>.png, laid out by Tools/watch/tour.py. Ends "[TOUR] bosses done".
+    public static void Bosses(string scenes = "Start,Mire,CinderWorks,Spires,DimArchive,MirrorLake,Finish", int pictures = 8, float gap = 1.3f) {
+        System.IO.Directory.CreateDirectory("Temp/tour");
+        GameManager.Instance.StartCoroutine(BossesRoutine(scenes.Split(','), pictures, gap));
+    }
+
+    private static System.Collections.IEnumerator BossesRoutine(string[] scenes, int pictures, float gap) {
+        GameManager game = GameManager.Instance;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted();
+        SaveSystem.SaveRun(2, new GameRunProfile { freshRun = true }.ToSave());
+        game.LoadProfile(2);
+        yield return Settle("Emberfall");
+        foreach (string scene in scenes) {
+            game.GoToScene(scene, "");
+            yield return Settle(scene);
+            Component arena = scene == "Finish" ? Object.FindFirstObjectByType<KingThrone>() : Arena();
+            if (arena == null) { Debug.Log("[TOUR] no fight in " + scene); continue; }
+            if (arena is KingThrone) {
+                Put(arena.transform.position.x - 2f, arena.transform.position.y);
+                yield return new WaitForSeconds(1f);
+                arena.SendMessage("Interact");
+            } else {
+                Bounds line = arena.GetComponentInChildren<Collider2D>().bounds;
+                Put(line.center.x, line.min.y);
+            }
+            float asked = Time.realtimeSinceStartup;
+            while (Time.realtimeSinceStartup - asked < 9f) {
+                if (DialogueManager.IsDialogueActive) DialogueManager.Instance.SendMessage("HandleAdvance");
+                yield return new WaitForSecondsRealtime(0.4f);
+            }
+            for (int i = 0; i < pictures; i++) {
+                var hp = Object.FindFirstObjectByType<PlayerHealth>();
+                if (hp != null && hp.CurrentHP < hp.MaxHP / 2) hp.Heal(hp.MaxHP / 3);
+                ScreenCapture.CaptureScreenshot($"Temp/tour/Boss{scene}_{i}.png");
+                yield return new WaitForSecondsRealtime(gap);
+            }
+            Debug.Log($"[TOUR] fight in {scene}: foe {Foe() != null}");
+        }
+        Debug.Log("[TOUR] bosses done");
+    }
+
     // The card of a new ability holds the world still until somebody presses.
     private static void Dismiss() {
         if (AbilityGetUI.IsOpen) AbilityGetUI.Instance.SendMessage("Close");

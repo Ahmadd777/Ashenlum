@@ -55,4 +55,24 @@ window.said = async () => {
   [...document.querySelectorAll('button')].find(b => /show transcript/i.test(b.innerText || b.ariaLabel || ''))?.click(); await new Promise(r => setTimeout(r, 5000));
   return [...document.querySelectorAll('ytd-transcript-segment-renderer, transcript-segment-view-model')].map(s => s.innerText.replace(/\s+/g, ' ').trim().replace(/^[\d:]+ (\d+ (hour|minute|second)s?,? ?)+/, '')).join(' ');
 };
+// The same with the times, from one second to another: what a player says at the moment something happens to him.
+window.saidAt = async (from = 0, to = 1e9) => {
+  const all = () => [...document.querySelectorAll('ytd-transcript-segment-renderer, transcript-segment-view-model')];
+  if (!all().length) {
+    document.querySelector('tp-yt-paper-button#expand')?.click(); await new Promise(r => setTimeout(r, 1500));
+    [...document.querySelectorAll('button')].find(b => /show transcript/i.test(b.innerText || b.ariaLabel || ''))?.click(); await new Promise(r => setTimeout(r, 6000));
+  }
+  const sec = t => t.split(':').reduce((a, n) => a * 60 + +n, 0);
+  return all().map(e => e.innerText.replace(/\s+/g, ' ').trim().match(/^([\d:]+) (?:(?:\d+ (?:hour|minute|second)s?,? ?)+)?(.*)$/)).filter(m => m && sec(m[1]) >= from && sec(m[1]) <= to).map(m => sec(m[1]) + ' ' + m[2]).join('\n') || 'no transcript';
+};
+// How bright and how colourful the picture is at one second, cut into a grid: 0 black, 100 white. For comparing games with ours.
+window.values = async (at, cols = 16, rows = 9) => {
+  const v = document.querySelector('video'); if (document.querySelector('.ad-showing')) return 'an advert is playing, wait'; v.muted = true; v.pause(); v.currentTime = at;
+  await new Promise(r => { const k = setTimeout(r, 2500); v.addEventListener('seeked', () => { clearTimeout(k); setTimeout(r, 80); }, { once: true }); });
+  const c = document.createElement('canvas'); c.width = 320; c.height = 180; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, 320, 180);
+  const d = g.getImageData(0, 0, 320, 180).data, L = [], grid = Array.from({ length: rows }, () => Array(cols).fill(0)); let colour = 0;
+  for (let i = 0; i < d.length; i += 4) { const l = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 2.55, n = i / 4, x = n % 320, y = Math.floor(n / 320); L.push(l); const hi = Math.max(d[i], d[i + 1], d[i + 2]); colour += hi ? (hi - Math.min(d[i], d[i + 1], d[i + 2])) / hi : 0; grid[Math.floor(y * rows / 180)][Math.floor(x * cols / 320)] += l / (320 * 180 / rows / cols); }
+  const s = [...L].sort((a, b) => a - b), q = f => +s[Math.floor(f * (s.length - 1))].toFixed(0);
+  return { at, darkest10: q(.1), middle: q(.5), bright10: q(.9), top1: q(.99), nearlyBlack: Math.round(100 * L.filter(l => l < 8).length / L.length) + '%', colour: Math.round(100 * colour / L.length) + '%', grid: grid.map(r => r.map(x => String(Math.round(x)).padStart(3)).join('')).join('\n') };
+};
 'ready'

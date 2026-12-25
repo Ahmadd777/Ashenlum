@@ -1,0 +1,125 @@
+// Everything that lives and can hurt: lit like any sprite, white for a moment when it is struck, and with a thin bone
+// edge that no darkness takes away. The rule for the player's eye: what has a white edge matters.
+// The first pass is the engine's own Sprite-Lit-Default with two lines added.
+Shader "Ashenlum/Foe" {
+    Properties {
+        _MainTex ("Diffuse", 2D) = "white" {}
+        _MaskTex ("Mask", 2D) = "white" {}
+        _NormalMap ("Normal Map", 2D) = "bump" {}
+        _FlashAmount ("Flash Amount", Range(0, 1)) = 0
+        _EdgeLight ("Edge", Range(0, 1)) = 1
+        _EdgeWidth ("Edge in pixels at 1080 lines", Range(0, 6)) = 2.6
+        [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
+        [HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
+    }
+    SubShader {
+        Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" }
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+        Cull Off
+        ZWrite Off
+
+        Pass {
+            Tags { "LightMode" = "Universal2D" }
+            HLSLPROGRAM
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+            #pragma vertex LitVertex
+            #pragma fragment LitFragment
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ DEBUG_DISPLAY
+            #pragma multi_compile _ SKINNED_SPRITE
+
+            struct Attributes {
+                COMMON_2D_INPUTS
+                half4 color : COLOR;
+                UNITY_SKINNED_VERTEX_INPUTS
+            };
+            struct Varyings {
+                COMMON_2D_LIT_OUTPUTS
+                half4 color : COLOR;
+            };
+
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Lit2DCommon.hlsl"
+
+            CBUFFER_START(UnityPerMaterial)
+                half4 _Color;
+                half _FlashAmount, _EdgeLight, _EdgeWidth;
+            CBUFFER_END
+
+            Varyings LitVertex(Attributes input) {
+                UNITY_SKINNED_VERTEX_COMPUTE(input);
+                SetUpSpriteInstanceProperties();
+                input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
+                Varyings o = CommonLitVertex(input);
+                o.color = input.color * _Color * unity_SpriteColor;
+                return o;
+            }
+
+            // How much more solid it is here than a step away. A soft glow changes too slowly to get an edge.
+            half Edge(float2 uv, half here) {
+                float step = _EdgeWidth * _ScreenParams.y / 1080;
+                float2 x = ddx(uv) * step, y = ddy(uv) * step;
+                half least = here;
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + x).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - x).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + y).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - y).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + (x + y) * 0.7).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - (x + y) * 0.7).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + (x - y) * 0.7).a);
+                least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - (x - y) * 0.7).a);
+                return smoothstep(0.3, 0.65, here - least);
+            }
+
+            half4 LitFragment(Varyings input) : SV_Target {
+                half4 c = CommonLitFragment(input, input.color);
+                half edge = Edge(input.uv, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a);
+                c.rgb = lerp(c.rgb, half3(0.90, 0.86, 0.78), edge * _EdgeLight);
+                c.rgb = lerp(c.rgb, 1, _FlashAmount);
+                return c;
+            }
+            ENDHLSL
+        }
+
+        // The Scene view and previews without lights.
+        Pass {
+            Tags { "LightMode" = "UniversalForward" }
+            HLSLPROGRAM
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+            #pragma vertex UnlitVertex
+            #pragma fragment UnlitFragment
+            struct Attributes {
+                COMMON_2D_INPUTS
+                half4 color : COLOR;
+                UNITY_SKINNED_VERTEX_INPUTS
+            };
+            struct Varyings {
+                COMMON_2D_OUTPUTS
+                half4 color : COLOR;
+            };
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ DEBUG_DISPLAY SKINNED_SPRITE
+
+            CBUFFER_START(UnityPerMaterial)
+                half4 _Color;
+                half _FlashAmount, _EdgeLight, _EdgeWidth;
+            CBUFFER_END
+
+            Varyings UnlitVertex(Attributes input) {
+                UNITY_SKINNED_VERTEX_COMPUTE(input);
+                SetUpSpriteInstanceProperties();
+                input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
+                Varyings o = CommonUnlitVertex(input);
+                o.color = input.color * _Color * unity_SpriteColor;
+                return o;
+            }
+            half4 UnlitFragment(Varyings input) : SV_Target {
+                half4 c = CommonUnlitFragment(input, input.color);
+                c.rgb = lerp(c.rgb, 1, _FlashAmount);
+                return c;
+            }
+            ENDHLSL
+        }
+    }
+}
