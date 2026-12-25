@@ -128,10 +128,10 @@ public static class EmberBuilder {
         Roots("ember_bird", -9.5f, -24f, 10.5f);
 
         Spikes(104, 111, -9, 102.5f, 112.5f, -6f);
-        Enemy("Enemies/Kiwi/Kiwi", "ember_kiwi_1", 42f, 6.2f);
-        Enemy("Enemies/Kiwi/Kiwi", "ember_kiwi_2", 117f, -4.8f);
+        Enemy("Enemies/Scavenger/Scavenger", "ember_kiwi_1", 42f, 6.2f);
+        Enemy("Enemies/Scavenger/Scavenger", "ember_kiwi_2", 117f, -4.8f);
         Enemy("Enemies/Pegion/Pegion", "ember_pigeon_1", 121f, 8f);
-        Enemy("Enemies/Kiwi/Kiwi", "ember_kiwi_3", 34f, -22.8f);
+        Enemy("Enemies/Scavenger/Scavenger", "ember_kiwi_3", 34f, -22.8f);
         Enemy("Enemies/Harpy/Harpy", "ember_harpy_1", 74f, -21f);
 
         Money("ember_money_1", -36f, 12f); Money("ember_money_2", 65f, -24f); Money("ember_money_3", 121f, -1f);

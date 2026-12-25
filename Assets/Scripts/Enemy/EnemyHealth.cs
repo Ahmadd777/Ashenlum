@@ -7,6 +7,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
     private PersistentObject persistentObject;
 
     [SerializeField] private GameObject corpsePrefab;
+    [Tooltip("How it lies when dead. Empty: the last picture falls over instead.")]
+    [SerializeField] private Sprite deadPicture;
     [Space(5)]
 
     [Header("Health")]
@@ -221,7 +223,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
             GameObject corpse = Instantiate(corpsePrefab, transform.position, transform.rotation);
 
             corpse.GetComponent<Corpse>()?.Pop(lastHitDirection);
-            corpse.GetComponent<Corpse>()?.Leave(sprite, lastHitDirection);
+            corpse.GetComponent<Corpse>()?.Leave(sprite, lastHitDirection, deadPicture);
         }
 
         if (persistentObject != null) {

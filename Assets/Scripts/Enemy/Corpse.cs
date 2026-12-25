@@ -34,7 +34,7 @@ public class Corpse : MonoBehaviour {
     }
 
     // The body itself falls over and stays until the room is left. What simply vanishes was never alive.
-    public void Leave(SpriteRenderer was, Vector2 direction) {
+    public void Leave(SpriteRenderer was, Vector2 direction, Sprite dead = null) {
         if (was == null || was.sprite == null) return;
 
         float side = direction.x >= 0f ? 1f : -1f;
@@ -62,6 +62,17 @@ public class Corpse : MonoBehaviour {
         look.sortingOrder = was.sortingOrder - 1;
         // Something small rolls onto its back, legs up. Something big falls on its side.
         fallTo = -side * (size.y < 3.5f ? 168f : 84f);
+
+        // Drawn lying dead: it only drops, and nothing has to turn.
+        if (dead == null) return;
+        Bounds lies = dead.bounds;
+        body.transform.position = was.transform.position;
+        body.linearVelocity = new Vector2(side * 3f, 1f);
+        look.transform.localPosition = Vector3.zero;
+        look.sprite = dead;
+        box.size = new Vector2(lies.size.x * 0.5f, lies.size.y * 0.8f);
+        box.offset = new Vector2(was.flipX ? -lies.center.x : lies.center.x, lies.min.y + 0.06f + box.size.y * 0.5f);
+        fallTo = 0f;
     }
 
     private Rigidbody2D body;

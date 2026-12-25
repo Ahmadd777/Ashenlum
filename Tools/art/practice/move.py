@@ -87,20 +87,34 @@ UP = np.array([.10, .16, .20, .22, .20, .12, -.02, -.10, -.14, -.14])        # t
 def mix(a, b, t): return {k: np.array(a.get(k, np.zeros_like(np.array(b[k], 'f8'))), 'f8') * (1 - t) + np.array(b[k], 'f8') * t for k in b}
 REST = dict(hub=(0, 0), tilt=0., neck=np.zeros(10), head=0., jaw=0., wing=0., near=(0, 0), far=(0, 0))
 WARN = dict(hub=(46, 16), tilt=.10, neck=UP * 2.1, head=-.62, jaw=.52, wing=-.30, near=(0, 0), far=(0, 0))
-BITE = dict(hub=(-104, 26), tilt=-.10, neck=np.array([.10, .16, .20, .20, .14, .02, -.14, -.22, -.20, -.12]) * 1.25, head=.0, jaw=.10, wing=.16, near=(-70, 0), far=(0, 0))
+BITE = dict(hub=(-104, 26), tilt=-.10, neck=np.array([.10, .16, .20, .20, .14, .02, -.14, -.22, -.20, -.12]) * 1.25, head=.0, jaw=.10, wing=.16, near=(-80, 0), far=(-84, 0))
 HURT = dict(hub=(34, -4), tilt=.14, neck=UP * .9, head=.35, jaw=.34, wing=.22, near=(0, 0), far=(0, 0))
+def lie(wave=0.):                                       # dead: chest on the ground, the neck thrown out flat, both legs folded back
+    want = [np.pi - np.arctan2(*(NECK[i + 1] - NECK[i])[::-1]) for i in range(10)]; want = [(a + np.pi) % (2 * np.pi) - np.pi for a in want]
+    want = np.array(want) + np.array([-.50, -.34, -.16, 0, .05, -.05, 0, .06, .04, 0]); t = -.80
+    return dict(hub=(0, 306), tilt=t, neck=np.diff(np.r_[t, want]), head=-want[-1] - .06, jaw=.16, wing=.10, near=(395, -14), far=(170, -4), toes=(-.5, -.3))
 CLIPS = dict(idle=[dict(REST, hub=(0, 5 * np.sin(k * np.pi / 2)), wing=.03 * np.sin(k * np.pi / 2 - .8), neck=UP * .06 * np.sin(k * np.pi / 2 - .5)) for k in range(4)],
              walk=[walk(k / 8) for k in range(8)],
              warn=[mix(REST, WARN, t) for t in (.35, .75, 1., 1.04)],
-             bite=[mix(WARN, BITE, .72), dict(BITE, jaw=.0), mix(REST, BITE, .55)], hurt=[HURT])
+             bite=[mix(WARN, BITE, .72), dict(BITE, jaw=.0), mix(REST, BITE, .55)], hurt=[HURT], dead=[lie()])
+
+# For the game: looking to the right, cut close, and for each picture where the point 1.2 units over the floor between the feet lies in it.
+PPU, UP_ = 93., 1.2
+def export(P, to, k=.4):
+    os.makedirs(to, exist_ok=True); rows = []
+    for n, c in CLIPS.items():
+        for i, p in enumerate(c):
+            a = np.clip(pose(P, **p), 0, 1); im = Image.fromarray((np.dstack([a[..., :3] / np.maximum(a[..., 3:], 1e-4), a[..., 3]]).clip(0, 1) * 255).astype('u1'), 'RGBA').convert('RGBa')
+            im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS).convert('RGBA'); im.save(os.path.join(TMP, f'{n}_{i}.png')); x = im.width - (980 + PX) * k; y = (GY + PY) * k - UP_ * PPU
+            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT); al = np.asarray(im)[..., 3] > 6; lab, m = nd.label(al); big = np.bincount(lab.ravel())[1:]; al = np.isin(lab, 1 + np.nonzero(big > 40)[0])
+            ys, xs = np.nonzero(al); b = (xs.min() - 2, ys.min() - 2, xs.max() + 3, ys.max() + 3); c_ = im.crop(b); c_.save(os.path.join(to, f'{n}_{i}.png'))
+            rows.append(f'{n}_{i} {(x - b[0]) / c_.width:.5f} {1 - (y - b[1]) / c_.height:.5f}')
+    open(os.path.join(HERE, '../Scavenger.txt'), 'w').write('\n'.join(rows)); print(len(rows), 'pictures')
 
 if __name__ == '__main__':
-    P = layers(); names = sys.argv[1:] or list(CLIPS); k = .4
-    for n in names:
-        for i, p in enumerate(CLIPS[n]):
-            a = np.clip(pose(P, **p), 0, 1); im = Image.fromarray((np.dstack([a[..., :3] / np.maximum(a[..., 3:], 1e-4), a[..., 3]]).clip(0, 1) * 255).astype('u1'), 'RGBA')
-            im.convert('RGBa').resize((int(im.width * k), int(im.height * k)), Image.LANCZOS).convert('RGBA').save(os.path.join(TMP, f'{n}_{i}.png'))
-    fs = [f'{n}_{i}.png' for n in names for i in range(len(CLIPS[n]))]; ims = [Image.open(os.path.join(TMP, f)) for f in fs]; w, h = ims[0].size; c = 5
+    P = layers()
+    if len(sys.argv) > 1: export(P, sys.argv[1])
+    names = list(CLIPS); k = .4; fs = [f'{n}_{i}.png' for n in names for i in range(len(CLIPS[n]))]; ims = [Image.open(os.path.join(TMP, f)) for f in fs]; w, h = ims[0].size; c = 5
     sh = Image.new('RGB', (w * c, h * -(-len(ims) // c)), (74, 74, 78)); [sh.paste(im, (j % c * w, j // c * h), im) for j, im in enumerate(ims)]
     for j in range(-(-len(ims) // c)): ImageDraw.Draw(sh).line([(0, j * h + (GY + PY) * k), (w * c, j * h + (GY + PY) * k)], fill=(20, 20, 24), width=2)
     sh.save(os.path.join(TMP, 'sheet.png')); print(sh.size, len(ims))

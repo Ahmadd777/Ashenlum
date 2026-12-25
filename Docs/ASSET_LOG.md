@@ -26,3 +26,5 @@ for the Steam AI disclosure.
 - 2026-12-25 `Assets/Sprites/World/Ink/Hatch.png`: the strokes of the ink, made as code by Claude (`Tools/art/dark/hatch.py`). AI-made: disclose on Steam.
 - 2026-12-25 `Assets/Sprites/Background/Temp-MenuBG.png` and `Docs/concept/last_spark/*.webp`: menu and story pictures, drawn as code by Claude (`Tools/art/dark/`). They replace the older menu picture. AI-made: disclose on Steam.
 - 2026-12-25 `Assets/Sound/Effects/*.wav`, `Assets/Resources/Music/*.mp3`: all written again, low and heavy, by Claude (`Tools/audio/kit.py`, `effects.py`, `music.py`), no samples. AI-made: disclose on Steam.
+
+- `Assets/Sprites/Enemies/Scavenger/*` (2026-12-25): the carrion bird. Drawn by code written by Claude (`Tools/art/practice/scavenger.py`, `move.py`), from measurements of real birds. No outside picture is in it.

@@ -62,9 +62,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _EdgeLight: 1
-    - _EdgeWidth: 2.6
+    - _EdgeLight: 0.45
+    - _EdgeWidth: 2
     - _FlashAmount: 0
+    - _Lean: 0
+    - _Own: 0.3
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}

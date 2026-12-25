@@ -21,6 +21,9 @@ public class BasicEnemyAI : MonoBehaviour {
     [SerializeField] private Transform pointB;
     [SerializeField] private float patrolSpeed = 1.5f;
     [SerializeField] private float arriveDistance = 0.1f;
+    [Tooltip("How far its head goes ahead of the body. It turns before the head is in the wall. 0: never looks.")]
+    [SerializeField] private float headAhead = 0f;
+    private float turnedAt = -10f;
 
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
@@ -180,6 +183,14 @@ public class BasicEnemyAI : MonoBehaviour {
         }
 
         float dir = Mathf.Sign(deltaX);
+
+        // Not twice in a second, or it would shiver in a place that is too narrow for it.
+        if (headAhead > 0f && Time.time > turnedAt + 1f
+            && Physics2D.Raycast(transform.position, Vector2.right * dir, headAhead, sightBlockLayer)) {
+            turnedAt = Time.time;
+            patrolTarget = patrolTarget == pointA ? pointB : pointA;
+            return;
+        }
 
         rb.linearVelocity =
             new Vector2(dir * patrolSpeed, rb.linearVelocity.y);
