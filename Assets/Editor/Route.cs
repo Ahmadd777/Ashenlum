@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 // Plays a way through the game from a few lines of text and films it. In play mode (Playtest.Begin first): Route.Play("Temp/route.txt").
 //   slot 2 | scene Town | scene Right Right_2 (by that entrance) | put 16 60 | wait 1.5 | film Temp/a.mp4 | stills Temp/a | watch Temp/a.txt | cut (ends film, stills and watch)
-//   run 34 | leap 66 | hop 0.4 | hold 1 0.5 | strike 3 | land | cross Town
+//   duel 90 (fights the Weigher that long, or until one of them is down) | run 34 | leap 66 | hop 0.4 | hold 1 0.5 | strike 3 | land | cross Town
 // What happened stands in <route>.log, a line for every step, and DONE at the end.
 public static class Route {
     private const int Wide = 1280, High = 720, Rate = 30, StillEvery = 8;
@@ -73,6 +73,7 @@ public static class Route {
                 case "hold": way = Number(w[1]); yield return new WaitForSeconds(Number(w[2])); way = 0f; break;
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
                 case "land": yield return Land(); break;
+                case "duel": yield return Duel(Number(w[1])); break;
                 case "cross": while (SceneManager.GetActiveScene().name != w[1]) yield return null; hero = null; yield return null; break;
                 default: continue;
             }
@@ -95,6 +96,46 @@ public static class Route {
         }
         way = 0f;
         if (stuck >= 0.6f) Note("STUCK");
+    }
+
+    // Reads what she does as a person would, 0.22 s late: off the pan the shadow lies on, at her while she is stuck, over the scoop.
+    private static IEnumerator Duel(float most) {
+        const float Late = 0.22f;
+        Weigher she = Object.FindFirstObjectByType<Weigher>();
+        Scales scales = Object.FindFirstObjectByType<Scales>();
+        if (she == null || scales == null) { Note("nobody to fight"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        SpriteRenderer shadow = she.transform.Find("Shadow").GetComponent<SpriteRenderer>();
+        string saw = "", now = "";
+        float since = 0f, began = Time.time, blow = 0f, said = 0f;
+        int hp = health.CurrentHP;
+        while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            string does = shadow.enabled ? "shadow" : clips.Now;
+            if (does != saw) { saw = does; since = 0f; }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            float me = hero.position.x, her = she.transform.position.x, apart = her - me;
+            int mine = scales.SideOf(me);
+            bool stands = movement.LastOnGroundTime > 0f;
+            float to = me;
+            if (now == "shadow") { int away = 1 - scales.SideOf(shadow.transform.position.x); to = scales.Centre(away) + (away == 0 ? 3.5f : -3.5f); }
+            else if (now == "stuck" || now == "free" || now == "lift" || now == "stagger") to = her - Mathf.Sign(apart) * 1.9f;
+            else if (now == "take" || now == "throw") to = scales.Centre(mine) + (me > scales.Centre(mine) ? -4f : 4f);
+            else to = her - Mathf.Sign(apart) * 6f;
+            way = Mathf.Abs(to - me) < 0.35f ? 0f : Mathf.Sign(to - me);
+            bool gap = scales.SideOf(to) != mine && Mathf.Abs(me - scales.Centre(mine)) > 4.6f;
+            jump = (stands && (gap || (now == "scoop" || saw == "scoop") && Mathf.Abs(apart) < 9f)) || !stands && hero.linearVelocity.y > 0f && jump;
+            blow -= Time.deltaTime;
+            strike = blow <= 0f && Mathf.Abs(apart) < 3.4f && Mathf.Abs(she.transform.position.y + 2f - hero.position.y) < 3.2f;
+            // He looks at her before he strikes.
+            if (strike) { blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = Mathf.Sign(apart) * 0.2f; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s"); hp = health.CurrentHP; }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {clips.Now} pans {scales.Top(0):0.0} {scales.Top(1):0.0} irons {scales.IronsOn(mine)}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}");
     }
 
     private static IEnumerator Land() {

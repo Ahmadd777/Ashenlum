@@ -6,7 +6,7 @@ from PIL import Image
 import worlds as w
 from worlds import Pic, noise, edge, basket, curve, hx
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); OUT = os.path.join(ROOT, 'Assets', 'Sprites', 'Pixel', 'Places', 'Town'); os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.join(ROOT, 'Temp', 'places'), exist_ok=True)
-D = 16; BOX = (0, 0, 128, 72); book = dict(box=BOX, start=[16.5, 60], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[], doors=[], things=[]); art = {}
+D = 16; BOX = (0, 0, 192, 72); book = dict(box=BOX, start=[16.5, 60], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[], doors=[], things=[]); art = {}
 FARC, MIDC, C = ('b5623c', 'bd6c3f', 'c87a45', 'a3543a'), ('7a3a35', '8d4738', 'a65a3d', '5d2a30'), ('5a3325', '8a5530', 'c08748', '2a1518'); INK = '2a1518'
 def save(name, p, clear=True): a = np.dstack([p.a, np.where(p.m, 255, 0).astype('u1') if clear else np.full(p.m.shape, 255, 'u1')]); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im; return im
 def piece(name, W, H, fn): w.size(W, H); p = Pic(); fn(p); return save(name, p)
@@ -19,11 +19,11 @@ w.size(640, 480); p = Pic('e39a45'); sky(p); save('back_0', p, False); book['bac
 def far(p, cols, n, seed, lo, hi, lit):
     r = np.random.default_rng(seed)
     for i in range(n): x = int((i + .5) * w.W / n + r.integers(-10, 11)); y = int(r.integers(90, w.H - 60)); s = r.integers(lo, hi); basket(p, x, y, s, s * 1.22, cols, 0, (0, 2, max(2.5, s * .24)), lit=r.random() < lit)
-piece('back_1', 1024, 520, lambda p: far(p, FARC, 26, 12, 8, 14, 0)); book['back'].append(dict(name='back_1', set='', follow=.82, w=1024, h=520))
+piece('back_1', 1216, 520, lambda p: far(p, FARC, 31, 12, 8, 14, 0)); book['back'].append(dict(name='back_1', set='', follow=.82, w=1216, h=520))
 def mid(p):
-    far(p, MIDC, 12, 5, 15, 23, .12)
-    for a, b, y0, y1, sg in ((40, 300, 210, 236, 34), (330, 640, 380, 350, 40), (690, 960, 250, 280, 36)): q = [(a + (b - a) * t, y0 + (y1 - y0) * t + sg * 4 * t * (1 - t)) for t in np.linspace(0, 1, 30)]; p.line(q, '7a3a35', 2); p.line([(u, v - 9) for u, v in q], '7a3a35')
-piece('back_2', 1120, 620, mid); book['back'].append(dict(name='back_2', set='', follow=.62, w=1120, h=620))
+    far(p, MIDC, 17, 5, 15, 23, .12)
+    for a, b, y0, y1, sg in ((40, 300, 210, 236, 34), (330, 640, 380, 350, 40), (690, 960, 250, 280, 36), (1010, 1290, 320, 290, 38), (1330, 1560, 230, 262, 34)): q = [(a + (b - a) * t, y0 + (y1 - y0) * t + sg * 4 * t * (1 - t)) for t in np.linspace(0, 1, 30)]; p.line(q, '7a3a35', 2); p.line([(u, v - 9) for u, v in q], '7a3a35')
+piece('back_2', 1600, 620, mid); book['back'].append(dict(name='back_2', set='', follow=.62, w=1600, h=620))
 book['drift'] = [dict(colour='f6e0b0', count=26, x=-.5, y=.12, size=1), dict(colour='8a3f3a', count=12, x=-.8, y=-.25, size=2)]
 
 # ---- the branch: a street that everything hangs from. A hole he falls through, and a hall at the far end
@@ -56,9 +56,25 @@ def hatch(p):                                            # the way up into the g
 w.size(2048, 256); p = Pic(); branch(p); hatch(p)
 for i in range(2): q = Pic(); q.a, q.m = p.a[:, i * 1024:(i + 1) * 1024], p.m[:, i * 1024:(i + 1) * 1024]; save(f'branch_{i}', q); hang(f'branch_{i}', i * 64, 72, -8, (0, 0))
 q = Pic(); q.a, q.m = p.a[:, 63::-1], p.m[:, 63::-1]; save('branch_end', q); hang('branch_end', -4, 72, -8, (0, 0))        # the camera sees a little past the end
+# where the branch thins out. Here she weighed the bread: a carved door, forty steps of open air with the scales in it, and the last hall
+def branch2(p):
+    x = 128 + w.xx / D; n = noise(37, 2, 15)[:1]; n2 = noise(29, 2, 19)[:1]; low = 226 + 10 * n + 5 * np.sin(w.xx / 60.); thin = 34 + 12 * n + 6 * np.sin(w.xx / 47.)
+    t = np.clip((x - 131.2 - .5 * noise(9, 2, 3)) / 1.0, 0, 1) - np.clip((x - 171.6 - .5 * noise(9, 2, 4)) / 1.0, 0, 1); und = low + (thin - low) * t; m = w.yy < und
+    hall = ((x < 133) | (x > 171)) & (w.yy > 40 + 7 * n2) & (w.yy < 176 + 3 * noise(17, 2, 3)[:1]); k = noise(26, 2, 6); g = (w.yy + 10 * np.sin(w.xx / 41.) + 6 * k) % 12
+    p.put(m, '1d1017'); p.put(m & (g < 2.4), '35202a'); p.put(m & (g < 1.1) & (w.yy > und - 40), '6b3b35'); p.put(edge(m, -3), '5d2a30'); p.put(edge(m, -2) | edge(m, 0, 2) | edge(m, 0, -2), 'b5623c')
+    q = m & hall; p.put(q, '2e161c'); p.put(q & ((w.xx + (w.yy // 9) * 5) % 13 < 1.2), '3f2026'); p.put(q & (w.yy > 160), '3a1c21'); e = m & ~hall & (w.xx > 2); p.put(e & (np.roll(hall, 1, 0) | np.roll(hall, 2, 0)) & (w.yy > 100), 'c87a45'); p.put(e & (np.roll(hall, -1, 0) | np.roll(hall, -2, 0)) & (w.yy < 100), '8d4738')
+    for c in (178.4, 186.):                              # the same windows as in the first hall
+        o = (c - 128) * D; f = lambda grow: ((np.abs(w.xx - o) < 24.8 + grow) & (w.yy > 95) & (w.yy < 146 + grow)) | (np.hypot(w.xx - o, w.yy - 95) < 24.8 + grow)
+        p.put(q & f(5), '5d2f30'); p.put(q & f(5) & (w.xx > o + 6), '7f4236'); p.put(q & f(2), '1d0d12'); p.m[q & f(0)] = False; [p.line([(o + v * 9, 78), (o + v * 9, 146)], '1d0d12', 2) for v in (-1, 1)]; p.line([(o - 24, 108), (o + 24, 108)], '1d0d12', 2)
+w.size(1024, 256); p = Pic(); branch2(p); save('branch_2', p); hang('branch_2', 128, 72, -8, (0, 0))
+q = Pic(); q.a, q.m = p.a[:, :959:-1], p.m[:, :959:-1]; save('branch_far', q) if q.a.shape[1] == w.W else (w.size(64, 256), save('branch_far', q)); hang('branch_far', 192, 72, -8, (0, 0))
+def post_(p):                                            # the door frame, worn by hands. It also covers where the two pieces of the branch meet
+    m = (w.xx >= 8) & (w.xx < 24); p.put(m, '4a2529'); p.put(m & (w.xx < 12), '7f4236'); p.put(m & (w.xx > 20), '2b141c'); [p.put(m & (np.abs((w.yy + v * (w.xx - 16) * .8) % 22 - 11) < 1), '8d4738') for v in (-1, 1)]
+    for y0, y1 in ((0, 12), (128, 142)): c = (w.yy >= y0) & (w.yy < y1) & (w.xx > 2) & (w.xx < 30); p.put(c, '5a3029'); p.put(c & (w.yy < y0 + 2), 'c87a45'); p.put(c & (w.yy >= y1 - 2), '2b141c')
+piece('door_post', 32, 142, post_); hang('door_post', 128, 61, -7, (16, 142))
 UND = 72 - 7.2
-stand('branch left', [(0, 72), (0, UND), (13.5, UND + .6), (13.5, 72)], False, True); stand('branch', [(19.6, 72), (19.6, UND + .6), (97, UND - .6), (103, 58), (103, 61.2), (105.5, 61.2), (105.5, 72)], False, True); stand('hall floor', [(103, 61), (HATCH[0], 61), (HATCH[0], 57.8), (103, 57.8)], False, True); stand('hall floor 2', [(HATCH[1], 61), (128, 61), (128, 57.8), (HATCH[1], 57.8)], False, True); stand('hatch', [(HATCH[0], 61), (HATCH[1], 61)]); stand('hall roof', [(105, 69.2), (128, 69.4), (128, 72), (105, 72)], False, True)
-stand('left end', [(-.5, 0), (-.5, 72)], False); stand('throat left', [(8, 114), (12.5, 114), (12.5, 82), (13.5, 72), (8, 72)], False, True); stand('throat right', [(20.5, 114), (25, 114), (25, 72), (19.6, 72), (20.5, 82)], False, True); stand('right end', [(128.5, 0), (128.5, 61)], False)
+stand('branch left', [(0, 72), (0, UND), (13.5, UND + .6), (13.5, 72)], False, True); stand('branch', [(19.6, 72), (19.6, UND + .6), (97, UND - .6), (103, 58), (103, 61.2), (105.5, 61.2), (105.5, 72)], False, True); stand('hall floor', [(103, 61), (HATCH[0], 61), (HATCH[0], 57.8), (103, 57.8)], False, True); stand('hall floor 2', [(HATCH[1], 61), (132, 61), (132, 57.8), (HATCH[1], 57.8)], False, True); stand('hatch', [(HATCH[0], 61), (HATCH[1], 61)]); stand('hall roof', [(105, 69.2), (131, 69.4), (133, 70), (171, 70), (173, 69.4), (192, 69.4), (192, 72), (105, 72)], False, True)
+stand('left end', [(-.5, 0), (-.5, 72)], False); stand('throat left', [(8, 114), (12.5, 114), (12.5, 82), (13.5, 72), (8, 72)], False, True); stand('throat right', [(20.5, 114), (25, 114), (25, 72), (19.6, 72), (20.5, 82)], False, True); stand('right end', [(192.5, 0), (192.5, 72)], False); stand('last floor', [(172, 61), (192, 61), (192, 57.8), (172, 57.8)], False, True)
 
 # ---- houses: a deck to walk on, a basket behind it, a roof he can run over
 def deck(p, x0, x1, y, seed=1):                          # planks lashed side by side; y: the row he walks on
@@ -144,16 +160,32 @@ for x, y, o in ((46, 41, -6), (98, 48, -6), (18.5, 22, -6)): hang('washing', x, 
 for x, y in ((54, 52), (55.8, 55), (76, 54), (98.5, 30), (28.5, 24)): hang('bell', x, y, -5, (12, 0)); ROPES.append((x, y))
 [ROPES.append((x, y)) for x, y in ((80.5, 45.), (76.6, 19.2), (82.4, 41.2))]
 for x, y in ((30, 60), (72, 57), (110, 34)): hang('near_dark', x, y, 50, (56, 0), -.16)
+# ==== THE SCALES ====   two pans of wicker, a net under them, a basket at either end to climb back
+def pan(p):
+    x = (w.xx - 110) / 104.; m = (np.abs(x) < 1) & (w.yy >= 4) & (w.yy < 9 + 26 * np.sqrt(np.clip(1 - x * x, 0, 1)) * .62); p.put(m, '8a5530'); u = (w.xx // 7 + w.yy // 4) % 2 == 0; p.put(m & u, '5a3325'); p.put(m & (w.yy > 14) & (np.abs(x) > .55) & u, '3a1f1a'); p.put(edge(m, -2), '2a1518')
+    rim = (np.abs(x) < 1.03) & (w.yy >= 0) & (w.yy < 5); p.put(rim, 'c08748'); p.put(rim & (w.yy == 0), 'f0c070'); p.put(rim & ((w.xx + w.yy) % 9 < 2) & (w.yy > 0), '7a4a2b')
+    for c in (30, 70, 110, 150, 190): b = (np.abs(w.xx - c) < 2.5) & (w.yy < 12) & m; p.put(b, 'e8dcc0' if c == 110 else '9a5a34')
+piece('pan', 220, 28, pan)
+def pan_ropes(p): [p.line([(110 + a, 97), (110 + a * .06, 0)], c, k) for a, c, k in ((-100, INK, 3), (100, INK, 3), (-100, '8a5530', 1), (100, '8a5530', 1), (-34, '4a281f', 1), (34, '4a281f', 1))]; q = np.hypot(w.xx - 110, w.yy - 4) < 5; p.put(q, 'c08748'); p.put(q & (w.yy > 5), '7a4a2b')
+piece('pan_ropes', 220, 98, pan_ropes)
+def iron_(p): p.line([(9, 1), (15, 1), (15, 7), (9, 7), (9, 1)], '6b6878', 2); b = p.poly([(8, 7), (16, 7), (22, 22), (2, 22)], '14121a'); p.put(edge(b, 1), '8a8fa2'); p.put(b & (w.xx < 9) & (w.yy > 9) & (w.yy < 19), '6b6878'); p.put(b & (np.abs(w.xx - 13) < 1) & (w.yy > 11) & (w.yy < 18), 'c08a62')
+piece('iron', 25, 23, iron_)
+def gate(p):
+    m = (w.xx > 1) & (w.xx < 18); [p.put(m & ((w.xx * v + w.yy) % 12 < 1.5), c) for v, c in ((1, 'c08748'), (-1, '8a5530'))]; [p.put(np.abs(w.xx - c) < 1.5, INK) for c in (1.5, 18)]; [p.put(np.hypot(w.xx - 9.5, w.yy - y) < 4, c) for y in (3, 300) for c in ('c08748',)]
+piece('gate', 20, 304, gate)
+piece('her_shadow', 72, 8, lambda p: (p.put(np.hypot((w.xx - 35.5) / 36, (w.yy - 3.5) / 4) < 1, '2a1518'), p.put(np.hypot((w.xx - 35.5) / 24, (w.yy - 3.5) / 2.6) < 1, '14090e')))
+safety((133., 50.5), (171., 50.5), 2.6); book['bridges'][-1]['throws'] = True; [post(x, 50.5) for x in (133., 171.)]; step(134.6, 55.8); step(169.4, 55.8)
+book['scales'] = dict(left=144., right=160., level=57., top=69.6, boss=[163., 57.], trigger=[141., 57.], gates=[133.2, 170.8], gate_top=69.6)
 # every one of them hangs on the branch, not on the air
-und = lambda x: 60.8 if HATCH[0] < x < HATCH[1] else float(np.interp(x, (96, 104), (64.2, 58.2)))
+und = lambda x: 69.9 if 133 < x < 171 else 60.8 if HATCH[0] < x < HATCH[1] else float(np.interp(x, (96, 104), (64.2, 58.2)))
 for i, (x, y) in enumerate(ROPES):
     L = int((und(x) - y) * D)
     if L > 4: n = f'hang_{L}'; n in art or piece(n, 3, L, lambda p: (p.put(w.xx >= 0, INK), p.put((w.xx == 0) & (w.yy % 6 < 4), '8a5530'))); hang(n, x, y, -9, (1, L))
-book['rooms'] = [dict(name='The Hanging Town', at=[0, 0, 128, 72])]
-book['doors'] = [dict(name='Way to the glass house', id='Town_1', to='Right', target='Right_1', at=[124., 63.1], offset=[3., 0], size=[2., 6.])]
-book['edge'] = [-4, 0, 128, 72]; book['throats'] = [dict(picture='Emberfall_Town', at=[16.5, 98.], above=36., way=[0, 1], id='Town_0', to='', target='', enter=[16.5, 60.], reach=30.)]
-book['deep'] = [-20, -9, 150, 3.5]
-book['things'] = [dict(kind='prize', id='town_dash', what='coreAbility|Assets/Data/Abilities/Dash - Core.asset', x=108.4, y=61.), dict(kind='prize', id='town_secret', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=100.2, y=57.), dict(kind='rest', id='town_checkpoint', what='The Hanging Town', x=62.6, y=36.), dict(kind='foe', id='town_kiwi_1', what='Enemies/Kiwi/Kiwi', x=70., y=15.7), dict(kind='foe', id='town_scav_1', what='Enemies/Scavenger/Scavenger', x=62., y=15.7), dict(kind='foe', id='town_kiwi_2', what='Enemies/Kiwi/Kiwi', x=89., y=35.2), dict(kind='foe', id='town_scav_2', what='Enemies/Scavenger/Scavenger', x=112., y=37.7), dict(kind='foe', id='town_weaver_1', what='Enemies/Town/Weaver', x=48.2, y=23.), dict(kind='foe', id='town_weaver_2', what='Enemies/Town/Weaver', x=52.5, y=44.), dict(kind='foe', id='town_weaver_3', what='Enemies/Town/Weaver', x=101., y=44.), dict(kind='money', id='town_money_1', what='', x=35., y=33.), dict(kind='money', id='town_money_2', what='', x=26.5, y=38.)]
+book['rooms'] = [dict(name='The Hanging Town', at=[0, 0, 192, 72])]
+book['doors'] = [dict(name='Way to the glass house', id='Town_1', to='Right', target='Right_1', at=[188., 63.1], offset=[3., 0], size=[2., 6.])]
+book['edge'] = [-4, 0, 192, 72]; book['throats'] = [dict(picture='Emberfall_Town', at=[16.5, 98.], above=36., way=[0, 1], id='Town_0', to='', target='', enter=[16.5, 60.], reach=30.)]
+book['deep'] = [-20, -9, 214, 3.5]
+book['things'] = [dict(kind='rest', id='town_hall', what='The Weighing Hall', x=107.2, y=61.), dict(kind='prize', id='town_secret', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=100.2, y=57.), dict(kind='rest', id='town_checkpoint', what='The Hanging Town', x=62.6, y=36.), dict(kind='foe', id='town_kiwi_1', what='Enemies/Kiwi/Kiwi', x=70., y=15.7), dict(kind='foe', id='town_scav_1', what='Enemies/Scavenger/Scavenger', x=62., y=15.7), dict(kind='foe', id='town_kiwi_2', what='Enemies/Kiwi/Kiwi', x=89., y=35.2), dict(kind='foe', id='town_scav_2', what='Enemies/Scavenger/Scavenger', x=112., y=37.7), dict(kind='foe', id='town_weaver_1', what='Enemies/Town/Weaver', x=48.2, y=23.), dict(kind='foe', id='town_weaver_2', what='Enemies/Town/Weaver', x=52.5, y=44.), dict(kind='foe', id='town_weaver_3', what='Enemies/Town/Weaver', x=101., y=44.), dict(kind='money', id='town_money_1', what='', x=35., y=33.), dict(kind='money', id='town_money_2', what='', x=26.5, y=38.)]
 json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Town.json'), 'w'), indent=0)
 
 # ---- a look at all of it, with the lines he can stand on

@@ -53,9 +53,10 @@ public abstract class RegionBoss : MonoBehaviour {
     public string Doing { get; private set; } = "";
     public MireMotherHealth Health => health;
 
-    protected float Floor => leftEdge.position.y;
-    protected float Left => leftEdge.position.x;
-    protected float Right => rightEdge.position.x;
+    // Two fixed ends, unless the ground of this boss moves.
+    protected virtual float Floor => leftEdge.position.y;
+    protected virtual float Left => leftEdge.position.x;
+    protected virtual float Right => rightEdge.position.x;
     protected float Middle => (Left + Right) * 0.5f;
     protected virtual float Margin => 2.5f;
     protected float Inside(float x) => Mathf.Clamp(x, Left + Margin, Right - Margin);
@@ -192,12 +193,7 @@ public abstract class RegionBoss : MonoBehaviour {
         if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.35f);
         SoundManager.Play(SoundId.BossDown);
         Shake(1.4f, 2.8f);
-        clips.Play("dead", 1.6f);
-        for (float t = 0f; t < 2.2f; t += Time.deltaTime) {
-            transform.position = new Vector3(transform.position.x, Mathf.MoveTowards(transform.position.y, Floor, 16f * Time.deltaTime), 0f);
-            glow.intensity = light0 * Mathf.Lerp(4f, 0f, t / 2f);
-            yield return null;
-        }
+        yield return Ending();
         if (lumens != null) lumens.Drop();
         for (float t = 0f; t < 1.2f; t += Time.deltaTime) {
             sprite.color = new Color(1f, 1f, 1f, 1f - t / 1.2f);
@@ -205,6 +201,16 @@ public abstract class RegionBoss : MonoBehaviour {
         }
         OnDied?.Invoke();
         Destroy(gameObject);
+    }
+
+    // The last picture of it, before the light it leaves.
+    protected virtual IEnumerator Ending() {
+        clips.Play("dead", 1.6f);
+        for (float t = 0f; t < 2.2f; t += Time.deltaTime) {
+            transform.position = new Vector3(transform.position.x, Mathf.MoveTowards(transform.position.y, Floor, 16f * Time.deltaTime), 0f);
+            glow.intensity = light0 * Mathf.Lerp(4f, 0f, t / 2f);
+            yield return null;
+        }
     }
 
     // SMALL THINGS

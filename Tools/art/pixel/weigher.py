@@ -158,10 +158,10 @@ MOVES = dict(
     # Weights. She looks down, takes them from the belt, and flings the wing open.
     take=[dict(up=-3, lean=2, head=(-4, 12), tip=1.25, eye='warn'), dict(up=-5, lean=-5, head=(-6, 6), tip=1.0, irons=1, arm='up', beat=.55, eye='glint')],
     throw=[dict(up=2, lean=9, head=(4, 2), tip=.25, gape=.3, irons=1, arm='out', beat=1., sway=4), dict(up=0, lean=6, head=(2, 2), tip=.4, irons=1, arm='out', beat=.6, sway=2)],
-    hurt=[dict(up=-2, lean=-8, head=(-6, -4), tip=-.35, gape=.5, eye='shut', sway=-5), dict(up=-5, lean=-4, head=(-3, 4), tip=.6, eye='shut', sway=4)],
+    stagger=[dict(up=-2, lean=-8, head=(-6, -4), tip=-.35, gape=.5, eye='shut', sway=-5), dict(up=-5, lean=-4, head=(-3, 4), tip=.6, eye='shut', sway=4)],
     cry=[dict(up=3, lean=-6, head=(-4, -5), tip=-.6, gape=.2, arm='up', beat=.6, eye='warn'), dict(up=4, lean=-7, head=(-5, -7), tip=-.75, gape=.6, arm='up', beat=1.1, eye='glint')],
     # The end: one weight after the other, until nothing holds her down.
-    undo=[dict(up=-6, lean=3, head=(-2, 12), tip=1.2, eye='shut', irons=n) for n in (4, 3, 2, 1)] + [dict(up=-2, lean=0, head=(0, 3), tip=.5, irons=0)],
+    dead=[dict(up=-6, lean=3, head=(-2, 12), tip=1.2, eye='shut', irons=n) for n in (4, 3, 2, 1)] + [dict(up=-2, lean=0, head=(0, 3), tip=.5, irons=0)],
     light=[dict(up=5, tuck=6, arm='up', beat=.7, tip=.0, irons=0, feet=(-10, 2), back=2), dict(up=8, tuck=9, arm='out', beat=.5, tip=-.1, irons=0, feet=(-12, 0), back=1)],
 )
 

@@ -61,3 +61,6 @@ MonoBehaviour:
   - id: town_checkpoint
     displayName: The Hanging Town
     scene: Town
+  - id: town_hall
+    displayName: The Weighing Hall
+    scene: Town

@@ -41,5 +41,60 @@ public static class TownAssets {
         PrefabUtility.SaveAsPrefabAsset(go, Prefabs + "Weaver.prefab");
         Object.DestroyImmediate(go);
         Debug.Log("[TOWN] the weaver is ready");
+        Weigher(skin);
+    }
+
+    public const string Boss = Prefabs + "The Weigher.prefab";
+
+    // The first boss, with one iron of hers. Sizes are in units from the ground between her feet, looking right.
+    private static void Weigher(Material skin) {
+        int foe = LayerMask.NameToLayer("Enemy"), blow = LayerMask.NameToLayer("EnemyAttack");
+        var plain = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat");
+        const string metal = "Assets/Sprites/Pixel/Places/Town/iron.png";
+        AssetDatabase.ImportAsset(metal);
+        PixelWorldBuilder.Sharp((TextureImporter)AssetImporter.GetAtPath(metal), SpriteAlignment.BottomCenter);
+        var iron = new GameObject("Iron") { layer = LayerMask.NameToLayer("Breakable") };
+        SpriteRenderer look = M.Renderer(iron, AssetDatabase.LoadAssetAtPath<Sprite>(metal), 5, plain);
+        M.Box(iron, new Vector2(0f, 0.7f), new Vector2(1.7f, 1.5f), true);
+        M.Set(iron.AddComponent<IronWeight>(), "picture", look);
+        IronWeight weight = PrefabUtility.SaveAsPrefabAsset(iron, Prefabs + "Iron.prefab").GetComponent<IronWeight>();
+        Object.DestroyImmediate(iron);
+
+        ArtSheetImporter.Import(Art + "Weigher.png", Notes + "Weigher.json", PixelWorld.DotsPerUnit);
+        PixelThings.Sharp((TextureImporter)AssetImporter.GetAtPath(Art + "Weigher.png"));
+        Dictionary<string, Sprite> art = ArtSheetImporter.Load(Art + "Weigher.png");
+        var go = new GameObject("The Weigher") { layer = foe };
+        Transform visual = new GameObject("Visual") { layer = foe }.transform;
+        visual.SetParent(go.transform, false);
+        SpriteRenderer sr = M.Renderer(visual.gameObject, art["idle_0"], 1, skin);
+        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "idle", new Dictionary<string, (float, bool)> {
+            ["idle"] = (0.28f, true), ["walk"] = (0.14f, true), ["squat"] = (0.25f, false), ["rise"] = (0.09f, true), ["fall"] = (0.1f, true), ["stuck"] = (0.13f, true),
+            ["free"] = (0.3f, false), ["draw"] = (0.26f, false), ["scoop"] = (0.09f, true), ["lift"] = (0.3f, false), ["take"] = (0.4f, false), ["throw"] = (0.14f, false),
+            ["stagger"] = (0.2f, true), ["cry"] = (0.3f, false), ["dead"] = (0.6f, false), ["light"] = (0.16f, true) });
+        var hurt = new GameObject("Hurtbox") { layer = foe };
+        hurt.transform.SetParent(go.transform, false);
+        Vector2 at = new(0f, 2.5f), size = new(2.8f, 4.4f);
+        BoxCollider2D box = M.Box(hurt, at, size, true);
+        var health = hurt.AddComponent<MireMotherHealth>();
+        M.Set(health, "sprite", sr, "maxHp", 130);
+        EnemyHitbox contact = M.Hitbox(go.transform, "Contact", foe, at, size * 0.7f, 12);
+        const string dark = "Assets/Sprites/Pixel/Places/Town/her_shadow.png";
+        AssetDatabase.ImportAsset(dark);
+        PixelWorldBuilder.Sharp((TextureImporter)AssetImporter.GetAtPath(dark), SpriteAlignment.Center);
+        SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), AssetDatabase.LoadAssetAtPath<Sprite>(dark), 4, plain);
+        marker.transform.SetParent(go.transform, false);
+        var glow = M.Light(go.transform, "Glow", new Vector2(0f, 2.6f), 7f, 0.5f);
+        LumenDropper lumens = M.Dropper(go.transform, 40, 55);
+        Weigher boss = go.AddComponent<Weigher>();
+        M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
+            "title", "The Weigher", "cry", (int)SoundId.BirdScream, "ironPrefab", weight,
+            "landing", M.Hitbox(go.transform, "Landing", blow, new Vector2(0f, 1.2f), new Vector2(4.2f, 2.4f), 20),
+            "scoop", M.Hitbox(visual, "Scoop", blow, new Vector2(3.2f, 0.9f), new Vector2(4.4f, 1.6f), 16));
+        var so = new SerializedObject(boss);
+        so.FindProperty("tint").colorValue = Color.white;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        PrefabUtility.SaveAsPrefabAsset(go, Boss);
+        Object.DestroyImmediate(go);
+        Debug.Log("[TOWN] the Weigher is ready");
     }
 }
