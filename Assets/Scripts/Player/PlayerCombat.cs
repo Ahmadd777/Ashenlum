@@ -187,6 +187,7 @@ public class PlayerCombat : MonoBehaviour {
     private void Start() {
         // First: it changes what he is drawn with, and the arms take the same.
         HeroFire.Attach(movement.Body, state);
+        HeroBody.Attach(movement.Body, state);
         view = WeaponView.Attach(movement.Body, this, state);
     }
 

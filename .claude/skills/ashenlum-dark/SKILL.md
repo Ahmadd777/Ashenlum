@@ -15,6 +15,7 @@ Ahmad asked for DARK (2026-12-24). We laid black ink strokes over everything, an
 - `Warmth.cs` sends the numbers (they still carry the name Ink): `_InkHero` place, reach, heat; `_InkLife`; `_InkGain`; `_InkView`; `_InkDoors`.
 - Colour is fire, and the light of the next region in a way out. Orange belongs to the hero and to what he woke. Never purple.
 - The weaker the hero, the wider and hotter his light. That is the hook of the game, seen.
+- The hero is redrawn with `Tools/art/practice/hero.py` and `hero_move.py` (then copy to `Resources/Player/Body1..3`, `HeroBuilder.Build()`). Fire is never cream: the shader turns pale fire grey. Lessons in `Docs/study/art_practice.md` 5 and 6.
 
 **Measure it:** `Playtest.Begin()`, `Playtest.Tour("Mire,Spires", 0.5f)`, `py -3 Tools/art/study_values.py Mire_ Spires_`. Middle 5-15, nearly black under 60 %, restlessness (`busy`) at most 2.5. `--box picture x0,y0,x1,y1` for a body against its ring: hero 25 above, enemy 20 apart. Bosses: `Playtest.Bosses()`.
 **Look at it for half a second:** where am I, where can I stand, what wants to hurt me, where is the way out?

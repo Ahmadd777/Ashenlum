@@ -9,7 +9,7 @@ public class WeaponView : MonoBehaviour {
     private const float SwingTime = 0.1f, HoldTime = 0.07f, ReturnTime = 0.14f;
     private const float Arc = 95f;
     // Measured on the drawings: where the arm leaves the cloak, standing and leaning into a run.
-    private static readonly Vector2 Shoulder = new Vector2(0.24f, -0.06f), RunShoulder = new Vector2(0.46f, -0.14f);
+    private static readonly Vector2 Shoulder = new Vector2(0.09f, 0.22f), RunShoulder = new Vector2(0.26f, 0.01f);
     private static readonly Vector2 Hand = new Vector2(0.4f, -0.34f);
     private const float ArmLength = 0.86f;
 
@@ -112,7 +112,8 @@ public class WeaponView : MonoBehaviour {
         transform.localPosition = new Vector3(left ? -at.x : at.x, at.y, 0f);
         transform.localRotation = Quaternion.Euler(0f, 0f, left ? 180f - angle : angle);
         picture.flipY = left;
-        picture.sortingOrder = body.sortingOrder + 2;
+        // Carried it hangs behind him, or it hides the body that shows how he is. Only a blow brings it to the front.
+        picture.sortingOrder = body.sortingOrder + (t < SwingTime + HoldTime + ReturnTime * 0.6f ? 2 : -1);
         Hold(w, now, at, left);
 
         Shine(w, out01);

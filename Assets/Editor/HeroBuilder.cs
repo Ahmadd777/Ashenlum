@@ -2,7 +2,8 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-// Puts the drawings of Tools/art/dark/player.py into the hero: import settings of the fire, and the time of every frame.
+// Puts the drawings into the hero: the fire of Tools/art/dark/player.py, the body of Tools/art/practice/hero_move.py (copy its
+// three folders to Resources/Player/Body1..3), and the time of every frame.
 // The animator plays these clips at its own speeds, so the time that counts is divided by them here.
 public static class HeroBuilder {
     private const string Root = "Assets/Sprites/Player/";
@@ -28,11 +29,33 @@ public static class HeroBuilder {
             importer.SaveAndReimport();
         }
 
+        for (int state = 1; state <= 3; state++) {
+            foreach (string file in System.IO.Directory.GetFiles($"Assets/Resources/Player/Body{state}", "*.png")) {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(file.Replace('\\', '/'));
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.textureType = TextureImporterType.Sprite;
+                settings.spriteMode = (int)SpriteImportMode.Single;
+                settings.spriteAlignment = (int)SpriteAlignment.Center;
+                settings.spritePixelsPerUnit = 100f;
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.mipmapEnabled = true;
+                settings.alphaIsTransparency = true;
+                settings.wrapMode = TextureWrapMode.Clamp;
+                importer.SetTextureSettings(settings);
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+        }
+
         Clip("Idle/Idle.anim", "Idle", 0.13f, 0.22f, true, 0, 1, 2, 3);
         Clip("Run/Running.anim", "Run", 0.13f, 0.058f, true, 0, 1, 2, 3, 4, 5, 6, 7);
         Clip("Jump/jump.anim", "Jump", 0.13f, 0.12f, true, 0, 1, 2);
         Clip("Fall/Fall.anim", "Fall", 0.13f, 0.09f, true, 0, 1, 2);
         Clip("Run/DashPrep.anim", "Run", 1f, 1f, true, 3);
+        Swap("Attack/Attack.anim", "Attack");
+        Swap("Burst/Burst.anim", "Burst");
+        Swap("Burst/BurstWindup.anim", "wind-up");
         AssetDatabase.SaveAssets();
         Debug.Log("[HeroBuilder] done");
     }
@@ -54,8 +77,21 @@ public static class HeroBuilder {
         EditorUtility.SetDirty(clip);
     }
 
+    // The blow and the burst keep the times they were tuned to; only the pictures change.
+    private static void Swap(string path, string folder) {
+        var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(Root + path);
+        var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
+        ObjectReferenceKeyframe[] keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
+        for (int i = 0; i < keys.Length; i++) {
+            string was = keys[i].value.name.Replace("_0", "");
+            keys[i].value = Frame(folder, was.StartsWith("frame") ? int.Parse(was.Substring(5)) : keys[i].value.name.StartsWith(folder + "_") ? int.Parse(keys[i].value.name.Substring(folder.Length + 1)) : 0);
+        }
+        AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
+        EditorUtility.SetDirty(clip);
+    }
+
     private static Sprite Frame(string folder, int i) {
-        string path = $"{Root}{folder}/frame{i:0000}.png";
+        string path = $"Assets/Resources/Player/Body1/{folder}_{i}.png";
         Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
         if (sprite == null) Debug.LogError($"[HeroBuilder] no sprite in {path}");
         return sprite;

@@ -28,3 +28,4 @@ for the Steam AI disclosure.
 - 2026-12-25 `Assets/Sound/Effects/*.wav`, `Assets/Resources/Music/*.mp3`: all written again, low and heavy, by Claude (`Tools/audio/kit.py`, `effects.py`, `music.py`), no samples. AI-made: disclose on Steam.
 
 - `Assets/Sprites/Enemies/Scavenger/*` (2026-12-25): the carrion bird. Drawn by code written by Claude (`Tools/art/practice/scavenger.py`, `move.py`), from measurements of real birds. No outside picture is in it.
+- `Assets/Resources/Player/Body1..3/*`, `Assets/Resources/Player/Fire/*` (2026-12-25): the hero as a raven of coal in three states, and his flame. Drawn by code written by Claude (`Tools/art/practice/hero.py`, `hero_move.py`). They replace the pictures of `Tools/art/dark/player.py`. No outside picture is in it. AI-made: disclose on Steam.

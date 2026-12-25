@@ -92,6 +92,9 @@ Shader "Ashenlum/Ash" {
                 o = lerp(o, c * 1.04, fire);
                 float his = exp(-dot(to, to) / 2.2) * there;
                 o = lerp(o, c, saturate(his * 1.6) * smoothstep(0.35, 0.6, full) * gold);
+                // Near death his flames are taller than he is, and the rule for wide golden walls dulled their hearts to lemon.
+                float torch = exp(-dot(to, to) / 14) * there * gold * smoothstep(0.70, 0.80, full) * smoothstep(0.6, 0.85, top);
+                o = lerp(o, c, saturate(torch * 1.8));
 
                 float2 e = (uv - 0.5) * 2;
                 o *= 1 - _Edge * smoothstep(0.55, 1.35, dot(e, e) * 0.75);

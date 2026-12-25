@@ -156,3 +156,18 @@ Drawings by Claude's code count as AI-made in our own rules, so they go on the S
 7. In the game: a material of its own (`_Own` 0.8, `_EdgeLight` 0.1). Its skin is pale enough; a bright edge would make it a sticker again.
 
 What it showed: next to it the old skulls, pots, sprouts and platforms look drawn for children. Next in this way: the hero in his three states.
+
+## 6. The hero in the game (same day)
+
+`hero.py draw(state, game=True)` gives six layers, `hero_move.py` bends them: 26 pictures for each of three states in two and a half minutes. They go to
+`Resources/Player/Body1..3`, `HeroBuilder.Build()` imports them, `HeroBody` puts the picture of the right state in place of the whole one.
+
+1. **What is good at 564 dots is lost at 120.** The first try in the game was a thin black bird in front of black rock. Cured by: body 13 % bigger and a little broader, head and
+   eye bigger, cracks three times as wide, light along the back, and the flame on his head drawn as a lamp that lies on head and wing.
+2. **`Ash.shader` turns pale fire grey.** It keeps a colour only where it is full. The hottest part of a flame is (1, .77, .15), never cream.
+3. **The flame stands where the head is in this picture,** read from `Player/Crown.txt`. By the state of the body it flew a whole unit behind him in every run.
+4. **What he carries hangs behind him.** In front it hid the only place that says how he is. It comes forward for the blow.
+5. **Joint against joint.** Shin and foot meet in the ankle. Cut above it, a lifted foot came off the leg; nobody sees that in the pose where he stands.
+6. A flame of eight pictures goes round without a jump when its noise wraps (`mode='wrap'`, then `grid-wrap`) and moves up by exactly one height.
+
+What it showed: the table, pots, eggshell, flowers and stumps with their thick outlines are now the oldest thing in the picture.
