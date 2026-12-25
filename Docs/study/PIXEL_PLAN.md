@@ -27,15 +27,37 @@ Every scene is changed by one call and can be built again. The painted scenes st
 
 | # | What | Who | State |
 | --- | --- | --- | --- |
-| 1 | Learning: three teams | picture-, movement-, rivals-team | running |
-| 2 | Shape list, world painter, builder; first region Emberfall | director | next |
-| 3 | The other nine places, one theme each | director, art-lead signs | |
+| 1 | Learning: three teams | picture-, movement-, rivals-team | done |
+| 2 | Shape list, world painter, builder; first region Emberfall | director | done, played in Unity |
+| 3 | The other ten places, one theme each | director | drawn and built into every scene (commit 241c613), only Emberfall played |
 | 4 | Things one touches | artist | |
 | 5 | Enemies, two at a time | animator, animation-lead signs | |
 | 6 | Bosses | animator | |
 | 7 | Bar, map, bag, shop, words, title | artist, coder | |
 | 8 | Whole run `Playtest.Story()`, tour of all scenes, cold test with newcomer and veteran | qa-lead | |
 
+## How to do it (tools that stand)
+
+- `PixelGeo.Write()` (Unity) -> `Temp/geo/<Scene>.json`. `py -3 Tools/art/pixel/world.py <Scene> [ground] [back]` (one at a time: ten at once ran out of memory).
+  Themes: `themes.py`; stones and plants: `stones.py`; shapes of the far sheets: `airs.py`. `py -3 Tools/art/pixel/look.py <Scene> x,y x,y` shows what the camera would see
+  -> `Temp/shots/look.png`. `PixelWorldBuilder.Build("<Scene>")` puts it into the scene (safe to run again).
+- `PixelAir` moves the sheets, `PixelLamp` turns every Light2D into a glow over the dots, `PixelFrame` holds the camera on the room (measures the tiles), `FollowsEye` carries the drifting ash.
+- The camera draws everything at 640 x 360 (UpscaleRenderTexture), so nothing falls off the grid, not even an old picture.
+- **The shortcut for everything else:** the old sheets were cut by name from `Tools/art/<Sheet>.json` (world size = pixels / ppu). A new sheet with **the same names,
+  the same size in units and the same feet**, at 16 dots per unit, imported over the old png with `ArtSheetImporter` (it keeps the ids), changes the whole game
+  without touching a scene, a prefab or a script. Old ppu: Gulper 88, Gloommoth 100, MireMother 80, FurnaceGrub 88, SparkBat 130, BellowsGolem 118, ForgeWarden 84,
+  Region foes: see `RegionFoes.cs`; all `*Scenery`, `World`, `Life`, `GroundDepth` (= Depth.png) 64 with scale 1.5.
+- Enemies that are single files with an Animator: Kiwi and Scavenger (22 of them), Pegion, Harpy, Witch, CeilingShooter, Secretary bird, King.
+
+## Known faults and what comes next
+
+1. Platforms are stretched (scale 0.4 to 1.2). Every width needs its own picture (`ledge_2` to `ledge_10` per region), then scale 1 and the box set anew.
+2. Hearth (Checkpoint0000 with `HearthFire`, fire from Resources/Player/Fire), jars (a and b, three looks, 230 of them), lumen rock 41, oil lamps 35, spikes, bog, slag, hot floor, gates, doors
+   (Resources/Door), graves, hungry lamps, breaking floor and wall, moving platform, hanging lantern, mushroom, seal gate, people.
+3. In Finish the floor is not tiles: `extender` 33 pieces and three pillars must be drawn (or put under boxes of new ground).
+4. Movement (pixel_motion.md 8): hurt pose, two different blows, weight in the walk, longer warning in three parts, dust, what stays after a death.
+5. Bar, map, bag, shop, words, title; the life bar is too bright and too long (pixel_picture.md 8).
+
 ## Stand-ins still in the game
 
-(everything, until its line above is done)
+Every thing, enemy and boss in the list above is still the painted one, seen through the grid of dots.
