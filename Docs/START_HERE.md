@@ -56,6 +56,8 @@ into `.claude/skills/` in this repo and commit them, so they are not lost.
 
 ## Do now, in this order
 
+**Newer since 2026-12-25: `Docs/study/PLAN.md` section 4 comes first. The list below is older and mostly done.**
+
 1. **Merge** the branch `claude/design-skills-map` (pull request #1) into `main`, pull, and
    save your own skills into `.claude/skills/` (above). Push.
 2. **Compile check:** open the project through the Unity connection, wait for it to

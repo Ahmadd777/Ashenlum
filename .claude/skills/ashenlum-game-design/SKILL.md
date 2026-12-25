@@ -8,6 +8,8 @@ description: How to design, draw, build and test new content for Ashenlum - metr
 What was learned building the Witch's Mire twice. The first version was flat boxes joined by corridors,
 and it had to be thrown away. The second followed the steps below.
 
+**Newer than this page:** `Docs/study/PLAN.md` (what comes next, and what is not built before it) and `Docs/study/maps.md` (six openings taken apart, 25 rules, how a room, a region and a join are made). Where they differ from what follows, they win.
+
 **Read `Docs/DESIGN_RULES.md` first.** It holds the rules themselves (rooms, enemies, bosses, drawing),
 our measured numbers, and the sources. This file is how to apply them. `Docs/MIRE.md` is a finished
 example, and `Docs/WORLD_MAP.md` says which region comes next and what gates it.

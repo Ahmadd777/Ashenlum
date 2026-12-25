@@ -17,11 +17,14 @@ Ahmad is the owner. The main Claude is the director: decides, integrates, talks 
 
 If an agent type is not known yet in a session, start a general one and tell it to read its file in `.claude/agents` and be that person.
 
+**Each team learned its trade before it builds** (night of 2026-12-25, `Docs/study/`). `Docs/study/PLAN.md` joins the lessons: the shared faults, the order of work, what each step has to pass. A lead signs only by the numbered rules in his own file.
+Learning goes on: before a kind of thing we have not made yet, the team in question first watches and measures people who did it well (`Docs/study/README.md` says how), and writes it there. Ahmad should never have to ask for that again.
+
 ## One piece, from idea to done
 
 1. **Brief** (`design-lead`, and `story-lead` if anyone speaks or a film plays). One page. If the piece has no "but", stop here.
 2. **Grey.** Plain blocks, real movement, real enemies, no pictures.
-3. **Cold play.** `saves.sh keep`, `Playtest.Begin()`, `Hands.Sit()`, then `player-newcomer`. Tell him nothing except how many turns he has.
+3. **Cold play.** `saves.sh keep`, `Playtest.Begin()`, `Hands.Sit()`, then `player-newcomer`. Tell him nothing except how many turns he has. He can open menus too (`m`, `tab`, `esc`).
 4. Change it and play it cold again with a *new* newcomer. An old one already knows. Go on until he says by himself what the brief wanted him to learn.
 5. **Pictures and sound** (`art-lead` brief, `artist`), then cold play again: art often hides what grey showed.
 6. **Break it** (`qa-lead`, and `code-lead` on the diff). Then `player-veteran`: is it good, or only clear?

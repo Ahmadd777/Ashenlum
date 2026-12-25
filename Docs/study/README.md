@@ -8,6 +8,11 @@ So before anything more is built, each team learns its trade from people who do 
 | `players.md` | the testers | how real people play: what they look at, press, say, miss and forgive |
 | `art.md` | the artists | dark and adult, and still readable: values, shape, light, bodies |
 | `maps.md` | the designers | how maps, rooms and the first ten minutes are built in games that worked |
+| `story_and_buyers.md` | the writer | dark stories for adults; why people buy, keep and give back small games |
+| `motion.md` | movement and blows | how fast, how long, how heavy, and how an enemy warns |
+| `players_2.md` | the testers, second lesson | faces and hands, what makers saw in their own tests, why people stop |
+| `art_practice.md` | the artists, second lesson | real birds, and drawing them until they are not childish |
+| **`PLAN.md`** | everybody | **read this one first:** what it all means for our game, and in which order |
 
 Rules for every line: say the video or page and the second. *Seen* (picture), *heard* (what the person says), *read* (article). What nobody checked is marked "guess".
 Methods are taken, never pictures, places, tunes or texts. At most one short quote from a source.

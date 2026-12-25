@@ -136,6 +136,8 @@ What could still sink it: it reminds people of Hollow Knight at first sight (a s
 
 ## 10. Order of work
 
+**Newer since 2026-12-25: `Docs/study/PLAN.md` section 4. The steps below are the same idea with fewer checks.**
+
 Made the way `.claude/skills/ashenlum-studio/SKILL.md` says. No step starts before the one above it was played cold and understood.
 
 1. **The first ten minutes, grey.** Blocks, movement, kiwi, give, the shell breaking. Until a newcomer says by himself: "I break, and I get stronger."
