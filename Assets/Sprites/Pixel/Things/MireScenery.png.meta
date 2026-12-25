@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 75b39d9d017ddbe4687a79943133d4ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1409574134143820808
+    second: MireScenery_0
+  - first:
+      213: 781474518578779711
+    second: MireScenery_1
+  - first:
+      213: 3506640299894472725
+    second: MireScenery_2
+  - first:
+      213: -7884375797833939738
+    second: MireScenery_3
+  - first:
+      213: -7605555136692337571
+    second: MireScenery_4
+  - first:
+      213: 1299458595023508362
+    second: MireScenery_5
+  - first:
+      213: 4776233325393293672
+    second: MireScenery_6
+  - first:
+      213: 1324945741369117202
+    second: MireScenery_7
+  - first:
+      213: 5331357068553724314
+    second: MireScenery_8
+  - first:
+      213: -9188996680955626765
+    second: MireScenery_9
+  - first:
+      213: 4814150844518194954
+    second: MireScenery_10
+  - first:
+      213: -7855826635264223562
+    second: MireScenery_11
+  - first:
+      213: -1873917769065383796
+    second: MireScenery_12
+  - first:
+      213: -3240958067252089967
+    second: MireScenery_13
+  - first:
+      213: -2867473650636161188
+    second: MireScenery_14
+  - first:
+      213: -7989941336532642782
+    second: MireScenery_15
+  - first:
+      213: 1767561478758873211
+    second: MireScenery_16
+  - first:
+      213: -3017626581072013477
+    second: MireScenery_17
+  - first:
+      213: -3912112317134616207
+    second: MireScenery_18
+  - first:
+      213: 1134320198743174512
+    second: MireScenery_19
+  - first:
+      213: 3866754474470590446
+    second: MireScenery_20
+  - first:
+      213: -2494357704292936080
+    second: MireScenery_21
+  - first:
+      213: -2820349206835632140
+    second: MireScenery_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MireScenery_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 61
+        width: 123
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb57c11bcf207ce0800000000000000
+      internalID: -1409574134143820808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_1
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 136
+        width: 40
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3658e82fea58da00800000000000000
+      internalID: 781474518578779711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 143
+        width: 29
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 510874616c61aa030800000000000000
+      internalID: 3506640299894472725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_3
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 146
+        width: 98
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4cb6e2cf1159290800000000000000
+      internalID: -7884375797833939738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 158
+        width: 26
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d544ecd26e3a37690800000000000000
+      internalID: -7605555136692337571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_5
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 158
+        width: 23
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8354b415ba980210800000000000000
+      internalID: 1299458595023508362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 158
+        width: 11
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861337467e6984240800000000000000
+      internalID: 4776233325393293672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_7
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 158
+        width: 12
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a09f4c127236210800000000000000
+      internalID: 1324945741369117202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_8
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 166
+        width: 14
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91a9e1d109ccf940800000000000000
+      internalID: 5331357068553724314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_9
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 177
+        width: 10
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa756d34302a7080800000000000000
+      internalID: -9188996680955626765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_10
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 178
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f57a6cfac4fc240800000000000000
+      internalID: 4814150844518194954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 9
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b616041c4f7af290800000000000000
+      internalID: -7855826635264223562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_12
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 0
+        width: 22
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88b09ca7b18ef5e0800000000000000
+      internalID: -1873917769065383796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_13
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 9
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ba0852fcdc503d0800000000000000
+      internalID: -3240958067252089967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_14
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 21
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ff90348efa438d0800000000000000
+      internalID: -2867473650636161188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_15
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 21
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22413cbdfa60e1190800000000000000
+      internalID: -7989941336532642782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_16
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 27
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b78361cccc3a78810800000000000000
+      internalID: 1767561478758873211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_17
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 29
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b571d62dc9c3f16d0800000000000000
+      internalID: -3017626581072013477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_18
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 27
+        width: 130
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179c2c7239265b9c0800000000000000
+      internalID: -3912112317134616207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_19
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 32
+        width: 82
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d23abf53aedbf00800000000000000
+      internalID: 1134320198743174512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_20
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 51
+        width: 38
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7c87425b879a530800000000000000
+      internalID: 3866754474470590446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_21
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 0
+        width: 8
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0765cd432e2426dd0800000000000000
+      internalID: -2494357704292936080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MireScenery_22
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 35
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7e108d65b1cd8d0800000000000000
+      internalID: -2820349206835632140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MireScenery_0: -1409574134143820808
+      MireScenery_1: 781474518578779711
+      MireScenery_10: 4814150844518194954
+      MireScenery_11: -7855826635264223562
+      MireScenery_12: -1873917769065383796
+      MireScenery_13: -3240958067252089967
+      MireScenery_14: -2867473650636161188
+      MireScenery_15: -7989941336532642782
+      MireScenery_16: 1767561478758873211
+      MireScenery_17: -3017626581072013477
+      MireScenery_18: -3912112317134616207
+      MireScenery_19: 1134320198743174512
+      MireScenery_2: 3506640299894472725
+      MireScenery_20: 3866754474470590446
+      MireScenery_21: -2494357704292936080
+      MireScenery_22: -2820349206835632140
+      MireScenery_3: -7884375797833939738
+      MireScenery_4: -7605555136692337571
+      MireScenery_5: 1299458595023508362
+      MireScenery_6: 4776233325393293672
+      MireScenery_7: 1324945741369117202
+      MireScenery_8: 5331357068553724314
+      MireScenery_9: -9188996680955626765
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

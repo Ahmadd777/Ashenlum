@@ -1,0 +1,445 @@
+{
+"items": [
+{
+"name": "hearth_0",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0000.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_1",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0001.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_2",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0002.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_3",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0003.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_4",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0004.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_5",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0005.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_6",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0006.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_7",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0007.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_8",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0008.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "hearth_9",
+"over": "Assets/Sprites/World/checkpoint/Checkpoint0009.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.6428571428571428
+},
+{
+"name": "bossgate_0",
+"over": "Assets/Sprites/World/Gate/gate0000.png",
+"ppu": 16.0,
+"px": 0.865625,
+"py": 0.49453125
+},
+{
+"name": "bossgate_1",
+"over": "Assets/Sprites/World/Gate/gate0001.png",
+"ppu": 16.0,
+"px": 0.865625,
+"py": 0.49453125
+},
+{
+"name": "bossgate_2",
+"over": "Assets/Sprites/World/Gate/gate0002.png",
+"ppu": 16.0,
+"px": 0.865625,
+"py": 0.49453125
+},
+{
+"name": "bossgate_3",
+"over": "Assets/Sprites/World/Gate/gate0003.png",
+"ppu": 16.0,
+"px": 0.865625,
+"py": 0.49453125
+},
+{
+"name": "traveller_0",
+"over": "Assets/Sprites/NPC/npc0000.png",
+"ppu": 16.0,
+"px": 0.40625,
+"py": 0.48
+},
+{
+"name": "traveller_1",
+"over": "Assets/Sprites/NPC/npc0001.png",
+"ppu": 16.0,
+"px": 0.40625,
+"py": 0.48
+},
+{
+"name": "traveller_2",
+"over": "Assets/Sprites/NPC/npc0002.png",
+"ppu": 16.0,
+"px": 0.40625,
+"py": 0.48
+},
+{
+"name": "wall_0",
+"over": "Assets/Sprites/World/Wall/Wall0000.png",
+"ppu": 53.4,
+"px": 0.48214285714285715,
+"py": 0.45999999999999996
+},
+{
+"name": "wall_1",
+"over": "Assets/Sprites/World/Wall/Wall0001.png",
+"ppu": 53.4,
+"px": 0.48214285714285715,
+"py": 0.45999999999999996
+},
+{
+"name": "wall_2",
+"over": "Assets/Sprites/World/Wall/Wall0002.png",
+"ppu": 53.4,
+"px": 0.48214285714285715,
+"py": 0.45999999999999996
+},
+{
+"name": "briar",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "spikes_start",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.0
+},
+{
+"name": "reedwall",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.006849315068493178
+},
+{
+"name": "crumb_Right_3_0",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_3_1",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_3_2",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_3_3",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_3_4",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_3_0",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_3_1",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_3_2",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_3_3",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_3_4",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_23_0",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_23_1",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_23_2",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_23_3",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Right_23_4",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_23_0",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_23_1",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_23_2",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_23_3",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "crumb_Mire_23_4",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.7560975609756098
+},
+{
+"name": "column_27",
+"over": "",
+"ppu": 16.0,
+"px": 0.5,
+"py": 1.0
+},
+{
+"name": "halo_0",
+"over": "Assets/Sprites/Bosses/King/halo0000.png",
+"ppu": 16.0,
+"px": 0.7171052631578947,
+"py": -0.14473684210526305
+},
+{
+"name": "halo_1",
+"over": "Assets/Sprites/Bosses/King/halo0001.png",
+"ppu": 16.0,
+"px": 0.7171052631578947,
+"py": -0.14473684210526305
+},
+{
+"name": "halo_2",
+"over": "Assets/Sprites/Bosses/King/halo0002.png",
+"ppu": 16.0,
+"px": 0.7171052631578947,
+"py": -0.14473684210526305
+},
+{
+"name": "feather_black",
+"over": "Assets/Sprites/Bosses/Secretery/feather.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "feather_hero",
+"over": "Assets/Sprites/Player/feather.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "shot_witch",
+"over": "",
+"ppu": 80.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "shot_thorn",
+"over": "",
+"ppu": 4.8,
+"px": 0.5181818181818182,
+"py": 0.4818181818181818
+},
+{
+"name": "wave",
+"over": "Assets/Sprites/Bosses/Secretery/Wave.png",
+"ppu": 16.0,
+"px": 0.5,
+"py": 0.19600000000000006
+},
+{
+"name": "chip",
+"over": "Assets/Sprites/World/LumenRock/rock.png",
+"ppu": 20.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "ash",
+"over": "Assets/Sprites/World/Background/AshParticle.png",
+"ppu": 6.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "puff",
+"over": "Assets/Sprites/World/BackgroundScene2/topofWater.png",
+"ppu": 8.0,
+"px": 0.5,
+"py": 0.5
+},
+{
+"name": "fire_0",
+"over": "Assets/Resources/Player/Fire/frame0000.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_1",
+"over": "Assets/Resources/Player/Fire/frame0001.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_2",
+"over": "Assets/Resources/Player/Fire/frame0002.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_3",
+"over": "Assets/Resources/Player/Fire/frame0003.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_4",
+"over": "Assets/Resources/Player/Fire/frame0004.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_5",
+"over": "Assets/Resources/Player/Fire/frame0005.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_6",
+"over": "Assets/Resources/Player/Fire/frame0006.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+},
+{
+"name": "fire_7",
+"over": "Assets/Resources/Player/Fire/frame0007.png",
+"ppu": 28.0,
+"px": 0.5,
+"py": 0.10256410256410253
+}
+]
+}

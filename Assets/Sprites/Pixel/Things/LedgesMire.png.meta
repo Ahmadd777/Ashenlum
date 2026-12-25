@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: 522cae7688ce7514eab302d5502934f3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6855301206147589942
+    second: LedgesMire_0
+  - first:
+      213: 12949579074475446
+    second: LedgesMire_1
+  - first:
+      213: -550262294965041192
+    second: LedgesMire_2
+  - first:
+      213: 4521066697526323838
+    second: LedgesMire_3
+  - first:
+      213: 5969985033181885286
+    second: LedgesMire_4
+  - first:
+      213: -4796829165760669918
+    second: LedgesMire_5
+  - first:
+      213: 9134768318622046662
+    second: LedgesMire_6
+  - first:
+      213: 1418199410166368772
+    second: LedgesMire_7
+  - first:
+      213: -2902698358515656682
+    second: LedgesMire_8
+  - first:
+      213: -6676332433258640781
+    second: LedgesMire_9
+  - first:
+      213: -3660418708026103807
+    second: LedgesMire_10
+  - first:
+      213: -5889029624826534784
+    second: LedgesMire_11
+  - first:
+      213: -707972558088944940
+    second: LedgesMire_12
+  - first:
+      213: 7085802930294998082
+    second: LedgesMire_13
+  - first:
+      213: 1094867431243965237
+    second: LedgesMire_14
+  - first:
+      213: 7776715341601277682
+    second: LedgesMire_15
+  - first:
+      213: 2406014126861519278
+    second: LedgesMire_16
+  - first:
+      213: 6684437969691751019
+    second: LedgesMire_17
+  - first:
+      213: -1641563013255384124
+    second: LedgesMire_18
+  - first:
+      213: 8748892842768644068
+    second: LedgesMire_19
+  - first:
+      213: 8663184186520716405
+    second: LedgesMire_20
+  - first:
+      213: 1811389499696527479
+    second: LedgesMire_21
+  - first:
+      213: 3755829781324852084
+    second: LedgesMire_22
+  - first:
+      213: -4870031024675156053
+    second: LedgesMire_23
+  - first:
+      213: 5485531217928594013
+    second: LedgesMire_24
+  - first:
+      213: 8550880982754214107
+    second: LedgesMire_25
+  - first:
+      213: -1323554919727722640
+    second: LedgesMire_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ledge_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 91
+        width: 34
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d27f2c1ca65824c8812b6f5bc5544b
+      internalID: -1839932937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_3
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 65
+        width: 50
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1961dbe6d236a074c92ca4af52cb052b
+      internalID: 773345689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_4
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 67
+        width: 66
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7916667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1811aa0699e23c9408c9026b66171ccf
+      internalID: -1773322414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_5
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 63
+        width: 82
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9af76f7d9346844cac38d03a112a7ae
+      internalID: -2014390585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 63
+        width: 98
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faf8dc856eee740408df488ae403a668
+      internalID: 2659843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_7
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 62
+        width: 115
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5043478, y: 0.8113208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 301ca38808c90fc4dadae9a3b258fa94
+      internalID: -1233733899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_8
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 66
+        width: 130
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.79591835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc9e56ce97cdb59438221875345ccf00
+      internalID: -1755869634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 63
+        width: 150
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48666668, y: 0.8076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ed694a35dc762418c9a475acdc035b
+      internalID: 576260316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ledge_10
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 64
+        width: 162
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8039216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67c77a849a92ef24d8991c67553ffe63
+      internalID: 1314433403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_2
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 99
+        width: 34
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bdc210664d237a438465e8aa492b166
+      internalID: 1419883070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_3
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 98
+        width: 50
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f0942893775cdd408be2b6e4b71dc12
+      internalID: 604256417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 43
+        width: 66
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d6d81d55ea022e46a6f0b182a0e0744
+      internalID: -2107523389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 43
+        width: 82
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c93f2cb8db15f844c84c77dfc365b6b0
+      internalID: 1945386593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_6
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 43
+        width: 98
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52f82e59e6a356e4b80d921176735a10
+      internalID: -1985736625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_7
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 43
+        width: 114
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dcc705a48721e1499ab2f8c1512e7ce
+      internalID: 2139709525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_8
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 42
+        width: 130
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7530d9da3f106c4f947acb9caae1cab
+      internalID: 818192526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_9
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 42
+        width: 146
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9af0289c2fb0554a9636e4cfd1c6e4b
+      internalID: -693847408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plank_10
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 43
+        width: 162
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7910f6c2e4f0a45b300769e819b262
+      internalID: -989652929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_2
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 31
+        width: 34
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5167ef5bb5602bd4780e3c23b7de3693
+      internalID: -1840782342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_3
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 35
+        width: 50
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c8afc9fcd13a154194d6a9fe1379a0a
+      internalID: -1388072042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_4
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 31
+        width: 66
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08bc7ab9923932f49af09854f436117d
+      internalID: 912859587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 82
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56dff68cf5f6db249aa7db1c2f37a1d1
+      internalID: -976169871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_6
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 98
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a004fb360d954d428b0f61b3e729f41
+      internalID: -1393745952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_7
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 114
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c976665a2382b9468c48efd4bc3220e
+      internalID: 1757565044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_8
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 132
+        height: 29
+      alignment: 9
+      pivot: {x: 0.50757575, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84d25460460d8d54b8fa1b3f62311a92
+      internalID: -1043173555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_9
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 0
+        width: 146
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccefbcfd95610cc43829771c3f061be5
+      internalID: 1905830825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roof_10
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 0
+        width: 162
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.86206895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7f375a8b96f4234ab765158b514d0bd
+      internalID: 1754841692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7bcb5a759fcf10d4686686b4c6a45980
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ledge_10: 1314433403
+      ledge_2: -1839932937
+      ledge_3: 773345689
+      ledge_4: -1773322414
+      ledge_5: -2014390585
+      ledge_6: 2659843
+      ledge_7: -1233733899
+      ledge_8: -1755869634
+      ledge_9: 576260316
+      plank_10: -989652929
+      plank_2: 1419883070
+      plank_3: 604256417
+      plank_4: -2107523389
+      plank_5: 1945386593
+      plank_6: -1985736625
+      plank_7: 2139709525
+      plank_8: 818192526
+      plank_9: -693847408
+      roof_10: 1754841692
+      roof_2: -1840782342
+      roof_3: -1388072042
+      roof_4: 912859587
+      roof_5: -976169871
+      roof_6: -1393745952
+      roof_7: 1757565044
+      roof_8: -1043173555
+      roof_9: 1905830825
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

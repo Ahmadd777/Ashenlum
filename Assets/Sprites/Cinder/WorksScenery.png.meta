@@ -112,7 +112,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -126,7 +126,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 96
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -150,7 +150,7 @@ TextureImporter:
     maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -178,10 +178,10 @@ TextureImporter:
       name: furnace
       rect:
         serializedVersion: 2
-        x: 6
-        y: 926
-        width: 1530
-        height: 1620
+        x: 257
+        y: 101
+        width: 255
+        height: 270
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,10 +200,10 @@ TextureImporter:
       name: fire
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 926
-        width: 1530
-        height: 1620
+        x: 0
+        y: 101
+        width: 255
+        height: 270
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -219,147 +219,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: warden
-      rect:
-        serializedVersion: 2
-        x: 3090
-        y: 1856
-        width: 450
-        height: 690
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d44d19efd4543dd4e8ce425c30b5fcf1
-      internalID: -399469679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: gear
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 344
-        width: 570
-        height: 570
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2d79468254185d4f9c46019bd9545ab
-      internalID: 2017652468
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pipe
-      rect:
-        serializedVersion: 2
-        x: 780
-        y: 530
-        width: 135
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01dda5c5713ed594cbc68c034388e02d
-      internalID: 631139919
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: girder
-      rect:
-        serializedVersion: 2
-        x: 927
-        y: 530
-        width: 66
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2552bb91013516b46a19533d43d5d08e
-      internalID: 628404848
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain
-      rect:
-        serializedVersion: 2
-        x: 1005
-        y: 530
-        width: 39
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c84faf2f54a75244a9ddd1377dc31b82
-      internalID: 725299780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lamp
-      rect:
-        serializedVersion: 2
-        x: 1056
-        y: 539
-        width: 195
-        height: 375
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f0adda10af1c234478f5f62c13367f16
-      internalID: -2114052149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: igniter_cold
       rect:
         serializedVersion: 2
-        x: 1263
-        y: 584
-        width: 285
-        height: 330
+        x: 32
+        y: 44
+        width: 48
+        height: 55
       alignment: 9
-      pivot: {x: 0.5, y: 0.5681818}
+      pivot: {x: 0.49479166, y: 0.5681818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -376,12 +244,12 @@ TextureImporter:
       name: igniter_lit
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 584
-        width: 285
-        height: 330
+        x: 82
+        y: 44
+        width: 48
+        height: 55
       alignment: 9
-      pivot: {x: 0.5, y: 0.5681818}
+      pivot: {x: 0.49479166, y: 0.5681818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -395,123 +263,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iron_4
-      rect:
-        serializedVersion: 2
-        x: 1857
-        y: 689
-        width: 396
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 0.93333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 725a0153e02dc5549b490b52c390319f
-      internalID: -1092781292
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iron_6
-      rect:
-        serializedVersion: 2
-        x: 2265
-        y: 689
-        width: 588
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 0.93333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2489e1c4d27820c4989066be245fdd5b
-      internalID: -177958312
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iron_9
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 107
-        width: 876
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 0.93333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f9f2ed70f76645841b6129e2a4be3320
-      internalID: 664755747
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hook
-      rect:
-        serializedVersion: 2
-        x: 894
-        y: 107
-        width: 135
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 1}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b43c4df3827db744fbcda56eb5d590e3
-      internalID: -1223091089
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: heap_b
-      rect:
-        serializedVersion: 2
-        x: 1041
-        y: 137
-        width: 495
-        height: 195
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4dbf6040dbd78a74f94dfdbf2f534395
-      internalID: -933885184
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: slag
       rect:
         serializedVersion: 2
-        x: 1785
-        y: 140
-        width: 768
-        height: 192
+        x: 172
+        y: 67
+        width: 128
+        height: 32
       alignment: 9
       pivot: {x: 0.5, y: 0.890625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -527,81 +285,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: puff
-      rect:
-        serializedVersion: 2
-        x: 2565
-        y: 140
-        width: 192
-        height: 192
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee14dad9599fbfc4da9a135a5de632d9
-      internalID: 1959442391
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: anvil
-      rect:
-        serializedVersion: 2
-        x: 2769
-        y: 182
-        width: 255
-        height: 150
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eaabbc54a0ab3f8468c11a9c35aef98a
-      internalID: -204626959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: heap_a
-      rect:
-        serializedVersion: 2
-        x: 3036
-        y: 197
-        width: 360
-        height: 135
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3c9c3a1862ed67a47998eb2e3fa10918
-      internalID: -1506970271
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: plate
       rect:
         serializedVersion: 2
-        x: 6
-        y: 11
-        width: 495
-        height: 84
+        x: 327
+        y: 85
+        width: 83
+        height: 14
       alignment: 9
-      pivot: {x: 0.5, y: 0.85714287}
+      pivot: {x: 0.49698794, y: 0.85714287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -618,10 +310,10 @@ TextureImporter:
       name: hot_off
       rect:
         serializedVersion: 2
-        x: 513
-        y: 17
-        width: 384
-        height: 78
+        x: 198
+        y: 0
+        width: 64
+        height: 13
       alignment: 9
       pivot: {x: 0.5, y: 0.90384614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -640,10 +332,10 @@ TextureImporter:
       name: hot_on
       rect:
         serializedVersion: 2
-        x: 909
-        y: 17
-        width: 384
-        height: 78
+        x: 264
+        y: 0
+        width: 64
+        height: 13
       alignment: 9
       pivot: {x: 0.5, y: 0.90384614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -659,35 +351,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vent
-      rect:
-        serializedVersion: 2
-        x: 2889
-        y: 23
-        width: 345
-        height: 72
-      alignment: 9
-      pivot: {x: 0.5, y: 0.7916667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8abe9e5e28579c34aa665a731a3df331
-      internalID: -934580567
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: gate
       rect:
         serializedVersion: 2
-        x: 588
-        y: 410
-        width: 180
-        height: 504
+        x: 0
+        y: 15
+        width: 30
+        height: 84
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -706,12 +376,12 @@ TextureImporter:
       name: shock
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 137
-        width: 225
-        height: 195
+        x: 132
+        y: 66
+        width: 38
+        height: 33
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.49342105, y: 0.015151516}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -728,12 +398,12 @@ TextureImporter:
       name: ember
       rect:
         serializedVersion: 2
-        x: 3408
-        y: 197
-        width: 135
-        height: 135
+        x: 302
+        y: 76
+        width: 23
+        height: 23
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.48913044, y: 0.51086956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -750,10 +420,10 @@ TextureImporter:
       name: belt_0
       rect:
         serializedVersion: 2
-        x: 1305
-        y: 17
-        width: 384
-        height: 78
+        x: 412
+        y: 86
+        width: 64
+        height: 13
       alignment: 9
       pivot: {x: 0.5, y: 0.90384614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -772,10 +442,10 @@ TextureImporter:
       name: belt_1
       rect:
         serializedVersion: 2
-        x: 1701
-        y: 17
-        width: 384
-        height: 78
+        x: 0
+        y: 0
+        width: 64
+        height: 13
       alignment: 9
       pivot: {x: 0.5, y: 0.90384614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -794,10 +464,10 @@ TextureImporter:
       name: belt_2
       rect:
         serializedVersion: 2
-        x: 2097
-        y: 17
-        width: 384
-        height: 78
+        x: 66
+        y: 0
+        width: 64
+        height: 13
       alignment: 9
       pivot: {x: 0.5, y: 0.90384614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -816,10 +486,10 @@ TextureImporter:
       name: belt_3
       rect:
         serializedVersion: 2
-        x: 2493
-        y: 17
-        width: 384
-        height: 78
+        x: 132
+        y: 0
+        width: 64
+        height: 13
       alignment: 9
       pivot: {x: 0.5, y: 0.90384614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -848,36 +518,21 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      anvil: -204626959
       belt_0: -1675605006
       belt_1: -1488752255
       belt_2: 1279674607
       belt_3: 1375179750
-      chain: 725299780
       ember: -1091567598
       fire: 428416751
       furnace: 53110047
       gate: 1195732659
-      gear: 2017652468
-      girder: 628404848
-      heap_a: -1506970271
-      heap_b: -933885184
-      hook: -1223091089
       hot_off: 1104862786
       hot_on: 721996390
       igniter_cold: 1900409156
       igniter_lit: 1261955447
-      iron_4: -1092781292
-      iron_6: -177958312
-      iron_9: 664755747
-      lamp: -2114052149
-      pipe: 631139919
       plate: 910845708
-      puff: 1959442391
       shock: 948825453
       slag: 1621365205
-      vent: -934580567
-      warden: -399469679
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

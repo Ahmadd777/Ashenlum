@@ -5,8 +5,8 @@ using UnityEngine.Rendering.Universal;
 // and is simply there when a lit one is met again. The pictures are the fire he carries himself: it is his.
 public class HearthFire : MonoBehaviour {
     private const float FramesPerSecond = 11f;
-    // The bowl, measured from the middle of the picture of the hearth (Tools/art/practice/hearth.py).
-    private static readonly Vector3 Bowl = new Vector3(-0.43f, -2.98f, 0f);
+    // The bowl, measured from the middle of the picture of the hearth (Tools/art/pixel/singles.py).
+    private static readonly Vector3 Bowl = new Vector3(-0.44f, -3.12f, 0f);
     // A big flame, and two small ones beside it that are never in step with it.
     private static readonly Vector3[] Tongues = { new Vector3(0f, 0f, 1.75f), new Vector3(-0.72f, 0.02f, 0.95f), new Vector3(0.66f, 0.03f, 1.1f) };
 

@@ -100,7 +100,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -111,15 +111,15 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 96
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
-  spriteTessellationDetail: 0.35
+  spriteTessellationDetail: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -138,7 +138,7 @@ TextureImporter:
     maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -163,345 +163,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: shaft
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 1556
-        width: 630
-        height: 1350
-      alignment: 9
-      pivot: {x: 0.5, y: 1}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe068959287e7634190bcde8f0fc992c
-      internalID: 895068291
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: roots_b
-      rect:
-        serializedVersion: 2
-        x: 648
-        y: 1946
-        width: 630
-        height: 960
-      alignment: 9
-      pivot: {x: 0.5, y: 1}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69a729311b867104787a79a74959c794
-      internalID: -1500718720
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: arch
-      rect:
-        serializedVersion: 2
-        x: 1290
-        y: 1976
-        width: 570
-        height: 930
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 174b0eb826b90ff41bbb6fa0435ba524
-      internalID: 3828558
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spire_c
-      rect:
-        serializedVersion: 2
-        x: 1872
-        y: 2126
-        width: 360
-        height: 780
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c045553d5b1d4694583dcbad24b02bb0
-      internalID: 555959954
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ribs
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 854
-        width: 1350
-        height: 690
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2295e6f9dead9a84ebf4ee19ada2d260
-      internalID: -1333692661
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: roots_a
-      rect:
-        serializedVersion: 2
-        x: 1368
-        y: 854
-        width: 960
-        height: 690
-      alignment: 9
-      pivot: {x: 0.5, y: 1}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f88412d1a0ab4904db83ed9a5235026f
-      internalID: -358947507
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spire_a
-      rect:
-        serializedVersion: 2
-        x: 2340
-        y: 914
-        width: 540
-        height: 630
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 326b3849ba28e564685e9b02b19b95ed
-      internalID: -1085814231
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spire_b
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 392
-        width: 780
-        height: 450
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9741e527dbe168d459115480720a771c
-      internalID: -473443474
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: skull
-      rect:
-        serializedVersion: 2
-        x: 798
-        y: 392
-        width: 630
-        height: 450
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9fec22d957ef0840b3c093204a67146
-      internalID: 1078463376
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fossil_a
-      rect:
-        serializedVersion: 2
-        x: 1440
-        y: 452
-        width: 390
-        height: 390
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c7216461142b9f478f560f4a3350e24
-      internalID: 1131516795
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fossil_b
-      rect:
-        serializedVersion: 2
-        x: 2124
-        y: 557
-        width: 690
-        height: 285
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bfea0da63787d86408402aa8025574c3
-      internalID: -470764660
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fern
-      rect:
-        serializedVersion: 2
-        x: 2163
-        y: 185
-        width: 285
-        height: 195
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9cf6b7753cb6dc442956bbd34769f232
-      internalID: -762768632
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shrooms
-      rect:
-        serializedVersion: 2
-        x: 2460
-        y: 215
-        width: 195
-        height: 165
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8352d32cf93c5e1438fd6f464442e257
-      internalID: 1644081404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stones_b
-      rect:
-        serializedVersion: 2
-        x: 2667
-        y: 254
-        width: 165
-        height: 126
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0567e473fb8a21d4b8d8d7d2237af72e
-      internalID: 2147069178
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stones_a
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 8
-        width: 255
-        height: 105
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1513dda6cbab49c4b806f7aa7e67fe38
-      internalID: -496595319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: hooklantern
       rect:
         serializedVersion: 2
-        x: 1842
-        y: 527
-        width: 270
-        height: 315
+        x: 0
+        y: 0
+        width: 45
+        height: 53
       alignment: 9
-      pivot: {x: 0.5, y: 0.43809524}
+      pivot: {x: 0.5, y: 0.44339624}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -518,12 +188,12 @@ TextureImporter:
       name: lumenrock_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 125
-        width: 285
-        height: 255
+        x: 47
+        y: 10
+        width: 48
+        height: 43
       alignment: 9
-      pivot: {x: 0.54, y: 0.5764706}
+      pivot: {x: 0.534375, y: 0.5813953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -540,12 +210,12 @@ TextureImporter:
       name: lumenrock_1
       rect:
         serializedVersion: 2
-        x: 303
-        y: 125
-        width: 285
-        height: 255
+        x: 97
+        y: 10
+        width: 48
+        height: 43
       alignment: 9
-      pivot: {x: 0.54, y: 0.5764706}
+      pivot: {x: 0.534375, y: 0.5813953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -562,12 +232,12 @@ TextureImporter:
       name: lumenrock_2
       rect:
         serializedVersion: 2
-        x: 600
-        y: 125
-        width: 285
-        height: 255
+        x: 147
+        y: 10
+        width: 48
+        height: 43
       alignment: 9
-      pivot: {x: 0.54, y: 0.5764706}
+      pivot: {x: 0.534375, y: 0.5813953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -584,12 +254,12 @@ TextureImporter:
       name: lumenrock_3
       rect:
         serializedVersion: 2
-        x: 897
-        y: 125
-        width: 285
-        height: 255
+        x: 197
+        y: 10
+        width: 48
+        height: 43
       alignment: 9
-      pivot: {x: 0.54, y: 0.5764706}
+      pivot: {x: 0.534375, y: 0.5813953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -606,12 +276,12 @@ TextureImporter:
       name: sporecap
       rect:
         serializedVersion: 2
-        x: 1194
-        y: 155
-        width: 750
-        height: 225
+        x: 247
+        y: 15
+        width: 125
+        height: 38
       alignment: 9
-      pivot: {x: 0.5, y: 0.02}
+      pivot: {x: 0.5, y: 0.032894738}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -628,12 +298,12 @@ TextureImporter:
       name: plinth
       rect:
         serializedVersion: 2
-        x: 1956
-        y: 170
-        width: 195
-        height: 210
+        x: 374
+        y: 18
+        width: 33
+        height: 35
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.49242425, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -660,28 +330,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      arch: 3828558
-      fern: -762768632
-      fossil_a: 1131516795
-      fossil_b: -470764660
       hooklantern: 1287160059
       lumenrock_0: -222633003
       lumenrock_1: -1607822573
       lumenrock_2: -1283270142
       lumenrock_3: 591355436
       plinth: -1109999812
-      ribs: -1333692661
-      roots_a: -358947507
-      roots_b: -1500718720
-      shaft: 895068291
-      shrooms: 1644081404
-      skull: 1078463376
-      spire_a: -1085814231
-      spire_b: -473443474
-      spire_c: 555959954
       sporecap: 632994533
-      stones_a: -496595319
-      stones_b: 2147069178
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

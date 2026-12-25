@@ -70,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -84,7 +84,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 96
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -108,7 +108,7 @@ TextureImporter:
     maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,10 +136,10 @@ TextureImporter:
       name: seal_gate
       rect:
         serializedVersion: 2
-        x: 6
-        y: 2024
-        width: 780
-        height: 990
+        x: 0
+        y: 224
+        width: 130
+        height: 165
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,10 +158,10 @@ TextureImporter:
       name: grave
       rect:
         serializedVersion: 2
-        x: 798
-        y: 2234
-        width: 654
-        height: 780
+        x: 132
+        y: 259
+        width: 109
+        height: 130
       alignment: 9
       pivot: {x: 0.48165137, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -180,10 +180,10 @@ TextureImporter:
       name: smith_idle_0
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 2354
-        width: 720
-        height: 660
+        x: 243
+        y: 279
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,10 +202,10 @@ TextureImporter:
       name: smith_idle_1
       rect:
         serializedVersion: 2
-        x: 6
-        y: 1352
-        width: 720
-        height: 660
+        x: 365
+        y: 279
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -224,10 +224,10 @@ TextureImporter:
       name: smith_idle_2
       rect:
         serializedVersion: 2
-        x: 738
-        y: 1352
-        width: 720
-        height: 660
+        x: 0
+        y: 112
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -246,10 +246,10 @@ TextureImporter:
       name: smith_idle_3
       rect:
         serializedVersion: 2
-        x: 1470
-        y: 1352
-        width: 720
-        height: 660
+        x: 122
+        y: 112
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -268,10 +268,10 @@ TextureImporter:
       name: smith_work_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 680
-        width: 720
-        height: 660
+        x: 244
+        y: 112
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -290,10 +290,10 @@ TextureImporter:
       name: smith_work_1
       rect:
         serializedVersion: 2
-        x: 738
-        y: 680
-        width: 720
-        height: 660
+        x: 366
+        y: 112
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -312,10 +312,10 @@ TextureImporter:
       name: smith_work_2
       rect:
         serializedVersion: 2
-        x: 1470
-        y: 680
-        width: 720
-        height: 660
+        x: 0
+        y: 0
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -334,10 +334,10 @@ TextureImporter:
       name: smith_work_3
       rect:
         serializedVersion: 2
-        x: 6
-        y: 8
-        width: 720
-        height: 660
+        x: 122
+        y: 0
+        width: 120
+        height: 110
       alignment: 9
       pivot: {x: 0.33333334, y: 0.018181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -356,10 +356,10 @@ TextureImporter:
       name: halo
       rect:
         serializedVersion: 2
-        x: 738
-        y: 38
-        width: 450
-        height: 630
+        x: 244
+        y: 5
+        width: 75
+        height: 105
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -378,10 +378,10 @@ TextureImporter:
       name: seal
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 458
-        width: 210
-        height: 210
+        x: 321
+        y: 75
+        width: 35
+        height: 35
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

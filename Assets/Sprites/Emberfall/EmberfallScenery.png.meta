@@ -73,7 +73,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -87,7 +87,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 96
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -111,7 +111,7 @@ TextureImporter:
     maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -139,12 +139,12 @@ TextureImporter:
       name: roots
       rect:
         serializedVersion: 2
-        x: 6
-        y: 246
-        width: 285
-        height: 840
+        x: 0
+        y: 0
+        width: 48
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.49479166, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -158,35 +158,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: branch
-      rect:
-        serializedVersion: 2
-        x: 303
-        y: 591
-        width: 690
-        height: 495
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 85b053b6e90d5c54aad4e518d1f5bd37
-      internalID: -368390359
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: sleeper
       rect:
         serializedVersion: 2
-        x: 1005
-        y: 696
-        width: 630
-        height: 390
+        x: 50
+        y: 31
+        width: 105
+        height: 65
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,81 +180,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: post
-      rect:
-        serializedVersion: 2
-        x: 1647
-        y: 702
-        width: 66
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f9375994f77eec41b95b5e500c7dbce
-      internalID: -1015115844
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain
-      rect:
-        serializedVersion: 2
-        x: 1725
-        y: 702
-        width: 39
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec4e2f4f26656d547ba98151672080c2
-      internalID: 1756677601
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stump
-      rect:
-        serializedVersion: 2
-        x: 1776
-        y: 771
-        width: 450
-        height: 315
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bbf38af6515e4e14a8a7e6d139927e95
-      internalID: -137251877
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: ember
       rect:
         serializedVersion: 2
-        x: 2238
-        y: 786
-        width: 285
-        height: 300
+        x: 157
+        y: 46
+        width: 48
+        height: 50
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.49479166, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -290,125 +202,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shell
-      rect:
-        serializedVersion: 2
-        x: 2535
-        y: 801
-        width: 495
-        height: 285
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a817b012e6319f14d97a404999400b70
-      internalID: -1565304716
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: plat_4
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 9
-        width: 396
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 0.94666666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7fbaf8538fad7c947a35abc9a24534df
-      internalID: 159622298
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: plat_6
-      rect:
-        serializedVersion: 2
-        x: 414
-        y: 9
-        width: 588
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 0.94666666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 986a1fae2f9cb1e458e7fd6036ca86dc
-      internalID: -1787923931
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: plat_9
-      rect:
-        serializedVersion: 2
-        x: 1014
-        y: 9
-        width: 876
-        height: 225
-      alignment: 9
-      pivot: {x: 0.5, y: 0.94666666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f467c64fdc1da74fbf2eb43d3f655e5
-      internalID: 1850984939
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprout
-      rect:
-        serializedVersion: 2
-        x: 1902
-        y: 69
-        width: 135
-        height: 165
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb613765c106db341bb9f329886b8575
-      internalID: 1480162978
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: spikes
       rect:
         serializedVersion: 2
-        x: 2049
-        y: 99
-        width: 384
-        height: 135
+        x: 207
+        y: 73
+        width: 64
+        height: 23
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.5, y: 0.02173913}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -435,19 +237,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      branch: -368390359
-      chain: 1756677601
       ember: 614877905
-      plat_4: 159622298
-      plat_6: -1787923931
-      plat_9: 1850984939
-      post: -1015115844
       roots: -1218293724
-      shell: -1565304716
       sleeper: -1024732404
       spikes: -1926822376
-      sprout: 1480162978
-      stump: -137251877
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

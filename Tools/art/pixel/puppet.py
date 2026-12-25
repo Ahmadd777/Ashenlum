@@ -28,6 +28,13 @@ class Dots:
     def light(s, nx, ny, nz, amb, key=.95): return amb + key * np.clip(nx * LAMP[0] + ny * LAMP[1] + nz * LAMP[2], 0, 1)
     def bone(s, a, b, ra, rb, key, amb=.10, add=0., shade=.22):     # round, thicker at one end
         a, b = v2(*a), v2(*b); d = b - a; L = float(d @ d) + 1e-6; t = np.clip(((s.xx - a[0]) * d[0] + (s.yy - a[1]) * d[1]) / L, 0, 1); r = ra + (rb - ra) * t; nx, ny = (s.xx - a[0] - t * d[0]) / r, (s.yy - a[1] - t * d[1]) / r; q = nx * nx + ny * ny; m = q < 1; s.put(m, s.light(nx, ny, np.sqrt(np.clip(1 - q, 0, 1)), amb) + add, key, shade)
+    def tube(s, pts, rs, key, amb=.10, add=0., shade=.22):          # a rope, a root, a neck: many bones that are one part, so no seams show
+        pts = [v2(*p) for p in pts]; rs = [rs] * len(pts) if np.isscalar(rs) else list(rs); best = np.full(s.xx.shape, 9., 'f4'); bx = np.zeros_like(best); by = np.zeros_like(best)
+        for a, b, ra, rb in zip(pts[:-1], pts[1:], rs[:-1], rs[1:]):
+            R = max(ra, rb) + 1; x0, x1 = (int(max(0, (min(a[0], b[0]) - R) * S)), int(max(0, (max(a[0], b[0]) + R) * S))); y0, y1 = (int(max(0, (min(a[1], b[1]) - R) * S)), int(max(0, (max(a[1], b[1]) + R) * S))); X, Y = s.xx[y0:y1, x0:x1], s.yy[y0:y1, x0:x1]
+            if not X.size: continue
+            d = b - a; L = float(d @ d) + 1e-6; t = np.clip(((X - a[0]) * d[0] + (Y - a[1]) * d[1]) / L, 0, 1); r = ra + (rb - ra) * t; nx, ny = (X - a[0] - t * d[0]) / r, (Y - a[1] - t * d[1]) / r; q = nx * nx + ny * ny; w = q < best[y0:y1, x0:x1]; best[y0:y1, x0:x1][w] = q[w]; bx[y0:y1, x0:x1][w] = nx[w]; by[y0:y1, x0:x1][w] = ny[w]
+        m = best < 1; s.put(m, s.light(bx, by, np.sqrt(np.clip(1 - best, 0, 1)), amb) + add, key, shade)
     def flat(s, pts, key, soft=2.2, amb=.10, add=0., shade=.22, lean=(0, 0)):       # cloth, a plate, a blade: rises from its edge, then lies flat; lean: which way it faces
         im = Image.new('1', (s.w * S, s.h * S)); ImageDraw.Draw(im).polygon([(float(x) * S, float(y) * S) for x, y in pts], fill=1); m = np.asarray(im)
         if not m.any(): return

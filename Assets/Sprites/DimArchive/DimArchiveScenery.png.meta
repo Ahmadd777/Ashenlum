@@ -109,7 +109,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -123,7 +123,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 96
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -147,7 +147,7 @@ TextureImporter:
     maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -172,101 +172,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: shelf
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 554
-        width: 450
-        height: 840
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 43d70657f46a98a408be1672c6808961
-      internalID: 1565290191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ladder
-      rect:
-        serializedVersion: 2
-        x: 468
-        y: 614
-        width: 150
-        height: 780
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 310ec7df2db40df4681c4e4befef97eb
-      internalID: 1262884165
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: arch
-      rect:
-        serializedVersion: 2
-        x: 630
-        y: 614
-        width: 630
-        height: 780
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb5721b80374b9f4294058ee7b7bc71c
-      internalID: -1072641686
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shelf_broken
-      rect:
-        serializedVersion: 2
-        x: 1272
-        y: 689
-        width: 450
-        height: 705
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b19ff0a4a8a5bad4ea25cbe76c9d07f6
-      internalID: 1362152501
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: gate
       rect:
         serializedVersion: 2
-        x: 1734
-        y: 818
-        width: 180
-        height: 576
+        x: 0
+        y: 0
+        width: 30
+        height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -282,35 +194,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: owl
-      rect:
-        serializedVersion: 2
-        x: 1926
-        y: 899
-        width: 300
-        height: 495
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3f7f7654873444459183eb6c14837e2
-      internalID: 431001075
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: lamp
       rect:
         serializedVersion: 2
-        x: 2238
-        y: 1004
-        width: 180
-        height: 390
+        x: 32
+        y: 31
+        width: 30
+        height: 65
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -329,10 +219,10 @@ TextureImporter:
       name: flame
       rect:
         serializedVersion: 2
-        x: 2430
-        y: 1004
-        width: 180
-        height: 390
+        x: 64
+        y: 31
+        width: 30
+        height: 65
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -348,59 +238,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: banner
-      rect:
-        serializedVersion: 2
-        x: 2622
-        y: 1004
-        width: 135
-        height: 390
-      alignment: 9
-      pivot: {x: 0.5, y: 1}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5610cf116bb43249b20c96f9fe0bed9
-      internalID: 693699764
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shelf_low
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 167
-        width: 390
-        height: 375
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30028f56dce5c4a4bb04bd8bb43818c3
-      internalID: 1076424142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: ink
       rect:
         serializedVersion: 2
-        x: 408
-        y: 167
-        width: 195
-        height: 375
+        x: 96
+        y: 33
+        width: 33
+        height: 63
       alignment: 9
-      pivot: {x: 0.5, y: 0}
+      pivot: {x: 0.49242425, y: 0.007936508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -414,213 +260,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chandelier
-      rect:
-        serializedVersion: 2
-        x: 615
-        y: 242
-        width: 450
-        height: 300
-      alignment: 9
-      pivot: {x: 0.5, y: 1}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62c9a68277b067d4c843100812bd2e61
-      internalID: -2051732844
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: desk
-      rect:
-        serializedVersion: 2
-        x: 1077
-        y: 287
-        width: 495
-        height: 255
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6c082f4a13a2d6f4a874475b5e32ea89
-      internalID: 694707840
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: post
-      rect:
-        serializedVersion: 2
-        x: 1584
-        y: 350
-        width: 60
-        height: 192
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7e21036cabfe08549bdf94faee28e20f
-      internalID: 577562570
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain
-      rect:
-        serializedVersion: 2
-        x: 1656
-        y: 350
-        width: 36
-        height: 192
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e6d8e2a5732b84346b1866e242e67eae
-      internalID: 1028950779
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: plat_4
-      rect:
-        serializedVersion: 2
-        x: 1704
-        y: 398
-        width: 384
-        height: 144
-      alignment: 9
-      pivot: {x: 0.5, y: 0.9270833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b98acc7caee42594e983995e23ef26bd
-      internalID: -153509679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: plat_6
-      rect:
-        serializedVersion: 2
-        x: 2100
-        y: 398
-        width: 576
-        height: 144
-      alignment: 9
-      pivot: {x: 0.5, y: 0.9270833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10f9ea3f0e62e16419cca2375d34fccc
-      internalID: -2138661523
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: plat_9
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 11
-        width: 864
-        height: 144
-      alignment: 9
-      pivot: {x: 0.5, y: 0.9270833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b2b88e390841f6d4fa9d7f8251e67d26
-      internalID: 291515337
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: books
-      rect:
-        serializedVersion: 2
-        x: 882
-        y: 20
-        width: 255
-        height: 135
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3d9b5dc185168a04c8de8d0ff1903ca2
-      internalID: 1126280828
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: scrolls
-      rect:
-        serializedVersion: 2
-        x: 1149
-        y: 50
-        width: 225
-        height: 105
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4c9eaa4046237c04db4a3812399ebb78
-      internalID: 1397669146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: book
       rect:
         serializedVersion: 2
-        x: 1386
-        y: 50
-        width: 126
-        height: 105
+        x: 131
+        y: 78
+        width: 21
+        height: 18
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.5138889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -637,10 +285,10 @@ TextureImporter:
       name: spikes
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 65
-        width: 384
-        height: 90
+        x: 154
+        y: 81
+        width: 64
+        height: 15
       alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -656,59 +304,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rubble
-      rect:
-        serializedVersion: 2
-        x: 1920
-        y: 65
-        width: 285
-        height: 90
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f286b94bb50be64dbe15aa5d977c6b6
-      internalID: 1481178698
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: page
-      rect:
-        serializedVersion: 2
-        x: 2217
-        y: 104
-        width: 60
-        height: 51
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 52540c8887b315c409d6e636b32090dd
-      internalID: 748211178
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: quill
       rect:
         serializedVersion: 2
-        x: 2289
-        y: 116
-        width: 135
-        height: 39
+        x: 220
+        y: 89
+        width: 23
+        height: 7
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.48913044, y: 0.53571427}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -735,30 +339,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      arch: -1072641686
-      banner: 693699764
       book: -1655407465
-      books: 1126280828
-      chain: 1028950779
-      chandelier: -2051732844
-      desk: 694707840
       flame: 802613738
       gate: 1594287985
       ink: -428219444
-      ladder: 1262884165
       lamp: -290729542
-      owl: 431001075
-      page: 748211178
-      plat_4: -153509679
-      plat_6: -2138661523
-      plat_9: 291515337
-      post: 577562570
       quill: 359107319
-      rubble: 1481178698
-      scrolls: 1397669146
-      shelf: 1565290191
-      shelf_broken: 1362152501
-      shelf_low: 1076424142
       spikes: 64985350
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

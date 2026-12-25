@@ -12,7 +12,7 @@ Shader "Ashenlum/PixelLight" {
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             struct A { float3 at : POSITION; float2 uv : TEXCOORD0; half4 tint : COLOR; };
             struct V { float4 at : SV_POSITION; float2 uv : TEXCOORD0; half4 tint : COLOR; };
-            V Vert(A i) { V o; o.at = TransformObjectToHClip(i.at); o.uv = i.uv; o.tint = i.tint; return o; }
+            V Vert(A i) { V o; o.at = TransformObjectToHClip(i.at); o.uv = i.uv; o.tint = i.tint * unity_SpriteColor; return o; }
             half4 Frag(V i) : SV_Target { return half4(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb * i.tint.rgb * i.tint.a, 0); }
             ENDHLSL
         }
