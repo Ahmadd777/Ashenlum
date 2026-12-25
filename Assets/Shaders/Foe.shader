@@ -7,7 +7,8 @@ Shader "Ashenlum/Foe" {
         _MaskTex ("Mask", 2D) = "white" {}
         _NormalMap ("Normal Map", 2D) = "bump" {}
         _FlashAmount ("Flash Amount", Range(0, 1)) = 0
-        _EdgeLight ("Edge", Range(0, 1)) = 1
+        _EdgeLight ("Edge", Range(0, 1)) = 0.45
+        _Own ("Its own colours, seen without any lamp", Range(0, 1)) = 0.3
         _EdgeWidth ("Edge in pixels at 1080 lines", Range(0, 6)) = 2.6
         [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
@@ -43,7 +44,7 @@ Shader "Ashenlum/Foe" {
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _FlashAmount, _EdgeLight, _EdgeWidth;
+                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own;
             CBUFFER_END
 
             Varyings LitVertex(Attributes input) {
@@ -74,6 +75,9 @@ Shader "Ashenlum/Foe" {
             half4 LitFragment(Varyings input) : SV_Target {
                 half4 c = CommonLitFragment(input, input.color);
                 half edge = Edge(input.uv, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a);
+                // Never black on black: a living thing keeps a little of its own colour in the darkest corner.
+                half4 own = input.color * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                c.rgb = max(c.rgb, own.rgb * _Own);
                 c.rgb = lerp(c.rgb, half3(0.90, 0.86, 0.78), edge * _EdgeLight);
                 c.rgb = lerp(c.rgb, 1, _FlashAmount);
                 return c;
@@ -103,7 +107,7 @@ Shader "Ashenlum/Foe" {
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _FlashAmount, _EdgeLight, _EdgeWidth;
+                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own;
             CBUFFER_END
 
             Varyings UnlitVertex(Attributes input) {
