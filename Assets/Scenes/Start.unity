@@ -11681,16 +11681,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -6.0699997, y: 34.980003}
-      - {x: -16.399998, y: 35.210003}
-      - {x: -140.11, y: 34.04}
-      - {x: -138.76001, y: -100.06}
-      - {x: 146.40001, y: -100.06}
-      - {x: 146.40001, y: -63.1}
-      - {x: 104.100006, y: -63.1}
-      - {x: 98.73999, y: -29.67}
-      - {x: 113.76001, y: 34}
-      - {x: 28.64, y: 35.88}
+    - - {x: -140.11002, y: -100.06}
+      - {x: 152.90001, y: -100.06}
+      - {x: 152.90001, y: 35.880005}
+      - {x: -140.11002, y: 35.880005}
   m_UseDelaunayMesh: 1
 --- !u!1001 &1155527193
 PrefabInstance:
@@ -13133,6 +13127,11 @@ MonoBehaviour:
   overRoof: 2.5
   besideWall: 3.5
   settle: 0.28
+  fallTime: 0.3
+  fallSpeed: 15
+  fallAhead: 11.5
+  aheadIn: 0.4
+  aheadOut: 0.3
 --- !u!114 &1299769778
 MonoBehaviour:
   m_ObjectHideFlags: 0

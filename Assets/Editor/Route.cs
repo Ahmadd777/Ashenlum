@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Plays a way through the game from a few lines of text and films it. In play mode (Playtest.Begin first): Route.Play("Temp/route.txt").
-//   slot 2 | scene Town | put 16 60 | wait 1.5 | film Temp/a.mp4 | stills Temp/a | watch Temp/a.txt | cut (ends film, stills and watch)
+//   slot 2 | scene Town | scene Right Right_2 (by that entrance) | put 16 60 | wait 1.5 | film Temp/a.mp4 | stills Temp/a | watch Temp/a.txt | cut (ends film, stills and watch)
 //   run 34 | leap 66 | hop 0.4 | hold 1 0.5 | strike 3 | land | cross Town
 // What happened stands in <route>.log, a line for every step, and DONE at the end.
 public static class Route {
@@ -57,7 +57,7 @@ public static class Route {
             string[] w = line.Split(' ');
             switch (w[0]) {
                 case "slot": GameManager.Instance.LoadProfile(int.Parse(w[1])); yield return new WaitForSecondsRealtime(5f); break;
-                case "scene": hero = null; GameManager.Instance.GoToScene(w[1], ""); yield return new WaitForSecondsRealtime(5f); Find(); break;
+                case "scene": hero = null; GameManager.Instance.GoToScene(w[1], w.Length > 2 ? w[2] : ""); yield return new WaitForSecondsRealtime(5f); Find(); break;
                 case "put": Find(); hero.position = new Vector2(Number(w[1]), Number(w[2])); hero.linearVelocity = Vector2.zero; break;
                 case "wait": yield return new WaitForSeconds(Number(w[1])); break;
                 case "film":

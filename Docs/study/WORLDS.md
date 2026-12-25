@@ -49,3 +49,19 @@ he can stand, what moves and who lives there. Unity builds the scene from that l
 2. The toy of the region in grey, tried by hand.
 3. Six to ten rooms: seen early, a loop, a way back. Rules in `REDESIGN.md`.
 4. Creatures, then the boss, who uses the toy.
+
+## The first boss: The Weigher (hanging town)
+
+One sentence: **the arena is a pair of scales, and she is heavier than you.**
+
+- Who: a shoebill, grey, stooped, as tall as a door (about 72 dots). She weighed the bread of the town. Nobody has come for bread in years, so she weighs whoever comes. Iron weights hang from her belt; the bill is a scoop.
+- Where: past the gallery, x 128 to 176, y 44 to 72, under the same branch. Two pans of wicker, 13 units wide each, 3 apart, on one beam. Below is the fog. Beyond her the way to the glass house, a gap only the dash can cross.
+- The scales: the difference in weight decides the height, softly, up to 6 units each way. Nobody: level. He is 1, she is 4, an iron weight is 1.
+- What she does, each with a warning of 700 ms or more:
+  1. **Drop.** She goes up out of the picture, a shadow lies on one pan, she comes down on it. That pan falls, the other throws him up. In the air over her he sees her back: her bill is stuck in the wicker for 1.4 s. This is the best moment to hit her, and he gets it by standing on the *other* pan.
+  2. **Scoop.** Bill low, drawn back, once along her pan. Jump over it or be on the other pan.
+  3. **Weights.** Three irons in an arc onto his pan. Each one that lies there makes it heavier, towards the fog. A blow knocks an iron off, and one knocked at her hurts her.
+  4. **Tilt** (from half her life on). She walks to the outer end of her pan, and both pans lean.
+- From a third of her life on: the rope frays, the pans swing, the pauses are shorter. She is the first creature in the game that shows him his own rule: the closer to the end, the stronger.
+- Her end: she takes off the belt, weight by weight, and her pan rises with every one. When the last is gone she is lighter than he is, and goes up out of the picture. No blood. The dash lies in the empty pan.
+- Until she is there, the dash lies in the gallery (`town_dash` in town.py). It has to go when she comes.

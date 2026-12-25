@@ -70,6 +70,7 @@ public static class PlaceBuilder {
             switch (t.kind) {
                 case "foe": RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
                 case "money": RegionKit.Money(t.id, t.x, t.y); break;
+                case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
                 case "rest": RegionKit.Rest(t.id, t.x, t.y); rests.Add((t.id, t.what)); break;
                 default: Debug.LogError("[PLACE] nobody knows a " + t.kind); break;
             }

@@ -1218,6 +1218,20 @@
 ],
 "things": [
 {
+"kind": "prize",
+"id": "town_dash",
+"what": "coreAbility|Assets/Data/Abilities/Dash - Core.asset",
+"x": 108.4,
+"y": 61.0
+},
+{
+"kind": "prize",
+"id": "town_secret",
+"what": "strength|Assets/Data/Strengths/StrengthUpgrade.asset",
+"x": 100.2,
+"y": 57.0
+},
+{
 "kind": "rest",
 "id": "town_checkpoint",
 "what": "The Hanging Town",
