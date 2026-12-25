@@ -55,7 +55,24 @@ Six sheets: sky, far tree, hall, pillars and saints, the floor he walks on, blac
 - Every top one can stand on has a pale lip of ash, three dots high. Nothing else has it.
 - Stone gets darker with the distance from the air, until it is black.
 
-## E. Into Unity, when he says yes
+## E. Into Unity
+
+**Tried on 2026-12-25** in a scene of its own, `Assets/Scenes/PixelRoom.unity` (not in the build, no door leads there): the real hero, the real enemy code, new pictures.
+The way: `pack.py` and `room.py` draw, `unity.py` brings the sheets over, the menu Ashenlum > Pixel room imports, builds the enemy and the scene. `PixelTest.Film(s)` and `PixelTest.Moves()` play it alone and film it.
+A scene is in dots if a `PixelWorld` stands in it. Then `PixelHero` takes the place of `HeroBody`, `HeroFire` and `WeaponView`, `PixelSpark` that of the hit star, and the ash over the picture (`Ash.shader`) is off.
+
+What it taught:
+1. **The painted rooms are filmed with a lens of 100 degrees.** Even dots and Cinemachine's limiter need a flat camera (`orthographic`, size 11.25).
+2. **A cleared tilemap keeps its old walls.** Switch its colliders off or build them again.
+3. **The blow lands when the key is pressed**, so his picture begins at the arc. The wind-up is for the film only.
+4. **The state `Dead` is written over in the next frame.** His death goes by his health.
+5. **Light is added, not laid over** (`PixelLight.shader`, strength 0.6). Laid over, it was a red dome.
+6. **The enemy's root is at its feet**, so a hit light at its position lies on the floor. It stands where the blade met the box.
+
+Still from the painted style: the bar and the words, the cracks at the rim near death, the feathers of the dash.
+
+### When he says yes
+
 
 Pictures at 16 dots per unit, no filter, no compression, no mipmaps; the Pixel Perfect Camera of URP at 640 x 360; positions rounded when drawn, never in the physics.
 Hit boxes come from the picture, frame by frame (the boss's box today is a tall box even when he flies flat). The hero's look when hurt is already the

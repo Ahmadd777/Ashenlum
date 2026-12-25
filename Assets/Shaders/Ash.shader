@@ -27,6 +27,8 @@ Shader "Ashenlum/Ash" {
             float _Low, _Air, _Body, _Curve, _Calm, _Fog, _Tint, _Edge;
             float4 _InkView, _InkHero;
             float _InkLife, _InkGain;
+            // Set by PixelWorld: a room in dots has every colour chosen already.
+            float _PixelRoom;
             float4 _InkDoors[8], _InkDoorTints[8];
 
             float3 See(float2 uv) { return LinearToSRGB(saturate(SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_LinearClamp, uv).rgb)); }
@@ -34,6 +36,7 @@ Shader "Ashenlum/Ash" {
 
             half4 Frag(Varyings input) : SV_Target {
                 float2 uv = input.texcoord;
+                if (_PixelRoom > 0.5) return half4(SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv).rgb, 1);
                 float3 c = See(uv);
                 float2 at = _InkView.xy + (uv - 0.5) * 2 * _InkView.zw, unit = 0.5 / max(1, _InkView.zw);
 

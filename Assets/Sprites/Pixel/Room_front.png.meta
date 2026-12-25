@@ -1,0 +1,1443 @@
+fileFormatVersion: 2
+guid: a20395319e09f5f4aace9fa894b6d0af
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 703299354052898932
+    second: Room_front_0
+  - first:
+      213: -5429589912256164070
+    second: Room_front_1
+  - first:
+      213: 5730863740487573238
+    second: Room_front_2
+  - first:
+      213: 1734242927761224516
+    second: Room_front_3
+  - first:
+      213: 4705904328497603685
+    second: Room_front_4
+  - first:
+      213: 2261761181071249374
+    second: Room_front_5
+  - first:
+      213: 4367790448859561436
+    second: Room_front_6
+  - first:
+      213: 4795384695448375514
+    second: Room_front_7
+  - first:
+      213: 4264345885377344004
+    second: Room_front_8
+  - first:
+      213: 926616148497164504
+    second: Room_front_9
+  - first:
+      213: 6555631577655355938
+    second: Room_front_10
+  - first:
+      213: 2122998106676906290
+    second: Room_front_11
+  - first:
+      213: 4647738173201582507
+    second: Room_front_12
+  - first:
+      213: 7168197698490158831
+    second: Room_front_13
+  - first:
+      213: -4146691830033656697
+    second: Room_front_14
+  - first:
+      213: -1212684385043128738
+    second: Room_front_15
+  - first:
+      213: 9049929668540933025
+    second: Room_front_16
+  - first:
+      213: 7404169216292433308
+    second: Room_front_17
+  - first:
+      213: -3396770214166287507
+    second: Room_front_18
+  - first:
+      213: -7005937244730776476
+    second: Room_front_19
+  - first:
+      213: 5303982982892640281
+    second: Room_front_20
+  - first:
+      213: 3819108414696026429
+    second: Room_front_21
+  - first:
+      213: -7995364175038572451
+    second: Room_front_22
+  - first:
+      213: 4280572167075172146
+    second: Room_front_23
+  - first:
+      213: 8948579087474537856
+    second: Room_front_24
+  - first:
+      213: 504110198221440524
+    second: Room_front_25
+  - first:
+      213: 2842774135129142903
+    second: Room_front_26
+  - first:
+      213: -5060851069001268901
+    second: Room_front_27
+  - first:
+      213: 6757426611001303501
+    second: Room_front_28
+  - first:
+      213: -2893587741864898995
+    second: Room_front_29
+  - first:
+      213: -2562507388213890304
+    second: Room_front_30
+  - first:
+      213: 882887109089192526
+    second: Room_front_31
+  - first:
+      213: 3075129065832739463
+    second: Room_front_32
+  - first:
+      213: 2502411066998379421
+    second: Room_front_33
+  - first:
+      213: -6410966602545433565
+    second: Room_front_34
+  - first:
+      213: -6761584518344353011
+    second: Room_front_35
+  - first:
+      213: 7219921664842510745
+    second: Room_front_36
+  - first:
+      213: -3459521318634339896
+    second: Room_front_37
+  - first:
+      213: 6268750064416585535
+    second: Room_front_38
+  - first:
+      213: 4190497929010099088
+    second: Room_front_39
+  - first:
+      213: 8842888398414253740
+    second: Room_front_40
+  - first:
+      213: -3457177934617023441
+    second: Room_front_41
+  - first:
+      213: -7266576606755263307
+    second: Room_front_42
+  - first:
+      213: 5167990448247631404
+    second: Room_front_43
+  - first:
+      213: -2455238784065627752
+    second: Room_front_44
+  - first:
+      213: 2898998890573427393
+    second: Room_front_45
+  - first:
+      213: -2115568543118152583
+    second: Room_front_46
+  - first:
+      213: 4823877448075502276
+    second: Room_front_47
+  - first:
+      213: -2910679416503085417
+    second: Room_front_48
+  - first:
+      213: 4492724941067760944
+    second: Room_front_49
+  - first:
+      213: -3056217419802421369
+    second: Room_front_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 6
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Room_front_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 275
+        width: 202
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470b519490f92c900800000000000000
+      internalID: 703299354052898932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_1
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 332
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1f4de3fdb836a4b0800000000000000
+      internalID: -5429589912256164070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_2
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 267
+        width: 125
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe9de3653e188f40800000000000000
+      internalID: 5730863740487573238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_3
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 355
+        width: 30
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443f07f11c4411810800000000000000
+      internalID: 1734242927761224516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_4
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 320
+        width: 58
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 564a217cd0bbe4140800000000000000
+      internalID: 4705904328497603685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_5
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 346
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf05849fc3636f10800000000000000
+      internalID: 2261761181071249374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_6
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 190
+        width: 262
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd3e9d85428d9c30800000000000000
+      internalID: 4367790448859561436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_7
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 261
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad09b8539f0ac8240800000000000000
+      internalID: 4795384695448375514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_8
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 197
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402b0514dfffd2b30800000000000000
+      internalID: 4264345885377344004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_9
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 200
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d860564a700cdc00800000000000000
+      internalID: 926616148497164504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_10
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 182
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a2b78cf284afa50800000000000000
+      internalID: 6555631577655355938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 51
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239cd47a787667d10800000000000000
+      internalID: 2122998106676906290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_12
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 9
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba904b66e35108040800000000000000
+      internalID: 4647738173201582507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_13
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee474af3dd8a7360800000000000000
+      internalID: 7168197698490158831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_14
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 0
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78454dd20cdf376c0800000000000000
+      internalID: -4146691830033656697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e57d41afdab2fe0800000000000000
+      internalID: -1212684385043128738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_16
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3a6afb51fc79d70800000000000000
+      internalID: 9049929668540933025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_17
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 0
+        width: 8
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d2ef95ca4e0c660800000000000000
+      internalID: 7404169216292433308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_18
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 0
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6badf0bc7f3cd0d0800000000000000
+      internalID: -3396770214166287507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_19
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 0
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464a429e139e5ce90800000000000000
+      internalID: -7005937244730776476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_20
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 40
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9185806db688b9940800000000000000
+      internalID: 5303982982892640281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_21
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 0
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3179a06ed2300530800000000000000
+      internalID: 3819108414696026429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_22
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 0
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5811f0e4a2ca0190800000000000000
+      internalID: -7995364175038572451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_23
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 0
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f80fdd4b5a76b30800000000000000
+      internalID: 4280572167075172146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_24
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 0
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 085b869b44dbf2c70800000000000000
+      internalID: 8948579087474537856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_25
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 0
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0604aced85fef600800000000000000
+      internalID: 504110198221440524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_26
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 0
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7767a05a300937720800000000000000
+      internalID: 2842774135129142903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_27
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 0
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51060b24ce34c9b0800000000000000
+      internalID: -5060851069001268901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_28
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 0
+        width: 43
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1218843b337cd50800000000000000
+      internalID: 6757426611001303501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_29
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 0
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ec7b79749e7d7d0800000000000000
+      internalID: -2893587741864898995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_30
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 0
+        width: 34
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003723f6b15207cd0800000000000000
+      internalID: -2562507388213890304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_31
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 0
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a6802e525a04c00800000000000000
+      internalID: 882887109089192526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_32
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 0
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7827077b79d0daa20800000000000000
+      internalID: 3075129065832739463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_33
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 0
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93d17a6b995ab220800000000000000
+      internalID: 2502411066998379421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_34
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 0
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324f26c77dba707a0800000000000000
+      internalID: -6410966602545433565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_35
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 0
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bdd4974b60a22a0800000000000000
+      internalID: -6761584518344353011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_36
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 0
+        width: 6
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991b51b5080523460800000000000000
+      internalID: 7219921664842510745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_37
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 0
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1c8e5a0bf4dffc0800000000000000
+      internalID: -3459521318634339896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_38
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 0
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37f14768f21ff650800000000000000
+      internalID: 6268750064416585535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_39
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09338aa0aa3a72a30800000000000000
+      internalID: 4190497929010099088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_40
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 0
+        width: 65
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae87ef852048ba70800000000000000
+      internalID: 8842888398414253740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_41
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 0
+        width: 42
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c65d14cf2a500d0800000000000000
+      internalID: -3457177934617023441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_42
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 0
+        width: 78
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc603d731fe72b90800000000000000
+      internalID: -7266576606755263307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_43
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 0
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e69667ee368b740800000000000000
+      internalID: 5167990448247631404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_44
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 0
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8999105955d3dedd0800000000000000
+      internalID: -2455238784065627752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_45
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 0
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c271e4a1205b3820800000000000000
+      internalID: 2898998890573427393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_46
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ca3796e9df3a2e0800000000000000
+      internalID: -2115568543118152583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_47
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 0
+        width: 52
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2ee842bfad1f240800000000000000
+      internalID: 4823877448075502276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_48
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 0
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796da4cfd703b97d0800000000000000
+      internalID: -2910679416503085417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_49
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 0
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035b1e9c78d595e30800000000000000
+      internalID: 4492724941067760944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room_front_50
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 0
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787d05003722695d0800000000000000
+      internalID: -3056217419802421369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Room_front_0: 703299354052898932
+      Room_front_1: -5429589912256164070
+      Room_front_10: 6555631577655355938
+      Room_front_11: 2122998106676906290
+      Room_front_12: 4647738173201582507
+      Room_front_13: 7168197698490158831
+      Room_front_14: -4146691830033656697
+      Room_front_15: -1212684385043128738
+      Room_front_16: 9049929668540933025
+      Room_front_17: 7404169216292433308
+      Room_front_18: -3396770214166287507
+      Room_front_19: -7005937244730776476
+      Room_front_2: 5730863740487573238
+      Room_front_20: 5303982982892640281
+      Room_front_21: 3819108414696026429
+      Room_front_22: -7995364175038572451
+      Room_front_23: 4280572167075172146
+      Room_front_24: 8948579087474537856
+      Room_front_25: 504110198221440524
+      Room_front_26: 2842774135129142903
+      Room_front_27: -5060851069001268901
+      Room_front_28: 6757426611001303501
+      Room_front_29: -2893587741864898995
+      Room_front_3: 1734242927761224516
+      Room_front_30: -2562507388213890304
+      Room_front_31: 882887109089192526
+      Room_front_32: 3075129065832739463
+      Room_front_33: 2502411066998379421
+      Room_front_34: -6410966602545433565
+      Room_front_35: -6761584518344353011
+      Room_front_36: 7219921664842510745
+      Room_front_37: -3459521318634339896
+      Room_front_38: 6268750064416585535
+      Room_front_39: 4190497929010099088
+      Room_front_4: 4705904328497603685
+      Room_front_40: 8842888398414253740
+      Room_front_41: -3457177934617023441
+      Room_front_42: -7266576606755263307
+      Room_front_43: 5167990448247631404
+      Room_front_44: -2455238784065627752
+      Room_front_45: 2898998890573427393
+      Room_front_46: -2115568543118152583
+      Room_front_47: 4823877448075502276
+      Room_front_48: -2910679416503085417
+      Room_front_49: 4492724941067760944
+      Room_front_5: 2261761181071249374
+      Room_front_50: -3056217419802421369
+      Room_front_6: 4367790448859561436
+      Room_front_7: 4795384695448375514
+      Room_front_8: 4264345885377344004
+      Room_front_9: 926616148497164504
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -132,6 +132,7 @@ public class PlayerCombat : MonoBehaviour {
     }
 
     private WeaponView view;
+    private PixelHero dots;
     private bool drawing;
 
     // The katana's blow is ready. WeaponView shows it, so the player never has to count.
@@ -185,6 +186,10 @@ public class PlayerCombat : MonoBehaviour {
 
     // Start, not Awake: PlayerMovement finds the picture in its own Awake.
     private void Start() {
+        if (PixelWorld.Here) {
+            dots = PixelHero.Attach(movement.Body, state);
+            return;
+        }
         // First: it changes what he is drawn with, and the arms take the same.
         HeroFire.Attach(movement.Body, state);
         HeroBody.Attach(movement.Body, state);
@@ -266,8 +271,13 @@ public class PlayerCombat : MonoBehaviour {
 
         SoundManager.Play(drawing ? SoundId.DrawCut : weapon != null ? weapon.swing : SoundId.Attack);
 
-        SpawnSlash(attackType);
-        view.Swing(attackType == AttackType.Up ? 90f : attackType == AttackType.Down ? -90f : 0f, drawing);
+        float aim = attackType == AttackType.Up ? 90f : attackType == AttackType.Down ? -90f : 0f;
+        // In dots the arc is part of his picture.
+        if (dots != null) dots.Swing(aim);
+        else {
+            SpawnSlash(attackType);
+            view.Swing(aim, drawing);
+        }
         activeCollider.enabled = true;
 
         ProcessAttackHit(activeCollider, attackType);
@@ -376,7 +386,9 @@ public class PlayerCombat : MonoBehaviour {
 
                 Transform hitTransform = ((MonoBehaviour)damageable).transform;
 
-                effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
+                // In dots the light stands where the blade met the body, not at its feet.
+                if (dots != null) PixelSpark.Show(results[i].ClosestPoint(activeCollider.bounds.center), state.IsFacingRight, attackType != AttackType.Side);
+                else effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
                 if (blow) FinishChain(hitTransform.position);
 
                 if (!struck) {

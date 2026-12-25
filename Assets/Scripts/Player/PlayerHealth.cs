@@ -229,6 +229,13 @@ public class PlayerHealth : MonoBehaviour {
 
     // The scene reloads on respawn, so the swapped material and hidden sprites never need undoing.
     private IEnumerator DeathRoutine() {
+        // In dots he falls and burns down to ash himself, so there is nothing to hide.
+        if (PixelWorld.Here) {
+            yield return new WaitForSecondsRealtime(0.75f);
+            GameManager.Instance.PlayerDied(respawnDelay);
+            yield break;
+        }
+
         SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
 
         if (flashMaterial != null) {

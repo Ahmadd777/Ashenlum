@@ -24,4 +24,16 @@ if not which or 'fx' in which:
     d = Dots(14, 20); d.flat([(5, 17), (9, 17), (8.5, 13), (7, 11), (5.5, 13)], 'cloak', 1., amb=.2)
     sheet('fx', dict(low=[(c, 90) for c in low], mid=[(c, 90) for c in mid], big=[(c, 85) for c in big], pip=[(c, 110) for c in pip], out=[(d.done(), 100)]), 80, 74, 40, 68)
     glow('warm', 150, (150, 74, 26), 7, 1.15); glow('small', 44, (64, 32, 12), 4); glow('half', 90, (110, 56, 20), 6, 1.1)
+if not which or 'hit' in which:                          # where a blow lands: one long cut of light, then chips of it that fly on
+    def star(k):
+        d = Dots(72, 72); r = np.random.default_rng(5); c = v2(36, 36)
+        for a, l, w in ((-.12, 33, 3.4), (3.02, 24, 3.0), (-1.0, 17, 2.3), (2.2, 14, 2.2), (1.25, 12, 2.), (-2.15, 15, 2.2)):
+            u = v2(np.cos(a), np.sin(a)); n = v2(-u[1], u[0]); s, e, w = ((0, .8, w), (.18, 1., w * .8), (.6, 1.08, w * .5), (2, 2, 0))[k]
+            if w: d.flat([c + u * l * s - n * w * (.3 + (k == 0)), c + u * l * s + n * w * (.3 + (k == 0)), c + u * l * e], 'bone', 1., amb=.95 - .16 * k, shade=0)
+        if k == 0: d.bone(c, c + v2(.1, 0), 6.5, 6.5, 'bone', amb=.95, shade=0)
+        for i in range(9):
+            a, q = r.uniform(-1.1, 1.1) + (np.pi if i > 6 else 0), r.uniform(9, 17); p = c + v2(np.cos(a), np.sin(a) * .8) * q * (.7 + .42 * k) + v2(0, .7 * k * k)
+            if k and (k < 3 or i % 2): z = 1.5 - .25 * k; d.flat([p + v2(-z, -z), p + v2(z, -z), p + v2(z, z), p + v2(-z, z)], 'fire' if i % 3 == 0 else 'bone', .5, amb=.8 - .1 * k, shade=0)
+        return d.done(rim=0)
+    sheet('hit', dict(hit=[(star(k), ms) for k, ms in enumerate((45, 50, 60, 70))]), 72, 72, 36, 36)
 json.dump(book, open(f'{o}/book_{"_".join(which) or "all"}.json', 'w'), default=int)
