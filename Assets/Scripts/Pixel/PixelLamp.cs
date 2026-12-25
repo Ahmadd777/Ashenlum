@@ -21,7 +21,8 @@ public class PixelLamp : MonoBehaviour {
 
     private void Start() {
         if (round == null) round = Resources.Load<Sprite>("Pixel/Glow");
-        if (add == null) add = new Material(Shader.Find("Ashenlum/PixelLight"));
+        // A shader that is only looked up by its name is left out of the finished game. The material carries it in.
+        if (add == null) add = Resources.Load<Material>("Pixel/Light");
         glow = new GameObject("Glow").AddComponent<SpriteRenderer>();
         glow.transform.SetParent(transform, false);
         glow.sprite = round;

@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 690f0e4385cbdeb419dbec9a68ea83d1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -510373684678017496
+    second: Weigher_0
+  - first:
+      213: -379892274511111020
+    second: Weigher_1
+  - first:
+      213: -1052848755816735497
+    second: Weigher_2
+  - first:
+      213: -1982104385226339489
+    second: Weigher_3
+  - first:
+      213: 7769693105511112748
+    second: Weigher_4
+  - first:
+      213: -8054415487171924149
+    second: Weigher_5
+  - first:
+      213: -5781531633188689134
+    second: Weigher_6
+  - first:
+      213: -9153947440950214905
+    second: Weigher_7
+  - first:
+      213: 2728545262034881498
+    second: Weigher_8
+  - first:
+      213: 4400633932043418090
+    second: Weigher_9
+  - first:
+      213: 7387706582898038106
+    second: Weigher_10
+  - first:
+      213: 8853697566088326148
+    second: Weigher_11
+  - first:
+      213: 8220770862226362194
+    second: Weigher_12
+  - first:
+      213: -1913678614438615475
+    second: Weigher_13
+  - first:
+      213: -4219966525356287697
+    second: Weigher_14
+  - first:
+      213: -226360265876761011
+    second: Weigher_15
+  - first:
+      213: -6496742527944617466
+    second: Weigher_16
+  - first:
+      213: -4387774479127065461
+    second: Weigher_17
+  - first:
+      213: 1975930027753123630
+    second: Weigher_18
+  - first:
+      213: -7017371847629419323
+    second: Weigher_19
+  - first:
+      213: 1818363764780782874
+    second: Weigher_20
+  - first:
+      213: 3347205323254737625
+    second: Weigher_21
+  - first:
+      213: 2031904215422143236
+    second: Weigher_22
+  - first:
+      213: 7326589595331708276
+    second: Weigher_23
+  - first:
+      213: 3544803629836890477
+    second: Weigher_24
+  - first:
+      213: -1717394416928887155
+    second: Weigher_25
+  - first:
+      213: -7241059301728457529
+    second: Weigher_26
+  - first:
+      213: 5827396143620630322
+    second: Weigher_27
+  - first:
+      213: -250990510312471234
+    second: Weigher_28
+  - first:
+      213: -220265222826333288
+    second: Weigher_29
+  - first:
+      213: -1860551122307097071
+    second: Weigher_30
+  - first:
+      213: 4026679562128470394
+    second: Weigher_31
+  - first:
+      213: -669843007674059474
+    second: Weigher_32
+  - first:
+      213: -3837365799937989654
+    second: Weigher_33
+  - first:
+      213: 565711549726870932
+    second: Weigher_34
+  - first:
+      213: -6977983122250043611
+    second: Weigher_35
+  - first:
+      213: -5922969571730769804
+    second: Weigher_36
+  - first:
+      213: 5751753838190958185
+    second: Weigher_37
+  - first:
+      213: -989271235640649366
+    second: Weigher_38
+  - first:
+      213: -1156334034650064386
+    second: Weigher_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Weigher_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 584
+        width: 91
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e3f0e76d9cae8f0800000000000000
+      internalID: -510373684678017496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_1
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 584
+        width: 91
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c99d43df95abaf0800000000000000
+      internalID: -379892274511111020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_2
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 584
+        width: 91
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcd45382a78361f0800000000000000
+      internalID: -1052848755816735497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_3
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 584
+        width: 91
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b07d230962e74e0800000000000000
+      internalID: -1982104385226339489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_4
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 584
+        width: 94
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20aacfb6be73db60800000000000000
+      internalID: 7769693105511112748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 584
+        width: 95
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f66bdd9c7f83090800000000000000
+      internalID: -8054415487171924149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_6
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 584
+        width: 94
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21baa1a8c9fd3cfa0800000000000000
+      internalID: -5781531633188689134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_7
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 584
+        width: 92
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ff0995d45a6f080800000000000000
+      internalID: -9153947440950214905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_8
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 440
+        width: 89
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb0a29957dbdd520800000000000000
+      internalID: 2728545262034881498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_9
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 440
+        width: 112
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae97af1ee31321d30800000000000000
+      internalID: 4400633932043418090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_10
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 440
+        width: 108
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55d372def7668660800000000000000
+      internalID: 7387706582898038106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_11
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 442
+        width: 110
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c6f670707aeda70800000000000000
+      internalID: 8853697566088326148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_12
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 448
+        width: 107
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f42ee2b8b061270800000000000000
+      internalID: 8220770862226362194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_13
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 450
+        width: 88
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46ef14707f3175e0800000000000000
+      internalID: -1913678614438615475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_14
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 440
+        width: 106
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f295914bdcaaf65c0800000000000000
+      internalID: -4219966525356287697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_15
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 440
+        width: 102
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d461729998ecbdcf0800000000000000
+      internalID: -226360265876761011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_16
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 296
+        width: 102
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60210b0971fe6d5a0800000000000000
+      internalID: -6496742527944617466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_17
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 296
+        width: 99
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c4b11db5e7b13c0800000000000000
+      internalID: -4387774479127065461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_18
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 296
+        width: 109
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fa04d24e9eb6b10800000000000000
+      internalID: 1975930027753123630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_19
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 296
+        width: 75
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ccc835fb794d9e90800000000000000
+      internalID: -7017371847629419323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_20
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 296
+        width: 69
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a155330c5302c3910800000000000000
+      internalID: 1818363764780782874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_21
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 294
+        width: 68
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da25ead189a37e20800000000000000
+      internalID: 3347205323254737625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_22
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 289
+        width: 121
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b0bd15e16c23c10800000000000000
+      internalID: 2031904215422143236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_23
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 290
+        width: 121
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475c1d44b664da560800000000000000
+      internalID: 7326589595331708276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_24
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 152
+        width: 102
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6171f2ce1ca13130800000000000000
+      internalID: 3544803629836890477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_25
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 152
+        width: 72
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ee6bf70e69a28e0800000000000000
+      internalID: -1717394416928887155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_26
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 152
+        width: 90
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccefea0ee6928b90800000000000000
+      internalID: -7241059301728457529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_27
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 152
+        width: 113
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2372df1fae11fd050800000000000000
+      internalID: 5827396143620630322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_28
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 152
+        width: 114
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35c4dee57d448cf0800000000000000
+      internalID: -250990510312471234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_29
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 152
+        width: 80
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b601562f571fcf0800000000000000
+      internalID: -220265222826333288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_30
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 152
+        width: 81
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e5e64ac9efd26e0800000000000000
+      internalID: -1860551122307097071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_31
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 152
+        width: 102
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a713efc3ab3a1e730800000000000000
+      internalID: 4026679562128470394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_32
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 8
+        width: 95
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25fe40655d34b6f0800000000000000
+      internalID: -669843007674059474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_33
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 8
+        width: 76
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3a67dd220febac0800000000000000
+      internalID: -3837365799937989654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_34
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 8
+        width: 76
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d4ece38afc9d700800000000000000
+      internalID: 565711549726870932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_35
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 8
+        width: 76
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f6d9d3259392f90800000000000000
+      internalID: -6977983122250043611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_36
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 8
+        width: 76
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4783a854e826dcda0800000000000000
+      internalID: -5922969571730769804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_37
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 8
+        width: 89
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9669cd844a552df40800000000000000
+      internalID: 5751753838190958185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_38
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 14
+        width: 109
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6990257d076542f0800000000000000
+      internalID: -989271235640649366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weigher_39
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 17
+        width: 114
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef91dfe6250e3ffe0800000000000000
+      internalID: -1156334034650064386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Weigher_0: -510373684678017496
+      Weigher_1: -379892274511111020
+      Weigher_10: 7387706582898038106
+      Weigher_11: 8853697566088326148
+      Weigher_12: 8220770862226362194
+      Weigher_13: -1913678614438615475
+      Weigher_14: -4219966525356287697
+      Weigher_15: -226360265876761011
+      Weigher_16: -6496742527944617466
+      Weigher_17: -4387774479127065461
+      Weigher_18: 1975930027753123630
+      Weigher_19: -7017371847629419323
+      Weigher_2: -1052848755816735497
+      Weigher_20: 1818363764780782874
+      Weigher_21: 3347205323254737625
+      Weigher_22: 2031904215422143236
+      Weigher_23: 7326589595331708276
+      Weigher_24: 3544803629836890477
+      Weigher_25: -1717394416928887155
+      Weigher_26: -7241059301728457529
+      Weigher_27: 5827396143620630322
+      Weigher_28: -250990510312471234
+      Weigher_29: -220265222826333288
+      Weigher_3: -1982104385226339489
+      Weigher_30: -1860551122307097071
+      Weigher_31: 4026679562128470394
+      Weigher_32: -669843007674059474
+      Weigher_33: -3837365799937989654
+      Weigher_34: 565711549726870932
+      Weigher_35: -6977983122250043611
+      Weigher_36: -5922969571730769804
+      Weigher_37: 5751753838190958185
+      Weigher_38: -989271235640649366
+      Weigher_39: -1156334034650064386
+      Weigher_4: 7769693105511112748
+      Weigher_5: -8054415487171924149
+      Weigher_6: -5781531633188689134
+      Weigher_7: -9153947440950214905
+      Weigher_8: 2728545262034881498
+      Weigher_9: 4400633932043418090
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
