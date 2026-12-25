@@ -196,4 +196,8 @@ Round stones with lines round them had been the most childish thing on every scr
 - No single plate may stand out. A dark patch that comes back every 16 units is seen as a pattern at once.
 - The top of the floor stays straight and pale. He stands on it.
 
-What it showed: the hearth stone, the big bird statues at the borders, the furniture of each region and the townspeople are now the oldest things.
+**The hearth** (`hearth.py`, `HearthFire.cs`): two stone wings round a bowl of old ash. Cold it is only stone. Lit, fire runs from the bowl up the quills.
+The old one was a stone with a blue star, which said nothing about fire. A thing he uses must show in its shape what it is for.
+The flame is a picture of its own that moves, and it is the hero's own fire, because he gave it. The lighting took 0.15 s and nobody could see it. It takes 1.1 s now.
+
+What it showed: the big bird statues at the borders, the furniture of each region and the townspeople are now the oldest things.

@@ -61,7 +61,11 @@ public class CheckPoint : Interactable {
     protected override string PromptVerb => Discovered ? "Rest" : $"Give light ({price})";
 
     // Start, not Awake: GameManager is up by then, so the saved state can be read.
-    private void Start() => Apply(true);
+    private void Start() {
+        SpriteRenderer stone = GetComponentInChildren<SpriteRenderer>();
+        if (stone != null && glow != null) HearthFire.Attach(stone, glow, litIntensity);
+        Apply(true);
+    }
 
     // instant skips the clip and the rise. Without it, re-entering a scene would play the
     // discovery again on a checkpoint that was lit hours ago.
