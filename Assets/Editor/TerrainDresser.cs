@@ -21,14 +21,15 @@ public static class TerrainDresser {
             t.textureType = n == "Rock" ? TextureImporterType.Sprite : TextureImporterType.Default;
             if (n == "Rock") {
                 t.spriteImportMode = SpriteImportMode.Single;
-                t.spritePixelsPerUnit = 64f;
+                t.spritePixelsPerUnit = 128f;
                 var s = new TextureImporterSettings();
                 t.ReadTextureSettings(s);
                 s.spriteMeshType = SpriteMeshType.FullRect;
                 t.SetTextureSettings(s);
             }
             t.alphaIsTransparency = true;
-            t.mipmapEnabled = false;
+            // The stone is drawn twice as fine as the screen shows it. Without smaller copies it would shimmer.
+            t.mipmapEnabled = n == "Rock";
             t.wrapModeU = TextureWrapMode.Repeat;
             t.wrapModeV = n == "Rock" ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
             t.textureCompression = TextureImporterCompression.CompressedHQ;

@@ -48,7 +48,7 @@ public static class EmberBuilder {
         tree.position = new Vector3(18f, -16f, 0f);
         MireAssets.Set(tree.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(0.9f, 0.8f), "anchor", new Vector2(4f, 9f));
         Picture(tree, Far["tree"], Vector2.zero, -905, new Color(0.5f, 0.27f, 0.21f), 1.5f);
-        SpriteRenderer crown = Picture(tree, Far["crown"], new Vector2(0.5f, 33.4f), -904, Color.white, 1.1f);
+        SpriteRenderer crown = Picture(tree, Far["crown"], new Vector2(0.5f, 33.6f), -906, Color.white, 1.2f);
         crown.sharedMaterial = MireAssets.Unlit;
         Strip("ridge_1", middle, 0.72f, -890, new Color(0.19f, 0.11f, 0.115f), 1.6f, -7f);
         Strip("ridge_2", middle, 0.5f, -870, new Color(0.1f, 0.06f, 0.068f), 1.6f, -13f);

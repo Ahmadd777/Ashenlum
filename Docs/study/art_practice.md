@@ -188,4 +188,12 @@ and every region has them at once. `py -3 props.py <sheet> <old.png> <new.png> [
 has no such tag, so **no background in the game had ever moved**. Now they do: there is a moon over the Mire and a burning tree over Emberfall that nobody had seen.
 Lesson: a picture with a strange line is a fault in the code until shown otherwise.
 
-What it showed: the smooth rock walls with their round stones, the hearth stone, the big bird statues at the borders and the townspeople are now the oldest things.
+**The rock** (`ground.py`): one picture of stone that repeats both ways, and three strips where stone ends (floor, wall, roof), in five breaths of colour.
+Round stones with lines round them had been the most childish thing on every screen, and two files changed it in eight regions.
+
+- The noise and the broken plates run on over the border (`mode='wrap'`, points repeated round the square), so no seam can show.
+- In a strip each shape is drawn again one length further on. Only the grain is faded over, 96 dots wide.
+- No single plate may stand out. A dark patch that comes back every 16 units is seen as a pattern at once.
+- The top of the floor stays straight and pale. He stands on it.
+
+What it showed: the hearth stone, the big bird statues at the borders, the furniture of each region and the townspeople are now the oldest things.
