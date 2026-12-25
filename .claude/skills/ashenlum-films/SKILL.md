@@ -4,7 +4,7 @@ description: How a film or story scene for Ashenlum is made, from the one senten
 ---
 # Films in Ashenlum
 
-What we learned and from where: `Docs/STUDY.md` 1, 7, 8, 11. The story: `Docs/GAME.md` 3-5. The worked example: `Docs/concept/film.html`.
+What we learned and from where: `Docs/STUDY.md` 1, 7, 8, 11. The story: `Docs/GAME.md` 3-5. The worked example: `Docs/concept/last_spark/index.html`. How it has to look and sound: skill `ashenlum-dark`.
 
 ## First: does it have to be a film?
 
@@ -18,8 +18,9 @@ If the player can do it himself, he does it. A film is only for what he cannot d
 
 ## How Ashenlum tells its story (Ahmad, 2026-12-24)
 
-- **Manga pages in plain English**, turned by the player. The worked example is `Docs/concept/manga.html`; `FILM=manga bash Tools/watch/filmsheet.sh "3:3,8:2"` lays out panel 3 after 3 s and panel 8 after 2 s.
-- Black ink, white paper, dots for grey. Only fire has a colour. White gutters while the world is alive, black ones after the theft.
+- **Since 2026-12-25: dark.** One whole black picture for each sentence, light scratched out of it, its own low sound (`Docs/concept/last_spark`). The rules about words below still hold; those about white paper do not.
+- **Manga pages in plain English**, turned by the player. The first version is `Docs/concept/manga.html`; `FILM=manga bash Tools/watch/filmsheet.sh "3:3,8:2"` lays out panel 3 after 3 s and panel 8 after 2 s.
+- Only fire has a colour.
 - Every panel: one idea, one sentence of at most nine easy words. The story must be complete when only the words are read, *and* when only the pictures are seen.
 - Say who the player is and what he has to do, in those words, with a picture of the whole way.
 - At most three panels on a page, one of them big. No text over a face, over the thing the panel is about, or under the sign for the next page.

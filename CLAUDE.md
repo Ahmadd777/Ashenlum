@@ -33,7 +33,7 @@ is third-party: use its method and numbers, but do not copy its `FeelKit.cs` int
   into rock with `TerrainSkin` and fills the air behind each room; use it for every new region.
 - Before building a room, enemy or boss read `Docs/DESIGN_RULES.md`. Art drawn as code lives in `Tools/art`;
   `ArtSheetImporter` slices it, `SpriteClips` plays it, `MireAssets`/`MireBuilder` show the whole path,
-  `CinderAssets` the shortest one for enemies. An enemy with armour or a weak moment implements `IArmoured`.
+  `CinderAssets` the shortest one for enemies. The dark look and sound (ink over the whole picture, hero, heavy low sound): skill `ashenlum-dark`; `InkBuilder`, `HeroBuilder`, `Playtest.Tour`. An enemy with armour or a weak moment implements `IArmoured`.
 - Any save slot can be Ahmad's own game: `bash Tools/watch/saves.sh keep` before play mode, `back` after it. `Hands.cs` lets a test player who knows nothing play by pictures; `Watcher.cs` with `Tools/watch/sheet.py` records our game with its sound; `Tools/watch/watch.js` does the same for a video in the browser.
 - Playtest from the editor with `Assets/Editor/Playtest.cs` (walk a route, take pictures, measure weapons, dive; `Playtest.Story()` plays a new game from the first boss to the credits in slot 3).
 - Shop goods, talismans and weapons are made by `Assets/Editor/ItemsBuilder.cs`; after rebuilding a scene run

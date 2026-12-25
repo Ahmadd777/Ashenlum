@@ -27,19 +27,8 @@ public static class InkBuilder {
 
         var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(Renderer);
         var pass = data.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault();
-        if (pass == null) {
-            pass = ScriptableObject.CreateInstance<FullScreenPassRendererFeature>();
-            pass.name = "Ink";
-            AssetDatabase.AddObjectToAsset(pass, data);
-            AssetDatabase.TryGetGUIDAndLocalFileIdentifier(pass, out string _, out long id);
-            var so = new SerializedObject(data);
-            SerializedProperty list = so.FindProperty("m_RendererFeatures"), map = so.FindProperty("m_RendererFeatureMap");
-            list.arraySize++;
-            list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = pass;
-            map.arraySize++;
-            map.GetArrayElementAtIndex(map.arraySize - 1).longValue = id;
-            so.ApplyModifiedPropertiesWithoutUndo();
-        }
+        if (pass == null) pass = Add<FullScreenPassRendererFeature>(data, "Ink");
+        Words(data);
         pass.injectionPoint = FullScreenPassRendererFeature.InjectionPoint.AfterRenderingPostProcessing;
         pass.fetchColorBuffer = true;
         pass.requirements = ScriptableRenderPassInput.None;
@@ -48,5 +37,45 @@ public static class InkBuilder {
         EditorUtility.SetDirty(data);
         AssetDatabase.SaveAssets();
         Debug.Log("[InkBuilder] the ink is on");
+    }
+
+    // Words in the world are left out of the picture and drawn once more on top of the ink. It has to come after
+    // the ink in the list: both run at the same moment, in this order.
+    private static void Words(ScriptableRendererData data) {
+        int layer = LayerMask.NameToLayer(WorldWords.LayerName);
+        if (layer < 0) {
+            var tags = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            SerializedProperty layers = tags.FindProperty("layers");
+            for (layer = 8; layer < 32; layer++) if (string.IsNullOrEmpty(layers.GetArrayElementAtIndex(layer).stringValue)) break;
+            layers.GetArrayElementAtIndex(layer).stringValue = WorldWords.LayerName;
+            tags.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        var words = data.rendererFeatures.OfType<RenderObjects>().FirstOrDefault();
+        if (words == null) words = Add<RenderObjects>(data, "Words");
+        words.settings.passTag = "Words";
+        words.settings.Event = RenderPassEvent.AfterRenderingPostProcessing;
+        words.settings.filterSettings.RenderQueueType = RenderQueueType.Transparent;
+        words.settings.filterSettings.LayerMask = 1 << layer;
+        EditorUtility.SetDirty(words);
+
+        var so = new SerializedObject(data);
+        so.FindProperty("m_LayerMask").intValue = ~(1 << layer);
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static T Add<T>(ScriptableRendererData data, string name) where T : ScriptableRendererFeature {
+        T feature = ScriptableObject.CreateInstance<T>();
+        feature.name = name;
+        AssetDatabase.AddObjectToAsset(feature, data);
+        AssetDatabase.TryGetGUIDAndLocalFileIdentifier(feature, out string _, out long id);
+        var so = new SerializedObject(data);
+        SerializedProperty list = so.FindProperty("m_RendererFeatures"), map = so.FindProperty("m_RendererFeatureMap");
+        list.arraySize++;
+        list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = feature;
+        map.arraySize++;
+        map.GetArrayElementAtIndex(map.arraySize - 1).longValue = id;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return feature;
     }
 }

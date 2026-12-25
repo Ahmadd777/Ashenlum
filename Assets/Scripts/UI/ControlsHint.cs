@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-// The key hints at the start of a new game. Fades as the player walks off and is gone for good
-// once they are far enough.
+// The key hints at the start of a new game. They stand over the place where the player wakes, wherever that is,
+// fade as they walk off and are gone for good once they are far enough.
 // Follows the device the player touched last: keyboard keys, or pad buttons (GameInput layout).
 public class ControlsHint : MonoBehaviour {
     // One key cap in the scene, named "Key <name>", and what it reads on a pad.
@@ -17,6 +17,7 @@ public class ControlsHint : MonoBehaviour {
 
     [SerializeField] private float fadeStart = 3f;
     [SerializeField] private float fadeEnd = 9f;
+    [SerializeField] private float height = 7f;
 
     // The four movement keys become one stick: D, next to its label, shows it; W, A and S hide.
     [SerializeField] private PadLabel[] padLabels = {
@@ -24,7 +25,9 @@ public class ControlsHint : MonoBehaviour {
         new("Space", "A"), new("LMB", "X"), new("F", "LB"), new("E", "RB"),
     };
 
-    private Transform player;
+    private Rigidbody2D player;
+    private Vector2 woke;
+    private float still, shown;
     private readonly List<(SpriteRenderer sr, float a)> sprites = new();
     private readonly List<(TMP_Text text, float a)> texts = new();
 
@@ -35,8 +38,23 @@ public class ControlsHint : MonoBehaviour {
         GameRunProfile run = GameManager.Instance != null ? GameManager.Instance.activeRun : null;
         if (run == null || !run.freshRun) { gameObject.SetActive(false); return; }
 
-        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true)) sprites.Add((sr, sr.color.a));
-        foreach (TMP_Text t in GetComponentsInChildren<TMP_Text>(true)) texts.Add((t, t.color.a));
+        WorldWords.LiftOverInk(gameObject);
+        // It has to be read at a glance, on a lit wall as well as in the dark.
+        var all = new Bounds(transform.position, Vector3.zero);
+        int lowest = 0;
+        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true)) {
+            sprites.Add((sr, 1f));
+            all.Encapsulate(sr.bounds);
+            lowest = Mathf.Min(lowest, sr.sortingOrder);
+        }
+        foreach (TMP_Text t in GetComponentsInChildren<TMP_Text>(true)) {
+            texts.Add((t, 1f));
+            t.ForceMeshUpdate();
+            all.Encapsulate(t.GetComponent<Renderer>().bounds);
+        }
+        SpriteRenderer plate = WorldWords.Plate(transform, lowest - 1);
+        WorldWords.Fit(plate, transform.InverseTransformPoint(all.center), (Vector2)all.size + new Vector2(7f, 3f));
+        sprites.Add((plate, plate.color.a));
 
         FindCaps();
         ApplyDevice();
@@ -62,6 +80,7 @@ public class ControlsHint : MonoBehaviour {
         foreach (var (cap, text, keyLabel, padLabel) in caps) {
             bool hidden = pad && string.IsNullOrEmpty(padLabel);
             cap.SetActive(!hidden);
+            text.color = Color.black;
             text.text = pad ? padLabel : keyLabel;
         }
     }
@@ -69,13 +88,25 @@ public class ControlsHint : MonoBehaviour {
     private void Update() {
         ApplyDevice();
 
+        // A new game begins with a fall. The keys belong to the place where it ends, so they wait for it.
+        if (still < 0.3f) {
+            Fade(0f);
+            if (GameManager.Instance.IsLoading) return;
+        }
         if (player == null) {
             GameObject p = GameObject.FindGameObjectWithTag("Player");
             if (p == null) return;
-            player = p.transform;
+            player = p.GetComponent<Rigidbody2D>();
         }
 
-        float dist = Vector2.Distance(player.position, transform.position);
+        if (still < 0.3f) {
+            still = Mathf.Abs(player.linearVelocity.y) < 0.05f ? still + Time.deltaTime : 0f;
+            woke = player.position;
+            transform.position = new Vector3(woke.x, woke.y + height, transform.position.z);
+            return;
+        }
+
+        float dist = Vector2.Distance(player.position, woke);
 
         if (dist >= fadeEnd) {
             GameManager.Instance.activeRun.freshRun = false;
@@ -83,8 +114,11 @@ public class ControlsHint : MonoBehaviour {
             return;
         }
 
-        float k = 1f - Mathf.InverseLerp(fadeStart, fadeEnd, dist);
+        shown = Mathf.MoveTowards(shown, 1f, Time.deltaTime * 1.5f);
+        Fade(shown * (1f - Mathf.InverseLerp(fadeStart, fadeEnd, dist)));
+    }
 
+    private void Fade(float k) {
         foreach (var (sr, a) in sprites) { Color c = sr.color; c.a = a * k; sr.color = c; }
         foreach (var (t, a) in texts) { Color c = t.color; c.a = a * k; t.color = c; }
     }

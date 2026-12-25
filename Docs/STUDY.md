@@ -268,3 +268,22 @@ inFamous (making of, WplrwsW0UzE): rough words, sketches, a rough voice, all on 
 - The reader who looked for faults found: hero and thief looked alike (now one has a flame, the other feathers); "go out" next to "got out"; "it" for two different things; names in speech balloons, as if the birds said them; a tree that was a cloud; an eye alone, and nobody knew whose.
 - A finished panel stands still. Only the newest one moves, and that also halves the cost.
 - Letters drawn with the same pen look the same on every machine and cost no licence.
+
+## 13. Dark: how Souls and Resident Evil sound, and how a dark picture stays readable (2026-12-25)
+
+Ahmad called our sounds strange and wanted everything dark. Measured from recordings, not copied.
+
+| | What was measured | What we had |
+| --- | --- | --- |
+| A blow in Souls | 60-90 % of it at 30-90 Hz, 10 dB down only after 0.5-2 s | short clicks around 1-3 kHz |
+| Elden Ring, death | a boom at 47-82 Hz, then a dark chord at 300-420 Hz, nothing over 1 kHz, about 7 s | a falling whistle |
+| Resident Evil 7, a house | half of the air at 120-250 Hz, one sudden creak every 10-15 s | an even hiss with chirps |
+| Walking around | almost no music | a tune that never stopped |
+
+- Strange means: too high, too clean, too short, and musical where a thing should make the sound.
+- Fear is the quiet before. A loop that never rests takes the weight from every boss.
+
+**Dark pictures.**
+- Turning the lights down makes mud: everything grey, nothing seen. Dark that can be read is *black with a few sharp lights*. The number of greys goes down, the contrast goes up.
+- The first try hid the ways out completely. What the player looks for has to be the brightest thing after himself. Each way out now burns in the colour of the region behind it.
+- Look at every region, not at the prettiest one. The same setting made one hall white and the shop black.

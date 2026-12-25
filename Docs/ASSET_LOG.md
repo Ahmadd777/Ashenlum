@@ -22,3 +22,7 @@ for the Steam AI disclosure.
 | Assets/Sprites/MirrorLake/*.png | drawn as code by Claude (`Tools/art`), rendered with Chrome | ours, no third-party source | 2026-12-23 | AI-made: disclose on Steam |
 
 - 2026-12-24 `Assets/Sprites/Emberfall/*.png`: scenery and far tree of Emberfall, drawn as code by Claude (`Tools/art/ember.js`).
+- 2026-12-25 `Assets/Sprites/Player/**`, `Assets/Resources/Player/Fire/*.png`, `Assets/Resources/Player/Arms.png`: the hero again, dark, drawn as code by Claude (`Tools/art/dark/player.py`). AI-made: disclose on Steam.
+- 2026-12-25 `Assets/Sprites/World/Ink/Hatch.png`: the strokes of the ink, made as code by Claude (`Tools/art/dark/hatch.py`). AI-made: disclose on Steam.
+- 2026-12-25 `Assets/Sprites/Background/Temp-MenuBG.png` and `Docs/concept/last_spark/*.webp`: menu and story pictures, drawn as code by Claude (`Tools/art/dark/`). They replace the older menu picture. AI-made: disclose on Steam.
+- 2026-12-25 `Assets/Sound/Effects/*.wav`, `Assets/Resources/Music/*.mp3`: all written again, low and heavy, by Claude (`Tools/audio/kit.py`, `effects.py`, `music.py`), no samples. AI-made: disclose on Steam.

@@ -51,26 +51,31 @@ you burn through, when enough of the shell is gone.
    - **Give:** you hold the button until nothing is left of you. The game lets you do what it never let you do before: give the last point. Black. Silence. Then a morning, in colour, and you are Wick,
      walking through it, and in the ash lies something small and warm.
 
-## 5. The opening: a manga in plain English
+## 5. The opening: The Last Spark
 
-**Ahmad saw the wordless film on 2026-12-24 and understood nothing.** He asked for English and for manga. So the story is now told in words anyone can read, and drawn as a manga:
-`Docs/concept/manga.html` (open it in a browser). The wordless one stays in `film.html` only as a record. How it is made: skill `ashenlum-films`.
+**Ahmad saw the wordless film on 2026-12-24 and understood nothing**, and asked for plain English and for manga. Then he asked for all of it to be DARK. So the story is now told in words anyone can read, in black pictures with light scratched out of them:
+`Docs/concept/last_spark/index.html` (16 pictures, each with its own sound). `manga.html` (white paper) and `film.html` (no words) are only a record. How it looks and sounds: skill `ashenlum-dark`; how it is made: `ashenlum-films`.
 
-The reader turns it himself, one panel for each press. Black ink on white paper. **Only fire has a colour**: when it is stolen the page has none, and the gutters turn from white to black.
+The reader turns it himself. Black everywhere; **only fire has a colour**, and when it is stolen there is none left.
 
-| Page | Panels | Words |
-| --- | --- | --- |
-| 1 | The tree and the Phoenix; four warm birds; it sleeps | AT THE TOP OF A GREAT TREE LIVED THE PHOENIX, THE BIRD OF FIRE. / ITS FIRE KEPT EVERY BIRD WARM. / ONCE A YEAR, THE PHOENIX SLEPT FOR ONE DARK NIGHT. |
-| 2 | Morning; the magpie shakes; his eyes with the fire in them | IN THE MORNING, IT ALWAYS WOKE UP. / BUT ONE BIRD WAS AFRAID OF THE DARK. "WHAT IF IT NEVER WAKES UP?" / "I WILL TAKE ITS FIRE." |
-| 3 | He tiptoes; SNATCH! | SO, WHILE THE PHOENIX SLEPT... / ...HE STOLE ITS FIRE! "MINE!" |
-| 4 | The same three pictures as page 1, dead | WITHOUT ITS FIRE, THE PHOENIX TURNED TO ASH. AND THE TREE DIED. / EVERY BIRD FROZE. / AND THE MORNING NEVER CAME. |
-| 5 | King, crown, cage; the spark; his rage | HE LOCKED THE FIRE IN A CAGE, AND CALLED HIMSELF KING. "NOW IT IS MINE. FOREVER!" / BUT ONE SMALL SPARK GOT AWAY. / "COME BACK!" |
-| 6 | The fall; a small bird in ice; BA-DUMP | IT FELL DOWN, AND DOWN, AND DOWN. / DOWN THERE WAS A LITTLE FROZEN BIRD. / THE SPARK WENT INTO ITS HEART. |
-| 7 | You, one whole page | THIS IS YOU. |
-| 8 | The whole way on one picture: you below, the King above | CLIMB THE TREE. TAKE THE FIRE BACK. |
+1. AT THE TOP OF A GREAT TREE LIVED THE BIRD OF FIRE.
+2. ITS FIRE KEPT EVERY BIRD ALIVE.
+3. BUT ONCE A YEAR IT SLEPT, FOR ONE DARK NIGHT.
+4. ONE BIRD WAS AFRAID OF THE DARK. "WHAT IF IT NEVER WAKES UP?"
+5. SO HE STOLE THE FIRE.
+6. WITHOUT ITS FIRE, THE BIRD OF FIRE TURNED TO ASH.
+7. THE TREE DIED.
+8. THE BIRDS FROZE. AND THE MORNING NEVER CAME BACK.
+9. HE LOCKED THE FIRE IN A CAGE, AND CALLED HIMSELF KING. "IT IS MINE. FOREVER."
+10. BUT ONE SPARK GOT AWAY.
+11. IT FELL. DOWN, AND DOWN, AND DOWN.
+12. AT THE VERY BOTTOM LAY A LITTLE DEAD BIRD.
+13. THE SPARK WENT INTO ITS HEART.
+14. THIS IS YOU.
+15. CLIMB THE TREE. TAKE THE FIRE BACK.
 
-The last page grows until it is the first room. In the game the Keeper is called **the King**: one short word everybody knows. He is a magpie with three tall feathers, and wears a crown.
-**You have a flame on your head** where he has feathers: two black birds with a tuft were taken for the same one. The flame is also the best place to show how strong you are: the less shell, the higher it burns.
+The last picture is also the picture of the main menu, and leads into the first room. In the game the Keeper is called **the King**: one short word everybody knows. He is a magpie with three tall feathers, and wears a crown.
+**You have a flame on your head** where he has feathers. It is in the game since 2026-12-25 (`HeroFire.cs`): the less life, the higher it burns, and the further it lights the dark.
 
 ## 6. The first ten minutes
 

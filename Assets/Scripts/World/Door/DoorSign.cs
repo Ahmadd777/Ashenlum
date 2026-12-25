@@ -18,7 +18,7 @@ public class DoorSign : MonoBehaviour {
     // One material for each picture: when they share one, Unity draws some with another's texture.
     private static readonly Dictionary<string, Material> materials = new();
 
-    private SpriteRenderer shine, glare, eye;
+    private SpriteRenderer shine, glare, eye, plate;
     private Light2D lamp;
     private TextMeshPro sign, shadow;
     private Transform player, root;
@@ -150,6 +150,11 @@ public class DoorSign : MonoBehaviour {
         shadow.name = "Name shadow";
         shadow.transform.localPosition = sign.transform.localPosition + new Vector3(0.09f * inward, -0.09f, 0f);
         shadow.sortingOrder = 59;
+        WorldWords.LiftOverInk(sign.gameObject);
+        WorldWords.LiftOverInk(shadow.gameObject);
+        sign.ForceMeshUpdate();
+        plate = WorldWords.Plate(sign.transform, 58);
+        WorldWords.Fit(plate, sign.textBounds.center, (Vector2)sign.textBounds.size + new Vector2(3.4f, 2.4f));
         Show(0f, 0f);
     }
 
@@ -188,7 +193,7 @@ public class DoorSign : MonoBehaviour {
             if (p == null) return;
             player = p.transform;
         }
-        float near = 1f - Mathf.InverseLerp(9f, 19f, Vector2.Distance(player.position, root.position));
+        float near = 1f - Mathf.InverseLerp(13f, 22f, Vector2.Distance(player.position, root.position));
         Show(near, Mathf.Clamp01(1f - Time.timeSinceLevelLoad / 3f));
     }
 
@@ -201,10 +206,11 @@ public class DoorSign : MonoBehaviour {
         glare.color = new Color(c.r * 0.7f, c.g * 0.7f, c.b * 0.7f, 1f);
         lamp.intensity = Mathf.Lerp(0.5f, 0.8f, near) * breath + arrival * near * 0.8f;
         if (eye != null) eye.color = new Color(tint.r, tint.g, tint.b, Mathf.Lerp(0.35f, 1f, near) * breath);
-        c = Color.Lerp(tint, Color.white, 0.7f);
+        c = Color.Lerp(tint, Color.white, 0.8f);
         // Quiet while the card is still telling him where he has arrived.
         c.a = near * (1f - arrival);
         sign.color = c;
+        plate.color = new Color(0.008f, 0.008f, 0.012f, c.a * 0.8f);
         shadow.color = new Color(tint.r * 0.1f, tint.g * 0.1f, tint.b * 0.1f, c.a * 0.85f);
     }
 }

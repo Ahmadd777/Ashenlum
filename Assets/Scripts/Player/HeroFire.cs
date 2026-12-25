@@ -67,12 +67,12 @@ public class HeroFire : MonoBehaviour {
         lean = Mathf.Lerp(lean, back, 1f - Mathf.Exp(-9f * Time.deltaTime));
         float drop = Mathf.Clamp(-v.y / 20f, -0.35f, 1f);
 
-        transform.localPosition = new Vector3(left ? -root.x : root.x, root.y + 0.06f, 0f);
+        transform.localPosition = new Vector3(left ? -root.x : root.x, root.y + 0.06f, 0.02f);
         transform.localRotation = Quaternion.Euler(0f, 0f, left ? -lean : lean);
         float tall = size * (1f + 0.35f * Mathf.Max(0f, drop) + 0.12f * Mathf.Abs(lean) / 62f) * (1f - 0.75f * struck * struck);
         transform.localScale = new Vector3(size * (1f - 0.18f * Mathf.Max(0f, drop)), tall, 1f);
         picture.flipX = left;
-        picture.sortingOrder = body.sortingOrder - 1;
+        picture.sortingOrder = body.sortingOrder;
         picture.color = new Color(1f, 1f, 1f, body.color.a);
     }
 }
