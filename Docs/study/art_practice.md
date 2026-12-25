@@ -142,3 +142,17 @@ Drawings by Claude's code count as AI-made in our own rules, so they go on the S
 - Nothing was seen inside Unity, with its lights, camera and movement.
 - 9MG9vzAZhlU, sG5nlyDXACw and XdKuxfoaUbc were read by keyword, not whole; the pictures of XdKuxfoaUbc were never seen. Vu6XyQemdDA (fighting vultures) could not be seen at all.
 - The gatekeeper, the scavenger and the king's nest are proposals. In `GAME.md` the gate is held by the Marshal, a secretary bird; the story lead has to say whether this one has a place.
+
+## 5. Making it move (added the same night by the director; in the game since `c8cc236`)
+
+1. **Draw once, bend after.** `scavenger.draw(split=True)` gives five layers: far feathers, far leg, body with neck and head, near leg, wing.
+   `move.py` wraps the neck along a line of joints, gives each leg a hip, a heel and a foot, and lets the wing swing late. 21 pictures in three minutes.
+   Drawing each picture anew would let every wrinkle jump.
+2. **The foot stays where it is put.** Length of one round of steps / 8 / speed = seconds for one picture. Any other number looks like ice.
+3. **The warning is the biggest shape it ever makes:** neck 4.7 units high, beak open, 0.85 s. Seen in black it cannot be the walk.
+4. **The hitting area is measured on the picture of the bite,** beak tip 5.3 units ahead, 1.4 over the floor. Close to the body it bites over you.
+5. **Draw it dead.** A body turned by 84 or 168 degrees is for old enemies only.
+6. A long neck needs its own area that can be hit, and has to turn before a wall (`FollowsFacing`, `headAhead`).
+7. In the game: a material of its own (`_Own` 0.8, `_EdgeLight` 0.1). Its skin is pale enough; a bright edge would make it a sticker again.
+
+What it showed: next to it the old skulls, pots, sprouts and platforms look drawn for children. Next in this way: the hero in his three states.

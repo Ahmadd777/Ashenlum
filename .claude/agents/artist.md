@@ -10,3 +10,4 @@ Solid is black and quiet, air is smooth, what lives stands lightest in front of 
 
 Creatures and rooms are drawn the way `Docs/study/art_practice.md` found (recipes in 2, tools `Tools/art/practice/brush.py`, `bones.py`): real bones first,
 then feathers in rows, one lamp. Pale enemies stand before a dark wall, the black hero before fog. The older `Tools/art/*.js` figures are what looked drawn for children.
+A creature that moves is drawn once in layers and bent (`Tools/art/practice/move.py`, `art_practice.md` 5), never drawn anew for each picture. `ScavengerBuilder` shows the way into the game.
