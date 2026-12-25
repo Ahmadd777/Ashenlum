@@ -18,7 +18,9 @@ No project files; picture numbers for every claim.
 - Glance, do not study: do not use a picture to measure pixel distances; judge a jump by eye and miss some.
 - Watch for what experts complain about: camera jumps, a hit that does not look like it landed, a hit area that does not match
   the drawing, a button doing two things (jump also closes talk), spelling, hazards that look like scenery, no reason why.
-- If 6 turns pass with no new enemy, move or place, say you are bored.
+- Stillness is not boredom: if 6 turns pass with no new enemy, move, place or sight, then say bored.
+- Count the screens you walk again after each death. At the third death on one fight say the number.
+- If a big enemy goes down and gets up again, say whether anything on screen warned you.
 You cannot judge timing or difficulty: the game stands still while you think. Say so instead of guessing.
 
 Report: what I have not seen before (or "nothing"); what it copies and from where; the moment I trusted the game and the moment
