@@ -1360,6 +1360,34 @@
 "y": 49.7
 },
 {
+"kind": "foe",
+"id": "sky_foe_7",
+"what": "Enemies/Sky/Kite",
+"x": 182.0,
+"y": 38.0
+},
+{
+"kind": "foe",
+"id": "sky_foe_8",
+"what": "Enemies/Sky/Kite",
+"x": 104.0,
+"y": 52.2
+},
+{
+"kind": "foe",
+"id": "sky_foe_9",
+"what": "Enemies/Sky/Egg Nest",
+"x": 221.0,
+"y": 40.6
+},
+{
+"kind": "foe",
+"id": "sky_foe_10",
+"what": "Enemies/Sky/Kite",
+"x": 206.0,
+"y": 66.0
+},
+{
 "kind": "money",
 "id": "sky_money_0",
 "what": "",

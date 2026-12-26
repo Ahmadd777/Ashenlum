@@ -1432,8 +1432,22 @@
 "kind": "foe",
 "id": "town_weaver_3",
 "what": "Enemies/Town/Weaver",
-"x": 101.0,
+"x": 104.0,
 "y": 44.0
+},
+{
+"kind": "foe",
+"id": "town_weaver_4",
+"what": "Enemies/Town/Weaver",
+"x": 96.0,
+"y": 44.0
+},
+{
+"kind": "foe",
+"id": "town_scav_3",
+"what": "Enemies/Scavenger/Scavenger",
+"x": 66.0,
+"y": 15.7
 },
 {
 "kind": "money",

@@ -35,3 +35,25 @@ window.film = async (ch, every = 1.5, from = 0, to = 1e9, cols = 12, rows = 8, W
   }
   window.stopped = 'all of it';
 };
+
+// The one to use since 26 December: any parts of any video, small pictures, 144 to a page, adverts are played and not paused.
+//   job = reel([[from, to, 'name'], ...], 2)      reeled()      page(0)
+window.reel = async (parts, every = 2, cols = 12, rows = 12, W = 160) => {
+  const v = document.querySelector('video'), H = 90, wait = ms => new Promise(r => setTimeout(r, ms)); v.muted = true; window.pages = []; window.reeledAt = 'begun'; let g = null, k = 0;
+  while (document.querySelector('.ad-showing')) await wait(500);
+  for (const [from, to, name] of parts)
+    for (let t = from, first = true; t < Math.min(to, v.duration - 1); t += every, k++, first = false) {
+      if (k % (cols * rows) === 0) { const c = document.createElement('canvas'); c.width = W * cols; c.height = H * rows; g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); window.pages.push(c); }
+      for (;;) {
+        while (document.querySelector('.ad-showing')) await wait(500);
+        v.pause(); v.currentTime = t; await Promise.race([new Promise(r => v.addEventListener('seeked', r, { once: true })), wait(6000)]); await wait(90);
+        if (!document.querySelector('.ad-showing')) break;
+      }
+      const x = k % cols * W, y = Math.floor(k / cols) % rows * H; g.drawImage(v, x, y, W - 1, H - 1); g.font = 'bold 13px sans-serif';
+      if (first) { g.fillStyle = '#000'; g.fillRect(x, y, W - 1, 17); g.fillStyle = '#ff0'; g.fillText(name.slice(0, 24), x + 2, y + 13); } else if (k % cols === 0) { g.fillStyle = '#ff0'; g.fillText(String(Math.round(t)), x + 3, y + 85); }
+      window.reeledAt = `${name} ${Math.round(t)}`;
+    }
+  window.reeledAt = 'all of it';
+};
+window.reeled = () => `${window.pages?.length} pages, ${window.reeledAt}, advert ${!!document.querySelector('.ad-showing')}`;
+window.page = i => { document.getElementById('sheet')?.remove(); const c = window.pages[i]; c.id = 'sheet'; c.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;width:100vw;height:auto;background:#000'; document.body.appendChild(c); return reeled(); };

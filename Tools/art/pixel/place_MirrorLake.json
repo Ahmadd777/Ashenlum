@@ -1049,6 +1049,34 @@
 "what": "Enemies/Lake/Anchor Man",
 "x": 151.0,
 "y": 10.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_5",
+"what": "Enemies/Lake/Slider",
+"x": 94.0,
+"y": 100.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_6",
+"what": "Enemies/Lake/Slider",
+"x": 149.0,
+"y": 100.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_7",
+"what": "Enemies/Lake/Slider",
+"x": 236.0,
+"y": 0.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_8",
+"what": "Enemies/Lake/Anchor Man",
+"x": 116.0,
+"y": 0.0
 }
 ],
 "seeds": [],

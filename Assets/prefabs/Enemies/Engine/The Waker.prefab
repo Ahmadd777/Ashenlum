@@ -469,8 +469,8 @@ MonoBehaviour:
   - 98
   layers: 3
   struckDamage: 16
-  lies: 3.1
-  liesBare: 2
+  lies: 2.7
+  liesBare: 1.8
   back: 3
   wide: 3
   walk: 6

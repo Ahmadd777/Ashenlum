@@ -1272,6 +1272,48 @@
 "y": 39.0
 },
 {
+"kind": "foe",
+"id": "engine_foe_10",
+"what": "Enemies/Engine/Press",
+"x": 180.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_11",
+"what": "Enemies/Engine/Stoker",
+"x": 163.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_12",
+"what": "Enemies/Engine/Press",
+"x": 41.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_13",
+"what": "Enemies/Engine/Pipe Bat",
+"x": 48.5,
+"y": 42.1
+},
+{
+"kind": "foe",
+"id": "engine_foe_14",
+"what": "Enemies/Engine/Pipe Bat",
+"x": 98.0,
+"y": 42.6
+},
+{
+"kind": "foe",
+"id": "engine_foe_15",
+"what": "Enemies/Engine/Stoker",
+"x": 52.0,
+"y": 39.0
+},
+{
 "kind": "money",
 "id": "engine_money_0",
 "what": "",

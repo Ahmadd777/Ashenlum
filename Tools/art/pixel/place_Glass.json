@@ -1458,8 +1458,50 @@
 "kind": "foe",
 "id": "glass_foe_11",
 "what": "Enemies/Glass/Spitter",
-"x": 288.0,
-"y": 42.0
+"x": 279.0,
+"y": 31.0
+},
+{
+"kind": "foe",
+"id": "glass_foe_12",
+"what": "Enemies/Glass/Glass Moth",
+"x": 130.0,
+"y": 65.0
+},
+{
+"kind": "foe",
+"id": "glass_foe_13",
+"what": "Enemies/Glass/Gardener",
+"x": 165.0,
+"y": 14.0
+},
+{
+"kind": "foe",
+"id": "glass_foe_14",
+"what": "Enemies/Glass/Glass Moth",
+"x": 176.0,
+"y": 21.5
+},
+{
+"kind": "foe",
+"id": "glass_foe_15",
+"what": "Enemies/Glass/Spitter",
+"x": 194.5,
+"y": 24.0
+},
+{
+"kind": "foe",
+"id": "glass_foe_16",
+"what": "Enemies/Glass/Glass Moth",
+"x": 256.0,
+"y": 40.0
+},
+{
+"kind": "foe",
+"id": "glass_foe_17",
+"what": "Enemies/Glass/Glass Moth",
+"x": 130.0,
+"y": 99.0
 }
 ],
 "seeds": [

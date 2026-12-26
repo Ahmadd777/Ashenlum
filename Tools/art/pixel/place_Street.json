@@ -1379,8 +1379,8 @@
 "kind": "foe",
 "id": "street_foe_1",
 "what": "Enemies/Street/Lamp Thief",
-"x": 93.0,
-"y": 32.4
+"x": 92.2,
+"y": 31.96
 },
 {
 "kind": "foe",
@@ -1430,6 +1430,34 @@
 "what": "Enemies/Street/Two Eyes",
 "x": 254.0,
 "y": 7.0
+},
+{
+"kind": "foe",
+"id": "street_foe_9",
+"what": "Enemies/Street/Stilt Priest",
+"x": 36.5,
+"y": 22.4
+},
+{
+"kind": "foe",
+"id": "street_foe_10",
+"what": "Enemies/Street/Two Eyes",
+"x": 88.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "street_foe_11",
+"what": "Enemies/Street/Stilt Priest",
+"x": 106.0,
+"y": 22.4
+},
+{
+"kind": "foe",
+"id": "street_foe_12",
+"what": "Enemies/Street/Lamp Thief",
+"x": 123.0,
+"y": 42.4
 }
 ],
 "seeds": [],

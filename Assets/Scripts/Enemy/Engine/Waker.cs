@@ -37,7 +37,7 @@ public class Waker : RegionBoss {
     private static bool met;
 
     private int iron, crows;
-    private bool open, leaves;
+    private bool open, leaves, firm;
     private TinChick tin;
 
     public int Iron => iron;
@@ -88,7 +88,8 @@ public class Waker : RegionBoss {
         if (tin != null) tin.Under(h.transform.position.x);
         if (!onSomething || leaves || !Fighting || health.IsDead) return;
         open = true;
-        health.TakeDamage(struckDamage, h.transform.position);
+        // Bare, a hammer hurts him as any blow does. It was the iron that had to come off.
+        health.TakeDamage(iron > 0 ? struckDamage : struckDamage / 2, h.transform.position);
         open = false;
         SoundManager.Play(SoundId.Clang);
         Vector2 at = (Vector2)transform.position + Vector2.up * back;
@@ -101,6 +102,8 @@ public class Waker : RegionBoss {
             clips.Suit = (layers - iron).ToString();
             for (int i = 0; i < 4; i++) Scrap.Throw(plates, at + new Vector2(i - 1.5f, 0f), new Vector2((i - 1.5f) * 5f, Random.Range(9f, 15f)), Floor);
         }
+        if (!wore && firm) return;
+        firm = !wore;
         Stagger(Beat.Seconds * (wore ? lies : liesBare));
     }
 
@@ -108,9 +111,9 @@ public class Waker : RegionBoss {
     protected override IEnumerator Down(float seconds) {
         yield return base.Down(seconds);
         contact.gameObject.SetActive(true);
-        if (crows >= layers - iron) yield break;
         leaves = true;
-        yield return Jump(Clear(player.position.x > Middle ? Left : Right), 0.55f, 4f);
+        bool angry = crows < layers - iron;
+        yield return Jump(Clear(angry ? player.position.x > Middle ? Left : Right : transform.position.x), angry ? 0.55f : 0.4f, angry ? 4f : 2.6f);
         leaves = false;
     }
 
@@ -155,6 +158,8 @@ public class Waker : RegionBoss {
     protected override IEnumerator Do(string move) {
         if (crows < layers - iron) move = "Crow";
         yield return move == "Crow" ? Crow() : move == "Peck" ? Peck() : move == "Leap" ? Leap() : Coals();
+        // One hammer can't hold him down for good: he has had his turn first.
+        firm = false;
     }
 
     private void X(float x) => transform.position = new Vector3(Inside(x), transform.position.y, 0f);

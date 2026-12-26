@@ -445,8 +445,8 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 8
-  sight: 11
-  leash: 12
+  sight: 10
+  leash: 8
   beak: {fileID: 1390842313196661850}
   piece: {fileID: 4042437574296132529, guid: 11380335e8e3a9f42bca2a48e2260a30, type: 3}
   speed: 1.7

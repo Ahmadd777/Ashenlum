@@ -257,7 +257,7 @@ piece('lantern', 27, 62, lantern); lake['lamp'] = dict(id='lake_lamp', x=147., y
 import props; props.add(piece)
 book['things'] = [dict(kind='rest', id='lake_checkpoint', what='Mirror Lake', x=46., y=100.), dict(kind='rest', id='lake_mirror_checkpoint', what='The Other Side', x=170., y=0.), dict(kind='prize', id='lake_hold_slot', what='good|Assets/Data/Talismen/Talisman Slot.asset', x=150., y=128.2)]
 for i, (x, y) in enumerate(((75.4, 101.2), (90., 9.8), (123.6, 107.8), (129., 0.), (153., 25.8), (184., 100.))): book['things'].append(dict(kind='money', id=f'lake_money_{i + 1}', what='', x=x, y=y))
-FOES = (('Ice Crane', 62., 100.), ('Slider', 90., 0.), ('Slider', 125., 0.), ('Anchor Man', 123.4, 107.6), ('Anchor Man', 151., 10.))
+FOES = (('Ice Crane', 62., 100.), ('Slider', 90., 0.), ('Slider', 125., 0.), ('Anchor Man', 123.4, 107.6), ('Anchor Man', 151., 10.), ('Slider', 94., 100.), ('Slider', 149., 100.), ('Slider', 236., 0.), ('Anchor Man', 116., 0.))
 
 if __name__ == '__main__':
     for i, (what, x, y) in enumerate(FOES): book['things'].append(dict(kind='foe', id=f'lake_foe_{i}', what='Enemies/Lake/' + what, x=x, y=y))

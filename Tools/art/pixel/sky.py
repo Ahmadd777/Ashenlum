@@ -232,7 +232,7 @@ book['doors'] = []
 book['rooms'] = [dict(name='The Tied Sky', at=[-52, 0, 236, 116], view=[-52, 0, 236, 116])]; book['edge'] = [-52, 0, 236, 116]
 import props; props.add(piece)
 book['things'] = [dict(kind='rest', id='spires_checkpoint', what='The Tied Sky', x=66., y=F), dict(kind='rest', id='spires_high_checkpoint', what='Under the Nest', x=134., y=76.), dict(kind='prize', id='sky_wings', what='coreAbility|Assets/Data/Abilities/Glide - Core.asset', x=89.6, y=14.), dict(kind='prize', id='spires_vault_health', what='good|Assets/Data/Talismen/MaxHealth+25.asset', x=103., y=51.9)]
-for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 198.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 30.5, 49.7))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
+for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 198.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 30.5, 49.7), ('Kite', 182., 38.), ('Kite', 104., 52.2), ('Egg Nest', 221., 40.6), ('Kite', 206., 66.))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
 for i, (x, y) in enumerate(((139., 16.8), (182., 38.), (118., 51.4), (218., 39.6), (198., 66.), (63., 76.), (24.6, 92.), (30., 49.8))): book['things'].append(dict(kind='money', id=f'sky_money_{i}', what='', x=x, y=y))
 
 if __name__ == '__main__':
