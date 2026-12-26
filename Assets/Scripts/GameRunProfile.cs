@@ -281,8 +281,8 @@ public class GameRunProfile {
         return save;
     }
 
-    public static string Heir(string scene) => scene switch { "Start" => "Town", "Right" => "Glass", "Mire" => "Street", "CinderWorks" => "Engine", _ => scene };
-    private static string FirstRest(string scene) => scene switch { "Town" => "town_checkpoint", "Glass" => "glass_chest", "Engine" => "engine_gate", _ => "street_rest" };
+    public static string Heir(string scene) => scene switch { "Start" => "Town", "Right" => "Glass", "Mire" => "Street", "CinderWorks" => "Engine", "Spires" => "Sky", _ => scene };
+    private static string FirstRest(string scene) => scene switch { "Town" => "town_checkpoint", "Glass" => "glass_chest", "Engine" => "engine_gate", "Sky" => "spires_checkpoint", _ => "street_rest" };
 
     public void ApplySave(RunSave save, GameAssetDatabase db) {
         if (save == null) return;

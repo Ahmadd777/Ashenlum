@@ -90,7 +90,7 @@ public static class ArchiveBuilder {
     private static void Light2DOn(Transform t) => Light(t, new Vector2(0f, -2f), 9f, 0.8f).color = new Color(1f, 0.82f, 0.55f);
 
     private static void Populate() {
-        Door("DoorToSpires", new Vector2(-6f, 1.25f), "Archive_1", "Spires", "Spires_2", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
+        Door("DoorToSpires", new Vector2(-6f, 1.25f), "Archive_1", "Sky", "Spires_2", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
         Door("DoorToLake", new Vector2(262f, -2.75f), "Archive_2", "MirrorLake", "Lake_1", new Vector2(11f, 1.5f), new Vector2(2f, 6f));
         Rest("archive_checkpoint", 73f, 0f); Rest("archive_desk_checkpoint", 183f, -4f);
 

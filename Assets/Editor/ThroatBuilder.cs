@@ -11,13 +11,14 @@ public static class ThroatBuilder {
     private const int Order = 0;
 
     // above: from the top of the picture down to the middle. reach: how far the camera may go past the middle.
-    public static void Set(string picture, float above, Vector2 middle, Vector2 way, string id, string to, string target, Vector2 enter, float reach) {
+    public static void Set(string picture, float above, Vector2 middle, Vector2 way, string id, string to, string target, Vector2 enter, float reach, float dark = 0f) {
         Transform t = new GameObject("Throat " + id).transform;
         t.SetParent(RegionKit.Root != null ? RegionKit.Root : GameObject.Find("Region").transform, false);
         t.position = middle;
         MireAssets.Set(t.gameObject.AddComponent<Throat>(), "id", id, "sceneToLoad", to, "targetId", target, "way", way);
         // A lit one shows every step, so the next place has to be ready long before the middle.
         if (Mathf.Abs(way.y) < 0.5f) MireAssets.Set(t.GetComponent<Throat>(), "dark", 24f);
+        else if (dark > 0f) MireAssets.Set(t.GetComponent<Throat>(), "dark", dark);
 
         string file = Art + picture + ".png";
         AssetDatabase.ImportAsset(file);

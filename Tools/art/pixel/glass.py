@@ -212,12 +212,13 @@ def shaft(h):
     return f
 # The right one comes down to the gallery: he walks into a wall, jumps, and knows.
 piece('shaft', 32, 376, shaft(376)); piece('shaft_long', 32, 480, shaft(480)); hang('shaft', 147, 89, -3, (0, 0)); hang('shaft_long', 155, 89, -3, (0, 0)); stand('shaft left', [(147, 89), (149, 89), (149, 65.5), (147, 65.5)], False, True); stand('shaft right', [(155, 89), (157, 89), (157, 59), (155, 59)], False, True)
+UP = 352                                                  # so much sky over the old edge: whoever comes down through the clouds sees no line
 def outside(p):
-    xx, yy = w.xx, w.yy; W_, H_ = w.W, w.H; d = np.hypot((xx - 1010) / 1.7, yy - 250) / 520 + .10 * (noise(130, 3, 4) - .5); [p.put(d < a_, c) for a_, c in ((9, '8fb08a'), (1.05, 'a9c290'), (.80, 'c4d295'), (.58, 'dcdc98'), (.38, 'eee3a2'), (.20, 'fbf1bd'))]; p.put(np.hypot(xx - 1010, yy - 236) < 34, 'fffbe0')
+    xx, yy = w.xx, w.yy - UP; W_, H_ = w.W, w.H - UP; d = np.hypot((xx - 1010) / 1.7, np.where(yy < 250, (yy - 250) * np.where(yy < 60, .62, 1) - np.where(yy < 60, 72, 0), yy - 250)) / 520 + .10 * (noise(130, 3, 4) - .5); [p.put(d < a_, c) for a_, c in ((9, '8fb08a'), (1.05, 'a9c290'), (.80, 'c4d295'), (.58, 'dcdc98'), (.38, 'eee3a2'), (.20, 'fbf1bd'))]; p.put(np.hypot(xx - 1010, yy - 236) < 34, 'fffbe0')
     for y, a_, c, sd in ((300, 34, 'c9cf8e', 3), (352, 30, 'b4c084', 5)): n = noise(70, 3, sd); p.put((yy > y - a_ * n[:1] * 2) & (yy < y + 60), c)
     for cx, rr, c, l in ((190, 170, '93a873', 'b4c084'), (560, 120, 'a4b57c', 'c4d295'), (1290, 210, '8a9f6e', 'b4c084')):    # the other houses of the garden, each with its own sleeper under it, or none
-        e = np.hypot(xx - cx, (yy - H_) * .92); m = e < rr; p.put(m, c); p.put(m & (np.abs(((np.arctan2(xx - cx, H_ - yy) * 9) % 1) - .5) > .46), l); p.put(m & (np.abs((e % 44) - 22) > 20.6), l); p.put(edge(m, 1) | edge(m, 2), 'e8eab0'); p.line([(cx, H_ - rr / .92), (cx, H_ - rr / .92 - 26)], l, 3)
-piece('outside', 1504, 416, outside); hang('outside', 96, 116, -45, (0, 0))
+        e = np.hypot(xx - cx, (yy - H_) * .92); m = e < rr; p.put(m, c); p.put(m & (np.abs(((np.arctan2(xx - cx, H_ - yy) * 9) % 1) - .5) > .46), l); p.put(m & (np.abs((e % 44) - 22) > 20.6), l); p.put(edge(m, 1) | edge(m, 2), 'e8eab0'); p.line([(cx, UP + H_ - rr / .92), (cx, UP + H_ - rr / .92 - 26)], l, 3)
+piece('outside', 1504, 416 + UP, outside); hang('outside', 96, 116 + UP / D, -45, (0, 0))
 def ridge(p):                                            # iron with panes in it. Whoever looks down sees where he was
     xx, yy = w.xx, w.yy; m = (yy >= 6) & (yy < 30) & ~((xx > 53 * D) & (xx < 59 * D)); c = xx % 64; p.put(m, gh.IRON); g = m & (yy > 11) & (yy < 24) & (c > 5) & (c < 59); p.put(g, '7f9a5c'); p.put(g & ((xx + yy) % 41 < 9), 'b3c47e'); p.put(g & (yy < 13), 'c4dc6c'); p.put(m & (yy < 8), 'e6ecb0'); p.put(m & (yy >= 8) & (yy < 10), gh.IRONLIT); p.put(m & (yy >= 28), '0e1a14'); r = np.random.default_rng(3)
     for x in range(14, w.W - 10, 23): x += int(r.integers(-6, 7)); (850 < x < 942) or gh.ivy(p, x, 26, int(r.integers(12, 34)), x)
@@ -227,7 +228,7 @@ piece('ridge', 1504, 64, ridge); hang('ridge', 96, 90, -2, (0, 6)); stand('ridge
 
 for x, y in ((138.5, 14.), (227., 31.), (268., 31.)): book['seeds'].append(dict(x=x, y=y, height=4.6, still=True))
 book['doors'] = [dict(name='Way to the lake', id='Right_5', to='MirrorLake', target='Lake_2', at=[309., 44.1], offset=[-4., 0], size=[2., 6.]),
-    dict(name='Way to the sky', id='Right_4', to='Spires', target='Spires_3', at=[187., 92.1], offset=[-4., 0], size=[2., 6.]), dict(name='The last stair', id='Right_2', to='Ascent', target='Ascent_1', at=[99., 92.1], offset=[4., 0], size=[2., 6.])]
+    dict(name='The last stair', id='Right_2', to='Ascent', target='Ascent_1', at=[99., 92.1], offset=[4., 0], size=[2., 6.])]
 # The merchant hangs his lantern where only those come by who can climb: at the end of the galleries, in the iron of the porch.
 gallery(56.4, 74., 7)
 def shopdoor(p):
@@ -251,13 +252,23 @@ def stair(p):
         x, y = 128 - i * 15, 150 - i * 14; v = curve([(x - 13, y - 2), (x - 6, y - 6), (x + 6, y - 6), (x + 13, y - 2), (x + 10, y + 5), (x - 10, y + 5), (x - 13, y - 2)]).tolist(); c = p.poly(v, 'd8d0b0' if i < 6 else 'dcdcae'); p.put(c & (w.yy > y + 1), 'a8a080' if i < 6 else 'c4cc98'); p.put(edge(c, 1), 'f8f4dc'); p.line([(x - 2, y + 5), (x - 9, y + 15)], '8a8468' if i < 6 else 'b0ba8a', 3)
 piece('stair', 152, 168, stair); hang('stair', 96.6, 90., -4, (0, 158))
 book['ins'] = [dict(name='The lantern', id='shop0', to='Shop', target='shop1', verb='Enter', at=[55.5, 74.], remembers='', picture='')]; book['seal'] = dict(x=108.5, y=90., high=10.5, eyes=6.625, ring=1.625)
-IN, OUT = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
+IN, OVER = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
 book['rooms'] = [dict(name='The Glass House', at=[0, 28, 124, 86], view=IN), dict(name='The chest', at=[124, 38, 200, 66], view=IN), dict(name='The galleries', at=[124, 66, 143, 86], view=IN), dict(name='The shaft', at=[143, 66, 161, 86], view=[96, 28, 190, 108]), dict(name='Under the ribs', at=[161, 66, 200, 86], view=IN),
-    dict(name='Out of the wall', at=[70, .5, 124, 20], view=[70, .5, 200, 41]), dict(name='Under the wing', at=[124, 4, 200, 38], view=[116, .5, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OUT)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
+    dict(name='Out of the wall', at=[70, .5, 124, 20], view=[70, .5, 200, 41]), dict(name='Under the wing', at=[124, 4, 200, 38], view=[116, .5, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OVER)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
 book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=115., y=46.9), dict(kind='prize', id='glass_wall', what='coreAbility|Assets/Data/Abilities/WallJump - Core.asset', x=62.5, y=74.), dict(kind='prize', id='glass_double', what='coreAbility|Assets/Data/Abilities/DoubleJump - Core.asset', x=131., y=24.)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (131.5, 57.4), (118.6, 62.), (79., 72.), (184.5, 29.), (171., 14.), (297., 42.), (251., 31.), (114., 90.)))]
 # First one alone with room to run, then two that need each other. Nobody at the fan, nobody by her heart.
-for i, (what, x, y) in enumerate((('Gardener', 178., 43.6), ('Glass Moth', 101., 73.), ('Glass Moth', 83., 77.), ('Glass Moth', 71., 80.), ('Spitter', 246., 31.), ('Glass Moth', 233., 47.), ('Gardener', 266., 31.), ('Gardener', 205., 40.), ('Spitter', 138., 90.), ('Gardener', 158., 90.), ('Spitter', 122., 62.), ('Spitter', 288., 42.))):
+for i, (what, x, y) in enumerate((('Gardener', 178., 43.6), ('Glass Moth', 101., 73.), ('Glass Moth', 83., 77.), ('Glass Moth', 71., 80.), ('Spitter', 246., 31.), ('Glass Moth', 233., 47.), ('Gardener', 266., 31.), ('Gardener', 205., 40.), ('Spitter', 138., 90.), ('Gardener', 122., 90.), ('Spitter', 122., 62.), ('Spitter', 288., 42.))):
     book['things'].append(dict(kind='foe', id=f'glass_foe_{i}', what='Enemies/Glass/' + what, x=x, y=y))
+# Up into the tied-down sky: a chain of it is nailed into this roof, and warm air rises along it. Only wings can use that.
+def gust(p, n, j): q = [(8 + 2.6 * np.sin(k * 4.4 + j), 3 + k * n) for k in np.linspace(0, 1, 30)]; p.line(q, 'c9d8a0'); p.line(q[4:23], 'f6f6d8', 2); p.line(q[6:17], 'ffffff')
+for j, n in enumerate((34, 58, 84)): piece(f'wind_0_{j}', 18, n + 8, lambda p: gust(p, n, j))
+book['streams'] = [dict(name='wind_0', x=166., y=90.4, to=[0., 71.], half=4.4, speed=17., turns=0., count=26, offset=0.)]
+def nailed(p):                                            # the last links, and the iron they end in
+    L = w.H - 46; k = 1.15; xx, yy = w.xx, w.yy; q = (yy + 4) % (12 * k); e = np.hypot((q - 4 * k) / (4.6 * k), (xx - 24) / (2.9 * k)); on = yy < L + 12; p.put(on & (np.abs(q - 10 * k) < 3 * k) & (np.abs(xx - 24) < 1.1 * k), '3c5044'); p.put(on & (e < 1.05) & (e > .45), '3c5044'); p.put(on & (e < 1.05) & (e > .55) & (xx < 23), 'c9d8b0')
+    y = w.H; p.poly([(8, y), (13, y - 13), (35, y - 13), (40, y)], '182820'); p.poly([(10, y), (15, y - 11), (33, y - 11), (38, y)], '33503c'); p.line([(15, y - 11), (33, y - 11)], 'c9d8b0'); r = np.hypot(xx - 24, yy - y + 22); p.put((r < 11) & (r > 5), '182820'); p.put((r < 9.6) & (r > 6.4), '5a7a5a'); p.put((r < 9.6) & (r > 6.4) & (yy < y - 24), 'c9d8b0'); [p.put(np.hypot(xx - a, yy - y + 5) < 2, 'c9d8b0') for a in (15, 33)]
+piece('sky_chain', 48, 30 * D, nailed); hang('sky_chain', 166. + 7.6 - 1.5, 120., -1, (0, 0))
+[stand(f'cloud {x}', [(x, 158.), (x, 124.)], False) for x in (160.2, 171.8)]
+book['throats'].append(dict(picture='Sky_Glass', at=[166., 138.], above=22., way=[0, 1], id='Right_4', to='Sky', target='Spires_3', enter=[176., 91.1], reach=26., dark=36.))
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Glass.json'), 'w'), indent=0)
     im = Image.new('RGBA', ((BOX[2] - BOX[0]) * D, (BOX[3] - BOX[1]) * D), (185, 204, 132, 255)); b1 = art['back_1']; im.alpha_composite(b1.resize((b1.width * 2, b1.height * 2), 0).crop((0, 0, *im.size)))

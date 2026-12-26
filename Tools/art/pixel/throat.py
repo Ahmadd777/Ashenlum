@@ -154,7 +154,36 @@ def engine_sky(half=26, high=11.5):                      # out of the engine up 
     m = ~inside & np.pad(inside, ((0, 2), (0, 0)))[2:] & (yy < Y(0)); p.put(m & ~stone, 'e8772c'); p.put(m & stone, 'a89a86'); p.put(inside & ~np.pad(inside, ((2, 0), (0, 0)))[:-2], '0b0a14')
     p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
 def nd_open(m): from scipy import ndimage as nd; return big(nd.binary_opening(m, iterations=3), 120)
+def sky_glass(half=22, high=22):                         # up and down through the clouds: above the tied-down sky (its middle -29, 8), below the roof of the glass house (166, 138). A chain of the sky is nailed into that roof
+    import sky as sk
+    w.size(half * 2 * D, int(high * 2 * D)); p = Pic(); xx, yy = w.xx, w.yy; W_, H_ = w.W, w.H; X = lambda v: (v + half) * D; k_ = yy / H_; n = noise(70, 3, 61) - .5
+    hexs = lambda c: np.array([int(c[i:i + 2], 16) for i in (0, 2, 4)], float); mix = lambda a, b, t: ''.join('%02x' % int(round(v)) for v in hexs(a) + (hexs(b) - hexs(a)) * t)
+    # the light in the shaft: evening above, the warm air of the glass house below, in patches and not in lines
+    sh = np.ones(xx.shape, bool); s = k_ + .13 * n + .02 * np.sin(xx / 19.); [p.put(sh & (s > a), c) for a, c in ((-9, '3a6189'), (.13, '4d7898'), (.25, '6289a3'), (.37, '7f9f9c'), (.49, '9ab596'), (.61, 'b4c795'), (.73, 'cbd598'), (.85, 'dedf9e'))]
+    # decks of cloud, one under the other, all the way down on both sides. Each one is lit from above and lies over the dark belly of the last. Never in his way
+    from scipy import ndimage as nd
+    cl = np.zeros(xx.shape, bool); r = np.random.default_rng(12); wt = np.clip(k_ + .10 * n, 0, 1); hole = np.exp(-((xx - W_ / 2) / 100.) ** 2)
+    for gap, step, lo, hi, k in ((94, 44, 11, 22, .55), (132, 66, 15, 32, .22), (214, 104, 20, 46, 0.)):
+        y = 30.
+        while y < H_ + 10:
+            for side in (-1, 1):
+                x0 = gap + r.uniform(-4, 1) * (0 if gap < 100 else 1) + r.exponential(26) * (1 if gap > 100 else .6); h = np.full(xx.shape, 1e9); X_ = (xx - W_ / 2) * side; q = lo; x = x0 + q; yy0 = y + r.uniform(-9, 9) + (0 if side < 0 else step * .45)
+                while x < half * D + 60:
+                    h = np.minimum(h, np.hypot(X_ - x, (yy - yy0 - r.uniform(-5, 7) - q * .35) * 1.1) - q); h = np.minimum(h, np.hypot(X_ - x - q * .8, (yy - yy0 - q * 1.5) * 1.1) - q * 1.05); x += q * r.uniform(.7, 1.2); q = r.uniform(lo + .4 * (hi - lo), hi) if x > x0 + lo * 2.4 else q * 1.3
+                m = h < 0; cl |= m; up = nd.distance_transform_edt(np.pad(m, ((1, 0), (0, 0))))[1:]; top_ = np.where(m.any(0), m.argmax(0), 9999); dp = yy - top_[None]
+                for i in range(8):
+                    z = m & (np.floor(np.clip(wt, 0, .999) * 8) == i)
+                    if not z.any(): continue
+                    v = (i + .5) / 8.; rim, lit, body, low = (mix(mix(a_, b_, v), mix('5a86a6', 'd6dc9c', v), k) for a_, b_ in (('ead9b6', 'fffbdc'), ('a9a3aa', 'eef0c4'), ('7b83a0', 'cfdba4'), ('5b678e', 'afc690'))); p.put(z, low); p.put(z & (dp < hi * 1.15) & (up > 1), body); p.put(z & (dp < hi * .42), lit); p.put(z & (up <= 2) & (dp < hi * .8), rim)
+            y += step
+    p.m &= cl | (yy > 84 + 30 * hole + 8 * np.sin(xx / 17.) + 5 * np.sin(xx / 7.)); p.m &= (yy < H_ - 30 - 34 * hole + 7 * np.sin(xx / 27. + 2) + 5 * np.sin(xx / 11.))
+    # what the wind carries: seeds of the glass house up, bricks and rags of the sky down
+    [p.line([(X(a), b * D), (X(a) + 1, (b + L) * D)], c) for a, b, L, c in ((-3.4, 6, 3.2, 'b9d0dc'), (2.2, 9, 4, 'd4e6ea'), (-1.2, 15, 3.4, 'd4e6ea'), (3.6, 19, 4.4, 'e6eed0'), (-2.8, 24, 4, 'eef2d0'), (1.0, 29, 3.6, 'f6f6d8'), (3.2, 34, 3, 'fbf8dc'), (-3.8, 33, 3.6, 'f6f6d8'))]
+    for a, b in ((-2.2, 27), (1.9, 31.5), (-3.3, 36.4), (3.5, 25.2), (.3, 38), (-.8, 21.5)): c = (X(a), b * D); [p.line([(c[0], c[1]), (c[0] + u, c[1] - 7 + abs(u) * .5)], 'fdf6cf') for u in (-5, -2, 2, 5)]; p.line([c, (c[0], c[1] + 6)], '8a7a48'); p.put(np.hypot(xx - c[0], yy - c[1] - 7) < 1.8, '6b5a34')
+    for a, b, k in ((-3.9, 11, 0), (3.0, 14.2, 1), (-1.6, 9.2, 0), (4., 21.6, 1)): p.poly([(X(a), b * D), (X(a) + 11, b * D + 3), (X(a) + 9, b * D + 10), (X(a) - 2, b * D + 7)], '545670' if k else 'a3242f'); p.line([(X(a), b * D), (X(a) + 11, b * D + 3)], 'b9ab98' if k else 'e0525a')
+    keep = p.m.copy(); sk.link(p, (X(7.6), -4), (X(7.6), H_ + 4), ('2c3550', '9db0c6'), 1.15); p.m[:] = keep | (np.abs(xx - X(7.6)) < 5) & p.m
+    return np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')])
 ONLY = sys.argv[1:]
-for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky)):
+for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky), ('Sky_Glass', sky_glass)):
     if ONLY and name not in ONLY: continue
     a = fn(); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); o = Image.new('RGB', im.size, (120, 60, 120)); o.paste(im, (0, 0), im); o.save(f'{ROOT}/Temp/places/throat_{name}.png'); print(name, im.size)

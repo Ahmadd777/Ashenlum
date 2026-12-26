@@ -849,6 +849,42 @@
 ],
 "order": -5,
 "follow": 0.0
+},
+{
+"file": "nest_back",
+"at": [
+74.5,
+76.1
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "hauled",
+"at": [
+-25.025,
+36.225
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "taut",
+"at": [
+-21.9,
+28.4
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "corner",
+"at": [
+-14.0,
+-2.3999999999999986
+],
+"order": -2,
+"follow": 0.0
 }
 ],
 "solids": [
@@ -1050,6 +1086,28 @@
 ],
 "through": false,
 "closed": true
+},
+{
+"name": "cloud -34.8",
+"line": [
+-34.8,
+20.0,
+-34.8,
+-16.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "cloud -23.2",
+"line": [
+-23.2,
+20.0,
+-23.2,
+-16.0
+],
+"through": false,
+"closed": false
 }
 ],
 "bridges": [],
@@ -1058,13 +1116,13 @@
 {
 "name": "The Tied Sky",
 "at": [
--8,
+-52,
 0,
 236,
 116
 ],
 "view": [
--8,
+-52,
 0,
 236,
 116
@@ -1080,24 +1138,6 @@
 "at": [
 45.0,
 78.1
-],
-"offset": [
-4.0,
-0
-],
-"size": [
-2.0,
-6.0
-]
-},
-{
-"name": "Down to the glass house",
-"id": "Spires_3",
-"to": "Glass",
-"target": "Right_4",
-"at": [
-16.4,
-52.3
 ],
 "offset": [
 4.0,
@@ -1127,7 +1167,7 @@
 {
 "kind": "prize",
 "id": "sky_wings",
-"what": "good|Assets/Data/Abilities/Glide - Core.asset",
+"what": "coreAbility|Assets/Data/Abilities/Glide - Core.asset",
 "x": 89.6,
 "y": 14.0
 },
@@ -1184,15 +1224,8 @@
 "kind": "foe",
 "id": "sky_foe_6",
 "what": "Enemies/Sky/Kite",
-"x": 25.0,
-"y": 50.0
-},
-{
-"kind": "foe",
-"id": "sky_foe_7",
-"what": "Enemies/Sky/Kite",
-"x": 60.0,
-"y": 76.0
+"x": 30.5,
+"y": 49.7
 },
 {
 "kind": "money",
@@ -1265,6 +1298,27 @@
 14.1
 ],
 "reach": 0.0
+},
+{
+"picture": "Sky_Glass",
+"at": [
+-29.0,
+8.0
+],
+"above": 22.0,
+"way": [
+0,
+-1
+],
+"id": "Spires_3",
+"to": "Glass",
+"target": "Right_4",
+"enter": [
+19.0,
+51.4
+],
+"reach": 26.0,
+"dark": 36.0
 }
 ],
 "ins": [],
@@ -1352,6 +1406,34 @@
 "turns": 0.0,
 "count": 11,
 "offset": 0.0
+},
+{
+"name": "wind_6",
+"x": 12.0,
+"y": 56.0,
+"to": [
+-36.0,
+-4.0
+],
+"half": 3.2,
+"speed": 15.0,
+"turns": 4.2,
+"count": 16,
+"offset": 0.0
+},
+{
+"name": "wind_7",
+"x": -29.0,
+"y": -14.0,
+"to": [
+0.0,
+87.0
+],
+"half": 4.4,
+"speed": 17.0,
+"turns": 0.0,
+"count": 30,
+"offset": 0.0
 }
 ],
 "tied": [
@@ -1433,18 +1515,36 @@
 "left": 75.0,
 "right": 115.0,
 "floor": 76.0,
-"at": 95.0,
+"at": 86.0,
 "x": 95.0,
 "y": 83.6
 },
 "deep": [
--20,
+-12.2,
 -6,
 250,
 3.0
 ],
+"deeps": [
+{
+"at": [
+-66,
+-10,
+-35,
+22
+]
+},
+{
+"at": [
+-23,
+-10,
+-12.2,
+22
+]
+}
+],
 "edge": [
--8,
+-52,
 0,
 236,
 116

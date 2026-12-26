@@ -162,6 +162,8 @@ public class PlayerMovement : MonoBehaviour {
     public bool Walks => standing && !state.IsDashing;
     // Up to his chest in water he is slower. The water says so.
     public float Wade { get; set; } = 1f;
+    // A gale that pushes him along the floor, in units a second. Whoever makes it takes it back.
+    public float Gust { get; set; }
     public (int, float) Pace => flow != null ? flow.Kept : (0, 1f);
     public bool FacesRight => facingDir != -1;
 
@@ -623,7 +625,7 @@ public class PlayerMovement : MonoBehaviour {
 
         //Calculate the direction we want to move in and our desired velocity
         float speedMult = flow != null ? flow.SpeedMultiplier : 1f;
-        float targetSpeed = moveInput.x * physicsData.runMaxSpeed * speedMult * Wade;
+        float targetSpeed = moveInput.x * physicsData.runMaxSpeed * speedMult * Wade + Gust;
 
 
         //Gets an acceleration value based on if we are accelerating (includes turning)

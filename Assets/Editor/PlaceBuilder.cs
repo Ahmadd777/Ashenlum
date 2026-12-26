@@ -20,7 +20,7 @@ public static partial class PlaceBuilder {
     [Serializable] private class Room { public string name; public float[] at, view; }
     [Serializable] private class Door { public string name, id, to, target; public float[] at, offset, size; }
     [Serializable] private class Thing { public string kind, id, what; public float x, y; }
-    [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach; }
+    [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach, dark; }
     [Serializable] private class Arena { public float left, right, level, top, gate_top; public float[] boss, trigger, gates; }
     [Serializable] private class In { public string name, id, to, target, verb, remembers, picture; public float[] at; }
     [Serializable] private class Seal { public float x, y, high, eyes, ring; }
@@ -37,7 +37,7 @@ public static partial class PlaceBuilder {
     [Serializable] private class Square { public float left, right, street, at, y, low; public string bell; public Glow[] lamps; }
     [Serializable] private class Book {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
-        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater; public Loft waker;
+        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms, deeps; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater; public Loft waker;
         public Turning[] wheels; public Falling[] hammers; public Rod[] rams; public Moving[] belts; public Burning[] fires; public Shutter[] sluices;
         public Stream[] streams; public Tied[] tied; public Cock[] vanes; public Glow[] flags; public Nest mother;
     }
@@ -106,6 +106,7 @@ public static partial class PlaceBuilder {
         if (book.eater != null && book.eater.right > 0f) Drown(book.eater);
         if (book.wheels != null && book.wheels.Length > 0) Wind(book);
         if (book.waker != null && book.waker.right > 0f) Crow(book.waker);
+        if (book.mother != null && book.mother.right > 0f) Roost(book.mother);
         if (book.streams != null && book.streams.Length > 0) Blow(book);
         if (book.keeper != null && book.keeper.right > 0f) Keep(book.keeper, book.sleeper);
         if (book.heart != null && book.heart.x > 0f) Heart(book.heart);
@@ -131,9 +132,10 @@ public static partial class PlaceBuilder {
         float[] rim = book.edge != null && book.edge.Length == 4 ? book.edge : book.box;
         Rect all = Rect.MinMaxRect(rim[0], rim[1], rim[2], rim[3]);
         if (book.deep != null && book.deep.Length == 4) Deep(Rect.MinMaxRect(book.deep[0], book.deep[1], book.deep[2], book.deep[3]));
+        foreach (Room d in book.deeps ?? new Room[0]) Deep(Rect.MinMaxRect(d.at[0], d.at[1], d.at[2], d.at[3]), "The deep " + d.at[0]);
         RegionKit.Cameras(all, book.rooms.Select(r => (r.name, new Rect(r.at[0], r.at[1], r.at[2], r.at[3]))).ToArray());
         foreach (Way t in book.throats ?? new Way[0])
-            ThroatBuilder.Set(t.picture, t.above, new Vector2(t.at[0], t.at[1]), new Vector2(t.way[0], t.way[1]), t.id, t.to, t.target, new Vector2(t.enter[0], t.enter[1]), t.reach);
+            ThroatBuilder.Set(t.picture, t.above, new Vector2(t.at[0], t.at[1]), new Vector2(t.way[0], t.way[1]), t.id, t.to, t.target, new Vector2(t.enter[0], t.enter[1]), t.reach, t.dark);
         Views(book.rooms);
         if (Own.TryGetValue(name, out var own)) own(made);
         PixelWorldBuilder.View();
@@ -205,12 +207,16 @@ public static partial class PlaceBuilder {
     }
 
     // Nothing holds him down here. It costs him some light and puts him back where he last stood.
-    private static void Deep(Rect r) {
-        Transform t = RegionKit.Child(RegionKit.Hazards, "The deep");
+    private static void Deep(Rect r, string name = "The deep") {
+        Transform t = RegionKit.Child(RegionKit.Hazards, name);
+        // Deep enough that nobody is through it before it has him.
+        r.yMin = Mathf.Min(r.yMin, r.yMax - 40f);
         t.position = r.center;
         t.gameObject.layer = LayerMask.NameToLayer("Spike");
         MireAssets.Box(t.gameObject, Vector2.zero, r.size, true);
-        MireAssets.Set(t.gameObject.AddComponent<Spike>(), "damageAmount", 10);
+        var fall = t.gameObject.AddComponent<Spike>();
+        MireAssets.Set(fall, "damageAmount", 10);
+        MireAssets.Set(fall, "bottomless", true);
     }
 
     // From below he comes up through it.

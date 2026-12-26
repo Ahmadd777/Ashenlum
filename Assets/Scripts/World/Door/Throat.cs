@@ -89,6 +89,8 @@ public class Throat : MonoBehaviour {
         if (depth < -Armed) armed = true;
         if (string.IsNullOrEmpty(sceneToLoad) || !armed || depth < -dark) return;
 
+        // Coming out of here he does not want to go back: nothing is loaded behind him.
+        if (next == null && depth < 0f && Vector2.Dot(hero.linearVelocity, way) < -1f) return;
         if (next == null) {
             next = SceneManager.LoadSceneAsync(sceneToLoad);
             next.allowSceneActivation = false;

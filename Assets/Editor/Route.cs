@@ -95,6 +95,7 @@ public static class Route {
                 case "run": yield return To(Number(w[1])); break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
                 case "fly": yield return Fly(Number(w[1])); break;
+                case "soar": yield return Soar(w[1], Number(w[2]), Number(w[3]), w.Length > 4 ? Number(w[4]) : float.NaN); break;
                 case "own": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), true); break;
                 case "leave": yield return Leave(Number(w[1]), w[2]); break;
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
@@ -117,6 +118,7 @@ public static class Route {
                 case "ring": Tide.Ring(); break;
                 case "eat": yield return Eaten(Number(w[1])); break;
                 case "crow": yield return Woken(Number(w[1])); break;
+                case "mother": yield return Mothered(Number(w[1])); break;
                 case "up": rise = Number(w[1]); break;
                 case "mind": yield return Mind(Number(w[1])); break;
                 case "card": foreach (AbilityGetUI c in Object.FindObjectsByType<AbilityGetUI>(FindObjectsSortMode.None)) if (AbilityGetUI.IsOpen) c.SendMessage("Close"); break;
@@ -285,6 +287,52 @@ public static class Route {
 
     // The Waker: back when he leans back, away from where he comes down, over the fires, at him whenever he is stuck, open or down, and never
     // under a hammer whose plate is lit. He reads all of it 0.22 s late.
+    // Against the Matriarch, as somebody does who has read what she shows him, a fifth of a second late.
+    private static IEnumerator Mothered(float most) {
+        const float Late = 0.22f;
+        Matriarch she = Object.FindFirstObjectByType<Matriarch>();
+        if (she == null) { Note("nobody to fight"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        string saw = "", now = "";
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, held = 0f;
+        int hp = health.CurrentHP, hers = she.Health.CurrentHP, hits = 0, loose = 0;
+        while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float x = she.transform.position.x, me = hero.position.x, apart = x - me, near = Mathf.Abs(apart), side = Mathf.Sign(apart), up = she.transform.position.y - 76f;
+            if (clips.Now != saw) { saw = clips.Now; since = 0f; }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            bool stands = movement.LastOnGroundTime > 0f, open = now is "bound" or "stagger" or "land" or "beat";
+            float want = open ? x - side * 2.6f : now == "aim" ? x - side * 9f : x - side * 6f;
+            // The hook goes where he was: he runs in under it.
+            if (now == "aim" && since > 0.7f || now == "throw") want = x - side * 2.6f;
+            if (now == "swoop" || up > 2f) want = Mathf.Clamp(me, 82f, 108f);
+            bool leaps = now == "swoop" && near < 13f && near > 3f && up < 1f && she.Doing == "Swoop" && Mathf.Abs(x - 95f) < 24f;
+            foreach (GaleStone s in Object.FindObjectsByType<GaleStone>(FindObjectsSortMode.None)) {
+                float d = s.transform.position.x - me, h = s.transform.position.y - 76f;
+                if (h < 1.6f && Mathf.Abs(d) < 5f && Mathf.Abs(d) > 1f && now == "beat") leaps = true;
+                if (h > 4.5f && Mathf.Abs(d) < 2f) want = me - Mathf.Sign(d) * 3.4f;
+            }
+            foreach (DivingKite k in Object.FindObjectsByType<DivingKite>(FindObjectsSortMode.None)) {
+                float line = k.transform.position.y > 80f ? k.transform.position.x - (k.transform.position.y - 76.9f) * 0.25f * (k.transform.position.x > 95f ? 1f : -1f) : k.transform.position.x, d = line - me;
+                if (k.transform.position.y > 80f && Mathf.Abs(d) < 1.9f) want = me - Mathf.Sign(d) * 2.6f;
+                else if (k.transform.position.y < 78f && Mathf.Abs(d) < 5f && up > 2f) { want = line - Mathf.Sign(d) * 1.6f; if (Mathf.Abs(d) < 2.2f && blow <= 0f) { strike = true; blow = 0.42f; way = Mathf.Sign(d) * 0.2f; loose++; yield return null; } }
+            }
+            way = Mathf.Abs(want - me) < 0.4f ? 0f : Mathf.Sign(want - me);
+            held = leaps && stands ? 0.3f : held - Time.deltaTime;
+            jump = held > 0f;
+            strike = false;
+            blow -= Time.deltaTime;
+            if (near < 4.4f && blow <= 0f && up < 2.5f) { strike = true; blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
+            if (she.Health.CurrentHP < hers) { hits++; hers = she.Health.CurrentHP; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart, up {hero.position.y - 76f:0.0}, she {she.Doing}"); hp = health.CurrentHP; }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {clips.Now} at {x:0.0},{she.transform.position.y:0.0} he {me:0.0},{hero.position.y:0.0} hits {hits} kites struck at {loose}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note(she == null || she.Health.IsDead ? $"SHE IS DOWN after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}" : $"NOT WON: she {she.Health.CurrentHP}, he {health.CurrentHP}, {Time.time - began:0} s, hits {hits}");
+    }
+
     private static IEnumerator Woken(float most) {
         const float Late = 0.22f;
         Waker he = Object.FindFirstObjectByType<Waker>();
@@ -416,6 +464,26 @@ public static class Route {
     }
 
     // Off the edge with the button held: wings open, and he steers for x until he stands again.
+    // Over to the wind if it is named, then up on open wings until he is in another place and so high, then over to x.
+    private static IEnumerator Soar(string scene, float high, float x, float wind) {
+        Find();
+        jump = true;
+        float began = Time.time, slowest = 99f, came = -1f;
+        while (Time.time - began < 16f) {
+            if (hero == null) { Find(); yield return null; continue; }
+            bool there = SceneManager.GetActiveScene().name == scene;
+            if (!float.IsNaN(wind)) way = Mathf.Abs(wind - hero.position.x) < 0.5f ? 0f : Mathf.Sign(wind - hero.position.x);
+            if (there && came < 0f) { came = Time.time - began; Note($"CAME UP after {came:0.0}s at {hero.position.x:0.0},{hero.position.y:0.0} rising {hero.linearVelocity.y:0}"); }
+            if (Time.time - began > 1f && (!there || hero.position.y < high)) slowest = Mathf.Min(slowest, hero.linearVelocity.y);
+            if (there && hero.position.y > high) break;
+            yield return null;
+        }
+        while (Time.time - began < 24f && hero != null && movement.LastOnGroundTime <= 0f) { way = Mathf.Abs(x - hero.position.x) < 0.5f ? 0f : Mathf.Sign(x - hero.position.x); yield return null; }
+        jump = false;
+        way = 0f;
+        Note($"SOARED in {Time.time - began:0.0}s, slowest he rose {slowest:0.0}");
+    }
+
     private static IEnumerator Fly(float x) {
         Find();
         float top = hero.position.y, began = Time.time, blown = 0f, side = Mathf.Sign(x - hero.position.x), fastest = 0f;

@@ -13,7 +13,7 @@ public static class MapBaker {
     // In the order the player meets them, which is the order of the map's pages.
     private static readonly (string scene, string title)[] Areas = {
         ("Emberfall", "Emberfall"), ("Town", "The Hanging Town"), ("Glass", "The Glass House"), ("Street", "The Drowned Street"), ("Engine", "The Engine"),
-        ("Spires", "Shattered Spires"), ("DimArchive", "Dim Archive"), ("MirrorLake", "Mirror Lake"), ("Ascent", "The Last Stair"), ("Finish", "Throne of Light"),
+        ("Sky", "The Tied Sky"), ("DimArchive", "Dim Archive"), ("MirrorLake", "Mirror Lake"), ("Ascent", "The Last Stair"), ("Finish", "Throne of Light"),
     };
 
     [MenuItem("Ashenlum/Bake the map")]

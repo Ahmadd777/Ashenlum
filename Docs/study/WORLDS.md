@@ -179,3 +179,13 @@ One sentence: **everything in here moves on one beat, and so does the music.**
 - In a fight the floor stands about 3.5 units above the lower edge, or the name of the boss covers the fight.
 - A boss as big as this turns into one white shape when he is struck. Half a flash is enough.
 - Before he does something long, a boss walks to a place where the room cannot interrupt him by chance.
+
+## 11. The tied-down sky, as built (2026-12-26)
+
+- 11 islands of broken towers, 236 x 116 units and a shaft of cloud on the left. `Tools/art/pixel/sky.py`, scene `Sky`, `PlaceBuilder.Sky()`.
+- **What the feet learn:** wings (lying at the second island, before the first gap that needs them), then wind that carries, then stones that fly up when their peg is struck.
+- **Way:** hearth, wings, wind to the landing (kite), stone one up to the yard (chain walker). Left the shelf with more life, right the far stone, wind up to the high stone, wind left to stone two, up to the hearth under the nest, the nest, the last stone.
+- **Creatures:** kite with a face (strike its peg and it is free, it was never angry), chain walker with an iron ball, a nest of three that spits eggs.
+- **The Matriarch:** a vulture mother whose wings are sewn from stolen kites. Swoop (jump over), hook (run in under it, she is stuck), gale with stones, kites on red threads (strike them back, each costs her 7), in the third part the whole nest tears loose and rises. Test player: won in 80 s with 32 of 100 life.
+- **Ways out:** engine (sideways, iron turns into stone), glass house (down through the clouds, back up only with wings), book (left of the nest).
+- **Learned:** a prize of the wrong kind stays empty without a word, so `RegionKit.Prize` now checks it. A fall while a hit still protects him went through the bottom, so a `Spike` under the world is `bottomless`. After every new place let the test player walk it from door to door without being put anywhere.

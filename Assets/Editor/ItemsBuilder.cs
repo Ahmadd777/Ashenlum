@@ -23,7 +23,7 @@ public static class ItemsBuilder {
         Chart("Glass", "Chart of the Glass House", 80);
         Chart("Street", "Chart of the Drowned Street", 100);
         Chart("Engine", "Chart of the Engine", 120);
-        Chart("Spires", "Chart of the Spires", 140);
+        Chart("Sky", "Chart of the Tied Sky", 140);
         Chart("DimArchive", "Chart of the Archive", 160);
         Chart("MirrorLake", "Chart of the Lake", 180);
         Good<TalismanSlot>("Talismen/Talisman Slot", "talisman-slot", "Hollow Setting", "Room to wear one more talisman.", "socket");

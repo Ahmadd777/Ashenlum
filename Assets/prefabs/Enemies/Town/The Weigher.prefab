@@ -869,7 +869,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MireMotherHealth
   maxHp: 84
-  hitFlashTime: 0.15
+  hitFlashTime: 0.12
+  flash0: 0.55
   iFrameTime: 0.1
   staggeredMultiplier: 1.5
   sprite: {fileID: 7128402245498469442}

@@ -80,9 +80,66 @@ def who(i, up, h, o, f, e, **k): z = lambda a, b: tuple(b if j == i else a[j] fo
 NEST = dict(idle=[dict(h=(5, 9, 4), o=(0, 0, 0)), dict(h=(6, 10, 5), o=(0, 0, 0))], wake=[dict(h=(12, 18, 11), o=(.7, .8, .6), eyes=(1, 1, 1)), dict(h=(11, 17, 12), o=(.4, 1, .8), eyes=(1, 1, 1), sway=3), dict(h=(13, 16, 11), o=(.9, .5, .5), eyes=(1, 1, 1), sway=-3)],
     **{f'tell{i}': [who(i, 1, 8, .0, 3, 1), who(i, 1, 4, .0, 6, 1), who(i, 1, 4, 0., 7, 2, glint=i)] for i in range(3)}, **{f'spit{i}': [who(i, 0, 22, 1.5, 0, 2), who(i, 0, 17, .9, 0, 1)] for i in range(3)}, dead=[dict(empty=True)])
 
+# ---- THE MATRIARCH ---- she tied the sky down, so that none of them would leave her. Looks right, stands at (MX, MY)
+MW, MH, MX, MY = 288, 232, 132, 196; Q1, Q2, Q3, Q4 = '1f1a2c', '372d42', '5e4d60', 'bfa294'
+def plume(p, x, y, a, L, wd, c, lit=None, dark=None, cut=False):
+    t = turn(x, y, a); q = [t(0, -wd * .35), t(L * .55, -wd * .55), t(L * .88, -wd * .38), t(L, 0), t(L * .84, wd * .42), t(L * .5, wd * .5), t(0, wd * .35)]; m = p.poly(q, c); dark and p.poly([t(L * .1, wd * .05), t(L * .9, .5), t(L * .84, wd * .42), t(L * .5, wd * .5), t(0, wd * .35)], dark); lit and p.line(q[:4], lit); cut and p.poly([t(L * .72, wd * .5), t(L * .62, 0), t(L * .66, wd * .5)], INK); return m
+def spread(p, S, a1, L1, fan, Lp=60, sec=(80, 34), far=False):   # an open wing: arm, long fingers at its end, and between arm and body the cloth of kites she has caught
+    C = [Q1, Q1, Q2] if far else [Q2, Q1, Q3]; t = turn(S[0], S[1], a1); W_ = t(L1, 0); E_ = t(L1 * .5, -5)
+    for i in range(6): k = (i + .4) / 6.; b = (S[0] + (W_[0] - S[0]) * k, S[1] + (W_[1] - S[1]) * k); a = sec[0] + (fan[1] - sec[0]) * k * .75; L = sec[1] * (.8 + .35 * k); st = i % 2 == 0; plume(p, b[0], b[1], a, L, 15, (REDD if st else CRD) if far else (RED if st else CREAM), None if far else (REDL if st else CRL), (REDK if st else CRK) if far else (REDD if st else CRD), cut=i in (1, 4))
+    for i in range(7): k = i / 6.; a = fan[1] + (fan[0] - fan[1]) * k; plume(p, W_[0], W_[1], a, Lp * (.72 + .32 * np.sin(1.1 + k * 1.7)), 9.5, C[0], C[2] if far else Q4, C[1])
+    for i in range(7): k = (i + .3) / 7.; b = (S[0] + (W_[0] - S[0]) * k, S[1] + (W_[1] - S[1]) * k); plume(p, b[0], b[1], sec[0] + (fan[1] - sec[0]) * k * .7, sec[1] * .48, 10, C[0], C[2])
+    p.line([S, E_, W_], C[1] if far else Q2, 9); p.line([(S[0], S[1] - 3), (E_[0], E_[1] - 3), (W_[0], W_[1] - 3)], Q3 if far else Q4, 2); p.put(disc(*W_, 4.5), C[0])
+def matriarch(bx=0., by=0., tilt=0., head=(44, -46), look=0., beak=0., legs=((-12, 0), (13, 0)), near=None, far=None, fold=0., eye=AMBER, ruff=0., tail=0., tuck=False, glint=False, slack=0., talon=0.):
+    w.size(MW, MH); p = Pic(); xx, yy = w.xx, w.yy; x, y = MX, MY - 1; cx, cy = x + bx, y - 50 + by; t = turn(cx, cy, tilt)
+    if far: spread(p, t(12, -20), *far[:3], *far[3:], far=True)
+    for i, a in enumerate((196, 184, 172, 160, 148)): plume(p, *t(-24, 4), tilt + a + tail * (i - 2) * .2 + tail, 38 + 5 * (2 - abs(i - 2)), 13, (Q2, Q1)[i % 2], (Q3, Q4)[i % 2], Q1)
+    # legs: feathered thighs, scales, four hooks each
+    for (fx, fy), z, back_ in zip(legs, (-10, 9), (True, False)):
+        hip = t(z, 16); foot = (x + fx + (bx if tuck else 0), y - fy + (by if tuck else 0)); k = ((hip[0] + foot[0]) / 2 - 5, (hip[1] + foot[1]) / 2 - 1); c, c1, c2 = (HORND, '5c4526', HORN) if back_ else (HORN, HORND, HORNL)
+        p.line([k, (foot[0], foot[1] - 4)], c1, 7); p.line([k, (foot[0], foot[1] - 4)], c, 5); p.line([(k[0] - 2, k[1]), (foot[0] - 2, foot[1] - 4)], c2); [p.line([(k[0] + (foot[0] - k[0]) * u - 2, k[1] + (foot[1] - k[1]) * u), (k[0] + (foot[0] - k[0]) * u + 2, k[1] + (foot[1] - k[1]) * u)], c1) for u in (.3, .5, .7)]
+        for d in ((-9, 7, 14, 19) if not tuck else (2, 9, 15, 19)): e = turn(foot[0], foot[1] - 4, talon if tuck else 0)(d, 4 if not tuck else 5); p.line([(foot[0], foot[1] - 4), e], c, 4); p.line([(foot[0], foot[1] - 5), (e[0] - 1, e[1] - 2)], c2); f = turn(*e, talon if tuck else 0); p.line([e, f(4 if d > 0 else -4, 1)], INK, 3)
+        th = p.poly(curve([(hip[0] - 9, hip[1] - 10), (hip[0] - 11, hip[1] + 2), (k[0] - 4, k[1] + 5), (k[0] + 5, k[1] + 5), (hip[0] + 10, hip[1]), (hip[0] + 8, hip[1] - 10), (hip[0] - 9, hip[1] - 10)]).tolist(), Q1 if back_ else Q2); p.put(edge(th, 0, 1), Q2 if back_ else Q3); [p.poly([(k[0] - 5 + j * 4, k[1] + 2), (k[0] - 2 + j * 4, k[1] + 9), (k[0] + j * 4, k[1] + 2)], Q1 if back_ else Q3) for j in range(3)]
+        p.put((np.abs(xx - foot[0]) < 5.5) & (np.abs(yy - foot[1] + 11) < 3), IROND); p.put((np.abs(xx - foot[0]) < 5.5) & (np.abs(yy - foot[1] + 12) < 1), IRONL)
+    # the body: a hill of old feathers, a chain laid round it three times
+    u = (xx - cx) * np.cos(np.deg2rad(tilt - 16)) + (yy - cy) * np.sin(np.deg2rad(tilt - 16)); v = -(xx - cx) * np.sin(np.deg2rad(tilt - 16)) + (yy - cy) * np.cos(np.deg2rad(tilt - 16)); m = np.hypot(u / 35, v / np.where(v < 0, 29, 24)) < 1; p.put(m, Q2); p.put(m & (v > 6), Q1); br = m & (u > 6) & (v > -8 + (30 - u) * .3); p.put(br, CRD); p.put(br & (v < 9), CREAM)
+    r_ = np.random.default_rng(7)
+    for i in range(34): a_, b_ = r_.uniform(-30, 30), r_.uniform(-25, 16); q = (a_ / 33) ** 2 + (b_ / 26) ** 2 < .84; e = turn(cx, cy, tilt - 16)(a_, b_); warm = a_ > 6 and b_ > -8 + (30 - a_) * .3; q and plume(p, e[0], e[1], tilt + (150 if not warm else 105), 11, 7, (CREAM if i % 2 else CRL) if warm else (Q2, Q3)[i % 2], CRL if warm else Q3 if b_ > -6 else Q4, CRD if warm else Q1)
+    p.put(edge(m, 1) & (u < 16), Q4)
+    for k_ in (-12, 2): c = [turn(cx, cy, tilt - 16)(k_ + 7 * np.cos(z) * (1 if k_ < 0 else 1.1), 25 * np.sin(z)) for z in np.linspace(-1.35, 1.3, 13)]; [(p.put((np.hypot((xx - q[0]) / 3.4, (yy - q[1]) / 3.4) < 1.02) & (np.hypot(xx - q[0], yy - q[1]) > 1.5), IRON if j % 2 else IROND), p.put((np.hypot(xx - q[0] + 1, yy - q[1] + 1.4) < 1.2), IRONL)) for j, q in enumerate(c) if p.m[int(np.clip(q[1], 0, MH - 1)), int(np.clip(q[0], 0, MW - 1))]]
+    # the wing this side
+    if near: spread(p, t(4, -17), *near[:3], *near[3:])
+    else:
+        for row, (n_, L, wd, z0) in enumerate(((6, 58, 13, 6), (5, 40, 12, 0), (5, 24, 11, -5))):
+            for i in range(n_): k = i / (n_ - 1.); b = t(16 - k * 26 + row * 2, -14 + k * 9 - row * 3); st = (i + row) % 3 == 0 and row < 2; plume(p, b[0], b[1], tilt + 148 - k * 30 + fold * (1 - k) + row * 5, L * (.8 + .2 * k), wd, RED if st and row == 0 else CREAM if st else (Q2, Q3, Q2)[row], REDL if st and row == 0 else CRL if st else Q4 if i % 2 == 0 or row == 2 else Q3, REDD if st and row == 0 else CRD if st else Q1, cut=st)
+        p.put(disc(*t(15, -17), 9, 7), Q3); p.put(disc(*t(13.6, -18.6), 7, 5), Q2); p.line([t(8, -23), t(18, -24), t(24, -18)], Q4, 2)
+    # the ruff, a bare neck as thick as he is, and the head with her crown of pegs
+    n0 = t(27, -13); hx, hy = cx + head[0], cy + head[1]; mid = ((n0[0] + hx) / 2 + 9 + slack, (n0[1] + hy) / 2 + 6); c = curve([n0, mid, (hx - 4, hy + 4)]); n_ = len(c)
+    [p.put(disc(q[0], q[1], 9.5 - 3.2 * i / n_), SKIND) for i, q in enumerate(c)]; [p.put(disc(q[0] - 1.6, q[1] - 1.2, 7.4 - 2.6 * i / n_), SKIN) for i, q in enumerate(c)]; p.line([(q[0] - 5.6 + 1.6 * i / n_, q[1] - 2.6) for i, q in enumerate(c)], SKINL, 2); [p.line([(c[i][0] - 4, c[i][1] + 1), (c[i][0] + 6, c[i][1] + 3)], SKIND) for i in range(8, n_ - 6, 6)]
+    for i, a in enumerate(range(-150, 121, 30)): plume(p, n0[0] - 3, n0[1] + 1, a + tilt * .5, 17 + ruff + (i % 2) * 4, 9, CREAM if i % 2 else CRL, CRL, CRD)
+    f = turn(hx, hy, look); o = beak * 24; [p.poly([f(-7 + i * 4, -7), f(-9.5 + i * 4.6, -18 - (i % 2) * 5), f(-6.5 + i * 4.6, -18 - (i % 2) * 5), f(-4 + i * 4, -8)], IRON) for i in range(4)]; [p.line([f(-9.5 + i * 4.6, -18 - (i % 2) * 5), f(-6.5 + i * 4.6, -18 - (i % 2) * 5)], SHINE, 2) for i in range(4)]; [p.line([f(-7 + i * 4, -8), f(-9.2 + i * 4.6, -17 - (i % 2) * 5)], IRONL) for i in range(4)]; p.poly([f(-10, -6), f(-11, -10), f(8, -11), f(9, -7)], RED); p.line([f(-11, -10), f(8, -11)], REDL); p.poly([f(-10, -8), f(-21, -4), f(-18, 0), f(-24, 6), f(-10, -4)], REDD)
+    m = np.hypot((xx - hx) / 12, (yy - hy) / 9.6) < 1; p.put(m, SKIN); p.put(m & (yy > hy + 3), SKIND); p.put(edge(m, 1), SKINL); [p.put(disc(*f(-3 + i * 4, 9 + i % 2 * 2), 2.6, 3.4), SKIND) for i in range(3)]
+    dn, up = turn(*f(7, 3), look + o), turn(*f(6, -2), look - o * .4); p.poly([dn(-2, -2), dn(15, 0), dn(12, 4), dn(-2, 5)], HORND); beak > .3 and p.poly([f(8, 0), dn(11, 0), f(13, 1)], '5a1420'); p.poly([up(-2, -6), up(12, -6), up(23, -1), up(25, 9), up(20, 4), up(-2, 4)], HORN); p.poly([up(-2, 1), up(18, 2), up(20, 4), up(-2, 4)], HORND); p.line([up(-2, -6), up(12, -6), up(23, -1), up(25, 8)], HORNL, 2); p.put(disc(*up(5, -2), 1.3), INK)
+    e = f(2, -2); p.put(disc(*e, 4.4), INK); p.put(disc(*e, 2.9), eye); p.put(disc(e[0] + .6, e[1] - .4, 1.2), WHITE); p.line([f(-4, -7), f(8, -4)], SKIND, 3); glint and spark(p, *f(12, -14), 10)
+    if not tuck: p.m[MY + 1:] = False; p.a[MY + 1:] = 0
+    outline(p, INK); return out(p)
+UP = (-118, 40, (-150, -78), 66, (-190, 36)); UPF = (-62, 38, (-100, -30), 62, (-150, 34)); FLAT = (-172, 44, (-206, -160), 68, (-262, 36)); FLATF = (-20, 40, (-48, 6), 60, (60, 32)); DOWN = (158, 38, (150, 96), 62, (100, 34)); DOWNF = (24, 36, (30, 84), 56, (90, 32)); SWEPT = (-164, 40, (-196, -170), 84, (-206, 40)); SWEPTF = (-150, 34, (-186, -160), 74, (-196, 34)); WIDE = (-138, 44, (-172, -104), 72, (-214, 40)); WIDEF = (-44, 42, (-82, -12), 68, (-300, 38)); FORE = (-28, 40, (-52, 14), 70, (60, 38)); FOREF = (-16, 42, (-36, 24), 64, (70, 36))
+SIT = ((-12, 0), (13, 0)); AIR = ((6, 8), (24, 4)); MATRIARCH = dict(idle=[dict(), dict(by=1, head=(44, -44), fold=-1), dict(by=2, head=(43, -43), look=2, fold=-2), dict(by=1, head=(44, -45), fold=-1)],
+    cry=[dict(tilt=-12, head=(40, -62), look=-30, beak=1., near=WIDE, far=WIDEF, eye=WHITE, ruff=6, by=-2), dict(tilt=-14, head=(41, -64), look=-34, beak=1.3, near=UP, far=UPF, eye=WHITE, ruff=8, by=-3)],
+    crouch=[dict(by=12, tilt=8, head=(48, -30), look=8, eye=AMBER, fold=8), dict(by=18, tilt=12, head=(50, -22), look=14, eye=WHITE, near=UP, far=UPF, glint=True)],
+    fly=[dict(tilt=-10, near=UP, far=UPF, head=(46, -36), legs=AIR, tuck=True, by=-8), dict(tilt=-10, near=FLAT, far=FLATF, head=(46, -36), legs=AIR, tuck=True, by=-11), dict(tilt=-10, near=DOWN, far=DOWNF, head=(46, -38), legs=AIR, tuck=True, by=-14), dict(tilt=-10, near=FLAT, far=FLATF, head=(46, -36), legs=AIR, tuck=True, by=-10)],
+    swoop=[dict(tilt=16, near=SWEPT, far=SWEPTF, head=(56, -14), look=10, eye=WHITE, legs=((26, 2), (42, 0)), tuck=True, talon=-18, by=-2, beak=.3, ruff=-3), dict(tilt=18, near=SWEPT, far=SWEPTF, head=(57, -12), look=12, eye=WHITE, legs=((28, 1), (44, -1)), tuck=True, talon=-24, by=0, beak=.7, ruff=-3)],
+    land=[dict(by=14, tilt=8, head=(48, -28), look=10, near=WIDE, far=WIDEF), dict(by=7, tilt=4, head=(46, -38), look=4, fold=6)],
+    aim=[dict(tilt=-6, head=(36, -50), look=-8, near=UP, eye=AMBER, legs=((-14, 0), (14, 6)), bx=-3), dict(tilt=-12, head=(28, -54), look=-16, near=UP, far=UPF, eye=WHITE, legs=((-16, 0), (20, 22)), bx=-7, ruff=3), dict(tilt=-14, head=(26, -54), look=-18, near=UP, far=UPF, eye=WHITE, legs=((-17, 0), (22, 28)), bx=-9, ruff=5, glint=True)],
+    throw=[dict(tilt=14, head=(56, -28), look=16, near=FORE, far=UPF, eye=WHITE, legs=((-18, 0), (24, 0)), bx=8, by=4, beak=.8, ruff=4)],
+    bound=[dict(tilt=-10, head=(34, -40), look=14, legs=((-10, 0), (32, 0)), bx=-10, by=8, slack=6, eye='c98a4a', beak=.5, tail=8), dict(tilt=-15, head=(28, -40), look=6, legs=((-12, 0), (32, 0)), bx=-15, by=9, slack=8, eye='c98a4a', beak=.2, tail=14)],
+    beat=[dict(tilt=-14, head=(40, -46), look=-6, near=UP, far=UPF, eye=WHITE, by=-2, ruff=3), dict(tilt=2, head=(48, -40), look=6, near=FORE, far=FOREF, eye=WHITE, by=2, ruff=-4, bx=3), dict(tilt=6, head=(50, -36), look=10, near=DOWN, far=DOWNF, eye=WHITE, by=4, ruff=-4, bx=2)],
+    stagger=[dict(by=20, tilt=20, head=(54, 2), look=34, eye='6b3a2a', legs=((-20, 0), (22, 0)), near=DOWN, beak=.4, slack=4), dict(by=22, tilt=22, head=(54, 6), look=40, eye='6b3a2a', legs=((-20, 0), (22, 0)), near=DOWN, beak=.5, slack=4)],
+    dead=[dict(tilt=-12, head=(38, -58), look=-28, beak=1.1, near=WIDE, far=WIDEF, eye=AMBER), dict(by=14, tilt=10, head=(50, -20), look=22, eye='6b3a2a', legs=((-16, 0), (18, 0)), fold=4, slack=4), dict(by=26, tilt=18, head=(52, 14), look=44, eye=INK, legs=((-24, 0), (24, 0)), fold=10, slack=4)])
+
 if __name__ == '__main__':
     os.makedirs(f'{ROOT}/Temp/small_foes', exist_ok=True); as_ = lambda draw, moves: {m: [(draw, k) for k in l] for m, l in moves.items()}; ONLY = sys.argv[1:]
-    for name, moves, cw, ch, px, py in (('Kite', as_(kite, KITE), KW, KH, KX, KY), ('ChainWalker', as_(walker, WALKER), HW, HH, HX, HY), ('EggNest', as_(nest, NEST), NW, NH, NX, NY)):
+    for name, moves, cw, ch, px, py in (('Kite', as_(kite, KITE), KW, KH, KX, KY), ('ChainWalker', as_(walker, WALKER), HW, HH, HX, HY), ('EggNest', as_(nest, NEST), NW, NH, NX, NY), ('Matriarch', as_(matriarch, MATRIARCH), MW, MH, MX, MY)):
         if ONLY and name not in ONLY: continue
         F = [(f'{m}_{i}', f(**k)) for m, l in moves.items() for i, (f, k) in enumerate(l)]; C = 6; sheet = np.zeros((-(-len(F) // C) * ch, C * cw, 4), 'u1')
         for n, a in F: e = a[..., 3] > 0; (e[0].any() or e[-1].any() or e[:, 0].any() or e[:, -1].any()) and print('   touches the edge:', name, n)

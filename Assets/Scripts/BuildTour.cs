@@ -63,14 +63,19 @@ public class BuildTour : MonoBehaviour {
     }
 
     // With the picture tied to the screen, as a player has it.
+    // Every way down: where it begins, where he is dropped, where he has to land.
+    private static readonly (string from, string to, float x, float y)[] Down = {
+        ("Emberfall", "Town", 180f, -10f), ("Emberfall", "Town", 180f, -10f), ("Emberfall", "Town", 180f, -10f),
+        ("Sky", "Glass", -29f, 44f), ("Sky", "Glass", -29f, 44f), ("Sky", "Glass", -29f, 44f) };
+
     private IEnumerator Fall() {
         QualitySettings.vSyncCount = 1;
-        for (int round = 1; round <= 3; round++) {
-            GameManager.Instance.GoToScene("Emberfall", "");
-            while (SceneManager.GetActiveScene().name != "Emberfall") yield return null;
+        foreach (var (from, to, x, y) in Down) {
+            GameManager.Instance.GoToScene(from, "");
+            while (SceneManager.GetActiveScene().name != from) yield return null;
             yield return new WaitForSecondsRealtime(4f);
             var hero = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
-            hero.position = new Vector2(180f, -10f);
+            hero.position = new Vector2(x, y);
             hero.linearVelocity = Vector2.zero;
 
             var told = new System.Text.StringBuilder();
@@ -78,19 +83,19 @@ public class BuildTour : MonoBehaviour {
             while (Time.realtimeSinceStartup - began < 12f && (crossed < 0f || Time.realtimeSinceStartup - crossed < 2f)) {
                 yield return null;
                 float took = Time.unscaledDeltaTime * 1000f;
-                bool there = SceneManager.GetActiveScene().name == "Town";
+                bool there = SceneManager.GetActiveScene().name == to;
                 if (there && crossed < 0f) crossed = Time.realtimeSinceStartup;
-                if (took > 25f) { still += took; told.Append($" {(there ? "town" : "abbey")} {took:0}"); }
+                if (took > 25f) { still += took; told.Append($" {(there ? to : from)} {took:0}"); }
                 if (there) worstAfter = Mathf.Max(worstAfter, took); else worstBefore = Mathf.Max(worstBefore, took);
             }
-            Debug.Log($"[THROAT] round {round}: arrived {crossed > 0f}, long frames{told} ms, together {still:0} ms, worst before {worstBefore:0}, after {worstAfter:0}, errors {errors}");
+            Debug.Log($"[THROAT] {from} to {to}: arrived {crossed > 0f}, long frames{told} ms, together {still:0} ms, worst before {worstBefore:0}, after {worstAfter:0}, errors {errors}");
         }
         Debug.Log("[THROAT] done");
     }
 
     // Every way from one place to the next that is walked: where he starts, which way he goes, and how far apart the two numbers of its middle are.
     private static readonly (string from, string door, string to, float way, float apart)[] Sideways = {
-        ("Town", "Town_1", "Glass", 1f, 192f), ("Street", "Mire_1", "Glass", 1f, 198f), ("Engine", "Cinder_1", "Street", 1f, 261.75f) };
+        ("Town", "Town_1", "Glass", 1f, 192f), ("Street", "Mire_1", "Glass", 1f, 198f), ("Engine", "Cinder_1", "Street", 1f, 261.75f), ("Sky", "Spires_1", "Engine", -1f, -232f) };
 
     private IEnumerator Walk() {
         QualitySettings.vSyncCount = 1;

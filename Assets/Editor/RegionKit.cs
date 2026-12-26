@@ -285,6 +285,9 @@ public static class RegionKit {
         GameObject go = Prefab("Assets/prefabs/Award.prefab", id);
         go.transform.position = new Vector3(x, floor + 2.16f, 0f);
         MireAssets.Set(go.GetComponent<Reward>(), "rewardId", id, field, AssetDatabase.LoadAssetAtPath<Object>(asset));
+        // A thing of the wrong kind does not fit the slot, and Unity says nothing about it.
+        if (new SerializedObject(go.GetComponent<Reward>()).FindProperty(field)?.objectReferenceValue == null)
+            Debug.LogError($"[REGION] the prize {id} is empty: {asset} is no {field}");
     }
 
     public static void Cracked(string id, int a, int b, int top) {

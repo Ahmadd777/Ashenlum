@@ -32,7 +32,7 @@ public class RegionCard : MonoBehaviour {
         "Street"      => "Ring, and it all comes back up",
         "Engine"      => "Listen, then walk",
         "CinderWorks" => "The fires went out. Not all of them.",
-        "Spires"      => "The wind kept its promises",
+        "Sky"         => "It only wanted to leave",
         "DimArchive"  => "Read quietly. It is listening.",
         "MirrorLake"  => "Somebody down there is still you",
         "Ascent"      => "Everything you crossed, once more",

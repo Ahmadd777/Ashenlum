@@ -185,18 +185,48 @@ def nestheap(p, big):
 piece('heap', 130, 34, lambda p: nestheap(p, True)); hang('heap', 79, 75.9, -2, (65, 33)); hang('heap', 111, 75.9, -2, (65, 33)); hang('heap', 140, 75.9, -2, (65, 33))
 for x, y in ((153, F), (124, 17.4), (158.4, 38), (183, 38), (120, 51.4), (197, 66), (218, 65.4), (124.4, 76), (145.4, 76), (44.6, 76), (15.6, 50.3), (73, F)): x != 153 and hang('pole', x, y - .1, -5, (2, 109))
 book['flags'] = [dict(x=x + .1, y=y + 6.1) for x, y in ((124, 17.4), (158.4, 38), (183, 38), (120, 51.4), (197, 66), (218, 65.4), (124.4, 76), (145.4, 76), (44.6, 76), (15.6, 50.3), (73, F))]
-def windwall(p): xx, yy = w.xx, w.yy; r = np.random.default_rng(6); [p.line([(x, y), (x, y + L)], c) for x, y, L, c in zip(r.integers(1, w.W - 1, 26), r.integers(-30, w.H, 26), r.integers(20, 70, 26), ['b9d0dc', 'f2f6ee', '8fb0c4'] * 9)]
-for k in range(3): piece(f'windwall_{k}', 30, 14 * D, lambda p: (windwall(p), setattr(p, 'a', np.roll(p.a, -k * 37, 0)), setattr(p, 'm', np.roll(p.m, -k * 37, 0))))
-book['mother'] = dict(left=75., right=115., floor=76., at=95., x=95., y=83.6)
+def windwall(p): xx, yy = w.xx, w.yy; r = np.random.default_rng(6); [p.line([(x, y), (x, y + L)], c, 2 if i % 3 == 1 else 1) for i, (x, y, L, c) in enumerate(zip(r.integers(1, w.W - 2, 60), r.integers(-30, w.H, 60), r.integers(30, 110, 60), ['b9d0dc', 'f2f6ee', '8fb0c4'] * 20))]
+for k in range(3): piece(f'windwall_{k}', 30, 22 * D, lambda p: (windwall(p), setattr(p, 'a', np.roll(p.a, -k * 57, 0)), setattr(p, 'm', np.roll(p.m, -k * 57, 0))))
+def level(p, n): q = [(3 + k * n, 7 + 2.4 * np.sin(k * 4.6 + n)) for k in np.linspace(0, 1, 30)]; p.line(q, '8fb4c8'); p.line(q[6:27], 'd4e6ea', 2); p.line(q[12:24], 'ffffff')
+for j, n in enumerate((40, 70, 104)): piece(f'level_{j}', n + 6, 14, lambda p: level(p, n))
+def grapnel(p):                                           # bites with its points down; the ring is where the chain ends
+    I0, I1, I2, I3 = '2a3246', '4c5870', '93a5b8', 'eef4f4'; xx, yy = w.xx, w.yy; q = np.hypot(xx - 20, yy - 6); p.put((q < 5.4) & (q > 2.6), I1); p.put((q < 5.4) & (q > 2.6) & (yy < 5), I2); p.line([(20, 11), (20, 40)], I1, 6); p.line([(18, 11), (18, 38)], I2, 2)
+    for d in (-1, 1): c = curve([(20, 39), (20 + d * 9, 41), (20 + d * 15, 33), (20 + d * 16, 25)]).tolist(); p.line(c, I0, 7); p.line(c, I1, 5); p.line([(x - 1, y - 1) for x, y in c], I2, 2); p.poly([(20 + d * 10, 28), (20 + d * 17, 15), (20 + d * 19.5, 29)], I2); p.line([(20 + d * 10, 28), (20 + d * 17, 15)], I3)
+    p.poly([(15, 38), (25, 38), (20, 50)], I2); p.line([(15, 38), (20, 50)], I3); p.line([(10, 14), (30, 14)], I1, 4); p.line([(10, 13), (30, 13)], I2); ringed(p)
+piece('grapnel', 42, 52, grapnel)
+def galestone(p, k): r = np.random.default_rng(20 + k); n = 9; q = [(14 + (10 + r.uniform(-2.5, 2)) * np.cos(a), 13 + (8.6 + r.uniform(-2.5, 2)) * np.sin(a)) for a in np.arange(n) * 2 * np.pi / n]; m = p.poly(q, MID); p.put(m & (w.xx - 14 + (w.yy - 13) > 5), LOW); p.put(m & (w.xx - 14 + (w.yy - 13) < -6), LIGHT); p.line([(5, 14), (22, 12)], SEAM); p.line([(13 + k * 3, 5), (13 + k * 3, 13)], SEAM); p.put(edge(m, 1), 'e6d4a8'); ringed(p)
+for k in range(2): piece(f'gale_stone_{k}', 28, 26, lambda p: galestone(p, k))
+# what goes past when the nest rises
+def puff(p, k): r = np.random.default_rng(40 + k); xs = np.linspace(26, w.W - 26, 9); R = [10 + 13 * np.sin((i + .6) / 9.2 * np.pi) + r.uniform(-3, 3) for i in range(9)]; ms = [np.any([np.hypot(w.xx - x, (w.yy - 40 - o) / .8) < q - o * .6 for x, q in zip(xs, R)], 0) & (w.yy < 48) for o in (0, 6, 13)]; [p.put(m, c) for m, c in zip(ms, ('a9b6b8', '7f93ac', '647a9c'))]
+for k in range(2): piece(f'puff_{k}', 230 - 60 * k, 60, lambda p: puff(p, k))
+for k, (W_, H_, ro) in enumerate(((46, 92, 34), (38, 70, 0), (58, 104, 0))): piece(f'pass_{k}', 130, 200, lambda p: (link(p, (66, 40 + H_), (58 - k * 8, 198), ('253456', '5f7694'), 1.), slab(p, 66, 44, W_, H_, .16 - .14 * k, 50 + k, NEARS, win=((-W_ * .2, 24), (W_ * .12, 46)), roof=ro)))
+piece('loose_chain', 40, 240, lambda p: [link(p, a, b, ('2c3550', '8fa3c0'), 1.) for a, b in (((20, 2), (24, 80)), ((24, 80), (17, 160)), ((17, 160), (22, 236)))])
+# her nest: a ring of broken masts and stolen sails, and three eggs that were never let out of their chains
+def nestback(p):
+    xx, yy = w.xx, w.yy; W_, H_ = w.W, w.H; r = np.random.default_rng(9); rim = lambda x: H_ - 34 - 92 * np.abs((x - W_ / 2) / (W_ / 2)) ** 1.7
+    m = yy > rim(xx) + 6 * np.sin(xx / 13.) ; p.put(m, '1f2747')
+    for i in range(330):
+        x = r.uniform(-10, W_ + 10); d = r.random(); y = rim(np.clip(x, 0, W_)) + d * (H_ - rim(np.clip(x, 0, W_))); a = np.arctan((rim(x + 8) - rim(x - 8)) / 16.) + r.normal(0, .34); L = r.uniform(18, 52); c = (('2a3156', '34305a', '3d3a5e') if d > .35 else ('4a4468', '5d4f66', '775e62'))[r.integers(0, 3)]; t_ = int(r.integers(2, 6)); A, B = (x - L * np.cos(a), y - L * np.sin(a)), (x + L * np.cos(a), y + L * np.sin(a)); p.line([A, B], '1a2040', t_ + 2); p.line([A, B], c, t_); t_ > 2 and d < .5 and p.line([(A[0], A[1] - t_ / 2. + 1), (B[0], B[1] - t_ / 2. + 1)], ('9b8478', '6d6078')[int(d > .2)])
+    for x0, s_ in ((54, 1), (W_ - 54, -1)):               # a sail caught in it at each end
+        q = p.poly(curve([(x0, 6), (x0 + s_ * 46, 40), (x0 + s_ * 84, 104), (x0 + s_ * 30, 92), (x0 - s_ * 14, 112), (x0, 6)]).tolist(), '7a2338'); u = (xx - x0) * s_ - (yy - 6) * .55; p.put(q & (np.floor(u / 17) % 2 == 0), 'a89a94'); sh = yy > 66 + (xx - x0) * s_ * .34 + 3 * np.sin(xx / 7.); p.put(q & sh, '4a1c38'); p.put(q & sh & (np.floor(u / 17) % 2 == 0), '6d6880'); [p.poly([(x0 + s_ * a, b), (x0 + s_ * (a + 9), b + 14), (x0 + s_ * (a - 3), b + 12)], '27497a') for a, b in ((14, 34), (36, 62))]; p.line([(x0 - s_ * 4, 0), (x0 - s_ * 10, H_)], '1a2040', 8); p.line([(x0 - s_ * 4, 0), (x0 - s_ * 10, H_)], '5d4f66', 5); p.line([(x0 - s_ * 4 - 2, 0), (x0 - s_ * 10 - 2, H_)], '9b8478')
+    for x, k_, R in ((W_ * .33, 0, 23), (W_ * .5, 1, 28), (W_ * .665, 2, 21)):
+        cy = H_ - R * 1.1; e = np.hypot((xx - x) / R, (yy - cy) / (R * (1.36 - .14 * (yy > cy)))) < 1; j = 5 * np.abs(((xx - x + 40) / 7.) % 2 - 1) - 3; op = e & (yy < cy - R * .35 + j); shell = e & ~op; p.put(e, '151b38'); p.put(shell, '7d8098'); p.put(shell & (xx > x + R * .3), '585f80'); p.put(shell & (xx < x - R * .45), 'a3a0a6'); p.put(edge(shell, 1) & (xx < x + R * .3), 'c9c0b6'); [p.put(shell & (np.hypot(xx - x - a * R, yy - cy - b * R) < q), '5f5474') for a, b, q in ((-.4, .5, 3.4), (.2, .2, 2.4), (.45, .7, 3.8), (-.1, .85, 2.6))]
+        link(p, (x - R - 5, cy + R * .1), (x + R + 5, cy + R * .55), ('1a2040', '7f93b4'), .9); link(p, (x + R + 4, cy - R * .1), (x - R - 5, cy + R * .9), ('1a2040', '7f93b4'), .9)
+piece('nest_back', 41 * D, 11 * D, nestback); hang('nest_back', 74.5, 76.1, -8, (0, 11 * D))
+book['mother'] = dict(left=75., right=115., floor=76., at=86., x=95., y=83.6)
 
 # ==== WAYS, ROOMS, THINGS ====
-book['deep'] = [-20, -6, 250, 3.]
-book['throats'] = [dict(picture='Engine_Sky', at=[26., 16.], above=11.5, way=[-1, 0], id='Spires_1', to='Engine', target='Cinder_3', enter=[57., 14.1], reach=0.)]
-book['doors'] = [dict(name='Into the book', id='Spires_2', to='DimArchive', target='Archive_1', at=[45., 78.1], offset=[4., 0], size=[2., 6.]), dict(name='Down to the glass house', id='Spires_3', to='Glass', target='Right_4', at=[16.4, 52.3], offset=[4., 0], size=[2., 6.])]
-book['rooms'] = [dict(name='The Tied Sky', at=[-8, 0, 236, 116], view=[-8, 0, 236, 116])]; book['edge'] = [-8, 0, 236, 116]
+book['deep'] = [-12.2, -6, 250, 3.]; book['deeps'] = [dict(at=[-66, -10, -35, 22]), dict(at=[-23, -10, -12.2, 22])]
+piece('hauled', 110, 190, lambda p: turret(p, 150, 44, .03, 38)); hang('hauled', -21.4, 36.6, -5, (58, 184)); piece('taut', 16, 10 * D, lambda p: link(p, (8, 0), (8, w.H), ('2c3550', '9db0c6'), 1.15)); hang('taut', -21.4, 38.4, -6, (8, 0))
+wind(6, (12., 56.), (-24., 52.), 3.2, 15., 4.2, 16); wind(7, (-29., -14.), (-29., 73.), 4.4, 17., count=30)
+[stand(f'cloud {x}', [(x, 20.), (x, -16.)], False) for x in (-34.8, -23.2)]
+piece('corner', 116, 40 * D, lambda p: slab(p, 58, 12, 96, 40 * D, 0., 77, ST, win=((-14, 60), (14, 150)))); hang('corner', -14, 37.6, -2)
+book['throats'] = [dict(picture='Engine_Sky', at=[26., 16.], above=11.5, way=[-1, 0], id='Spires_1', to='Engine', target='Cinder_3', enter=[57., 14.1], reach=0.), dict(picture='Sky_Glass', at=[-29., 8.], above=22., way=[0, -1], id='Spires_3', to='Glass', target='Right_4', enter=[19., 51.4], reach=26., dark=36.)]
+book['doors'] = [dict(name='Into the book', id='Spires_2', to='DimArchive', target='Archive_1', at=[45., 78.1], offset=[4., 0], size=[2., 6.])]
+book['rooms'] = [dict(name='The Tied Sky', at=[-52, 0, 236, 116], view=[-52, 0, 236, 116])]; book['edge'] = [-52, 0, 236, 116]
 import props; props.add(piece)
-book['things'] = [dict(kind='rest', id='spires_checkpoint', what='The Tied Sky', x=66., y=F), dict(kind='rest', id='spires_high_checkpoint', what='Under the Nest', x=134., y=76.), dict(kind='prize', id='sky_wings', what='good|Assets/Data/Abilities/Glide - Core.asset', x=89.6, y=14.), dict(kind='prize', id='spires_vault_health', what='good|Assets/Data/Talismen/MaxHealth+25.asset', x=103., y=51.9)]
-for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 198.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 25., 50.), ('Kite', 60., 76.))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
+book['things'] = [dict(kind='rest', id='spires_checkpoint', what='The Tied Sky', x=66., y=F), dict(kind='rest', id='spires_high_checkpoint', what='Under the Nest', x=134., y=76.), dict(kind='prize', id='sky_wings', what='coreAbility|Assets/Data/Abilities/Glide - Core.asset', x=89.6, y=14.), dict(kind='prize', id='spires_vault_health', what='good|Assets/Data/Talismen/MaxHealth+25.asset', x=103., y=51.9)]
+for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 198.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 30.5, 49.7))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
 for i, (x, y) in enumerate(((139., 16.8), (182., 38.), (118., 51.4), (218., 39.6), (198., 66.), (63., 76.), (30., 49.8))): book['things'].append(dict(kind='money', id=f'sky_money_{i}', what='', x=x, y=y))
 
 if __name__ == '__main__':

@@ -10,6 +10,10 @@ public class Spike : MonoBehaviour {
     // true so every spike already placed keeps behaving exactly as it did.
     [SerializeField] private bool ejectPlayer = true;
 
+    // Under the world there is nothing else to catch him: he is put back even while a hit he
+    // just took still protects him, or he falls through here and never lands.
+    [SerializeField] private bool bottomless;
+
     // Hand placed, because "somewhere safe near a spike pit" is a level design question and
     // not one a rule can answer. As many as the pit needs; the nearest one wins.
     [Header("Put down at")]
@@ -49,7 +53,7 @@ public class Spike : MonoBehaviour {
         float before = health.LastHitTime;
         health.TakeDamage(damageAmount, transform.position);
 
-        if (health.LastHitTime == before) return;
+        if (health.LastHitTime == before && !bottomless) return;
 
         // Dead already: the respawn owns where he ends up.
         if (health.CurrentHP <= 0) return;

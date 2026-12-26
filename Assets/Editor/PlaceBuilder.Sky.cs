@@ -17,6 +17,68 @@ public static partial class PlaceBuilder {
         Build("Sky");
     }
 
+    private static void Roost(Nest s) {
+        Transform t = RegionKit.Child(RegionKit.Root, "The nest");
+        var gates = new Object[2];
+        for (int i = 0; i < 2; i++) {
+            // He comes from the right. The way on is behind her.
+            var g = new GameObject(i == 0 ? "Wall of wind, in" : "Wall of wind, on") { layer = LayerMask.NameToLayer("Ground") };
+            g.transform.SetParent(t, false);
+            g.transform.position = new Vector3(i == 0 ? s.right - 0.5f : s.left + 0.5f, s.floor, 0f);
+            Object[] frames = Frames("windwall", 3, new Vector2(0.5f, 0f));
+            SpriteRenderer look = Picture(g.transform, "windwall_0", g.transform.position.x, s.floor, 4);
+            look.sprite = (Sprite)frames[0];
+            MireAssets.Set(look.gameObject.AddComponent<Flames>(), "picture", look, "frames", frames, "perSecond", 14f);
+            MireAssets.Box(g, new Vector2(0f, 14f), new Vector2(1.2f, 28f), false);
+            gates[i] = g;
+        }
+
+        // Not under Region, like the others: a blow asks for the root of whoever struck.
+        foreach (Matriarch old in Object.FindObjectsByType<Matriarch>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(old.gameObject);
+        var she = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(SkyAssets.Boss))).GetComponent<Matriarch>();
+        she.transform.position = new Vector3(s.at, s.floor, 0f);
+        Transform Edge(string name, float x) { Transform e = RegionKit.Child(t, name); e.position = new Vector3(x, s.floor, 0f); return e; }
+        MireAssets.Set(she, "leftEdge", Edge("Left edge", s.left + 1.1f), "rightEdge", Edge("Right edge", s.right - 1.1f));
+
+        WindStream Road(string name, bool right, float up, float half, float speed, int count, bool picture) {
+            var w = new GameObject(name);
+            w.transform.SetParent(t, false);
+            w.transform.position = new Vector3(right ? s.left - 3f : s.right + 3f, s.floor + up, 0f);
+            WindStream road = w.AddComponent<WindStream>();
+            // The lines of the first road lie almost level.
+            MireAssets.Set(road, "to", new Vector2((right ? 1f : -1f) * (s.right - s.left + 6f), 0f), "half", half, "speed", speed, "count", count, "picture", picture, "order", 5, "material", plain,
+                "lines", Enumerable.Range(0, 3).Select(k => (Object)Middle("level_" + k)).ToArray());
+            w.SetActive(false);
+            return road;
+        }
+        var rise = new GameObject("What she passes").AddComponent<Rising>();
+        rise.transform.SetParent(t, false);
+        string[] what = { "puff_0", "pass_0", "puff_1", "pass_1", "puff_0", "pass_2", "puff_1", "loose_chain", "puff_0", "loose_chain" };
+        float[] fast = { 5f, 4f, 7f, 5.5f, 11f, 4.6f, 9f, 13f, 14f, 15f };
+        var things = new Object[what.Length];
+        for (int i = 0; i < what.Length; i++) {
+            SpriteRenderer r = Picture(rise.transform, what[i], s.left + (s.right - s.left) * ((i * 0.37f + 0.12f) % 1f), s.y + 30f, fast[i] > 10f ? -9 : -11 - (fast[i] < 6f ? 1 : 0));
+            r.sprite = Middle(what[i]);
+            things[i] = r;
+        }
+        var so = new SerializedObject(rise);
+        SerializedProperty speeds = so.FindProperty("speeds");
+        speeds.arraySize = fast.Length;
+        for (int i = 0; i < fast.Length; i++) speeds.GetArrayElementAtIndex(i).floatValue = fast[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+        MireAssets.Set(rise, "things", things, "left", s.left, "right", s.right, "low", s.y - 20f, "high", s.y + 20f);
+        MireAssets.Set(she, "warns", new Object[] { Road("Warning, right", true, 1.7f, 1.5f, 34f, 16, true), Road("Warning, left", false, 1.7f, 1.5f, 34f, 16, true) },
+            "gales", new Object[] { Road("Gale, right", true, 5.5f, 5.5f, 11f, 26, false), Road("Gale, left", false, 5.5f, 5.5f, 11f, 26, false) }, "rising", rise);
+
+        Transform room = RegionKit.Child(RegionKit.Root, "Encounter The Matriarch");
+        room.position = new Vector3(s.x, s.y, 0f);
+        MireAssets.Box(room.gameObject, Vector2.zero, new Vector2(s.right - s.left - 9f, 15f), true);
+        var meets = room.gameObject.AddComponent<RegionEncounter>();
+        // The old name of the lady of this region: seals and saves ask for it.
+        MireAssets.Set(meets, "bossId", "HarpyMatriarch", "boss", she, "music", "BossMatriarch", "stillPicture", true, "middle", new Vector2(s.x, s.y), "wayOn", true, "gates", gates,
+            "gifts", new Object[] { AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Abilities/DoubleJump - Core.asset"), AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Strengths/StrengthUpgrade.asset") });
+    }
+
     private static void Blow(Book book) {
         var roads = new WindStream[book.streams.Length];
         for (int i = 0; i < roads.Length; i++) {
