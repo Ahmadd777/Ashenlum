@@ -71,9 +71,9 @@ mass('floor_right', (118, -2, 214, F), shape=notch, lit=True); stand('floor righ
 mass('floor_left', (12, -2, 88, F), shape=notch, lit=True); stand('floor left', ground(12, 88, F), False, True)
 mass('wall_left', (-2, -2, 12, 96), top=False); stand('wall left', [(12, -2), (12, 96)], False)
 # the wall he comes out of: the way through it is at y 7 to 16.5, the way to the sky at 78 to 86
-mass('wall_right', (213.7, 16.5, 242, 78), top=True); stand('wall right', [(213.7, 16.5), (232, 16.5), (244, 14), (274, 14), (274, 78), (205.6, 78), (205.6, 26), (213.7, 26)], False, True)
+mass('wall_right', (213.7, 16.5, 242, 78), top=True); stand('wall right', [(213.7, 16.5), (232, 16.5), (244, 14), (296, 14), (296, 78), (205.6, 78), (205.6, 26), (213.7, 26)], False, True)
 mass('shaft_right', (205.6, 26, 213.7, 78), top=True)
-mass('roof_right', (205.6, 86, 242, 96), top=False); stand('roof right', [(205.6, 86), (274, 86), (274, 96), (205.6, 96)], False, True)
+mass('roof_right', (205.6, 86, 242, 96), top=False); stand('roof right', [(205.6, 86), (296, 86), (296, 96), (205.6, 96)], False, True)
 mass('wall_shaft', (190, 45.5, 197, 96), top=False); stand('wall shaft', [(190, 45.5), (197, 45.5), (197, 96), (190, 96)], False, True)
 # the pit under the wheel: fire
 def coals(p):
@@ -197,9 +197,10 @@ piece('vent', 28, 26, steamer)
 for x, y in ((190.4, F + 1.6), (122.6, F + 1.6), (24, F + 1.6), (100.6, 40.6)): y < 30 and hang('vent', x, y, -2)
 
 # ==== WAYS, ROOMS, THINGS ====
-book['throats'] = [dict(picture='Street_Engine', at=[240., 11.], above=11.5, way=[1, 0], id='Cinder_1', to='Street', target='Mire_3', enter=[209., 9.1], reach=0.)]
-book['doors'] = [dict(name='Way to the sky', id='Cinder_3', to='Spires', target='Spires_1', at=[236., 80.1], offset=[-5., 0], size=[2., 7.])]
-book['rooms'] = [dict(name='The Engine', at=[0, 0, 240, 96], view=[2, -.5, 240, 94]), dict(name='Out of the harbour', at=[240, -2, 274, 24], view=[2, -.5, 274, 94])]; book['edge'] = [2, -.5, 274, 94]
+book['throats'] = [dict(picture='Street_Engine', at=[240., 11.], above=11.5, way=[1, 0], id='Cinder_1', to='Street', target='Mire_3', enter=[209., 9.1], reach=0.),
+    dict(picture='Engine_Sky', at=[258., 82.], above=11.5, way=[1, 0], id='Cinder_3', to='Sky', target='Spires_1', enter=[224., 80.1], reach=0.)]
+book['doors'] = []
+book['rooms'] = [dict(name='The Engine', at=[0, 0, 240, 96], view=[2, -.5, 240, 94]), dict(name='Out of the harbour', at=[240, -2, 274, 24], view=[2, -.5, 274, 94]), dict(name='Up to the sky', at=[240, 70, 296, 96], view=[2, -.5, 292, 94])]; book['edge'] = [2, -.5, 292, 94]
 import props; props.add(piece)
 book['things'] = [dict(kind='rest', id='engine_gate', what='The Engine', x=202., y=F), dict(kind='rest', id='engine_boiler', what='The Boilers', x=78., y=22.), dict(kind='prize', id='cinder_vault_strength', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=49.5, y=23.)]
 book['things'] += [dict(kind='smith', id='smith', x=70.2, y=22.), dict(kind='prize', id='engine_fists', what='good|Assets/Data/Weapons/Cinder Fists.asset', x=129., y=50.5)]

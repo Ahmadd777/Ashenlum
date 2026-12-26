@@ -975,6 +975,7 @@ MonoBehaviour:
   physicsData: {fileID: 11400000, guid: d7f2cb8d92e57f94a9e08187c5b3c6f7, type: 2}
   state: {fileID: 9070195286219344354}
   stepDistance: 2.2
+  windGrip: 75
   _groundCheckPoint: {fileID: 8719789730045427767}
   _groundCheckSize: {x: 0.612, y: 0.068}
   _frontWallCheckPoint: {fileID: 7813412877864477775}

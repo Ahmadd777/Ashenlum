@@ -80,6 +80,7 @@ public class PlayerMovement : MonoBehaviour {
     private EmberForm ember;
     private LightDive dive;
     private Glide glide;
+    [Tooltip("How fast a stream of wind takes him along once his wings are open")] [SerializeField] private float windGrip = 75f;
     private PlayerCombat combat;
     // Speed that grows with abilities owned and moves chained (see MovementFlow).
     private MovementFlow flow;
@@ -273,7 +274,8 @@ public class PlayerMovement : MonoBehaviour {
             standing = under != null;
             if (under != null) {
                 LastOnGroundTime = physicsData.coyoteTime;
-                LastSafeGround = transform.position;
+                // What moves is gone when he is put back.
+                if (ride == null) LastSafeGround = transform.position;
             }
 
 
@@ -421,7 +423,8 @@ public class PlayerMovement : MonoBehaviour {
             SetGravityScale(0);
         }
         else if (glide.Holds(input.JumpHeld)) {
-            SetGravityScale(physicsData.gravityScale * 0.5f);
+            // In the wind he weighs nothing: Run turns him into it.
+            SetGravityScale(glide.InWind ? 0f : physicsData.gravityScale * 0.5f);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -glide.FallSpeed));
         }
         else if (rb.linearVelocity.y < 0 && moveInput.y < 0) {
@@ -612,6 +615,11 @@ public class PlayerMovement : MonoBehaviour {
 
     private void Run() {
         if (Time.time < helplessUntil) return;
+        if (glide.Gliding && glide.InWind) {
+            Vector2 with = glide.Wind + new Vector2(moveInput.x * physicsData.runMaxSpeed * 0.65f, 0f);
+            rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, with, windGrip * Time.fixedDeltaTime);
+            return;
+        }
 
         //Calculate the direction we want to move in and our desired velocity
         float speedMult = flow != null ? flow.SpeedMultiplier : 1f;

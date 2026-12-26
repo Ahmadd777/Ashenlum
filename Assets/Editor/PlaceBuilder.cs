@@ -39,6 +39,7 @@ public static partial class PlaceBuilder {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
         public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater; public Loft waker;
         public Turning[] wheels; public Falling[] hammers; public Rod[] rams; public Moving[] belts; public Burning[] fires; public Shutter[] sluices;
+        public Stream[] streams; public Tied[] tied; public Cock[] vanes; public Glow[] flags; public Nest mother;
     }
 
     private static string folder;
@@ -105,6 +106,7 @@ public static partial class PlaceBuilder {
         if (book.eater != null && book.eater.right > 0f) Drown(book.eater);
         if (book.wheels != null && book.wheels.Length > 0) Wind(book);
         if (book.waker != null && book.waker.right > 0f) Crow(book.waker);
+        if (book.streams != null && book.streams.Length > 0) Blow(book);
         if (book.keeper != null && book.keeper.right > 0f) Keep(book.keeper, book.sleeper);
         if (book.heart != null && book.heart.x > 0f) Heart(book.heart);
         foreach (Door d in book.doors) RegionKit.Door(d.name, new Vector2(d.at[0], d.at[1]), d.id, d.to, d.target, new Vector2(d.offset[0], d.offset[1]), new Vector2(d.size[0], d.size[1]));
@@ -117,6 +119,7 @@ public static partial class PlaceBuilder {
                     // Nobody may wait where he comes in.
                     foreach (Vector2 d in (book.doors ?? new Door[0]).Select(d => new Vector2(d.at[0], d.at[1])).Concat((book.ins ?? new In[0]).Select(i => new Vector2(i.at[0], i.at[1]))))
                         if (Mathf.Abs(d.x - t.x) < 20f && Mathf.Abs(d.y - t.y) < 6f) Debug.LogError($"[PLACE] {t.what} at {t.x}, {t.y} waits right at the door {d}");
+                    if (!File.Exists($"Assets/prefabs/{t.what}.prefab")) { Debug.LogWarning("[PLACE] nobody has made a " + t.what); break; }
                     RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
                 case "money": Money(t.id, t.x, t.y); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }

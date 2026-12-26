@@ -18,6 +18,15 @@ public class Glide : MonoBehaviour {
 
     public bool Gliding { get; private set; }
 
+    // A stream of wind tells him every physics step where it goes. With his wings open he goes with it, up as well.
+    private float blown = -1f;
+    public Vector2 Wind { get; private set; }
+    public bool InWind => Time.time - blown < 0.07f;
+    public void Blow(Vector2 wind) {
+        Wind = wind;
+        blown = Time.time;
+    }
+
     public float FallSpeed => health.CurrentStabilityState == StabilityState.High ? fallSpeed.x
         : health.CurrentStabilityState == StabilityState.Mid ? fallSpeed.y : fallSpeed.z;
 
@@ -31,7 +40,7 @@ public class Glide : MonoBehaviour {
 
     // PlayerMovement asks every frame, after it has ruled out dashes and walls.
     public bool Holds(bool jumpHeld) {
-        bool can = jumpHeld && movement.rb.linearVelocity.y < 0f && movement.LastOnGroundTime <= 0f && !state.IsBusy
+        bool can = jumpHeld && (movement.rb.linearVelocity.y < 0f || InWind) && movement.LastOnGroundTime <= 0f && !state.IsBusy
             && movement.MoveInput.y > -0.5f && GameManager.Instance != null && GameManager.Instance.activeRun.isGlideUnlocked;
         falling = can ? falling + Time.deltaTime : 0f;
         bool now = can && falling > opensAfter;
@@ -47,6 +56,9 @@ public class Glide : MonoBehaviour {
     private void Set(bool on) {
         if (Gliding == on) return;
         Gliding = on;
+        if (on) SoundManager.Play(SoundId.Gust);
+        // In dots his cloak itself is the wing.
+        if (PixelWorld.Here) return;
         if (trail == null) {
             if (!on) return;
             trail = new GameObject("Glide trail").AddComponent<TrailRenderer>();
@@ -60,6 +72,5 @@ public class Glide : MonoBehaviour {
             trail.sortingOrder = 0;
         }
         trail.emitting = on;
-        if (on) SoundManager.Play(SoundId.Gust);
     }
 }

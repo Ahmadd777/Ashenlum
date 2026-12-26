@@ -53,5 +53,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Engine.unity
     guid: d56e2b4607c713a4d9cbb2c052c47c5d
+  - enabled: 1
+    path: Assets/Scenes/Sky.unity
+    guid: b16de359597d12340a758f25c879b755
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

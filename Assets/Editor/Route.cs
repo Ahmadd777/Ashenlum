@@ -94,6 +94,8 @@ public static class Route {
                 case "cut": End(); break;
                 case "run": yield return To(Number(w[1])); break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
+                case "fly": yield return Fly(Number(w[1])); break;
+                case "own": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), true); break;
                 case "leave": yield return Leave(Number(w[1]), w[2]); break;
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
                 case "climb": yield return Climb(Number(w[1])); break;
@@ -411,6 +413,26 @@ public static class Route {
             way = -way;
         }
         way = 0f;
+    }
+
+    // Off the edge with the button held: wings open, and he steers for x until he stands again.
+    private static IEnumerator Fly(float x) {
+        Find();
+        float top = hero.position.y, began = Time.time, blown = 0f, side = Mathf.Sign(x - hero.position.x), fastest = 0f;
+        Vector2 from = hero.position;
+        Glide wings = hero.GetComponent<Glide>();
+        jump = true;
+        while (hero != null && Time.time - began < 14f && !(Time.time - began > 0.4f && movement.LastOnGroundTime > 0f)) {
+            way = Mathf.Abs(x - hero.position.x) < 0.5f ? 0f : Mathf.Sign(x - hero.position.x);
+            top = Mathf.Max(top, hero.position.y);
+            fastest = Mathf.Max(fastest, hero.linearVelocity.magnitude);
+            if (wings.Gliding && wings.InWind) blown += Time.deltaTime;
+            yield return null;
+        }
+        jump = false;
+        way = 0f;
+        Note($"FLEW from {from.x:0.0},{from.y:0.0} top {top:0.0} in {Time.time - began:0.0}s, {blown:0.0}s in the wind, fastest {fastest:0}");
+        yield return new WaitForSeconds(0.2f);
     }
 
     private static IEnumerator Land() {

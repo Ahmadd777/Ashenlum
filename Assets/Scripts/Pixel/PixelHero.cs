@@ -27,6 +27,7 @@ public class PixelHero : MonoBehaviour {
     private bool back;
     private bool wasGrounded = true;
     private PlayerMovement moves;
+    private Glide wings;
     private SpriteRenderer lower;
 
     public static PixelHero Attach(SpriteRenderer body, PlayerState state) {
@@ -36,6 +37,7 @@ public class PixelHero : MonoBehaviour {
         hero.health = state.GetComponent<PlayerHealth>();
         hero.rb = state.GetComponent<Rigidbody2D>();
         hero.moves = state.GetComponent<PlayerMovement>();
+        hero.wings = state.GetComponent<Glide>();
         hero.lastHp = hero.health.CurrentHP;
         // His colours are chosen dot by dot. No lamp may mix new ones.
         body.sharedMaterial = PixelWorld.Plain;
@@ -85,6 +87,7 @@ public class PixelHero : MonoBehaviour {
             blow = null;
             if (s == PlayerStateType.Burst) Play("kneel", dt);
             else if (s == PlayerStateType.WallSlide) Play("wall", dt, 0, true);
+            else if (wings != null && wings.Gliding && whole.ContainsKey("glide")) Play("glide", dt, 0, true);
             else if (s == PlayerStateType.Jump || s == PlayerStateType.Fall) Hold("jump", v.y > 9f ? 1 : v.y > 3f ? 2 : v.y > -3f ? 3 : v.y > -8f ? 4 : 5 + ((int)(Time.time * 10f) & 1));
             else if (Mathf.Abs(v.x) > 1.5f) {
                 way += Mathf.Abs(v.x) * dt / Stride;

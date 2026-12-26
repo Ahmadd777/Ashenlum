@@ -122,7 +122,39 @@ def street_engine(half=26, high=11.5):                   # out of the bottom of 
     h = fl & s; row2 = np.floor(dp / 9.); st2 = ((xx - 764 + 9 * (row2 % 2)) // 18).astype(int) % 400; t2 = np.random.default_rng(8).random((40, 400))[np.clip(row2, 0, 39).astype(int), st2]; b_ = h & (dp < 40); p.put(b_, '34463f'); p.put(b_ & (t2 > .7), '455b4e'); p.put(b_ & (t2 < .25), '28382f'); p.put(b_ & ((dp % 9 == 8) | ((xx - 764 + 9 * (row2 % 2)) % 18 == 0)), '141f1e'); p.put(h & (dp < 2), 'a8c79a'); p.put(h & (dp >= 2) & (dp < 3), '5f7d63')
     p.put(inside & ~np.pad(inside, ((2, 0), (0, 0)))[:-2], '05090c'); m = ~inside & np.pad(inside, ((0, 2), (0, 0)))[2:] & (yy < Y(0)); p.put(m & ~stone, 'e8772c'); p.put(m & stone, '5f7d63')
     p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
+def engine_sky(half=26, high=11.5):                      # out of the engine up into the tied-down sky. Left the engine (its middle 258, 82), right the sky (26, 16). The drum in here winds the chains the towers hang on: that is what the engine is for
+    import engine as en, sky as sk
+    w.size(half * 2 * D, int(high * 2 * D)); p = Pic('1f1014'); xx, yy = w.xx, w.yy; x = (xx + .5) / D - half; Y = lambda v: (high - v) * D; X = lambda v: (v + half) * D
+    n = clumps(57); n = (n - n.min()) / (n.max() - n.min()); stone = big(n < rise(x, -9, 6) * 1.05, 200); ground = Y(-4.); roof = np.round(np.where(x[0] < -2, Y(4.), Y(4.) - 14 * np.sqrt(np.clip(1 - (((x[0] + 2) % 9 - 4.5) / 4.) ** 2, 0, 1)))); roof = np.where(x[0] > 24.4, Y(4.), roof); inside = (yy > roof[None]) & (yy < ground)
+    v = yy - ground; row = np.floor(v / 12.); o = (row % 2) * 12; k = np.random.default_rng(12).random((60, 60))[row.astype(int) % 60, ((xx + o) // 24).astype(int) % 60]; joint = (v % 12 < 1) | ((xx + o) % 24 < 1); warm = rise(-x, 0, 22)
+    # iron runs over into stone
+    en.iron(p, np.ones(xx.shape, bool), 219, -.5); p.put(stone, sk.MID); p.put(stone & (k > .8), sk.LIGHT); p.put(stone & (k < .22), sk.LOW); dim = stone & (x < 2 + 6 * (n - .5)); p.put(dim, '4a4456'); p.put(dim & (k > .8), '5a5064'); p.put(dim & (k < .22), '3a3448'); p.put(stone & joint, sk.SEAM)
+    lip = ~stone & (np.roll(stone, 3, 1) | np.roll(stone, -3, 1) | np.roll(stone, 3, 0) | np.roll(stone, -3, 0)); p.put(lip, '0d070a'); p.put(lip & np.roll(lip, 1, 0) & ~np.roll(stone, 3, 0), '4d2c2c')
+    # the wall behind him: warm from the fires on the left, and blue where the day comes in
+    q = inside & ~stone; c = inside & stone; plate = (xx % 64 < 2) | (yy % 52 < 1); p.put(q, '1f1014'); f = rise(-x, 2, 26) + .24 * (n - .5) - np.abs(yy - Y(-1)) / 420.; [p.put(q & (f > a), c_) for a, c_ in ((.10, '2a1216'), (.34, '421a18'), (.58, '61251b'), (.80, '8a3a20'))]; p.put(q & plate, '0d070a'); p.put(q & (xx % 64 == 2), '35191c'); p.put(q & (yy % 52 > 4) & (yy % 52 < 8) & (xx % 16 > 6) & (xx % 16 < 10), '5a2c26')
+    d = rise(x, -6, 20) + .16 * (n - .5); [p.put(c & (d > a), c_) for a, c_ in ((-9, '221c2e'), (.22, '272840'), (.48, '2f3654'), (.74, '3a4668'))]; p.put(c & (k > .8) & (d > .3), '46547a'); p.put(c & joint, '171a2e')
+    # what is broken out of it: the sky, bigger with every hole. The last is as wide as he could wish
+    sky = np.zeros(xx.shape, bool)
+    for hx, r_, hy in ((-1.6, 1.0, .4), (4.2, 1.7, .2), (11.4, 2.5, 0.), (19.4, 3.2, -.2)): a = np.hypot((xx - X(hx)) / 1.25, (yy - Y(hy)) * (1.02 if hx < 15 else .95)) + 20 * (n - .5); sky |= inside & (a < r_ * D) & (yy < ground - 9)
+    s2 = nd_open(sky); y_ = (yy - Y(4)) / (8. * D) + .10 * (noise(60, 2, 5) - .5); [p.put(s2 & (y_ > a), c_) for a, c_ in ((-9, '26456f'), (.26, '3a6189'), (.46, '6289a3'), (.62, 'a3b7ae'), (.74, 'e6d9a8'))]
+    r = np.random.default_rng(3); h = np.full(xx.shape, 1e9)
+    for i in range(34): h = np.minimum(h, np.hypot(xx - (300 + i * 17 + r.integers(-6, 7)), (yy - (Y(-2.9) + r.integers(-4, 9))) * 1.15) - r.integers(9, 20))
+    [p.put(s2 & (h < -a), c_) for a, c_ in ((0, 'e9d6b0'), (2, '8f8a9c'), (6, '5d6284'))]; p.put(s2 & (h > 2) & (np.hypot((xx - X(20.6)), yy - Y(-1.4)) < 11), 'fff3c4')
+    rim = inside & ~s2 & (np.pad(s2, ((0, 3), (0, 0)))[3:] | np.pad(s2, ((3, 0), (0, 0)))[:-3] | np.pad(s2, ((0, 0), (3, 0)))[:, :-3] | np.pad(s2, ((0, 0), (0, 3)))[:, 3:]); p.put(rim, '171a2e'); p.put(rim & np.pad(s2, ((3, 0), (0, 0)))[:-3], 'e8d8b0'); p.put(rim & np.pad(s2, ((0, 0), (0, 2)))[:, 2:] & ~np.pad(s2, ((3, 0), (0, 0)))[:-3], '8fa0b4')
+    # the drum and the three chains that go out of here into the sky
+    X0, Y0 = X(-13.5), Y(.7); a = np.hypot(xx - X0, yy - Y0); p.put(inside & (a < 46), '0d070a'); p.put(inside & (a < 44), '4d2622'); t = np.arctan2(yy - Y0, xx - X0); p.put(inside & (a < 40) & (a > 14) & (np.abs(np.sin(t * 3)) > .32), '2a1418'); p.put(inside & (a > 40) & (a < 44) & (yy < Y0), 'b0603a'); p.put(inside & (a < 14), '8d5040'); p.put(inside & (a < 14) & (yy < Y0 - 5), 'c98f4a'); p.put(inside & (a < 5), '140a0e'); [p.put(inside & (np.abs(a - q_) < 1), '6b4030') for q_ in (24, 32)]
+    for i, (y0, y1) in enumerate(((3.2, 3.3), (2.5, 2.2), (-1.7, -1.9))): sk.link(p, (X0 + 14, Y(y0)), (X(26.5), Y(y1)), ('2c2434', '8f8494') if i != 1 else ('2c3550', '8fa3c0'), 1.15)
+    for v_ in (-25., -20.5, -8.3): m = (np.abs(xx - X(v_)) < 6) & inside; p.put(m, '2b171b'); p.put(m & (xx < X(v_) - 3), '6a2f20'); e = (np.abs(xx - X(v_)) < 10) & inside & ((yy < roof[None] + 7) | (yy > ground - 8)); p.put(e, '2b171b'); p.put(e & (np.abs(yy - ground + 8) < 1), '6a2f20')
+    # jamb of the last arch: outside is day
+    m = inside & (x > 24.5); p.put(m, sk.LOW); p.put(m & (k > .7), sk.MID); p.put(m & joint, sk.SEAM); p.put(m & (x > 25.75), 'b9ab98'); p.put(m & (x < 24.62), '171a2e')
+    [p.line([(X(a_), Y(b_)), (X(a_ + L), Y(b_ + L * .06))], '9fb6c4') for a_, b_, L in ((7, 1.4, 3), (12.6, -.9, 3.6), (16, 2., 4), (20, .5, 3.4), (2, -2., 2))]
+    # the floor: a grate over the fire, then flagstones with a cream edge
+    fl = yy >= ground; s_ = big(n < rise(x, -5, 5) * 1.05, 160); e = fl & ~s_; dp = v; p.put(e & (dp > 4) & (dp < 17), '1a0c10'); q = e & (dp > 6) & (dp < 15) & (xx % 18 < 12); p.put(q, 'c4502a'); p.put(q & (dp > 9), 'e8772c'); p.put(q & (dp > 12), 'ffb347'); p.put(e & (dp < 4), 'b07a48'); p.put(e & (dp >= 3) & (dp < 4), '6b4030'); p.put(e & (dp < 1), 'f0c07c')
+    g = fl & s_ & (dp < 9); p.put(g, sk.LIGHT); p.put(g & (dp < 3), sk.CREAM); p.put(g & (dp >= 3) & (dp < 4), 'a89a86'); p.put(g & (dp >= 7), sk.SEAM); p.put(g & (dp >= 3) & (xx % 34 < 1), sk.SEAM)
+    m = ~inside & np.pad(inside, ((0, 2), (0, 0)))[2:] & (yy < Y(0)); p.put(m & ~stone, 'e8772c'); p.put(m & stone, 'a89a86'); p.put(inside & ~np.pad(inside, ((2, 0), (0, 0)))[:-2], '0b0a14')
+    p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
+def nd_open(m): from scipy import ndimage as nd; return big(nd.binary_opening(m, iterations=3), 120)
 ONLY = sys.argv[1:]
-for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine)):
+for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky)):
     if ONLY and name not in ONLY: continue
     a = fn(); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); o = Image.new('RGB', im.size, (120, 60, 120)); o.paste(im, (0, 0), im); o.save(f'{ROOT}/Temp/places/throat_{name}.png'); print(name, im.size)

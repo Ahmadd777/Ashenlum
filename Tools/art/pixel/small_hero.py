@@ -3079,7 +3079,20 @@ def read():
         h, b = s.split('\n', 1); q = [x.split() for x in h.split(' | ')]; p = {x[0]: x[1:] for x in q[1:]}; b, *o = b.split('\n+ '); p['body'] = grid(b); p['ms'] = int(q[0][2])
         if o: xy, t = o[0].split('\n', 1); p['over'] = (grid(t), *map(int, xy.split()))
         m.setdefault(q[0][0], []).append(p)
+    # with his wings open: the body of the high point of the jump, and the cloak spread out behind it. The hem flutters, the body does not
+    base = m['jump'][3]; m['glide'] = [dict(base, wings=[k], ms=ms) for k, ms in ((0, 70), (1, 80), (2, 80), (1, 80))]; m['glide'][0]['ms'] = 70
     return m
+def wings(k):                                               # near wing back and up, far wing forward and darker. Ribs run from the shoulder, the hem hangs between them
+    im = Image.new('L', (W * 1, H)); d = ImageDraw.Draw(im); X, Y = OX, OY; g = np.full((H, W), '.', '<U1'); f = (0, 1.6, -1.2)[k]
+    def cloth(root, tips, c, rim, rib, sag):
+        rx, ry = root; pts = [(X + rx, Y + ry), (X + tips[0][0], Y + tips[0][1])]
+        for i in range(len(tips) - 1):
+            (a, b), (e, h) = tips[i], tips[i + 1]; pts += [(X + (a + e) / 2 * .93 + rx * .07, Y + (b + h) / 2 - sag + f * (1 if i % 2 else -1)), (X + e, Y + h)]
+        im.paste(0, (0, 0, W, H)); d.polygon(pts, fill=1); m = np.asarray(im) > 0; g[m] = c; lo = m & ~np.roll(m, -1, 0); g[lo] = rib
+        for a, b in tips[:-1]: im.paste(0, (0, 0, W, H)); d.line([(X + rx, Y + ry), (X + a, Y + b)], fill=1); g[(np.asarray(im) > 0)] = rib
+        im.paste(0, (0, 0, W, H)); d.line([(X + rx, Y + ry), (X + tips[0][0], Y + tips[0][1])], fill=1, width=1); g[np.asarray(im) > 0] = rim
+    cloth((4, -20), ((31, -35 + f), (28, -24 + f), (20, -15), (8, -11)), 'k', 'm', 'd', 3); cloth((1, -21), ((-37, -38 - f), (-35, -24 - f), (-26, -13), (-14, -8), (-3, -8)), 'd', 'l', 'k', 3.4)
+    return g
 def lay(g, t, x, y): z = g[y + OY:y + OY + t.shape[0], x + OX:x + OX + t.shape[1]]; z[t != '.'] = t[t != '.']; return g
 def arc(kind, cx, cy, R, a0, a1, th, low):                 # full: smear() itself, 70 ms. thin: its bright rim, the tail already broken. sliver: five chips, and after that nothing
     cx, cy, R, a0, a1, th, low = map(float, (cx, cy, R, a0, a1, th, low)); s = smear(W, H, (cx + OX, cy + OY), R, a0, a1, th); yy, xx = np.mgrid[0:H, 0:W] + .5; dx, dy = xx - cx - OX, (yy - cy - OY) * 1.1; r = np.hypot(dx, dy); u = (np.degrees(np.arctan2(dy, dx)) - a0) / (a1 - a0)
@@ -3096,6 +3109,7 @@ def draw(p, hot=0):
         if len(p['flame']) > 2: lay(g, f, int(p['flame'][2]) + fx, int(p['flame'][3]) + fy)
         elif k[0] == '-': lay(g, f[:, ::-1], sx + t.shape[1] - cx - fx - f.shape[1], sy + cy + fy)          # he looks the other way
         else: lay(g, f, sx + cx + fx, sy + cy + fy)
+    if 'wings' in p: z = wings(p['wings'][0]); g[(z != '.') & (g == '.')] = z[(z != '.') & (g == '.')]
     lay(g, p['body'], *map(int, p['at']))
     if 'core' in p:
         c, x, y = map(int, p['core']); z, ox, oy = CORE[c + hot]

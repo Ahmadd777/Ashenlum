@@ -35,11 +35,11 @@ MonoBehaviour:
     displayName: Warden's Door
     scene: CinderWorks
   - id: spires_checkpoint
-    displayName: Shattered Spires
-    scene: Spires
+    displayName: The Tied Sky
+    scene: Sky
   - id: spires_high_checkpoint
     displayName: Under the Nest
-    scene: Spires
+    scene: Sky
   - id: archive_checkpoint
     displayName: Dim Archive
     scene: DimArchive

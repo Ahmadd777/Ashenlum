@@ -1881,6 +1881,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: glide_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 11
+        width: 69
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5362319, y: 0.21212122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d71f896481ba0a42a88febbfec0e6c8
+      internalID: 4031381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_1
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 10
+        width: 69
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5362319, y: 0.20588236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb6dd632b9f620d4f9cd3029ad3b6673
+      internalID: 1632851348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 11
+        width: 69
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5362319, y: 0.21212122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90e38057b02e9d84d8a393d72a6ceaa8
+      internalID: 1694455629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glide_3
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 10
+        width: 69
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5362319, y: 0.20588236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b126e3fc7b2efd9478c82ac46097feec
+      internalID: -2057027067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1913,6 +2001,10 @@ TextureImporter:
       down_4: 545302494
       down_5: 760169060
       down_6: 590710304
+      glide_0: 4031381
+      glide_1: 1632851348
+      glide_2: 1694455629
+      glide_3: -2057027067
       hurt_0: -369176104
       hurt_1: -1765401609
       hurt_2: 1471235738
