@@ -98,3 +98,19 @@ A seed that stands on her chest goes up with her chest. That is the whole vocabu
 | 6 The tail | Long feathers as bridges over nothing. The way to the lake |
 | 7 The top of the dome | Outside, on the glass. The way to the sky, the merchant's lantern |
 | 8 The first gardener | Boss. She keeps the sleeper asleep. She cuts the seeds he grew, and he has to make her cut at the wrong moment |
+
+### As built, spaces 1 to 3 (2026-12-26)
+
+- `glass.py` draws and describes it (scene `Glass`, box 0..184 x 84), `greenhouse.py` holds its materials (panes, feathers, moss, ivy) for the region and the passage, `props.py` the money crystal every new place shares.
+- Her back is `TOP`, how far it swells is `SWELL` (0 at the ends, 3.1 over the chest). `Sleeper` moves picture and floor, `Sleeper.Breath` is 0..1. In 2 s, full .7, out 2.2, empty .6.
+- What is red can be stood on: seed and step have the same red. Nothing in the background lies level, or it looks like a floor.
+- Reach: a jump is 7.2 up. A seed gives 4.6, her breath up to 3.1. The gallery at 57.4 needs both (56.1 without the breath, 58.5 with it). Work this out before hanging anything.
+- `Glass_9` at x 181 is a door for now, into the old `Right`. It goes when spaces 4 to 7 are there.
+
+### What a passage must keep (measured in the finished game: `Ashenlum.exe -walk`)
+
+- His keys. The first physics step over there comes before the keys are read, and he braked from 13 to 6. Now his direction is handed over with him (`PlayerMovement.Arrive`).
+- His feet. Sideways he is only handed over while he stands: a jump or a dash would break off in the middle (`Walks`, up to 14 units past the middle).
+- His built-up speed (`MovementFlow.Keep`), and the place where he was *drawn*, not where his body is.
+- The next scene starts to load 24 units before the middle, or he would be held in a picture that is lit.
+- Result: speed never changes, one or two pictures of sixty in a second stand still at the change.
