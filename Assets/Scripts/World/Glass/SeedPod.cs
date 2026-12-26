@@ -9,6 +9,7 @@ public class SeedPod : MonoBehaviour, IDamageable {
     [SerializeField] private float holds = 6f;
     [Tooltip("It droops this long before it goes, so nobody is dropped without a word")] [SerializeField] private float droops = 1.4f;
     [SerializeField] private float shrinkTime = 0.5f;
+    [Tooltip("Off for a seed in a room that does not breathe")] [SerializeField] private bool onHer = true;
 
     [Header("Parts")]
     [SerializeField] private SpriteRenderer pod;
@@ -36,10 +37,12 @@ public class SeedPod : MonoBehaviour, IDamageable {
         Show(false);
     }
 
-    private void FixedUpdate() => cap.Go(ground + Sleeper.RiseAt(transform.position.x) + grown);
+    private float Rise => onHer ? Sleeper.RiseAt(transform.position.x) : 0f;
+
+    private void FixedUpdate() => cap.Go(ground + Rise + grown);
 
     private void LateUpdate() {
-        float foot = ground + Mathf.Round(Sleeper.RiseAt(transform.position.x) * PixelWorld.DotsPerUnit) / PixelWorld.DotsPerUnit;
+        float foot = ground + Mathf.Round(Rise * PixelWorld.DotsPerUnit) / PixelWorld.DotsPerUnit;
         transform.position = new Vector3(transform.position.x, foot, 0f);
         if (!stalk.enabled) return;
         // It hangs from the step, and the ground hides what has not come out yet.

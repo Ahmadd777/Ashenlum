@@ -91,6 +91,7 @@ public static class Route {
                 case "run": yield return To(Number(w[1])); break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
+                case "climb": yield return Climb(Number(w[1])); break;
                 case "breath": while (Sleeper.Breath < Number(w[1])) yield return null; break;
                 case "hold": way = Number(w[1]); yield return new WaitForSeconds(Number(w[2])); way = 0f; break;
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
@@ -163,6 +164,20 @@ public static class Route {
         way = 0f;
         jump = strike = false;
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}");
+    }
+
+    // Up between two walls: jumps, holds towards the far one until it stops him, jumps off it, and so on.
+    private static IEnumerator Climb(float y) {
+        if (way == 0f) way = 1f;
+        for (float end = Time.time + 14f; hero.position.y < y && Time.time < end;) {
+            jump = true;
+            yield return new WaitForSeconds(0.28f);
+            jump = false;
+            for (float t = 0f; t < 0.7f && Mathf.Abs(hero.linearVelocity.x) > 0.2f; t += Time.deltaTime) yield return null;
+            yield return new WaitForSeconds(0.05f);
+            way = -way;
+        }
+        way = 0f;
     }
 
     private static IEnumerator Land() {

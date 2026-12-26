@@ -7,7 +7,7 @@ from scipy.interpolate import PchipInterpolator
 import worlds as w, greenhouse as gh, props
 from worlds import Pic, noise, edge, curve
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); OUT = os.path.join(ROOT, 'Assets', 'Sprites', 'Pixel', 'Places', 'Glass'); os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.join(ROOT, 'Temp', 'places'), exist_ok=True)
-D = 16; BOX = (0, 0, 184, 84); art = {}
+D = 16; BOX = (0, 0, 312, 116); art = {}
 book = dict(box=BOX, start=[56., 39.], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[], doors=[], things=[], seeds=[], throats=[])
 def save(name, p, clear=True): a = np.dstack([p.a, np.where(p.m, 255, 0).astype('u1') if clear else np.full(p.m.shape, 255, 'u1')]); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im
 def piece(name, W, H, fn): w.size(W, H); p = Pic(); fn(p); save(name, p)
@@ -16,9 +16,9 @@ def stand(name, pts, through=True, closed=False): book['solids'].append(dict(nam
 def back(name, W, H, follow, fn, clear=True): w.size(W, H); p = Pic(); fn(p); save(name, p, clear); book['back'].append(dict(name=name, set='', follow=follow, w=W, h=H))
 
 # ==== HER ====   left end of the curve, and the points it goes through
-L, R = 52, 184
-TOP = PchipInterpolator(*zip((50, 36), (58, 36), (66, 34.4), (76, 32.2), (84, 31.6), (90, 32.4), (97, 32.2), (106, 35.4), (118, 41.4), (130, 45.4), (142, 47.4), (152, 47.6), (164, 45.6), (174, 42.6), (180, 41.6), (186, 41.6)))
-SWELL = PchipInterpolator(*zip((50, 0), (68, 0), (84, .35), (97, .5), (108, 1.2), (120, 2.1), (134, 2.9), (146, 3.1), (156, 2.8), (168, 1.4), (178, .3), (186, 0)))
+L, R = 52, 188
+TOP = PchipInterpolator(*zip((50, 36), (58, 36), (66, 34.4), (76, 32.2), (84, 31.6), (90, 32.4), (97, 32.2), (106, 35.4), (118, 41.4), (130, 45.4), (142, 47.4), (152, 47.6), (164, 45.6), (174, 42.6), (181, 40.9), (186, 40.), (190, 40.)))
+SWELL = PchipInterpolator(*zip((50, 0), (68, 0), (84, .35), (97, .5), (108, 1.2), (120, 2.1), (134, 2.9), (146, 3.1), (156, 2.8), (168, 1.4), (178, .3), (185, 0), (190, 0)))
 xs = np.arange(L, R + 1); book['sleeper'] = dict(left=L, bottom=0., top=[round(float(v), 4) for v in TOP(xs)], swell=[round(float(v), 4) for v in SWELL(xs)], chest=146.)
 HIGH = 54
 def body(p):
@@ -45,8 +45,12 @@ piece('body', (R - L) * D, HIGH * D, body)
 # ==== THE HOUSE ====   sky, the great fan of panes, and the iron that is nearer
 def sky(p): n = noise(120, 3, 4); d = np.hypot((w.xx - 360) / 1.5, w.yy - 40) / 420 + (n - .5) * .16; [p.put(d < a, c) for a, c in ((9, 'b9cc84'), (.90, 'c9d88a'), (.66, 'd9de94'), (.42, 'e6dd9c'), (.22, 'f3ecb4'))]; [gh.bush(p, x, y, r, 'a4bd78', 'b3c47e') for x, y, r in ((40, 330, 70), (190, 380, 80), (330, 350, 60), (470, 372, 84), (610, 330, 66))]
 back('back_0', 640, 480, 1., sky, False)
-def dome(p): gone = gh.fan(p, np.ones(p.m.shape, bool), 830, -240, 15., 62, 60, 21, .12, 3.4); p.m[gone & (noise(7, 1, 3) > .2)] = False; [p.shade((w.xx > x0 - (w.yy - 300) * .34) & (w.xx < x0 + wd - (w.yy - 300) * .20), (k, k, 1.0)) for x0, wd, k in ((420, 80, 1.13), (700, 50, 1.10), (900, 120, 1.14), (1240, 70, 1.12), (1560, 110, 1.13))]
-back('back_1', 1920, 720, .5, dome)
+FAR = dict(iron='48694a', lit='66895a', bar='5d7f50')     # the air lies in front of it: only what he can stand on is as dark as iron
+def dome(p):                                             # two fans: one over her head, one over her tail, and a great arch of iron where they meet
+    xx, yy = w.xx, w.yy; seam = 1610 + (yy - 720) ** 2 / 2600.; one = xx < seam; gone = gh.fan(p, one, 830, -240, 15., 62, 60, 21, .12, 3.4, **FAR); gone = gone | gh.fan(p, ~one, 2380, -330, 13., 74, 60, 33, .15, 3.4, **FAR); p.m[gone & (noise(7, 1, 3) > .2)] = False
+    [p.shade((xx > x0 - (yy - 300) * .34) & (xx < x0 + wd - (yy - 300) * .20), (k, k, 1.0)) for x0, wd, k in ((420, 80, 1.13), (700, 50, 1.10), (900, 120, 1.14), (1240, 70, 1.12), (1560, 110, 1.13), (1980, 90, 1.13), (2300, 60, 1.11), (2620, 130, 1.13))]
+    d = xx - seam; m = np.abs(d) < 9; p.m[m] = True; p.put(m, '48694a'); p.put(m & (d < -5), '66895a'); p.put(m & (d > -3) & (d < 5) & (yy % 26 < 3), '5d7f50')
+back('back_1', 3008, 720, .5, dome)
 def near(p):                                             # great arches of iron, with whatever has climbed them
     xx, yy = w.xx, w.yy
     for i, c in enumerate(range(120, 2700, 460)):
@@ -68,12 +72,16 @@ def deck(units):                                         # a gallery: grating, a
         for x, s in ((10, 1), (W - 11, -1)): r = curve([(x, y + 9), (x + s * 4, y + 22), (x + s * 18, y + 9)]).tolist(); p.line(r, gh.IRON, 3)
         r = np.random.default_rng(int(units * 10)); [gh.ivy(p, int(x), y + 7, int(r.integers(14, 38)), int(x)) for x in r.integers(8, W - 8, max(2, int(units / 2.4)))]
     return W, 84, f
-def rod(p): p.put((w.xx > 2) & (w.xx < 6), gh.IRON); p.put(w.xx == 3, gh.IRONLIT); [p.put((np.abs(w.yy - y) < 3), gh.IRON) for y in range(20, w.H, 90)]
-piece('rod', 9, 480, rod)
-def gallery(x, y, units):                                # x: its middle
+def rod(p): p.put((w.xx > 2) & (w.xx < 5), '35543a'); p.put(w.xx == 3, '587847'); [p.put((np.abs(w.yy - y) < 2) & (w.xx > 1) & (w.xx < 7), '35543a') for y in range(20, w.H, 90)]
+def rods(y, *at, up=30):                                        # they end where the roof is
+    for x in at:
+        h = round(min(up, (89.4 if 95 < x < 191 else 116) - y) * 2) / 2; n = f'rod_{int(h * 2)}'
+        if n not in art: piece(n, 9, int(h * D), rod)
+        hang(n, x, y + h, -5, (4, 0))
+def gallery(x, y, units, up=30):                                # x: its middle
     n = f'deck_{str(units).replace(".", "_")}'
     if n not in art: piece(n, *deck(units))
-    hang(n, x, y, -4, (art[n].width / 2, 40)); stand(f'deck {x}', [(x - units / 2, y), (x + units / 2, y)]); [hang('rod', x + s * (units / 2 - .5), y + 30, -5, (4, 0)) for s in (-1, 1)]
+    hang(n, x, y, -4, (art[n].width / 2, 40)); stand(f'deck {x}', [(x - units / 2, y), (x + units / 2, y)]); rods(y, *[x + s * (units / 2 - .5) for s in (-1, 1)], up=up)
 gallery(84.5, 41.0, 8); gallery(115., 46.9, 7); gallery(145.5, 50.3, 9); gallery(131.5, 57.4, 7); gallery(121., 62.0, 6)          # the first of these two takes a seed AND her breath: 56.1 without it, 58.5 with it
 
 # ==== SEEDS ====
@@ -92,17 +100,117 @@ for x in (75.4, 126.8, 160.): book['seeds'].append(dict(x=x, y=round(float(TOP(x
 props.add(piece)
 
 # ==== WAYS ====
-stand('floor in', [(0, 36), (52.5, 36), (52.5, 32), (0, 32)], False, True); stand('roof in', [(0, 44.4), (28, 44.4), (52, 46.3), (52, 84), (0, 84)], False, True); stand('right end', [(184.4, 0), (184.4, 84)], False)
+stand('floor in', [(0, 36), (52.5, 36), (52.5, 32), (0, 32)], False, True); stand('roof in', [(0, 44.4), (28, 44.4), (52, 46.3), (52, 116), (0, 116)], False, True); stand('right end', [(312.4, 0), (312.4, 116)], False)
 def pillar(p): xx, yy = w.xx, w.yy; m = (xx > 6) & (xx < 26); p.put(m, gh.IRON); p.put(m & (xx < 11), gh.IRONLIT); p.put(m & (xx > 21), '0e1a14'); [p.put(np.hypot(xx - 16, yy - y) < 2.4, '0e1a14') for y in range(12, w.H, 26)]; [(p.put((yy >= y) & (yy < y + 9) & (xx > 1) & (xx < 31), gh.IRON), p.put((yy >= y) & (yy < y + 2) & (xx > 1) & (xx < 31), gh.IRONLIT)) for y in (0, w.H - 9)]
 piece('pillar', 32, 190, pillar); hang('pillar', 52., 36., 1, (16, 166))
-def front(p): xx, yy = w.xx, w.yy; p.put(xx < 1e9, gh.IRON); c = (xx * .9 + yy * .35) % 58; p.put(c < 3, gh.IRONLIT); p.put((c >= 3) & (c < 5), '0e1a14'); p.put(np.hypot(c - 14, (yy % 26) - 13) < 2.2, gh.BAR); p.put(xx > w.W - 4, '0e1a14')
-piece('porch', 832, 480, front); hang('porch', 52., 54., -3, (832, 480))
+def front(p): xx, yy = w.xx, w.yy - w.H + 480; p.put(xx < 1e9, gh.IRON); c = (xx * .9 + yy * .35) % 58; p.put(c < 3, gh.IRONLIT); p.put((c >= 3) & (c < 5), '0e1a14'); p.put(np.hypot(c - 14, (yy % 26) - 13) < 2.2, gh.BAR); p.put(xx > w.W - 4, '0e1a14')
+piece('porch', 832, 992, front); hang('porch', 52., 54., -3, (832, 992))
 under = lambda p: (gh.feathers(p, w.xx < 1e9, 1056, 512, 24, 34))
 piece('porch_low', 832, 416, under); hang('porch_low', 52., 0., -7, (832, 416))
 book['throats'] = [dict(picture='Town_Glass', at=[26., 40.], above=14., way=[-1, 0], id='Glass_0', to='Town', target='Town_1', enter=[56., 38.1], reach=0.)]
-book['doors'] = [dict(name='Way on, for now', id='Glass_9', to='Right', target='Right_1', at=[181., 43.7], offset=[-3., 0], size=[2., 6.])]
-book['rooms'] = [dict(name='The Glass House', at=[0, 0, 184, 84])]; book['edge'] = [0, 8, 184, 84]; book['deep'] = [-20, -9, 200, 3.5]
-book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=145.5, y=50.3)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (117., 46.9), (121., 62.)))]
+
+# ==== UNDER THE WING ====   a still picture in front of her body: the mass above it swells, the room in it does not. Her heart is the lamp
+def bands(p, m, cx, cy, sq, cols, wob=17):               # light in rings with a living edge, nearest first
+    d = np.hypot((w.xx - cx) / sq, w.yy - cy) + wob * (noise(34, 2, 31) - .5)
+    for rad, c in cols: p.put(m & (d < rad), c)
+def cave(p):
+    xx, yy = w.xx, w.yy; q = lambda x, y: ((x - 124) * D, (40 - y) * D); n = noise(21, 2, 9); X = 124 + xx / D; Y = 40 - yy / D
+    top = np.interp(X[0], (124, 128, 131, 136, 146, 158, 172, 186, 187.8, 188, 194, 194.2, 197, 199), (26, 27.6, 30, 32.6, 34.4, 35.2, 34.8, 35.8, 37, 40.2, 40.2, 37, 33, 29)); room = (Y < top[None] - .5 * noise(15, 2, 4)[:1] * (np.abs(X[0] - 191) > 3)) & (Y > 14) & (X > 127.6 + .9 * noise(17, 2, 6)[:, :1] + np.clip((20 - Y) / 6., 0, 1) ** 2 * 1.2) & (X < 198 - .6 * noise(17, 2, 8)[:, :1])
+    p.m[:] = False; rim = np.zeros_like(room); [rim.__ior__(np.roll(np.roll(room, dy, 0), dx, 1)) for dy, dx in ((26, 0), (-26, 0), (0, 40), (0, -40), (20, 26), (-20, 26), (20, -26), (-20, -26))]; rim &= (Y < 37) & (yy > 40)
+    gh.feathers(p, (rim | room | (Y < 14)), *q(162, 60), 24, 34, ('3a2316', '4a2e1b', '5c3b22', '1c110c', '7d5830'))
+    p.put(room, '241014'); bands(p, room, *q(160, 23), 1.5, ((330, '30141a'), (236, '431b1f'), (160, '5f2624'), (96, '85352a'), (52, 'b14c30')))
+    r = np.random.default_rng(8)                         # the roots of her feathers hang through the roof, near ones dark
+    for k in range(44): x = r.uniform(130, 186); L_ = r.uniform(1.2, 5.2); x0, y0 = q(x, np.interp(x, (128, 136, 158, 172, 186, 200), (28, 32.6, 35.2, 34.8, 35.8, 36)) + .5); c = ('5a2a22', '3a1a1a', '1c0c10')[k % 3]; t = curve([(x0, y0), (x0 + r.integers(-6, 7), y0 + L_ * 9), (x0 + r.integers(-12, 13), y0 + L_ * D)]).tolist(); p.line(t, c, 5 - k % 3); p.line([(a_ - 1, b_) for a_, b_ in t[:len(t) * 2 // 3]], '8a4a34' if k % 3 == 0 else '4a2220', 1)
+    for x, h in ((133, 13), (143, 9), (177, 10), (188, 14)): x0, y0 = q(x, 14); t = curve([(x0, y0), (x0 - 10, y0 - h * 6), (x0 + 12, y0 - h * 11), (x0 + 4, y0 - h * D)]).tolist(); p.line(t, '1c0c10', 9); p.line([(a_ + 3, b_) for a_, b_ in t], '5a2a22', 1)
+    g = (Y <= 14) & (Y > 13.88) & (X > 127) & (X < 199); p.put(g, 'e08a4a'); p.put((Y <= 13.88) & (Y > 13.6) & (X > 127) & (X < 199), '7d4a2a')
+    m = (Y < 24) & (Y > 21.4 + .8 * n) & (X > 127) & (X < 134.6 - 1.4 * (24 - Y) / 2.6); gh.feathers(p, m, *q(131, 40), 16, 22, ('3a2316', '4a2e1b', '5c3b22', '1c110c', '9a6c3a')); p.put(m & (Y > 23.88), 'e08a4a')
+piece('cave', 1216, 576, cave); hang('cave', 124, 40, -5, (0, 0))
+def down(p):                                             # the soft feathers that lie about in there, edges lit by the heart
+    r = np.random.default_rng(4)
+    for i in range(7): x = 12 + i * 11 + int(r.integers(-3, 4)); h = int(r.integers(12, 26)); s_ = (-1) ** i; t = curve([(x, 30), (x + s_ * 3, 30 - h * .6), (x + s_ * 9, 30 - h)]).tolist(); [p.line([(a_, b_), (a_ + s_ * 5 * np.sin(k / len(t) * 3.1), b_ + 4)], '4a2220') for k, (a_, b_) in enumerate(t)]; p.line(t, '8a4a34')
+piece('down', 96, 32, down); [hang('down', x, 14, -3, (48, 31)) for x in (133., 151., 169.5, 180., 195.)]
+def heart(k):                                            # five pictures between out and in
+    def f(p):
+        xx, yy = w.xx, w.yy; x, y, g = 48, 50, 1 + .055 * k; e = lambda a_, b_, ra, rb: np.hypot((xx - x - a_ * g) / (ra * g), (yy - y - b_ * g) / (rb * g)) < 1
+        for a_, b_, c_ in ((-8, -30, 6), (6, -34, 7), (16, -26, 5)): p.line(curve([(x + a_ * .6, y - 10), (x + a_, y + b_ * .6), (x + a_ * 1.6, y - 49)]).tolist(), '7a2a2a', c_)
+        m = e(-9, -6, 17, 18) | e(9, -5, 16, 17) | e(0, 8, 17, 19) | e(2, 20, 9, 12); p.put(m, ('a8402e', 'b84a30', 'c85a34', 'd86c3a', 'e87e42')[k]); p.put(m & (e(-9, -8, 11, 11) | e(0, 6, 9, 12)), ('d06a3c', 'e07c44', 'f0924e', 'ffaa5e', 'ffc474')[k]); p.put(m & e(-11, -12, 5, 4), 'ffe9b0'); p.put(m & ~e(-3, 0, 21, 25), '7a2a2a'); [p.line(curve([(x + a_, y - 12), (x + a_ * 1.5, y + 2), (x + a_ * .7, y + 17)]).tolist(), '7a2a2a') for a_ in (-6, 7)]
+    return f
+[piece(f'heart_{k}', 96, 96, heart(k)) for k in range(5)]; book['heart'] = dict(x=160., y=23.)
+stand('cave roof', [(126, 10), (128, 10), (128, 27.4), (131, 30), (136, 32.4), (146, 34.2), (158, 35), (172, 34.6), (186, 35.6), (188, 37), (188, 39.8), (182, 39.8), (126, 38)], False, True); stand('cave floor', [(120, 14), (199, 14), (199, 6), (120, 6)], False, True); stand('cave ledge', [(128, 24), (134.4, 24)])
+def perch(wall):                                         # one of her own feathers for a step: out of the wall, or held by two roots
+    def f(p):
+        xx, yy = w.xx, w.yy; W_ = w.W - 4; v = np.clip((W_ - xx) / W_, 0, 1); e = 11 * np.clip(np.sin((.25 + .75 * v) * np.pi), 0, 1) ** .6 if wall else 9 * np.sin(np.clip(xx / W_, 0, 1) * np.pi) ** .5; m = (yy >= 5) & (yy < 7 + e) & (xx > 1) & (xx < W_ + (4 if wall else 0)); k = (xx + yy * 1.4) % 10
+        p.put(m, '7a4a2a'); p.put(m & (k < 5), '935c34'); p.put(m & (yy > 4 + e), '4a2a1c'); p.put(m & (yy < 7), 'ffc474'); p.put(m & (yy == 7), 'b9773e'); p.put(m & (k < 1.2) & (yy > 7), '5a3420')
+    return f
+piece('perch_wall', 124, 24, perch(True)); piece('perch', 84, 24, perch(False)); [(hang('perch_wall', 191., y, -4, (0, 5)), stand(f'perch {y}', [(191., y), (198.2, y)])) for y in (24., 34.)]
+def root(p): t = curve([(8, 0), (4, w.H * .3), (12, w.H * .7), (8, w.H - 1)]).tolist(); p.line(t, '3a1a1a', 5); p.line([(a_ - 1, b_) for a_, b_ in t], '8a4a34')
+for y in (19., 29.): h = 36.4 - y; piece(f'root_{int(h)}', 17, int(h * D), root); [hang(f'root_{int(h)}', 186. + v, 36.4, -5, (8, 0)) for v in (-1.9, 1.9)]; hang('perch', 186., y, -4, (42, 5)); stand(f'perch {y}', [(183.5, y), (188.5, y)])
+def fold(k):                                             # her feathers over the crease: shut, trembling, drawn back
+    def f(p):
+        for i in range(9): x = 6 + i * 14; back_ = k == 2; s_ = -1 if i < 4.5 else 1; tip = (x + (s_ * 10 if back_ else -s_ * 9), 10 + (30 if back_ else 13 + 3 * (i % 2)) + (3 if k == 1 else 0)); c = curve([(x - 9, 9), (x - 8 + (tip[0] - x) * .5, 18), tip]).tolist() + curve([tip, (x + 8 + (tip[0] - x) * .5, 18), (x + 9, 9)]).tolist(); (back_ and 2 < i < 6) or (p.poly(c, gh.GOLD[1 + i % 2]), p.line(c, '2f2015'), p.line([(x, 10), tip], gh.GOLD[4]))
+        m = p.m & (w.yy < 12); m & (w.xx > -1); g = (w.yy >= 8) & (w.yy < 12) & ((w.xx < 34) | (w.xx > 92) if k == 2 else w.xx >= 0); p.put(g, gh.MOSS); p.put(g & (w.yy < 10), gh.MOSSRIM)
+    return f
+[piece(f'fold_{k}', 128, 48, fold(k)) for k in range(3)]; book['crease'] = dict(x=191., y=40., wide=6.)
+
+# ==== THE TAIL ====   it does not breathe. Long feathers over a low place, and nobody dies who misses one
+def tail(p):
+    xx, yy = w.xx, w.yy; X = 186 + xx / D; Y = 44 - yy / D; c_ = X[0]; g = np.where(c_ < 212, 40., np.where(c_ < 283.5, 31., 42.)); g = np.where((c_ >= 212) & (c_ < 214), 40 - (c_ - 212) * 4.5, g); g = np.where((c_ >= 283.5) & (c_ < 286), 31 + (c_ - 283.5) * 4.4, g); m = Y <= g[None]
+    gh.feathers(p, m, (250 - 186) * D, 60 * D, 26, 38); f_ = np.clip((g[None] - Y - 3) / 16., 0, 1); [p.shade(m & (f_ + .1 * (noise(31, 2, 7) - .5) > a_), (k_ * .98, k_ * .96, k_)) for a_, k_ in ((.3, .86), (.55, .82), (.8, .76))]
+    top = (44 - g) * D; gh.moss(p, m, top[None], 19, -1, 13); r = np.random.default_rng(6)
+    for x in range(8, w.W - 6, 4):
+        if r.random() < .4: y = int(top[x]); p.line([(x, y + 1), (x + int(r.integers(-1, 2)), y - int(r.integers(2, 8)))], ('5f7f3a', '7fa048', 'c4dc6c')[int(r.integers(0, 3))])
+piece('tail', 2016, 704, tail); hang('tail', 186, 44, -6, (0, 0))
+def quill(drop):                                         # one feather of her tail. It stands in the ground and bows, and he runs over the bow
+    def f(p):
+        xx, yy = w.xx, w.yy; u = np.clip((xx - 44) / 240., 0, 1); mid = 40 + 4 * np.sin(u * np.pi); up = 19 * np.clip(np.sin(np.clip(u * 1.02 + .02, 0, 1) * np.pi), 0, 1) ** .55; m = (yy >= mid - 1) & (yy < mid + up) & (xx > 46) & (xx < 284); b_ = xx + (yy - mid) * 1.5; k = b_ % 12
+        for x0 in (92, 151, 176, 238): m &= ~((np.abs(b_ - x0 - 14) < (yy - mid - 5) * .34) & (yy > mid + 5))
+        p.put(m, gh.GOLD[1]); p.put(m & (k < 6), gh.GOLD[2]); p.put(m & (k < 1.2), gh.GOLD[3]); p.put(m & (yy > mid + up * .72), gh.GOLD[0]); p.put(edge(m, -1), gh.GOLD[3])
+        t = curve([(16, w.H - 1), (18, w.H * .62), (26, 54), (52, 41)]).tolist(); p.line(t, '8a6a3a', 7); p.line(t, 'c79a4e', 4); p.line([(a_ - 1, b__) for a_, b__ in t], 'f0d078', 1); q_ = (yy >= mid - 1) & (yy < mid + 3) & (xx >= 48) & (xx < 285 - 0 * xx); p.put(q_, 'c79a4e'); p.put(q_ & (yy < mid + 1), 'ffe9a0')
+        for v in (.35, .5, .64): x_, y_ = t[int(len(t) * v)]; [p.line([(x_, y_), (x_ + s_ * 13, y_ - 9 + 3 * s_)], gh.GOLD[2], 2) for s_ in (-1, 1)]
+        [p.line([(16 + i * 3, w.H - 1), (16 + i * 5, w.H - 5 - abs(i * 3) % 5)], '7fa048') for i in (-3, -2, -1, 1, 2, 3)]
+    return f
+for i, (x, y) in enumerate(((216., 40.6), (238., 41.6), (263., 42.6))): piece(f'quill_{i}', 300, int((y - 31) * D) + 42, quill(y - 31)); hang(f'quill_{i}', x, y, -4, (44, 39)); stand(f'quill {x}', [(x + v * 15, y - .25 * np.sin(v * np.pi)) for v in np.linspace(0, 1, 9)])
+stand('tail', [(194, 40), (212, 40), (214, 31), (283.5, 31), (286, 42), (312, 42), (312, 6), (198, 6), (198, 34), (194, 37)], False, True)
+
+# ==== THE GALLERIES ====   back to the left along the ribs, over the fan
+gallery(107., 66., 6); gallery(78., 72., 8); gallery(64., 74., 8); gallery(141., 60., 6); gallery(151.5, 59.5, 7, up=6)
+def loose(k):                                            # a pane that lies in its frame: whole, cracked, gone
+    def f(p):
+        xx, yy = w.xx, w.yy; m = (xx >= 3) & (xx < 85) & (yy >= 3) & (yy < 10)
+        if k < 2: p.put(m, '93aa66'); p.put(m & (yy < 5), 'eef4c0'); p.put(m & ((xx - yy * 2) % 27 < 6), 'b3c47e')
+        if k == 1: [p.line(t, '39543a') for t in (((20, 3), (26, 6), (24, 10)), ((44, 3), (40, 6), (47, 10)), ((44, 4), (60, 7), (66, 10)), ((70, 3), (66, 7)))]
+        for x in (0, 84): p.put((xx >= x) & (xx < x + 4) & (yy < 13), gh.IRON); p.put((xx == x) & (yy < 13), gh.IRONLIT)
+        p.put((yy >= 10) & (yy < 12) & (xx < 88), gh.IRON) if k < 2 else p.put((yy >= 10) & (yy < 12) & ((xx < 9) | (xx > 78)) & (xx < 88), gh.IRON)
+    return f
+[piece(f'pane_{k}', 88, 14, loose(k)) for k in range(3)]; piece('shard', 7, 7, lambda p: (p.poly([(1, 5), (4, 0), (6, 5)], 'b3c47e'), p.line([(1, 5), (4, 0)], 'eef4c0'))); book['panes'] = [dict(x=97., y=69., wide=5.), dict(x=89., y=70., wide=5.)]
+rods(69., 94.7, 99.3); rods(70., 86.7, 91.3)
+
+# ==== UP AND OUT ====   between two iron pillars, and then on the glass, under the sky
+def shaft(h):
+    def f(p): xx, yy = w.xx, w.yy; m = xx < 32; p.put(m, gh.IRON); p.put(m & (xx < 4), gh.IRONLIT); p.put(m & (xx > 27), '0e1a14'); p.put(m & (xx >= 4) & (xx < 27) & ((xx + yy) % 40 < 3), '24402e'); p.put(m & (xx >= 4) & (xx < 27) & ((xx - yy) % 40 < 3), '24402e'); [(p.put(m & (yy >= y) & (yy < y + 6), '0e1a14'), p.put(m & (yy >= y) & (yy < y + 1), gh.IRONLIT)) for y in range(0, w.H, 80)]
+    return f
+# The right one comes down to the gallery: he walks into a wall, jumps, and knows.
+piece('shaft', 32, 376, shaft(376)); piece('shaft_long', 32, 480, shaft(480)); hang('shaft', 147, 89, -3, (0, 0)); hang('shaft_long', 155, 89, -3, (0, 0)); stand('shaft left', [(147, 89), (149, 89), (149, 65.5), (147, 65.5)], False, True); stand('shaft right', [(155, 89), (157, 89), (157, 59), (155, 59)], False, True)
+def outside(p):
+    xx, yy = w.xx, w.yy; W_, H_ = w.W, w.H; d = np.hypot((xx - 1010) / 1.7, yy - 250) / 520 + .10 * (noise(130, 3, 4) - .5); [p.put(d < a_, c) for a_, c in ((9, '8fb08a'), (1.05, 'a9c290'), (.80, 'c4d295'), (.58, 'dcdc98'), (.38, 'eee3a2'), (.20, 'fbf1bd'))]; p.put(np.hypot(xx - 1010, yy - 236) < 34, 'fffbe0')
+    for y, a_, c, sd in ((300, 34, 'c9cf8e', 3), (352, 30, 'b4c084', 5)): n = noise(70, 3, sd); p.put((yy > y - a_ * n[:1] * 2) & (yy < y + 60), c)
+    for cx, rr, c, l in ((190, 170, '93a873', 'b4c084'), (560, 120, 'a4b57c', 'c4d295'), (1290, 210, '8a9f6e', 'b4c084')):    # the other houses of the garden, each with its own sleeper under it, or none
+        e = np.hypot(xx - cx, (yy - H_) * .92); m = e < rr; p.put(m, c); p.put(m & (np.abs(((np.arctan2(xx - cx, H_ - yy) * 9) % 1) - .5) > .46), l); p.put(m & (np.abs((e % 44) - 22) > 20.6), l); p.put(edge(m, 1) | edge(m, 2), 'e8eab0'); p.line([(cx, H_ - rr / .92), (cx, H_ - rr / .92 - 26)], l, 3)
+piece('outside', 1504, 416, outside); hang('outside', 96, 116, -45, (0, 0))
+def ridge(p):                                            # iron with panes in it. Whoever looks down sees where he was
+    xx, yy = w.xx, w.yy; m = (yy >= 6) & (yy < 30) & ~((xx > 53 * D) & (xx < 59 * D)); c = xx % 64; p.put(m, gh.IRON); g = m & (yy > 11) & (yy < 24) & (c > 5) & (c < 59); p.put(g, '7f9a5c'); p.put(g & ((xx + yy) % 41 < 9), 'b3c47e'); p.put(g & (yy < 13), 'c4dc6c'); p.put(m & (yy < 8), 'e6ecb0'); p.put(m & (yy >= 8) & (yy < 10), gh.IRONLIT); p.put(m & (yy >= 28), '0e1a14'); r = np.random.default_rng(3)
+    for x in range(14, w.W - 10, 23): x += int(r.integers(-6, 7)); (850 < x < 942) or gh.ivy(p, x, 26, int(r.integers(12, 34)), x)
+    for x in range(20, w.W - 10, 9):
+        if r.random() < .5 and not 848 < x < 946: p.line([(x, 7), (x + int(r.integers(-2, 3)), 7 - int(r.integers(2, 6)))], '7fa048')
+piece('ridge', 1504, 64, ridge); hang('ridge', 96, 90, -2, (0, 6)); stand('ridge left', [(96, 90), (149, 90), (149, 88.6), (96, 88.6)], False, True); stand('ridge right', [(155, 90), (190, 90), (190, 88.6), (155, 88.6)], False, True); [stand(f'outside {x}', [(x, 88), (x, 116)], False) for x in (96.4, 189.6)]
+
+for x, y in ((138.5, 14.), (227., 31.), (268., 31.)): book['seeds'].append(dict(x=x, y=y, height=4.6, still=True))
+book['doors'] = [dict(name='Way to the street', id='Right_3', to='Mire', target='Mire_1', at=[130., 16.1], offset=[4., 0], size=[2., 5.]), dict(name='Way to the lake', id='Right_5', to='MirrorLake', target='Lake_2', at=[309., 44.1], offset=[-4., 0], size=[2., 6.]),
+    dict(name='Way to the sky', id='Right_4', to='Spires', target='Spires_1', at=[187., 92.1], offset=[-4., 0], size=[2., 6.]), dict(name='Way to the old wood', id='Glass_9', to='Right', target='Right_1', at=[99., 92.1], offset=[4., 0], size=[2., 6.])]
+IN, OUT = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
+book['rooms'] = [dict(name='The Glass House', at=[0, 28, 124, 86], view=IN), dict(name='The chest', at=[124, 38, 200, 66], view=IN), dict(name='The galleries', at=[124, 66, 143, 86], view=IN), dict(name='The shaft', at=[143, 66, 161, 86], view=[96, 28, 190, 108]), dict(name='Under the ribs', at=[161, 66, 200, 86], view=IN),
+    dict(name='Under the wing', at=[124, 4, 200, 38], view=[124, 4, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OUT)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
+book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=145.5, y=50.3), dict(kind='prize', id='glass_wall', what='coreAbility|Assets/Data/Abilities/WallJump - Core.asset', x=62.5, y=74.), dict(kind='prize', id='glass_double', what='coreAbility|Assets/Data/Abilities/DoubleJump - Core.asset', x=131., y=24.)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (117., 46.9), (121., 62.), (79., 72.), (184.5, 29.), (171., 14.), (297., 42.), (251., 31.), (114., 90.)))]
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Glass.json'), 'w'), indent=0)
     im = Image.new('RGBA', ((BOX[2] - BOX[0]) * D, (BOX[3] - BOX[1]) * D), (185, 204, 132, 255)); b1 = art['back_1']; im.alpha_composite(b1.resize((b1.width * 2, b1.height * 2), 0).crop((0, 0, *im.size)))

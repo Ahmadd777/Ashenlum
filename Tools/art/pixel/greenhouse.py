@@ -9,12 +9,12 @@ GOLD, DOWN = ('5a3f24', '74522a', '8d6834', '2f2015', 'c79a4e'), ('6d4e2a', '8c6
 MOSS, MOSSLIT, MOSSRIM = '5f7f3a', '7fa048', 'c4dc6c'
 STALK, STALKLIT, POD, PODLIT, PODTIP = '35522c', '86a84c', '8f3f4a', 'd8737a', 'f0b0a0'
 
-def fan(p, m, ax, ay, ribs, ring, first=92, seed=21, broken=.13, thick=3.2, squash=.92):   # panes in rings around one far point, iron between them
+def fan(p, m, ax, ay, ribs, ring, first=92, seed=21, broken=.13, thick=3.2, squash=.92, iron=None, lit=None, bar=None):   # panes in rings around one far point, iron between them
     xx, yy = w.xx, w.yy; idn = np.random.default_rng(seed).random((60, 60)); u = np.arctan2(xx - ax, yy - ay); R = np.hypot((xx - ax) * squash, yy - ay); rib = u * ribs; ri = np.floor(rib); rg = np.floor((R - first) / ring)
     v = idn[(ri + 30).astype(int) % 60, (rg + 3).astype(int) % 60]; [p.put(m & (v > a), PANES[i]) for a, i in ((-1, 0), (.30, 1), (.58, 2), (.80, 3))]; gone = m & (v < broken); p.put(gone, LIGHT)
     p.put(m & (np.abs((xx * .5 + yy) % 37 - 4) < 3) & ~gone & (v > .45), 'b3c47e')                                   # the sky on the glass
     q = (R - first) / ring; q = q - np.floor(q); side = np.abs(rib - ri - .5); p.put(gone & (side > .30) & (((xx * 7 + yy * 3) % 23) < 6), '9db06c')      # what is left in the frame
-    p.put(m & (np.abs(q - .5) > .5 - 1.6 / ring), BAR); d = np.abs(rib - np.round(rib)) * R / ribs; p.put(m & (d < thick), IRON); p.put(m & (d < thick) & (d > thick * .44) & (rib < np.round(rib)), IRONLIT)
+    p.put(m & (np.abs(q - .5) > .5 - 1.6 / ring), bar or BAR); d = np.abs(rib - np.round(rib)) * R / ribs; p.put(m & (d < thick), iron or IRON); p.put(m & (d < thick) & (d > thick * .44) & (rib < np.round(rib)), lit or IRONLIT)
     return gone
 
 def feathers(p, m, cx, cy, step, wide, cs=GOLD, ph=0):

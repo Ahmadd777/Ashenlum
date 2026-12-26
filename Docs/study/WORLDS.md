@@ -114,3 +114,15 @@ A seed that stands on her chest goes up with her chest. That is the whole vocabu
 - His built-up speed (`MovementFlow.Keep`), and the place where he was *drawn*, not where his body is.
 - The next scene starts to load 24 units before the middle, or he would be held in a picture that is lit.
 - Result: speed never changes, one or two pictures of sixty in a second stand still at the change.
+
+### Layout of spaces 4 to 8 (decided 2026-12-26, numbers are units)
+
+Box grows to 0..312 x 0..116. Her back is one curve from 52 to 188, then comes the crease, then the tail, which does not breathe.
+
+- **Crease** 188..194, y 40: a fold of feathers lies over it like a floor (one-way, so he can jump up through it at any time). When `Breath` is over .6 it draws back and whoever stands there falls into 5.
+- **5 Under the wing**: a cave cut into her, x 128..194, y 10..36, drawn as a still piece in front of the body. Floor y 14. Her heart hangs in the middle and glows with the breath: it is the lamp of the room. Double jump on a ledge at the left end (needs the seed there). Lower left the way to the street. Back up: iron steps 5 apart under the crease.
+- **6 The tail**: x 194..300, long feathers as bridges, 14 long, gaps 6, 9, 11 (the last one needs dash or double jump), nothing under them: the drop leads to the floor of 5's outside, not to death. Way to the lake at the right end.
+- **4 The galleries**: from the gallery (121, 62) to the left: (107, 66), panes that break .5 s after he steps on them and grow back after 4 s at (97, 69) and (89, 69), (78, 72), wall jump at (64, 74). From there a drop back to the fan.
+- **7 The top of the dome**: up between two iron pillars at x 150..154 from y 60 (wall jump). Outside: x 100..184, y 90..112, own sky in front of the panes. Merchant's lantern in the middle, way to the sky at the right.
+- **8 The first gardener**: behind the tail or under 7, one picture wide, floor is her back. Decide when 4 to 7 can be walked.
+- Creatures: gardener on the chest (142..166) and the tail, seed spitter on the walls of 5 and on the galleries, glass moths over the fan and in 4.

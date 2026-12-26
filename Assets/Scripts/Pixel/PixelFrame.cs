@@ -79,6 +79,11 @@ public class PixelFrame : CinemachineExtension {
     // Straight rays through the tiles from where he is: down and up in the columns beside him, left and right in the rows over him.
     // Only those count that start in the air, so the next room behind the wall stays out of it.
     private void Measure() {
+        // A place that is drawn says itself what may be seen of it.
+        if (PixelRooms.At(map.GetCellCenterWorld(cell), out Rect v)) {
+            air = new Vector4(v.xMin + besideWall, v.yMin + underFloor, v.xMax - besideWall, v.yMax - overRoof);
+            return;
+        }
         int low = cell.y, high = cell.y, left = cell.x, right = cell.x;
         for (int side = -1; side <= 1; side += 2)
             for (int i = 0; i <= 13; i++) {
