@@ -88,18 +88,23 @@ public class BuildTour : MonoBehaviour {
         Debug.Log("[THROAT] done");
     }
 
+    // Every way from one place to the next that is walked: where he starts, which way he goes, and how far apart the two numbers of its middle are.
+    private static readonly (string from, string door, string to, float way, float apart)[] Sideways = {
+        ("Town", "Town_1", "Glass", 1f, 192f), ("Street", "Mire_1", "Glass", 1f, 198f), ("Engine", "Cinder_1", "Street", 1f, 261.75f) };
+
     private IEnumerator Walk() {
         QualitySettings.vSyncCount = 1;
         float way = 0f;
         int kind = 0;
         PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = way != 0f && kind == 1 && Time.time % 0.9f < 0.35f, dash = way != 0f && kind == 2 && Time.time % 0.8f < 0.1f };
-        GameManager.Instance.GoToScene("Town", "Town_1");
-        while (SceneManager.GetActiveScene().name != "Town") yield return null;
+        foreach (var p in Sideways) {
+        GameManager.Instance.GoToScene(p.from, p.door);
+        while (SceneManager.GetActiveScene().name != p.from) yield return null;
         yield return new WaitForSecondsRealtime(4f);
         for (int trip = 1; trip <= 6; trip++) {
             bool there = trip % 2 == 1;
-            string to = there ? "Glass" : "Town";
-            way = there ? 1f : -1f;
+            string to = there ? p.to : p.from;
+            way = there ? p.way : -p.way;
             var told = new System.Text.StringBuilder();
             kind = (trip - 1) / 2;
             var steps = new System.Collections.Generic.List<string>();
@@ -111,16 +116,16 @@ public class BuildTour : MonoBehaviour {
                 yield return null;
                 float took = Time.unscaledDeltaTime * 1000f, at = Time.realtimeSinceStartup - began;
                 if (crossed < 0f && SceneManager.GetActiveScene().name == to) crossed = Time.realtimeSinceStartup;
-                if (hero == null) { GameObject p = GameObject.FindGameObjectWithTag("Player"); if (p != null) hero = p.GetComponent<Rigidbody2D>(); }
+                if (hero == null) { GameObject h = GameObject.FindGameObjectWithTag("Player"); if (h != null) hero = h.GetComponent<Rigidbody2D>(); }
                 if (hero != null && at > 0.6f) slowest = Mathf.Min(slowest, Mathf.Abs(hero.linearVelocity.x));
                 if (took > 25f) { still += took; told.Append($" {(crossed > 0f ? "after" : "before")} {took:0} at {(hero != null ? hero.position.x : 0f):0}"); }
                 worst = Mathf.Max(worst, took);
-                // Every frame around the change: how far he came and how fast he was. The middle of the way is at 218 in the town and at 26 in the glass house.
+                // Every frame around the change: how far he came and how fast he was. The same middle has another number in each of the two places.
                 if (hero == null) continue;
                 float x = hero.transform.position.x, moved = x - last;
                 last = x;
                 if (crossed > 0f) after++;
-                steps.Add($"{(after == 0 ? "| " : "")}{(moved - 192f * Mathf.Round(moved / 192f)):0.00}/{hero.linearVelocity.x:0}");
+                steps.Add($"{(after == 0 ? "| " : "")}{(moved - p.apart * Mathf.Round(moved / p.apart)):0.00}/{hero.linearVelocity.x:0}");
                 if (after < 0 && steps.Count > 8) steps.RemoveAt(0);
                 if (after > 12) steps.RemoveAt(steps.Count - 1);
             }
@@ -128,6 +133,7 @@ public class BuildTour : MonoBehaviour {
             Debug.Log($"[WALK] {(kind == 0 ? "running" : kind == 1 ? "jumping" : "dashing")}, step/speed: {string.Join(" ", steps)}");
             Debug.Log($"[WALK] trip {trip} to {to}: arrived {crossed > 0f}, long frames{told} ms, together {still:0} ms, worst {worst:0}, slowest he ran {slowest:0.0}, errors {errors}");
             yield return new WaitForSecondsRealtime(1.5f);
+        }
         }
         PlayerInput.Autoplay = null;
         Debug.Log("[WALK] done");
