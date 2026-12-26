@@ -153,7 +153,7 @@ def ground(a):
             else: p.poly([(x, t0 - 9), (x + 12, t0 - 10), (x + 13, t0), (x + 1, t0)], '3b3128'); p.line([(x, t0 - 9), (x + 12, t0 - 10)], '7d6a52')
     return f
 for i in range(2): piece(f'ground_{i}', 2400, 152, ground(i * 150)); hang(f'ground_{i}', i * 150, FLOOR, -1, (0, 24))
-stand('street', [(-60, FLOOR), (302, FLOOR), (302, -1), (-60, -1)], False, True); stand('left end', [(4.3, 14), (4.3, 90), (-60, 90), (-60, 16.5), (-29.7, 16.5), (-17.7, 14)], False, True); stand('right end', [(299.6, 0), (299.6, 25)], False); stand('right end up', [(299.6, 35), (299.6, 90)], False)
+stand('street', [(-60, FLOOR), (384, FLOOR), (384, -1), (-60, -1)], False, True); stand('left end', [(4.3, 14), (4.3, 90), (-60, 90), (-60, 16.5), (-29.7, 16.5), (-17.7, 14)], False, True); stand('right end up', [(299.6, 35), (299.6, 90)], False)
 def stones(p, m, seed, wl=None):
     xx, yy = w.xx, w.yy; row = np.floor(yy / 14.); st = ((xx + 17 * (row % 2)) // 34).astype(int); t = np.random.default_rng(seed).random((120, 60))[np.clip(row, 0, 119).astype(int), np.clip(st, 0, 59)]; p.put(m, '2d3a42'); p.put(m & (t > .7), '3a4a52'); p.put(m & (t < .28), '222d34'); g = m & ((yy % 14 < 1) | ((xx + 17 * (row % 2)) % 34 < 1)); p.put(g, '141c22'); q = m & (yy > wl + 5 * (noise(23, 2, seed) - .5)); p.put(q, '223c36'); p.put(q & (t > .7), '2e5046'); p.put(q & (t < .28), '182c28'); p.put(q & g, '101c1a'); p.put(q & (yy < wl + 4), '6f9a72')
 def leftwall(p):                                          # the way through it is in the picture of the passage. Its face stands further out than the water begins (4.25)
@@ -161,11 +161,12 @@ def leftwall(p):                                          # the way through it i
 piece('wall_left', 90, 45 * D, leftwall); hang('wall_left', 0, FLOOR, -3, (0, 45 * D))
 def seawall(p):                                                                                              # two ways through it: one for boats, one that only the low water opens
     xx, yy = w.xx, w.yy; T = 46; Y = lambda y: (T - y) * D; m = (xx > 10 + 5 * np.sin(yy / 47.)) & (yy > 14); stones(p, m, 9, Y(HIGH)); p.put(edge(m, 0, 1) & m, 'a3c2bc'); [p.put((xx > 6 + i * 52) & (xx < 38 + i * 52) & (yy < 30), '2d3a42') or p.put((xx > 6 + i * 52) & (xx < 38 + i * 52) & (yy < 2), 'a3c2bc') for i in range(8)]
-    up = (yy < Y(25.5)) & (yy > Y(35) + 26 * (1 - np.sqrt(np.clip(1 - ((xx - 40) / 40.) ** 2, 0, 1))) * (xx < 40)); p.put(up, '101a20'); [p.put(up & (xx > a), c) for a, c in ((120, '162a26'), (210, '1f3d2c'), (290, '31572f'), (350, '5a8038'))]; p.put(up & (yy > Y(25.5) - 2), 'c3dcd4'); lo = (yy < Y(FLOOR)) & (yy > Y(14) + 26 * (1 - np.sqrt(np.clip(1 - ((xx - 40) / 40.) ** 2, 0, 1))) * (xx < 40)); p.put(lo, '0c1518'); [p.put(lo & (xx > a), c) for a, c in ((140, '13262e'), (230, '1d3b48'), (320, '37626e'), (370, '7fb4b8'))]
+    up = (yy < Y(25.5)) & (yy > Y(35) + 26 * (1 - np.sqrt(np.clip(1 - ((xx - 40) / 40.) ** 2, 0, 1))) * (xx < 40)); p.put(up, '101a20'); [p.put(up & (xx > a), c) for a, c in ((120, '162a26'), (210, '1f3d2c'), (290, '31572f'), (350, '5a8038'))]; p.put(up & (yy > Y(25.5) - 2), 'c3dcd4'); lo = (yy < Y(FLOOR)) & (yy > Y(14) + 26 * (1 - np.sqrt(np.clip(1 - ((xx - 40) / 40.) ** 2, 0, 1))) * (xx < 40)); stones(p, lo, 6, Y(FLOOR) - 30); p.shade(lo, (.56, .60, .58))
     for q in (up, lo): p.put(edge(~q & m, -1) & m, '7f9f9a'); p.put(q & edge(q, 1), '05090c'); p.put(np.roll(q, -3, 0) & ~q & m, '141c22')
     [p.line([(x, Y(35)), (x, Y(32.6))], '0c1216', 4) for x in range(46, 400, 26)]; p.line([(40, Y(32.6)), (412, Y(32.6))], '0c1216', 3)
-piece('wall_right', 27 * D, 39 * D, seawall); hang('wall_right', 273, FLOOR, -3, (0, 39 * D)); stand('sea wall', [(273.7, 25.5), (334, 25.5), (334, 14), (276.4, 14), (274, 15.6)], False, True); stand('sea wall top', [(276, 35), (288, 34.8), (300, 33.9), (334, 33.9), (334, 60), (273.8, 60), (273.8, 36.6)], False, True)
-book['throats'] = [dict(picture='Street_Glass', at=[300., 29.5], above=11.5, way=[1, 0], id='Mire_1', to='Glass', target='Right_3', enter=[270., 27.6], reach=0.), dict(picture='Street_Engine', at=[-21.75, 11.], above=11.5, way=[-1, 0], id='Mire_3', to='Engine', target='Cinder_1', enter=[9., 9.1], reach=0.)]
+piece('wall_right', 27 * D, 39 * D, seawall); hang('wall_right', 273, FLOOR, -3, (0, 39 * D)); stand('sea wall', [(273.7, 25.5), (334, 25.5), (334, 16.2), (299, 16.2), (299, 14), (276.4, 14), (274, 15.6)], False, True); stand('drain', [(334, 25.5), (384, 25.5), (384, 16.2), (334, 16.2)], False, True); stand('sea wall top', [(276, 35), (288, 34.8), (300, 33.9), (334, 33.9), (334, 60), (273.8, 60), (273.8, 36.6)], False, True)
+book['throats'] = [dict(picture='Street_Glass', at=[300., 29.5], above=11.5, way=[1, 0], id='Mire_1', to='Glass', target='Right_3', enter=[270., 27.6], reach=0.), dict(picture='Street_Engine', at=[-21.75, 11.], above=11.5, way=[-1, 0], id='Mire_3', to='Engine', target='Cinder_1', enter=[9., 9.1], reach=0.), dict(picture='Street_Lake', at=[346., 11.], above=11.5, way=[1, 0], id='Mire_4', to='MirrorLake', target='Lake_3', enter=[290., 8.1], reach=0.)]
+import lakeways as lw; keep('drain', lw.drain()); hang('drain', 298, 22.5, -2, (0, 0)); keep('bird_edge', lw.bird_edge()); hang('bird_edge', 321, 23.5 - 290 / D + 18 - .5, 1, (0, 0))     # the low way out on the right: a drain, and it does not end where one thinks
 def sill(p):                                             # the stone under the way through the wall. It lies before the water, or the wall would be full of it
     from PIL import Image; a = np.asarray(Image.open(f'{w.sm.ROOT}/Assets/Sprites/Pixel/Places/Throats/Street_Glass.png').convert('RGB')); cut = a[int(15.5 * D):]; p.m[:] = False; xx, yy = w.xx, w.yy
     low = (xx < 26 * D) & (yy >= len(cut)) & (yy < int(11.5 * D) - 26 * (1 - np.sqrt(np.clip(1 - ((xx - 24) / 40.) ** 2, 0, 1))) * (xx < 24) - 2); yy0 = w.yy.copy(); w.xx, w.yy = xx + 16, yy + int(20.5 * D); stones(p, low, 9, 1e9); w.xx, w.yy = xx, yy0; p.a[:len(cut)] = cut; p.m[:len(cut)] = True; p.put(low & (yy >= int(11.5 * D) - 5), '7f9f9a')
@@ -193,13 +194,12 @@ for i in range(46): y = int(6 + 260 * r.random() ** 1.6); x = int(r.integers(0, 
 a[0], a[1] = (178, 224, 196, 255), (96, 150, 136, 240); keep('water_body', a)
 for i, (dens, c) in enumerate((((.52, 9), (206, 240, 212, 255)), ((.60, 13), (120, 178, 160, 255)), ((.66, 17), (70, 128, 120, 235)))):
     w.size(128, 4); v = np.random.default_rng(30 + i).random(128 // 4).repeat(4); a = np.zeros((4, 128, 4), 'u1'); a[0, v > dens[0]] = c; a[1, np.roll(v, 5) > .8] = c; keep(f'water_line_{i}', a)
-book['tide'] = dict(left=4.25, high=HIGH, low=LOW, stays=15., body='water_body', lines=[dict(name=f'water_line_{i}', down=dn, speed=s) for i, (dn, s) in enumerate(((0., .5), (.42, -.7), (1.05, .35)))])
+book['tide'] = dict(left=4.25, right=277.4, high=HIGH, low=LOW, stays=15., body='water_body', lines=[dict(name=f'water_line_{i}', down=dn, speed=s) for i, (dn, s) in enumerate(((0., .5), (.42, -.7), (1.05, .35)))])
 
 # ==== WAYS ====
 def rope(p): r_ = [(8 + 1.2 * np.sin(y / 19.), y) for y in range(0, w.H, 2)]; p.line(r_, '0f1a1e', 4); p.line([(a_ - 1, b_) for a_, b_ in r_], 'c08748'); [p.put((np.abs(w.yy - y) < 2.5) & (np.abs(w.xx - 8) < 4.5), 'c08748') for y in range(26, w.H, 34)]
 piece('way_rope', 17, 46 * D, rope); hang('way_rope', 14.4, 32.6, -1, (8, 46 * D)); book['ins'] = [dict(name='The rope', id='Mire_2', to='Town', target='Town_2', verb='Climb up', at=[14.4, 31.6], remembers='', picture='')]
-book['doors'] = [dict(name='Way to the lake', id='Mire_4', to='MirrorLake', target='Lake_3', at=[294., 9.1], offset=[4.6, 0], size=[2., 6.])]
-book['rooms'] = [dict(name='The Drowned Street', at=[0, 0, 300, 78], view=[0, -.5, 300, 78]), dict(name='Into the wall', at=[300, 20, 334, 40], view=[0, -.5, 334, 78]), dict(name='To the pumps', at=[-55.75, -2, 0, 24], view=[-55.75, -.5, 300, 78])]; book['edge'] = [-55.75, -.5, 334, 78]
+book['rooms'] = [dict(name='The Drowned Street', at=[0, 0, 300, 78], view=[0, -.5, 300, 78]), dict(name='Into the wall', at=[300, 20, 334, 40], view=[0, -.5, 334, 78]), dict(name='Down the drain', at=[299, -2, 384, 19], view=[0, -.5, 380, 78]), dict(name='To the pumps', at=[-55.75, -2, 0, 24], view=[-55.75, -.5, 300, 78])]; book['edge'] = [-55.75, -.5, 380, 78]
 book['things'] = [dict(kind='rest', id='street_rest', what='The Drowned Street', x=57., y=35.), dict(kind='rest', id='street_pier', what='The Quay', x=268., y=25.5), dict(kind='prize', id='street_light_dive', what='coreAbility|Assets/Data/Abilities/Dive - Core.asset', x=119., y=FLOOR)] + [dict(kind='money', id=f'street_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((36., 7.), (67., 7.), (88., 7.), (146.4, 13.), (152.4, 19.), (166., 7.), (240., 7.), (258., 7.), (282., 7.), (112., 57.), (122.4, 57.)))]
 import props; props.add(piece)
 book['things'].append(dict(kind='prize', id='street_katana', what='good|Assets/Data/Weapons/Moonless Katana.asset', x=149.4, y=19.))   # upstairs in the open house, under water until a bell is struck
@@ -210,10 +210,12 @@ book['eater'] = dict(left=180.6, right=217.4, street=FLOOR, at=199., y=27.6, low
 # The low way out on the left stays dry: an iron gate runs down in its grooves before the water is back. A bell hangs inside for whoever stands behind it.
 def lowgate(p):
     xx, yy = w.xx, w.yy; p.put(np.ones((w.H, w.W), bool), '1b2624'); [p.put((xx >= u) & (xx < u + 3), '2f443f') for u in (1, 7, 13)]; [p.put((xx == u), '5f7d63') for u in (1, 7, 13)]; [p.put((yy >= v) & (yy < v + 4), '26352f') or p.put(yy == v, '5f7d63') for v in range(6, w.H, 26)]; p.put(yy > w.H - 5, '101a18'); p.put(yy == w.H - 5, '5f7d63')
-piece('gate_low', 17, 116, lowgate); book['sluices'] = [dict(x=5.05, y=FLOOR, high=7.2, lift=7.4)]
+piece('gate_low', 17, 116, lowgate); book['sluices'] = [dict(x=x, y=FLOOR, high=7.2, lift=7.4) for x in (5.05, 278.1)]
 def groove(p): xx, yy = w.xx, w.yy; m = (xx < 3) | (xx >= w.W - 3); p.put(m, '1b2624'); p.put((xx == 0) | (xx == w.W - 3), '455b4e'); [p.put(m & (yy % 40 < 2), '5f7d63')]
-piece('gate_groove', 24, 15 * D, groove); hang('gate_groove', 5.05 - .75, 22., -2, (0, 0))
-book['bells'].append(dict(x=.6, y=13.4, great=False, over=2))
+def foot(p): m = (w.xx > 4 + 6 * (np.floor(w.yy / 14.) % 2)) & (w.xx < w.W - 2 - 7 * (np.floor(w.yy / 14.) % 2)); stones(p, m, 6, 0); p.shade(m, (.62, .66, .64)); p.put(edge(m, 0, 1) & m, '455b4e')
+piece('wall_foot', 76, 118, foot); hang('wall_foot', 275., FLOOR - .2, 43, (0, 0))       # the water ends in here
+piece('gate_groove', 24, 15 * D, groove); [hang('gate_groove', x - .75, 22., -2, (0, 0)) for x in (5.05, 278.1)]
+[book['bells'].append(dict(x=x, y=13.4, great=False, over=2)) for x in (.6, 283.)]
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Street.json'), 'w'), indent=0)
     for tag, lv in (('', HIGH), ('_low', LOW)):

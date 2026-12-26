@@ -29,7 +29,7 @@ public static partial class PlaceBuilder {
     [Serializable] private class Seed { public float x, y, height; public bool still; }
     [Serializable] private class Spot { public float x, y, wide; }
     [Serializable] private class Line { public string name; public float down, speed; }
-    [Serializable] private class Water { public float left, high, low, stays; public string body; public Line[] lines; }
+    [Serializable] private class Water { public float left, right, high, low, stays; public string body; public Line[] lines; }
     [Serializable] private class Bell { public float x, y; public bool great; public int over; }
     [Serializable] private class Shutter { public float x, y, high, lift; }
     [Serializable] private class Float { public float x, half, lies; public bool mast; }
@@ -315,7 +315,7 @@ public static partial class PlaceBuilder {
 
     private static void Flood(Water w, float[] box) {
         // Left of its left edge there is a wall, and behind that he walks in the dry.
-        float a = w.left > 0f ? w.left : box[0] - 16f, b = box[2] + 16f, wide = b - a, middle = (a + b) / 2f;
+        float a = w.left > 0f ? w.left : box[0] - 16f, b = w.right > 0f ? w.right : box[2] + 16f, wide = b - a, middle = (a + b) / 2f;
         var t = new GameObject("Tide") { layer = LayerMask.NameToLayer("Ground") };
         t.transform.SetParent(RegionKit.Root, false);
         var skin = t.AddComponent<EdgeCollider2D>();

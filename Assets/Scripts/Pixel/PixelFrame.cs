@@ -21,6 +21,10 @@ public class PixelFrame : CinemachineExtension {
     private float stillness, stillSpeed;
     private const float StillIn = 0.35f, StillOut = 0.6f;
 
+    // He was put somewhere else in the same scene, as far up or down as this. What the camera believes goes with him.
+    public static void Warp(float up) => warped += up;
+    private static float warped;
+
     private const float HalfWide = 20f, HalfHigh = 11.25f;
     private const int Far = 44;
 
@@ -40,6 +44,7 @@ public class PixelFrame : CinemachineExtension {
             manager = FindFirstObjectByType<CameraManager>();
             if (map == null) return;
         }
+        if (warped != 0f) { held.y += warped; held.w += warped; warped = 0f; }
         Vector3Int now = map.WorldToCell(eye.Follow.position);
         if (now != cell) { cell = now; Measure(); }
         // The first picture of a room is already right; after that the limits glide.

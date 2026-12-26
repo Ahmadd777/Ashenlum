@@ -210,6 +210,7 @@ def sky_book(half=26, high=11.5):                        # from the tied-down sk
     m = m0 & (np.hypot(x - 1.5, y + 2.1) < .72); p.put(m, 'f0dcc0'); p.put(m & (y < -2.4), 'd0ac94'); [p.put(m0 & (np.hypot(x - e, y + 1.95) < .2), '1c1420') for e in (1.35, 1.8)]; [p.put(m0 & (np.hypot(x - e + .05, y + 1.88) < .07), 'fff6dc') for e in (1.35, 1.8)]
     e = -20.2 + .22 * noise(17, 2, 8)[:, :1] + .1 * noise(4, 1, 9)[:, :1]; m = p.m & (x > e) & (x < e + .85) & ~(hole & (d > 9)); p.put(m, 'f2e6c8'); p.put(m & (x < e + .14), 'fffaf0'); p.put(m & (x > e + .7), 'a5834e'); p.put(p.m & (x >= e + .85) & (x < e + 1.15) & ~hole, '6a4e3c')
     p.m &= (x > e); return np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')])
-for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky), ('Sky_Glass', sky_glass), ('Sky_Book', sky_book)):
+from lakeways import glass_lake, street_lake, book_lake
+for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky), ('Sky_Glass', sky_glass), ('Sky_Book', sky_book), ('Glass_Lake', glass_lake), ('Street_Lake', street_lake), ('Book_Lake', book_lake)):
     if ONLY and name not in ONLY: continue
     a = fn(); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); o = Image.new('RGB', im.size, (120, 60, 120)); o.paste(im, (0, 0), im); o.save(f'{ROOT}/Temp/places/throat_{name}.png'); print(name, im.size)

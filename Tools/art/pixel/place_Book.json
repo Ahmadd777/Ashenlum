@@ -1359,9 +1359,9 @@
 -1.0,
 104.0,
 -1.0,
-22.0,
+29.6,
 -3.0,
-22.0
+29.6
 ],
 "through": false,
 "closed": true
@@ -1380,6 +1380,32 @@
 ],
 "through": false,
 "closed": true
+},
+{
+"name": "the frozen leaf",
+"line": [
+-56.0,
+14.0,
+0.2,
+14.0,
+0.2,
+13.4,
+-56.0,
+13.4
+],
+"through": false,
+"closed": true
+},
+{
+"name": "over the frozen leaf",
+"line": [
+-56.0,
+29.6,
+-1.0,
+29.6
+],
+"through": false,
+"closed": false
 }
 ],
 "bridges": [],
@@ -1399,28 +1425,24 @@
 300,
 100
 ]
-}
-],
-"doors": [
+},
 {
-"name": "DoorToLake",
-"id": "Archive_2",
-"to": "MirrorLake",
-"target": "Lake_1",
+"name": "The frozen leaf",
 "at": [
-7.4,
-14.0
+-56,
+0,
+12,
+29
 ],
-"offset": [
--6.2,
-1.5
-],
-"size": [
-2.0,
-7.0
+"view": [
+-54,
+0,
+300,
+100
 ]
 }
 ],
+"doors": [],
 "things": [
 {
 "kind": "rest",
@@ -1556,6 +1578,26 @@
 60.1
 ],
 "reach": 0.0
+},
+{
+"picture": "Book_Lake",
+"at": [
+-20.0,
+18.0
+],
+"above": 11.5,
+"way": [
+-1,
+0
+],
+"id": "Archive_2",
+"to": "MirrorLake",
+"target": "Lake_1",
+"enter": [
+8.0,
+14.6
+],
+"reach": 0.0
 }
 ],
 "ins": [],
@@ -1640,7 +1682,7 @@
 2.6
 ],
 "edge": [
-0,
+-54,
 0,
 300,
 100

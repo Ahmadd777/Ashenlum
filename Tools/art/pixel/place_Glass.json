@@ -716,9 +716,35 @@
 "name": "right end",
 "line": [
 312.4,
-0.0,
+57.5,
 312.4,
 116.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "end of the house",
+"line": [
+310.0,
+42.0,
+368.0,
+42.0,
+368.0,
+38.0,
+310.0,
+38.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "end of the house up",
+"line": [
+312.4,
+57.5,
+368.0,
+57.5
 ],
 "through": false,
 "closed": false
@@ -1229,13 +1255,13 @@
 "at": [
 200,
 28,
-312,
+368,
 86
 ],
 "view": [
 0,
 5,
-312,
+366,
 88
 ]
 },
@@ -1256,24 +1282,6 @@
 }
 ],
 "doors": [
-{
-"name": "Way to the lake",
-"id": "Right_5",
-"to": "MirrorLake",
-"target": "Lake_2",
-"at": [
-309.0,
-44.1
-],
-"offset": [
--4.0,
-0
-],
-"size": [
-2.0,
-6.0
-]
-},
 {
 "name": "The last stair",
 "id": "Right_2",
@@ -1532,6 +1540,26 @@
 "enter": [
 139.0,
 16.1
+],
+"reach": 0.0
+},
+{
+"picture": "Glass_Lake",
+"at": [
+332.0,
+46.0
+],
+"above": 11.5,
+"way": [
+1,
+0
+],
+"id": "Right_5",
+"to": "MirrorLake",
+"target": "Lake_2",
+"enter": [
+300.0,
+43.1
 ],
 "reach": 0.0
 },
@@ -1901,7 +1929,7 @@
 "edge": [
 0,
 5,
-312,
+366,
 116
 ],
 "deep": [

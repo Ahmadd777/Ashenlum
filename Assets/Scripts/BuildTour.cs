@@ -95,7 +95,8 @@ public class BuildTour : MonoBehaviour {
 
     // Every way from one place to the next that is walked: where he starts, which way he goes, and how far apart the two numbers of its middle are.
     private static readonly (string from, string door, string to, float way, float apart, Vector2 at)[] Sideways = {
-        ("Town", "Town_1", "Glass", 1f, 192f, default), ("Street", "Mire_1", "Glass", 1f, 198f, default), ("Engine", "Cinder_1", "Street", 1f, 261.75f, default), ("Sky", "Spires_1", "Engine", -1f, -232f, default), ("Sky", "Spires_2", "Book", -1f, 250f, new Vector2(37f, 77f)) };
+        ("Town", "Town_1", "Glass", 1f, 192f, default), ("Street", "Mire_1", "Glass", 1f, 198f, default), ("Engine", "Cinder_1", "Street", 1f, 261.75f, default), ("Sky", "Spires_1", "Engine", -1f, -232f, default), ("Sky", "Spires_2", "Book", -1f, 250f, new Vector2(37f, 77f)),
+        ("Glass", "Right_5", "MirrorLake", 1f, 316f, default), ("Street", "Mire_4", "MirrorLake", 1f, 330f, default), ("Book", "Archive_2", "MirrorLake", -1f, 260f, default) };
 
     private IEnumerator Walk() {
         QualitySettings.vSyncCount = 1;

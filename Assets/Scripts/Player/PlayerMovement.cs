@@ -612,6 +612,16 @@ public class PlayerMovement : MonoBehaviour {
     private float looseUntil, helplessUntil;
     public void Carry(float seconds) => looseUntil = Mathf.Max(looseUntil, Time.time + seconds);
 
+    // Thrown up by the place itself (a hole in the lake). He has a dash and his jump in the air again.
+    private bool launched;
+    public void Launch() {
+        launched = true;
+        jumpCutQueued = false;
+        jumpNumber = 1;
+        LastOnGroundTime = 0f;
+        dashesLeft = MaxDashes;
+    }
+
     // Struck: for this long the keys do nothing.
     public void Stagger(float seconds) { helplessUntil = Time.time + seconds; Carry(seconds); }
 
@@ -678,6 +688,11 @@ public class PlayerMovement : MonoBehaviour {
 
     // Every frame, not on the release event - the release can arrive before the jump.
     private void TryCutJump() {
+        // Something else threw him up: that is not for his finger to stop.
+        if (launched) {
+            if (rb.linearVelocity.y > 0f) { jumpCutQueued = false; return; }
+            launched = false;
+        }
         if (!jumpCutQueued) return;
 
         if (rb.linearVelocity.y <= 0f) {

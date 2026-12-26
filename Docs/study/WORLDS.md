@@ -207,3 +207,20 @@ One sentence: **he walks through a painted book, and the words are the ground.**
 - **Ink:** the bottom margin (`deep`).
 - **Creatures:** **blot** (a puddle that runs to him, stands up as his own shape and strikes the way he struck, 0.6 s later); **ink heron** (crosses the line he stands on out in red, 0.8 s later it falls); **letters** (five small ones with bird legs, they line up and spell what they do next: JUMP, BITE, RUN).
 - **Boss, the Librarian** (id stays `HollowLibrarian`): a secretary bird, quills behind the ear, a page knife. *He writes the fight down before it happens.* Over the empty page he writes FROM THE LEFT, FROM ABOVE, THE LINE BREAKS, and then it does. Second part: he crosses words out and writes others. Last part: he writes HE IS DEAD slowly over the whole page. The player strikes the word DEAD out of it, HE IS stays, and the Librarian falls.
+
+## 13. The lake with two sides (`MirrorLake`) - brief and what is built (2026-12-26)
+
+One sentence: **under the ice hangs a second world, and a hole in the ice turns the whole picture over.**
+
+- **Above** it is day: ice, two waves that froze as they broke, a ship stuck between them, kneeling birds that stared into the ice until they froze. **Below**, under the same ice, a city at night.
+  It is the rest of the drowned street: it went on living down there. 117 lit windows; the ones he comes close to go dark, and somebody turns to look at him.
+- **The toy: fall from high, come out high.** Whoever falls through a hole rises on the other side as far as he fell from (least 4, most 34 units). Nobody can fall to death here. Everything that is
+  too high on one side is reached by falling on the other. The turn takes .55 s, in perspective, in dots (`Lake.cs` gives the camera a turning matrix; the hero is drawn past it by his own shader).
+- **His other self** walks under his feet, with a blue flame. It is the boss. It is there from the first step.
+- **Way through:** hearth (day, x 53), over wave A or through hole 1 (67-72) past it, hole 2 (104-109) past the tower that shuts the street of the night, up the decks of the ship, leap from its bow
+  into hole 3 (134-139): out onto the roof of the long house. The lantern there (25 light) melts the foot of wave C above: a tunnel. The bell tower over it is the highest place of the night;
+  whoever leaps from its top balcony into hole 3 lands on the crest of wave C, with the talisman hold. Hole 4 (162-167), hearth of the night (x 170), the plain (174-210) for the fight.
+- **Ways out, all without a cut:** glass house (day, left: pane after pane freezes, the same flower six times until it is white), drowned street (night, left: a drain in which the water climbs the wall
+  and goes on along the ceiling, and the second lamp hangs upwards), book (day, right: a leaf frozen into the ice; a painted wave leaves its frame and becomes ice).
+- **Who lives there:** the ice crane (day), the slider (night), the knight frozen into a wave (both). Boss: his reflection.
+- Walked by the test player from door to door and back, no `put`.

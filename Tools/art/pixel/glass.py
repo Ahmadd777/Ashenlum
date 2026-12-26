@@ -119,7 +119,7 @@ piece('hedge', 44, 384, bramble(True)); piece('hedge_top', 640, 40, bramble(Fals
 book['keeper'] = dict(at=151.5, spear=145.8, left=129.6, right=164.4, gates=[128.2, 165.8], top=65.4, middle=[147., 54.6])
 
 # ==== WAYS ====
-stand('floor in', [(0, 36), (52.5, 36), (52.5, 32), (0, 32)], False, True); stand('roof in', [(0, 44.4), (28, 44.4), (52, 46.3), (52, 116), (0, 116)], False, True); stand('right end', [(312.4, 0), (312.4, 116)], False)
+stand('floor in', [(0, 36), (52.5, 36), (52.5, 32), (0, 32)], False, True); stand('roof in', [(0, 44.4), (28, 44.4), (52, 46.3), (52, 116), (0, 116)], False, True); stand('right end', [(312.4, 57.5), (312.4, 116)], False); stand('end of the house', [(310, 42), (368, 42), (368, 38), (310, 38)], False, True); stand('end of the house up', [(312.4, 57.5), (368, 57.5)], False)
 def pillar(p): xx, yy = w.xx, w.yy; m = (xx > 6) & (xx < 26); p.put(m, gh.IRON); p.put(m & (xx < 11), gh.IRONLIT); p.put(m & (xx > 21), '0e1a14'); [p.put(np.hypot(xx - 16, yy - y) < 2.4, '0e1a14') for y in range(12, w.H, 26)]; [(p.put((yy >= y) & (yy < y + 9) & (xx > 1) & (xx < 31), gh.IRON), p.put((yy >= y) & (yy < y + 2) & (xx > 1) & (xx < 31), gh.IRONLIT)) for y in (0, w.H - 9)]
 piece('pillar', 32, 190, pillar); hang('pillar', 52., 36., 1, (16, 166))
 def front(p): xx, yy = w.xx, w.yy - w.H + 480; p.put(xx < 1e9, gh.IRON); c = (xx * .9 + yy * .35) % 58; p.put(c < 3, gh.IRONLIT); p.put((c >= 3) & (c < 5), '0e1a14'); p.put(np.hypot(c - 14, (yy % 26) - 13) < 2.2, gh.BAR); p.put(xx > w.W - 4, '0e1a14')
@@ -227,7 +227,8 @@ def ridge(p):                                            # iron with panes in it
 piece('ridge', 1504, 64, ridge); hang('ridge', 96, 90, -2, (0, 6)); stand('ridge left', [(96, 90), (149, 90), (149, 88.6), (96, 88.6)], False, True); stand('ridge right', [(155, 90), (190, 90), (190, 88.6), (155, 88.6)], False, True); [stand(f'outside {x}', [(x, 88), (x, 116)], False) for x in (96.4, 189.6)]
 
 for x, y in ((138.5, 14.), (227., 31.), (268., 31.)): book['seeds'].append(dict(x=x, y=y, height=4.6, still=True))
-book['doors'] = [dict(name='Way to the lake', id='Right_5', to='MirrorLake', target='Lake_2', at=[309., 44.1], offset=[-4., 0], size=[2., 6.]),
+book['throats'].append(dict(picture='Glass_Lake', at=[332., 46.], above=11.5, way=[1, 0], id='Right_5', to='MirrorLake', target='Lake_2', enter=[300., 43.1], reach=0.))
+book['doors'] = [
     dict(name='The last stair', id='Right_2', to='Ascent', target='Ascent_1', at=[99., 92.1], offset=[4., 0], size=[2., 6.])]
 # The merchant hangs his lantern where only those come by who can climb: at the end of the galleries, in the iron of the porch.
 gallery(56.4, 74., 7)
@@ -254,7 +255,7 @@ piece('stair', 152, 168, stair); hang('stair', 96.6, 90., -4, (0, 158))
 book['ins'] = [dict(name='The lantern', id='shop0', to='Shop', target='shop1', verb='Enter', at=[55.5, 74.], remembers='', picture='')]; book['seal'] = dict(x=108.5, y=90., high=10.5, eyes=6.625, ring=1.625)
 IN, OVER = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
 book['rooms'] = [dict(name='The Glass House', at=[0, 28, 124, 86], view=IN), dict(name='The chest', at=[124, 38, 200, 66], view=IN), dict(name='The galleries', at=[124, 66, 143, 86], view=IN), dict(name='The shaft', at=[143, 66, 161, 86], view=[96, 28, 190, 108]), dict(name='Under the ribs', at=[161, 66, 200, 86], view=IN),
-    dict(name='Out of the wall', at=[70, .5, 124, 20], view=[70, .5, 200, 41]), dict(name='Under the wing', at=[124, 4, 200, 38], view=[116, .5, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OVER)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
+    dict(name='Out of the wall', at=[70, .5, 124, 20], view=[70, .5, 200, 41]), dict(name='Under the wing', at=[124, 4, 200, 38], view=[116, .5, 200, 41]), dict(name='The tail', at=[200, 28, 368, 86], view=[0, 5, 366, 88]), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OVER)]; book['edge'] = [0, 5, 366, 116]; book['deep'] = [-20, -9, 330, 2.]
 book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=115., y=46.9), dict(kind='prize', id='glass_wall', what='coreAbility|Assets/Data/Abilities/WallJump - Core.asset', x=62.5, y=74.), dict(kind='prize', id='glass_double', what='coreAbility|Assets/Data/Abilities/DoubleJump - Core.asset', x=131., y=24.)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (131.5, 57.4), (118.6, 62.), (79., 72.), (184.5, 29.), (171., 14.), (297., 42.), (251., 31.), (114., 90.)))]
 # First one alone with room to run, then two that need each other. Nobody at the fan, nobody by her heart.
 for i, (what, x, y) in enumerate((('Gardener', 178., 43.6), ('Glass Moth', 101., 73.), ('Glass Moth', 83., 77.), ('Glass Moth', 71., 80.), ('Spitter', 246., 31.), ('Glass Moth', 233., 47.), ('Gardener', 266., 31.), ('Gardener', 205., 40.), ('Spitter', 138., 90.), ('Gardener', 122., 90.), ('Spitter', 122., 62.), ('Spitter', 288., 42.))):

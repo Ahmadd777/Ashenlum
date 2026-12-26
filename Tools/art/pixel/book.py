@@ -240,7 +240,7 @@ line('l8', 'BUT ONE', 176, 190, 86, BLUE, RED)
 def thick(p): xx, yy = w.xx, w.yy; k = np.random.default_rng(6).random(w.W); v = 3 * np.sin(yy / 70.) + 2 * np.sin(yy / 23. + 1); q = k[np.clip((xx + v).astype(int), 0, w.W - 1)]; p.put(xx >= 0, 'b89a62'); p.put(q > .55, 'cdb27c'); p.put(q > .82, 'e0ca98'); p.put(q < .22, '8c6c44'); p.put(q < .08, '4c3a3c'); p.put(xx < 14, 'f2e6c8'); p.put(xx < 3, 'fffaf0'); p.put((xx > 13) & (xx < 20), '6a4e3c')
 piece('thick', 56 * D, 100 * D, thick); hang('thick', 246, 100, -14)
 import tomes; piece('tome_tops', 52 * D, 6 * D, tomes.tops); hang('tome_tops', 240, 81.5, 0)
-stand('page edge above', [(246, 104), (300, 104), (300, 68), (246, 68)], False, True); stand('page edge below', [(245.8, 60), (300, 60), (300, -10), (245.8, -10)], False, True); stand('left edge', [(-3, 104), (-1, 104), (-1, 22), (-3, 22)], False, True); stand('sky of the page', [(-3, 104), (300, 104), (300, 101), (-3, 101)], False, True)
+stand('page edge above', [(246, 104), (300, 104), (300, 68), (246, 68)], False, True); stand('page edge below', [(245.8, 60), (300, 60), (300, -10), (245.8, -10)], False, True); stand('left edge', [(-3, 104), (-1, 104), (-1, 29.6), (-3, 29.6)], False, True); stand('sky of the page', [(-3, 104), (300, 104), (300, 101), (-3, 101)], False, True)
 # ==== WHAT THE HERON DOES TO A LINE ====   a red stroke, and the thorns that come out of it
 def stroke(p):                                           # along the ground he stands on, and once more through the words below it
     xx, yy = w.xx, w.yy; f = lambda y, a, k: np.abs(yy - y - a * np.sin(xx / 128. * 2 * np.pi * k))
@@ -254,11 +254,11 @@ def thorn(p, k):
         for o in (-128, 0, 128): q = p.poly([(x + o - 4, H_), (x + o + a, H_ - L), (x + o + 4, H_)], INKD if i % 2 else INK); p.line([(x + o - 3, H_), (x + o + a, H_ - L)], INKL); k > 0 and p.put(np.hypot(xx - x - o - a, yy - H_ + L) < 1.4, 'ff6a4a')
 [piece(f'strip_thorns_{k}', 128, 30, lambda p: thorn(p, k)) for k in range(3)]
 # ==== WHO AND WHAT IS IN HERE ====
-book['rooms'] = [dict(name='The Painted Book', at=[0, 0, 300, 100], view=[0, 0, 300, 100])]; book['edge'] = [0, 0, 300, 100]
+book['rooms'] = [dict(name='The Painted Book', at=[0, 0, 300, 100], view=[0, 0, 300, 100]), dict(name='The frozen leaf', at=[-56, 0, 12, 29], view=[-54, 0, 300, 100])]; book['edge'] = [-54, 0, 300, 100]
 book['told'] = [dict(deed=0, x=165, y=53.6), dict(deed=1, x=217, y=29), dict(deed=2, x=30, y=49), dict(deed=3, x=33.2, y=19)]
 book['desk'] = dict(left=12., right=54.5, floor=14., at=19., x=33.2, y=20.5)
-book['doors'] = [dict(name='DoorToLake', id='Archive_2', to='MirrorLake', target='Lake_1', at=[7.4, 14.], offset=[-6.2, 1.5], size=[2., 7.])]
-book['throats'] = [dict(picture='Sky_Book', at=[266., 64.], above=11.5, way=[1, 0], id='Archive_1', to='Sky', target='Spires_2', enter=[231., 60.1], reach=0.)]
+stand('the frozen leaf', [(-56, 14), (.2, 14), (.2, 13.4), (-56, 13.4)], False, True); stand('over the frozen leaf', [(-56, 29.6), (-1, 29.6)], False)
+book['throats'] = [dict(picture='Sky_Book', at=[266., 64.], above=11.5, way=[1, 0], id='Archive_1', to='Sky', target='Spires_2', enter=[231., 60.1], reach=0.), dict(picture='Book_Lake', at=[-20., 18.], above=11.5, way=[-1, 0], id='Archive_2', to='MirrorLake', target='Lake_1', enter=[8., 14.6], reach=0.)]
 book['things'] = [dict(kind='rest', id='archive_checkpoint', what='The Painted Book', x=199., y=60.), dict(kind='rest', id='archive_desk_checkpoint', what='Before the Last Page', x=70., y=20.), dict(kind='prize', id='archive_shelf_strength', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=203., y=92.)]
 for i, (what, x, y) in enumerate((('Blot', 165., 47.), ('Ink Heron', 192., 35.), ('Blot', 216., 23.), ('Letters', 155., 12.), ('Ink Heron', 100., 30.), ('Letters', 34., 38.), ('Blot', 36., 60.))): book['things'].append(dict(kind='foe', id=f'book_foe_{i}', what='Enemies/Book/' + what, x=x, y=y))
 for i, (x, y) in enumerate(((226., 23.), (140., 12.), (183., 86.), (28., 60.), (16., 38.), (89., 30.))): book['things'].append(dict(kind='money', id=f'book_money_{i}', what='', x=x, y=y))

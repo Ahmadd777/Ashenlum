@@ -50,7 +50,7 @@ MonoBehaviour:
     displayName: Mirror Lake
     scene: MirrorLake
   - id: lake_mirror_checkpoint
-    displayName: Before the Mirror
+    displayName: The Other Side
     scene: MirrorLake
   - id: ascent_checkpoint
     displayName: The Last Stair
