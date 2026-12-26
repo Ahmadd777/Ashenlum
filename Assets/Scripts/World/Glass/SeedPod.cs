@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 // A seed on the sleeper's back. Struck, it shoots up into a step, carries him for a while and withers. It stands on her, so it goes up with her
@@ -20,6 +21,8 @@ public class SeedPod : MonoBehaviour, IDamageable {
     [SerializeField] private Sprite fresh;
     [SerializeField] private Sprite tired;
 
+    private static readonly List<SeedPod> all = new();
+
     private float ground, grown;
     private bool busy;
     private Vector3 podAt;
@@ -27,6 +30,43 @@ public class SeedPod : MonoBehaviour, IDamageable {
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (!busy) StartCoroutine(Life());
         return false;
+    }
+
+    private void OnEnable() => all.Add(this);
+    private void OnDisable() => all.Remove(this);
+
+    // For whoever cannot leave a step alone: the nearest one that stands.
+    public static SeedPod Nearest(Vector2 to, float within) {
+        SeedPod best = null;
+        foreach (SeedPod p in all) {
+            float d = Mathf.Abs(p.transform.position.x - to.x);
+            if (d > within || !p.step.enabled || Mathf.Abs(p.transform.position.y - to.y) > 5f) continue;
+            within = d;
+            best = p;
+        }
+        return best;
+    }
+
+    public void Cut() {
+        if (!step.enabled) return;
+        StopAllCoroutines();
+        StartCoroutine(Fall());
+    }
+
+    private IEnumerator Fall() {
+        busy = true;
+        step.enabled = false;
+        capPicture.sprite = tired;
+        capPicture.transform.localPosition = Vector3.zero;
+        SoundManager.PlayFrom(SoundId.HitDealt, transform.position);
+        float high = grown;
+        for (float t = 0f; t < 0.3f; t += Time.fixedDeltaTime) {
+            grown = high * (1f - t * t / 0.09f);
+            yield return new WaitForFixedUpdate();
+        }
+        Show(false);
+        yield return new WaitForSeconds(0.6f);
+        busy = false;
     }
 
     public bool TakeBurn(int damage, Vector2 attackerPos) => TakeDamage(damage, attackerPos);

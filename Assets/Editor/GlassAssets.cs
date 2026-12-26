@@ -1,0 +1,126 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using M = MireAssets;
+
+// Who lives in the glass house (Tools/art/pixel/glass_foes.py draws them).
+public static class GlassAssets {
+    private const string Prefabs = "Assets/prefabs/Enemies/Glass/", Art = "Assets/Sprites/Pixel/Foes/", Notes = "Tools/art/pixel/sheets/foes/", Place = "Assets/Sprites/Pixel/Places/Glass/";
+    private const int Player = 1 << 7;
+    private static int Ground => LayerMask.GetMask("Ground");
+    private static int Enemies => LayerMask.GetMask("Enemy");
+    private static Material skin;
+
+    [MenuItem("Ashenlum/Places/Who lives in the glass house")]
+    public static void Build() {
+        Directory.CreateDirectory(Prefabs);
+        skin = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/PixelFoe.mat");
+        Gardener();
+        Spitter();
+        Moth();
+        Debug.Log("[GLASS] gardener, spitter and moth are ready");
+    }
+
+    private static Dictionary<string, Sprite> Sheet(string name) {
+        ArtSheetImporter.Import(Art + name + ".png", Notes + name + ".json", PixelWorld.DotsPerUnit);
+        PixelThings.Sharp((TextureImporter)AssetImporter.GetAtPath(Art + name + ".png"));
+        return ArtSheetImporter.Load(Art + name + ".png");
+    }
+
+    private static Sprite One(string file, Vector2 hold) {
+        string path = Place + file + ".png";
+        AssetDatabase.ImportAsset(path);
+        PixelWorldBuilder.Sharp((TextureImporter)AssetImporter.GetAtPath(path), hold.y == 0f ? SpriteAlignment.BottomCenter : SpriteAlignment.Center);
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    }
+
+    private static GameObject Creature(string name, Sprite first, int hp, bool knocks, float gravity, Vector2 at, Vector2 size, bool trigger, int min, int max,
+        out SpriteRenderer sr, out Rigidbody2D rb, out EnemyState state, out Transform sided) {
+        var go = new GameObject(name) { layer = LayerMask.NameToLayer("Enemy") };
+        sr = M.Renderer(go, first, 2, skin);
+        rb = M.Body(go, gravity);
+        // Nobody pushes it about.
+        if (!knocks) rb.mass = 60f;
+        M.Box(go, at, size, trigger);
+        state = go.AddComponent<EnemyState>();
+        M.Health(go, hp, knocks, 5f);
+        go.AddComponent<PersistentObject>();
+        M.Dropper(go.transform, min, max);
+        sided = new GameObject("Sided").transform;
+        sided.SetParent(go.transform, false);
+        return go;
+    }
+
+    private static void Senses(Foe ai, SpriteClips clips, SpriteRenderer sr, EnemyState state, Rigidbody2D rb, Transform sided, float sight, float leash) =>
+        M.Set(ai, "clips", clips, "sprite", sr, "state", state, "body", rb, "sided", sided, "groundLayers", Ground, "sight", sight, "leash", leash);
+
+    private static T Save<T>(GameObject go) where T : Component {
+        GameObject made = PrefabUtility.SaveAsPrefabAsset(go, Prefabs + go.name + ".prefab");
+        Object.DestroyImmediate(go);
+        return made.GetComponent<T>();
+    }
+
+    private static void List(Object target, string field, params Sprite[] sprites) => M.Set(target, field, (object)sprites.Cast<Object>().ToArray());
+
+    private static void Gardener() {
+        Dictionary<string, Sprite> art = Sheet("Gardener");
+        GameObject go = Creature("Gardener", art["idle_0"], 15, false, 6f, new Vector2(-0.1f, 1.25f), new Vector2(1.3f, 2.4f), false, 5, 8, out var sr, out var rb, out var state, out var sided);
+        SpriteClips clips = M.Clips(go, sr, art, "idle", new Dictionary<string, (float, bool)> {
+            ["idle"] = (0.28f, true), ["walk"] = (0.13f, true), ["tell"] = (0.27f, false), ["snip"] = (0.06f, false), ["stuck"] = (0.16f, true) });
+        // From his knees to his chest, and as long as the picture of the shears.
+        EnemyHitbox shears = M.Hitbox(sided, "Shears", LayerMask.NameToLayer("Enemy"), new Vector2(2.35f, 1.1f), new Vector2(3f, 0.9f), 14);
+        var ai = go.AddComponent<GardenerAI>();
+        Senses(ai, clips, sr, state, rb, sided, 13f, 20f);
+        M.Set(ai, "shears", shears);
+        Save<GardenerAI>(go);
+    }
+
+    private static void Spitter() {
+        var seed = new GameObject("Spat Seed") { layer = LayerMask.NameToLayer("Enemy") };
+        SpriteRenderer look = M.Renderer(seed, One("spat", new Vector2(0.5f, 0.5f)), 4, skin);
+        var ring = seed.AddComponent<CircleCollider2D>();
+        ring.isTrigger = true;
+        ring.radius = 0.5f;
+        EnemyHitbox thorns = M.Hitbox(seed.transform, "Thorns", LayerMask.NameToLayer("Enemy"), new Vector2(0f, 0.5f), new Vector2(1.7f, 0.9f), 8);
+        var spat = seed.AddComponent<SpatSeed>();
+        M.Set(spat, "look", look, "thorns", thorns, "playerLayers", Player, "enemyLayers", Enemies, "groundLayers", Ground);
+        List(spat, "grows", One("thorns_0", Vector2.zero), One("thorns_1", Vector2.zero), One("thorns_2", Vector2.zero));
+        SpatSeed made = Save<SpatSeed>(seed);
+
+        Dictionary<string, Sprite> art = Sheet("Spitter");
+        GameObject go = Creature("Spitter", art["sit_0"], 9, false, 0f, new Vector2(0f, 0.75f), new Vector2(1.4f, 1.4f), true, 3, 5, out var sr, out var rb, out var state, out var sided);
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        SpriteClips clips = M.Clips(go, sr, art, "sit", new Dictionary<string, (float, bool)> {
+            ["sit"] = (0.35f, true), ["tell"] = (0.3f, false), ["spit"] = (0.1f, false), ["empty"] = (0.3f, true) });
+        Transform mouth = new GameObject("Mouth").transform;
+        mouth.SetParent(sided, false);
+        mouth.localPosition = new Vector3(1.1f, 1.1f, 0f);
+        var ai = go.AddComponent<SpitterAI>();
+        Senses(ai, clips, sr, state, rb, sided, 15f, 30f);
+        M.Set(ai, "seedPrefab", made, "mouth", mouth);
+        Save<SpitterAI>(go);
+    }
+
+    private static void Moth() {
+        Dictionary<string, Sprite> art = Sheet("GlassMoth");
+        Sprite shard = One("shard", new Vector2(0.5f, 0.5f));
+        var left = new GameObject("Glass Burst");
+        SpriteRenderer look = M.Renderer(left, art["crack_0"], 4, skin);
+        var burst = left.AddComponent<GlassBurst>();
+        M.Set(burst, "look", look, "shard", shard, "playerLayers", Player);
+        List(burst, "cracks", art["crack_0"], art["crack_1"]);
+        GlassBurst made = Save<GlassBurst>(left);
+
+        GameObject go = Creature("Glass Moth", art["fly_0"], 3, false, 0f, new Vector2(0f, 0.1f), new Vector2(1.3f, 1f), true, 1, 3, out var sr, out var rb, out var state, out var sided);
+        M.Set(go.GetComponent<EnemyHealth>(), "corpsePrefab", null);
+        SpriteClips clips = M.Clips(go, sr, art, "fly", new Dictionary<string, (float, bool)> {
+            ["fly"] = (0.07f, true), ["tell"] = (0.3f, false), ["dart"] = (0.05f, true) });
+        EnemyHitbox wings = M.Hitbox(sided, "Wings", LayerMask.NameToLayer("Enemy"), new Vector2(0.1f, 0.1f), new Vector2(1.1f, 0.7f), 9);
+        var ai = go.AddComponent<GlassMothAI>();
+        Senses(ai, clips, sr, state, rb, sided, 9.5f, 16f);
+        M.Set(ai, "wings", wings, "health", go.GetComponent<EnemyHealth>(), "burstPrefab", made);
+        Save<GlassMothAI>(go);
+    }
+}

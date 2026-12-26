@@ -92,6 +92,7 @@ public static class Route {
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
                 case "climb": yield return Climb(Number(w[1])); break;
+                case "slay": yield return Slay(Number(w[1])); break;
                 case "breath": while (Sleeper.Breath < Number(w[1])) yield return null; break;
                 case "hold": way = Number(w[1]); yield return new WaitForSeconds(Number(w[2])); way = 0f; break;
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
@@ -164,6 +165,31 @@ public static class Route {
         way = 0f;
         jump = strike = false;
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}");
+    }
+
+    // Against any small creature: keeps two units away, strikes, and jumps when the warning is nearly over.
+    private static IEnumerator Slay(float seconds) {
+        EnemyHealth foe = null;
+        float near = 30f;
+        foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None)) {
+            float d = Vector2.Distance(e.transform.position, hero.position);
+            if (d < near) { near = d; foe = e; }
+        }
+        if (foe == null) { Note("NOBODY"); yield break; }
+        var clips = foe.GetComponent<SpriteClips>();
+        float told = 0f, start = Time.time;
+        while (foe != null && foe.gameObject.activeInHierarchy && Time.time < start + seconds) {
+            float gap = foe.transform.position.x - hero.position.x, side = Mathf.Sign(gap);
+            string now = clips != null ? clips.Now : "";
+            told = now == "tell" ? told + Time.deltaTime : 0f;
+            if (told > 0.6f) { jump = true; way = side; yield return new WaitForSeconds(0.45f); jump = false; way = 0f; told = 0f; continue; }
+            way = Mathf.Abs(gap) > 2f ? side : 0f;
+            if (Mathf.Abs(gap) < 2.2f) { way = side; yield return null; way = 0f; strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.25f); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note(foe == null || !foe.gameObject.activeInHierarchy ? $"SLAIN in {Time.time - start:0.0} s" : "STILL ALIVE");
     }
 
     // Up between two walls: jumps, holds towards the far one until it stops him, jumps off it, and so on.

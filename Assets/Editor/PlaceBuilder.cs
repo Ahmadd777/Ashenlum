@@ -41,7 +41,10 @@ public static class PlaceBuilder {
     }
 
     [MenuItem("Ashenlum/Places/The glass house")]
-    public static void Glass() => Build("Glass");
+    public static void Glass() {
+        GlassAssets.Build();
+        Build("Glass");
+    }
 
     // What one region has and no other: called after the list is built, with every named piece of it.
     public static readonly Dictionary<string, Action<Dictionary<string, Transform>>> Own = new();
