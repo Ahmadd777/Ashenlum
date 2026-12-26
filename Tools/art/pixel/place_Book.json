@@ -1,0 +1,1265 @@
+{
+"box": [
+0,
+0,
+248,
+100
+],
+"start": [
+231.0,
+61.1
+],
+"back": [
+{
+"name": "back_0",
+"set": "",
+"follow": 1.0,
+"w": 640,
+"h": 600
+},
+{
+"name": "back_1",
+"set": "",
+"follow": 0.7,
+"w": 1280,
+"h": 560
+}
+],
+"drift": [],
+"pieces": [
+{
+"file": "begin",
+"at": [
+212.0,
+56.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "initial_h",
+"at": [
+186.0,
+42.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "filler",
+"at": [
+134.0,
+56.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "l2",
+"at": [
+146.0,
+43.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "l3",
+"at": [
+176.0,
+31.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "l4",
+"at": [
+206.0,
+19.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "court",
+"at": [
+132.0,
+8.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "l5",
+"at": [
+170.0,
+8.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "margin_0",
+"at": [
+233.1875,
+8.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "margin_1",
+"at": [
+9.1875,
+24.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+14.75
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+234.5,
+20.15
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+25.55
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+234.5,
+30.950000000000003
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+36.35
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+234.5,
+41.75
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+47.150000000000006
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+234.5,
+52.550000000000004
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+63.75
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+234.5,
+69.15
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+74.55
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+234.5,
+79.95
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+230.5,
+85.35
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+7.5,
+24.75
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+11.5,
+30.15
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+7.5,
+35.55
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+11.5,
+40.95
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+7.5,
+46.35
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+11.5,
+51.75
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "leaf_step",
+"at": [
+7.5,
+57.150000000000006
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "top",
+"at": [
+196.0,
+88.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "fold",
+"at": [
+117.5,
+0.0
+],
+"order": -20,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+118.0,
+53.0625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+123.5,
+47.6625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+118.0,
+42.0625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+123.5,
+36.4625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+118.0,
+31.0625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+123.5,
+25.4625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+118.0,
+20.0625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "arcade",
+"at": [
+82.0,
+29.6
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "l6",
+"at": [
+80.0,
+26.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "hole",
+"at": [
+43.0,
+28.0
+],
+"order": -10,
+"follow": 0.0
+},
+{
+"file": "loose_N",
+"at": [
+45.625,
+52.4375
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "loose_I",
+"at": [
+53.95,
+47.4375
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "loose_G",
+"at": [
+60.0875,
+51.4375
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "loose_H",
+"at": [
+67.65625,
+46.4375
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "loose_T",
+"at": [
+75.4,
+50.9375
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "l7",
+"at": [
+26.0,
+56.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "desk",
+"at": [
+56.0,
+16.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "empty",
+"at": [
+12.0,
+14.0
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "floor",
+"at": [
+10.0,
+10.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "out",
+"at": [
+0.0,
+10.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+-40.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+0.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+40.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+80.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+120.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+160.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+200.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "ink",
+"at": [
+240.0,
+-0.40000000000000036
+],
+"order": 43,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "begin",
+"line": [
+212.0,
+60.0,
+246.0,
+60.0,
+245.8,
+59.5,
+212.2,
+59.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "bar of the H",
+"line": [
+186.0,
+60.0,
+212.0,
+60.0,
+211.8,
+59.4,
+186.2,
+59.4
+],
+"through": false,
+"closed": true
+},
+{
+"name": "top of the H",
+"line": [
+186.0,
+80.0,
+212.0,
+80.0,
+211.8,
+79.4,
+186.2,
+79.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "filler",
+"line": [
+134.0,
+60.0,
+149.0,
+60.0,
+148.8,
+59.5,
+134.2,
+59.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "l2",
+"line": [
+146.0,
+47.0,
+183.0,
+47.0,
+182.8,
+46.5,
+146.2,
+46.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "l3",
+"line": [
+176.0,
+35.0,
+206.0,
+35.0,
+205.8,
+34.5,
+176.2,
+34.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "l4",
+"line": [
+206.0,
+23.0,
+228.0,
+23.0,
+227.8,
+22.5,
+206.2,
+22.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "frame of the court",
+"line": [
+132.0,
+35.0,
+170.0,
+35.0,
+170.0,
+34.2,
+132.0,
+34.2
+],
+"through": true,
+"closed": false
+},
+{
+"name": "ground of the court",
+"line": [
+132.8,
+12.0,
+170.0,
+12.0,
+170.0,
+8.0,
+132.8,
+8.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "court left",
+"line": [
+132.0,
+35.0,
+132.8,
+35.0,
+132.8,
+8.0,
+132.0,
+8.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "l5",
+"line": [
+170.0,
+12.0,
+202.0,
+12.0,
+201.8,
+11.5,
+170.2,
+11.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "leaf 0",
+"line": [
+230.7,
+16.0,
+235.3,
+16.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 1",
+"line": [
+234.7,
+21.4,
+239.3,
+21.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 2",
+"line": [
+230.7,
+26.8,
+235.3,
+26.8
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 3",
+"line": [
+234.7,
+32.2,
+239.3,
+32.2
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 4",
+"line": [
+230.7,
+37.6,
+235.3,
+37.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 5",
+"line": [
+234.7,
+43.0,
+239.3,
+43.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 6",
+"line": [
+230.7,
+48.4,
+235.3,
+48.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 7",
+"line": [
+234.7,
+53.8,
+239.3,
+53.8
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 8",
+"line": [
+230.7,
+65.0,
+235.3,
+65.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 9",
+"line": [
+234.7,
+70.4,
+239.3,
+70.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 10",
+"line": [
+230.7,
+75.8,
+235.3,
+75.8
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 11",
+"line": [
+234.7,
+81.2,
+239.3,
+81.2
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 12",
+"line": [
+230.7,
+86.6,
+235.3,
+86.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 13",
+"line": [
+7.7,
+26.0,
+12.3,
+26.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 14",
+"line": [
+11.7,
+31.4,
+16.3,
+31.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 15",
+"line": [
+7.7,
+36.8,
+12.3,
+36.8
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 16",
+"line": [
+11.7,
+42.2,
+16.3,
+42.2
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 17",
+"line": [
+7.7,
+47.6,
+12.3,
+47.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 18",
+"line": [
+11.7,
+53.0,
+16.3,
+53.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "leaf 19",
+"line": [
+7.7,
+58.4,
+12.3,
+58.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "top",
+"line": [
+196.0,
+92.0,
+230.0,
+92.0,
+229.8,
+91.5,
+196.2,
+91.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "thread 0",
+"line": [
+118.1,
+54.0,
+123.9,
+54.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 1",
+"line": [
+123.6,
+48.6,
+129.4,
+48.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 2",
+"line": [
+118.1,
+43.0,
+123.9,
+43.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 3",
+"line": [
+123.6,
+37.4,
+129.4,
+37.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 4",
+"line": [
+118.1,
+32.0,
+123.9,
+32.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 5",
+"line": [
+123.6,
+26.4,
+129.4,
+26.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 6",
+"line": [
+118.1,
+21.0,
+123.9,
+21.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "l6",
+"line": [
+80.0,
+30.0,
+118.0,
+30.0,
+117.8,
+29.5,
+80.2,
+29.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "top of the arcade",
+"line": [
+82.0,
+54.6,
+116.0,
+54.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "loose N",
+"line": [
+45.825,
+57.0,
+50.175,
+57.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "loose I",
+"line": [
+54.15,
+52.0,
+56.25,
+52.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "loose G",
+"line": [
+60.2875,
+56.0,
+64.5125,
+56.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "loose H",
+"line": [
+67.8563,
+51.0,
+72.1437,
+51.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "loose T",
+"line": [
+75.6,
+55.5,
+79.2,
+55.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "l7",
+"line": [
+26.0,
+60.0,
+44.0,
+60.0,
+43.8,
+59.5,
+26.2,
+59.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "desk",
+"line": [
+56.0,
+20.0,
+80.0,
+20.0,
+79.8,
+19.5,
+56.2,
+19.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "floor",
+"line": [
+10.0,
+14.0,
+56.0,
+14.0,
+55.8,
+13.5,
+10.2,
+13.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "out",
+"line": [
+0.0,
+14.0,
+10.0,
+14.0,
+9.8,
+13.5,
+0.2,
+13.5
+],
+"through": false,
+"closed": true
+}
+],
+"bridges": [],
+"lifts": [],
+"rooms": [],
+"doors": [],
+"things": [],
+"seeds": [],
+"throats": [],
+"ins": [],
+"streams": [],
+"tied": [],
+"reads": [
+{
+"name": "read 0",
+"y": 60,
+"speed": 12.0,
+"back": 4.0,
+"words": [
+{
+"file": "read_0_0",
+"x": 151,
+"w": 7.25
+},
+{
+"file": "read_0_1",
+"x": 158.25,
+"w": 11.9375
+},
+{
+"file": "read_0_2",
+"x": 170.188,
+"w": 10.4375
+},
+{
+"file": "read_0_3",
+"x": 180.625,
+"w": 6.1875
+}
+]
+},
+{
+"name": "read 1",
+"y": 60,
+"speed": 12.0,
+"back": 4.0,
+"words": [
+{
+"file": "read_1_0",
+"x": 83,
+"w": 7.8125
+},
+{
+"file": "read_1_1",
+"x": 90.812,
+"w": 9.125
+},
+{
+"file": "read_1_2",
+"x": 99.938,
+"w": 15.1875
+},
+{
+"file": "read_1_3",
+"x": 115.125,
+"w": 8.4375
+}
+]
+}
+],
+"deep": [
+-20,
+-9,
+290,
+2.6
+]
+}
