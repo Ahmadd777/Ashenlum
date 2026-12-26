@@ -126,3 +126,169 @@ every hall there is ONE light, and it stands behind the fight, so that both are 
 | Incarnate Devotion (strip) | 180 s | The picture is a giant from the hips up, he stands before it. Two light columns that close like a door, water that rises so he has to go up on two small ledges, flowers, rings. It never moves from its place. |
 
 What repeats: something ONE step ahead shows where it will be (a line, a ring), the blow follows; every fight has one thing that belongs only to it (the lamps, the throne, the wheel, the columns with a gap); half of them do not walk at all. After the last blow the picture goes black with only a red shape for one second. Every fight 140-200 s, longer than Silksong's (most under 70 s).
+
+## Ori and the Will of the Wisps (DvuB8cImPIg), a picture every 2 s
+
+| Fight | Length | What is seen |
+|---|---|---|
+| Howl (strip) | 35 s | Blue night, he has no weapon and runs. Then he finds a torch and the whole picture turns orange: with fire in his hand the wolf keeps away. One tool turns the fight. |
+| Horn Beetle (strip) | 60 s | Flat, wide, two shelves. It runs at him, turns, jumps. The plain teacher. |
+| Watermill (strip) | 75 s | No fight. Water rises behind him, the building breaks in the order in which he passes, and it ends with the wheel he has seen before. |
+| Mora (strip) | 170 s | A spider as wide as a third of the picture. In the middle the floor falls and he is hunted DOWN for 20 s, then the same fight goes on below, in the dark: only what she carries and what he carries is lit. She is not killed, the light comes back to her, she speaks. |
+| Kwolok (strip) | 200 s | The toad fills half the picture. The arena floods to two thirds and drains again, five times: over the water he fights the head, under it the thing that holds the toad. He dies in daylight, talking, for 100 s. |
+| Avalanche, Ruins (strip) | 60 s, 80 s | Two more escapes, each with its own wall behind him: white snow, then a sand worm. |
+| Willow Stone (strip) | 35 s | A round eye in a round room that turns, one beam that sweeps. |
+
+| Shriek (strip) | 250 s | The last one. She stands on legs like trees, he fights between them (50 s). Then she tears the ground away, and for 40 s he only travels, from stone to stone, while she passes behind and in front. The second place is wide and empty, she comes from the dark at its edges, three times the ground under him is a different one. 150 s of talking and light before it. |
+
+What repeats: three escapes beside six fights. Every fight is interrupted once by something that is not fighting. The colour of the whole picture says who it is.
+
+## Hollow Knight again, Pantheon 5 (PYINIXlZWGk 27723-29184), a picture every 2 s
+
+The missing fights, by a player who has everything, so they are short (14-40 s) and the lengths say nothing about how hard they are. The same hall of watchers every time, only the colour changes with who comes.
+Oro and Mato: first one, when he kneels the other jumps in, then both, and they strike in TURNS. Oblobbles: two in the air, when one dies the other is angrier. Sisters of Battle: they sit on their thrones BEHIND the fight, get up when it is their turn, first one, then all three.
+Grimm (45 s): the whole picture is his red. In the middle he hangs there as a balloon and nothing can be done to him but to dodge: the breathing space is his, not mine.
+Nightmare King (62 s): the same moves as Grimm, all quicker, with one new one, pillars out of the ground that follow. Fire fills two thirds of the picture for a moment at each change.
+Winged Nosk (35 s): the monster that used to run on the ground, now in the air: the same picture, the other half of the room.
+White Defender (60 s), Grey Prince Zote (45 s): copies of an old fight, quicker, plus one move from outside (dung balls bounce; little ones jump in).
+Pure Vessel (58 s): twice the whole width fills with white needles from the ground to the roof, with gaps as wide as he is. No rest is given after it, the rest is before it.
+Absolute Radiance (130 s, 5 places): flat ground, then half of the ground has thorns, then only little steps in the air, then a climb with a light sweeping up behind him, then one small step and the last blow. The enemy stays nearly the same, the PLACE is what changes.
+
+What repeats in the last ones: they do not have more moves, they take the ground away. Sound and light go for 2-10 s before the last part begins.
+
+## Nine Sols (O50TjjXM9uU), a picture every 2.5 s, first half
+
+| Fight | Length | What is seen |
+|---|---|---|
+| Baichang, Jiaoduan (small ones) | 45 s, 60 s | One room, one opponent of his own size. The opponent turns WHITE all over when a blow can be turned, RED when it cannot. Nothing else explains it. |
+| Yingzhao | 115 s | Horse and rider, a third of the picture high. The green hall behind him is lit from one gap in the roof. Two arcs of dust as wide as the whole hall in the second part. |
+| Goumang | 120 s + 85 s of talk | She does nothing herself: two giants in the front do the striking, she floats. When one falls she calls the other. |
+| Xingtian | 60 s | A shut red room in a black picture. |
+| Yanlao | 180 s, two parts | A machine that hangs from above, so he looks UP. Bars of light divide the room into lanes. After its death the room itself wakes up, goes dark and hunts him. |
+| Kanghui | 145 s | A DOOR. It does not move. It strikes, and in between it asks him questions, and the wrong answer costs him. The only quiz in all the fights watched so far. |
+| Shangui, Yinyue | 85 s, 95 s | A spirit with a red wave along the ground; an archer who jumps out of the picture. |
+| Chien, Jiequan | 60 s, 115 s | Jiequan: the ground at both ends becomes fire, so the room gets narrower with every part. |
+| Huanxian | 45 s | A pink dream. Black balls that pull him in. |
+
+What repeats: pages of a comic BEFORE and AFTER every big one (10-60 s, drawn panel by panel over the darkened room). The name in letters as wide as the picture. At the last blow everything turns dark blue and the two of them white, for a second.
+| Lady Ethereal | 270 s, two parts, one dream | She multiplies: three, then five of her, one is real. For the second part a black curtain falls over the picture and behind it the same room is red and has a face. She does not die: a white room, 60 s of talk. |
+| Cixing | 75 s | The fight goes on across three rooms side by side. |
+| Ji | 215 s after 85 s of talk | He asks to be killed. Rings that grow outwards, half circles that close. Every 30 s a purple bubble in which nothing can touch him: the breathing space. |
+| Tianshou | 45 s | Pillars of light left and right, the middle stays. |
+| The Fengs | 125 s after 60 s of comic | A stage with coloured lights, she dances across it, her tail is longer than the picture. |
+| Eigong | 145 s | A duel of two the same size under a huge moon. Nothing in the room at all. |
+
+18 of 18 watched. What is new in it: the comic pages, the door that asks questions, the curtain between two parts, five of nine big ones END IN TALK.
+
+## Metroid Dread (OCItXiJWSQg), a picture every 2.5 s
+
+| Fight | Length | What is seen |
+|---|---|---|
+| E.M.M.I. 1-7 | 100-190 s each, three acts | Not a fight. Act 1: a machine that cannot be hurt hunts him through a whole area. Act 2: an eye in the ceiling gives him ONE shot. Act 3: he has to find a corridor long enough to fire it, first the armour, then the core, while it walks at him. |
+| Corpius | 175 s | Goes invisible, only the glowing thing on its tail shows where it is. Three parts, between them a short film in which he can shoot as well. |
+| Kraid | 170 s, two places | He is chained and as tall as the room: shoot what he throws, then the head. Then the ground breaks, and he hangs on a wall before the belly. |
+| Drogyga | 125 s | Under water, it cannot be hurt. A light over the picture runs from red to green, switches have to be shot, then the water goes and it lies dry. |
+| Robots, soldiers | 35-85 s | The same warrior seven times: alone, silver, gold, two at once, in a place with thorns. Each time a different room. |
+| Escue | 70 s | In the air, small, sends little ones. |
+| Z-57 | 185 s | Fills the whole back of the hall with six arms. Once it blows him to the edge with wind and he has to run against it. |
+| Golzuna | 80 s | Crosses of lights that he has to read and stand between. Only the back is soft. |
+
+What repeats: every long fight has an INVISIBLE lock (chain, water, armour, armour again) that is opened by something else than a blow. Short films between the parts, in which one keeps shooting.
+| Elite and red soldier 2 | 60-85 s | The same warrior again, at last with a beam across the whole picture. |
+| Raven Beak | 250 s, three parts, 45 s of talk before, 100 s after | A man of his own size on a terrace. First he wears a gold shield that only one long counter-blow breaks. Then he flies. Then a black sun that grows. Between the parts they wrestle in a film. |
+| Raven Beak X | 40 s | One shot, held for ten seconds. Not a fight, a full stop. |
+
+24 of 24 watched.
+
+## Cuphead (13AjVxrldAQ), a picture every 3 s, 19 of 19
+
+| Fight | Length | What is seen |
+|---|---|---|
+| Potato, onion, carrot | 85 s | Three enemies in turn, one from the ground right, one from the middle, one from behind. He moves to where the next one is. |
+| Slime | 55 s | Small, big, then its own GRAVESTONE goes on fighting. |
+| Airship lady | 95 s | In the air. She becomes a cloud, a bull, twins, and last the moon that fills the right side. |
+| Flower | 95 s | Never leaves the right side. At the end thorns cover the ground, only three floating steps are left. |
+| Frogs | 110 s | Two brothers, at the end one MACHINE: a slot machine whose handle he has to strike. |
+| Sweet castle | 100 s | Three of five knights in turn, by lot, then the castle itself walks. |
+| Clown | 100 s | A bumper car, a balloon horse, a roundabout. A roller coaster passes through the room every few seconds. |
+| Genie | 105 s | Pillars to shoot a way through, then a puppet of HIMSELF, then a giant that covers half of the picture. |
+| Dragon | 95 s | The ground is clouds that move. At the end night and rain, three heads. |
+| Bird | 95 s | A house with a bird in it, then the chick, then the old bird on a stretcher, still fighting. |
+| Queen bee | 110 s | The room CLIMBS all the time. |
+| Pirate | 120 s | A ship as an enemy: the man on it for 100 s, then the ship itself has a mouth. |
+| Actress | 110 s | A THEATRE: curtain, new scenery, curtain. Each act another play. |
+| Mouse, then cat | 95 s | A mouse in a tin. Then a cat breaks through the wall behind and eats it. |
+
+| Robot | 110 s | Three doors in him (head, chest, belly), each with its own trouble. What he breaks first he is rid of. Then the head flies alone, then its maker with a jewel. |
+| Sea woman | 100 s | Whatever hangs in the sea becomes her weapon. Then an eel turns her to stone, and the last part is a flight through a red CAVE with her head. |
+| Ghost train | 110 s | He stands on a handcar that he moves himself, by striking its ends. Four riders in turn. |
+| King of dice | 390 s with six small fights | A BOARD: he throws the die himself and decides so which small fights he gets. Then only one move, a march of cards. |
+| Devil | 150 s | On a throne, then he pulls his own skin off and jumps into a hole, and one goes after him. Then only a face, and the steps get fewer: five, three, one. |
+
+What repeats: nobody keeps his shape. Each has 3-4 bodies, each of 25-35 s, and each new body has a new PLACE on the picture (left, above, everywhere). There is no rest between them, only a stroke of a second.
+
+## Ender Lilies (4IAgZRLtg-Q), a picture every 2.5 s, 9 of 9
+
+| Fight | Length | What is seen |
+|---|---|---|
+| Siegrid | 85 s | A knight in a field of yellow flowers, small as the girl. A red circle that bursts out of her marks each new part. |
+| Gerrod | 135 s | An old warrior with a hammer, always near. He leaps up and comes down where she stands. |
+| Eleine | 125 s | A witch who hangs in the air. Red pillars where she looks, then red lights that wander. |
+| Sliva | 190 s | A winged guardian before an altar with hundreds of candles. Longest of the first half. |
+| Hoenir | 170 s | Two at once in the second half, one crawls, one flies. |
+| Julius | 130 s | A captain, dashes the whole width. A red arrow on the ground shows the way he will take. |
+| Miriel | 150 s | She fills the LEFT HALF of the picture and never moves from there. |
+| Ulv | 150 s | Four red pillars leave three gaps. |
+| Blighted Lord | 330 s, three parts | Fills the whole picture, she stands between its legs. In the last part her nine friends stand in the back as lights. |
+
+What repeats: none of them dies. The picture goes grey, she kneels to them, white light, 20 s of talk, and from then on they fight FOR her. All nine have the same red ring for "a new part begins", so one sees it at once. A dark, slow, sad game: but the ground is always one level line, and seven of nine fights are one creature walking left and right. That is where it is weaker than Hollow Knight, and where ours were too.
+
+## Hyper Light Drifter (Gioe3UudERg), a picture every 2 s, 8 of 8 (seen from above, so only the ideas count for us)
+
+| Fight | Length | What is seen |
+|---|---|---|
+| Emperor | 45 s | A big one that sits on a leaf and never walks; it flashes red all over when hurt. |
+| Hierophant | 60 s | Purple squares light up on the floor before they burst. The floor is the warning. |
+| Hanged man | 60 s | A fast one of his own size, between ice crystals that stop both of them. |
+| Reaper | 50 s | A round purple stroke as wide as a third of the room. |
+| Summoner | 45 s | Stands in the middle and calls others. |
+| Sorcerer | 50 s | HALF WAY THE FLOOR FALLS OUT: only a frame of bridges is left. |
+| Archer | 55 s | A crowd in a big room, he is one of them. |
+| Judgement | 105 s | Twice the light goes out, and only small lights in the dark say where it comes from. |
+
+45-60 s each. Short, hard, and one idea each.
+
+## Super Metroid (GikSEE8X9Mo), a picture every 2.5 s
+
+| Fight | Length | What is seen |
+|---|---|---|
+| Ridley, at the start | 45 s | A fight he is meant to lose or draw. Then the clock runs and one has to get out. |
+| Torizo | 45 s | The STATUE that held the last gift gets up. |
+| Spore Spawn | 105 s | A pod on a string swings through the room, shut nearly always, opens for two seconds. |
+| Small Kraid, then Kraid | 20 s, 45 s | First a small false one. Then the real one rises THROUGH THE CEILING, two pictures high, and his own spikes are the steps up to his mouth. |
+| Crocomire | 45 s | Has NO life. It is pushed back, blow by blow, until the bridge breaks under it and it melts. Then its bones come through the wall once more. |
+| Phantoon | 175 s | Only an eye, only sometimes there; it comes back where nobody expects it. |
+| Botwoon | 35 s | A snake in and out of holes in the wall. |
+| Draygon | 100 s | Grabs and carries her. Its room has broken cannons: who holds on to one while it holds her kills it at once. |
+| Golden Torizo | 45 s | Catches what is fired at it. |
+| Ridley | 55 s | Lava rises and sinks under one narrow step. |
+
+| Mother Brain | 310 s | A brain in a jar; then it stands up on a body. She LOSES: a beam holds her against the wall. The creature she spared at the beginning comes, drinks the boss dry, gives her its life and dies. For the last 40 s she has its strength. |
+
+11 of 11 (Ridley twice) watched. The oldest of all we watched, and the one with the most different fights: pushed off a bridge, cannons in the wall, spikes as stairs. Nobody was stopped by it being only two colours and forty dots high.
+
+## Played at real speed with sound (Tools/watch/watch.js)
+
+| Fight | What was measured |
+|---|---|
+| Mantis Lords, the pair (HK 1462-1500) | A round takes 13 s: rings cross for 2.5 s (he can only move), half a second of nothing, then three or four strikes 0.6-3 s apart. After each strike there is ONE blow for him, 0.4-0.6 s. He strikes five times in 13 s. Nobody ever lies stunned. |
+| Hornet, second (HK 1832-1856) | 5 s of talk, her cry, and 1.3 s later the first blow. 24 s: about 15 blows from both sides, no pause above 1.2 s. |
+
+| False Knight (HK 10-40) | He leaps every 2-4 s and is about a second in the air. One blow for him each time the knight has landed. Then ONCE his armour breaks: from 19.3 to 23.5 s the maggot hangs out, eight blows one after the other. So one long moment in 30 s, and it is a reward for many short ones. |
+| Soul Master (HK 775-807) | He is never on the ground and never still for more than a second: he appears, one blow, he is gone and appears elsewhere. Every 2-3 s one blow. The sound of his appearing comes before the picture. |
+| Dung Defender (HK 980-1012) | 3.3 s of roar at the start, in which he can be hit already. After that a blow every 0.8-1.5 s, from both sides at once; the balls go on bouncing while he strikes. |
+
+| The Hollow Knight (HK 2776-2808) | A blow for him about every 0.6 s, the most of all. The two grow quieter together: near the end the knight stabs himself, and for 3-4 s there is nothing to do but strike and feel sorry. The story is told by a MOVE, not by a text. |
+| Watcher Knights (HK 1200-1232) | One wakes first and alone, the second 9 s later. Never more than two at a time. In between the hero hangs on the wall for 1-2 s at a time: the walls are his place to breathe. |
+
+So the time for a blow is short and comes often. Ours were the other way round: long waits, then three seconds in which she cannot move.

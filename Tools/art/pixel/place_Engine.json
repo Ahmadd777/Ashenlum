@@ -1275,14 +1275,14 @@
 "kind": "foe",
 "id": "engine_foe_10",
 "what": "Enemies/Engine/Press",
-"x": 180.0,
+"x": 173.0,
 "y": 7.0
 },
 {
 "kind": "foe",
 "id": "engine_foe_11",
 "what": "Enemies/Engine/Stoker",
-"x": 163.0,
+"x": 153.0,
 "y": 7.0
 },
 {

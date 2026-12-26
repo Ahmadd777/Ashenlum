@@ -26,7 +26,7 @@ public class StokerAI : Foe, IArmoured {
             if (hunts) { Face(); way = facing; }
             else {
                 float off = transform.position.x - home.x;
-                if (Mathf.Abs(off) > range && Mathf.Sign(off) == way || !Ahead(1.4f)) way = -way;
+                if (Mathf.Abs(off) > range && Mathf.Sign(off) == way || !Ahead(1.4f) || Hammer.Over((Vector2)transform.position + new Vector2(way, 1f), 1f)) way = -way;
                 Face(way);
             }
             if (hunts && Gap < reach && Beat.Step == 2 && Beat.Since < 0.12f) { yield return Blast(); continue; }

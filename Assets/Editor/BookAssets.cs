@@ -135,39 +135,100 @@ public static partial class BookAssets {
         M.Set(flies, "look", feather, "mark", spot, "hit", point, "groundLayers", LayerMask.GetMask("Ground"));
         InkQuill quill = Save(thrown).GetComponent<InkQuill>();
 
-        Dictionary<string, Sprite> art = G.Sheet("Librarian");
+        Dictionary<string, Sprite> art = G.Sheet("GreatLibrarian");
+        // Her place on the page never changes. What moves is her head.
         var go = new GameObject("The Librarian") { layer = Foe };
-        Transform visual = new GameObject("Visual") { layer = Foe }.transform;
-        visual.SetParent(go.transform, false);
-        SpriteRenderer sr = M.Renderer(visual.gameObject, art["idle_0"], 2, G.skin);
-        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "idle", new Dictionary<string, (float, bool)> {
-            ["idle"] = (0.26f, true), ["walk"] = (0.17f, true), ["write"] = (0.08f, true), ["cross"] = (0.12f, false), ["read"] = (0.2f, false), ["tell"] = (0.26f, false), ["lunge"] = (0.09f, true), ["snap"] = (0.12f, false), ["leap"] = (0.3f, false),
-            ["stuck"] = (0.16f, true), ["cry"] = (0.25f, false), ["stagger"] = (0.3f, true), ["bow"] = (1f, false), ["dead"] = (0.4f, false) });
+        Transform nothing = new GameObject("Visual").transform, head = new GameObject("Head") { layer = Foe }.transform;
+        nothing.SetParent(go.transform, false);
+        head.SetParent(go.transform, false);
+        SpriteRenderer sr = M.Renderer(head.gameObject, art["idle_0"], -3, G.skin);
+        SpriteClips clips = M.Clips(head.gameObject, sr, art, "idle", new Dictionary<string, (float, bool)> {
+            ["idle"] = (0.3f, true), ["idle2"] = (0.3f, true), ["blink"] = (0.08f, false), ["write"] = (0.12f, true), ["read"] = (0.2f, false), ["cry"] = (0.25f, false), ["tell"] = (0.15f, false), ["hurt"] = (0.3f, false), ["bow"] = (0.9f, false) });
+        SpriteRenderer pupil = Look(go.transform, "Pupil", One("great_pupil", new Vector2(0.5f, 0.5f)), -3);
+        pupil.sortingOrder = -2;
+        // He can strike at her. It rings, and that is all.
         var hurt = new GameObject("Hurtbox") { layer = Foe };
-        hurt.transform.SetParent(visual, false);
-        BoxCollider2D box = M.Box(hurt, new Vector2(0.4f, 3.3f), new Vector2(3.6f, 6f), true);
+        hurt.transform.SetParent(head, false);
+        BoxCollider2D box = M.Box(hurt, new Vector2(9f, -6.4f), new Vector2(11f, 5f), true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 380, "staggeredMultiplier", 2f, "flash0", 0.3f);
-        EnemyHitbox contact = M.Hitbox(visual, "Contact", Foe, new Vector2(0f, 2.8f), new Vector2(2.2f, 4.6f), 10), bill = M.Hitbox(visual, "Bill", Blow, new Vector2(3f, 1.9f), new Vector2(4.6f, 2.8f), 16);
-        SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), null, 4, flat);
+        M.Set(health, "sprite", sr, "maxHp", 380, "flash0", 0.3f);
+        EnemyHitbox contact = M.Hitbox(nothing, "Contact", Foe, new Vector2(0f, 60f), Vector2.one, 1);
+        SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), One("great_shadow", new Vector2(0.5f, 0.5f)), 43, flat);
         marker.transform.SetParent(go.transform, false);
 
-        // What it writes with, and what comes of it.
-        SpriteRenderer red = Look(go.transform, "Stroke", Strip("strip_stroke", 22f / 30f), 3), black = Look(go.transform, "Thorns", Strip("strip_thorns_0", 1f / 30f), 3);
-        red.drawMode = black.drawMode = SpriteDrawMode.Tiled;
-        EnemyHitbox prick = M.Hitbox(black.transform, "Prick", Blow, Vector2.zero, new Vector2(1f, 1.1f), 14);
+        var hold = JsonUtility.FromJson<Hold>(File.ReadAllText("Tools/art/pixel/great_pen.json"));
+        SpriteRenderer pen = Look(go.transform, "Pen", One("great_pen", new Vector2(hold.pen[0], hold.pen[1])), -2), bill = Look(go.transform, "Bill", One("great_bill", new Vector2(0.5f, 2f / 304f)), 3);
+        EnemyHitbox peck = M.Hitbox(bill.transform, "Peck", Blow, new Vector2(0f, 4.4f), new Vector2(2.6f, 8.6f), 16);
+
+        // What comes of it.
+        SpriteRenderer red = Look(go.transform, "Stroke", Strip("strip_stroke", 22f / 30f), 3), black = Look(go.transform, "Thorns", Strip("strip_thorns_0", 1f / 30f), 3), edge = Look(go.transform, "Thorns at the edge", Strip("strip_thorns_0", 1f / 30f), 3),
+            glint = Look(go.transform, "Glint", One("great_glint", new Vector2(0.5f, 0.5f)), 47);
+        red.drawMode = black.drawMode = edge.drawMode = SpriteDrawMode.Tiled;
+        EnemyHitbox prick = M.Hitbox(black.transform, "Prick", Blow, Vector2.zero, new Vector2(1f, 1.1f), 14), prick2 = M.Hitbox(edge.transform, "Prick", Blow, new Vector2(1.5f, 0.55f), new Vector2(3f, 1.1f), 14);
         Sentence line = Writes(go.transform);
-        var word = new GameObject("The last word") { layer = Foe };
+        RedWord first = Reds(go.transform, "The red word"), next = Reds(go.transform, "The other red word");
+        var word = new GameObject("The full stop") { layer = Foe };
         word.transform.SetParent(go.transform, false);
-        var dead = word.AddComponent<DeadWord>();
-        M.Set(dead, "box", M.Box(word, Vector2.zero, new Vector2(6f, 3f), true));
+        Look(word.transform, "Look", One("great_stop", new Vector2(0.5f, 0.5f)), 0);
+        var stop = word.AddComponent<DeadWord>();
+        M.Set(stop, "box", M.Box(word, Vector2.zero, new Vector2(2f, 2f), true));
+
+        var blows = new GameObject("Wind");
+        blows.transform.SetParent(go.transform, false);
+        var wind = blows.AddComponent<PageWind>();
+        M.Set(wind, "streak", One("great_streak", new Vector2(0.5f, 0.5f)), "material", flat);
+        blows.SetActive(false);
+
+        var falls = new GameObject("Night");
+        falls.transform.SetParent(go.transform, false);
+        SpriteRenderer dark = Look(falls.transform, "Dark", M.Square, 45);
+        dark.color = new Color(0.05f, 0.045f, 0.12f, 1f);
+        dark.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+        dark.transform.localPosition = new Vector3(14.2f, 6.5f, 0f);
+        dark.transform.localScale = new Vector3(56f, 36f, 1f);
+        var hole = new GameObject("His flame").AddComponent<SpriteMask>();
+        hole.transform.SetParent(falls.transform, false);
+        hole.sprite = One("great_round", new Vector2(0.5f, 0.5f));
+        var night = falls.AddComponent<PageNight>();
+        M.Set(night, "dark", dark, "flame", hole);
+        falls.SetActive(false);
 
         var boss = go.AddComponent<Librarian>();
-        M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker,
-            "glow", M.Light(go.transform, "Glow", new Vector2(0f, 3f), 7f, 0.2f), "lumens", M.Dropper(go.transform, 90, 110), "title", "The Librarian", "cry", (int)SoundId.LibrarianCry,
-            "line", line, "dead", dead, "quillPrefab", quill, "bill", bill, "stroke", red, "thorns", black, "prick", prick, "pricks", prick.GetComponent<BoxCollider2D>());
+        M.Set(boss, "clips", clips, "visual", nothing, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker,
+            "glow", M.Light(go.transform, "Glow", new Vector2(0f, 3f), 7f, 0f), "lumens", M.Dropper(go.transform, 90, 110), "title", "The Librarian", "cry", (int)SoundId.LibrarianCry,
+            "head", head, "pupil", pupil, "pen", pen, "bill", bill, "peck", peck, "line", line, "red", first, "second", next, "stop", stop, "quillPrefab", quill, "wind", wind, "night", night, "glint", glint,
+            "stroke", red, "thorns", black, "margin", edge, "pricks", prick.GetComponent<BoxCollider2D>(), "marginPricks", prick2.GetComponent<BoxCollider2D>());
         G.List(boss, "grows", Enumerable.Range(0, 3).Select(i => Strip("strip_thorns_" + i, 1f / 30f)).ToArray());
+        var seen = JsonUtility.FromJson<Eyes>(File.ReadAllText("Tools/art/pixel/great_eyes.json"));
+        G.List(boss, "poses", seen.eyes.Select(e => art[e.name]).ToArray());
+        var so = new SerializedObject(boss);
+        SerializedProperty at = so.FindProperty("eyes");
+        at.arraySize = seen.eyes.Length;
+        for (int i = 0; i < seen.eyes.Length; i++) at.GetArrayElementAtIndex(i).vector2Value = new Vector2(seen.eyes[i].x, seen.eyes[i].y);
+        so.ApplyModifiedPropertiesWithoutUndo();
         Save(go);
+    }
+
+    [System.Serializable] private class Hold { public float[] pen; }
+    [System.Serializable] private class Eye { public string name; public float x, y; }
+    [System.Serializable] private class Eyes { public Eye[] eyes; }
+
+    // A word that is true while it stands. Its letters are cracked by the first blow and fall by the second.
+    private static RedWord Reds(Transform parent, string name) {
+        Dictionary<string, Sprite> signs = G.Sheet("GreatWords");
+        var wide = JsonUtility.FromJson<Wide>(File.ReadAllText("Tools/art/pixel/great_words.json"));
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var word = go.AddComponent<RedWord>();
+        M.Set(word, "signs", wide.letters, "material", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/PixelFoe.mat"));
+        G.List(word, "whole", wide.letters.Select(c => signs[c + "_0"]).ToArray());
+        G.List(word, "cracked", wide.letters.Select(c => signs[c + "_1"]).ToArray());
+        var so = new SerializedObject(word);
+        SerializedProperty widths = so.FindProperty("wide");
+        widths.arraySize = wide.wide.Length;
+        for (int i = 0; i < wide.wide.Length; i++) widths.GetArrayElementAtIndex(i).floatValue = wide.wide[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return word;
     }
 
     private static void Letters() {

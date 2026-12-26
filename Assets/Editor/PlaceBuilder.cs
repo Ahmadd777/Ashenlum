@@ -224,7 +224,7 @@ public static partial class PlaceBuilder {
     }
 
     // From below he comes up through it.
-    private static void Through(Collider2D c) {
+    internal static void Through(Collider2D c) {
         c.usedByEffector = true;
         var e = c.gameObject.AddComponent<PlatformEffector2D>();
         e.useOneWay = true;
@@ -696,6 +696,7 @@ public static partial class PlaceBuilder {
         spear.sprite = Held("spear", new Vector2(26f / 64f, 4f / 104f));
         stuck.AddComponent<OnSleeper>();
         MireAssets.Box(stuck, new Vector2(0.5f, 1.5f), new Vector2(3.4f, 3f), true);
+        MireAssets.Set(she, "wound", stuck.transform);
         WorldBuilder.Prompt(stuck.transform, new Vector2(1f, 7.4f));
         MireAssets.Set(stuck.AddComponent<SpearInHer>(), "weapon", AssetDatabase.LoadAssetAtPath<Weapon>("Assets/Data/Weapons/Lumen Spear.asset"), "encounter", meets, "keeper", she, "spear", spear, "grave", grave.gameObject);
     }

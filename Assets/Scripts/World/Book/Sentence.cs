@@ -20,6 +20,11 @@ public class Sentence : MonoBehaviour {
     private int used;
 
     public float Top => top;
+    // Somebody else holds the pen: she follows this point with her own.
+    public bool Held { get; set; }
+    public Vector2 Nib { get; private set; }
+    public float Middle => row.Count == 0 ? left : (left + row[^1].right) * 0.5f;
+    public Vector2 Sides => row.Count == 0 ? Vector2.zero : new Vector2(left, row[^1].right);
     public bool Stands => ground.enabled;
     public int Written => row.Count;
 
@@ -71,9 +76,9 @@ public class Sentence : MonoBehaviour {
         for (int i = from; i < text.Length; i++) {
             float a = left + Width(text[..i]), b = left + Width(text[..(i + 1)]);
             if (text[i] != ' ') {
-                quill.enabled = true;
+                quill.enabled = !Held;
                 for (float t = 0f; t < pace; t += Time.deltaTime) {
-                    quill.transform.position = new Vector3(Snap(Mathf.Lerp(a, b, t / pace)), Snap(top - 1.4f + Mathf.PingPong(t * 14f, 0.9f)), 0f);
+                    quill.transform.position = Nib = new Vector3(Snap(Mathf.Lerp(a, b, t / pace)), Snap(top - 1.4f + Mathf.PingPong(t * 14f, 0.9f)), 0f);
                     yield return null;
                 }
                 row.Add((Letter(text[i], isRed, a, top - 0.5f), text[i], a, b));

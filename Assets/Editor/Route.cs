@@ -23,6 +23,8 @@ public static class Route {
     private static PlayerHealth health;
     private static Camera eye;
     private static MediaEncoder film;
+    // The sound of the film, frame by frame, 16 bit: <film>.pcm. While it is taken the loudspeaker is silent.
+    private static FileStream heard;
     private static string stills, log;
     private static int frame;
     private static StringBuilder notes;
@@ -89,6 +91,9 @@ public static class Route {
                 case "film":
                     film = new MediaEncoder(w[1], new VideoTrackAttributes { frameRate = new MediaRational(Rate), width = Wide, height = High, includeAlpha = false, bitRateMode = UnityEditor.VideoBitrateMode.High });
                     Begin();
+                    heard = File.Create(w[1] + ".pcm");
+                    AudioListener.volume = 1f;
+                    AudioRenderer.Start();
                     break;
                 case "stills": stills = w[1]; Directory.CreateDirectory(stills); Begin(); break;
                 case "watch": watching = true; notes = new StringBuilder(); GameManager.Instance.StartCoroutine(Watch(w[1])); break;
@@ -399,43 +404,59 @@ public static class Route {
         Note($"DUEL over after {Time.time - began:0.0} s, he {(he == null ? 0 : he.Health.CurrentHP)}, hero {health.CurrentHP} of {first}, {hits} hits, open {openTime:0.0} s, beat {60f / Beat.Seconds:0}");
     }
 
-    // The First Gardener: he keeps his distance, jumps the low cut, steps out from under the high one and strikes whenever she is open. With the
-    // ground about to come up he grows the seed next to him, and she has to cut it at the wrong time.
+    // The First Gardener: he strikes until a seed falls, then keeps her off it: blows until she turns on him, away to the side where the plant is not, over the shears, and again.
     private static IEnumerator Garden(float most) {
         const float Late = 0.2f;
         FirstGardener she = Object.FindFirstObjectByType<FirstGardener>();
         if (she == null) { Note("nobody to fight"); yield break; }
         SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
         string saw = "", now = "";
-        float since = 0f, began = Time.time, blow = 0f, said = 0f, open = 0f;
-        int hp = health.CurrentHP, stuck = 0, snips = 0;
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, held = 0f;
+        int hp = health.CurrentHP, blooms = 0, cut = 0;
+        Sprout had = null;
         while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
             string does = clips.Now;
-            if (does != saw) { saw = does; since = 0f; if (does == "stuck") stuck++; if (does == "snip") snips++; }
+            if (does != saw) { saw = does; since = 0f; }
             since += Time.deltaTime;
             if (since > Late) now = saw;
-            if (saw == "stuck") open += Time.deltaTime;
-            float apart = she.transform.position.x - hero.position.x, near = Mathf.Abs(apart), side = Mathf.Sign(apart);
-            bool stands = movement.LastOnGroundTime > 0f, isOpen = now == "stuck" || now == "lift";
-            float want = isOpen ? 1.9f : now == "aim" || saw == "reach" ? 7f : 9.5f;
-            // Nobody waits in the corner: with little room behind him he takes the middle back over her head.
-            float room = side > 0f ? hero.position.x - 129.6f : 164.4f - hero.position.x;
-            way = Mathf.Abs(near - want) < 0.4f ? 0f : near > want ? side : -side;
-            // With the brambles behind him he goes over her instead of into them.
-            bool cornered = !isOpen && room < 4f && near < 9f && since > 0.1f;
-            if (cornered) way = side;
-            bool must = saw == "snip" || saw == "tell" && since > 0.72f && near < 14f || cornered && near < 6f && saw != "aim";
-            jump = stands && must || !stands && hero.linearVelocity.y > 0f && jump;
+            float t = Time.time - began, me = hero.position.x, x = she.transform.position.x, apart = x - me, near = Mathf.Abs(apart), side = Mathf.Sign(apart);
+            // He stays with the one he has chosen.
+            Sprout plant = had != null && had.Grows ? had : Sprout.Nearest(me);
+            if (plant != had) {
+                if (had != null && had.Grown < 1f) { cut++; Note($"{t:0.0} s, CUT at {had.X:0.0}, it had {had.Grown:0.00}"); }
+                if (plant != null) Note($"{t:0.0} s, a plant at {plant.X:0.0}, she {x:0.0}, he {me:0.0}");
+                had = plant;
+            }
+            if (she.Blooms != blooms) { blooms = she.Blooms; Note($"{t:0.0} s, BLOOM {blooms}, she {she.Health.CurrentHP}, he {health.CurrentHP}"); }
+            bool stands = movement.LastOnGroundTime > 0f, up = false, hit = false;
+            float to = me;
+            Bindweed weed = plant != null ? Bindweed.Nearest(plant.X, 2.6f) : null, prick = Bindweed.Nearest(me, 2.4f);
+            bool angry = she.Angry || now is "tell" or "snip" && !she.Tending;
+            if (weed != null && !(now is "tell" or "aim")) { to = weed.X + (me < weed.X ? -1.7f : 1.7f); hit = Mathf.Abs(weed.X - me) < 2.5f; }
+            else if (angry || now == "aim") {
+                // Where the plant is not. If that is a corner, over her.
+                float off = plant != null ? (plant.X > x ? -1f : 1f) : -side;
+                to = x + off * 8.5f;
+                if (to < 131f || to > 163f) to = x - off * 8.5f;
+            } else { to = x - side * 1.9f; hit = near < 3f; }
+            if (prick != null && hit == false && Mathf.Abs(prick.X - me) < 2.4f) hit = true;
+            up = saw == "snip" && near < 13f || saw == "tell" && since > 0.7f && near < 13f;
+            // He passes her in the air.
+            if (Mathf.Sign(to - x) != Mathf.Sign(me - x) && near < 4f && !(now is "aim" or "reach")) up = true;
+            way = Mathf.Abs(to - me) < 0.4f ? 0f : Mathf.Sign(to - me);
+            held = up && stands && held < -0.05f ? 0.4f : held - Time.deltaTime;
+            jump = held > 0f;
             blow -= Time.deltaTime;
-            strike = blow <= 0f && near < 3.3f && saw != "snip";
-            if (strike) { blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
-            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s"); hp = health.CurrentHP; }
-            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {clips.Now} at {she.transform.position.x:0.0}, {stuck} of {snips} cuts stuck, open {open:0.0} s"); }
+            strike = blow <= 0f && hit && saw != "snip";
+            if (strike) { blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = (weed != null ? Mathf.Sign(weed.X - me) : side) * 0.2f; }
+            if (health.CurrentHP < hp) Note($"HIT by {saw} for {hp - health.CurrentHP} at {t:0.0} s, he {me:0.0}, she {x:0.0}");
+            hp = health.CurrentHP;
+            if (t - said > 5f) { said = t; Note($"{t:0} s, she {she.Health.CurrentHP} part {she.Phase} {she.Doing} {clips.Now} at {x:0.0}, angry {she.Angry}, he {me:0.0} hp {hp}, plant {(plant != null ? plant.Grown : -1f):0.00}{(plant != null && plant.Choked ? " choked" : "")}"); }
             yield return null;
         }
         way = 0f;
         jump = strike = false;
-        Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, {stuck} of {snips} cuts stuck");
+        Note($"GARDEN over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, he {health.CurrentHP}, {blooms} blooms, {cut} cut");
     }
 
     // Against any small creature: keeps two units away, strikes, and jumps when the warning is nearly over.
@@ -509,45 +530,56 @@ public static class Route {
         Note(foe == null || !foe.gameObject.activeInHierarchy ? $"SLAIN in {Time.time - start:0.0} s" : "STILL ALIVE");
     }
 
-    // Against the Librarian: he reads what stands there, a fifth of a second late, and goes where the words protect him.
+    // Against the Librarian: he goes for the letter that is nearest, and gets out of the way of what he has seen for a fifth of a second.
     private static IEnumerator Written(float most) {
         const float Late = 0.2f;
         Librarian she = Object.FindFirstObjectByType<Librarian>();
         if (she == null) { Note("nobody to fight"); yield break; }
-        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
-        string saw = "", now = "";
-        float since = 0f, began = Time.time, blow = 0f, said = 0f, floor = she.transform.position.y, held = 0f;
-        int hp = health.CurrentHP;
+        float began = Time.time, blow = 0f, said = 0f, held = 0f, floor = GameObject.Find("The empty page") != null ? she.transform.position.y : hero.position.y - 0.85f, sawPeck = 0f, sawThorns = 0f;
+        int hp = health.CurrentHP, letters = -1;
+        string word = "-";
         while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
-            string does = she.Means != "" ? she.Means : she.Doing == "DEAD" && clips.Now is "write" or "cross" && she.Doing == "DEAD" ? "DEAD" : clips.Now;
-            if (does != saw) { saw = does; since = 0f; }
-            since += Time.deltaTime;
-            if (since > Late) now = saw;
-            float me = hero.position.x, her = she.transform.position.x, apart = her - me, to = her - Mathf.Sign(apart) * 2.2f, feet = hero.position.y - 0.85f;
-            bool stands = movement.LastOnGroundTime > 0f, up = false;
-            Bounds words = she.Line.GetComponentInChildren<EdgeCollider2D>().bounds;
-            float middle = words.center.x;
-            bool hit = Mathf.Abs(apart) < 3.6f;
-            if (now == "BELOW") { to = Mathf.Clamp(me, words.min.x + 1f, words.max.x - 1f); up = feet < she.Line.Top - 0.3f && Mathf.Abs(to - me) < 2.5f; }
-            else if (now == "ABOVE") { to = Mathf.Clamp(her, words.min.x + 1.5f, words.max.x - 1.5f); hit = Mathf.Abs(apart) < 3.6f; }
-            else if (now is "THE LEFT" or "THE RIGHT") {
-                foreach (InkQuill q in Object.FindObjectsByType<InkQuill>(FindObjectsSortMode.None)) {
-                    float d = (q.transform.position.x - me) * (now == "THE LEFT" ? -1f : 1f);
-                    if (d > 0f && d < 4.6f && Mathf.Abs(q.transform.position.y - feet - 0.8f) < 1.6f) up = true;
-                }
+            float t = Time.time - began, feet = hero.position.y - 0.85f, to = hero.position.x, near = 99f, me = to;
+            bool stands = movement.LastOnGroundTime > 0f, up = false, hit = false;
+            RedLetter best = null;
+            int left = 0;
+            foreach (RedLetter l in she.Letters) { left++; float d = Mathf.Abs(l.Middle.x - me); if (d < near) { near = d; best = l; } }
+            if (she.Reads != word || left != letters) { word = she.Reads; letters = left; Note($"{t:0.0} s, word {word}, letters {left}, she {she.Health.CurrentHP}, he {me:0.0},{feet - floor:0.0} hp {hp}"); }
+            Vector2 goal = best != null ? best.Middle : she.Stop.gameObject.activeSelf ? she.Stop.transform.position : new Vector2(float.NaN, 0f);
+            if (!float.IsNaN(goal.x)) {
+                // With the wind at work the left end is full of thorns: nobody stands on that side of a letter there.
+                float side = me < goal.x && !(word is "WIND" or "BOTH" && goal.x < 19f) ? -1f : 1f;
+                to = goal.x + side * 1.5f;
+                float high = goal.y - hero.position.y;
+                hit = Mathf.Abs(goal.x - me) < 2.6f && Mathf.Abs(high) < 2.2f;
+                up = high > 1.6f && Mathf.Abs(goal.x - me) < 3.5f;
             }
-            else if (now == "tell") to = she.Doing == "COMES" ? me : her - Mathf.Sign(apart) * 7f;
-            else if (saw is "lunge") { to = me; up = Mathf.Abs(apart) < 9f; }
-            else if (saw is "leap") to = me + Mathf.Sign(me - her) * 7f;
-            else if (now == "DEAD") { to = middle; hit = false; foreach (DeadWord d in Object.FindObjectsByType<DeadWord>(FindObjectsSortMode.None)) { to = d.transform.position.x; hit = Mathf.Abs(to - me) < 3.5f && hero.position.y > floor + 1.6f; up = Mathf.Abs(to - me) < 3f; } }
-            way = Mathf.Abs(to - me) < 0.4f ? 0f : Mathf.Sign(to - me);
-            held = up && stands ? 0.4f : held - Time.deltaTime;
+            // What falls: the marks. He does not stop under one.
+            foreach (InkQuill q in Object.FindObjectsByType<InkQuill>(FindObjectsSortMode.None)) {
+                Vector2 at = q.transform.position;
+                bool flies = Mathf.Abs(at.y - floor) < 7f && at.y < floor + 8f;
+                if (flies) { float d = Mathf.Abs(at.x - me); if (d < 5f && Mathf.Abs(at.y - feet - 0.8f) < 1.5f) up = true; }
+                else if (Mathf.Abs(at.x - me) < 0.95f) to = me + (me >= at.x ? 1f : -1f) * 2f;
+            }
+            sawThorns = she.Grows.y > she.Grows.x && me > she.Grows.x - 0.6f && me < she.Grows.y + 0.6f ? sawThorns + Time.deltaTime : 0f;
+            if (sawThorns > Late && feet < floor + 1.6f) {
+                // Out at the nearer end, or up.
+                float a = she.Grows.x - 1.5f, b = she.Grows.y + 1.5f;
+                to = me - a < b - me && a > 13.5f || b > 53f ? a : b;
+                up = sawThorns > 0.75f;
+            }
+            sawPeck = float.IsNaN(she.Pecks) ? 0f : sawPeck + Time.deltaTime;
+            if (sawPeck > Late && Mathf.Abs(she.Pecks - me) < 3f) to = she.Pecks + (me >= she.Pecks && she.Pecks < 50f ? 4.5f : -4.5f);
+            way = Mathf.Abs(to - me) < 0.35f ? 0f : Mathf.Sign(to - me);
+            // A blow swallows a press: he lets go of the key and presses it again, as a person does.
+            held = up && stands && held < -0.05f ? 0.4f : held - Time.deltaTime;
             jump = held > 0f;
             blow -= Time.deltaTime;
             strike = blow <= 0f && hit;
-            if (strike) { blow = 0.42f; if (now != "DEAD" && Mathf.Abs(way) < 0.1f) way = Mathf.Sign(apart) * 0.2f; }
-            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s"); hp = health.CurrentHP; }
-            if (Time.time - said > 4f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {saw} at {her:0.0}, he {me:0.0},{feet:0.0} hp {hp}"); }
+            if (strike) { blow = 0.42f; if (!float.IsNaN(goal.x)) way = Mathf.Sign(goal.x - me) * 0.3f; }
+            if (health.CurrentHP < hp) Note($"HIT for {hp - health.CurrentHP} at {t:0.0} s in {word}, he {me:0.0},{feet - floor:0.0}");
+            hp = health.CurrentHP;
+            if (t - said > 5f) { said = t; Note($"{t:0} s, {word} {left}, he {me:0.0},{feet - floor:0.0} hp {hp}, goal {goal.x:0.0}"); }
             yield return null;
         }
         way = 0f;
@@ -661,6 +693,24 @@ public static class Route {
         stills = null;
         film?.Dispose();
         film = null;
+        if (heard == null) return;
+        AudioRenderer.Stop();
+        AudioListener.volume = 0.03f;
+        heard.Dispose();
+        heard = null;
+    }
+
+    private static void Hear() {
+        int n = AudioRenderer.GetSampleCountForCaptureFrame() * (AudioSettings.speakerMode == AudioSpeakerMode.Mono ? 1 : 2);
+        using var wave = new Unity.Collections.NativeArray<float>(n, Unity.Collections.Allocator.Temp);
+        AudioRenderer.Render(wave);
+        var bytes = new byte[n * 2];
+        for (int i = 0; i < n; i++) {
+            short s = (short)(Mathf.Clamp(wave[i], -1f, 1f) * 32767f);
+            bytes[i * 2] = (byte)s;
+            bytes[i * 2 + 1] = (byte)(s >> 8);
+        }
+        heard.Write(bytes, 0, bytes.Length);
     }
 
     private static IEnumerator Shoot() {
@@ -681,6 +731,7 @@ public static class Route {
                 small.SetPixels32(to);
                 small.Apply();
                 film?.AddFrame(small);
+                if (heard != null) Hear();
                 if (still) File.WriteAllBytes($"{stills}/{frame / StillEvery:000}.png", small.EncodeToPNG());
             }
             frame++;

@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-// Lifts slowly and falls on four. Under it is no place to be; on top of it is a lift.
+// Lifts slowly and falls on four. Under it is no place to be, for nobody: whoever hunts him can be led there. On top of it is a lift.
 [RequireComponent(typeof(Rigidbody2D))]
 public class Hammer : MonoBehaviour, ICarries {
     [SerializeField] private float lift = 9f;
@@ -23,14 +24,29 @@ public class Hammer : MonoBehaviour, ICarries {
     // The plate under it is lit.
     public bool Warns => plate != null && plate.enabled;
 
+    private static readonly List<Hammer> all = new();
+    private static readonly Collider2D[] caught = new Collider2D[8];
+
     private Rigidbody2D rb;
+    private ContactFilter2D foes;
     private float low, rests;
     private bool down = true, runs;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         low = rb.position.y;
+        foes.SetLayerMask(LayerMask.GetMask("Enemy"));
+        foes.useTriggers = true;
         if (sleeps) transform.position = rb.position = new Vector2(rb.position.x, low + lift);
+    }
+
+    private void OnEnable() => all.Add(this);
+    private void OnDisable() => all.Remove(this);
+
+    // Is there one over this spot? The creatures of the engine know their hammers and turn back, until they see him and forget it.
+    public static bool Over(Vector2 at, float half) {
+        foreach (Hammer h in all) if (!h.sleeps && Mathf.Abs(at.x - h.rb.position.x) < h.size.x * 0.5f + half && at.y > h.low - h.size.y && at.y < h.low + h.lift) return true;
+        return false;
     }
 
     // Since its own blow, in blows: 0 it falls, then it lies for one, then it goes up for two and waits.
@@ -62,6 +78,13 @@ public class Hammer : MonoBehaviour, ICarries {
 
     private void Crush(Vector2 to) {
         float from = rb.position.y, high = from - to.y + 0.3f;
+        for (int i = 0, n = picture.isVisible ? Physics2D.OverlapBox(new Vector2(to.x, to.y - size.y / 2f + high / 2f - 0.2f), new Vector2(size.x - 0.6f, high), 0f, foes, caught) : 0; i < n; i++) {
+            var foe = caught[i].GetComponentInParent<EnemyHealth>();
+            if (foe == null || caught[i].bounds.center.y > from) continue;
+            IceBits.At(caught[i].bounds.center, 14, 1.6f, 10f, IceBits.Hot);
+            SoundManager.PlayFrom(SoundId.Break, foe.transform.position);
+            foe.TakeDamage(999, to);
+        }
         Collider2D hit = Physics2D.OverlapBox(new Vector2(to.x, to.y - size.y / 2f + high / 2f - 0.2f), new Vector2(size.x - 0.3f, high), 0f, playerLayers);
         if (hit == null || hit.bounds.center.y > from) return;
         var health = hit.GetComponentInParent<PlayerHealth>();

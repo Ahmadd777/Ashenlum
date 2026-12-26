@@ -43,7 +43,7 @@ public class PressAI : Foe, IArmoured, ICarries {
             float off = body.position.x - home.x;
             if (hunts) Face();
             else {
-                if (Mathf.Abs(off) > range && Mathf.Sign(off) == way || !Ahead(1.7f)) way = -way;
+                if (Mathf.Abs(off) > range && Mathf.Sign(off) == way || !Ahead(1.7f) || Hammer.Over(body.position + new Vector2(way, 1f), 1.4f)) way = -way;
                 Face(way);
             }
             Show(hunts ? "idle" : "walk");

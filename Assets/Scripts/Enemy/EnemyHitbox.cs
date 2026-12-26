@@ -5,6 +5,8 @@ public class EnemyHitbox : MonoBehaviour {
     [SerializeField] private float hitCooldown = 0.5f;
     [SerializeField] private LayerMask playerLayer;
 
+    private const float Far = 9f;
+
     private float lastHitTime = -999f;
 
     private Collider2D bodyCollider;
@@ -34,11 +36,17 @@ public class EnemyHitbox : MonoBehaviour {
 
             // Only a blow that landed starts the wait. One spent on a player who was still safe
             // used to come back half a second later, with no attack anywhere to be seen.
-            if (player != null && player.TakeDamage(damage, transform.root.position)) {
+            if (player != null && player.TakeDamage(damage, From())) {
                 lastHitTime = Time.time;
                 return;
             }
         }
+    }
+
+    // Away from whoever struck. Thorns that a creature laid far from itself throw him out of the thorns, not towards wherever it happens to be.
+    private Vector2 From() {
+        Vector2 whose = transform.root.position, here = bodyCollider.bounds.center;
+        return (whose - here).sqrMagnitude > Far * Far ? here : whose;
     }
 
     // Asked where the picture is now. The collider itself is up to a physics step behind anything

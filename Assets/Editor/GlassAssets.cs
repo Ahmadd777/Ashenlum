@@ -106,10 +106,45 @@ public static class GlassAssets {
 
     public const string Boss = Prefabs + "The First Gardener.prefab";
 
+    // What he grows in her fight, and what she throws at it (Tools/art/pixel/garden.py).
+    private static (Sprout, Bindweed) Garden(Dictionary<string, Sprite> art) {
+        Sprite[] Row(string name, int n) => Enumerable.Range(0, n).Select(i => art[$"{name}_{i}"]).ToArray();
+        SpriteRenderer Look(GameObject of, string first, int order) {
+            SpriteRenderer r = M.Renderer(new GameObject("Look"), art[first], order, skin);
+            r.transform.SetParent(of.transform, false);
+            return r;
+        }
+        var go = new GameObject("Sprout");
+        SpriteRenderer look = Look(go, "drop_0", -1);
+        var cap = new GameObject("Step") { layer = LayerMask.NameToLayer("Ground") };
+        cap.transform.SetParent(go.transform, false);
+        var rb = cap.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        BoxCollider2D top = M.Box(cap, new Vector2(0f, -0.2f), new Vector2(4.6f, 0.4f), false);
+        PlaceBuilder.Through(top);
+        var plant = go.AddComponent<Sprout>();
+        M.Set(plant, "look", look, "seed", art["drop_0"], "step", cap.AddComponent<LiftBasket>(), "top", top);
+        List(plant, "grows", Row("grow", 7));
+        List(plant, "opens", Row("open", 2));
+        List(plant, "blooms", Row("red", 2).Concat(Row("cream", 2)).Concat(Row("lilac", 2)).ToArray());
+        List(plant, "cuts", Row("cut", 3));
+        Sprout grows = Save<Sprout>(go);
+
+        go = new GameObject("Bindweed") { layer = LayerMask.NameToLayer("Breakable") };
+        look = Look(go, "husk_0", 2);
+        BoxCollider2D body = M.Box(go, new Vector2(0f, 1f), new Vector2(2.4f, 2.2f), true);
+        var weed = go.AddComponent<Bindweed>();
+        M.Set(weed, "look", look, "seed", art["husk_0"], "body", body, "cut", art["weed_3"], "pricks", M.Hitbox(go.transform, "Pricks", LayerMask.NameToLayer("EnemyAttack"), new Vector2(0f, 0.7f), new Vector2(1.9f, 1.2f), 8));
+        List(weed, "winds", Row("weed", 3));
+        return (grows, Save<Bindweed>(go));
+    }
+
     // The second boss. Sizes are in units from the ground between her feet, looking right.
     private static void First() {
         int foe = LayerMask.NameToLayer("Enemy"), blow = LayerMask.NameToLayer("EnemyAttack");
-        Dictionary<string, Sprite> art = Sheet("FirstGardener");
+        Dictionary<string, Sprite> art = Sheet("FirstGardener"), grown = Sheet("Bloom");
+        (Sprout sprout, Bindweed weed) = Garden(grown);
         var go = new GameObject("The First Gardener") { layer = foe };
         Transform visual = new GameObject("Visual") { layer = foe }.transform;
         visual.SetParent(go.transform, false);
@@ -128,12 +163,15 @@ public static class GlassAssets {
         marker.transform.SetParent(go.transform, false);
         var glow = M.Light(go.transform, "Glow", new Vector2(0f, 2.6f), 7f, 0.35f);
         LumenDropper lumens = M.Dropper(go.transform, 55, 70);
+        SpriteRenderer vines = M.Renderer(new GameObject("Vines"), grown["hold_0"], 3, skin);
+        vines.transform.SetParent(go.transform, false);
         FirstGardener boss = go.AddComponent<FirstGardener>();
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
-            "title", "The First Gardener", "cry", (int)SoundId.MatriarchCry, "seedPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Spat Seed.prefab").GetComponent<SpatSeed>(),
+            "title", "The First Gardener", "cry", (int)SoundId.MatriarchCry, "sproutPrefab", sprout, "weedPrefab", weed, "vines", vines,
             // The first from the neck to the points of the shears, the second from her hat to where the points are at the top of her stretch.
             "low", M.Hitbox(visual, "Low", blow, new Vector2(5.3f, 1f), new Vector2(5.6f, 1.3f), 16),
             "high", M.Hitbox(visual, "High", blow, new Vector2(1.9f, 7f), new Vector2(2.6f, 5f), 14));
+        List(boss, "holds", grown["hold_0"], grown["hold_1"], grown["hold_2"], grown["hold_3"]);
         PrefabUtility.SaveAsPrefabAsset(go, Boss);
         Object.DestroyImmediate(go);
     }

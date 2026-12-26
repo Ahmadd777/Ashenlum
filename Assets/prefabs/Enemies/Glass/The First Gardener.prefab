@@ -660,6 +660,7 @@ Transform:
   - {fileID: 2255125674059038763}
   - {fileID: 7058440602240423286}
   - {fileID: 6571497970196586797}
+  - {fileID: 7354308867546168344}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2176697593348732335
@@ -705,28 +706,134 @@ MonoBehaviour:
   - 0.82
   low: {fileID: 2962671995755669932}
   high: {fileID: 6174273588765028853}
-  seedPrefab: {fileID: 4427387745289272537, guid: 1f3a87acd8912244196a3cd500b0cc7a, type: 3}
+  sproutPrefab: {fileID: 8778680120535431358, guid: 787555d051b631c4f89795c6491befb8, type: 3}
+  weedPrefab: {fileID: 3475541305727978623, guid: 79a1aa3d8f76fe641909efad94bf0d00, type: 3}
+  vines: {fileID: 1241310612400489772}
+  holds:
+  - {fileID: 418694288, guid: f5422fe53201faa4a87f2a575559e790, type: 3}
+  - {fileID: -845294884, guid: f5422fe53201faa4a87f2a575559e790, type: 3}
+  - {fileID: -330324907, guid: f5422fe53201faa4a87f2a575559e790, type: 3}
+  - {fileID: 983217727, guid: f5422fe53201faa4a87f2a575559e790, type: 3}
   hand: {x: 3, y: 5}
+  wound: {fileID: 0}
+  bloomWorth: 30
+  scratch: 0.3
+  seedAfter: 2
+  temper: 3
+  throws: 12
+  nearest: 8
   walk: 6.5
+  hurry:
+  - 1
+  - 1.2
+  - 1.65
   comesFor: 1.5
   cutsFrom: 8.5
+  noticeTime: 0.45
   tellTime: 0.9
   lungeSpeed: 34
   lungeFor: 7
   shutFor: 0.12
   liftTime: 0.75
-  stuckTime:
-  - 2.8
-  - 2.5
-  - 2.2
   secondTell: 0.5
   aimTime: 0.8
   leap: 4.6
   leapTime: 0.62
   over: 3.4
   shakeTime: 0.85
-  pull: 30
-  apart: 4.5
+  sowsFrom: 8
+  sowsEvery: 10
+--- !u!1 &7221232723757154399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7354308867546168344}
+  - component: {fileID: 1241310612400489772}
+  m_Layer: 0
+  m_Name: Vines
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7354308867546168344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7221232723757154399}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2921275158182473577}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1241310612400489772
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7221232723757154399}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 024a2f54a7695ac46aad39213c40b4fe, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 3
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 418694288, guid: f5422fe53201faa4a87f2a575559e790, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 8.5, y: 8.5}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &7674675179926766812
 GameObject:
   m_ObjectHideFlags: 0

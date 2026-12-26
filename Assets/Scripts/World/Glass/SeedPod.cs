@@ -32,7 +32,11 @@ public class SeedPod : MonoBehaviour, IDamageable {
         return false;
     }
 
-    private void OnEnable() => all.Add(this);
+    private void OnEnable() {
+        all.Add(this);
+        // Put away in the middle of its life (a fight does that) it begins again as a seed.
+        if (busy) { busy = false; Show(false); }
+    }
     private void OnDisable() => all.Remove(this);
 
     // For whoever cannot leave a step alone: the nearest one that stands.
