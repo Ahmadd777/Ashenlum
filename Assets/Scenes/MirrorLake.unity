@@ -424662,6 +424662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spike
   damageAmount: 15
   ejectPlayer: 1
+  bottomless: 0
   points:
   - {fileID: 1985567488}
   - {fileID: 398097448}
@@ -427323,7 +427324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7351760623c08ac438539e38f5bd703d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  sceneToLoad: DimArchive
+  sceneToLoad: Book
   targetEntranceId: Archive_2
 --- !u!114 &2104266890
 MonoBehaviour:
@@ -427388,6 +427389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spike
   damageAmount: 15
   ejectPlayer: 1
+  bottomless: 0
   points:
   - {fileID: 1383497370}
   - {fileID: 1793436458}

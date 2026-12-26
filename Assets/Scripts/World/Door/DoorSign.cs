@@ -42,6 +42,7 @@ public class DoorSign : MonoBehaviour {
         "Engine"      => new Color(1f, 0.62f, 0.28f),
         "CinderWorks" => new Color(1f, 0.55f, 0.22f),
         "Sky"         => new Color(0.56f, 0.91f, 1f),
+        "Book"        => new Color(0.96f, 0.83f, 0.44f),
         "DimArchive"  => new Color(0.62f, 0.58f, 1f),
         "MirrorLake"  => new Color(0.8f, 0.97f, 0.98f),
         "Ascent"      => new Color(1f, 0.74f, 0.36f),

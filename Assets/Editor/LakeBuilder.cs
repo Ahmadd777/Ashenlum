@@ -85,7 +85,7 @@ public static class LakeBuilder {
     }
 
     private static void Populate() {
-        Door("DoorToArchive", new Vector2(-6f, 1.25f), "Lake_1", "DimArchive", "Archive_2", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
+        Door("DoorToArchive", new Vector2(-6f, 1.25f), "Lake_1", "Book", "Archive_2", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
         Door("DoorToHollow", new Vector2(297f, 33.25f), "Lake_2", "Glass", "Right_5", new Vector2(11f, 1.5f), new Vector2(2f, 6f));
         Door("DoorToMire", new Vector2(297f, 1.25f), "Lake_3", "Mire", "Mire_4", new Vector2(11f, 1.5f), new Vector2(2f, 6f));
         Rest("lake_checkpoint", 91f, 0f); Rest("lake_mirror_checkpoint", 185f, 32f);

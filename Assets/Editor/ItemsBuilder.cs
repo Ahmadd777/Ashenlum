@@ -24,7 +24,7 @@ public static class ItemsBuilder {
         Chart("Street", "Chart of the Drowned Street", 100);
         Chart("Engine", "Chart of the Engine", 120);
         Chart("Sky", "Chart of the Tied Sky", 140);
-        Chart("DimArchive", "Chart of the Archive", 160);
+        Chart("Book", "Chart of the Painted Book", 160);
         Chart("MirrorLake", "Chart of the Lake", 180);
         Good<TalismanSlot>("Talismen/Talisman Slot", "talisman-slot", "Hollow Setting", "Room to wear one more talisman.", "socket");
         MireAssets.Set(made[^1], "baseCost", 400, "costIncrease", 0);

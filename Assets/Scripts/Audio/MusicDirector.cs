@@ -35,6 +35,7 @@ public class MusicDirector : MonoBehaviour {
         // Its own four blows are its music (Beat). A tune beside them would drift away with the first pause.
         { "Engine", new Place(null, "AirCinder") },
         { "Sky", new Place("Spires", "AirSpires") },
+        { "Book", new Place("Archive", "AirArchive") },
         { "DimArchive", new Place("Archive", "AirArchive") },
         { "MirrorLake", new Place("Lake", "AirLake") },
         { "Shop", new Place("Shop", "AirShop", false) },

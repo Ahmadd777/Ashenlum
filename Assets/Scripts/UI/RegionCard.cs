@@ -33,6 +33,7 @@ public class RegionCard : MonoBehaviour {
         "Engine"      => "Listen, then walk",
         "CinderWorks" => "The fires went out. Not all of them.",
         "Sky"         => "It only wanted to leave",
+        "Book"        => "What is written here has happened",
         "DimArchive"  => "Read quietly. It is listening.",
         "MirrorLake"  => "Somebody down there is still you",
         "Ascent"      => "Everything you crossed, once more",

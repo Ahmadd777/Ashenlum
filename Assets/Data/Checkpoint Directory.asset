@@ -41,11 +41,11 @@ MonoBehaviour:
     displayName: Under the Nest
     scene: Sky
   - id: archive_checkpoint
-    displayName: Dim Archive
-    scene: DimArchive
+    displayName: The Painted Book
+    scene: Book
   - id: archive_desk_checkpoint
-    displayName: Before the Last Desk
-    scene: DimArchive
+    displayName: Before the Last Page
+    scene: Book
   - id: lake_checkpoint
     displayName: Mirror Lake
     scene: MirrorLake

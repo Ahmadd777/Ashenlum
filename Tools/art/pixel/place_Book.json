@@ -112,7 +112,7 @@
 "file": "margin_1",
 "at": [
 9.1875,
-24.0
+38.0
 ],
 "order": -9,
 "follow": 0.0
@@ -238,7 +238,7 @@
 "file": "leaf_step",
 "at": [
 7.5,
-24.75
+41.75
 ],
 "order": -3,
 "follow": 0.0
@@ -247,7 +247,7 @@
 "file": "leaf_step",
 "at": [
 11.5,
-30.15
+47.15
 ],
 "order": -3,
 "follow": 0.0
@@ -256,7 +256,7 @@
 "file": "leaf_step",
 "at": [
 7.5,
-35.55
+52.55
 ],
 "order": -3,
 "follow": 0.0
@@ -265,34 +265,7 @@
 "file": "leaf_step",
 "at": [
 11.5,
-40.95
-],
-"order": -3,
-"follow": 0.0
-},
-{
-"file": "leaf_step",
-"at": [
-7.5,
-46.35
-],
-"order": -3,
-"follow": 0.0
-},
-{
-"file": "leaf_step",
-"at": [
-11.5,
-51.75
-],
-"order": -3,
-"follow": 0.0
-},
-{
-"file": "leaf_step",
-"at": [
-7.5,
-57.150000000000006
+57.95
 ],
 "order": -3,
 "follow": 0.0
@@ -374,6 +347,15 @@
 "at": [
 118.0,
 20.0625
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "thread",
+"at": [
+123.5,
+14.6625
 ],
 "order": -3,
 "follow": 0.0
@@ -566,6 +548,42 @@
 ],
 "order": 43,
 "follow": 0.0
+},
+{
+"file": "niche",
+"at": [
+196.0,
+92.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "l8",
+"at": [
+176.0,
+82.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "thick",
+"at": [
+246.0,
+0.0
+],
+"order": -14,
+"follow": 0.0
+},
+{
+"file": "tome_tops",
+"at": [
+240.0,
+75.5
+],
+"order": 0,
+"follow": 0.0
 }
 ],
 "solids": [
@@ -708,13 +726,13 @@
 "name": "court left",
 "line": [
 132.0,
-35.0,
+34.8,
 132.8,
-35.0,
+34.8,
 132.8,
-8.0,
+21.0,
 132.0,
-8.0
+21.0
 ],
 "through": false,
 "closed": true
@@ -881,9 +899,9 @@
 "name": "leaf 13",
 "line": [
 7.7,
-26.0,
+43.0,
 12.3,
-26.0
+43.0
 ],
 "through": true,
 "closed": false
@@ -892,9 +910,9 @@
 "name": "leaf 14",
 "line": [
 11.7,
-31.4,
+48.4,
 16.3,
-31.4
+48.4
 ],
 "through": true,
 "closed": false
@@ -903,9 +921,9 @@
 "name": "leaf 15",
 "line": [
 7.7,
-36.8,
+53.8,
 12.3,
-36.8
+53.8
 ],
 "through": true,
 "closed": false
@@ -914,42 +932,9 @@
 "name": "leaf 16",
 "line": [
 11.7,
-42.2,
+59.2,
 16.3,
-42.2
-],
-"through": true,
-"closed": false
-},
-{
-"name": "leaf 17",
-"line": [
-7.7,
-47.6,
-12.3,
-47.6
-],
-"through": true,
-"closed": false
-},
-{
-"name": "leaf 18",
-"line": [
-11.7,
-53.0,
-16.3,
-53.0
-],
-"through": true,
-"closed": false
-},
-{
-"name": "leaf 19",
-"line": [
-7.7,
-58.4,
-12.3,
-58.4
+59.2
 ],
 "through": true,
 "closed": false
@@ -1042,6 +1027,17 @@
 21.0,
 123.9,
 21.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "thread 7",
+"line": [
+123.6,
+15.6,
+129.4,
+15.6
 ],
 "through": true,
 "closed": false
@@ -1158,6 +1154,21 @@
 "closed": true
 },
 {
+"name": "top of the page",
+"line": [
+12.0,
+38.0,
+54.0,
+38.0,
+54.0,
+37.2,
+12.0,
+37.2
+],
+"through": false,
+"closed": true
+},
+{
 "name": "floor",
 "line": [
 10.0,
@@ -1186,15 +1197,274 @@
 ],
 "through": false,
 "closed": true
+},
+{
+"name": "left of the niche",
+"line": [
+195.4,
+101.0,
+196.4,
+101.0,
+196.4,
+91.5,
+195.4,
+91.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "l8",
+"line": [
+176.0,
+86.0,
+190.0,
+86.0,
+189.8,
+85.5,
+176.2,
+85.5
+],
+"through": false,
+"closed": true
+},
+{
+"name": "page edge above",
+"line": [
+246.0,
+104.0,
+300.0,
+104.0,
+300.0,
+68.0,
+246.0,
+68.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "page edge below",
+"line": [
+245.8,
+60.0,
+300.0,
+60.0,
+300.0,
+-10.0,
+245.8,
+-10.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "left edge",
+"line": [
+-3.0,
+104.0,
+-1.0,
+104.0,
+-1.0,
+22.0,
+-3.0,
+22.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "sky of the page",
+"line": [
+-3.0,
+104.0,
+300.0,
+104.0,
+300.0,
+101.0,
+-3.0,
+101.0
+],
+"through": false,
+"closed": true
 }
 ],
 "bridges": [],
 "lifts": [],
-"rooms": [],
-"doors": [],
-"things": [],
+"rooms": [
+{
+"name": "The Painted Book",
+"at": [
+0,
+0,
+300,
+100
+],
+"view": [
+0,
+0,
+300,
+100
+]
+}
+],
+"doors": [
+{
+"name": "DoorToLake",
+"id": "Archive_2",
+"to": "MirrorLake",
+"target": "Lake_1",
+"at": [
+1.2,
+14.0
+],
+"offset": [
+6.0,
+1.5
+],
+"size": [
+2.0,
+7.0
+]
+}
+],
+"things": [
+{
+"kind": "rest",
+"id": "archive_checkpoint",
+"what": "The Painted Book",
+"x": 199.0,
+"y": 60.0
+},
+{
+"kind": "rest",
+"id": "archive_desk_checkpoint",
+"what": "Before the Last Page",
+"x": 70.0,
+"y": 20.0
+},
+{
+"kind": "prize",
+"id": "archive_shelf_strength",
+"what": "strength|Assets/Data/Strengths/StrengthUpgrade.asset",
+"x": 203.0,
+"y": 92.0
+},
+{
+"kind": "foe",
+"id": "book_foe_0",
+"what": "Enemies/Book/Blot",
+"x": 165.0,
+"y": 47.0
+},
+{
+"kind": "foe",
+"id": "book_foe_1",
+"what": "Enemies/Book/Ink Heron",
+"x": 192.0,
+"y": 35.0
+},
+{
+"kind": "foe",
+"id": "book_foe_2",
+"what": "Enemies/Book/Blot",
+"x": 216.0,
+"y": 23.0
+},
+{
+"kind": "foe",
+"id": "book_foe_3",
+"what": "Enemies/Book/Letters",
+"x": 155.0,
+"y": 12.0
+},
+{
+"kind": "foe",
+"id": "book_foe_4",
+"what": "Enemies/Book/Ink Heron",
+"x": 100.0,
+"y": 30.0
+},
+{
+"kind": "foe",
+"id": "book_foe_5",
+"what": "Enemies/Book/Letters",
+"x": 34.0,
+"y": 38.0
+},
+{
+"kind": "foe",
+"id": "book_foe_6",
+"what": "Enemies/Book/Blot",
+"x": 36.0,
+"y": 60.0
+},
+{
+"kind": "money",
+"id": "book_money_0",
+"what": "",
+"x": 226.0,
+"y": 23.0
+},
+{
+"kind": "money",
+"id": "book_money_1",
+"what": "",
+"x": 140.0,
+"y": 12.0
+},
+{
+"kind": "money",
+"id": "book_money_2",
+"what": "",
+"x": 183.0,
+"y": 86.0
+},
+{
+"kind": "money",
+"id": "book_money_3",
+"what": "",
+"x": 28.0,
+"y": 60.0
+},
+{
+"kind": "money",
+"id": "book_money_4",
+"what": "",
+"x": 16.0,
+"y": 38.0
+},
+{
+"kind": "money",
+"id": "book_money_5",
+"what": "",
+"x": 89.0,
+"y": 30.0
+}
+],
 "seeds": [],
-"throats": [],
+"throats": [
+{
+"picture": "Sky_Book",
+"at": [
+266.0,
+64.0
+],
+"above": 11.5,
+"way": [
+1,
+0
+],
+"id": "Archive_1",
+"to": "Sky",
+"target": "Spires_2",
+"enter": [
+231.0,
+60.1
+],
+"reach": 0.0
+}
+],
 "ins": [],
 "streams": [],
 "tied": [],
@@ -1256,10 +1526,30 @@
 ]
 }
 ],
+"papers": [
+{
+"name": "page_fold",
+"x": 135.6,
+"y": 60,
+"high": 40
+},
+{
+"name": "page_niche",
+"x": 211.6,
+"y": 92,
+"high": 8
+}
+],
 "deep": [
 -20,
 -9,
-290,
+246,
 2.6
+],
+"edge": [
+0,
+0,
+300,
+100
 ]
 }

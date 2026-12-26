@@ -184,6 +184,32 @@ def sky_glass(half=22, high=22):                         # up and down through t
     keep = p.m.copy(); sk.link(p, (X(7.6), -4), (X(7.6), H_ + 4), ('2c3550', '9db0c6'), 1.15); p.m[:] = keep | (np.abs(xx - X(7.6)) < 5) & p.m
     return np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')])
 ONLY = sys.argv[1:]
-for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky), ('Sky_Glass', sky_glass)):
+def sky_book(half=26, high=11.5):                        # from the tied-down sky into the painted book. Left the book (its middle 266, 64), right the sky (16, 80)
+    from tomes import TOMES, SKIN, spines, shelf, cabinet
+    w.size(half * 2 * D, int(high * 2 * D)); p = Pic(); xx, yy = w.xx, w.yy; x = (xx + .5) / D - half; y = high - (yy + .5) / D; n = clumps(71); n = (n - n.min()) / (n.max() - n.min())
+    cabinet(p, x, y); spines(p, x, y); shelf(p, x, y)
+    # the way of the worm: round bites, never a straight wall
+    c = np.arange(-24, 27, 2.6); r = np.random.default_rng(9); hole = np.zeros(x.shape, bool)
+    for v in c: hole |= np.hypot((x - v) / 1.15, y - r.uniform(-.5, .5)) < r.uniform(3.5, 4.3)
+    hole |= (np.abs(x) < 27) & (y > -4) & (y < 1.6); hole &= (y > -4) & p.m; body = p.m.copy()
+    # inside: the edges of ten thousand pages, and the boards of every book between them. Bright where the page is, bright where the sky is
+    k = np.random.default_rng(5).random(w.W + 40); wob = (1.6 * np.sin(yy / 31.) + 1.2 * np.sin(yy / 11. + 1)).astype(int); q = k[np.clip(xx + wob, 0, w.W + 39)]; lit = np.maximum(rise(-x, 4, 19), .75 * rise(x, 12, 23)) + .22 * (n - .5) - np.abs(y) * .018
+    for a_, (c0, c1, c2) in ((-9, ('4e3a3e', '5e4844', '3a2a38')), (.16, ('6e5446', '806450', '513c40')), (.36, ('927450', 'a5875c', '6e5446')), (.58, ('b89a62', 'c9ae76', '927450')), (.80, ('d6be8c', 'e4d0a2', 'b0905c'))): m = hole & (lit > a_); p.put(m, c0); p.put(m & (q > .62), c1); p.put(m & (q < .2), c2)
+    for l, W_, top, ci, kind in TOMES:
+        for v, s_ in ((l, 1), (l + W_ - .55, -1)): b = hole & (x + wob / D * .4 > v) & (x + wob / D * .4 < v + .55); p.put(b, SKIN[ci][1]); p.put(b & (lit > .3), SKIN[ci][0]); p.put(b & (np.abs(x + wob / D * .4 - v - .28) > .2), '1f1626')
+    # its rim: torn paper, light on the upper side of what lies below
+    from scipy import ndimage as nd
+    d = nd.distance_transform_edt(~hole); rim = body & ~hole & (d < 5); p.put(rim, '2a1c2a'); p.put(rim & (d < 3), 'e0ca98'); p.put(rim & (d < 1.5), 'fff6dc'); p.put(rim & (y > 0) & (d < 3), 'a5875c'); p.put(rim & (y > 0) & (d < 1.5), 'c9ae76')
+    di = nd.distance_transform_edt(hole); p.put(hole & (di < 7) & (y > 0), '33242f'); p.put(hole & (di < 4) & (y > 0), '241a28')
+    # what he walks on: pages pressed flat, with a golden line like every line in the book
+    f = body & (y <= -4) & (y > -4.62); p.put(f, 'e8d5a8'); v = (-4 - y) * D; p.put(f & (v < 5), 'd6992a'); p.put(f & (v < 2), 'f4d470'); p.put(f & (v < 1), 'fff6cc'); p.put(f & (v >= 4) & (v < 5), '8c561c'); p.put(f & (v >= 6) & (((xx * 7) % 23) < 2), 'b0905c')
+    # holes the light falls through, and the one who made all this
+    for a_, b_, s_ in ((-9.4, 1.5, .55), (-2.2, 2.1, .4), (4.1, 1.2, .5), (9.4, 2.2, .42)): m = np.hypot(x - a_, y - b_) < s_; p.put(np.hypot(x - a_, y - b_) < s_ + .14, '2a1c2a'); p.put(m, 'f4dc8c'); p.put(m & (y > b_), 'fff6cc'); ray = hole & (np.abs((x - a_) - (b_ - y) * .42) < s_ * .8) & (y < b_ - s_); p.a[ray] = np.minimum(255, p.a[ray] * 1.14 + 10).astype('u1')
+    m0 = np.hypot((x - 1.) / 1.35, y + 1.9) < 1.05; p.put(np.hypot((x - 1.) / 1.35, y + 1.9) < 1.2, 'c9ae76'); p.put(m0, '1c1420')
+    for i in range(4): m = m0 & (np.hypot(x - 1.55 + i * .5, y + 2.15 - .12 * i) < .66 - .05 * i) if i else m0 & (np.hypot(x - 1.5, y + 2.1) < .72); p.put(m & np.True_, ('f0dcc0', 'dcc0a4', 'c4a48e', 'a88a80')[i]) if i else None
+    m = m0 & (np.hypot(x - 1.5, y + 2.1) < .72); p.put(m, 'f0dcc0'); p.put(m & (y < -2.4), 'd0ac94'); [p.put(m0 & (np.hypot(x - e, y + 1.95) < .2), '1c1420') for e in (1.35, 1.8)]; [p.put(m0 & (np.hypot(x - e + .05, y + 1.88) < .07), 'fff6dc') for e in (1.35, 1.8)]
+    e = -20.2 + .22 * noise(17, 2, 8)[:, :1] + .1 * noise(4, 1, 9)[:, :1]; m = p.m & (x > e) & (x < e + .85) & ~(hole & (d > 9)); p.put(m, 'f2e6c8'); p.put(m & (x < e + .14), 'fffaf0'); p.put(m & (x > e + .7), 'a5834e'); p.put(p.m & (x >= e + .85) & (x < e + 1.15) & ~hole, '6a4e3c')
+    p.m &= (x > e); return np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')])
+for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine), ('Engine_Sky', engine_sky), ('Sky_Glass', sky_glass), ('Sky_Book', sky_book)):
     if ONLY and name not in ONLY: continue
     a = fn(); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); o = Image.new('RGB', im.size, (120, 60, 120)); o.paste(im, (0, 0), im); o.save(f'{ROOT}/Temp/places/throat_{name}.png'); print(name, im.size)

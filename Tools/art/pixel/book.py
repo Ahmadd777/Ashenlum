@@ -11,7 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 D = 16; BOX = (0, 0, 248, 100); art = {}
 PAPER, PLIGHT, PSHADE, STAIN, PEDGE = 'e8d5a8', 'f2e4c0', 'dac390', 'c9ae76', 'a5834e'
 INK, INKD, INKL = '2f2860', '1b163c', '5a50a0'; RED, REDD, REDL = 'b4302c', '741a26', 'e2684c'; BLUE, BLUED, BLUEL = '2d5ca4', '1b3670', '6a9ed0'; GREEN, GREEND, GREENL = '4a7f52', '2a5038', '8ab468'; GOLD, GOLDD, GOLDL, GOLDW = 'd6992a', '8c561c', 'f4d470', 'fff6cc'; ROSE, ROSED = 'd99a8c', 'a8605e'
-book = dict(box=BOX, start=[231., 61.1], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[], doors=[], things=[], seeds=[], throats=[], ins=[], streams=[], tied=[], reads=[])
+book = dict(box=BOX, start=[231., 61.1], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[], doors=[], things=[], seeds=[], throats=[], ins=[], streams=[], tied=[], reads=[], papers=[])
 def keep(name, a): a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im
 def save(name, p, clear=True): keep(name, np.dstack([p.a, np.where(p.m, 255, 0).astype('u1') if clear else np.full(p.m.shape, 255, 'u1')]))
 def piece(name, W, H, fn): w.size(int(W), int(H)); p = Pic(); fn(p); save(name, p)
@@ -96,7 +96,7 @@ def court(p):                                                                   
     for x, h_, c1 in ((c - 104, 92, (GREEN, GREEND, GREENL)), (c + 214, 98, (BLUE, '122a5c', BLUEL)), (c + 268, 90, (ROSE, ROSED, 'f2d0c0'))): bird(p, x, fl - 2, h_, *c1, False, 1 if x < c else -1)
     # the hole has the shape of who stood there. A long tail, open wings
     x, y = c + 128, fl - 84; hole = p.poly([(x - 6, y + 82), (x - 16, y + 30), (x - 20, y - 6), (x - 62, y - 44), (x - 66, y - 84), (x - 34, y - 58), (x - 14, y - 46), (x - 12, y - 78), (x + 2, y - 96), (x + 22, y - 84), (x + 14, y - 70), (x + 12, y - 46), (x + 34, y - 60), (x + 66, y - 90), (x + 60, y - 46), (x + 20, y - 4), (x + 18, y + 34), (x + 30, y + 60), (x + 46, y + 80), (x + 14, y + 70), (x + 4, y + 86)]); torn(p, hole); night(p, hole, y - 96, y + 86, 26)
-piece('court', 38 * D, 27 * D, court); hang('court', 132, 35, -8); stand('frame of the court', [(132, 35), (170, 35), (170, 34.2), (132, 34.2)]); stand('ground of the court', [(132.8, 12), (170, 12), (170, 8), (132.8, 8)], False, True); stand('court left', [(132, 35), (132.8, 35), (132.8, 8), (132, 8)], False, True)
+piece('court', 38 * D, 27 * D, court); hang('court', 132, 35, -8); stand('frame of the court', [(132, 35), (170, 35), (170, 34.2), (132, 34.2)]); stand('ground of the court', [(132.8, 12), (170, 12), (170, 8), (132.8, 8)], False, True); stand('court left', [(132, 34.8), (132.8, 34.8), (132.8, 21), (132, 21)], False, True)
 line('l5', 'AND THE COURT WAS GLAD', 170, 202, 12, BLUE, RED)
 # the margins: a vine grown out of the book's own foot. Its leaves carry him
 def margin(sd):
@@ -105,8 +105,8 @@ def margin(sd):
     return f
 def step(p): y = 7; m = (np.abs(w.xx - 40) < 38 * np.sqrt(np.clip(1 - ((w.yy - y) / 13.) ** 2, 0, 1)) - 0) & (w.yy >= y); p.put(m, GREENL); p.put(m & (w.yy > y + 4), GREEN); p.put(m & (w.yy > y + 9), GREEND); p.put(m & (np.abs(w.yy - y - 5 - np.abs(w.xx - 40) % 12 * .3) < .7), GREENL); p.put((np.abs(w.xx - 40) < 38) & (w.yy >= y - 3) & (w.yy < y), GOLD); p.put((np.abs(w.xx - 40) < 38) & (w.yy == y - 3), GOLDW)
 piece('leaf_step', 80, 24, step)
-for i, (x, y0, h_) in enumerate(((236, 8, 88), (12, 24, 72))): piece(f'margin_{i}', 90, h_ * D, margin(i + 3)); hang(f'margin_{i}', x, y0 + h_, -9, (45, 0))
-for i, (x, y) in enumerate([(233 + 4 * (i % 2), 16 + i * 5.4) for i in range(8)] + [(233 + 4 * (i % 2), 65 + i * 5.4) for i in range(5)] + [(10 + 4 * (i % 2), 26 + i * 5.4) for i in range(7)]): hang('leaf_step', x, y, -3, (40, 4)); stand(f'leaf {i}', [(x - 2.3, y), (x + 2.3, y)])
+for i, (x, y0, h_) in enumerate(((236, 8, 88), (12, 38, 58))): piece(f'margin_{i}', 90, h_ * D, margin(i + 3)); hang(f'margin_{i}', x, y0 + h_, -9, (45, 0))
+for i, (x, y) in enumerate([(233 + 4 * (i % 2), 16 + i * 5.4) for i in range(8)] + [(233 + 4 * (i % 2), 65 + i * 5.4) for i in range(5)] + [(10 + 4 * (i % 2), 43 + i * 5.4) for i in range(4)]): hang('leaf_step', x, y, -3, (40, 4)); stand(f'leaf {i}', [(x - 2.3, y), (x + 2.3, y)])
 line('top', 'AND WHAT BURNS HERE IS LOST', 196, 230, 92, RED, BLUE)
 
 # ==== THE FOLD ====   where the two pages go into the dark. The thread that holds them is his ladder
@@ -116,7 +116,7 @@ def fold(p):
 piece('fold', 13 * D, 100 * D, fold); hang('fold', 117.5, 100, -20)
 def thread(p): y = 5; m = (w.yy >= y) & (w.yy < y + 6); p.put(m, RED); p.put(m & (w.yy < y + 1), GOLDW); p.put(m & (w.yy == y + 1), GOLDL); p.put(m & (w.yy > y + 4), REDD); p.put(m & (((w.xx + w.yy * 2) % 12) < 2) & (w.yy > y + 1), REDD); [ball(p, a, y + 5, 5, RED, REDD, REDL) for a in (7, w.W - 8)]
 piece('thread', 6 * D, 20, thread)
-for i, (x, y) in enumerate(((121, 54), (126.5, 48.6), (121, 43), (126.5, 37.4), (121, 32), (126.5, 26.4), (121, 21))): hang('thread', x, y, -3, (48, 5)); stand(f'thread {i}', [(x - 2.9, y), (x + 2.9, y)])
+for i, (x, y) in enumerate(((121, 54), (126.5, 48.6), (121, 43), (126.5, 37.4), (121, 32), (126.5, 26.4), (121, 21), (126.5, 15.6))): hang('thread', x, y, -3, (48, 5)); stand(f'thread {i}', [(x - 2.9, y), (x + 2.9, y)])
 
 # ==== THE LEFT PAGE ====
 read('THE BIRD BURNED AND', 83, 60)
@@ -143,11 +143,53 @@ for ch, x, y, C in zip('NIGHT', (48, 55.2, 62.4, 70, 77.4), (57, 52, 56, 51, 55.
 line('l7', 'AND IT WAS', 26, 44, 60, RED, BLUE); line('desk', 'NEVER ASK', 56, 80, 20, BLUE, RED)
 # the page of the Librarian: ruled, empty, waiting
 def empty(p): xx, yy = w.xx, w.yy; m = frame(p, 0, 0, w.W, w.H, 11); p.put(m, 'f4e9cc'); p.put(m & (noise(80, 2, 5) > .6), 'eee0be'); [p.put(m & (yy == y), 'd8a090') for y in range(76, w.H - 20, 52)]; [p.put(m & (xx == x), 'd06a58') for x in (52, 57, w.W - 53)]
-piece('empty', 42 * D, 24 * D, empty); hang('empty', 12, 38, -9); line('floor', 'WHAT IS WRITTEN HERE HAS HAPPENED', 10, 56, 14, INK, RED); line('out', 'AMEN', 0, 10, 14, BLUE, RED)
+piece('empty', 42 * D, 24 * D, empty); hang('empty', 12, 38, -9); stand('top of the page', [(12, 38), (54, 38), (54, 37.2), (12, 37.2)], False, True); line('floor', 'WHAT IS WRITTEN HERE HAS HAPPENED', 10, 56, 14, INK, RED); line('out', 'AMEN', 0, 10, 14, BLUE, RED)
 # the foot of the book: ink that never dried
 def ink(p): xx, yy = w.xx, w.yy; h = 20 + 6 * np.sin(xx / 640. * 2 * np.pi * 3) + 4 * np.sin(xx / 640. * 2 * np.pi * 7 + 1); m = yy > h; p.put(m, INK); p.put(m & (yy < h + 3), INKL); p.put(m & (yy > h + 14 + 5 * np.sin(xx / 640. * 2 * np.pi * 5)), '251f50'); p.put(m & (yy > h + 32 + 6 * np.sin(xx / 640. * 2 * np.pi * 4 + 2)), INKD); [p.put(m & (np.abs(xx - a) < 22 - np.abs(yy - h - 8) * 6) & (np.abs(yy - h - 8) < 2), '8a80cc') for a in (90, 260, 330, 520)]
 piece('ink', 640, 5 * D, ink); [hang('ink', x, 4.6, 43) for x in range(-40, 280, 40)]
-book['deep'] = [-20, -9, 290, 2.6]
+book['deep'] = [-20, -9, 246, 2.6]
+# what reads: a golden feather with its light. It runs along the line, and what it has read is gone
+def quill(p):
+    xx, yy = w.xx, w.yy; g = np.clip(1 - np.abs(xx - 12) / 12., 0, 1) * np.clip(1 - np.abs(yy - 66) / 66., 0, 1); [p.put(g > a, c) for a, c in ((.52, 'f4dc8c'), (.72, 'fff0b8'))]
+    q = p.poly(curve([(12, 70), (5, 48), (6, 24), (22, 4), (21, 26), (16, 50), (12, 70)]).tolist(), GOLD); p.put(q & (xx < 11), GOLDL); p.put(q & ((xx + yy) % 9 < 1), GOLDD); p.put(edge(q, 1), GOLDW); p.line([(20, 8), (12, 50), (11, 74)], GOLDD); p.put((np.abs(xx - 11) < 2) & (yy > 70) & (yy < 80), GOLDW)
+piece('quill', 28, 82, quill)
+# ==== PAPER THAT BURNS ====   loose pages across a way. Only a flame opens them: near death his dash is one
+def sheet(H_, sd):
+    r = np.random.default_rng(sd); W_ = 92; w.size(W_, H_); xx, yy = w.xx, w.yy; side = 6 + 3 * noise(23, 2, sd)[:, :1]; m = (xx > side) & (xx < W_ - 7 + 3 * noise(19, 2, sd + 1)[:, :1]); q = Pic(); q.put(m, 'f2e6c8'); q.put(m & (xx > W_ * .66), 'e0cfa6'); q.put(m & (xx > W_ - 14), 'c8b080'); q.put(m & (noise(40, 2, sd + 2) > .66), 'e6d6b0')
+    q.put(m & (xx == 19), 'c8705e')
+    for i, y in enumerate(range(16, H_ - 12, 10)):                                  # a running hand, as in the page behind it
+        x = 24 + (22 if i % 9 < 2 else 0); c = INKL if i % 9 else RED
+        while x < W_ - 20:
+            L = int(r.integers(4, 11)); z = [(x + 2 * j, y + int(r.integers(-2, 3))) for j in range(L // 2 + 1)]; z = [a for a in z if a[0] < W_ - 17]
+            if len(z) > 1: k = q.mask(lambda d: d.line(z, fill=1)); q.put(k & m, c)
+            x += L + 4
+        if i % 9 == 0: k = (xx > 23) & (xx < 41) & (yy > y - 5) & (yy < y + 14) & m; q.put(k, BLUE); q.put(k & ((xx < 25) | (xx > 39) | (yy < y - 3) | (yy > y + 11)), GOLD); g = w.words('ANOTB'[i // 9 % 5], cinzel(15)); a, b = y - 1, 32 - g.shape[1] // 2; z = np.zeros((H_, W_), bool); z[a:a + g.shape[0], b:b + g.shape[1]] = g[:max(0, H_ - a)]; q.put(z & k, 'f2e6c8')
+    q.put(m & (off(m, 0, 2)), 'fffaf0'); q.put(m & off(m, 0, -2), PEDGE); q.put(m & (off(m, 2)), 'fffaf0'); q.put(m & off(m, -2), PEDGE); return q, m
+def papers(name, x, y0, y1):
+    H_ = int((y1 - y0) * D); q, m = sheet(H_, len(name) + int(x)); keep(f'{name}_0', np.dstack([q.a, np.where(m, 255, 0).astype('u1')])); n = noise(26, 3, 8)
+    for k in range(1, 7):                                                          # the fire goes up. Black edge, then gold, and holes run before it
+        lim = H_ * (1.12 - k / 6. * 1.3); e = w.yy + 70 * (n - .5) - lim; e = np.minimum(e, H_); a = Pic(); a.a[:] = q.a; a.m[:] = m; a.put(m & (e > -26), '9a6a3c'); a.put(m & (e > -15), '4a2a24'); a.put(m & (e > -9), INKD); a.put(m & (e > -5), 'e8622a'); a.put(m & (e > -2), 'ffd060'); a.m &= m & (e < 1); keep(f'{name}_{k}', np.dstack([a.a, np.where(a.m, 255, 0).astype('u1')]))
+    book['papers'].append(dict(name=name, x=x, y=y0, high=y1 - y0))
+# 1: the loose page before the fold. Burn it, and the way to the left page is one straight line
+papers('page_fold', 135.6, 60, 100)
+# 2: a small box of gold at the top, and what is in it
+def niche(p): m = frame(p, 0, 0, w.W, w.H, 11); diaper(p, m, RED, REDD, REDL, 26); [leaf(p, w.W / 2, w.H - 22, a, 58, GREEN, GREEND, GREENL, .16) for a in (-2.6, -2.1, -1.57, -1.04, -.54)]
+piece('niche', 17 * D, 8 * D, niche); hang('niche', 196, 100, -8); papers('page_niche', 211.6, 92, 100)
+stand('left of the niche', [(195.4, 101), (196.4, 101), (196.4, 91.5), (195.4, 91.5)], False, True)
+line('l8', 'BUT ONE', 176, 190, 86, BLUE, RED)
+# ==== THE THICKNESS OF THE BOOK ====   right of the page all the other pages lie, seen from their edge
+def thick(p): xx, yy = w.xx, w.yy; k = np.random.default_rng(6).random(w.W); v = 3 * np.sin(yy / 70.) + 2 * np.sin(yy / 23. + 1); q = k[np.clip((xx + v).astype(int), 0, w.W - 1)]; p.put(xx >= 0, 'b89a62'); p.put(q > .55, 'cdb27c'); p.put(q > .82, 'e0ca98'); p.put(q < .22, '8c6c44'); p.put(q < .08, '4c3a3c'); p.put(xx < 14, 'f2e6c8'); p.put(xx < 3, 'fffaf0'); p.put((xx > 13) & (xx < 20), '6a4e3c')
+piece('thick', 56 * D, 100 * D, thick); hang('thick', 246, 100, -14)
+import tomes; piece('tome_tops', 52 * D, 6 * D, tomes.tops); hang('tome_tops', 240, 81.5, 0)
+stand('page edge above', [(246, 104), (300, 104), (300, 68), (246, 68)], False, True); stand('page edge below', [(245.8, 60), (300, 60), (300, -10), (245.8, -10)], False, True); stand('left edge', [(-3, 104), (-1, 104), (-1, 22), (-3, 22)], False, True); stand('sky of the page', [(-3, 104), (300, 104), (300, 101), (-3, 101)], False, True)
+# ==== WHO AND WHAT IS IN HERE ====
+book['rooms'] = [dict(name='The Painted Book', at=[0, 0, 300, 100], view=[0, 0, 300, 100])]; book['edge'] = [0, 0, 300, 100]
+book['doors'] = [dict(name='DoorToLake', id='Archive_2', to='MirrorLake', target='Lake_1', at=[1.2, 14.], offset=[6., 1.5], size=[2., 7.])]
+book['throats'] = [dict(picture='Sky_Book', at=[266., 64.], above=11.5, way=[1, 0], id='Archive_1', to='Sky', target='Spires_2', enter=[231., 60.1], reach=0.)]
+book['things'] = [dict(kind='rest', id='archive_checkpoint', what='The Painted Book', x=199., y=60.), dict(kind='rest', id='archive_desk_checkpoint', what='Before the Last Page', x=70., y=20.), dict(kind='prize', id='archive_shelf_strength', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=203., y=92.)]
+for i, (what, x, y) in enumerate((('Blot', 165., 47.), ('Ink Heron', 192., 35.), ('Blot', 216., 23.), ('Letters', 155., 12.), ('Ink Heron', 100., 30.), ('Letters', 34., 38.), ('Blot', 36., 60.))): book['things'].append(dict(kind='foe', id=f'book_foe_{i}', what='Enemies/Book/' + what, x=x, y=y))
+for i, (x, y) in enumerate(((226., 23.), (140., 12.), (183., 86.), (28., 60.), (16., 38.), (89., 30.))): book['things'].append(dict(kind='money', id=f'book_money_{i}', what='', x=x, y=y))
+import props; props.add(piece)
 
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Book.json'), 'w'), indent=0)
@@ -159,6 +201,7 @@ if __name__ == '__main__':
     [lay(art['back_0'], i * 640, j * 600) for i in range(7) for j in range(3)]; [lay(art['back_1'], i * 1280, j * 560) for i in range(4) for j in range(3)]
     todo = [(q['order'], art[q['file']], q['at'][0] * D, (BOX[3] - q['at'][1]) * D - art[q['file']].height) for q in book['pieces']]
     for r in book['reads']: todo += [(-2, art[q['file']], q['x'] * D, (BOX[3] - r['y']) * D - 2) for q in r['words']]
+    for q in book['papers']: a = art[q['name'] + '_0']; todo.append((3, a, q['x'] * D - a.width / 2, (BOX[3] - q['y']) * D - a.height))
     for t in sorted(todo, key=lambda t: t[0]): lay(*t[1:])
     im.convert('RGB').save(os.path.join(ROOT, 'Temp', 'places', 'Book.png')); im.convert('RGB').resize((im.width // 2, im.height // 2), Image.BILINEAR).save(os.path.join(ROOT, 'Temp', 'places', 'Book_half.png'))
     print(len(art), 'pieces', len(book['pieces']), 'hung', len(book['solids']), 'solid', im.size)

@@ -109,7 +109,7 @@ island('far_stone', 208, 224, 40., 9, 9, .07, win=((-50, 44), (20, 60))); moored
 island('high_stone', 194, 220, 66., 8, 10, 0., win=((-120, 46), (120, 46)), door=((0, 60, 18, 40),)); moored(199, 59.6); moored(214, 59.4)
 island('rest', 122, 147, 76., 9, 11, 0., win=((-130, 46), (130, 46)), door=((-30, 66, 18, 44),)); moored(128, 68.6); moored(141, 68.4, True); hang('sail_big', 143., 75.8, -7, (60, 249))
 island('nest', 75, 115, 76., 10, 12, 0., win=((-250, 50), (-200, 50), (200, 50), (250, 50)), door=((-110, 70, 24, 54), (110, 70, 24, 54), (0, 84, 26, 40))); moored(80, 67.6); moored(94, 66.6); moored(109, 67.8)
-island('last', 42, 66, 76., 8, 13, 0., win=((-120, 44), (-80, 44)), door=((60, 60, 18, 40),)); moored(47, 69); moored(61, 68.6)
+island('last', 46, 66, 76., 8, 13, 0., win=((-90, 44), (-50, 44)), door=((60, 60, 18, 40),)); moored(50, 69); moored(61, 68.6)
 island('dome_stone', 14, 34, 50., 7, 14, .05, win=((-80, 44),)); moored(19, 44); moored(30, 43.6, True); hang('sail_low', 30., 49.4, -7, (30, 189))
 
 # what still stands on them: a stair that ends in the air, a leaning turret with its roof, an arch without a wall
@@ -122,7 +122,7 @@ piece('archway', 128, 130, archway)
 def stair(p):
     xx, yy = w.xx, w.yy; n_ = np.floor(xx / 14.); m = (yy > w.H - 12 - n_ * 10) & (yy < w.H + 26 - n_ * 10 + 10 * np.sin(xx / 17.)) & (xx < 112); p.put(m, '545670'); p.put(m & (((yy % 12) < 1) | ((xx + (yy // 12 % 2) * 12) % 24 < 1)), SEAM); p.put(off(m, 3), 'a89a86'); p.put(off(m, 2), CREAM); p.put(off(m, 0, 1) | off(m, 0, -2), SEAM)
 piece('stair', 114, 96, stair)
-for n_, x, y, o in (('turret_a', 130.5, 17., -6), ('turret_b', 91.6, 14., -6), ('turret_c', 163.4, 38., -6), ('archway', 173.6, 38., -6), ('turret_b', 104., 52., -6), ('stair', 217., 40., -6), ('turret_a', 212.4, 40., -6), ('archway', 204., 66., -6), ('turret_c', 214.6, 66., -6), ('turret_a', 129.6, 76., -6), ('turret_c', 52., 76., -6), ('archway', 60., 76., -6), ('turret_a', 23.4, 50., -6), ('turret_c', 56., F, -6)): hang(n_, x, y - .3, o, (art[n_].width / 2, art[n_].height - 1))
+for n_, x, y, o in (('turret_a', 130.5, 17., -6), ('turret_b', 91.6, 14., -6), ('turret_c', 163.4, 38., -6), ('archway', 173.6, 38., -6), ('turret_b', 104., 52., -6), ('stair', 217., 40., -6), ('turret_a', 212.4, 40., -6), ('archway', 204., 66., -6), ('turret_c', 214.6, 66., -6), ('turret_a', 129.6, 76., -6), ('turret_c', 54., 76., -6), ('archway', 61., 76., -6), ('turret_a', 23.4, 50., -6), ('turret_c', 56., F, -6)): hang(n_, x, y - .3, o, (art[n_].width / 2, art[n_].height - 1))
 
 # ==== STONES THAT FLY: struck, they go up with him ====
 def flying(name, W, H, sd, win=()):
@@ -146,7 +146,7 @@ def wind(i, a, b, half, speed, turns=0., count=9, offset=0.):
         def gust(p): q = [bend(k) for k in np.linspace(0, 1, 30)]; p.line(q, '8fb4c8'); p.line(q[7:26], 'd4e6ea', 2); p.line(q[13:24], 'ffffff'); j and p.line([bend(k, 4) for k in np.linspace(.3, .3 + .12 * j, 8)], 'a9c8d4')
         piece(f'wind_{i}_{j}', W_, H_, gust)
     book['streams'].append(dict(name=f'wind_{i}', x=a[0], y=a[1], to=[dx, dy], half=half, speed=speed, turns=turns, count=count, offset=offset))
-wind(0, (95.5, 21.), (125., 26.), 3.2, 15., count=17); wind(1, (156., 44.), (120., 57.), 3.2, 15., count=20); wind(2, (188.5, 45.), (207., 45.), 3.2, 14., 4., 13); wind(3, (228., 38.), (228., 74.), 2.6, 16., count=18); wind(4, (193., 73.), (159., 71.), 3.2, 15., count=17); wind(5, (40., 70.), (26., 56.), 3., 12., count=11)
+wind(0, (95.5, 21.), (125., 26.), 3.2, 15., count=17); wind(1, (156., 44.), (120., 57.), 3.2, 15., count=20); wind(2, (188.5, 45.), (207., 45.), 3.2, 14., 4., 13); wind(3, (228., 38.), (228., 74.), 2.6, 16., count=18); wind(4, (193., 73.), (159., 71.), 3.2, 15., count=17); wind(5, (45., 66.), (26., 55.), 3., 12., count=11)
 def vane(p, k):
     xx, yy = w.xx, w.yy; p.put((np.abs(xx - 20) < 1.6) & (yy > 18), WOOD); p.put((np.abs(xx - 19) < .7) & (yy > 18), WOODL); c, l = 'c98f4a', 'ffd890'
     if k == 1: m = np.hypot((xx - 20) / 4., (yy - 12) / 8.) < 1; p.put(m, c); p.put(m & (xx < 19), l); p.put(np.hypot(xx - 20, yy - 4) < 3, c); p.put((np.abs(xx - 20) < 1) & (yy < 3), 'd8323a')
@@ -183,8 +183,8 @@ def nestheap(p, big):
     xx, yy = w.xx, w.yy; r = np.random.default_rng(4); W_ = w.W; h = w.H
     for i in range(90): x = r.normal(W_ / 2, W_ / 5.4); y = h - 2 - r.random() ** 1.5 * (h - 8) * np.exp(-((x - W_ / 2) / (W_ / 2.6)) ** 2); a = r.normal(0, .4); L = r.uniform(8, 20); p.line([(x - L * np.cos(a), y - L * np.sin(a)), (x + L * np.cos(a), y + L * np.sin(a))], ('3a2a2c', '5a3f36', '7d5a44', '9c7a58')[r.integers(0, 4)], int(r.integers(1, 3)))
 piece('heap', 130, 34, lambda p: nestheap(p, True)); hang('heap', 79, 75.9, -2, (65, 33)); hang('heap', 111, 75.9, -2, (65, 33)); hang('heap', 140, 75.9, -2, (65, 33))
-for x, y in ((153, F), (124, 17.4), (158.4, 38), (183, 38), (120, 51.4), (197, 66), (218, 65.4), (124.4, 76), (145.4, 76), (44.6, 76), (15.6, 50.3), (73, F)): x != 153 and hang('pole', x, y - .1, -5, (2, 109))
-book['flags'] = [dict(x=x + .1, y=y + 6.1) for x, y in ((124, 17.4), (158.4, 38), (183, 38), (120, 51.4), (197, 66), (218, 65.4), (124.4, 76), (145.4, 76), (44.6, 76), (15.6, 50.3), (73, F))]
+for x, y in ((153, F), (124, 17.4), (158.4, 38), (183, 38), (120, 51.4), (197, 66), (218, 65.4), (124.4, 76), (145.4, 76), (47.4, 76), (15.6, 50.3), (73, F)): x != 153 and hang('pole', x, y - .1, -5, (2, 109))
+book['flags'] = [dict(x=x + .1, y=y + 6.1) for x, y in ((124, 17.4), (158.4, 38), (183, 38), (120, 51.4), (197, 66), (218, 65.4), (124.4, 76), (145.4, 76), (47.4, 76), (15.6, 50.3), (73, F))]
 def windwall(p): xx, yy = w.xx, w.yy; r = np.random.default_rng(6); [p.line([(x, y), (x, y + L)], c, 2 if i % 3 == 1 else 1) for i, (x, y, L, c) in enumerate(zip(r.integers(1, w.W - 2, 60), r.integers(-30, w.H, 60), r.integers(30, 110, 60), ['b9d0dc', 'f2f6ee', '8fb0c4'] * 20))]
 for k in range(3): piece(f'windwall_{k}', 30, 22 * D, lambda p: (windwall(p), setattr(p, 'a', np.roll(p.a, -k * 57, 0)), setattr(p, 'm', np.roll(p.m, -k * 57, 0))))
 def level(p, n): q = [(3 + k * n, 7 + 2.4 * np.sin(k * 4.6 + n)) for k in np.linspace(0, 1, 30)]; p.line(q, '8fb4c8'); p.line(q[6:27], 'd4e6ea', 2); p.line(q[12:24], 'ffffff')
@@ -221,13 +221,19 @@ piece('hauled', 110, 190, lambda p: turret(p, 150, 44, .03, 38)); hang('hauled',
 wind(6, (12., 56.), (-24., 52.), 3.2, 15., 4.2, 16); wind(7, (-29., -14.), (-29., 73.), 4.4, 17., count=30)
 [stand(f'cloud {x}', [(x, 20.), (x, -16.)], False) for x in (-34.8, -23.2)]
 piece('corner', 116, 40 * D, lambda p: slab(p, 58, 12, 96, 40 * D, 0., 77, ST, win=((-14, 60), (14, 150)))); hang('corner', -14, 37.6, -2)
-book['throats'] = [dict(picture='Engine_Sky', at=[26., 16.], above=11.5, way=[-1, 0], id='Spires_1', to='Engine', target='Cinder_3', enter=[57., 14.1], reach=0.), dict(picture='Sky_Glass', at=[-29., 8.], above=22., way=[0, -1], id='Spires_3', to='Glass', target='Right_4', enter=[19., 51.4], reach=26., dark=36.)]
-book['doors'] = [dict(name='Into the book', id='Spires_2', to='DimArchive', target='Archive_1', at=[45., 78.1], offset=[4., 0], size=[2., 6.])]
+book['throats'] = [dict(picture='Engine_Sky', at=[26., 16.], above=11.5, way=[-1, 0], id='Spires_1', to='Engine', target='Cinder_3', enter=[57., 14.1], reach=0.), dict(picture='Sky_Glass', at=[-29., 8.], above=22., way=[0, -1], id='Spires_3', to='Glass', target='Right_4', enter=[19., 51.4], reach=26., dark=36.), dict(picture='Sky_Book', at=[16., 80.], above=11.5, way=[-1, 0], id='Spires_2', to='Book', target='Archive_1', enter=[51., 76.1], reach=0.)]
+# ==== THE HANGING SHELF ====   the way on goes through a row of books. The passage picture holds their middle, these are their tops
+import tomes
+piece('tome_tops', 52 * D, 6 * D, tomes.tops); hang('tome_tops', -10, 97.5, 0)
+piece('shelf_chain', 26, 46 * D, lambda p: link(p, (13, -8), (13, 46 * D + 8), ('2c2434', '8f8494'), 1.4)); hang('shelf_chain', 41.5, 116, -5, (13, 0)); hang('shelf_chain', -4.6, 116, -5, (13, 0))
+stand('floor of the books', [(-12, 76), (39.6, 76), (39.6, 70.8), (42.4, 70.8), (42.4, 69.2), (-12, 69.2)], False, True)
+for l_, W_, t_, *_ in tomes.TOMES: stand(f'book {l_}', [(16 + l_, 80 + t_), (16 + l_ + W_, 80 + t_), (16 + l_ + W_, 83.7), (16 + l_, 83.7)], False, True)
+book['doors'] = []
 book['rooms'] = [dict(name='The Tied Sky', at=[-52, 0, 236, 116], view=[-52, 0, 236, 116])]; book['edge'] = [-52, 0, 236, 116]
 import props; props.add(piece)
 book['things'] = [dict(kind='rest', id='spires_checkpoint', what='The Tied Sky', x=66., y=F), dict(kind='rest', id='spires_high_checkpoint', what='Under the Nest', x=134., y=76.), dict(kind='prize', id='sky_wings', what='coreAbility|Assets/Data/Abilities/Glide - Core.asset', x=89.6, y=14.), dict(kind='prize', id='spires_vault_health', what='good|Assets/Data/Talismen/MaxHealth+25.asset', x=103., y=51.9)]
 for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 198.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 30.5, 49.7))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
-for i, (x, y) in enumerate(((139., 16.8), (182., 38.), (118., 51.4), (218., 39.6), (198., 66.), (63., 76.), (30., 49.8))): book['things'].append(dict(kind='money', id=f'sky_money_{i}', what='', x=x, y=y))
+for i, (x, y) in enumerate(((139., 16.8), (182., 38.), (118., 51.4), (218., 39.6), (198., 66.), (63., 76.), (24.6, 92.), (30., 49.8))): book['things'].append(dict(kind='money', id=f'sky_money_{i}', what='', x=x, y=y))
 
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Sky.json'), 'w'), indent=0)
