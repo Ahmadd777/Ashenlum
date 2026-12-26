@@ -181,16 +181,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9c2dd9e65d7369041a2d47aca904af69, type: 3}
   - {fileID: 21300000, guid: 30d829a1553ace3439443d6a38252480, type: 3}
   damage: 12
-  homeDamage: 7
   burnsFor: 4
   radius: 0.45
-  homeSpeed: 26
   playerLayers:
     serializedVersion: 2
     m_Bits: 128
-  enemyLayers:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &7678032071309640082
 GameObject:
   m_ObjectHideFlags: 0

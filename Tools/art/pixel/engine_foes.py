@@ -81,10 +81,12 @@ SMITH = dict(idle=[dict(), dict(breath_=1, look=1), dict(breath_=1), dict(look=-
 
 # ---- THE WAKER ---- a rooster of iron with a key in his back. Looks right, stands at (WX, WY)
 WW, WH, WX, WY = 216, 148, 92, 134
-def waker(bx=0., by=0., tilt=0., head=(27, -45), beak=0., look=0., door=0., heat=.35, legs=((-7, 0), (9, 0)), tail=0., key=0, comb=.5, wing=0., eye=HOT, glint=False, sparks=0):
+def waker(bx=0., by=0., tilt=0., head=(27, -45), beak=0., look=0., door=0., heat=.35, legs=((-7, 0), (9, 0)), tail=0., key=0, comb=.5, wing=0., eye=HOT, glint=False, sparks=0, off=0):
+    # off: how much of his iron is gone. 1 the shutter of his wing and half his tail, 2 the back of the boiler, 3 all of it: rods, and what burns in them
     w.size(WW, WH); p = Pic(); xx, yy = w.xx, w.yy; x, y = WX, WY - 1; cx, cy = x + bx, y - 42 + by; t = turn(cx, cy, tilt)
     # the tail: five sickles of steel, they rattle when he turns
     for i, (a, L) in enumerate(((-148, 38), (-134, 50), (-120, 56), (-106, 52), (-92, 40))):
+        if i in ((), (0, 3), (0, 3, 4), (0, 1, 3, 4))[off]: continue
         a += tail * (i - 1) * .35; q = turn(*t(-17, -6), tilt + a); c = curve([q(0, 0), q(L * .6, -2 - i), q(L, 9), q(L * .96, 21)]); d = curve([q(0, 6), q(L * .55, 5), q(L * .86, 13), q(L * .96, 21)]); p.poly(c.tolist() + d.tolist()[::-1], (SOOT, STEEL, SOOT, STEEL, SOOT)[i]); p.line(c.tolist(), (MID, LIT, MID, SHINE, LIT)[i], 1)
     # legs: thigh of plate, shin of pipe, three claws, a spur
     for (fx, fy), c, c2, z in zip(legs, (SOOT, STEEL), (MID, LIT), (-4, 5)):
@@ -92,18 +94,26 @@ def waker(bx=0., by=0., tilt=0., head=(27, -45), beak=0., look=0., door=0., heat
         [p.line([(foot[0], foot[1] - 3), (foot[0] + d, foot[1])], c2 if d > 0 else c, 3) for d in (-7, 5, 13)]; p.line([(foot[0] - 1, foot[1] - 9), (foot[0] - 9, foot[1] - 13)], SHINE, 2)
     # the body: a boiler with ribs, leaning forward
     ax = np.deg2rad(tilt - 14); u = ((xx - cx) * np.cos(ax) + (yy - cy) * np.sin(ax)) / 27; v = (-(xx - cx) * np.sin(ax) + (yy - cy) * np.cos(ax)) / 19.5; swell = 1 + .16 * door; m = np.hypot(u / swell, v / swell) < 1; p.put(m, SOOT); d = np.hypot(u + .2, v + .3); p.put(m & (d < .95), STEEL); p.put(m & (d < .55), MID); [p.put(m & (np.abs(u - k) < .03), INK) for k in (-.62, -.24, .14)]; [p.put(m & (np.abs(u - k - .05) < .025) & (v < .3), LIT) for k in (-.62, -.24, .14)]; p.put(edge(m, 1), SHINE); p.put(edge(m, 0, 1) & (v < .4), LIT)
+    if off > 1:
+        # the shell is torn: a ragged edge, fire behind it, and the ribs it was riveted to
+        ns = noise(5, 2, 31); torn = m & (u < (-.05 if off == 2 else 9) + (ns - .5) * .5); fire = np.clip(.62 - np.hypot(u - (.1 if off == 3 else -.3), v - .1) * (.55 if off == 3 else .7) + (noise(7, 2, 9 + key + int(heat * 9)) - .5) * .7 + heat * .25, 0, 1); p.put(torn, INK); [p.put(torn & (fire > a), q) for a, q in ((.18, '4d1812'), (.38, 'a8381a'), (.58, HOT), (.78, FIRE), (.93, WHITE))]
+        [p.put(torn & (np.abs(u - k - .1 * (1 - v * v)) < .045), STEEL) for k in (-.8, -.5, -.2, .1, .4, .7)]; [p.put(torn & (np.abs(u - k - .02 - .1 * (1 - v * v)) < .02) & (v < .2), SHINE) for k in (-.8, -.5, -.2, .1, .4, .7)]; p.put(torn & (np.abs(v + .02) < .06), SOOT); p.put(edge(torn, 0, -1) & m & (off == 2), SHINE); p.put(edge(m, 1) & torn, LIT)
     # the key. It has not stopped since the last morning somebody wound it
     k0, k1 = t(-8, -19), t(-12, -31); p.line([k0, k1], MID, 4); p.line([k0, k1], LIT, 1); r = (1., .72, .3, .72)[key % 4]; [p.put((np.hypot((xx - k1[0] - s * 7.5 * r) / max(.4, r), yy - k1[1] + 2) < 7) & (np.hypot((xx - k1[0] - s * 7.5 * r) / max(.4, r), yy - k1[1] + 2) > 3.4), LIT if s < 0 else MID) for s in (-1, 1)]; p.put(np.hypot(xx - k1[0], yy - k1[1]) < 3, SHINE)
     # neck: rings, one over the other, up to the head
     hx, hy = cx + head[0], cy + head[1]; n0, n1 = t(15, -8), (hx - 3, hy + 5); mid = ((n0[0] + n1[0]) / 2 + 5, (n0[1] + n1[1]) / 2 + 3); c = curve([n0, mid, n1]); N = 9; blades = []
-    for i in range(N): q = c[int(i * (len(c) - 1) / (N - 1))]; r = 15 - 7.5 * i / (N - 1); m = np.hypot(xx - q[0], (yy - q[1]) * 1.12) < r; p.put(m, STEEL if i % 2 else SOOT); p.put(edge(m, 1) & (xx < q[0] + 3), LIT if i % 2 else MID); p.put(edge(m, 0, 1), LIT if i % 2 else MID)
-    for i, (u_, L_) in enumerate(((-16, 20), (-9, 25), (-2, 27), (5, 25), (12, 19))): q = turn(*mid, tilt + 4); s_ = p.poly([q(u_ * .55 - 3, -4), q(u_ * .55 + 3, -4), q(u_ + 2, L_ * .55), q(u_ * 1.15, L_ - 4), q(u_ - 3, L_ * .5)], (SOOT, STEEL, SOOT, STEEL, SOOT)[i]); p.put(edge(s_, 0, 1), (MID, LIT, SHINE, LIT, MID)[i])
+    for i in range(N): q = c[int(i * (len(c) - 1) / (N - 1))]; r = (15 - 7.5 * i / (N - 1)) * (1 if off < 3 else .5 + .1 * (i % 2)); m = np.hypot(xx - q[0], (yy - q[1]) * 1.12) < r; p.put(m, STEEL if i % 2 else SOOT); p.put(edge(m, 1) & (xx < q[0] + 3), LIT if i % 2 else MID); p.put(edge(m, 0, 1), LIT if i % 2 else MID)
+    for i, (u_, L_) in enumerate(((-16, 20), (-9, 25), (-2, 27), (5, 25), (12, 19))):
+        if off == 3 or off == 2 and i in (0, 1, 3): continue
+        q = turn(*mid, tilt + 4); s_ = p.poly([q(u_ * .55 - 3, -4), q(u_ * .55 + 3, -4), q(u_ + 2, L_ * .55), q(u_ * 1.15, L_ - 4), q(u_ - 3, L_ * .5)], (SOOT, STEEL, SOOT, STEEL, SOOT)[i]); p.put(edge(s_, 0, 1), (MID, LIT, SHINE, LIT, MID)[i])
     # the furnace in his chest
     ox, oy = t(16, 1); o = np.hypot(xx - ox, yy - oy) < 9.5 + 1.5 * door; p.put(np.hypot(xx - ox, yy - oy) < 12 + 1.5 * door, INK); p.put((np.abs(np.hypot(xx - ox, yy - oy) - 11.4 - 1.5 * door) < .9) & (yy < oy + 3), LIT); nn = noise(6, 2, 5 + int(heat * 7)); h = np.clip((yy - oy + 10) / 21. + (nn - .5) * .5 + (heat - .5) * .9, 0, 1); [p.put(o & (h >= a), q) for a, q in ((0, '4d1812'), (.25, 'a8381a'), (.5, HOT), (.74, FIRE), (.94, WHITE))]
-    if door < .5: p.put(o & ((xx - int(ox)) % 5 < 2), INK); p.put(o & (np.abs(yy - oy) < 1), INK)
+    if off == 3: pass
+    elif door < .5: p.put(o & ((xx - int(ox)) % 5 < 2), INK); p.put(o & (np.abs(yy - oy) < 1), INK)
     else: p.poly([(ox + 10, oy - 10), (ox + 18, oy - 14), (ox + 18, oy + 11), (ox + 10, oy + 10)], STEEL); p.line([(ox + 18, oy - 14), (ox + 18, oy + 11)], SHINE); p.line([(ox + 11, oy - 9), (ox + 11, oy + 9)], HOT)
     # wing: three plates of a shutter
-    for i in range(3): q = turn(*t(-10, -7 + i * 5), tilt + 14 + wing * (1.2 - i * .25)); s = p.poly([q(-3, -4), q(12, -5), q(-20 + i * 3, 9 - wing * .04), q(-26 + i * 3, 5)] if wing == 0 else [q(8, -4), q(4, 4), q(-34 + i * 5, 5), q(-36 + i * 5, -2)], (STEEL, SOOT, STEEL)[i]); p.put(edge(s, 1), (SHINE, LIT, LIT)[i])
+    if off: q = turn(*t(-10, -5), tilt + 14 + wing); p.line([q(6, 0), q(-18, 3)], MID, 4); p.line([q(6, -1), q(-18, 2)], SHINE, 1); off < 3 and p.poly([q(-14, 0), q(-20, 1), q(-27, 9), q(-22, 9)], STEEL)
+    for i in range(3 if not off else 0): q = turn(*t(-10, -7 + i * 5), tilt + 14 + wing * (1.2 - i * .25)); s = p.poly([q(-3, -4), q(12, -5), q(-20 + i * 3, 9 - wing * .04), q(-26 + i * 3, 5)] if wing == 0 else [q(8, -4), q(4, 4), q(-34 + i * 5, 5), q(-36 + i * 5, -2)], (STEEL, SOOT, STEEL)[i]); p.put(edge(s, 1), (SHINE, LIT, LIT)[i])
     # head: comb like a gear out of the fire, beak like a pair of shears
     f = turn(hx, hy, look); g = {0: ('7a2a1c', RED), 1: (RED, HOT), 2: (HOT, FIRE), 3: (FIRE, WHITE)}[int(np.clip(comb * 3, 0, 3))]
     for i, (u_, h_) in enumerate(((-10, 9), (-4, 14), (3, 15), (10, 10))): q = p.poly([f(u_ - 4, -5), f(u_ - 3, -4 - h_ * .6), f(u_ - 1.5, -5 - h_), f(u_ + 1.5, -5 - h_), f(u_ + 3, -4 - h_ * .6), f(u_ + 4, -5)], g[0]); p.put(edge(q, 1) | edge(q, 0, 1), g[1])
@@ -118,7 +128,7 @@ L0 = ((-7, 0), (9, 0)); WAKER = dict(idle=[dict(key=0), dict(key=1, by=1, head=(
     step=[dict(legs=((-14, 0), (15, 8)), by=-1, bx=2, head=(32, -44), key=0), dict(legs=((-11, 0), (18, 0)), bx=4, by=1, head=(24, -46), key=1), dict(legs=((8, 9), (3, 0)), by=-1, bx=3, head=(32, -44), key=2), dict(legs=((14, 0), (-4, 0)), bx=4, by=1, head=(24, -46), key=3)],
     aim=[dict(head=(18, -52), tilt=-8, look=-14, eye=FIRE, comb=.7, tail=12, key=1), dict(head=(9, -55), tilt=-14, look=-26, eye=WHITE, comb=1, tail=22, by=2, key=2), dict(head=(7, -55), tilt=-15, look=-28, eye=WHITE, comb=1, tail=24, by=2, key=2, glint=True)],
     peck=[dict(head=(52, -6), tilt=20, look=38, bx=6, by=3, legs=((-12, 0), (18, 0)), eye=WHITE, comb=1, tail=-18), dict(head=(58, 18), tilt=30, look=58, bx=9, by=6, legs=((-12, 0), (20, 0)), eye=WHITE, comb=1, tail=-26, sparks=2)],
-    stuck=[dict(head=(57, 20), tilt=28, look=60, bx=9, by=6, legs=((-12, 0), (20, 0)), comb=.3, tail=-10, key=1), dict(head=(56, 20), tilt=24, look=60, bx=5, by=5, legs=((-14, 0), (20, 0)), comb=.3, tail=8, key=3, eye=FIRE)],
+    lift=[dict(head=(50, 2), tilt=20, look=36, bx=6, by=4, legs=((-12, 0), (18, 0)), eye=FIRE, comb=.6, tail=-8, key=1), dict(head=(36, -28), tilt=8, look=10, bx=3, by=2, legs=((-10, 0), (14, 0)), eye=FIRE, comb=.5, tail=4, key=2)],
     crouch=[dict(by=9, tilt=6, head=(26, -36), wing=20, tail=-8, legs=((-11, 0), (13, 0)), eye=FIRE, comb=.7), dict(by=15, tilt=10, head=(26, -32), wing=34, tail=-14, legs=((-13, 0), (15, 0)), eye=WHITE, comb=1, glint=True)],
     air=[dict(tilt=-22, head=(24, -46), legs=((12, 14), (28, 20)), wing=64, tail=26, beak=.5, eye=WHITE, comb=1), dict(tilt=-6, head=(28, -40), legs=((4, 4), (20, 6)), wing=84, tail=18, beak=.3, eye=WHITE, comb=1)],
     land=[dict(by=14, tilt=12, head=(30, -30), legs=((-16, 0), (20, 0)), wing=24, tail=-22, sparks=2), dict(by=7, tilt=6, head=(28, -38), legs=((-14, 0), (17, 0)), tail=-8)],
@@ -128,11 +138,27 @@ L0 = ((-7, 0), (9, 0)); WAKER = dict(idle=[dict(key=0), dict(key=1, by=1, head=(
     stagger=[dict(door=1, heat=.3, by=11, tilt=16, head=(36, -14), look=34, eye='7a3524', comb=0, legs=((-15, 0), (18, 0)), tail=-20, key=0, beak=.4), dict(door=1, heat=.2, by=13, tilt=18, head=(37, -11), look=38, eye='7a3524', comb=0, legs=((-15, 0), (18, 0)), tail=-24, key=0, beak=.5)],
     dead=[dict(head=(34, -50), tilt=-10, look=-30, beak=1.1, eye=HOT, comb=.4, heat=.3, by=0, key=1), dict(by=12, tilt=8, head=(30, -30), look=16, eye='7a3524', comb=0, heat=.1, legs=((-13, 0), (15, 0)), tail=-12, key=2), dict(by=20, tilt=14, head=(36, -4), look=46, eye=INK, comb=0, heat=-.2, legs=((-17, 0), (17, 0)), tail=-30, key=2)])
 
+# All of it four times over: in his iron, and with one, two and three layers of it struck off
+WORN = {m + ('' if not o else str(o)): [dict(k, off=o) for k in l] for o in range(4) for m, l in WAKER.items()}
+
+# ---- WHAT LIES ABOUT IN HIS LOFT ---- a chick of tin that somebody wound up once, the same after the hammer, and plates of him. All stand at (24, 33)
+def tin(leg=0, key=0, broken=0, spin=0):
+    w.size(48, 40); p = Pic(); xx, yy = w.xx, w.yy; x, y = 24, 32
+    if spin: q = turn(x, y - 6, (spin - 1) * 40); s = p.poly([q(-9, -2), q(-4, -6), q(5, -5), q(9, 0), q(6, 4), q(-3, 2), q(-8, 4)], STEEL); p.put(edge(s, 1), SHINE); p.put(edge(s, 0, -1), SOOT); p.put(np.hypot(xx - q(-3, -2)[0], yy - q(-3, -2)[1]) < 1, INK); outline(p, INK); return out(p)
+    if broken:
+        h = np.hypot(xx - x, (yy - y + 3) * 1.3); p.put((h < 7) & (yy < y), 'a8381a'); p.put((h < 5) & (yy < y), HOT); p.put((h < 2.6 + (broken % 2) * .8) & (yy < y), FIRE)
+        for sx, a_ in ((-1, -34), (1, 38)): q = turn(x + sx * 8, y - 1, a_); s = p.poly([q(-7, 0), q(-6, -6), q(0, -9), q(6, -6), q(7, 0)], STEEL); p.put(edge(s, 1), SHINE); p.put(edge(s, 0, 1), LIT)
+        p.line([(x + 13, y), (x + 15, y - 6)], LIT, 2); p.put(np.abs(np.hypot(xx - x - 15, yy - y + 8) - 3) < 1, LIT); p.poly([(x - 16, y), (x - 11, y - 3), (x - 11, y)], HOT); outline(p, INK); return out(p)
+    b = leg == 1; [p.line([(x + d, y - 6), (x + d + (s if leg else 0), y - (3 if (s > 0) == b and leg else 0))], MID, 2) for d, s in ((-3, -2), (3, 2))]
+    m = np.hypot(xx - x, (yy - y + 11 + b) * 1.08) < 7.6; p.put(m, STEEL); p.put(m & (np.hypot(xx - x + 2, yy - y + 13 + b) < 5), MID); p.put(edge(m, 1), SHINE); p.put(m & (np.abs(yy - y + 10 + b) < .6), INK); c = np.hypot(xx - x - 5, yy - y + 19 + b) < 5; p.put(c, STEEL); p.put(edge(c, 1), SHINE); p.put(np.hypot(xx - x - 6, yy - y + 20 + b) < 1.4, FIRE); p.poly([(x + 9, y - 20 - b), (x + 14, y - 18 - b), (x + 9, y - 16 - b)], HOT)
+    k = (3.2, 1.4)[key]; p.line([(x - 6, y - 13 - b), (x - 11, y - 16 - b)], MID, 2); [p.put((np.hypot((xx - x + 12.5 - s * k) / (k / 3.2), yy - y + 17 + b) < 3.4) & (np.hypot((xx - x + 12.5 - s * k) / (k / 3.2), yy - y + 17 + b) > 1.7), LIT) for s in (-1, 1)]; outline(p, INK); return out(p)
+TIN = dict(chick=[dict(leg=0, key=0), dict(leg=1, key=1), dict(leg=0, key=1), dict(leg=-1, key=0)], broken=[dict(broken=1), dict(broken=2)], plate=[dict(spin=1), dict(spin=2), dict(spin=3)])
+
 if __name__ == '__main__':
     os.makedirs(f'{ROOT}/Temp/small_foes', exist_ok=True); as_ = lambda draw, moves: {m: [(draw, k) for k in l] for m, l in moves.items()}; ONLY = sys.argv[1:]
-    for name, moves, cw, ch, px, py in (('Stoker', as_(stoker, STOKER), SW, SH, SX, SY), ('PipeBat', as_(bat, BAT), BW, BH, BX, BY), ('Press', as_(press, PRESS), RW, RH, RX, RY), ('Smith', as_(smith, SMITH), OW, OH, OX, OY), ('Waker', as_(waker, WAKER), WW, WH, WX, WY)):
+    for name, moves, cw, ch, px, py in (('Stoker', as_(stoker, STOKER), SW, SH, SX, SY), ('PipeBat', as_(bat, BAT), BW, BH, BX, BY), ('Press', as_(press, PRESS), RW, RH, RX, RY), ('Smith', as_(smith, SMITH), OW, OH, OX, OY), ('Waker', as_(waker, WORN), WW, WH, WX, WY), ('WakerTin', as_(tin, TIN), 48, 40, 24, 33)):
         if ONLY and name not in ONLY: continue
-        F = [(f'{m}_{i}', f(**k)) for m, l in moves.items() for i, (f, k) in enumerate(l)]; C = 6; sheet = np.zeros((-(-len(F) // C) * ch, C * cw, 4), 'u1')
+        F = [(f'{m}_{i}', f(**k)) for m, l in moves.items() for i, (f, k) in enumerate(l)]; C = 6 if len(F) < 60 else 12; sheet = np.zeros((-(-len(F) // C) * ch, C * cw, 4), 'u1')
         for n, a in F: e = a[..., 3] > 0; (e[0].any() or e[-1].any() or e[:, 0].any() or e[:, -1].any()) and print('   touches the edge:', name, n)
         for i, (_, a) in enumerate(F): sheet[i // C * ch:i // C * ch + ch, i % C * cw:i % C * cw + cw] = a
         sheet[sheet[..., 3] == 0] = 0; im = Image.fromarray(sheet, 'RGBA'); im.save(f'{ROOT}/Assets/Sprites/Pixel/Foes/{name}.png'); json.dump(dict(cw=cw, ch=ch, cols=C, px=px, py=py, names=[n for n, _ in F]), open(f'{ROOT}/Tools/art/pixel/sheets/foes/{name}.json', 'w'))

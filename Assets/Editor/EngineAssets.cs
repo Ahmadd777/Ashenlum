@@ -98,7 +98,7 @@ public static class EngineAssets {
         SpriteRenderer look = M.Renderer(turns, One("ember", false), 44, G.skin);
         EnemyHitbox burn = M.Hitbox(coal.transform, "Fire", Blow, new Vector2(0f, 0.6f), new Vector2(2.1f, 1.1f), 10);
         var ember = coal.AddComponent<Ember>();
-        M.Set(ember, "look", look, "fire", burn, "playerLayers", 1 << 7, "enemyLayers", 1 << Foe);
+        M.Set(ember, "look", look, "fire", burn, "playerLayers", 1 << 7);
         G.List(ember, "burns", Three("floor_burn"));
         Save(coal);
 
@@ -115,9 +115,12 @@ public static class EngineAssets {
         Transform visual = new GameObject("Visual") { layer = Foe }.transform;
         visual.SetParent(go.transform, false);
         SpriteRenderer sr = M.Renderer(visual.gameObject, art["idle_0"], 2, G.skin);
-        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "idle", new Dictionary<string, (float, bool)> {
-            ["idle"] = (0.21f, true), ["step"] = (0.11f, true), ["aim"] = (0.3f, false), ["peck"] = (0.06f, false), ["stuck"] = (0.18f, true), ["crouch"] = (0.3f, false), ["air"] = (0.4f, false), ["land"] = (0.2f, false),
-            ["fill"] = (0.5f, false), ["cry"] = (0.3f, false), ["gulp"] = (0.3f, false), ["spit"] = (0.2f, false), ["stagger"] = (0.2f, true), ["dead"] = (1.2f, false) });
+        var runs4 = new Dictionary<string, (float, bool)> {
+            ["idle"] = (0.21f, true), ["step"] = (0.11f, true), ["aim"] = (0.3f, false), ["peck"] = (0.06f, false), ["lift"] = (0.12f, false), ["crouch"] = (0.3f, false), ["air"] = (0.4f, false), ["land"] = (0.2f, false),
+            ["fill"] = (0.5f, false), ["cry"] = (0.3f, false), ["gulp"] = (0.3f, false), ["spit"] = (0.2f, false), ["stagger"] = (0.2f, true), ["dead"] = (1.2f, false) };
+        // The same again for every layer of iron that is gone.
+        foreach (string clip in new List<string>(runs4.Keys)) for (int off = 1; off < 4; off++) runs4[clip + off] = runs4[clip];
+        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "idle", runs4);
         var hurt = new GameObject("Hurtbox") { layer = Foe };
         hurt.transform.SetParent(visual, false);
         BoxCollider2D box = M.Box(hurt, new Vector2(0.2f, 3f), new Vector2(3.8f, 6f), true);
@@ -134,6 +137,10 @@ public static class EngineAssets {
             // From his breast to where the beak goes into the floor; and where he comes down.
             "beak", M.Hitbox(visual, "Beak", Blow, new Vector2(3.8f, 1.6f), new Vector2(3.6f, 3.2f), 16),
             "feet", M.Hitbox(visual, "Feet", Blow, new Vector2(0f, 0.7f), new Vector2(4.4f, 1.4f), 16));
+        Dictionary<string, Sprite> tin = G.Sheet("WakerTin");
+        G.List(boss, "chick", new[] { tin["chick_0"], tin["chick_1"], tin["chick_2"], tin["chick_3"] });
+        G.List(boss, "broken", new[] { tin["broken_0"], tin["broken_1"] });
+        G.List(boss, "plates", new[] { tin["plate_0"], tin["plate_1"], tin["plate_2"] });
         PrefabUtility.SaveAsPrefabAsset(go, Boss);
         Object.DestroyImmediate(go);
     }

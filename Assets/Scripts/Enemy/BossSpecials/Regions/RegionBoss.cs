@@ -63,6 +63,24 @@ public abstract class RegionBoss : MonoBehaviour {
     protected virtual float Windup(float seconds) => seconds * windupScale[phase - 1];
     protected float Gap => Mathf.Abs(player.position.x - transform.position.x);
 
+    // What every fight may answer for itself (Docs/study/bosses.md, 4). Left alone they give the old answer, and two fights with the old answer feel the same:
+    // which part of it this is, what stands on its bar, how it begins, what lies between two parts, and how long it rests before the next move.
+    protected virtual int Part => health.Normalized <= phase3At ? 3 : health.Normalized <= phase2At ? 2 : 1;
+    protected virtual float[] Marks => new[] { phase2At, phase3At };
+    protected virtual IEnumerator Enter() {
+        yield return new WaitForSeconds(0.5f);
+        Face();
+        Cry(0.8f);
+        Named();
+        yield return new WaitForSeconds(1.5f);
+    }
+    protected virtual IEnumerator Turns() {
+        Cry(0.8f);
+        yield return new WaitForSeconds(1.2f);
+    }
+    protected virtual IEnumerator Rest() { yield return new WaitForSeconds(beat[phase - 1]); }
+    protected void Named() => BossBar.Show(title, () => health == null || health.IsDead ? 0f : health.Normalized, Marks);
+
     // What it may do in this phase, and the one that opens it.
     protected abstract string[] Moves(int phase);
     protected virtual string Opener(int phase) => null;
@@ -96,27 +114,22 @@ public abstract class RegionBoss : MonoBehaviour {
     }
 
     private IEnumerator Fight() {
-        yield return new WaitForSeconds(0.5f);
-        Face();
-        Cry(0.8f);
-        BossBar.Show(title, () => health == null || health.IsDead ? 0f : health.Normalized, phase2At, phase3At);
-        yield return new WaitForSeconds(1.5f);
+        yield return Enter();
         contact.gameObject.SetActive(true);
 
         while (true) {
             Still();
             clips.Play("idle");
             Face();
-            int now = health.Normalized <= phase3At ? 3 : health.Normalized <= phase2At ? 2 : 1;
+            int now = Part;
             bool opens = now != phase;
             if (opens) {
                 phase = now;
                 bag.Clear();
-                Cry(0.8f);
-                yield return new WaitForSeconds(1.2f);
+                yield return Turns();
                 clips.Play("idle");
             }
-            yield return new WaitForSeconds(beat[phase - 1]);
+            yield return Rest();
 
             act = StartCoroutine(Run(opens && Opener(phase) != null ? Opener(phase) : Next()));
             while (act != null && staggerFor <= 0f) yield return null;
@@ -151,7 +164,7 @@ public abstract class RegionBoss : MonoBehaviour {
         return true;
     }
 
-    private IEnumerator Down(float seconds) {
+    protected virtual IEnumerator Down(float seconds) {
         Doing = "Staggered";
         Still();
         health.Staggered = true;

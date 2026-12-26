@@ -23,6 +23,8 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     public bool Veiled { get; set; }
     // It cannot fall below this share yet: something of the fight is still to come.
     public float Holds { get; set; }
+    // What is left of a blow once it has met whatever this one wears. Nothing left: it rang off.
+    public System.Func<int, Vector2, int> Meets;
     public bool IsDead => hp <= 0;
     public int CurrentHP => hp;
     public float Normalized => Mathf.Clamp01((float)hp / maxHp);
@@ -43,6 +45,10 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
 
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (IsDead || Time.time < safeUntil) return false;
+        if (Meets != null && (damage = Meets(damage, attackerPos)) <= 0) {
+            safeUntil = Time.time + iFrameTime;
+            return false;
+        }
 
         hp -= Staggered ? Mathf.RoundToInt(damage * staggeredMultiplier) : Veiled ? Mathf.Max(1, damage / 2) : damage;
         if (Holds > 0f) hp = Mathf.Max(hp, Mathf.CeilToInt(maxHp * Holds));

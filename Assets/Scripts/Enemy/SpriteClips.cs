@@ -17,7 +17,19 @@ public class SpriteClips : MonoBehaviour {
     [SerializeField] private string playOnEnable = "idle";
 
     private Clip current;
-    public string Now => current != null ? current.name : "";
+    private string now = "", suit = "";
+    public string Now => now;
+    // The same runs drawn with something changed about it (its armour gone): "idle" is "idle2" while the suit is "2". Whatever has no such picture stays as it was.
+    public string Suit {
+        get => suit;
+        set {
+            suit = value ?? "";
+            Clip same = current != null ? Find(now) : null;
+            if (same == null) return;
+            current = same;
+            Show();
+        }
+    }
     private float frameTime;
     private float clock;
     private bool backwards;
@@ -39,6 +51,7 @@ public class SpriteClips : MonoBehaviour {
         }
 
         current = next;
+        now = clip;
         frameTime = length > 0f ? length / next.frames.Length : next.frameTime;
         clock = 0f;
         backwards = reverse;
@@ -46,6 +59,9 @@ public class SpriteClips : MonoBehaviour {
     }
 
     private Clip Find(string clip) {
+        if (suit != "")
+            foreach (Clip c in clips)
+                if (c.name == clip + suit) return c;
         foreach (Clip c in clips)
             if (c.name == clip) return c;
         return null;

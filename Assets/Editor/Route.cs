@@ -340,6 +340,7 @@ public static class Route {
         Note(she == null || she.Health.IsDead ? $"SHE IS DOWN after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}" : $"NOT WON: she {she.Health.CurrentHP}, he {health.CurrentHP}, {Time.time - began:0} s, hits {hits}");
     }
 
+    // He knows what the hammers are for, and that this one comes to wherever he is: stands under one until it leaps, or a beak's length behind one while it walks, and goes.
     private static IEnumerator Woken(float most) {
         const float Late = 0.22f;
         Waker he = Object.FindFirstObjectByType<Waker>();
@@ -347,25 +348,29 @@ public static class Route {
         SpriteClips clips = he.GetComponentInChildren<SpriteClips>();
         Hammer[] hammers = Object.FindObjectsByType<Hammer>(FindObjectsSortMode.None).Where(h => h.transform.position.y > 42f).ToArray();
         string saw = "", now = "";
-        float since = 0f, began = Time.time, blow = 0f, said = 0f, openTime = 0f;
-        int hp = health.CurrentHP, hits = 0, his = he.Health.CurrentHP, crows = 0, downs = 0;
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, openTime = 0f, fled = 0f, runs = 1f;
+        int hp = health.CurrentHP, first = hp, hits = 0, his = he.Health.CurrentHP, iron = he.Iron, rung = 0;
         while (he != null && !he.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
             float x = he.transform.position.x, me = hero.position.x, apart = x - me, near = Mathf.Abs(apart), side = Mathf.Sign(apart), middle = 170.5f;
-            if (clips.Now != saw) {
-                saw = clips.Now;
-                since = 0f;
-                if (saw == "cry" && he.Fighting) crows++;
-                if (saw == "stagger") { downs++; Note($"{Time.time - began:0.0} s DOWN {downs}, he {he.Health.CurrentHP}, hero {health.CurrentHP}"); }
-            }
+            if (clips.Now != saw) { saw = clips.Now; since = 0f; }
             since += Time.deltaTime;
             if (since > Late) now = saw;
-            bool stands = movement.LastOnGroundTime > 0f, open = now is "stuck" or "stagger" or "fill" or "land" or "spit" or "gulp";
-            if (open) openTime += Time.deltaTime;
-            float want = x - side * 6.5f;
+            if (he.Iron < iron) { iron = he.Iron; Note($"{Time.time - began:0.0} s HAMMER, iron {iron}, he {he.Health.CurrentHP}, hero {health.CurrentHP}"); }
+            bool stands = movement.LastOnGroundTime > 0f, down = now == "stagger", bare = iron == 0, open = down || bare && now is "lift" or "land" or "spit" or "gulp" or "crouch" or "idle" or "fill";
+            if (down || bare) openTime += Time.deltaTime;
+            Hammer mine = hammers.Where(h => !h.Sleeps).OrderBy(h => Mathf.Abs(h.transform.position.x - me)).FirstOrDefault();
+            float want = x - side * 7f;
             bool leaps = false;
-            if (now is "aim" or "peck") want = me - side * (near < 7.5f ? 4f : 0f);
-            else if (now == "crouch" || saw == "air") want = me + (me > middle ? -9f : 9f);
-            else if (open) want = x - side * 2.2f;
+            if (!down && saw == "air") {
+                // Away from where he stood when it left the floor.
+                if (fled <= 0f) runs = me > middle ? -1f : 1f;
+                fled = 0.9f;
+            }
+            fled -= Time.deltaTime;
+            if (fled > 0f) want = me + runs * 7f;
+            else if (down || bare && open) want = x - side * 3f;
+            else if (now is "aim" or "peck") want = me - side * (near < 8f ? 4f : 0f);
+            else if (!bare && mine != null) want = now == "crouch" ? mine.transform.position.x : mine.transform.position.x - side * 4.4f;
             foreach (FloorFire f in Object.FindObjectsByType<FloorFire>(FindObjectsSortMode.None)) if (Mathf.Abs(f.transform.position.x - me) < 3.8f) leaps = true;
             foreach (Ember e in Object.FindObjectsByType<Ember>(FindObjectsSortMode.None)) {
                 float d = e.transform.position.x - me;
@@ -381,15 +386,17 @@ public static class Route {
             jump = stands && leaps || !stands && hero.linearVelocity.y > 0f && jump;
             strike = false;
             blow -= Time.deltaTime;
-            if (near < 4.2f && blow <= 0f && he.transform.position.y < 44f) { strike = true; blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
+            // Once at the start, like anybody would.
+            bool tries = !bare && !down && rung == 0 && near < 5f;
+            if ((open || tries) && near < 4.6f && blow <= 0f && he.transform.position.y < 44f) { strike = true; blow = 0.42f; if (tries) rung++; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
             if (he.Health.CurrentHP < his) { hits++; his = he.Health.CurrentHP; }
             if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart, he {he.Doing}"); hp = health.CurrentHP; }
-            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, he {he.Health.CurrentHP} phase {he.Phase} {he.Doing} {clips.Now} at {x:0.0},{he.transform.position.y:0.0} beat {60f / Beat.Seconds:0} hits {hits} open {openTime:0.0}"); }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, he {he.Health.CurrentHP} iron {iron} {he.Doing} {clips.Now} at {x:0.0},{he.transform.position.y:0.0} hero {me:0.0} beat {60f / Beat.Seconds:0} hits {hits} open {openTime:0.0}"); }
             yield return null;
         }
         way = 0f;
         jump = strike = false;
-        Note($"DUEL over after {Time.time - began:0.0} s, he {(he == null ? 0 : he.Health.CurrentHP)}, {crows} crows, {downs} downs, {hits} hits, open {openTime:0.0} s, beat {60f / Beat.Seconds:0}");
+        Note($"DUEL over after {Time.time - began:0.0} s, he {(he == null ? 0 : he.Health.CurrentHP)}, hero {health.CurrentHP} of {first}, {hits} hits, open {openTime:0.0} s, beat {60f / Beat.Seconds:0}");
     }
 
     // The First Gardener: he keeps his distance, jumps the low cut, steps out from under the high one and strikes whenever she is open. With the

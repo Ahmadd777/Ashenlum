@@ -19,6 +19,7 @@ public class Hammer : MonoBehaviour, ICarries {
     public Func<Hammer, float> Under;
     public event Action<Hammer, bool> Fell;
     public void Wake(bool on) => sleeps = !on;
+    public bool Sleeps => sleeps;
     // The plate under it is lit.
     public bool Warns => plate != null && plate.enabled;
 

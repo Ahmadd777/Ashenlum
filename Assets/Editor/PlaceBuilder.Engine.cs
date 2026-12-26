@@ -53,9 +53,9 @@ public static partial class PlaceBuilder {
         he.transform.position = new Vector3(s.at, s.floor, 0f);
         Transform Edge(string name, float x) { Transform e = RegionKit.Child(t, name); e.position = new Vector3(x, s.floor, 0f); return e; }
         MireAssets.Set(he, "leftEdge", Edge("Left edge", s.left + 0.9f), "rightEdge", Edge("Right edge", s.right - 1.4f));
-        // The outer two first.
+        // The one in the middle first: everybody can see what it does to the little one.
         Hammer[] over = Object.FindObjectsByType<Hammer>(FindObjectsSortMode.None).Where(h => h.transform.position.y > s.floor && h.transform.position.x > s.left && h.transform.position.x < s.right)
-            .OrderByDescending(h => Mathf.Abs(h.transform.position.x - s.x)).ToArray();
+            .OrderBy(h => Mathf.Abs(h.transform.position.x - s.x)).ToArray();
 
         Transform room = RegionKit.Child(RegionKit.Root, "Encounter The Waker");
         room.position = new Vector3(s.x, s.y, 0f);
