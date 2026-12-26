@@ -100,7 +100,7 @@ public static class AscentBuilder {
 
     private static void Populate() {
         From("Spires");
-        Door("DoorToHollow", new Vector2(-6f, 1.25f), "Ascent_1", "Right", "Right_2", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
+        Door("DoorToHollow", new Vector2(-6f, 1.25f), "Ascent_1", "Glass", "Right_2", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
         Door("DoorToKing", new Vector2(252f, 45.25f), "Ascent_2", "Finish", "Finish_1", new Vector2(10f, 1.5f), new Vector2(2f, 7f));
         Rest("ascent_checkpoint", 113f, 44f);
 

@@ -9,6 +9,7 @@ public class SealGate : MonoBehaviour {
     public static readonly string[] Holders = { "MireMother", "ForgeWarden", "HarpyMatriarch", "HollowLibrarian", "MirrorKnight" };
 
     [SerializeField] private SpriteRenderer door;
+    [Tooltip("The picture is cut off at the ground as it sinks, for ground that would not hide it")] [SerializeField] private bool cutAtGround;
     [SerializeField] private Collider2D blocker;
     [SerializeField] private SpriteRenderer[] seals;
     [SerializeField] private Light2D glow;
@@ -62,10 +63,24 @@ public class SealGate : MonoBehaviour {
         SoundManager.Play(SoundId.SealOpen);
         if (CameraShakeManager.Instance != null) CameraShakeManager.Instance.Shake(sinkTime, 1.8f, 2f);
         Vector3 from = transform.position;
-        float tall = door.bounds.size.y + 1f;
+        float tall = door.bounds.size.y + 1f, last = 0f;
+        Sprite all = door.sprite;
+        float whole = all.rect.height / all.pixelsPerUnit;
         for (float t = 0f; t < sinkTime; t += Time.deltaTime) {
             float k = t / sinkTime;
-            transform.position = from + Vector3.down * tall * k * k;
+            // Cut off at the ground, where there is nothing under it to hide it.
+            if (cutAtGround) {
+                float gone = Mathf.Min(all.rect.height - 1f, Mathf.Round(all.rect.height * k * k));
+                Rect r = all.rect;
+                if (door.sprite != all) Destroy(door.sprite);
+                door.sprite = Sprite.Create(all.texture, new Rect(r.x, r.y + gone, r.width, r.height - gone), new Vector2(0.5f, 1f), all.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                door.transform.localPosition = new Vector3(door.transform.localPosition.x, whole - gone / all.pixelsPerUnit, 0f);
+                foreach (SpriteRenderer s in seals) {
+                    s.transform.localPosition += Vector3.down * (whole * (k * k - last * last));
+                    if (s.transform.localPosition.y < 0.4f) s.enabled = false;
+                }
+                last = k;
+            } else transform.position = from + Vector3.down * tall * k * k;
             yield return null;
         }
         GameManager.Instance.RegisterEvent(OpenedEvent);

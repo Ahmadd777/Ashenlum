@@ -308,8 +308,7 @@ public class MapUI : MonoBehaviour {
 
     private TextMeshProUGUI Label(Transform parent, Vector2 at, float size, TextAlignmentOptions align, float width) {
         var l = Rect(parent, "Label", at, new Vector2(width, size * 1.6f)).gameObject.AddComponent<TextMeshProUGUI>();
-        if (data.font != null) l.font = data.font;
-        l.fontSize = size;
+        DotLetters.Set(l, size);
         l.alignment = align;
         l.raycastTarget = false;
         l.enableWordWrapping = false;

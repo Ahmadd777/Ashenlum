@@ -552,6 +552,60 @@
 ],
 "order": -2,
 "follow": 0.0
+},
+{
+"file": "deck_7",
+"at": [
+52.525,
+71.25
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "rod_60",
+"at": [
+53.15,
+74.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "rod_60",
+"at": [
+59.15,
+74.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "shop_door",
+"at": [
+52.75,
+73.75
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "shop_lamp",
+"at": [
+57.85,
+75.85
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "stair",
+"at": [
+96.6,
+89.375
+],
+"order": -4,
+"follow": 0.0
 }
 ],
 "solids": [
@@ -983,6 +1037,17 @@
 ],
 "through": false,
 "closed": false
+},
+{
+"name": "deck 56.4",
+"line": [
+52.9,
+74.0,
+59.9,
+74.0
+],
+"through": true,
+"closed": false
 }
 ],
 "bridges": [],
@@ -1150,7 +1215,7 @@
 "name": "Way to the sky",
 "id": "Right_4",
 "to": "Spires",
-"target": "Spires_1",
+"target": "Spires_3",
 "at": [
 187.0,
 92.1
@@ -1165,10 +1230,10 @@
 ]
 },
 {
-"name": "Way to the old wood",
-"id": "Glass_9",
-"to": "Right",
-"target": "Right_1",
+"name": "The last stair",
+"id": "Right_2",
+"to": "Ascent",
+"target": "Ascent_1",
 "at": [
 99.0,
 92.1
@@ -1305,8 +1370,8 @@
 "kind": "foe",
 "id": "glass_foe_6",
 "what": "Enemies/Glass/Gardener",
-"x": 304.0,
-"y": 42.0
+"x": 266.0,
+"y": 31.0
 },
 {
 "kind": "foe",
@@ -1319,14 +1384,14 @@
 "kind": "foe",
 "id": "glass_foe_8",
 "what": "Enemies/Glass/Spitter",
-"x": 121.0,
+"x": 138.0,
 "y": 90.0
 },
 {
 "kind": "foe",
 "id": "glass_foe_9",
 "what": "Enemies/Glass/Gardener",
-"x": 176.0,
+"x": 158.0,
 "y": 90.0
 },
 {
@@ -1340,7 +1405,7 @@
 "kind": "foe",
 "id": "glass_foe_11",
 "what": "Enemies/Glass/Spitter",
-"x": 294.0,
+"x": 288.0,
 "y": 42.0
 }
 ],
@@ -1725,6 +1790,28 @@
 "wide": 5.0
 }
 ],
+"ins": [
+{
+"name": "The lantern",
+"id": "shop0",
+"to": "Shop",
+"target": "shop1",
+"verb": "Enter",
+"at": [
+55.5,
+74.0
+],
+"remembers": "",
+"picture": ""
+}
+],
+"seal": {
+"x": 108.5,
+"y": 90.0,
+"high": 10.5,
+"eyes": 6.625,
+"ring": 1.625
+},
 "edge": [
 0,
 5,

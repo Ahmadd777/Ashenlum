@@ -377,10 +377,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4270820904839110952}
     m_Modifications:
+    - target: {fileID: 590266916643633265, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
     - target: {fileID: 3396871024717848038, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
       propertyPath: m_Name
       value: InteractPrompt
       objectReference: {fileID: 0}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_fontSize
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 0195f557345fb9b4787ef30185925600, type: 2}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
     - target: {fileID: 7928990455914257115, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.020690918

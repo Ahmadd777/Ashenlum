@@ -83,7 +83,7 @@ public static class SpiresBuilder {
     private static void Populate() {
         Door("DoorToCinder", new Vector2(-6f, 1.25f), "Spires_1", "CinderWorks", "Cinder_3", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
         Door("DoorToArchive", new Vector2(334f, 61.25f), "Spires_2", "DimArchive", "Archive_1", new Vector2(10f, 1.5f), new Vector2(2f, 7f));
-        Door("DoorToHollow", new Vector2(334f, 35.25f), "Spires_3", "Right", "Right_4", new Vector2(10f, 1.5f), new Vector2(2f, 7f));
+        Door("DoorToHollow", new Vector2(334f, 35.25f), "Spires_3", "Glass", "Right_4", new Vector2(10f, 1.5f), new Vector2(2f, 7f));
         Rest("spires_checkpoint", 66f, 22f); Rest("spires_high_checkpoint", 213f, 64f);
 
         Spikes(40, 54, -5, 38.5f, 55.5f, 0f);

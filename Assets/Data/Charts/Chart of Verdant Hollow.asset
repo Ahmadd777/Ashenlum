@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Chart of Verdant Hollow
   m_EditorClassIdentifier: Assembly-CSharp::AreaChart
   id: chart-right
-  displayName: Chart of Verdant Hollow
+  displayName: Chart of the Glass House
   description: Shows the whole area on your map.
   icon: {fileID: -501080046, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
-  scene: Right
+  scene: Glass
   price: 80

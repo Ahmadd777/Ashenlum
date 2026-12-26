@@ -330,7 +330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc7c0c6ea8d40dba4f7b51f4db854b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MireMotherHealth
-  maxHp: 105
+  maxHp: 180
   hitFlashTime: 0.15
   iFrameTime: 0.1
   staggeredMultiplier: 1.5

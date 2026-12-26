@@ -11,7 +11,6 @@ public class SceneFader : MonoBehaviour {
     [Header("Death Screen")]
     // Left empty, one is made on the black panel.
     [SerializeField] private TMP_Text deathText;
-    [SerializeField] private TMP_FontAsset deathFont;
     [SerializeField] private Color deathColor = new Color(0.8f, 0.1f, 0.1f);
     [SerializeField] private string deathMessage = "You died";
     // A dim, not black, so the room stays visible behind the text.
@@ -108,8 +107,7 @@ public class SceneFader : MonoBehaviour {
 
         TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
         text.alignment = TextAlignmentOptions.Center;
-        if (deathFont != null) text.font = deathFont;
-        text.fontSize = 64;
+        DotLetters.Set(text, 100f);
         text.color = deathColor;
         text.raycastTarget = false;
         return text;

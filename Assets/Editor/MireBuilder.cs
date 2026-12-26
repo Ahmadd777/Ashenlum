@@ -397,8 +397,8 @@ public static class MireBuilder {
         street.gameObject.AddComponent<PoisonWater>();
         MireAssets.Set(street.gameObject.AddComponent<LampSleeper>(), "lampId", "mire_lamp_street", "givesWay", true, "sink", new Vector2(0f, -3f), "time", 2f);
 
-        Door("DoorToRight", new Vector2(6f, 1.25f), "Mire_1", "Right", "Right_3", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
-        Door("DoorToAshfall", new Vector2(4f, -10.75f), "Mire_2", "Start", "Start_2", new Vector2(-10f, 1.2f), new Vector2(2f, 5f));
+        Door("DoorToRight", new Vector2(6f, 1.25f), "Mire_1", "Glass", "Right_3", new Vector2(-12f, 1.5f), new Vector2(2f, 6f));
+        Door("DoorToAshfall", new Vector2(4f, -10.75f), "Mire_2", "Town", "Town_2", new Vector2(-10f, 1.2f), new Vector2(2f, 5f));
 
         Door("DoorToCinder", new Vector2(337f, 2.25f), "Mire_3", "CinderWorks", "Cinder_1", new Vector2(9f, 1.5f), new Vector2(2f, 6f));
 

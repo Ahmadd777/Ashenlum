@@ -132,9 +132,7 @@ public class ShopUI : MonoBehaviour {
 
     private TextMeshProUGUI NewText(Transform parent, Vector2 at, string text) {
         var t = NewRect(parent, "Text", at, new Vector2(90f, 60f)).gameObject.AddComponent<TextMeshProUGUI>();
-        TMP_Text like = slotPrefab.GetComponentInChildren<TMP_Text>(true);
-        if (like != null) t.font = like.font;
-        t.fontSize = 34f;
+        DotLetters.Set(t, 34f);
         t.alignment = TextAlignmentOptions.Center;
         t.raycastTarget = false;
         t.text = text;

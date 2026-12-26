@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '- Audio -'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
-  m_sharedMaterial: {fileID: -6188164226664377231, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0195f557345fb9b4787ef30185925600, type: 2}
+  m_sharedMaterial: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 48
+  m_fontSizeBase: 48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -102,7 +102,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 15
+  m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -276,6 +276,30 @@ PrefabInstance:
       propertyPath: m_text
       value: Music
       objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_lineSpacing
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 26816387538556118, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_characterSpacing
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6793869632280068495, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -291,6 +315,30 @@ PrefabInstance:
     - target: {fileID: 8580820395869329889, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
       propertyPath: m_Name
       value: Slider - Music
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_lineSpacing
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 26816387538556118, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_characterSpacing
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -402,6 +450,30 @@ PrefabInstance:
       propertyPath: m_text
       value: Effects
       objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_lineSpacing
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 26816387538556118, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_characterSpacing
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6793869632280068495, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -417,6 +489,30 @@ PrefabInstance:
     - target: {fileID: 8580820395869329889, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
       propertyPath: m_Name
       value: Slider - Effects
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_lineSpacing
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 26816387538556118, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_characterSpacing
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -528,6 +624,30 @@ PrefabInstance:
       propertyPath: m_text
       value: Master
       objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_lineSpacing
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 26816387538556118, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 6223911891776637912, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_characterSpacing
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6793869632280068495, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -543,6 +663,30 @@ PrefabInstance:
     - target: {fileID: 8580820395869329889, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
       propertyPath: m_Name
       value: Slider - Master
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_lineSpacing
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 26816387538556118, guid: 9ad051880533f884aaffc8d2a9eed874, type: 2}
+    - target: {fileID: 8650930732603624837, guid: 656f514d883ba4f408fffdcb4724eee5, type: 3}
+      propertyPath: m_characterSpacing
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

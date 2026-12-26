@@ -18,9 +18,9 @@ public class DoorSign : MonoBehaviour {
     // One material for each picture: when they share one, Unity draws some with another's texture.
     private static readonly Dictionary<string, Material> materials = new();
 
-    private SpriteRenderer haze, eye, plate;
+    private SpriteRenderer haze, eye;
     private Light2D lamp;
-    private TextMeshPro sign, shadow;
+    private TextMeshPro sign;
     private Transform player, root;
     private Color tint;
 
@@ -94,24 +94,12 @@ public class DoorSign : MonoBehaviour {
         sign.transform.localScale = new Vector3(inward, 1f, 1f);
         sign.rectTransform.sizeDelta = new Vector2(12f, 1.4f);
         sign.transform.localPosition = down ? new Vector3(0f, 9f, 0f) : new Vector3(NameAt, Mathf.Min(open - 1.4f, 10.4f), 0f);
-        MapData map = MapData.Loaded;
-        if (map != null && map.font != null) sign.font = map.font;
         sign.text = MapData.TitleOf(scene);
-        sign.fontSize = 8f;
-        sign.characterSpacing = 6f;
+        DotLetters.Set(sign, 8f);
         sign.textWrappingMode = TextWrappingModes.NoWrap;
         sign.alignment = TextAlignmentOptions.Center;
         sign.sortingOrder = 60;
-        // It has to be read against the light as well as against the dark.
-        shadow = Instantiate(sign, root);
-        shadow.name = "Name shadow";
-        shadow.transform.localPosition = sign.transform.localPosition + new Vector3(0.09f * inward, -0.09f, 0f);
-        shadow.sortingOrder = 59;
         WorldWords.LiftOverInk(sign.gameObject);
-        WorldWords.LiftOverInk(shadow.gameObject);
-        sign.ForceMeshUpdate();
-        plate = WorldWords.Plate(sign.transform, 58);
-        WorldWords.Fit(plate, sign.textBounds.center, (Vector2)sign.textBounds.size + new Vector2(3.4f, 2.4f));
         Show(0f, 0f);
     }
 
@@ -167,7 +155,5 @@ public class DoorSign : MonoBehaviour {
         // Quiet while the card is still telling him where he has arrived.
         c.a = near * (1f - arrival);
         sign.color = c;
-        plate.color = new Color(0.008f, 0.008f, 0.012f, c.a * 0.8f);
-        shadow.color = new Color(tint.r * 0.1f, tint.g * 0.1f, tint.b * 0.1f, c.a * 0.85f);
     }
 }

@@ -19,8 +19,8 @@ public static class ItemsBuilder {
         ArtSheetImporter.Import("Assets/Resources/Player/Arms.png", "Tools/art/Arms.json", 200f);
         made.Clear();
 
-        Chart("Start", "Chart of Ashfall", 60);
-        Chart("Right", "Chart of Verdant Hollow", 80);
+        Chart("Town", "Chart of the Hanging Town", 60);
+        Chart("Glass", "Chart of the Glass House", 80);
         Chart("Mire", "Chart of the Mire", 100);
         Chart("CinderWorks", "Chart of the Cinder Works", 120);
         Chart("Spires", "Chart of the Spires", 140);

@@ -1168,6 +1168,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4c21e34e6df00c742b2e6ae9e61b9119, type: 2}
   - {fileID: 11400000, guid: 99ee9059621c15c4a821aa7bf809bba0, type: 2}
   - {fileID: 11400000, guid: fe9ba080b6e60034fa9450c83eb4299b, type: 2}
+  stillPicture: 0
+  middle: {x: 0, y: 0}
+  onTouch: 1
+  wayOn: 1
 --- !u!61 &152774675
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19487,7 +19491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7351760623c08ac438539e38f5bd703d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  sceneToLoad: Right
+  sceneToLoad: Glass
   targetEntranceId: Right_4
 --- !u!114 &597447077
 MonoBehaviour:
@@ -673136,6 +673140,11 @@ MonoBehaviour:
   overRoof: 2.5
   besideWall: 3.5
   settle: 0.28
+  fallTime: 0.3
+  fallSpeed: 15
+  fallAhead: 11.5
+  aheadIn: 0.4
+  aheadOut: 0.3
 --- !u!114 &1477394375
 MonoBehaviour:
   m_ObjectHideFlags: 0

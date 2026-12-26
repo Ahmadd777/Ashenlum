@@ -687,6 +687,15 @@
 ],
 "order": -9,
 "follow": 0.0
+},
+{
+"file": "way_rope",
+"at": [
+33.4,
+-1.0999999999999996
+],
+"order": -1,
+"follow": 0.0
 }
 ],
 "solids": [
@@ -1460,6 +1469,21 @@
 ],
 "gate_top": 69.6
 },
+"ins": [
+{
+"name": "The rope",
+"id": "Town_2",
+"to": "Mire",
+"target": "Mire_2",
+"verb": "Climb down",
+"at": [
+35.0,
+13.0
+],
+"remembers": "town_rope",
+"picture": "way_rope"
+}
+],
 "edge": [
 -4,
 0,

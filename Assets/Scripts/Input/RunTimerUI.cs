@@ -32,7 +32,7 @@ public class RunTimerUI : MonoBehaviour {
         textGo.transform.SetParent(canvasGo.transform, false);
 
         label = textGo.AddComponent<TextMeshProUGUI>();
-        label.fontSize = 36;
+        DotLetters.Set(label, 36f);
         label.alignment = TextAlignmentOptions.TopRight;
         label.raycastTarget = false;
         label.color = new Color(1f, 1f, 1f, 0.9f);

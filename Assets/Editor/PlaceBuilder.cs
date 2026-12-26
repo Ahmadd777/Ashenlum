@@ -22,13 +22,15 @@ public static class PlaceBuilder {
     [Serializable] private class Thing { public string kind, id, what; public float x, y; }
     [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach; }
     [Serializable] private class Arena { public float left, right, level, top, gate_top; public float[] boss, trigger, gates; }
+    [Serializable] private class In { public string name, id, to, target, verb, remembers, picture; public float[] at; }
+    [Serializable] private class Seal { public float x, y, high, eyes, ring; }
     [Serializable] private class Keeper { public float at, spear, left, right, top; public float[] gates, middle; }
     [Serializable] private class Her { public float left, bottom, chest; public float[] top, swell; }
     [Serializable] private class Seed { public float x, y, height; public bool still; }
     [Serializable] private class Spot { public float x, y, wide; }
     [Serializable] private class Book {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
-        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep;
+        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep;
     }
 
     private static string folder;
@@ -83,10 +85,16 @@ public static class PlaceBuilder {
         if (book.keeper != null && book.keeper.right > 0f) Keep(book.keeper, book.sleeper);
         if (book.heart != null && book.heart.x > 0f) Heart(book.heart);
         foreach (Door d in book.doors) RegionKit.Door(d.name, new Vector2(d.at[0], d.at[1]), d.id, d.to, d.target, new Vector2(d.offset[0], d.offset[1]), new Vector2(d.size[0], d.size[1]));
+        foreach (In i in book.ins ?? new In[0]) Enter(i);
+        if (book.seal != null && book.seal.high > 0f) Five(book.seal);
         var rests = new List<(string, string)>();
         foreach (Thing t in book.things)
             switch (t.kind) {
-                case "foe": RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
+                case "foe":
+                    // Nobody may wait where he comes in.
+                    foreach (Vector2 d in (book.doors ?? new Door[0]).Select(d => new Vector2(d.at[0], d.at[1])).Concat((book.ins ?? new In[0]).Select(i => new Vector2(i.at[0], i.at[1]))))
+                        if (Mathf.Abs(d.x - t.x) < 20f && Mathf.Abs(d.y - t.y) < 6f) Debug.LogError($"[PLACE] {t.what} at {t.x}, {t.y} waits right at the door {d}");
+                    RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
                 case "money": Money(t.id, t.x, t.y); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
                 case "rest": RegionKit.Rest(t.id, t.x, t.y); rests.Add((t.id, t.what)); break;
@@ -419,6 +427,41 @@ public static class PlaceBuilder {
         list.arraySize = 1;
         list.GetArrayElementAtIndex(0).objectReferenceValue = AssetDatabase.LoadAssetAtPath<CoreAbilityInfo>("Assets/Data/Abilities/Dash - Core.asset");
         so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // A door he has to open himself: E in front of it.
+    private static void Enter(In i) {
+        Transform t = RegionKit.Child(RegionKit.Root, i.name);
+        t.position = new Vector3(i.at[0], i.at[1], 0f);
+        Transform stands = RegionKit.Child(t, "Entrance");
+        stands.localPosition = new Vector3(0f, 1.1f, 0f);
+        MireAssets.Set(stands.gameObject.AddComponent<SceneEntrance>(), "entranceId", i.id);
+        MireAssets.Box(t.gameObject, new Vector2(0f, 1.5f), new Vector2(2.6f, 3f), true);
+        WorldBuilder.Prompt(t, new Vector2(0f, 5.4f));
+        bool rope = !string.IsNullOrEmpty(i.remembers);
+        SceneDoor door = rope ? t.gameObject.AddComponent<RopeWay>() : t.gameObject.AddComponent<SceneDoor>();
+        MireAssets.Set(door, "sceneToLoad", i.to, "targetEntranceId", i.target, "verb", i.verb);
+        if (rope) MireAssets.Set(door, "id", i.id, "remembers", i.remembers, "rope", made[i.picture].GetComponent<SpriteRenderer>());
+    }
+
+    // The last stair, and the door before it with an eye for every boss.
+    private static void Five(Seal s) {
+        Transform t = RegionKit.Child(RegionKit.Root, "Seal gate");
+        t.position = new Vector3(s.x, s.y, 0f);
+        SpriteRenderer door = Picture(t, "seal_gate", s.x, s.y + s.high, 3);
+        door.sprite = Held("seal_gate", new Vector2(0.5f, 1f));
+        var wall = new GameObject("Wall") { layer = LayerMask.NameToLayer("Ground") };
+        wall.transform.SetParent(t, false);
+        BoxCollider2D block = MireAssets.Box(wall, new Vector2(0f, 12f), new Vector2(2f, 24f), false);
+        var glow = MireAssets.Light(t, "Light", new Vector2(0f, s.eyes), 9f, 0f);
+        var seals = new UnityEngine.Object[SealGate.Holders.Length];
+        for (int i = 0; i < seals.Length; i++) {
+            float a = (90f - i * 72f) * Mathf.Deg2Rad;
+            SpriteRenderer eye = Picture(t, "seal_eye", s.x + Mathf.Cos(a) * s.ring, s.y + s.eyes + Mathf.Sin(a) * s.ring, 4);
+            eye.sprite = Middle("seal_eye");
+            seals[i] = eye;
+        }
+        MireAssets.Set(t.gameObject.AddComponent<SealGate>(), "door", door, "cutAtGround", true, "blocker", block, "seals", seals, "glow", glow);
     }
 
     // The chest, the black spear in it, and the heap of feathers beside it.

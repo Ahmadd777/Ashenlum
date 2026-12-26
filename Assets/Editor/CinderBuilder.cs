@@ -361,7 +361,7 @@ public static class CinderBuilder {
         Prize("cinder_vault_strength", 61.5f, 30f, "strength", "Assets/Data/Strengths/StrengthUpgrade.asset");
         Cracked("cinder_floor_vault", 112, 116, -14);
         Money("cinder_money_7", 282f, 53f);
-        Door("DoorToAshfall", new Vector2(286f, 54.25f), "Cinder_2", "Start", "Start_2", new Vector2(9f, 1.5f), new Vector2(2f, 7f));
+        Door("DoorToAshfall", new Vector2(286f, 54.25f), "Cinder_2", "Town", "Town_2", new Vector2(9f, 1.5f), new Vector2(2f, 7f));
         Door("DoorToSpires", new Vector2(293f, 72.25f), "Cinder_3", "Spires", "Spires_1", new Vector2(10f, 1.5f), new Vector2(2f, 7f));
         Boss();
     }

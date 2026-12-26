@@ -68,7 +68,7 @@ public class RegionCard : MonoBehaviour {
         float grow = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / enter), 3f);
         card.alpha = Mathf.Min(grow, Mathf.Clamp01((end - t) / leave));
         // The letters drift apart the whole time, so the words are never quite still.
-        title.characterSpacing = Mathf.Lerp(2f, 14f, grow) + t * 1.2f;
+        DotLetters.Apart(title, Mathf.RoundToInt(Mathf.Lerp(0f, 4f, grow) + t * 0.4f));
         line.sizeDelta = new Vector2(Mathf.Lerp(0f, 760f, grow), 3f);
     }
 
@@ -86,20 +86,12 @@ public class RegionCard : MonoBehaviour {
         card.blocksRaycasts = false;
         card.alpha = 0f;
 
-        // Low on the screen: the gate he came through fills the top. A soft dark band, so the name reads over a bright sky as well as in a cave.
-        const int N = 64;
-        var fade = new Texture2D(1, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-        for (int y = 0; y < N; y++) fade.SetPixel(0, y, new Color(0f, 0f, 0f, 0.72f * Mathf.Sin(Mathf.PI * (y + 0.5f) / N)));
-        fade.Apply();
-        var band = Child("Band", -325f, new Vector2(4000f, 360f)).gameObject.AddComponent<RawImage>();
-        band.texture = fade;
-        band.raycastTarget = false;
-
+        // Low on the screen: the gate he came through fills the top.
         title = Label("Title", -295f, 104f);
         line = Child("Line", -372f, new Vector2(0f, 3f));
         line.gameObject.AddComponent<Image>().raycastTarget = false;
         under = Label("Under", -410f, 32f);
-        under.color = new Color(1f, 1f, 1f, 0.8f);
+        under.color = new Color(1f, 0.95f, 0.86f);
     }
 
     private RectTransform Child(string name, float y, Vector2 size) {
@@ -112,8 +104,7 @@ public class RegionCard : MonoBehaviour {
 
     private TextMeshProUGUI Label(string name, float y, float size) {
         var l = Child(name, y, new Vector2(1800f, size * 1.5f)).gameObject.AddComponent<TextMeshProUGUI>();
-        if (MapData.Loaded.font != null) l.font = MapData.Loaded.font;
-        l.fontSize = size;
+        DotLetters.Set(l, size);
         l.alignment = TextAlignmentOptions.Center;
         l.textWrappingMode = TextWrappingModes.NoWrap;
         l.raycastTarget = false;

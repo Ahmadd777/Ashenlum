@@ -15,7 +15,7 @@ public class CheatMenu : MonoBehaviour
     [SerializeField] private KeyCode prevSceneKey = KeyCode.Q;
     [SerializeField] private KeyCode nextSceneKey = KeyCode.E;
     // The overview's Q/E tour, in this order.
-    [SerializeField] private string[] overviewScenes = { "Start", "Right", "Finish", "Shop" };
+    [SerializeField] private string[] overviewScenes = { "Town", "Glass", "Finish", "Shop" };
     [SerializeField] private KeyCode slowMoKey = KeyCode.F4;
 
     // Everything is drawn through one scale, so it stays readable on a projector.

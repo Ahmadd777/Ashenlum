@@ -99,6 +99,9 @@ public static class Route {
                 case "land": yield return Land(); break;
                 case "use": use = true; yield return null; yield return null; use = false; break;
                 case "full": health.Heal(health.MaxHP); break;
+                case "peace": foreach (Foe f in Object.FindObjectsByType<Foe>(FindObjectsSortMode.None)) f.gameObject.SetActive(false); break;
+                case "beat": foreach (string b in w[1].Split(',')) GameManager.Instance.activeRun.defeatedBosses.Add(b); break;
+                case "forget": foreach (string e in w[1].Split(',')) { GameManager.Instance.activeRun.seenEvents.Remove(e); GameManager.Instance.activeRun.defeatedBosses.Remove(e); } break;
                 case "weed": yield return Garden(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;

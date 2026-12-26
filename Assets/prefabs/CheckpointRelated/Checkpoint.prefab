@@ -74,8 +74,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.9999981}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.64285713}
-    oldSize: {x: 11, y: 7}
+    pivot: {x: 0.484375, y: 0.8452381}
+    oldSize: {x: 8, y: 5.25}
     newSize: {x: 14.02, y: 11.22}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -280,6 +280,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 173140863686941131}
     m_Modifications:
+    - target: {fileID: 590266916643633265, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
     - target: {fileID: 3187844280029418917, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -2
@@ -288,6 +292,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: InteractPrompt
       objectReference: {fileID: 0}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_fontSize
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 0195f557345fb9b4787ef30185925600, type: 2}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4914244658482000942, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
     - target: {fileID: 7928990455914257115, guid: 856b70293186f8f47967e306fb146f2c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

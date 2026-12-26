@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Chart of Ashfall
   m_EditorClassIdentifier: Assembly-CSharp::AreaChart
   id: chart-start
-  displayName: Chart of Ashfall
+  displayName: Chart of the Hanging Town
   description: Shows the whole area on your map.
   icon: {fileID: -501080046, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}
-  scene: Start
+  scene: Town
   price: 60

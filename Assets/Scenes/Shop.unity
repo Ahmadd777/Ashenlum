@@ -396,7 +396,7 @@ SpriteRenderer:
   m_Size: {x: 0.16, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &461482765
 GameObject:
@@ -860,7 +860,7 @@ SpriteRenderer:
   m_Size: {x: 0.16, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &683821870
 GameObject:
@@ -1190,7 +1190,7 @@ SpriteRenderer:
   m_Size: {x: 0.16, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1198457730
 GameObject:
@@ -1365,6 +1365,11 @@ MonoBehaviour:
   overRoof: 2.5
   besideWall: 3.5
   settle: 0.28
+  fallTime: 0.3
+  fallSpeed: 15
+  fallAhead: 11.5
+  aheadIn: 0.4
+  aheadOut: 0.3
 --- !u!114 &1248405802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1557,7 +1562,7 @@ SpriteRenderer:
   m_Size: {x: 0.16, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &1297087616
 PrefabInstance:
@@ -17224,7 +17229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcd9e951a3c1f774988d8c2c8890c1d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneDoor
-  sceneToLoad: Right
+  sceneToLoad: Glass
   targetEntranceId: shop0
   verb: Exit
 --- !u!61 &1412363654

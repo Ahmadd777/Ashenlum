@@ -21871,8 +21871,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: E - Interact
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
-  m_sharedMaterial: {fileID: -6188164226664377231, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0195f557345fb9b4787ef30185925600, type: 2}
+  m_sharedMaterial: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -21896,8 +21896,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13
-  m_fontSizeBase: 13
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -21969,7 +21969,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6188164226664377231, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
+  - {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -495631,6 +495631,11 @@ MonoBehaviour:
   overRoof: 2.5
   besideWall: 3.5
   settle: 0.28
+  fallTime: 0.3
+  fallSpeed: 15
+  fallAhead: 11.5
+  aheadIn: 0.4
+  aheadOut: 0.3
 --- !u!114 &1477394375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -496447,8 +496452,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7351760623c08ac438539e38f5bd703d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  sceneToLoad: Start
-  targetEntranceId: Start_2
+  sceneToLoad: Town
+  targetEntranceId: Town_2
 --- !u!114 &1501722099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -503980,8 +503985,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: E - Interact
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
-  m_sharedMaterial: {fileID: -6188164226664377231, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0195f557345fb9b4787ef30185925600, type: 2}
+  m_sharedMaterial: {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -504005,8 +504010,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13
-  m_fontSizeBase: 13
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -504078,7 +504083,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6188164226664377231, guid: f685d31da3a646c428801f9138d3dcf6, type: 2}
+  - {fileID: 3737128495506913807, guid: 0195f557345fb9b4787ef30185925600, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

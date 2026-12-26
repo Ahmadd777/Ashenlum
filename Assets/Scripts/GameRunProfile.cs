@@ -281,6 +281,9 @@ public class GameRunProfile {
         return save;
     }
 
+    private static string Heir(string scene) => scene == "Start" ? "Town" : scene == "Right" ? "Glass" : scene;
+    private static string FirstRest(string scene) => scene == "Town" ? "town_checkpoint" : "glass_chest";
+
     public void ApplySave(RunSave save, GameAssetDatabase db) {
         if (save == null) return;
 
@@ -304,9 +307,16 @@ public class GameRunProfile {
         isDiveUnlocked       = save.isDiveUnlocked;
         isGlideUnlocked      = save.isGlideUnlocked;
         isLanternUnlocked    = save.isLanternUnlocked;
+        // Two of the first places were built again from nothing. Whoever saved in one of them wakes at the first hearth of its heir.
+        currentArea = Heir(currentArea);
+        if (Heir(resumeScene) != resumeScene) { resumeScene = Heir(resumeScene); resumeType = ResumeType.Checkpoint; resumeId = FirstRest(resumeScene); }
+        if (Heir(checkpointScene) != checkpointScene) { checkpointScene = Heir(checkpointScene); checkpointEntranceId = FirstRest(checkpointScene); hasCheckpoint = true; }
+        if (resumeType == ResumeType.Checkpoint && !hasCheckpoint) { checkpointScene = resumeScene; checkpointEntranceId = resumeId; hasCheckpoint = true; }
         droppedLumens        = save.droppedLumens;
         dropScene            = save.dropScene;
         dropPosition         = save.dropPosition;
+        // The spot where he fell is gone with the place, so what lay there is his again.
+        if (Heir(dropScene) != dropScene) { lumens += droppedLumens; droppedLumens = 0; dropScene = ""; }
         runTime              = save.runTime;
 
         openedCheckpoints = new HashSet<string>(save.openedCheckpoints);
