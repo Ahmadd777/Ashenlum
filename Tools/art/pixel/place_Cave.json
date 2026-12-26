@@ -1,0 +1,321 @@
+{
+"box": [
+0,
+0,
+160,
+27
+],
+"start": [
+9.0,
+9.1
+],
+"back": [],
+"drift": [
+{
+"colour": "c9a06a",
+"count": 14,
+"x": 0.2,
+"y": 0.12,
+"size": 1
+}
+],
+"pieces": [
+{
+"file": "wall",
+"at": [
+0.0,
+0.0
+],
+"order": -20,
+"follow": 0.0
+},
+{
+"file": "rock_0",
+"at": [
+0.0,
+0.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "rock_1",
+"at": [
+54.6,
+0.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "rock_2",
+"at": [
+71.6,
+0.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "rock_3",
+"at": [
+91.6,
+0.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "rock_4",
+"at": [
+111.6,
+0.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "roof",
+"at": [
+0.0,
+19.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "hands",
+"at": [
+3.4,
+10.774999999999999
+],
+"order": -14,
+"follow": 0.0
+},
+{
+"file": "hands",
+"at": [
+40.8,
+11.575
+],
+"order": -14,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "rock 0",
+"line": [
+0.0,
+8.0,
+50.0,
+8.0,
+49.3,
+0.0,
+0.0,
+0.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "rock 1",
+"line": [
+55.0,
+9.0,
+66.0,
+9.0,
+65.3,
+0.0,
+55.7,
+0.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "rock 2",
+"line": [
+72.0,
+11.0,
+80.0,
+11.0,
+79.3,
+0.0,
+72.7,
+0.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "rock 3",
+"line": [
+92.0,
+9.0,
+106.0,
+9.0,
+105.3,
+0.0,
+92.7,
+0.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "rock 4",
+"line": [
+112.0,
+8.0,
+160.0,
+8.0,
+160.0,
+0.0,
+112.7,
+0.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "left",
+"line": [
+0.0,
+0.0,
+1.2,
+0.0,
+1.2,
+27.0,
+0.0,
+27.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "right",
+"line": [
+158.8,
+0.0,
+160.0,
+0.0,
+160.0,
+27.0,
+158.8,
+27.0
+],
+"through": false,
+"closed": true
+}
+],
+"bridges": [],
+"lifts": [],
+"rooms": [
+{
+"name": "The Painted Cave",
+"at": [
+0,
+0,
+160,
+27
+],
+"view": [
+0,
+0,
+160,
+27
+]
+}
+],
+"doors": [
+{
+"name": "DoorOut",
+"id": "Cave_1",
+"to": "Emberfall",
+"target": "",
+"at": [
+9.0,
+8.85
+],
+"offset": [
+-20.0,
+1.5
+],
+"size": [
+0.6,
+4.0
+]
+}
+],
+"things": [
+{
+"kind": "money",
+"id": "cave_money_0",
+"what": "",
+"x": 99.4,
+"y": 15.0
+},
+{
+"kind": "money",
+"id": "cave_money_1",
+"what": "",
+"x": 152.0,
+"y": 8.0
+}
+],
+"seeds": [],
+"throats": [],
+"ins": [],
+"streams": [],
+"tied": [],
+"deep": [
+0,
+-9,
+160,
+3.2
+],
+"edge": [
+0,
+0,
+160,
+27
+],
+"cave": {
+"tale": [
+13.5,
+10.2,
+12.5,
+37.5
+],
+"sun": [
+134.0,
+8.9
+],
+"branches": [
+84.0,
+11.2,
+0,
+96.0,
+14.9,
+1
+],
+"floors": [
+0,
+50,
+8.0,
+55,
+66,
+9.0,
+72,
+80,
+11.0,
+92,
+106,
+9.0,
+112,
+160,
+8.0
+]
+}
+}

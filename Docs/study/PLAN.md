@@ -85,3 +85,29 @@ test, is not finished.
 - No agent is a person. Our test players behave like the people we watched, but they cannot be bored, proud or moved.
 - They see still pictures while time stands still. How hard a fight is, and how it feels in the hand, only real hands can say.
 - Every size and time in the plans is a first try until step 3.
+
+## 7. What should make people stop and stare (2026-12-26)
+
+Asked for by Ahmad on 2026-12-26: ideas the world sees and is amazed by. Each has to be understood from five seconds of film without a word.
+Marked with what it is: BUILT, TRY-OUT (a room of its own, easy to take away), or IDEA (nobody has decided it).
+
+| | What one sees | State |
+|---|---|---|
+| The fire is his life, his light and his speed | A candle while he stands, a tail as long as himself while he runs. The less life, the further it reaches. | TRY-OUT: scene `Cave`, `Assets/Scripts/World/Cave` |
+| Paintings that move while he runs | Old birds on a cave wall run beside him and jump before he has to. A story happens as he walks past, and un-happens when he walks back. | TRY-OUT: same scene |
+| The book writes about you | A line about what this player really did, then his name is crossed out. | BUILT: `Chronicle.cs` |
+| The ground is asleep | In the glass house the picture draws back and back until one sees that he has been walking on a bird. Late in the game she wakes. | IDEA (the bird is there, the wide picture is not) |
+| One fall through the whole world | Sky, clouds, glass house, street and further, without a cut. | IDEA (sky to glass house is built) |
+| The beat | In the engine a blow on the beat is stronger, and every good one adds an instrument. | IDEA (the beat is there) |
+| The lake has two sides | He turns over through the ice and walks on its underside. What he breaks on one side is broken on the other. | IDEA, goes into the lake |
+| It remembers you | A boss that killed him greets him differently the next time and opens with something else. | IDEA |
+| Where you died | A statue of ash stays where he fell, and he can stand on it. It may never close a way. | IDEA |
+| The way back | At the end one run through every region with everything he has learned, while the bird under the world wakes. | IDEA |
+| A ring of fire | With the long tail he can run a circle. If the tail closes on itself, what is inside burns. Draws the eye in a film and costs no new key. | IDEA, first thing to try with the tail |
+| The map is a bird | The more of the map is drawn, the clearer it becomes: the regions are its wings, its breast, its head. Nobody says so. | IDEA, cheap, needs `MapBaker` to place the regions |
+
+Order: the tail (if it is liked) goes to the hero everywhere, then the ring. The lake gets its two sides when it is built. The wide picture of the sleeper is the
+first shot of the first trailer, with the book as the second.
+
+How it is let out (Ahmad, 2026-12-26): finish it, give it to a few friends and listen, then a test on Steam, then the release. Advice given to him: a free demo of
+one or two regions that are polished to the end, the store page early, and the use of AI told openly.
