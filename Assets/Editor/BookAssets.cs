@@ -37,6 +37,37 @@ public static partial class BookAssets {
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
+    // A line that can still be written: letters, golden bar, quill, and the ground it becomes.
+    public static Sentence Writes(Transform parent) {
+        G.skin = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/PixelFoe.mat");
+        Material flat = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat");
+        Dictionary<string, Sprite> signs = G.Sheet("Words");
+        var sentence = new GameObject("What it writes");
+        sentence.transform.SetParent(parent, false);
+        var line = sentence.AddComponent<Sentence>();
+        SpriteRenderer bar = Look(sentence.transform, "Bar", One("strip_bar", new Vector2(0f, 4f / 6f), true), -1), slash = Look(sentence.transform, "Slash", One("strip_slash", new Vector2(0f, 0.5f), true), 1),
+            pen = Look(sentence.transform, "Quill", AssetDatabase.LoadAssetAtPath<Sprite>(Place + "quill.png"), 3);
+        bar.drawMode = slash.drawMode = SpriteDrawMode.Tiled;
+        var under = new GameObject("Ground") { layer = LayerMask.NameToLayer("Ground") };
+        under.transform.SetParent(sentence.transform, false);
+        var edge = under.AddComponent<EdgeCollider2D>();
+        edge.usedByEffector = true;
+        var once = under.AddComponent<PlatformEffector2D>();
+        once.useOneWay = true;
+        once.surfaceArc = 150f;
+        once.useSideFriction = once.useSideBounce = false;
+        M.Set(line, "bar", bar, "slash", slash, "quill", pen, "ground", edge, "material", flat);
+        var wide = JsonUtility.FromJson<Wide>(File.ReadAllText("Tools/art/pixel/sheets/foes/WordsWide.json"));
+        G.List(line, "ink", wide.letters.Select(c => signs[c + "_0"]).ToArray());
+        G.List(line, "red", wide.letters.Select(c => signs[c + "_1"]).ToArray());
+        var so = new SerializedObject(line);
+        SerializedProperty widths = so.FindProperty("wide");
+        widths.arraySize = wide.wide.Length;
+        for (int i = 0; i < wide.wide.Length; i++) widths.GetArrayElementAtIndex(i).floatValue = wide.wide[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return line;
+    }
+
     private static GameObject Save(GameObject go) {
         GameObject made = PrefabUtility.SaveAsPrefabAsset(go, Prefabs + go.name + ".prefab");
         Object.DestroyImmediate(go);
@@ -104,7 +135,7 @@ public static partial class BookAssets {
         M.Set(flies, "look", feather, "mark", spot, "hit", point, "groundLayers", LayerMask.GetMask("Ground"));
         InkQuill quill = Save(thrown).GetComponent<InkQuill>();
 
-        Dictionary<string, Sprite> art = G.Sheet("Librarian"), signs = G.Sheet("Words");
+        Dictionary<string, Sprite> art = G.Sheet("Librarian");
         var go = new GameObject("The Librarian") { layer = Foe };
         Transform visual = new GameObject("Visual") { layer = Foe }.transform;
         visual.SetParent(go.transform, false);
@@ -125,29 +156,7 @@ public static partial class BookAssets {
         SpriteRenderer red = Look(go.transform, "Stroke", Strip("strip_stroke", 22f / 30f), 3), black = Look(go.transform, "Thorns", Strip("strip_thorns_0", 1f / 30f), 3);
         red.drawMode = black.drawMode = SpriteDrawMode.Tiled;
         EnemyHitbox prick = M.Hitbox(black.transform, "Prick", Blow, Vector2.zero, new Vector2(1f, 1.1f), 14);
-        var sentence = new GameObject("What it writes");
-        sentence.transform.SetParent(go.transform, false);
-        var line = sentence.AddComponent<Sentence>();
-        SpriteRenderer bar = Look(sentence.transform, "Bar", One("strip_bar", new Vector2(0f, 4f / 6f), true), -1), slash = Look(sentence.transform, "Slash", One("strip_slash", new Vector2(0f, 0.5f), true), 1),
-            pen = Look(sentence.transform, "Quill", AssetDatabase.LoadAssetAtPath<Sprite>(Place + "quill.png"), 3);
-        bar.drawMode = slash.drawMode = SpriteDrawMode.Tiled;
-        var under = new GameObject("Ground") { layer = LayerMask.NameToLayer("Ground") };
-        under.transform.SetParent(sentence.transform, false);
-        var edge = under.AddComponent<EdgeCollider2D>();
-        edge.usedByEffector = true;
-        var once = under.AddComponent<PlatformEffector2D>();
-        once.useOneWay = true;
-        once.surfaceArc = 150f;
-        once.useSideFriction = once.useSideBounce = false;
-        M.Set(line, "bar", bar, "slash", slash, "quill", pen, "ground", edge, "material", flat);
-        var wide = JsonUtility.FromJson<Wide>(File.ReadAllText("Tools/art/pixel/sheets/foes/WordsWide.json"));
-        G.List(line, "ink", wide.letters.Select(c => signs[c + "_0"]).ToArray());
-        G.List(line, "red", wide.letters.Select(c => signs[c + "_1"]).ToArray());
-        var so = new SerializedObject(line);
-        SerializedProperty widths = so.FindProperty("wide");
-        widths.arraySize = wide.wide.Length;
-        for (int i = 0; i < wide.wide.Length; i++) widths.GetArrayElementAtIndex(i).floatValue = wide.wide[i];
-        so.ApplyModifiedPropertiesWithoutUndo();
+        Sentence line = Writes(go.transform);
         var word = new GameObject("The last word") { layer = Foe };
         word.transform.SetParent(go.transform, false);
         var dead = word.AddComponent<DeadWord>();

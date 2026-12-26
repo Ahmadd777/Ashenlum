@@ -54,11 +54,11 @@ def diaper(p, m, a, b, c, k=22):                                                
 
 # ==== LINES ====   a line of writing with a golden rule on it: gold is what carries him
 def rule(p, x0=0, x1=None, y=2): m = (w.xx >= x0) & (w.xx < (x1 or w.W)) & (w.yy >= y) & (w.yy < y + 5); p.put(m, GOLD); p.put(m & (w.yy < y + 1), GOLDW); p.put(m & (w.yy == y + 1), GOLDL); p.put(m & (w.yy >= y + 4), GOLDD); p.put((w.xx >= x0) & (w.xx < (x1 or w.W)) & (w.yy == y + 5), INKD)
-def line(name, t, x0, x1, y, c=INK, first=RED, order=-2, solid=True, px=50):
+def line(name, t, x0, x1, y, c=INK, first=RED, order=-2, solid=True, px=50, up=False):        # up: he can also come through it from below
     W = int((x1 - x0) * D)
     def f(p):
         q = w.words(t, cinzel(px)).shape[1]; k = px * (W - 12) / q; k = min(k, px * 1.25); m = write(p, t, 6, 11, k, c, 800, STAIN); p.put(off(m, 1), INKL if c == INK else REDL if c == RED else BLUEL); p.put(m & (w.xx < 6 + w.words(t[0], cinzel(k)).shape[1]), first); rule(p)
-    piece(name, W, 66, f); hang(name, x0, y, order, (0, 2)); solid and stand(name, [(x0, y), (x1, y), (x1 - .2, y - .5), (x0 + .2, y - .5)], False, True)
+    piece(name, W, 66, f); hang(name, x0, y, order, (0, 2)); solid and (stand(name, [(x0, y), (x1, y)]) if up else stand(name, [(x0, y - .12), (x0 + .25, y), (x1 - .25, y), (x1, y - .12), (x1 - .2, y - .5), (x0 + .2, y - .5)], False, True))      # the ends lean a little: two lines side by side must not catch his feet
 READ = 0
 def read(t, x0, y, speed=12., px=50):                                              # every word by itself, so that they can go one after the other
     global READ; X = x0; ws = []
@@ -67,7 +67,7 @@ def read(t, x0, y, speed=12., px=50):                                           
     book['reads'].append(dict(name=f'read {READ}', y=y, speed=speed, back=4., words=ws)); READ += 1; return X
 
 # ==== THE RIGHT PAGE ====
-line('begin', 'HERE BEGINS', 212, 246, 60, RED, BLUE)
+line('begin', 'HERE BEGINS', 212, 246, 60, RED, BLUE, up=True)
 def initial_h(p):                                                                  # H, as tall as a house: two towers and a bridge. The hearth stands on the bridge
     xx, yy = w.xx, w.yy; W_, H_ = w.W, w.H; m = frame(p, 0, 0, W_, H_, 11); n = noise(60, 2, 3); p.put(m, BLUE); p.put(m & (n > .62), '2a5296'); p.put(m & (n < .3), '3566ae'); d = np.minimum(np.minimum(xx, W_ - 1 - xx), np.minimum(yy, H_ - 1 - yy)); p.put((d == 15) & m, GOLDL)
     keep_ = p.m.copy(); [curl(p, x, y, q, a, s, sd, 'c8d8b0', step=20) for x, y, q, a, s, sd in ((208, 96, 66, 1.5, 1, 1), (208, 226, 60, -1.6, -1, 2), (208, 420, 74, 1.5, -1, 3), (208, 540, 52, -1.5, 1, 4), (52, 120, 34, 0, 1, 5), (364, 120, 34, 3.1, -1, 6), (52, 480, 36, 0, -1, 7), (364, 480, 36, 3.1, 1, 8), (52, 300, 36, 0, 1, 9), (364, 300, 36, 3.1, -1, 10))]; p.m &= keep_
@@ -128,7 +128,7 @@ def arcade(p):                                                                  
     for i in range(N + 1):
         x = 11 + i * b; k = (np.abs(xx - x) < 11) & (yy > top + b / 2 - 16) & m; p.put(k, BLUEL if i % 2 else 'cf8c80'); p.put(k & (xx > x + 3), BLUE if i % 2 else ROSED); p.put(k & (xx < x - 7), 'd8e6f0' if i % 2 else 'f4d8cc'); p.put(k & (np.abs(xx - x) > 9.4), INKD); g = (np.abs(xx - x) < 17) & (np.abs(yy - top - b / 2 + 12) < 7) & m; p.put(g, GOLD); p.put(g & (yy < top + b / 2 - 16), GOLDL); p.put(g & (yy > top + b / 2 - 8), GOLDD)
     t = m & (yy < top - 14); p.put(t, BLUE); q = Pic(); L = write(q, 'NOTHING IS MISSING', (W_ - w.words('NOTHING IS MISSING', cinzel(46)).shape[1]) // 2, 34, 46, GOLD); p.put(moved(L, 2, 2) & t, BLUED); p.put(L & t, GOLD); p.put(L & t & off(L, 2), GOLDL); p.put(m & (np.abs(yy - top + 14) < 2), GOLDD)
-piece('arcade', 34 * D, 25 * D, arcade); hang('arcade', 82, 54.6, -8); line('l6', 'OF THE GARDEN WHERE HE WALKED', 80, 118, 30, INK, BLUE); stand('top of the arcade', [(82, 54.6), (116, 54.6)])
+piece('arcade', 34 * D, 25 * D, arcade); hang('arcade', 82, 54.6, -8); line('l6', 'OF THE GARDEN WHERE HE WALKED', 80, 118, 30, INK, BLUE, up=True); stand('top of the arcade', [(82, 54.6), (116, 54.6)])
 # the torn place. Behind the paper is the night, and the bird is still in it, in stars. The word that stood here hangs in the air
 def hole(p):
     xx, yy = w.xx, w.yy; W_, H_ = w.W, w.H; t = np.arctan2(yy - H_ / 2, xx - W_ / 2); k = 1 + .10 * np.sin(t * 5 + 1) + .07 * np.sin(t * 11) + .10 * (noise(17, 2, 6) - .5); m = (np.abs((xx - W_ / 2) / (W_ / 2 - 26)) ** 3 + np.abs((yy - H_ / 2) / (H_ / 2 - 26)) ** 3) < k ** 3 * .72; torn(p, m); night(p, m, 20, H_ - 20, 190, 8)
@@ -140,18 +140,69 @@ def loose(ch, c, cd, cl):
     def f(p): L = write(p, ch, 7, 9, 74, c); p.put(nd.binary_dilation(L, iterations=2) & ~L, GOLD); p.put(L & off(L, 2), cl); p.put(L & off(L, -2), cd); x = np.where(L.any(0))[0]; rule(p, x[0] - 4, x[-1] + 5, 1)
     return f
 for ch, x, y, C in zip('NIGHT', (48, 55.2, 62.4, 70, 77.4), (57, 52, 56, 51, 55.5), ((RED, REDD, REDL), (BLUEL, BLUE, 'b4d4ee'), (RED, REDD, REDL), (BLUEL, BLUE, 'b4d4ee'), (RED, REDD, REDL))): piece(f'loose_{ch}', w.words(ch, cinzel(74)).shape[1] + 15, 74, loose(ch, *C)); q = art[f'loose_{ch}'].width / 2; hang(f'loose_{ch}', x, y, -2, (q, 1)); stand(f'loose {ch}', [(x - q / D + .2, y), (x + q / D - .2, y)])
-line('l7', 'AND IT WAS', 26, 44, 60, RED, BLUE); line('desk', 'NEVER ASK', 56, 80, 20, BLUE, RED)
+line('l7', 'AND IT WAS', 26, 44, 60, RED, BLUE); line('desk', 'NEVER ASK', 58, 82, 20, BLUE, RED, up=True)
 # the page of the Librarian: ruled, empty, waiting
-def gone(p):                                             # nobody whose name stands here has ever lived. It has seen to that
+def gone(p, back=False):                                             # nobody whose name stands here has ever lived. It has seen to that
     r = np.random.default_rng(12)
     for y, names in ((76, ('WREN', 'THE OLD HERON', 'MARTIN', 'TWO LARKS', 'ROOK')), (128, ("THE BELL RINGER'S SON", 'PLOVER', 'A CHILD', 'SWIFT')), (180, ('LINNET', 'THE ONE WHO ASKED', 'DUNNOCK', 'HER SISTER')), (232, ('THE ONE WITH THE FLAME',))):
         x = 72
         for n in names:
             px = 34 if y == 232 else 24; g = w.words(n, cinzel(px, 600)); h, L = g.shape
             if x + L > w.W - 62: break
-            write(p, n, x, y - h - 4, px, 'cdb688' if y < 232 else 'b89a72', 600); a = [(x - 6 + i * 9, y - 4 - h / 2 + r.uniform(-1.6, 1.6)) for i in range(L // 9 + 2)]; p.line(a, 'd58f7e' if y < 232 else 'c4322c', 2 if y < 232 else 3); y == 232 and p.line([(q, z + 5) for q, z in a], 'c4322c', 2); x += L + int(r.integers(26, 44))
-def empty(p): xx, yy = w.xx, w.yy; m = frame(p, 0, 0, w.W, w.H, 11); p.put(m, 'f4e9cc'); p.put(m & (noise(80, 2, 5) > .6), 'eee0be'); [p.put(m & (yy == y), 'd8a090') for y in range(76, w.H - 20, 52)]; [p.put(m & (xx == x), 'd06a58') for x in (52, 57, w.W - 53)]; gone(p)
-piece('empty', 42 * D, 24 * D, empty); hang('empty', 12, 38, -9); stand('top of the page', [(12, 38), (54, 38), (54, 37.2), (12, 37.2)], False, True); line('floor', 'WHAT IS WRITTEN HERE HAS HAPPENED', 10, 56, 14, INK, RED); line('out', 'AMEN', 0, 10, 14, BLUE, RED)
+            L_ = write(p, n, x, y - h - 4, px, ('cdb688' if y < 232 else 'b89a72') if not back else INK if y < 232 else RED, 600); a = [(x - 6 + i * 9, y - 4 - h / 2 + r.uniform(-1.6, 1.6)) for i in range(L // 9 + 2)]; q = Pic() if back else p; q.line(a, 'd58f7e' if y < 232 else 'c4322c', 2 if y < 232 else 3); y == 232 and q.line([(u, z + 5) for u, z in a], 'c4322c', 2); x += L + int(r.integers(26, 44))
+def empty(p, back=False): xx, yy = w.xx, w.yy; m = frame(p, 0, 0, w.W, w.H, 11); p.put(m, 'f4e9cc'); p.put(m & (noise(80, 2, 5) > .6), 'eee0be'); [p.put(m & (yy == y), 'd8a090') for y in range(76, w.H - 20, 52)]; [p.put(m & (xx == x), 'd06a58') for x in (52, 57, w.W - 53)]; gone(p, back)
+piece('empty', 42 * D, 24 * D, empty); piece('empty_true', 42 * D, 24 * D, lambda p: empty(p, True)); hang('empty', 12, 38, -9); stand('top of the page', [(12, 38), (54, 38), (54, 37.2), (12, 37.2)], False, True); line('floor', 'WHAT IS WRITTEN HERE HAS HAPPENED', 10, 60, 14, INK, RED); line('out', 'AMEN', 0, 10, 14, BLUE, RED)
+# ==== WHAT THE MARGINS REMEMBER ====   the text lies, the small drawings beside it do not. He walks against the reading, so he meets the story from its end to its beginning
+def flame(p, x, y, h, c=('d0482a', 'f08c30', 'ffd668', 'fff6d0')):                  # y: its foot
+    xx, yy = w.xx, w.yy
+    for k, c_ in zip((1, .74, .48, .24), c): H_ = h * k; v = np.clip((y - yy) / H_, 0, 1); p.put((yy <= y) & (yy > y - H_) & (np.abs(xx - x - h * .10 * np.sin(v * 5 + k * 2) * v) < h * .30 * k * np.sin(np.pi * np.clip(v * .82 + .18, 0, 1)) ** .8), c_)
+def inked(p, fade=.16):                                                             # one dark line round all of it, and a little of the paper in every colour
+    e = nd.binary_dilation(p.m, iterations=2) & ~p.m; p.put(e, INKD); p.a[:] = (p.a * (1 - fade) + np.array(w.hx(PAPER)) * fade).astype('u1')
+def twig(p, x0, x1, y, sd): p.line([(x0 + (x1 - x0) * k, y + 3 * np.sin(k * 9 + sd)) for k in np.linspace(0, 1, 24)], GREEND, 3); [leaf(p, x0 + (x1 - x0) * k, y + 2, .5 + (i % 2) * 2.1, 13, GREEN, GREEND, GREENL) for i, k in enumerate(np.linspace(.06, .94, 9))]
+def small(p, x, y, h, look):                                                        # him, long ago: a dark coat and a flame for a head
+    p.poly([(x - h * .28, y), (x - h * .13, y - h * .62), (x + h * .13, y - h * .62), (x + h * .24, y), (x + h * .08, y - h * .06), (x - h * .06, y)], INK); p.line([(x - h * .06, y - 3), (x - h * .02, y - h * .56)], INKL, 2); flame(p, x, y - h * .56, h * .56); p.put((np.abs(w.xx - x - look * h * .06) < 1.6) & (np.abs(w.yy - y + h * .72) < 2.4), INKD)
+def m_knight(p):                                                                    # the end of it: hunted by somebody who has all the time in the world
+    xx, yy = w.xx, w.yy; y = w.H - 14; twig(p, 6, w.W - 6, y + 2, 1); small(p, 34, y, 62, -1); p.line([(48, y - 22), (62, y - 32)], INK, 4)
+    X, Y = 176, y - 42; p.poly([(98, y), (108, y - 12), (150, y - 16), (222, y - 14), (252, y)], 'c8a878'); p.poly([(98, y), (108, y - 4), (252, y - 3), (252, y)], '8a6a48'); p.poly([(100, y - 6), (92, y - 40), (104, y - 46), (118, y - 14)], 'c8a878'); p.line([(96, y - 42), (86, y - 62)], 'c8a878', 4); p.line([(102, y - 44), (104, y - 66)], 'c8a878', 4); ball(p, 86, y - 63, 3, RED, REDD, REDL); ball(p, 104, y - 67, 3, RED, REDD, REDL)
+    d = np.hypot(xx - X, yy - Y); a = np.arctan2(yy - Y, xx - X); p.put(d < 38, BLUED); p.put(d < 35, BLUE); p.put((d < 34) & (np.abs((d / 9. - a / (2 * np.pi)) % 1 - .5) < .13), GOLD); p.put((d < 34) & (d > 30) & (a > .2) & (a < 2.6), BLUED)
+    bird(p, 178, y - 74, 74, 'b8bcc8', '6c7088', 'eef0f6', False, -1); p.poly([(166, y - 136), (178, y - 156), (192, y - 134)], '8a90a4'); p.line([(180, y - 154), (200, y - 166)], RED, 5); p.line([(40, y - 74), (222, y - 116)], 'a87a48', 5); p.line([(40, y - 75), (222, y - 117)], 'e0b880', 1); p.poly([(24, y - 70), (44, y - 80), (44, y - 68)], 'dfe4ee'); p.poly([(92, y - 86), (96, y - 60), (120, y - 74), (126, y - 94)], RED); p.poly([(170, y - 116), (196, y - 118), (194, y - 92), (182, y - 82), (172, y - 94)], RED); p.line([(183, y - 116), (183, y - 84)], GOLD, 3); inked(p)
+def m_lamps(p):                                                                     # so many lamps, and in every one of them there is somebody
+    xx, yy = w.xx, w.yy; y = w.H - 12; twig(p, 4, w.W - 4, 10, 2)
+    for i, (x, L) in enumerate(((44, 66), (112, 104), (186, 58), (258, 96), (326, 70))):
+        p.line([(x, 10), (x, L)], GOLDD, 2); p.poly([(x - 20, L + 12), (x, L - 8), (x + 20, L + 12)], GOLD); p.line([(x - 20, L + 12), (x + 20, L + 12)], GOLDD, 3); b = (np.abs(xx - x) < 17) & (yy > L + 13) & (yy < L + 62); p.put(b, '3a2c68' if i != 1 else 'dac390')
+        if i != 1: small(p, x, L + 60, 40, 1 if i % 2 else -1)
+        [p.put(b & (np.abs(xx - x - q) < 1), GOLD) for q in (-15, -7, 7, 15) if i != 1 or q != 7]; p.poly([(x - 21, L + 61), (x + 21, L + 61), (x + 16, L + 69), (x - 16, L + 69)], GOLD)
+    p.poly([(116, 122), (134, 118), (140, 160), (130, 164)], GOLDD); small(p, 146, y, 40, 1)
+    for x, c in ((210, (RED, REDD, REDL)), (292, (GREEN, GREEND, GREENL))): bird(p, x, y, 48, *c, False, 1 if x < 250 else -1)
+    inked(p)
+def m_shears(p):                                                                    # whoever is in the row and should not be
+    xx, yy = w.xx, w.yy; W_ = w.W; r = [(x, 118 + 10 * np.sin(x / 60.)) for x in range(32, W_ - 90, 50)]
+    for i, (x, y) in enumerate(r):
+        if i == 3: x, y = x + 6, y + 74
+        q = [(x - 16, y + 44), (x - 9, y + 6), (x - 25, y - 8), (x - 23, y - 14), (x - 7, y - 8), (x - 7, y - 24), (x + 2, y - 31), (x + 14, y - 23), (x + 7, y - 19), (x + 7, y - 8), (x + 23, y - 14), (x + 25, y - 8), (x + 9, y + 6), (x + 16, y + 44)]
+        if i == 3: q = [(x + (a - x) * .8 - (b - y) * .6, y + (a - x) * .6 + (b - y) * .8) for a, b in q]
+        p.poly(q, 'fbf3dc'); p.line(q + q[:1], INK, 2)
+        if i == 3: flame(p, x + 17, y - 14, 24)
+        else: p.line([(x + 1, y - 24), (x + 3, y - 22)], INKD, 2)
+    X, Y = r[3][0] + 40, 78
+    for s in (1, -1): p.poly([(X, Y - 4), (X, Y + 5), (X - 80, Y + 26 + s * 20), (X - 92, Y + 27 + s * 22)], '9aa4b8' if s > 0 else 'c8d0de'); p.line([(X, Y), (X - 88, Y + 26 + s * 21)], 'eef2f8', 2)
+    ball(p, X, Y, 5)
+    for s in (1, -1): a = np.hypot(xx - X - 40, (yy - Y + 18 + s * 20) * 1.15); p.line([(X, Y), (X + 24, Y - 14 - s * 12)], REDD, 7); p.put((a < 21) & (a > 13), RED); p.put((a < 21) & (a > 18) & (yy < Y - 18 - s * 20), REDL)
+    p.poly([(X + 36, Y - 34), (X + 70, Y - 60), (W_ - 6, Y - 70), (W_ - 22, Y - 58), (W_ - 8, Y - 50), (W_ - 26, Y - 40), (W_ - 10, Y - 28), (W_ - 34, Y - 20), (W_ - 26, Y - 8), (X + 84, Y - 2), (X + 40, Y - 6)], INK); [p.line([(X + 40 + 9 * k, Y - 8 - k), (X + 66 + 9 * k, Y - 44 - k)], INKL, 1) for k in range(8)]; inked(p)
+def m_cage(p):                                                                      # a small one with a key, and what it was so afraid to lose
+    xx, yy = w.xx, w.yy; y = w.H - 14; X = 286; twig(p, 6, w.W - 6, y + 2, 4); d = np.hypot((xx - X) / 84., np.minimum(yy - 96, 0) / 80.); b = (d < 1) & (yy < y - 6) & (np.abs(xx - X) < 84); p.put(b, '3a2c68'); p.put(b & (np.hypot(xx - X, yy - 120) < 62), '5a3c6c')
+    for s in (1, -1): p.poly([(X, 126), (X + s * 34, 70), (X + s * 70, 52), (X + s * 62, 86), (X + s * 70, 104), (X + s * 50, 122), (X + s * 52, 140), (X + s * 24, 146), (X, 160)], 'd0482a'); p.poly([(X, 130), (X + s * 32, 82), (X + s * 54, 72), (X + s * 48, 96), (X + s * 50, 108), (X + s * 34, 126), (X + s * 18, 138), (X, 152)], 'f08c30'); p.line([(X + s * 8, 132), (X + s * 40, 88)], 'ffd668', 3)
+    p.poly([(X - 13, 150), (X, 96), (X + 13, 150), (X + 6, 196), (X, 204), (X - 6, 196)], 'ffd668'); flame(p, X, 108, 40); p.put(np.hypot(xx - X + 3, yy - 94) < 2.4, INKD)
+    [p.put(b & (np.abs(xx - X - 84 * np.sin(a) * np.where(yy < 96, np.sqrt(np.clip(1 - ((96 - yy) / 80.) ** 2, 0, 1)), 1)) < 1.6), GOLD) for a in np.linspace(-1.5, 1.5, 9)]; p.put((np.abs(yy - 96) < 3) & (np.abs(xx - X) < 84), GOLD); p.put((np.abs(yy - y + 8) < 6) & (np.abs(xx - X) < 90), GOLD); ball(p, X, 14, 6)
+    bird(p, 104, y, 104, 'e9e4dc', INK, 'ffffff', False, 1); [p.line([(98 - 6 * i, y - 88), (84 - 12 * i, y - 122 + 6 * i)], INK, 5) for i in range(3)]; p.line([(118, y - 48), (176, y - 62)], INK, 8); k = np.hypot(xx - 176, yy - y + 62); p.put((k < 12) & (k > 6), GOLD); p.line([(186, y - 64), (208, y - 68)], GOLD, 5); p.line([(200, y - 66), (202, y - 54)], GOLD, 4); p.line([(207, y - 67), (209, y - 56)], GOLD, 4); inked(p)
+def m_night(p):                                                                     # the beginning: one night, and nobody was alone in it
+    xx, yy = w.xx, w.yy; y = w.H - 18; k = 1 + .06 * np.sin(np.arctan2(yy - w.H / 2, xx - w.W / 2) * 9); m = ((xx - w.W / 2) / (w.W / 2 - 14)) ** 2 + ((yy - w.H / 2) / (w.H / 2 - 10)) ** 2 < k ** 2 * .9; night(p, m, 6, w.H + 40, 60, 6); g = m & (yy > y - 22 + 5 * np.sin(xx / 30.)); p.put(g, '2a2450')
+    X = w.W / 2; p.put(np.hypot(xx - X, (yy - y + 30) * 1.3) < 74, '3a4484') if False else None; p.poly([(X - 62, y - 14), (X - 26, y - 34), (X + 4, y - 40), (X + 34, y - 32), (X + 66, y - 14)], '6a6480'); p.poly([(X - 40, y - 14), (X, y - 32), (X + 44, y - 14)], '4a4468'); d = np.hypot((xx - X) / 15., (yy - y + 42) / 19.); p.put(d < 1.5, 'b05838'); p.put(d < 1.18, 'f0a040'); p.put(d < 1, 'fff0c0'); p.put((d < 1) & (xx > X + 5), 'f8cc78')
+    bird(p, X - 60, y - 12, 78, 'e9e4dc', INK, 'ffffff', False, 1); [p.line([(X - 65 - 4 * i, y - 78), (X - 76 - 8 * i, y - 102 + 5 * i)], INK, 4) for i in range(3)]; bird(p, X + 92, y - 12, 50, ROSE, ROSED, 'f2d0c0', False, -1); bird(p, X + 60, y - 12, 68, BLUE, BLUED, BLUEL, False, -1); e = nd.binary_dilation(m, iterations=3) & ~m; p.put(e, GOLDD); p.a[~(m | e)] = 0; p.m &= m | e
+def m_hand(p):                                                                      # a hand in the margin says: here. Its back is a step on the way up again
+    y = 12; p.poly([(44, y + 1), (84, y + 1), (92, y + 4), (140, y + 4), (146, y + 8), (142, y + 14), (98, y + 16), (100, y + 26), (92, y + 38), (76, y + 44), (44, y + 42)], 'e8c4a4'); [p.line([(x0, y0), (x1, y1)], 'a87858', 2) for x0, y0, x1, y1 in ((98, y + 16, 82, y + 16), (99, y + 26, 82, y + 26), (92, y + 36, 78, y + 35), (70, y + 8, 88, y + 12))]; p.poly([(128, y + 5), (140, y + 5), (145, y + 8), (136, y + 10)], 'f8e4d0'); p.poly([(34, y - 2), (48, y - 2), (48, y + 46), (34, y + 46)], 'fbf3dc'); p.line([(41, y), (41, y + 44)], STAIN, 1); p.poly([(2, y - 1), (34, y - 1), (34, y + 48), (22, y + 58), (12, y + 50), (2, y + 58)], RED); p.line([(4, y + 1), (32, y + 1)], REDL, 2); [flower(p, 14 + 9 * (i % 2), y + 12 + 13 * i, 2.4, GOLDL, GOLD) for i in range(3)]; inked(p, 0); rule(p, 4, 146, 8)
+for n, W_, H_, x, y, f in (('m_knight', 262, 190, 213.6, 75.6, m_knight), ('m_lamps', 368, 218, 156.5, 76.6, m_lamps), ('m_shears', 400, 250, 176, 30.6, m_shears), ('m_cage', 384, 226, 18, 76.4, m_cage), ('m_night', 340, 236, 95, 24.6, m_night)): piece(n, W_, H_, f); hang(n, x, y, -9)
+piece('m_hand', 150, 76, m_hand); hang('m_hand', 84, 25, -2, (0, 8)); stand('hand', [(84.3, 25), (93, 25)])
 # the foot of the book: ink that never dried
 def ink(p): xx, yy = w.xx, w.yy; h = 20 + 6 * np.sin(xx / 640. * 2 * np.pi * 3) + 4 * np.sin(xx / 640. * 2 * np.pi * 7 + 1); m = yy > h; p.put(m, INK); p.put(m & (yy < h + 3), INKL); p.put(m & (yy > h + 14 + 5 * np.sin(xx / 640. * 2 * np.pi * 5)), '251f50'); p.put(m & (yy > h + 32 + 6 * np.sin(xx / 640. * 2 * np.pi * 4 + 2)), INKD); [p.put(m & (np.abs(xx - a) < 22 - np.abs(yy - h - 8) * 6) & (np.abs(yy - h - 8) < 2), '8a80cc') for a in (90, 260, 330, 520)]
 piece('ink', 640, 5 * D, ink); [hang('ink', x, 4.6, 43) for x in range(-40, 280, 40)]
@@ -204,8 +255,9 @@ def thorn(p, k):
 [piece(f'strip_thorns_{k}', 128, 30, lambda p: thorn(p, k)) for k in range(3)]
 # ==== WHO AND WHAT IS IN HERE ====
 book['rooms'] = [dict(name='The Painted Book', at=[0, 0, 300, 100], view=[0, 0, 300, 100])]; book['edge'] = [0, 0, 300, 100]
+book['told'] = [dict(deed=0, x=165, y=53.6), dict(deed=1, x=217, y=29), dict(deed=2, x=30, y=49), dict(deed=3, x=33.2, y=19)]
 book['desk'] = dict(left=12., right=54.5, floor=14., at=19., x=33.2, y=20.5)
-book['doors'] = [dict(name='DoorToLake', id='Archive_2', to='MirrorLake', target='Lake_1', at=[1.2, 14.], offset=[6., 1.5], size=[2., 7.])]
+book['doors'] = [dict(name='DoorToLake', id='Archive_2', to='MirrorLake', target='Lake_1', at=[7.4, 14.], offset=[-6.2, 1.5], size=[2., 7.])]
 book['throats'] = [dict(picture='Sky_Book', at=[266., 64.], above=11.5, way=[1, 0], id='Archive_1', to='Sky', target='Spires_2', enter=[231., 60.1], reach=0.)]
 book['things'] = [dict(kind='rest', id='archive_checkpoint', what='The Painted Book', x=199., y=60.), dict(kind='rest', id='archive_desk_checkpoint', what='Before the Last Page', x=70., y=20.), dict(kind='prize', id='archive_shelf_strength', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=203., y=92.)]
 for i, (what, x, y) in enumerate((('Blot', 165., 47.), ('Ink Heron', 192., 35.), ('Blot', 216., 23.), ('Letters', 155., 12.), ('Ink Heron', 100., 30.), ('Letters', 34., 38.), ('Blot', 36., 60.))): book['things'].append(dict(kind='foe', id=f'book_foe_{i}', what='Enemies/Book/' + what, x=x, y=y))

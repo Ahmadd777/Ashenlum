@@ -10,9 +10,19 @@ public static partial class PlaceBuilder {
     [Serializable] private class Reading { public string name; public float y, speed, back; public Word[] words; }
     [Serializable] private class Leaf { public string name; public float x, y, high; }
 
+    [Serializable] private class Told { public int deed; public float x, y; }
     [Serializable] private class Desk { public float left, right, floor, at, x, y; }
 
     // The page nobody has written on yet, and whoever keeps it.
+    // What the book writes about whoever plays it.
+    private static void Tales(Told[] told) {
+        foreach (Told l in told) {
+            Transform t = RegionKit.Child(RegionKit.Root, "About him " + l.deed);
+            t.position = new Vector3(l.x, l.y, 0f);
+            MireAssets.Set(t.gameObject.AddComponent<Chronicle>(), "line", BookAssets.Writes(t), "deed", l.deed);
+        }
+    }
+
     private static void Clerk(Desk s) {
         Transform t = RegionKit.Child(RegionKit.Root, "The empty page");
         var gates = new Object[2];
@@ -28,6 +38,11 @@ public static partial class PlaceBuilder {
             MireAssets.Box(g, new Vector2(0f, 12f), new Vector2(1f, 24f), false);
             gates[i] = g;
         }
+        // The same page with nobody crossed out. It lies over the other one once the Librarian is dead.
+        SpriteRenderer names = Picture(t, "empty_true", s.left, s.floor, -8);
+        names.sprite = Held("empty_true", Vector2.zero);
+        names.transform.position = new Vector3(s.left, s.floor, 0f);
+        MireAssets.Set(names.gameObject.AddComponent<GivenBack>(), "names", names);
         // Not under Region, like the others: a blow asks for the root of whoever struck.
         foreach (Librarian old in Object.FindObjectsByType<Librarian>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(old.gameObject);
         var she = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(BookAssets.Boss))).GetComponent<Librarian>();
@@ -73,7 +88,7 @@ public static partial class PlaceBuilder {
     }
 
     private static void Across(Leaf l) {
-        var g = new GameObject("Loose page " + l.name) { layer = LayerMask.NameToLayer("Ground") };
+        var g = new GameObject("Loose page " + l.name) { layer = LayerMask.NameToLayer("Breakable") };
         g.transform.SetParent(RegionKit.Root, false);
         g.transform.position = new Vector3(l.x, l.y, 0f);
         MireAssets.Box(g, new Vector2(0f, l.high * 0.5f), new Vector2(2.4f, l.high), false);

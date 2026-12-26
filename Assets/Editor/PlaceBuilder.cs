@@ -39,7 +39,7 @@ public static partial class PlaceBuilder {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
         public Bridge[] bridges; public Lift[] lifts; public Room[] rooms, deeps; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater; public Loft waker;
         public Turning[] wheels; public Falling[] hammers; public Rod[] rams; public Moving[] belts; public Burning[] fires; public Shutter[] sluices;
-        public Stream[] streams; public Tied[] tied; public Cock[] vanes; public Glow[] flags; public Nest mother; public Reading[] reads; public Leaf[] papers; public Desk desk;
+        public Stream[] streams; public Tied[] tied; public Cock[] vanes; public Glow[] flags; public Nest mother; public Reading[] reads; public Leaf[] papers; public Desk desk; public Told[] told;
     }
 
     private static string folder;
@@ -108,6 +108,7 @@ public static partial class PlaceBuilder {
         if (book.waker != null && book.waker.right > 0f) Crow(book.waker);
         if (book.mother != null && book.mother.right > 0f) Roost(book.mother);
         if (book.desk != null && book.desk.right > 0f) Clerk(book.desk);
+        if (book.told != null) Tales(book.told);
         if (book.streams != null && book.streams.Length > 0) Blow(book);
         foreach (Reading l in book.reads ?? new Reading[0]) Write(l);
         foreach (Leaf l in book.papers ?? new Leaf[0]) Across(l);

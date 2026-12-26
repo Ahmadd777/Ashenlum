@@ -78,7 +78,7 @@ public static class Route {
     }
 
     private static IEnumerator Run(string[] lines) {
-        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, rise), jump = jump, attack = strike, use = use };
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, rise), jump = jump, attack = strike, use = use, dash = dash };
         foreach (string line in lines) {
             string[] w = line.Split(' ');
             switch (w[0]) {
@@ -109,6 +109,8 @@ public static class Route {
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
                 case "land": yield return Land(); break;
                 case "use": use = true; yield return null; yield return null; use = false; break;
+                case "low": health.Drain(health.CurrentHP - int.Parse(w[1])); break;
+                case "dash": way = Number(w[1]); yield return null; dash = true; yield return new WaitForSeconds(0.1f); dash = false; yield return new WaitForSeconds(0.25f); way = 0f; break;
                 case "full": health.Heal(health.MaxHP); break;
                 case "peace": foreach (Foe f in Object.FindObjectsByType<Foe>(FindObjectsSortMode.None)) f.gameObject.SetActive(false); break;
                 case "beat": foreach (string b in w[1].Split(',')) GameManager.Instance.activeRun.defeatedBosses.Add(b); break;
@@ -116,7 +118,7 @@ public static class Route {
                 case "weed": yield return Garden(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
-                case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) b.Health.TakeDamage(9999, hero.position); break;
+                case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) { b.Health.Holds = 0f; b.Health.TakeDamage(9999, hero.position); } break;
                 case "tell": Tell(); break;
                 case "ring": Tide.Ring(); break;
                 case "eat": yield return Eaten(Number(w[1])); break;
@@ -137,6 +139,7 @@ public static class Route {
     }
 
     private static float rise;
+    private static bool dash;
 
     // On and on to one side until another place is there around him.
     private static IEnumerator Leave(float side, string to) {

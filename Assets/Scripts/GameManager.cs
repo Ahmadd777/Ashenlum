@@ -160,6 +160,9 @@ public class GameManager : MonoBehaviour {
         SaveSystem.Compact();
     }
 
+    // How often he has fallen in this game.
+    public int Deaths => CurrentProfileId < 0 ? 0 : SaveSystem.LoadIndex().Get(CurrentProfileId)?.deaths ?? 0;
+
     private void CountDeath() {
         if (CurrentProfileId < 0) return;
 
