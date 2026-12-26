@@ -124,3 +124,48 @@ Hollow Knight SE7kje3z9c8 (32 fights), Silksong 7cs48ezTz1M (36 looked at), Ori 
   way round: small and open to make him attack, posts to hide behind when the boss is too quick to see, terrain that changes in the second part. Give more than one way to win. After the win no new task: it spoils it (he regrets doing that himself).
 - Mike Stout, "Boss Battle Design and Structure" (gamedeveloper.com, 2010): first list the SKILLS to test, then attacks that test each, only then how they look. Decide how the boss defends himself. A boss is a test and a story with a beginning, a middle and an end.
   We did it the other way round: picture first, then moves. That is how six pictures got one test.
+
+### The other games, seen the same way (four pictures per fight where there was room)
+
+- **Cuphead** 13AjVxrldAQ: the enemy becomes ANOTHER THING in every part (two frogs melt into a slot machine, a flower lays the floor with thorns, a stage play changes its scenery, a robot leaves its body). Some fights are flown, one is on
+  a moving train, one is a tower that carries him upwards. Wins take about 1-2 min.
+- **Metroid Dread** OCItXiJWSQg: the E.M.M.I. cannot be hurt; he hides and runs, then needs one long calm shot while it walks towards him. Kraid: second half from ledges at the height of the belly. Drogyga: the water is let out by switches.
+- **Nine Sols** O50TjjXM9uU: almost all level rooms, but the whole game is turning blows aside at the right moment, so each fight is a new rhythm. One boss dreams: the room turns white and she is many.
+- **Blasphemous 2** ThZLh0uziNU (last five of eleven only, the first six were not captured): level rooms, colour and size do the work. Closest to our fault.
+- **Celeste**, chapter 6, H9xwR2jB26k: every touch throws her into the next room. The boss is a ROAD, and at the end he does not beat her, they go together. (Good for our other self.)
+- Not looked at yet: Ender Lilies, Super Metroid, Hyper Light Drifter.
+
+### How hard
+
+Blows needed with the weapon one has by then (health from the wiki, 5 damage a blow at the start, 9 after the first upgrade):
+
+| Hollow Knight | blows | Ours (3.4 a blow) | blows |
+|---|---|---|---|
+| Gruz Mother 90 | 18 | Weigher 84 | 25 |
+| Hornet 225 | 45 | Lamp Eater 170 | 50 |
+| False Knight 355 | 71 | First Gardener 180 | 53 |
+| Soul Master 385 | 43 (9) | Waker 230 | 68 |
+| Mantis Lords 530 | 59 (9) | Matriarch 300 | 88 |
+| Dung Defender 700 | 78 (9) | Librarian 380 | 112 |
+
+He dies of 5 blows there (5 masks, big ones take 2), of 5-7 here (14-20 of 100). **So ours are not harder or easier in numbers.** What players call unfair, from the press on Silksong
+(first patch made Moorwing and Sister Splinter easier; long walks back to a boss are the most repeated complaint): the walk back, too many things at once, a floor that hurts as well as the enemy, and blows without an answer.
+Rule: hearth within 20 s; one danger from the place OR a second enemy, never both; first two bosses teach one thing each.
+
+## 4. What each of OUR fights is (decided 2026-12-26; nobody shares a row)
+
+| Boss | He does here, and nowhere else | What is hit, and when | Place | How many, how big | Start | End |
+|---|---|---|---|---|---|---|
+| Weigher | **weighs**: stands on the other pan | her, while her bill is stuck. SHE ALONE GETS STUCK | two pans over the drop | one, big | sits on the beam and weighs him | the rope goes |
+| First Gardener | **guards**: sows, and lures her away from what grows | each plant that blooms tears her open; her body only a little | the sleeper's back that breathes | one, tall | she is at work and does not care until he sows | the garden closes over her |
+| Lamp Eater | **takes the water from her** | nothing while it is wet; dry, she no longer fights, she crawls for the drain and he must stop her | square, wet and dry | one, long, under him | a light under the water follows him | the lamps come back on, one by one |
+| Waker | **lures him under the hammers**, on the beat | iron: a blade rings off. A hammer takes the plates off | press hall, hammers over all of it | one, plus the machine | crows, everything starts | the beat stops. Silence |
+| Matriarch | **stays in the air** | her, only in the air, stepping from kite to kite | nest without a floor from the second part on | one, with her young | leaves him alone until he touches a thread | she lets go |
+| Librarian | **reads, and strikes WORDS** | never her: the red word in each sentence | an empty page | a hand and a pen as big as the page | writes his name | he strikes the full stop |
+| Other self | **leads it**: it does what he does | duel; open only in the half second after its blow, or when he makes it miss | ice, both sides | one, as small as he | stops walking with him | he gives it light |
+| Bones (to come) | **climbs it**: the boss is the place | four burning joints | the bird itself, rising | as big as the region | the ground stands up | it lies down |
+| Wax (to come) | fights **in light that burns down** | the flame, not the king | hall that melts lower | one that gets smaller | - | - |
+| Last run (to come) | **runs**: no fight | nothing | back through the world | - | - | - |
+
+Rules for the code: no boss may use the words "stuck" and "strike it back" except the Weigher. `RegionBoss` must not decide the parts, the start and the end for all of them.
+Before a boss is built, its row is read aloud against all others. If he does the same thing in two rows, one of them is wrong.
