@@ -22,12 +22,13 @@ public static class PlaceBuilder {
     [Serializable] private class Thing { public string kind, id, what; public float x, y; }
     [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach; }
     [Serializable] private class Arena { public float left, right, level, top, gate_top; public float[] boss, trigger, gates; }
+    [Serializable] private class Keeper { public float at, spear, left, right, top; public float[] gates, middle; }
     [Serializable] private class Her { public float left, bottom, chest; public float[] top, swell; }
     [Serializable] private class Seed { public float x, y, height; public bool still; }
     [Serializable] private class Spot { public float x, y, wide; }
     [Serializable] private class Book {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
-        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep;
+        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep;
     }
 
     private static string folder;
@@ -79,6 +80,7 @@ public static class PlaceBuilder {
         foreach (Seed s in book.seeds ?? new Seed[0]) Sow(s);
         foreach (Spot s in book.panes ?? new Spot[0]) Pane(s);
         if (book.crease != null && book.crease.wide > 0f) Fold(book.crease);
+        if (book.keeper != null && book.keeper.right > 0f) Keep(book.keeper, book.sleeper);
         if (book.heart != null && book.heart.x > 0f) Heart(book.heart);
         foreach (Door d in book.doors) RegionKit.Door(d.name, new Vector2(d.at[0], d.at[1]), d.id, d.to, d.target, new Vector2(d.offset[0], d.offset[1]), new Vector2(d.size[0], d.size[1]));
         var rests = new List<(string, string)>();
@@ -417,6 +419,61 @@ public static class PlaceBuilder {
         list.arraySize = 1;
         list.GetArrayElementAtIndex(0).objectReferenceValue = AssetDatabase.LoadAssetAtPath<CoreAbilityInfo>("Assets/Data/Abilities/Dash - Core.asset");
         so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // The chest, the black spear in it, and the heap of feathers beside it.
+    private static void Keep(Keeper k, Her her) {
+        float Ground(float x) { int i = Mathf.Clamp((int)(x - her.left), 0, her.top.Length - 2); return Mathf.Lerp(her.top[i], her.top[i + 1], x - her.left - i); }
+        int solid = LayerMask.NameToLayer("Ground");
+        Transform t = RegionKit.Child(RegionKit.Root, "The keeper");
+
+        GameObject Bramble(string file, float x, float y, Vector2 hold, Vector2 full, bool sideways) {
+            SpriteRenderer r = Picture(t, file, x, y, 6);
+            r.sprite = Held(file, hold);
+            r.drawMode = SpriteDrawMode.Tiled;
+            r.size = full;
+            r.gameObject.layer = solid;
+            MireAssets.Box(r.gameObject, sideways ? new Vector2(full.x * 0.5f, 0f) : new Vector2(0f, full.y * 0.5f), sideways ? new Vector2(full.x, 1.4f) : new Vector2(1.8f, full.y), false);
+            MireAssets.Set(r.gameObject.AddComponent<Hedge>(), "look", r, "full", full, "sideways", sideways);
+            if (!sideways) r.gameObject.AddComponent<OnSleeper>();
+            return r.gameObject;
+        }
+        var gates = new[] { Bramble("hedge", k.gates[0], Ground(k.gates[0]) - 1f, new Vector2(0.5f, 0f), new Vector2(2.75f, 24f), false), Bramble("hedge", k.gates[1], Ground(k.gates[1]) - 1f, new Vector2(0.5f, 0f), new Vector2(2.75f, 24f), false),
+            Bramble("hedge_top", k.gates[0], k.top, new Vector2(0f, 0.5f), new Vector2(40f, 2.5f), true) };
+
+        foreach (FirstGardener old in Object.FindObjectsByType<FirstGardener>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(old.gameObject);
+        var boss = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(GlassAssets.Boss));
+        boss.transform.position = new Vector3(k.at, Ground(k.at), 0f);
+        var she = boss.GetComponent<FirstGardener>();
+        Transform Edge(string name, float x) { Transform e = RegionKit.Child(t, name); e.position = new Vector3(x, Ground(x), 0f); return e; }
+        MireAssets.Set(she, "leftEdge", Edge("Left edge", k.left), "rightEdge", Edge("Right edge", k.right));
+
+        // The way she sits when it is over is the last picture of her.
+        SpriteRenderer grave = Picture(t, "spear", k.at, Ground(k.at), 1);
+        grave.name = "Grown over";
+        grave.sprite = ArtSheetImporter.Load("Assets/Sprites/Pixel/Foes/FirstGardener.png")["dead_4"];
+        grave.gameObject.AddComponent<OnSleeper>();
+
+        Transform room = RegionKit.Child(RegionKit.Root, "Encounter The First Gardener");
+        room.position = new Vector3(k.middle[0], k.middle[1], 0f);
+        MireAssets.Box(room.gameObject, Vector2.zero, Vector2.one, true);
+        var meets = room.gameObject.AddComponent<RegionEncounter>();
+        MireAssets.Set(meets, "bossId", "FirstGardener", "boss", she, "music", "BossMother", "stillPicture", true, "middle", new Vector2(k.middle[0], k.middle[1]), "onTouch", false, "wayOn", false);
+        var so = new SerializedObject(meets);
+        SerializedProperty list = so.FindProperty("gates");
+        list.arraySize = gates.Length;
+        for (int i = 0; i < gates.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = gates[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        var stuck = new GameObject("The spear in her");
+        stuck.transform.SetParent(t, false);
+        stuck.transform.position = new Vector3(k.spear, Ground(k.spear), 0f);
+        SpriteRenderer spear = Picture(stuck.transform, "spear", k.spear, Ground(k.spear), -2);
+        spear.sprite = Held("spear", new Vector2(26f / 64f, 4f / 104f));
+        stuck.AddComponent<OnSleeper>();
+        MireAssets.Box(stuck, new Vector2(0.5f, 1.5f), new Vector2(3.4f, 3f), true);
+        WorldBuilder.Prompt(stuck.transform, new Vector2(1f, 7.4f));
+        MireAssets.Set(stuck.AddComponent<SpearInHer>(), "weapon", AssetDatabase.LoadAssetAtPath<Weapon>("Assets/Data/Weapons/Lumen Spear.asset"), "encounter", meets, "keeper", she, "spear", spear, "grave", grave.gameObject);
     }
 
     // Things that turn or ride are held by their middle, others by the point they hang from or stand on.

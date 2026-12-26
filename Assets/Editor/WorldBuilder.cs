@@ -94,7 +94,7 @@ public static class WorldBuilder {
         M.Box(door, new Vector2(10.5f, 1.5f), new Vector2(2f, 6f), true);
     }
 
-    private static GameObject Prompt(Transform parent, Vector2 at) {
+    public static GameObject Prompt(Transform parent, Vector2 at) {
         var award = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/prefabs/Award.prefab");
         GameObject p = Object.Instantiate(award.GetComponentInChildren<InteractPrompt>(true).gameObject, parent);
         p.name = "Prompt";

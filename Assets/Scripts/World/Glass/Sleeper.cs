@@ -35,10 +35,20 @@ public class Sleeper : MonoBehaviour, ICarries {
     private int[] raised;
     private readonly List<Vector2> line = new();
     private Transform hero;
-    private float clock;
+    private float clock, hurtAt = -10f;
 
     // 0: all out, 1: all in. For her heart, her sound and whatever else goes with it.
     public static float Breath => here != null ? here.At(here.clock) : 0f;
+    // The ground is coming up, or is up. Whatever is put into her now sticks.
+    public static bool Swells {
+        get {
+            if (here == null) return false;
+            float t = Mathf.Repeat(here.clock, here.inTime + here.full + here.outTime + here.empty);
+            return t > 0.25f && t < here.inTime + here.full;
+        }
+    }
+    // Something hurt her. She does not wake.
+    public static void Flinch() { if (here != null) here.hurtAt = here.clock; }
     public static float RiseAt(float x) => here != null ? here.Rise(x, here.clock) : 0f;
     public static float GroundAt(float x) => here != null ? here.Read(here.top, x) + here.Rise(x, here.clock) : 0f;
 
@@ -85,7 +95,9 @@ public class Sleeper : MonoBehaviour, ICarries {
         return t < outTime ? 1f - Mathf.SmoothStep(0f, 1f, t / outTime) : 0f;
     }
 
-    private float Rise(float x, float time) => Read(swell, x) * At(time - Mathf.Abs(x - chest) * lag);
+    private float Rise(float x, float time) => Read(swell, x) * (At(time - Mathf.Abs(x - chest) * lag) + Twitch(time - hurtAt));
+
+    private static float Twitch(float t) => t < 0f || t > 0.9f ? 0f : 0.16f * Mathf.Sin(t * 14f) * Mathf.Exp(-t * 5f);
 
     private float Read(float[] of, float x) {
         float at = Mathf.Clamp(x - left, 0f, of.Length - 1.001f);

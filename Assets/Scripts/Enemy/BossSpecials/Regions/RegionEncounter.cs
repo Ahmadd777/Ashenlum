@@ -13,14 +13,20 @@ public class RegionEncounter : MonoBehaviour {
     [SerializeField] private bool stillPicture;
     [SerializeField] private Vector2 middle;
 
+    [Tooltip("Off when something else begins the fight, and he is not simply walked into it")] [SerializeField] private bool onTouch = true;
+    [Tooltip("The last gate is the way on and stays shut until the fight is won")] [SerializeField] private bool wayOn = true;
+
     private bool started;
+
+    public System.Action OnWon;
+    public bool Beaten => Run != null && Run.defeatedBosses.Contains(bossId);
 
     private GameRunProfile Run => GameManager.Instance != null ? GameManager.Instance.activeRun : null;
 
     private void Awake() {
         SetGates(false);
         // The way on is behind the boss, so it stays shut until the fight is won.
-        if (gates.Length > 1) gates[1].SetActive(true);
+        if (wayOn && gates.Length > 1) gates[1].SetActive(true);
         if (boss != null) boss.OnDied += Won;
     }
 
@@ -37,7 +43,11 @@ public class RegionEncounter : MonoBehaviour {
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
-        if (started || boss == null || !other.CompareTag("Player")) return;
+        if (onTouch && other.CompareTag("Player")) Begin();
+    }
+
+    public void Begin() {
+        if (started || boss == null) return;
         started = true;
         SetGates(true);
         if (stillPicture) PixelFrame.HoldStill(middle);
@@ -56,6 +66,7 @@ public class RegionEncounter : MonoBehaviour {
             if (gift is CoreAbilityInfo info) GameManager.Instance.GrantAbility(info.ability);
             else if (gift is ShopGood good && !good.SoldOut(Run)) good.Purchase(Run);
         }
+        OnWon?.Invoke();
         // A boss kill is the worst thing to lose to a crash.
         GameManager.Instance.SaveNow();
     }

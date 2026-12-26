@@ -28,13 +28,14 @@ public class PlayerInput : MonoBehaviour {
     // same code path a real key takes. Null (always, outside a test) means the real devices.
     public struct Scripted {
         public Vector2 move;
-        public bool jump, dash, attack;
+        public bool jump, dash, attack, use;
     }
     public static System.Func<Scripted> Autoplay;
     private Scripted lastScripted;
 
     private void ReadScript() {
         Scripted s = Autoplay();
+        InteractPressed = s.use && !lastScripted.use;
         Movement = s.move;
         JumpPressed = s.jump && !lastScripted.jump;
         JumpReleased = !s.jump && lastScripted.jump;

@@ -20,6 +20,7 @@ public static class GlassAssets {
         Gardener();
         Spitter();
         Moth();
+        First();
         Debug.Log("[GLASS] gardener, spitter and moth are ready");
     }
 
@@ -101,6 +102,40 @@ public static class GlassAssets {
         Senses(ai, clips, sr, state, rb, sided, 15f, 30f);
         M.Set(ai, "seedPrefab", made, "mouth", mouth);
         Save<SpitterAI>(go);
+    }
+
+    public const string Boss = Prefabs + "The First Gardener.prefab";
+
+    // The second boss. Sizes are in units from the ground between her feet, looking right.
+    private static void First() {
+        int foe = LayerMask.NameToLayer("Enemy"), blow = LayerMask.NameToLayer("EnemyAttack");
+        Dictionary<string, Sprite> art = Sheet("FirstGardener");
+        var go = new GameObject("The First Gardener") { layer = foe };
+        Transform visual = new GameObject("Visual") { layer = foe }.transform;
+        visual.SetParent(go.transform, false);
+        SpriteRenderer sr = M.Renderer(visual.gameObject, art["sit_0"], 1, skin);
+        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "sit", new Dictionary<string, (float, bool)> {
+            ["sit"] = (1f, true), ["wake"] = (0.4f, false), ["idle"] = (0.28f, true), ["walk"] = (0.12f, true), ["tell"] = (0.3f, false), ["snip"] = (0.08f, false), ["stuck"] = (0.14f, true),
+            ["lift"] = (0.3f, false), ["aim"] = (0.27f, false), ["reach"] = (0.07f, false), ["shake"] = (0.4f, false), ["sow"] = (0.2f, false), ["cry"] = (0.3f, false), ["dead"] = (0.9f, false) });
+        var hurt = new GameObject("Hurtbox") { layer = foe };
+        hurt.transform.SetParent(go.transform, false);
+        Vector2 at = new(-0.4f, 2.4f), size = new(3.4f, 4.4f);
+        BoxCollider2D box = M.Box(hurt, at, size, true);
+        var health = hurt.AddComponent<MireMotherHealth>();
+        M.Set(health, "sprite", sr, "maxHp", 180);
+        EnemyHitbox contact = M.Hitbox(go.transform, "Contact", foe, at, size * 0.68f, 10);
+        SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), null, 4, AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"));
+        marker.transform.SetParent(go.transform, false);
+        var glow = M.Light(go.transform, "Glow", new Vector2(0f, 2.6f), 7f, 0.35f);
+        LumenDropper lumens = M.Dropper(go.transform, 55, 70);
+        FirstGardener boss = go.AddComponent<FirstGardener>();
+        M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
+            "title", "The First Gardener", "cry", (int)SoundId.MatriarchCry, "seedPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Spat Seed.prefab").GetComponent<SpatSeed>(),
+            // The first from the neck to the points of the shears, the second from her hat to where the points are at the top of her stretch.
+            "low", M.Hitbox(visual, "Low", blow, new Vector2(5.3f, 1f), new Vector2(5.6f, 1.3f), 16),
+            "high", M.Hitbox(visual, "High", blow, new Vector2(1.9f, 7f), new Vector2(2.6f, 5f), 14));
+        PrefabUtility.SaveAsPrefabAsset(go, Boss);
+        Object.DestroyImmediate(go);
     }
 
     private static void Moth() {

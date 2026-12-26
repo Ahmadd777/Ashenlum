@@ -15,7 +15,7 @@ public static class Route {
     private const int Wide = 1280, High = 720, Rate = 30, StillEvery = 8;
 
     private static float way;
-    private static bool jump, strike, watching;
+    private static bool jump, strike, use, watching;
     private static Rigidbody2D hero;
     private static PlayerMovement movement;
     private static PlayerHealth health;
@@ -73,7 +73,7 @@ public static class Route {
     }
 
     private static IEnumerator Run(string[] lines) {
-        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = jump, attack = strike };
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = jump, attack = strike, use = use };
         foreach (string line in lines) {
             string[] w = line.Split(' ');
             switch (w[0]) {
@@ -97,6 +97,9 @@ public static class Route {
                 case "hold": way = Number(w[1]); yield return new WaitForSeconds(Number(w[2])); way = 0f; break;
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
                 case "land": yield return Land(); break;
+                case "use": use = true; yield return null; yield return null; use = false; break;
+                case "full": health.Heal(health.MaxHP); break;
+                case "weed": yield return Garden(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
                 case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) b.Health.TakeDamage(9999, hero.position); break;
@@ -165,6 +168,45 @@ public static class Route {
         way = 0f;
         jump = strike = false;
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}");
+    }
+
+    // The First Gardener: he keeps his distance, jumps the low cut, steps out from under the high one and strikes whenever she is open. With the
+    // ground about to come up he grows the seed next to him, and she has to cut it at the wrong time.
+    private static IEnumerator Garden(float most) {
+        const float Late = 0.2f;
+        FirstGardener she = Object.FindFirstObjectByType<FirstGardener>();
+        if (she == null) { Note("nobody to fight"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        string saw = "", now = "";
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, open = 0f;
+        int hp = health.CurrentHP, stuck = 0, snips = 0;
+        while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            string does = clips.Now;
+            if (does != saw) { saw = does; since = 0f; if (does == "stuck") stuck++; if (does == "snip") snips++; }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            if (saw == "stuck") open += Time.deltaTime;
+            float apart = she.transform.position.x - hero.position.x, near = Mathf.Abs(apart), side = Mathf.Sign(apart);
+            bool stands = movement.LastOnGroundTime > 0f, isOpen = now == "stuck" || now == "lift";
+            float want = isOpen ? 1.9f : now == "aim" || saw == "reach" ? 7f : 9.5f;
+            // Nobody waits in the corner: with little room behind him he takes the middle back over her head.
+            float room = side > 0f ? hero.position.x - 129.6f : 164.4f - hero.position.x;
+            way = Mathf.Abs(near - want) < 0.4f ? 0f : near > want ? side : -side;
+            // With the brambles behind him he goes over her instead of into them.
+            bool cornered = !isOpen && room < 4f && near < 9f && since > 0.1f;
+            if (cornered) way = side;
+            bool must = saw == "snip" || saw == "tell" && since > 0.72f && near < 14f || cornered && near < 6f && saw != "aim";
+            jump = stands && must || !stands && hero.linearVelocity.y > 0f && jump;
+            blow -= Time.deltaTime;
+            strike = blow <= 0f && near < 3.3f && saw != "snip";
+            if (strike) { blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s"); hp = health.CurrentHP; }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {clips.Now} at {she.transform.position.x:0.0}, {stuck} of {snips} cuts stuck, open {open:0.0} s"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, {stuck} of {snips} cuts stuck");
     }
 
     // Against any small creature: keeps two units away, strikes, and jumps when the warning is nearly over.

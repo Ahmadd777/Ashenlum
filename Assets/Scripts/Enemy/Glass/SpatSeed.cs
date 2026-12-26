@@ -43,7 +43,7 @@ public class SpatSeed : MonoBehaviour, IDamageable {
         Vector2 at = transform.position, step = velocity * Time.deltaTime;
         Collider2D hit = Physics2D.OverlapCircle(at, radius, back ? enemyLayers : playerLayers);
         if (hit != null && back && hit.transform.root != transform.root) {
-            EnemyHealth foe = hit.GetComponentInParent<EnemyHealth>();
+            var foe = hit.GetComponentInParent<IDamageable>();
             if (foe != null) { foe.TakeDamage(homeDamage, at); Destroy(gameObject); return; }
         }
         if (hit != null && !back) {

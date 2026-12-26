@@ -82,7 +82,7 @@ def gallery(x, y, units, up=30):                                # x: its middle
     n = f'deck_{str(units).replace(".", "_")}'
     if n not in art: piece(n, *deck(units))
     hang(n, x, y, -4, (art[n].width / 2, 40)); stand(f'deck {x}', [(x - units / 2, y), (x + units / 2, y)]); rods(y, *[x + s * (units / 2 - .5) for s in (-1, 1)], up=up)
-gallery(84.5, 41.0, 8); gallery(115., 46.9, 7); gallery(145.5, 50.3, 9); gallery(131.5, 57.4, 7); gallery(121., 62.0, 6)          # the first of these two takes a seed AND her breath: 56.1 without it, 58.5 with it
+gallery(84.5, 41.0, 8); gallery(115., 46.9, 9); gallery(131.5, 57.4, 7); gallery(121., 62.0, 6)          # the first of these two takes a seed AND her breath: 56.1 without it, 58.5 with it
 
 # ==== SEEDS ====
 def seed(p): x, y = 15, 30; b = np.hypot((w.xx - x) / .8, w.yy - y + 12) < 11; p.put(b, gh.POD); p.put(b & (np.hypot(w.xx - x + 3, w.yy - y + 15) < 5), gh.PODLIT); p.put(edge(b, -1) | edge(b, 0, -1), '5f2632'); p.line([(x, y), (x, y - 3)], gh.STALK, 3); p.poly([(x - 3, y - 22), (x, y - 29), (x + 3, y - 22)], gh.PODTIP); [p.poly([(x, y), (x + s * 9, y - 5), (x + s * 13, y - 1), (x + s * 6, y)], c) for s, c in ((-1, gh.STALKLIT), (1, gh.STALK))]
@@ -95,9 +95,28 @@ def cap(dry):                                            # red like the seed it 
 piece('cap', 45, 16, cap(False)); piece('cap_dry', 45, 16, cap(True))
 def stalk(p): r = [(7 + 2.4 * np.sin(y / 15.), y) for y in range(0, w.H + 2, 2)]; p.line(r, gh.STALK, 5); p.line([(a - 1, b) for a, b in r], gh.STALKLIT, 1); [p.poly([(7, y), (7 + s * 6, y - 4), (7 + s * 7, y + 1)], '4f7434') for y, s in ((22, 1), (46, -1), (70, 1))]
 piece('stalk', 15, 96, stalk)
-for x in (75.4, 126.8, 160.): book['seeds'].append(dict(x=x, y=round(float(TOP(x)), 4), height=4.6))
+for x in (75.4, 125.2, 136., 160.): book['seeds'].append(dict(x=x, y=round(float(TOP(x)), 4), height=4.6))
 
 props.add(piece)
+
+# ==== THE SPEAR IN HER BACK ====   and the brambles that shut the chest while the first gardener is up
+def spear(p):                                            # black iron, no colour: it does not belong to anything that grows here
+    xx, yy = w.xx, w.yy; q = lambda t: (52 - 26 * t, 5 + 92 * t); n = noise(7, 2, 3); m = np.hypot((xx - 26) / 27., (yy - 99) / 7.) < .8 + .5 * n; p.put(m & (yy > 92), '4a4632'); p.put(m & (yy > 92) & (n > .5), '6d6a4a'); p.put(np.hypot((xx - 26) / 9., (yy - 98) / 3.4) < 1, '4a1a20'); p.put(np.hypot((xx - 25) / 5., (yy - 98) / 1.8) < 1, '7a2a2a')
+    p.line([q(.02), q(.8)], '0c0a12', 5); p.line([q(.02), q(.8)], '2c2834', 3); p.line([(q(.03)[0] - 2, q(.03)[1]), (q(.78)[0] - 2, q(.78)[1])], '6d6878', 1); a, b_ = q(.76); h = p.poly([(a + 5, b_ - 5), (a + 9, b_ + 5), (a + 3, b_ + 19), (a - 9, b_ + 25), (a - 9, b_ + 6), (a - 4, b_ - 6)], '14111c'); p.put(edge(h, 0, 1), 'c8c4d0'); p.put(edge(h, 1), '8a8696')
+    for t in (.60, .64, .68): x, y = q(t); p.line([(x - 4, y - 2), (x + 4, y + 2)], 'b09c84', 2)
+    x, y = q(.02); p.put(np.hypot(xx - x, yy - y) < 4, '14111c'); p.put(np.hypot(xx - x + 1, yy - y + 1) < 1.6, '8a8696')
+    for i, L_ in enumerate((22, 15, 27)): x, y = q(.6); t = curve([(x, y), (x - 6 - i * 3, y + L_ * .4), (x - 4 - i * 5, y + L_)]).tolist(); p.line(t, '3a3644', 2); p.line([(a_ - 1, b__) for a_, b__ in t[:len(t) // 2]], '6d6878')
+    p.put(p.m & (yy > 101), '4a4632')
+piece('spear', 64, 104, spear)
+def bramble(tall):
+    def f(p):
+        xx, yy = w.xx, w.yy; r = np.random.default_rng(12); long_ = w.H if tall else w.W; mid = (w.W if tall else w.H) / 2; pt = (lambda u, v: (mid + v, w.H - u)) if tall else (lambda u, v: (u, mid + v))
+        for k, (c, l, wd) in enumerate((('1f1428', '2c1c36', 8), ('1f1428', '432b4e', 7), ('2c1c36', '5a3f66', 6), ('432b4e', '7b5a86', 5))):
+            t = [pt(u, (mid - 9) * np.sin(u / (31 + 7 * k) + k * 1.9)) for u in range(-2, long_ + 4, 2)]; p.line(t, c, wd); p.line([(a - 1, b - 1) for a, b in t], l, 1)
+            for i in range(6 + k * 3, len(t) - 6, 11): a, b = t[i]; s = 1 if (i + k) % 2 else -1; e = (a + 9 * s, b - 5) if tall else (a - 5, b + 9 * s); p.poly([(a - 2, b - 2), e, (a + 2, b + 2)], l); p.line([(e[0] - s, e[1]), e] if tall else [(e[0], e[1] - s), e], 'f0b0a0')
+    return f
+piece('hedge', 44, 384, bramble(True)); piece('hedge_top', 640, 40, bramble(False))
+book['keeper'] = dict(at=151.5, spear=145.8, left=129.6, right=164.4, gates=[128.2, 165.8], top=65.4, middle=[147., 54.6])
 
 # ==== WAYS ====
 stand('floor in', [(0, 36), (52.5, 36), (52.5, 32), (0, 32)], False, True); stand('roof in', [(0, 44.4), (28, 44.4), (52, 46.3), (52, 116), (0, 116)], False, True); stand('right end', [(312.4, 0), (312.4, 116)], False)
@@ -210,9 +229,9 @@ book['doors'] = [dict(name='Way to the street', id='Right_3', to='Mire', target=
 IN, OUT = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
 book['rooms'] = [dict(name='The Glass House', at=[0, 28, 124, 86], view=IN), dict(name='The chest', at=[124, 38, 200, 66], view=IN), dict(name='The galleries', at=[124, 66, 143, 86], view=IN), dict(name='The shaft', at=[143, 66, 161, 86], view=[96, 28, 190, 108]), dict(name='Under the ribs', at=[161, 66, 200, 86], view=IN),
     dict(name='Under the wing', at=[124, 4, 200, 38], view=[124, 4, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OUT)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
-book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=145.5, y=50.3), dict(kind='prize', id='glass_wall', what='coreAbility|Assets/Data/Abilities/WallJump - Core.asset', x=62.5, y=74.), dict(kind='prize', id='glass_double', what='coreAbility|Assets/Data/Abilities/DoubleJump - Core.asset', x=131., y=24.)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (117., 46.9), (121., 62.), (79., 72.), (184.5, 29.), (171., 14.), (297., 42.), (251., 31.), (114., 90.)))]
+book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=115., y=46.9), dict(kind='prize', id='glass_wall', what='coreAbility|Assets/Data/Abilities/WallJump - Core.asset', x=62.5, y=74.), dict(kind='prize', id='glass_double', what='coreAbility|Assets/Data/Abilities/DoubleJump - Core.asset', x=131., y=24.)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (131.5, 57.4), (118.6, 62.), (79., 72.), (184.5, 29.), (171., 14.), (297., 42.), (251., 31.), (114., 90.)))]
 # First one alone with room to run, then two that need each other. Nobody at the fan, nobody by her heart.
-for i, (what, x, y) in enumerate((('Gardener', 163., 48.6), ('Glass Moth', 101., 73.), ('Glass Moth', 83., 77.), ('Glass Moth', 71., 80.), ('Spitter', 246., 31.), ('Glass Moth', 233., 47.), ('Gardener', 304., 42.), ('Gardener', 205., 40.), ('Spitter', 121., 90.), ('Gardener', 176., 90.), ('Spitter', 141.6, 60.), ('Spitter', 294., 42.))):
+for i, (what, x, y) in enumerate((('Gardener', 178., 43.6), ('Glass Moth', 101., 73.), ('Glass Moth', 83., 77.), ('Glass Moth', 71., 80.), ('Spitter', 246., 31.), ('Glass Moth', 233., 47.), ('Gardener', 304., 42.), ('Gardener', 205., 40.), ('Spitter', 121., 90.), ('Gardener', 176., 90.), ('Spitter', 122., 62.), ('Spitter', 294., 42.))):
     book['things'].append(dict(kind='foe', id=f'glass_foe_{i}', what='Enemies/Glass/' + what, x=x, y=y))
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Glass.json'), 'w'), indent=0)
