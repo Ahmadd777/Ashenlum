@@ -26,7 +26,7 @@ is third-party: use its method and numbers, but do not copy its `FeelKit.cs` int
 
 - Unity 6, URP 2D renderer with Light2D, Cinemachine, TextMesh Pro.
 - Old Input Manager (`activeInputHandler: 0`). There is no Input System package.
-- Scenes: `MainMenu`, `Emberfall` (a new game starts here), `Start`, `Right`, `Mire`, `CinderWorks`, `Spires`, `DimArchive`, `MirrorLake`, `Ascent`, `Shop`, `Finish`.
+- Scenes: `MainMenu`, `Emberfall` (a new game starts here), `Town`, `Glass`, `Street`, `Engine` (new, made by `PlaceBuilder` from `Tools/art/pixel/<place>.py`), then the old `Spires`, `DimArchive`, `MirrorLake`, `Ascent`, `Shop`, `Finish`. `Start`, `Right`, `Mire` and `CinderWorks` are out of the game (`GameRunProfile.Heir` leads old saves on).
 - Level building: a jump really rises 7 units and reaches 15 (drag eats the 10.5 in the physics
   asset), so steps are 6 at most. After painting tiles from code call
   `TilemapDresser.RebuildCollision`, or the player falls through. `TerrainDresser` (editor) turns the tiles

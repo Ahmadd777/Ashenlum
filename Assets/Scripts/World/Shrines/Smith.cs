@@ -15,6 +15,8 @@ public class Smith : MonoBehaviour {
             yield return new WaitForSeconds(Random.Range(rest.x, rest.y));
             for (int i = Random.Range(1, 4); i > 0; i--) {
                 if (UIState.Busy) break;
+                // In the engine even he works on the beat: up on one blow, down on the next.
+                if (Beat.Runs) { yield return Beat.Wait(1); blow = Beat.Seconds * 2f; }
                 clips.Play("work", blow);
                 yield return new WaitForSeconds(blow * 0.5f);
                 if (p != null && Vector2.Distance(p.transform.position, transform.position) < hears) SoundManager.PlayFrom(SoundId.Temper, transform.position);

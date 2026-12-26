@@ -4,4 +4,6 @@ using UnityEngine;
 public interface ICarries {
     // What it does during the coming physics step.
     Vector2 Velocity { get; }
+    // Whether he flies on when it stops. Everything else keeps hold of him.
+    bool Throws => false;
 }

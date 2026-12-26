@@ -126,3 +126,56 @@ Box grows to 0..312 x 0..116. Her back is one curve from 52 to 188, then comes t
 - **7 The top of the dome**: up between two iron pillars at x 150..154 from y 60 (wall jump). Outside: x 100..184, y 90..112, own sky in front of the panes. Merchant's lantern in the middle, way to the sky at the right.
 - **8 The first gardener**: behind the tail or under 7, one picture wide, floor is her back. Decide when 4 to 7 can be walked.
 - Creatures: gardener on the chest (142..166) and the tail, seed spitter on the walls of 5 and on the galleries, glass moths over the fan and in 4.
+
+### As built, spaces 4 to 8 (2026-12-26)
+
+- All of them can be walked. Three creatures (gardener who cuts the step under him, seed spitter, glass moth) and the first gardener: a black spear in the sleeper's back, a heap of feathers that gets up, flowers over her at the end. She stands on the galleries' side, `keeper` in the place file.
+- The seal gate, the last stair and the merchant's lantern stand on the dome. A rope joins the town and the street.
+- **5 Under the wing** now has its way out at the lower left: floor 8, a step at 11, then the cave floor at 14. Before that the old door stood *behind* the place where he came in, and sent him straight back. A door has to be walked through in both directions before it counts as made.
+
+## The drowned street (scene `Street`, replaces `Mire`)
+
+One sentence: **the water stands up to the roofs, and whoever strikes a bell makes it sink.**
+
+- Two streets in one. High water (24): roofs, boats, wading up to the chest. Low water (5.4): the street with everything that lived in it. Each state leads to another door: high to the glass house, low to the engine and the lake.
+- `Tide` carries him up and down, so nobody drowns by standing still. Under a roof he can (`deep`). Dry for 15 s, 27 after the great bell. Whoever comes in through a low door finds it dry.
+- Bells: one on every pole (reached from the water), one in the square, the great one on top of the tower (nine jumps up).
+- Creatures: **lamp thief** (hook, takes 15 lumens, sits on a chimney with them, gives them back when struck), **two eyes** (in the water only, leaps after he has stood still for 1.2 s, a stranded fish at low water), **stilt priest** (swings a lamp, and rings the water back).
+- Prizes: Light Dive in the foot of the tower, the Moonless Katana upstairs in the open house. Both lie under water until a bell is struck.
+- **The Lamp Eater** (170 life): a pelican that swallowed the lamps of the square. In the water she cannot be reached and her light under him is the warning. After 3 or 4 attacks the bell comes down on its chain; struck, the water goes and she lies there for 6.4 s. Then she fights on foot until it comes back. Beaten by the test player after 89 s with 30 of 100 left, two rings. She gives the shot of light, and the two lamps of the square burn again.
+- The way into the glass house (`Street_Glass`, 52 x 23): the stones of the harbour wall become feathers. Stones lie as in the wall outside and feathers as in her belly, because both are drawn from the same middle in the same coordinates. The water ends at the wall: a piece of stone (`sill`) lies in front of it.
+
+### What the street taught
+
+- A box without friction creeps down every roof. He is held where he stopped (`FollowGround`).
+- A wall holds him only when he falls. Pressed against a step while rising, the slide used to eat half the jump.
+- A scene that waits behind a passage is let in when he goes elsewhere. It may not take him for its own (`Passing`): entrances and respawns ask first.
+- Whatever hangs over his head has to be tried with a blow from the ground, not measured on paper.
+- Creatures on leaning ground need claws (no gravity while they stand), or they are in the water before he comes.
+
+## The engine (new scene `Engine`, replaces `CinderWorks`) - brief
+
+One sentence: **everything in here moves on one beat, and so does the music.**
+
+- He is inside one machine that nobody has switched off. The beat is a clock for the whole scene (`Beat`), 72 to the minute, four to the bar. Teeth, rams and hammers move on it, never between. Who hears it, can walk through with closed eyes.
+- What moves: **rams** out of the wall in two groups, one out on 1 and 2, the other on 3 and 4; the **great wheel**, taller than the screen, one notch per beat, its pegs are the steps; **hammers** that lift on 3 and fall on 4; **belts** that never stop.
+- He comes from the street at its right end, going left. So the engine grows to the left and up. Upper end: the way to the sky.
+- Light: red from below through grates, one white furnace. Black iron in front, brass where he can stand.
+- Creatures: **stoker** with a furnace for a belly, opens it on the beat; **spark bats** in the pipes; **press**, a machine with feet.
+- Boss: **the Waker**, a rooster of iron who crows the machine awake every morning. Nobody told him that nobody comes to work any more. He strikes on the beat, and when he fills his chest for the crow (three beats) he can be hit. After every crow the beat is faster, and with it everything in the room.
+
+### The engine, as built (2026-12-26)
+
+- 240 x 96 units. From the street at the lower right: press hall with belts and hammers, the great wheel, the boiler room with the old smith and a hearth, the shaft of six rams, the pipes and the catwalk, the Waker's loft, and the way up to the sky at (236, 80).
+- Everything asks `Beat` (72 to the minute). Rams throw him up, the wheel carries him from y 11 to y 35, belts push, hammers crush and are a lift on their way up.
+- Stoker: opens on 3, blasts on 1, spent until 3 (closed half damage, open double). Pipe bat: warns on its own half of the bar, darts on the next blow. Press: crouches two blows, jumps; its lid throws him.
+- The Waker: 230 life. Crow is three beats of an open chest; enough blows choke it. A finished crow raises the beat (72, 84, 95, 105) and wakes one more hammer. One hammer on his head staggers him; he learns, the next one counts only after 11 seconds. The test player won in 75 seconds with 38 of 100 life left. No person has fought him yet.
+- The smith and the weapon Cinder Fists came along from the old works. `CinderWorks` is off in the build; `GameRunProfile.Heir` leads old saves and the old door of the Spires here.
+
+### What the engine taught
+
+- A thing that carries him has a brass edge, nothing else has one.
+- A body that rides on rising ground has to be held down, or it hops off at every notch (`ICarries.Throws` says who may throw him).
+- In a fight the floor stands about 3.5 units above the lower edge, or the name of the boss covers the fight.
+- A boss as big as this turns into one white shape when he is struck. Half a flash is enough.
+- Before he does something long, a boss walks to a place where the room cannot interrupt him by chance.

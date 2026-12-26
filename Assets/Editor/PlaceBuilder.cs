@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 // Builds a scene straight from its picture (Docs/study/WORLDS.md). A Python file per region (Tools/art/pixel/town.py is the first) draws every
 // piece and says in one list where it hangs, where he can stand, what moves and who lives there. No tiles, so the ground can be anything.
-public static class PlaceBuilder {
+public static partial class PlaceBuilder {
     private const string Art = "Assets/Sprites/Pixel/Places/", Notes = "Tools/art/pixel/place_", Plain = "Assets/mats/Pixel.mat";
     private const float Dots = PixelWorld.DotsPerUnit;
 
@@ -29,14 +29,16 @@ public static class PlaceBuilder {
     [Serializable] private class Seed { public float x, y, height; public bool still; }
     [Serializable] private class Spot { public float x, y, wide; }
     [Serializable] private class Line { public string name; public float down, speed; }
-    [Serializable] private class Water { public float high, low, stays; public string body; public Line[] lines; }
-    [Serializable] private class Bell { public float x, y; public bool great; }
+    [Serializable] private class Water { public float left, high, low, stays; public string body; public Line[] lines; }
+    [Serializable] private class Bell { public float x, y; public bool great; public int over; }
+    [Serializable] private class Shutter { public float x, y, high, lift; }
     [Serializable] private class Float { public float x, half, lies; public bool mast; }
     [Serializable] private class Glow { public float x, y; }
     [Serializable] private class Square { public float left, right, street, at, y, low; public string bell; public Glow[] lamps; }
     [Serializable] private class Book {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
-        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater;
+        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater; public Loft waker;
+        public Turning[] wheels; public Falling[] hammers; public Rod[] rams; public Moving[] belts; public Burning[] fires; public Shutter[] sluices;
     }
 
     private static string folder;
@@ -97,9 +99,12 @@ public static class PlaceBuilder {
         if (book.tide != null && book.tide.high > 0f) Flood(book.tide, book.box);
         foreach (Bell b in book.bells ?? new Bell[0]) Toll(b);
         foreach (Float f in book.boats ?? new Float[0]) Launch(f);
+        foreach (Shutter s in book.sluices ?? new Shutter[0]) Shut(s);
         foreach (Glow g in book.glows ?? new Glow[0]) Picture(RegionKit.Scenery, "lamp_glow", g.x, g.y, 41).sprite = Middle("lamp_glow");
         foreach (Glow p in book.perches ?? new Glow[0]) { Transform t = RegionKit.Child(RegionKit.Root, "Perch " + p.x); t.position = new Vector3(p.x, p.y, 0f); t.gameObject.AddComponent<Perch>(); }
         if (book.eater != null && book.eater.right > 0f) Drown(book.eater);
+        if (book.wheels != null && book.wheels.Length > 0) Wind(book);
+        if (book.waker != null && book.waker.right > 0f) Crow(book.waker);
         if (book.keeper != null && book.keeper.right > 0f) Keep(book.keeper, book.sleeper);
         if (book.heart != null && book.heart.x > 0f) Heart(book.heart);
         foreach (Door d in book.doors) RegionKit.Door(d.name, new Vector2(d.at[0], d.at[1]), d.id, d.to, d.target, new Vector2(d.offset[0], d.offset[1]), new Vector2(d.size[0], d.size[1]));
@@ -116,6 +121,7 @@ public static class PlaceBuilder {
                 case "money": Money(t.id, t.x, t.y); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
                 case "rest": RegionKit.Rest(t.id, t.x, t.y); rests.Add((t.id, t.what)); break;
+                case "smith": Forge(t.x, t.y); break;
                 default: Debug.LogError("[PLACE] nobody knows a " + t.kind); break;
             }
         // How far the camera may see. It can be a little more than the place.
@@ -295,17 +301,18 @@ public static class PlaceBuilder {
     // THE WATER. In front of everything, him too: he stands in it up to his chest.
 
     private static void Flood(Water w, float[] box) {
-        float wide = box[2] - box[0], middle = (box[0] + box[2]) / 2f;
+        // Left of its left edge there is a wall, and behind that he walks in the dry.
+        float a = w.left > 0f ? w.left : box[0] - 16f, b = box[2] + 16f, wide = b - a, middle = (a + b) / 2f;
         var t = new GameObject("Tide") { layer = LayerMask.NameToLayer("Ground") };
         t.transform.SetParent(RegionKit.Root, false);
         var skin = t.AddComponent<EdgeCollider2D>();
-        skin.points = new[] { new Vector2(box[0] - 5f, 0f), new Vector2(box[2] + 5f, 0f) };
+        skin.points = new[] { new Vector2(a, 0f), new Vector2(b, 0f) };
         Through(skin);
         Transform water = RegionKit.Child(t.transform, "Water");
         SpriteRenderer body = Picture(water, w.body, middle, 0f, 40);
         body.sprite = Held(w.body, new Vector2(0.5f, 1f));
         body.drawMode = SpriteDrawMode.Tiled;
-        body.size = new Vector2(wide + 32f, body.sprite.rect.height / Dots);
+        body.size = new Vector2(wide, body.sprite.rect.height / Dots);
         var lines = new Object[w.lines.Length];
         var speeds = new float[w.lines.Length];
         for (int i = 0; i < lines.Length; i++) {
@@ -313,14 +320,20 @@ public static class PlaceBuilder {
             SpriteRenderer r = Picture(rides, w.lines[i].name, middle, -w.lines[i].down, 42);
             r.sprite = Held(w.lines[i].name, new Vector2(0.5f, 1f));
             r.drawMode = SpriteDrawMode.Tiled;
-            r.size = new Vector2(wide + 32f, r.sprite.rect.height / Dots);
+            r.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+            r.size = new Vector2(wide + 16f, r.sprite.rect.height / Dots);
             lines[i] = rides;
             speeds[i] = w.lines[i].speed;
         }
+        // The lines drift. This keeps them out of the wall.
+        var pane = RegionKit.Child(t.transform, "Where there is water").gameObject.AddComponent<SpriteMask>();
+        pane.sprite = MireAssets.Square;
+        pane.transform.position = new Vector3(middle, (box[1] + box[3]) / 2f, 0f);
+        pane.transform.localScale = new Vector3(wide, box[3] - box[1] + 40f, 1f);
         Transform deep = RegionKit.Child(t.transform, "Under water"), dry = RegionKit.Child(t.transform, "Dry");
         deep.gameObject.layer = LayerMask.NameToLayer("Spike");
         deep.position = new Vector3(middle, 0f, 0f);
-        MireAssets.Box(deep.gameObject, new Vector2(0f, -20f), new Vector2(wide + 10f, 40f), true);
+        MireAssets.Box(deep.gameObject, new Vector2(0f, -20f), new Vector2(wide, 40f), true);
         var bites = deep.gameObject.AddComponent<Spike>();
         MireAssets.Set(bites, "damageAmount", 10, "points", new Object[] { dry });
         var tide = t.AddComponent<Tide>();
@@ -341,12 +354,24 @@ public static class PlaceBuilder {
         t.transform.position = new Vector3(b.x, b.y, 0f);
         var swings = new Object[3];
         for (int i = 0; i < 3; i++) swings[i] = Held(kind + i, new Vector2(0.5f, 1f));
-        SpriteRenderer look = Picture(t.transform, kind + "0", b.x, b.y, 0);
+        SpriteRenderer look = Picture(t.transform, kind + "0", b.x, b.y, b.over);
         float size = b.great ? 2.1f : 1f;
         // Under the great one hangs its rope: any blow that reaches that will do.
         float rope = b.great ? 1.6f : 0f;
         MireAssets.Box(t, new Vector2(0f, -1.3f * size - rope / 2f), new Vector2(2.2f * size, 2.5f * size + rope), true);
         MireAssets.Set(t.AddComponent<StreetBell>(), "picture", look, "swings", swings, "longer", b.great ? 12f : 0f);
+    }
+
+    private static void Shut(Shutter s) {
+        var t = new GameObject("Sluice " + s.x) { layer = LayerMask.NameToLayer("Ground") };
+        t.transform.SetParent(RegionKit.Root, false);
+        t.transform.position = new Vector3(s.x, s.y + s.high / 2f, 0f);
+        Picture(t.transform, "gate_low", s.x, t.transform.position.y, 3).sprite = Middle("gate_low");
+        var rb = t.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        MireAssets.Box(t, Vector2.zero, new Vector2(1f, s.high), false);
+        MireAssets.Set(t.AddComponent<SluiceGate>(), "opens", s.lift, "size", new Vector2(1f, s.high), "playerLayers", (LayerMask)LayerMask.GetMask("Player"));
     }
 
     private static void Launch(Float f) {

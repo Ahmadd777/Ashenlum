@@ -290,6 +290,21 @@ def LampEaterSnap(): return mix((band(noise(.7), 120, 2400, 1) * hit(.7, .01, .1
 @sound(-17, 2, .4, 2.4, 3200)
 def LampSpit(): return mix((whoosh(.45, 180, 760, 240, .05, .3, .8), 1, 0), (rasp([(0, 120), (.3, 64)], .32, 'uo', .01, .26, 1.6), .7, 0), (iron(v(392), .9, .2, .6), .2, .04))
 
+# ── the engine: four blows, for ever. One is the ground, two breathes, three is iron, four is the pawl that lets go ──
+@sound(-31, 3, .4, 2.4, 1800)
+def BeatOne(): return lay((sub(36, 1.7, .5), 1.7, 0), (thud(50, 420, .5, .09), 1., 0), (iron(v(55, .01), 1.6, .5, .5), .22, 0))
+@sound(-37, 3, .34, 2., 2600)
+def BeatTwo(): return mix((whoosh(.6, 300, 900, 240, .03, .45, .7), 1, 0), (thud(90, 700, .12, .03), .6, 0))
+@sound(-34, 3, .4, 2.4, 2600)
+def BeatThree(): return lay((iron(v(110, .01), 1.8, .42, .66), .5, 0), (thud(180, 1800, .09, .018), .6, 0), (sub(48, .8, .24), .9, 0))
+@sound(-36, 3, .36, 2., 3000)
+def BeatFour(): return mix((iron(v(165, .01), 1., .22, .7), .45, .05), (grains(.2, 5, 300, 1900, .012), .8, 0), (thud(140, 1100, .08, .02), .6, .05))
+@sound(-25, 3, .34, 2.2, 2600)
+def HammerFalls(): return lay((sub(34, 1.5, .42), 2.2, 0), (thud(90, 1500, .2, .04), 1.2, 0), (iron(v(82, .02), 2., .5, .7), .34, 0), (stones(.6, 9, 90, 900), .4, .05))
+
+@sound(-21, 2, .5, 3.2, 3200)
+def WakerCry(): return lay((throat([(0, 82), (.14, 128), (.26, 84), (.4, 140), (.55, 98), (.78, 205), (1.7, 150), (2.7, 48)], 2.7, 'ao', 1., .8, 2.) * swell(2.7, .05, 1.2), 1.1, 0), (saw(slide(2.7, [(0, 164), (.14, 256), (.26, 168), (.4, 280), (.55, 196), (.78, 410), (1.7, 300), (2.7, 90)]), None, 12, 1.) * swell(2.7, .06, 1.1), .22, .01), (iron(73, 2.8, .9), .4, .02), (fire(2.4, 1.6, 20) * swell(2.4, .3, 1.2), .7, .1), (sub(36, 2., .6), 1.4, .7))
+
 
 def ear(y):
     """How long a sound lives and where it sits, to compare with the games it should resemble."""

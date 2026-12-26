@@ -4,7 +4,9 @@ using UnityEngine;
 // Sits on the hurtbox, not the root: hit effects appear at the damageable, and her root is her feet.
 public class MireMotherHealth : MonoBehaviour, IDamageable {
     [SerializeField] private int maxHp = 190;
-    [SerializeField] private float hitFlashTime = 0.15f;
+    [SerializeField] private float hitFlashTime = 0.12f;
+    // A body as big as this would be one white shape.
+    [SerializeField, Range(0f, 1f)] private float flash0 = 0.55f;
     [SerializeField] private float iFrameTime = 0.1f;
 
     // With the lantern out, every blow counts for more: the reward for sending her own light back.
@@ -55,7 +57,7 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     private IEnumerator Flash() {
         if (mat == null) yield break;
         for (float t = 0f; t < hitFlashTime; t += Time.deltaTime) {
-            mat.SetFloat("_FlashAmount", 1f - t / hitFlashTime);
+            mat.SetFloat("_FlashAmount", flash0 * (1f - t / hitFlashTime));
             yield return null;
         }
         mat.SetFloat("_FlashAmount", 0f);

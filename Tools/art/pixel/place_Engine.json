@@ -1,0 +1,1730 @@
+{
+"box": [
+0,
+0,
+240,
+96
+],
+"start": [
+206.0,
+9.1
+],
+"back": [
+{
+"name": "back_0",
+"set": "",
+"follow": 1.0,
+"w": 640,
+"h": 480
+},
+{
+"name": "back_1",
+"set": "",
+"follow": 0.8,
+"w": 1280,
+"h": 560
+},
+{
+"name": "back_2",
+"set": "",
+"follow": 0.58,
+"w": 1792,
+"h": 640
+}
+],
+"drift": [
+{
+"colour": "ffb05a",
+"count": 26,
+"x": 0.15,
+"y": 0.9,
+"size": 1
+},
+{
+"colour": "c4502a",
+"count": 18,
+"x": -0.2,
+"y": 0.5,
+"size": 2
+}
+],
+"pieces": [
+{
+"file": "floor_right",
+"at": [
+118.0,
+-2.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "floor_left",
+"at": [
+12.0,
+-2.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "wall_left",
+"at": [
+-2.0,
+-2.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "wall_right",
+"at": [
+213.7,
+16.5
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "shaft_right",
+"at": [
+205.6,
+26.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "roof_right",
+"at": [
+205.6,
+86.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "wall_shaft",
+"at": [
+190.0,
+45.5
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "coals",
+"at": [
+88.0,
+-1.9874999999999998
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "pit_wall",
+"at": [
+87.0,
+-2.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "pit_wall_2",
+"at": [
+117.4,
+-2.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "catwalk_0",
+"at": [
+124.0,
+21.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "catwalk_1",
+"at": [
+146.4,
+21.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "catwalk_2",
+"at": [
+166.4,
+21.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "catwalk_3",
+"at": [
+186.4,
+21.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "balcony",
+"at": [
+66.0,
+21.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "ledge_up",
+"at": [
+46.2,
+22.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "gallery_left",
+"at": [
+46.2,
+37.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "gallery_right",
+"at": [
+112.0,
+37.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "loft",
+"at": [
+150.0,
+36.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "shaft_wall",
+"at": [
+36.0,
+14.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "loft_roof",
+"at": [
+150.0,
+65.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "roof_piece",
+"at": [
+-2.0,
+61.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "pipe_long",
+"at": [
+92.0,
+61.7
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_long",
+"at": [
+30.0,
+61.7
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_thin",
+"at": [
+40.0,
+59.65
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_thin",
+"at": [
+88.0,
+60.15
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_walk",
+"at": [
+44.0,
+43.125
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "pipe_walk",
+"at": [
+69.0,
+48.125
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "pipe_walk",
+"at": [
+94.0,
+43.625
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "pipe_walk",
+"at": [
+119.0,
+48.625
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "pipe_up",
+"at": [
+126.0,
+22.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_up",
+"at": [
+131.5,
+22.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_up",
+"at": [
+50.0,
+-4.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_up",
+"at": [
+200.5,
+-4.5
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_up",
+"at": [
+28.0,
+64.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_up",
+"at": [
+86.0,
+38.0
+],
+"order": -8,
+"follow": 0.0
+},
+{
+"file": "pipe_up_thin",
+"at": [
+152.8,
+-4.5
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_up_thin",
+"at": [
+173.0,
+-4.5
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_up_thin",
+"at": [
+69.0,
+-4.600000000000001
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_up_thin",
+"at": [
+80.5,
+-4.600000000000001
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_up_thin",
+"at": [
+47.0,
+10.5
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "pipe_up_thin",
+"at": [
+141.0,
+38.0
+],
+"order": -7,
+"follow": 0.0
+},
+{
+"file": "girder",
+"at": [
+131.8,
+7.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "girder",
+"at": [
+153.8,
+6.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "girder",
+"at": [
+188.8,
+6.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "girder",
+"at": [
+58.8,
+7.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "girder",
+"at": [
+89.3,
+7.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "anvil",
+"at": [
+140.5,
+6.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "anvil",
+"at": [
+160.5,
+6.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "anvil",
+"at": [
+180.5,
+6.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_mouth",
+"at": [
+12.0,
+10.775
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_mouth",
+"at": [
+35.25,
+15.774999999999999
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_mouth",
+"at": [
+12.0,
+20.775
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_mouth",
+"at": [
+35.25,
+25.775
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_mouth",
+"at": [
+12.0,
+30.775
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_mouth",
+"at": [
+35.25,
+35.575
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_foot",
+"at": [
+48.75,
+6.25
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ram_foot",
+"at": [
+59.25,
+6.25
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "anvil",
+"at": [
+156.5,
+41.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "anvil",
+"at": [
+167.5,
+41.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "anvil",
+"at": [
+178.5,
+41.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "fire_floor",
+"at": [
+55.125,
+6.375
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "valve",
+"at": [
+201.6,
+10.7875
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "valve",
+"at": [
+127.2,
+28.1875
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "valve",
+"at": [
+86.8,
+48.1875
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "valve",
+"at": [
+51.0,
+28.9875
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "valve",
+"at": [
+132.4,
+42.7875
+],
+"order": -6,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+139.0,
+21.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+147.0,
+21.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+188.4,
+20.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+72.0,
+21.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+84.4,
+21.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+18.0,
+48.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+30.0,
+48.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+98.0,
+48.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "chain",
+"at": [
+107.0,
+48.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "vent",
+"at": [
+190.4,
+6.975
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "vent",
+"at": [
+122.6,
+6.975
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "vent",
+"at": [
+24.0,
+6.975
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "axle",
+"at": [
+100.75,
+20.525
+],
+"order": -3,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "floor right",
+"line": [
+118.0,
+7.0,
+148.0,
+7.0,
+148.0,
+5.9,
+158.0,
+5.9,
+158.0,
+7.0,
+168.0,
+7.0,
+168.0,
+5.9,
+178.0,
+5.9,
+178.0,
+7.0,
+274.0,
+7.0,
+274.0,
+-1.0,
+118.0,
+-1.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "floor left",
+"line": [
+12.0,
+7.0,
+88.0,
+7.0,
+88.0,
+-1.0,
+12.0,
+-1.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "wall left",
+"line": [
+12.0,
+-2.0,
+12.0,
+96.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "wall right",
+"line": [
+213.7,
+16.5,
+232.0,
+16.5,
+244.0,
+14.0,
+274.0,
+14.0,
+274.0,
+78.0,
+205.6,
+78.0,
+205.6,
+26.0,
+213.7,
+26.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "roof right",
+"line": [
+205.6,
+86.0,
+274.0,
+86.0,
+274.0,
+96.0,
+205.6,
+96.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "wall shaft",
+"line": [
+190.0,
+45.5,
+197.0,
+45.5,
+197.0,
+96.0,
+190.0,
+96.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "catwalk_0",
+"line": [
+124.0,
+22.0,
+139.6,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "catwalk_1",
+"line": [
+146.4,
+22.0,
+159.6,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "catwalk_2",
+"line": [
+166.4,
+22.0,
+179.6,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "catwalk_3",
+"line": [
+186.4,
+22.0,
+205.6,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "balcony",
+"line": [
+66.0,
+22.0,
+84.0,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "ledge_up",
+"line": [
+46.2,
+23.0,
+58.0,
+23.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "gallery left",
+"line": [
+46.0,
+39.0,
+58.0,
+39.0,
+58.0,
+37.9,
+72.0,
+37.9,
+72.0,
+39.0,
+94.0,
+39.0,
+94.0,
+37.0,
+46.0,
+37.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "gallery right",
+"line": [
+112.0,
+39.0,
+120.0,
+39.0,
+120.0,
+37.9,
+136.0,
+37.9,
+136.0,
+39.0,
+150.0,
+39.0,
+150.0,
+37.0,
+112.0,
+37.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "loft",
+"line": [
+150.0,
+36.0,
+150.0,
+42.0,
+197.0,
+42.0,
+197.0,
+36.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "shaft wall",
+"line": [
+36.0,
+14.0,
+46.2,
+14.0,
+46.2,
+39.0,
+36.0,
+39.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "loft roof",
+"line": [
+150.0,
+65.0,
+190.0,
+65.0,
+190.0,
+96.0,
+150.0,
+96.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "roof",
+"line": [
+-2.0,
+90.0,
+150.0,
+90.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "roof low",
+"line": [
+12.0,
+64.0,
+150.0,
+64.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "pipe 44",
+"line": [
+44.0,
+45.0,
+62.0,
+45.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "pipe 69",
+"line": [
+69.0,
+50.0,
+87.0,
+50.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "pipe 94",
+"line": [
+94.0,
+45.5,
+112.0,
+45.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "pipe 119",
+"line": [
+119.0,
+50.5,
+137.0,
+50.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "axle",
+"line": [
+100.75,
+23.4,
+105.25,
+23.4
+],
+"through": true,
+"closed": false
+}
+],
+"bridges": [],
+"lifts": [],
+"rooms": [
+{
+"name": "The Engine",
+"at": [
+0,
+0,
+240,
+96
+],
+"view": [
+2,
+-0.5,
+240,
+94
+]
+},
+{
+"name": "Out of the harbour",
+"at": [
+240,
+-2,
+274,
+24
+],
+"view": [
+2,
+-0.5,
+274,
+94
+]
+}
+],
+"doors": [
+{
+"name": "Way to the sky",
+"id": "Cinder_3",
+"to": "Spires",
+"target": "Spires_1",
+"at": [
+236.0,
+80.1
+],
+"offset": [
+-5.0,
+0
+],
+"size": [
+2.0,
+7.0
+]
+}
+],
+"things": [
+{
+"kind": "rest",
+"id": "engine_gate",
+"what": "The Engine",
+"x": 202.0,
+"y": 7.0
+},
+{
+"kind": "rest",
+"id": "engine_boiler",
+"what": "The Boilers",
+"x": 78.0,
+"y": 22.0
+},
+{
+"kind": "prize",
+"id": "cinder_vault_strength",
+"what": "strength|Assets/Data/Strengths/StrengthUpgrade.asset",
+"x": 49.5,
+"y": 23.0
+},
+{
+"kind": "smith",
+"id": "smith",
+"x": 70.2,
+"y": 22.0
+},
+{
+"kind": "prize",
+"id": "engine_fists",
+"what": "good|Assets/Data/Weapons/Cinder Fists.asset",
+"x": 129.0,
+"y": 50.5
+},
+{
+"kind": "foe",
+"id": "engine_foe_0",
+"what": "Enemies/Engine/Press",
+"x": 133.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_1",
+"what": "Enemies/Engine/Stoker",
+"x": 146.5,
+"y": 22.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_2",
+"what": "Enemies/Engine/Press",
+"x": 173.0,
+"y": 22.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_3",
+"what": "Enemies/Engine/Stoker",
+"x": 72.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_4",
+"what": "Enemies/Engine/Pipe Bat",
+"x": 55.0,
+"y": 42.1
+},
+{
+"kind": "foe",
+"id": "engine_foe_5",
+"what": "Enemies/Engine/Pipe Bat",
+"x": 78.0,
+"y": 47.1
+},
+{
+"kind": "foe",
+"id": "engine_foe_6",
+"what": "Enemies/Engine/Pipe Bat",
+"x": 104.0,
+"y": 42.6
+},
+{
+"kind": "foe",
+"id": "engine_foe_7",
+"what": "Enemies/Engine/Pipe Bat",
+"x": 130.0,
+"y": 47.6
+},
+{
+"kind": "foe",
+"id": "engine_foe_8",
+"what": "Enemies/Engine/Stoker",
+"x": 84.0,
+"y": 39.0
+},
+{
+"kind": "foe",
+"id": "engine_foe_9",
+"what": "Enemies/Engine/Stoker",
+"x": 140.0,
+"y": 39.0
+},
+{
+"kind": "money",
+"id": "engine_money_0",
+"what": "",
+"x": 171.0,
+"y": 22.0
+},
+{
+"kind": "money",
+"id": "engine_money_1",
+"what": "",
+"x": 200.0,
+"y": 22.0
+},
+{
+"kind": "money",
+"id": "engine_money_2",
+"what": "",
+"x": 30.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "engine_money_3",
+"what": "",
+"x": 103.0,
+"y": 23.4
+},
+{
+"kind": "money",
+"id": "engine_money_4",
+"what": "",
+"x": 90.0,
+"y": 39.0
+},
+{
+"kind": "money",
+"id": "engine_money_5",
+"what": "",
+"x": 145.0,
+"y": 39.0
+},
+{
+"kind": "money",
+"id": "engine_money_6",
+"what": "",
+"x": 222.0,
+"y": 78.0
+}
+],
+"seeds": [],
+"throats": [
+{
+"picture": "Street_Engine",
+"at": [
+240.0,
+11.0
+],
+"above": 11.5,
+"way": [
+1,
+0
+],
+"id": "Cinder_1",
+"to": "Street",
+"target": "Mire_3",
+"enter": [
+209.0,
+9.1
+],
+"reach": 0.0
+}
+],
+"ins": [],
+"wheels": [
+{
+"name": "great",
+"count": 12,
+"every": 2,
+"x": 103.0,
+"y": 20.5,
+"radius": 14.0,
+"turns": 1,
+"steps": 16,
+"order": -4,
+"follow": 0.0
+},
+{
+"name": "wheel_a",
+"count": 8,
+"every": 4,
+"x": 78.5,
+"y": 34,
+"radius": 0.0,
+"turns": -1,
+"steps": 0,
+"order": -9,
+"follow": 0
+},
+{
+"name": "wheel_a",
+"count": 8,
+"every": 4,
+"x": 130,
+"y": 30,
+"radius": 0.0,
+"turns": -1,
+"steps": 0,
+"order": -9,
+"follow": 0
+},
+{
+"name": "wheel_d",
+"count": 4,
+"every": 3,
+"x": 121.6,
+"y": 38.6,
+"radius": 0.0,
+"turns": 1,
+"steps": 0,
+"order": -8,
+"follow": 0
+},
+{
+"name": "wheel_b",
+"count": 6,
+"every": 2,
+"x": 22,
+"y": 48,
+"radius": 0.0,
+"turns": 1,
+"steps": 0,
+"order": -9,
+"follow": 0
+},
+{
+"name": "wheel_a",
+"count": 8,
+"every": 4,
+"x": 31.5,
+"y": 56,
+"radius": 0.0,
+"turns": -1,
+"steps": 0,
+"order": -10,
+"follow": 0
+},
+{
+"name": "wheel_b",
+"count": 6,
+"every": 2,
+"x": 196,
+"y": 32,
+"radius": 0.0,
+"turns": 1,
+"steps": 0,
+"order": -9,
+"follow": 0
+},
+{
+"name": "wheel_c",
+"count": 8,
+"every": 5,
+"x": 160,
+"y": 34,
+"radius": 0.0,
+"turns": 1,
+"steps": 0,
+"order": -12,
+"follow": 0.35
+},
+{
+"name": "wheel_c",
+"count": 8,
+"every": 5,
+"x": 60,
+"y": 48,
+"radius": 0.0,
+"turns": -1,
+"steps": 0,
+"order": -12,
+"follow": 0.35
+},
+{
+"name": "wheel_c",
+"count": 8,
+"every": 5,
+"x": 112,
+"y": 62,
+"radius": 0.0,
+"turns": 1,
+"steps": 0,
+"order": -12,
+"follow": 0.35
+},
+{
+"name": "wheel_b",
+"count": 6,
+"every": 2,
+"x": 204,
+"y": 58,
+"radius": 0.0,
+"turns": -1,
+"steps": 0,
+"order": -12,
+"follow": 0.2
+},
+{
+"name": "wheel_d",
+"count": 4,
+"every": 3,
+"x": 173,
+"y": 58.5,
+"radius": 0.0,
+"turns": 1,
+"steps": 0,
+"order": -8,
+"follow": 0
+},
+{
+"name": "wheel_b",
+"count": 6,
+"every": 2,
+"x": 166.5,
+"y": 55,
+"radius": 0.0,
+"turns": -1,
+"steps": 0,
+"order": -9,
+"follow": 0
+}
+],
+"hammers": [
+{
+"x": 143.0,
+"low": 8.5,
+"lift": 10.0,
+"falls": 3,
+"w": 5.0,
+"h": 3.0
+},
+{
+"x": 163.0,
+"low": 8.5,
+"lift": 10.0,
+"falls": 1,
+"w": 5.0,
+"h": 3.0
+},
+{
+"x": 183.0,
+"low": 8.5,
+"lift": 10.0,
+"falls": 3,
+"w": 5.0,
+"h": 3.0
+},
+{
+"x": 159.0,
+"low": 43.5,
+"lift": 15.0,
+"falls": 3,
+"w": 5.0,
+"h": 3.0,
+"sleeps": true
+},
+{
+"x": 170.0,
+"low": 43.5,
+"lift": 15.0,
+"falls": 1,
+"w": 5.0,
+"h": 3.0,
+"sleeps": true
+},
+{
+"x": 181.0,
+"low": 43.5,
+"lift": 15.0,
+"falls": 3,
+"w": 5.0,
+"h": 3.0,
+"sleeps": true
+}
+],
+"rams": [
+{
+"x": 12.0,
+"y": 12.4,
+"way": [
+1.0,
+0.0
+],
+"far": 7.0,
+"pattern": "1110",
+"throws": false,
+"wide": 2.25
+},
+{
+"x": 36.0,
+"y": 17.4,
+"way": [
+-1.0,
+0.0
+],
+"far": 7.0,
+"pattern": "1011",
+"throws": false,
+"wide": 2.25
+},
+{
+"x": 12.0,
+"y": 22.4,
+"way": [
+1.0,
+0.0
+],
+"far": 7.0,
+"pattern": "1110",
+"throws": false,
+"wide": 2.25
+},
+{
+"x": 36.0,
+"y": 27.4,
+"way": [
+-1.0,
+0.0
+],
+"far": 7.0,
+"pattern": "1011",
+"throws": false,
+"wide": 2.25
+},
+{
+"x": 12.0,
+"y": 32.4,
+"way": [
+1.0,
+0.0
+],
+"far": 7.0,
+"pattern": "1110",
+"throws": false,
+"wide": 2.25
+},
+{
+"x": 36.0,
+"y": 37.2,
+"way": [
+-1.0,
+0.0
+],
+"far": 7.0,
+"pattern": "1011",
+"throws": false,
+"wide": 2.25
+},
+{
+"x": 51.0,
+"y": 7.3,
+"way": [
+0.0,
+1.0
+],
+"far": 5.0,
+"pattern": "0100",
+"throws": true,
+"wide": 3.75
+},
+{
+"x": 61.5,
+"y": 7.3,
+"way": [
+0.0,
+1.0
+],
+"far": 5.0,
+"pattern": "0001",
+"throws": true,
+"wide": 3.75
+}
+],
+"belts": [
+{
+"x": 148.0,
+"y": 7.0,
+"wide": 10.0,
+"speed": 5.0
+},
+{
+"x": 168.0,
+"y": 7.0,
+"wide": 10.0,
+"speed": 5.0
+},
+{
+"x": 58.0,
+"y": 39.0,
+"wide": 14.0,
+"speed": -5.5
+},
+{
+"x": 120.0,
+"y": 39.0,
+"wide": 16.0,
+"speed": 4.5
+}
+],
+"fires": [
+{
+"name": "furnace",
+"count": 6,
+"x": 64.5,
+"y": 13.6,
+"order": -6
+},
+{
+"name": "oven",
+"count": 6,
+"x": 170.0,
+"y": 53.0,
+"order": -7
+},
+{
+"name": "oven",
+"count": 6,
+"x": 66.0,
+"y": 50.0,
+"order": -8
+}
+],
+"deep": [
+88,
+-3,
+118,
+2.2
+],
+"waker": {
+"left": 151.2,
+"right": 191.4,
+"floor": 42.0,
+"at": 178.0,
+"x": 170.0,
+"y": 49.5
+},
+"edge": [
+2,
+-0.5,
+274,
+94
+]
+}

@@ -50,6 +50,8 @@ public class PlayerMovement : MonoBehaviour {
     // How far his feet hang over ground that leans. His picture is set down by this much.
     public float FootGap { get; private set; }
     private Vector2 carried;
+    // How fast the ground under him went up a moment ago.
+    private float rode;
 
     //Jump
     private int jumpNumber;
@@ -266,8 +268,8 @@ public class PlayerMovement : MonoBehaviour {
             //Ground Check
             Collider2D under = Physics2D.OverlapBox(_groundCheckPoint.position, _groundCheckSize, 0, _groundLayer);
             // On his way up through a rope bridge he is not standing on it.
-            if (under != null && under.usedByEffector && rb.linearVelocity.y > Mathf.Max(0f, climb) + Thrown) under = null;
             ride = under != null ? under.GetComponentInParent<ICarries>() : null;
+            if (under != null && under.usedByEffector && rb.linearVelocity.y > Mathf.Max(0f, climb, ride != null ? ride.Velocity.y : 0f, rode) + Thrown) { under = null; ride = null; }
             standing = under != null;
             if (under != null) {
                 LastOnGroundTime = physicsData.coyoteTime;
@@ -445,7 +447,10 @@ public class PlayerMovement : MonoBehaviour {
     private void FixedUpdate() {
         if (IsRiding) return;
 
-        bool aboard = ride != null && !state.IsDashing && rb.linearVelocity.y <= Mathf.Max(0f, ride.Velocity.y) + 0.1f;
+        // What slows down on its way up does not lose him, unless it is made to throw.
+        bool kept = ride != null && !ride.Throws && rode > 0f && rb.linearVelocity.y <= rode + 0.5f;
+        bool aboard = ride != null && !state.IsDashing && (kept || rb.linearVelocity.y <= Mathf.Max(0f, ride.Velocity.y) + 0.1f);
+        rode = aboard ? ride.Velocity.y : 0f;
         if (state.IsDashing) carried = Vector2.zero;
         rb.linearVelocity -= new Vector2(carried.x, 0f);
         // A jump keeps the ride's speed, so straight up from a moving slab lands on it again.
@@ -461,7 +466,7 @@ public class PlayerMovement : MonoBehaviour {
         // Going down with it too, or every descent is a row of tiny falls.
         // The body's drag takes its share of every speed, and of this one it must not.
         float held = 1f + rb.linearDamping * Time.fixedDeltaTime;
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x + carried.x * held, carried.y < 0f ? Mathf.Min(rb.linearVelocity.y, carried.y) : rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x + carried.x * held, carried.y < 0f ? Mathf.Min(rb.linearVelocity.y, carried.y) : kept && aboard ? carried.y : rb.linearVelocity.y);
 
         FollowGround();
         HandleWallJumpReturnAssist();

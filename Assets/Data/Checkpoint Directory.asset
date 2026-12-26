@@ -73,3 +73,9 @@ MonoBehaviour:
   - id: street_pier
     displayName: The Quay
     scene: Street
+  - id: engine_gate
+    displayName: The Engine
+    scene: Engine
+  - id: engine_boiler
+    displayName: The Boilers
+    scene: Engine

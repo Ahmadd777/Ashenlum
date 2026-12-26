@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -113,6 +114,7 @@ public static class Route {
                 case "tell": Tell(); break;
                 case "ring": Tide.Ring(); break;
                 case "eat": yield return Eaten(Number(w[1])); break;
+                case "crow": yield return Woken(Number(w[1])); break;
                 case "up": rise = Number(w[1]); break;
                 case "mind": yield return Mind(Number(w[1])); break;
                 case "card": foreach (AbilityGetUI c in Object.FindObjectsByType<AbilityGetUI>(FindObjectsSortMode.None)) if (AbilityGetUI.IsOpen) c.SendMessage("Close"); break;
@@ -277,6 +279,60 @@ public static class Route {
         way = 0f;
         jump = strike = false;
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, {rings} rings, {hits} hits, open {openTime:0.0} s, water {wetTime:0} s");
+    }
+
+    // The Waker: back when he leans back, away from where he comes down, over the fires, at him whenever he is stuck, open or down, and never
+    // under a hammer whose plate is lit. He reads all of it 0.22 s late.
+    private static IEnumerator Woken(float most) {
+        const float Late = 0.22f;
+        Waker he = Object.FindFirstObjectByType<Waker>();
+        if (he == null) { Note("nobody to fight"); yield break; }
+        SpriteClips clips = he.GetComponentInChildren<SpriteClips>();
+        Hammer[] hammers = Object.FindObjectsByType<Hammer>(FindObjectsSortMode.None).Where(h => h.transform.position.y > 42f).ToArray();
+        string saw = "", now = "";
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, openTime = 0f;
+        int hp = health.CurrentHP, hits = 0, his = he.Health.CurrentHP, crows = 0, downs = 0;
+        while (he != null && !he.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float x = he.transform.position.x, me = hero.position.x, apart = x - me, near = Mathf.Abs(apart), side = Mathf.Sign(apart), middle = 170.5f;
+            if (clips.Now != saw) {
+                saw = clips.Now;
+                since = 0f;
+                if (saw == "cry" && he.Fighting) crows++;
+                if (saw == "stagger") { downs++; Note($"{Time.time - began:0.0} s DOWN {downs}, he {he.Health.CurrentHP}, hero {health.CurrentHP}"); }
+            }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            bool stands = movement.LastOnGroundTime > 0f, open = now is "stuck" or "stagger" or "fill" or "land" or "spit" or "gulp";
+            if (open) openTime += Time.deltaTime;
+            float want = x - side * 6.5f;
+            bool leaps = false;
+            if (now is "aim" or "peck") want = me - side * (near < 7.5f ? 4f : 0f);
+            else if (now == "crouch" || saw == "air") want = me + (me > middle ? -9f : 9f);
+            else if (open) want = x - side * 2.2f;
+            foreach (FloorFire f in Object.FindObjectsByType<FloorFire>(FindObjectsSortMode.None)) if (Mathf.Abs(f.transform.position.x - me) < 3.8f) leaps = true;
+            foreach (Ember e in Object.FindObjectsByType<Ember>(FindObjectsSortMode.None)) {
+                float d = e.transform.position.x - me;
+                if (e.transform.position.y < 42.1f && Mathf.Abs(d) < 2.2f && Mathf.Sign(d) == Mathf.Sign(want - me)) leaps = true;
+                if (e.transform.position.y > 42.1f && Mathf.Abs(d) < 1.6f && e.transform.position.y < hero.position.y + 6f) want = me - Mathf.Sign(d) * 3f;
+            }
+            foreach (Hammer h in hammers) {
+                float d = me - h.transform.position.x;
+                bool lit = h.transform.position.y > 60f && Mathf.Repeat(Beat.Now, 1f) > 0.1f && h.Warns;
+                if (lit && Mathf.Abs(d) < 3.4f) want = h.transform.position.x + (d < 0f ? -4.4f : 4.4f);
+            }
+            way = Mathf.Abs(want - me) < 0.4f ? 0f : Mathf.Sign(want - me);
+            jump = stands && leaps || !stands && hero.linearVelocity.y > 0f && jump;
+            strike = false;
+            blow -= Time.deltaTime;
+            if (near < 4.2f && blow <= 0f && he.transform.position.y < 44f) { strike = true; blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
+            if (he.Health.CurrentHP < his) { hits++; his = he.Health.CurrentHP; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart, he {he.Doing}"); hp = health.CurrentHP; }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, he {he.Health.CurrentHP} phase {he.Phase} {he.Doing} {clips.Now} at {x:0.0},{he.transform.position.y:0.0} beat {60f / Beat.Seconds:0} hits {hits} open {openTime:0.0}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note($"DUEL over after {Time.time - began:0.0} s, he {(he == null ? 0 : he.Health.CurrentHP)}, {crows} crows, {downs} downs, {hits} hits, open {openTime:0.0} s, beat {60f / Beat.Seconds:0}");
     }
 
     // The First Gardener: he keeps his distance, jumps the low cut, steps out from under the high one and strikes whenever she is open. With the

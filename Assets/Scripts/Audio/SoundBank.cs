@@ -43,6 +43,7 @@ public enum SoundId {
     WraithRise, WraithGrasp, ArchivistStaff, LibrarianCry, BookThrow, LibrarianBlink,
     Reveal, GlassBreak, CraneCall, KnightLunge, MirrorSlash, MirrorDash, MirrorSlam,
     BellToll, WaterGoes, WaterComes, Splash, LampEaterCry, LampEaterSnap, LampSpit,
+    BeatOne, BeatTwo, BeatThree, BeatFour, HammerFalls, WakerCry,
 }
 
 [CreateAssetMenu(fileName = "Sound Bank", menuName = "Ashenlum/Sound Bank")]

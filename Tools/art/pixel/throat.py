@@ -92,5 +92,37 @@ def street_glass(half=26, high=11.5):                    # out of the harbour wa
     for v, wd in ((-22.6, 1.5), (-14.2, 2.2)): m = (np.hypot((xx - X(v)) / (wd * D), (yy - ground - 1) / 5.) < 1) & (yy >= ground - 2); p.put(m, '1f3f42'); p.put(m & (yy < ground + 1), '9fd0c0')
     top = inside & ~np.roll(inside, 1, 0); p.put(top & ~t, '05090c'); p.put((yy <= roof[None]) & (yy > roof[None] - 2) & t, '9a6c3a')
     p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
-for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass)):
+def street_engine(half=26, high=11.5):                   # out of the bottom of the drowned street into the machine that used to pump it dry. Left the engine (its middle 240, 11), right the street (-21.75, 11)
+    import engine as en
+    w.size(half * 2 * D, int(high * 2 * D)); p = Pic('1f1014'); xx, yy = w.xx, w.yy; x = (xx + .5) / D - half; Y = lambda v: (high - v) * D; X = lambda v: (v + half) * D
+    n = clumps(41); n = (n - n.min()) / (n.max() - n.min()); stone = big(n < rise(x, -7, 9) * 1.05, 200)
+    a, b = xx - 764, yy + 472; row = np.floor(b / 14.); st = ((a + 17 * (row % 2)) // 34).astype(int); k = np.random.default_rng(6).random((120, 60))[np.clip(row, 0, 119).astype(int), st % 60]; joint = (b % 14 < 1) | ((a + 17 * (row % 2)) % 34 < 1)
+    roof = Y(5.5 - 2.5 * (lambda u: u * u * (3 - 2 * u))(rise(x[0], -8, 4))); roof = np.where(x[0] > 6, Y(3) + 26 * (1 - np.sqrt(np.clip(1 - ((x[0] - 21.5) / 9.) ** 2, 0, 1))) * (x[0] > 21.5), roof); roof = np.round(roof); ground = Y(-4.); inside = (yy > roof[None]) & (yy < ground)
+    # the rock of both: iron plates run on from the engine, wet stones from the wall of the street
+    en.iron(p, np.ones(xx.shape, bool), 214, -.5); wet = rise(x, 2, 20) + .3 * (n - .5)
+    p.put(stone, '222d34'); p.put(stone & (k > .7), '2d3a42'); p.put(stone & (k < .28), '1a2329'); g = stone & (wet > .55); p.put(g, '223c36'); p.put(g & (k > .7), '2e5046'); p.put(g & (k < .28), '182c28'); p.put(stone & joint, '101a1c')
+    lip = ~stone & (np.roll(stone, 3, 1) | np.roll(stone, -3, 1) | np.roll(stone, 3, 0) | np.roll(stone, -3, 0)); p.put(lip, '0d070a'); p.put(lip & np.roll(lip, 1, 0) & ~np.roll(stone, 3, 0), '4d2c2c')
+    # the wall behind the way: the same two, darker, and the light of the fires on it from the left
+    back = inside; c = back & stone; p.put(back & ~stone, '1a0d11'); q = back & ~stone; p.put(q & ((xx % 64 < 2) | (yy % 52 < 1)), '0d070a'); p.put(q & (xx % 64 == 2), '35191c'); p.put(q & (yy % 52 > 4) & (yy % 52 < 8) & (xx % 16 > 6) & (xx % 16 < 10), '35191c')
+    p.put(c, '14201f'); p.put(c & (k > .6), '1a2a28'); p.put(c & (k < .25), '0f1918'); p.put(c & joint, '0b1213')
+    f = rise(-x, 2, 26) + .24 * (n - .5) - np.abs(yy - Y(-1)) / 420.; [p.put(q & (f > v) & ~((xx % 64 < 2) | (yy % 52 < 1)), c_) for v, c_ in ((.10, '2a1216'), (.34, '421a18'), (.58, '61251b'), (.80, '8a3a20'))]; p.put(q & (f > .1) & (yy % 52 > 4) & (yy % 52 < 8) & (xx % 16 > 6) & (xx % 16 < 10), '8d4a2e')
+    d = rise(x, 12, 26) + .2 * (n - .5); [p.put(c & (d > v) & ~joint, c_) for v, c_ in ((.3, '1f3a3c'), (.62, '2a4d50'))]
+    # what drained the street: one great pipe, broken where the stone begins. Something green has grown out of it
+    P = lambda v: Y(2.1) + 0 * v; m = inside & (np.abs(yy - P(xx)) < 17) & (xx < X(4.6) + 5 * np.sin(yy / 3.)); v = yy - P(xx); p.put(m, '4d2622'); p.put(m & (v < -6) & (v > -11), '8d5040'); p.put(m & (v > 8), '2a1418'); p.put(m & (v > 15), 'c4502a'); s = m & (xx % 88 < 10); p.put(s, '5e3430'); p.put(s & (v < -6) & (v > -11), 'a5644a'); p.put(m & (xx % 88 == 10), '140a0e')
+    hole = inside & (np.hypot((xx - X(4.7)) / .42, yy - P(xx)) < 16); p.put(hole, '0b0709'); p.put(inside & (np.abs(np.hypot((xx - X(4.7)) / .42, yy - P(xx)) - 16.5) < 1.2), '8d5040')
+    for i in range(7): u = X(4.7) + (i - 3) * 1.6; L = (34, 52, 26, 60, 40, 22, 46)[i]; p.line(curve([(u, Y(2.1) + 8), (u + 4 + i % 3, Y(2.1) + 8 + L * .5), (u + 1 - i % 2 * 3, Y(2.1) + 8 + L)]).tolist(), ('3f6b4a', '2e5046', '55875a')[i % 3], 3 - i % 2)
+    p.put(inside & (np.hypot((xx - X(5.2)) / 26., (yy - ground + 1) / 4.) < 1), '2a4d50'); p.put((yy == int(ground) - 4) & (np.abs(xx - X(5.2)) < 12), '9fd0c0')
+    # ribs of iron that hold the stone up, a wheel somebody shut and nobody opened again, a lamp that still burns
+    for v in (-22, -14.5, -7, .5, 10., 17.5):
+        r0 = roof[int(X(v))]; m = (np.abs(xx - X(v)) < 5) & (yy > r0) & (yy < ground); c1, c2 = (('2b171b', '6a2f20') if v < 6 else ('141f20', '3d5a56')); p.put(m, c1); p.put(m & (xx < X(v) - 3), c2); p.put((np.abs(xx - X(v)) < 9) & (yy > r0) & (yy < r0 + 6), c1); p.put((np.abs(xx - X(v)) < 9) & (yy > ground - 7) & (yy < ground), c1); p.put((np.abs(xx - X(v)) < 9) & (np.abs(yy - ground + 7) < 1), c2)
+    lx = 13.7; d = np.hypot((xx - X(lx)) / 1.2, yy - Y(1.1)) + 8 * (noise(24, 2, 12) - .5); [p.put(c & (d < r_) & ~joint, c_) for r_, c_ in ((92, '20302c'), (64, '33443a'), (40, '55603f'), (22, '8a8250'))]; p.put((np.abs(xx - X(lx)) < 1.5) & (yy > roof[None]) & (yy < Y(1.7)), '0a1114'); p.poly([(X(lx) - 7, Y(1.5)), (X(lx) + 7, Y(1.5)), (X(lx) + 4, Y(1.9)), (X(lx) - 4, Y(1.9))], '0a1114'); p.put((np.abs(xx - X(lx)) < 5) & (yy > Y(1.5)) & (yy < Y(.7)), 'ffd37a'); p.put((np.abs(xx - X(lx)) < 2) & (yy > Y(1.4)) & (yy < Y(.9)), 'fff3c4'); p.put((np.abs(xx - X(lx)) < 6) & (np.abs(yy - Y(.65)) < 1.5), '0a1114')
+    r = np.hypot(xx - X(-10.7), yy - Y(-.9)); m = inside & (r < 22) & (r > 17); p.put(m, 'a8402c'); p.put(m & (r > 20) & (yy < Y(-.9) - 5), 'e0785a'); p.put(inside & (r < 18) & ((np.abs(xx - X(-10.7)) < 2) | (np.abs(yy - Y(-.9)) < 2)), '8a3324'); p.put(r < 5, 'e0785a'); p.put((np.abs(xx - X(-10.7)) < 3) & (yy > P(xx) + 16) & (yy < Y(-.9) - 20), '4d2622')
+    # the floor: slabs with weed, then a grate with fire under it. Brass where the engine begins
+    fl = yy >= ground; s = big(n < rise(x, -3, 7) * 1.05, 160); e = fl & ~s; dp = yy - ground; p.put(e & (dp > 4) & (dp < 17), '1a0c10'); q = e & (dp > 6) & (dp < 15) & (xx % 18 < 12); p.put(q, 'c4502a'); p.put(q & (dp > 9), 'e8772c'); p.put(q & (dp > 12), 'ffb347'); p.put(e & (dp < 4), 'b07a48'); p.put(e & (dp >= 3) & (dp < 4), '6b4030'); p.put(e & (dp < 1), 'f0c07c')
+    h = fl & s; row2 = np.floor(dp / 9.); st2 = ((xx - 764 + 9 * (row2 % 2)) // 18).astype(int) % 400; t2 = np.random.default_rng(8).random((40, 400))[np.clip(row2, 0, 39).astype(int), st2]; b_ = h & (dp < 40); p.put(b_, '34463f'); p.put(b_ & (t2 > .7), '455b4e'); p.put(b_ & (t2 < .25), '28382f'); p.put(b_ & ((dp % 9 == 8) | ((xx - 764 + 9 * (row2 % 2)) % 18 == 0)), '141f1e'); p.put(h & (dp < 2), 'a8c79a'); p.put(h & (dp >= 2) & (dp < 3), '5f7d63')
+    p.put(inside & ~np.pad(inside, ((2, 0), (0, 0)))[:-2], '05090c'); m = ~inside & np.pad(inside, ((0, 2), (0, 0)))[2:] & (yy < Y(0)); p.put(m & ~stone, 'e8772c'); p.put(m & stone, '5f7d63')
+    p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
+ONLY = sys.argv[1:]
+for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass), ('Street_Engine', street_engine)):
+    if ONLY and name not in ONLY: continue
     a = fn(); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); o = Image.new('RGB', im.size, (120, 60, 120)); o.paste(im, (0, 0), im); o.save(f'{ROOT}/Temp/places/throat_{name}.png'); print(name, im.size)

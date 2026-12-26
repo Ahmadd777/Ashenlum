@@ -26,6 +26,31 @@ The game's hook is that you get stronger as you near death. Ask of every idea ho
 5. **Build by code**, look at it whole, then play every path.
 6. **Fix, and re-test what the fix touched.** Then docs, commit, push.
 
+## How a place is made since 2026-12-26 (wins over everything about tiles below)
+
+- **A place, not a recolour.** Six answers no other region shares: what it is, what he stands on, what holds it up, where the light comes from,
+  how the picture lies, and its toy, the one thing he does only there. `Docs/study/WORLDS.md` decides.
+- **Drawing and building are one file**: `Tools/art/pixel/<place>.py` draws the pieces and writes `place_<Name>.json` (solids, rooms, doors, foes,
+  toys); `PlaceBuilder.<Name>()` makes the scene from it. No tiles. Look at `Temp/places/<Name>.png` before Unity. No `#` comment inside a long `;` line.
+- Then always: `MapBaker.Bake()`, `DoorCheck.Run(false)`, saves kept, play, saves back.
+- What can be stood on is the darkest or the reddest thing in the picture. Far is lighter. Nothing in the background lies level.
+- **Passages** (`throat.py`, `Throat.cs`, `book['throats']`): one opaque picture 52 units long in both scenes, floor 4 under the middle, material changes
+  on the way. Draw both ends in the coordinates of the place they meet, and stones and feathers run on without a seam. Leaving to the right means arriving
+  from the left: check that before drawing.
+- **Walk through every door in both directions**, and once turn round in the middle. One door sent him straight back for a week.
+- **Play with `Route.Play(file)`**: `scene`, `put`, `run`, `leap`, `leave -1 Scene`, `strike`, `up`, `mind s`, `eat s`, `film`, `stills`. Read the numbers and look at
+  the pictures; either alone lied. If the test player fails, first ask whether a person would have done that.
+- Bosses: the toy decides the fight. A weak moment lasts until he can be there. Her body does not hurt while she lies. The camera stands still.
+  Four fights at least, and the last two are won or lost by the player, not by a fault.
+- A moving thing he rides on implements `ICarries`; `Throws` is true only for what may throw him into the air. Try it with a ride from bottom to top.
+- Fight rooms: floor 3.5 units above the lower edge of the still camera, or the boss bar covers the fight.
+- `np.roll` wraps: near the rim of a picture use `off()` (engine.py). Water and coals behind a wall need a `SpriteMask`.
+- When a new region takes an old one's place, look through the old builder for what else stood there (smith, weapon, chart, ids) before switching it off.
+- A sprite cell needs three empty rows and columns all round, or the outline wraps to the other side.
+- Every word goes through `DotLetters`. A name is one line.
+- Unity that does not answer has a dialog open. Look from outside, press Cancel. Never bake the map while a scene is unsaved.
+- The finished game is measured, not the editor: `GameBuild.Test()`, then `-walk`, `-throat`, `-tour`.
+
 ## Maps
 
 - Layout is numbers in an editor script (`Assets/Editor/MireBuilder.cs`): `Carve`, `Fill`, `Ledge`. Changing

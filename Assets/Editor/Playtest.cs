@@ -45,7 +45,7 @@ public static class Playtest {
 
     // One look at every region as it is played, into Temp/tour: where he comes in, at two hearths and beside two enemies.
     // share: how much life he has, because the light changes with it. Silent, slot 3. Ends "[TOUR] done".
-    public static void Tour(string scenes = "Emberfall,Town,Glass,Mire,CinderWorks,Spires,DimArchive,MirrorLake,Ascent,Shop,Finish", float share = 1f) {
+    public static void Tour(string scenes = "Emberfall,Town,Glass,Street,Engine,Spires,DimArchive,MirrorLake,Ascent,Shop,Finish", float share = 1f) {
         Application.runInBackground = true;
         AudioListener.volume = 0f;
         System.IO.Directory.CreateDirectory("Temp/tour");
@@ -821,7 +821,7 @@ public static class Playtest {
             ("Town", "Town_1", "Weigher", new[] { AbilityType.Dash }),
             ("Glass", "Glass_0", "FirstGardener", new AbilityType[0]),
             ("Street", "Mire_1", "MireMother", new[] { AbilityType.Dive }),
-            ("CinderWorks", "Cinder_1", "ForgeWarden", new[] { AbilityType.WallJump }),
+            ("Engine", "Cinder_1", "ForgeWarden", new[] { AbilityType.WallJump }),
             ("Spires", "Spires_1", "HarpyMatriarch", new[] { AbilityType.Glide, AbilityType.DoubleJump }),
             ("DimArchive", "Archive_1", "HollowLibrarian", new[] { AbilityType.Lantern }),
             ("MirrorLake", "Lake_1", "MirrorKnight", new AbilityType[0]),
@@ -902,7 +902,7 @@ public static class Playtest {
 
     // Stands in every fight with nothing pressed and photographs it, to see whether a blow can be seen coming.
     // Temp/tour/Boss<scene>_<n>.png, laid out by Tools/watch/tour.py. Ends "[TOUR] bosses done".
-    public static void Bosses(string scenes = "Town,Glass,Mire,CinderWorks,Spires,DimArchive,MirrorLake,Finish", int pictures = 8, float gap = 1.3f) {
+    public static void Bosses(string scenes = "Town,Glass,Street,Engine,Spires,DimArchive,MirrorLake,Finish", int pictures = 8, float gap = 1.3f) {
         System.IO.Directory.CreateDirectory("Temp/tour");
         GameManager.Instance.StartCoroutine(BossesRoutine(scenes.Split(','), pictures, gap));
     }

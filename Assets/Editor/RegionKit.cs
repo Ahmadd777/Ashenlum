@@ -34,7 +34,7 @@ public static class RegionKit {
         Far = ArtSheetImporter.Load(sheets + "Far.png");
         // Everything on the top level that is not part of the shared set-up was made by a builder.
         foreach (GameObject go in Scene.GetRootGameObjects())
-            if (go.name == "Mire" || go.name == "Region" || go.name.StartsWith("[") || go.name == "Life") Object.DestroyImmediate(go);
+            if (go.name == "Mire" || go.name == "Region" || go.name.StartsWith("[") || go.name.StartsWith("Life")) Object.DestroyImmediate(go);
         Sky = GameObject.Find("Grid").transform.Find("Background");
         for (int i = Sky.childCount - 1; i >= 0; i--) Object.DestroyImmediate(Sky.GetChild(i).gameObject);
 

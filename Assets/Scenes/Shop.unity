@@ -22832,6 +22832,14 @@ MonoBehaviour:
     limit: 0
   - good: {fileID: 11400000, guid: b7a977c8ff34d18489ecc8c9ba11fe5f, type: 2}
     limit: 0
+  - good: {fileID: 11400000, guid: 1819c835b9cb00e4b81d2fd21b1cc04c, type: 2}
+    limit: 0
+  - good: {fileID: 11400000, guid: f5219e26996946143880e8659eda6dff, type: 2}
+    limit: 0
+  - good: {fileID: 11400000, guid: 35f7513a29690294294cd83f02125bee, type: 2}
+    limit: 0
+  - good: {fileID: 11400000, guid: 337573097c0939d4891c668dcd23b0cf, type: 2}
+    limit: 0
 --- !u!61 &2063716216
 BoxCollider2D:
   m_ObjectHideFlags: 0
