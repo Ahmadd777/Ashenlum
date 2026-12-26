@@ -167,7 +167,7 @@ public class Matriarch : RegionBoss {
                 float k = t / time;
                 at = Vector2.Lerp(from, aim, k) + Vector2.up * (4f * k * (1f - k) * 3.4f);
                 // It comes down where he stood. Whoever runs in under it is safe.
-                if (k > 0.72f && !hookHit.gameObject.activeSelf) hookHit.gameObject.SetActive(true);
+                if (k > 0.88f && !hookHit.gameObject.activeSelf) hookHit.gameObject.SetActive(true);
                 yield return null;
             }
             at = aim;
