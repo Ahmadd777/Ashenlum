@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Globalization;
 using System.IO;
@@ -101,6 +102,8 @@ public static class Route {
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
                 case "climb": yield return Climb(Number(w[1])); break;
                 case "slay": yield return Slay(Number(w[1])); break;
+                case "spell": yield return Spelled(Number(w[1])); break;
+                case "page": yield return Written(Number(w[1])); break;
                 case "breath": while (Sleeper.Breath < Number(w[1])) yield return null; break;
                 case "hold": way = Number(w[1]); yield return new WaitForSeconds(Number(w[2])); way = 0f; break;
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
@@ -447,6 +450,87 @@ public static class Route {
         way = 0f;
         jump = strike = false;
         Note(foe == null || !foe.gameObject.activeInHierarchy ? $"SLAIN in {Time.time - start:0.0} s" : "STILL ALIVE");
+    }
+
+    // Against the Librarian: he reads what stands there, a fifth of a second late, and goes where the words protect him.
+    private static IEnumerator Written(float most) {
+        const float Late = 0.2f;
+        Librarian she = Object.FindFirstObjectByType<Librarian>();
+        if (she == null) { Note("nobody to fight"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        string saw = "", now = "";
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, floor = she.transform.position.y, held = 0f;
+        int hp = health.CurrentHP;
+        while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            string does = she.Means != "" ? she.Means : she.Doing == "DEAD" && clips.Now is "write" or "cross" && she.Doing == "DEAD" ? "DEAD" : clips.Now;
+            if (does != saw) { saw = does; since = 0f; }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            float me = hero.position.x, her = she.transform.position.x, apart = her - me, to = her - Mathf.Sign(apart) * 2.2f, feet = hero.position.y - 0.85f;
+            bool stands = movement.LastOnGroundTime > 0f, up = false;
+            Bounds words = she.Line.GetComponentInChildren<EdgeCollider2D>().bounds;
+            float middle = words.center.x;
+            bool hit = Mathf.Abs(apart) < 3.6f;
+            if (now == "BELOW") { to = Mathf.Clamp(me, words.min.x + 1f, words.max.x - 1f); up = feet < she.Line.Top - 0.3f && Mathf.Abs(to - me) < 2.5f; }
+            else if (now == "ABOVE") { to = Mathf.Clamp(her, words.min.x + 1.5f, words.max.x - 1.5f); hit = Mathf.Abs(apart) < 3.6f; }
+            else if (now is "THE LEFT" or "THE RIGHT") {
+                foreach (InkQuill q in Object.FindObjectsByType<InkQuill>(FindObjectsSortMode.None)) {
+                    float d = (q.transform.position.x - me) * (now == "THE LEFT" ? -1f : 1f);
+                    if (d > 0f && d < 4.6f && Mathf.Abs(q.transform.position.y - feet - 0.8f) < 1.6f) up = true;
+                }
+            }
+            else if (now == "tell") to = she.Doing == "COMES" ? me : her - Mathf.Sign(apart) * 7f;
+            else if (saw is "lunge") { to = me; up = Mathf.Abs(apart) < 9f; }
+            else if (saw is "leap") to = me + Mathf.Sign(me - her) * 7f;
+            else if (now == "DEAD") { to = middle; hit = false; foreach (DeadWord d in Object.FindObjectsByType<DeadWord>(FindObjectsSortMode.None)) { to = d.transform.position.x; hit = Mathf.Abs(to - me) < 3.5f && hero.position.y > floor + 1.6f; up = Mathf.Abs(to - me) < 3f; } }
+            way = Mathf.Abs(to - me) < 0.4f ? 0f : Mathf.Sign(to - me);
+            held = up && stands ? 0.4f : held - Time.deltaTime;
+            jump = held > 0f;
+            blow -= Time.deltaTime;
+            strike = blow <= 0f && hit;
+            if (strike) { blow = 0.42f; if (now != "DEAD" && Mathf.Abs(way) < 0.1f) way = Mathf.Sign(apart) * 0.2f; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s"); hp = health.CurrentHP; }
+            if (Time.time - said > 4f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {saw} at {her:0.0}, he {me:0.0},{feet:0.0} hp {hp}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note($"PAGE over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, he {health.CurrentHP}");
+    }
+
+    // The four letters: he goes for the nearest one and jumps when they come at him along the ground or out of it.
+    private static IEnumerator Spelled(float seconds) {
+        int hp = health.CurrentHP, had = -1;
+        string read = "";
+        for (float t = 0f, blow = 0f; t < seconds && hero != null; t += Time.deltaTime) {
+            Letter foe = null;
+            float near = 30f;
+            int left = 0;
+            var row = new List<Letter>();
+            foreach (Letter l in Object.FindObjectsByType<Letter>(FindObjectsSortMode.None)) {
+                if (!l.Alive || Mathf.Abs(l.transform.position.y - hero.position.y) > 6f) continue;
+                left++;
+                row.Add(l);
+                float d = Mathf.Abs(l.transform.position.x - hero.position.x);
+                if (d < near) { near = d; foe = l; }
+            }
+            if (left != had) { had = left; Note($"{t:0.0} s, letters left {left}"); }
+            if (foe == null) break;
+            row.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
+            string word = string.Concat(row.ConvertAll(l => l.sign.ToString()));
+            if (word != read) { read = word; Note($"{t:0.0} s, reads {word}"); }
+            float side = Mathf.Sign(foe.transform.position.x - hero.position.x);
+            way = near > 1.8f ? side : 0f;
+            jump = foe.GetComponentInChildren<EnemyHitbox>() != null && near < 3.4f && near > 1.6f || hero.linearVelocity.y > 1f && jump;
+            blow -= Time.deltaTime;
+            strike = blow <= 0f && near < 2.2f && foe.Look.enabled;
+            if (strike) { blow = 0.42f; if (way == 0f) way = side * 0.2f; }
+            if (health.CurrentHP != hp) { Note($"HIT {hp - health.CurrentHP} at {t:0.0} s"); hp = health.CurrentHP; }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note("LETTERS over");
     }
 
     // Up between two walls: jumps, holds towards the far one until it stops him, jumps off it, and so on.

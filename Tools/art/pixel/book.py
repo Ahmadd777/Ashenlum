@@ -142,7 +142,15 @@ def loose(ch, c, cd, cl):
 for ch, x, y, C in zip('NIGHT', (48, 55.2, 62.4, 70, 77.4), (57, 52, 56, 51, 55.5), ((RED, REDD, REDL), (BLUEL, BLUE, 'b4d4ee'), (RED, REDD, REDL), (BLUEL, BLUE, 'b4d4ee'), (RED, REDD, REDL))): piece(f'loose_{ch}', w.words(ch, cinzel(74)).shape[1] + 15, 74, loose(ch, *C)); q = art[f'loose_{ch}'].width / 2; hang(f'loose_{ch}', x, y, -2, (q, 1)); stand(f'loose {ch}', [(x - q / D + .2, y), (x + q / D - .2, y)])
 line('l7', 'AND IT WAS', 26, 44, 60, RED, BLUE); line('desk', 'NEVER ASK', 56, 80, 20, BLUE, RED)
 # the page of the Librarian: ruled, empty, waiting
-def empty(p): xx, yy = w.xx, w.yy; m = frame(p, 0, 0, w.W, w.H, 11); p.put(m, 'f4e9cc'); p.put(m & (noise(80, 2, 5) > .6), 'eee0be'); [p.put(m & (yy == y), 'd8a090') for y in range(76, w.H - 20, 52)]; [p.put(m & (xx == x), 'd06a58') for x in (52, 57, w.W - 53)]
+def gone(p):                                             # nobody whose name stands here has ever lived. It has seen to that
+    r = np.random.default_rng(12)
+    for y, names in ((76, ('WREN', 'THE OLD HERON', 'MARTIN', 'TWO LARKS', 'ROOK')), (128, ("THE BELL RINGER'S SON", 'PLOVER', 'A CHILD', 'SWIFT')), (180, ('LINNET', 'THE ONE WHO ASKED', 'DUNNOCK', 'HER SISTER')), (232, ('THE ONE WITH THE FLAME',))):
+        x = 72
+        for n in names:
+            px = 34 if y == 232 else 24; g = w.words(n, cinzel(px, 600)); h, L = g.shape
+            if x + L > w.W - 62: break
+            write(p, n, x, y - h - 4, px, 'cdb688' if y < 232 else 'b89a72', 600); a = [(x - 6 + i * 9, y - 4 - h / 2 + r.uniform(-1.6, 1.6)) for i in range(L // 9 + 2)]; p.line(a, 'd58f7e' if y < 232 else 'c4322c', 2 if y < 232 else 3); y == 232 and p.line([(q, z + 5) for q, z in a], 'c4322c', 2); x += L + int(r.integers(26, 44))
+def empty(p): xx, yy = w.xx, w.yy; m = frame(p, 0, 0, w.W, w.H, 11); p.put(m, 'f4e9cc'); p.put(m & (noise(80, 2, 5) > .6), 'eee0be'); [p.put(m & (yy == y), 'd8a090') for y in range(76, w.H - 20, 52)]; [p.put(m & (xx == x), 'd06a58') for x in (52, 57, w.W - 53)]; gone(p)
 piece('empty', 42 * D, 24 * D, empty); hang('empty', 12, 38, -9); stand('top of the page', [(12, 38), (54, 38), (54, 37.2), (12, 37.2)], False, True); line('floor', 'WHAT IS WRITTEN HERE HAS HAPPENED', 10, 56, 14, INK, RED); line('out', 'AMEN', 0, 10, 14, BLUE, RED)
 # the foot of the book: ink that never dried
 def ink(p): xx, yy = w.xx, w.yy; h = 20 + 6 * np.sin(xx / 640. * 2 * np.pi * 3) + 4 * np.sin(xx / 640. * 2 * np.pi * 7 + 1); m = yy > h; p.put(m, INK); p.put(m & (yy < h + 3), INKL); p.put(m & (yy > h + 14 + 5 * np.sin(xx / 640. * 2 * np.pi * 5)), '251f50'); p.put(m & (yy > h + 32 + 6 * np.sin(xx / 640. * 2 * np.pi * 4 + 2)), INKD); [p.put(m & (np.abs(xx - a) < 22 - np.abs(yy - h - 8) * 6) & (np.abs(yy - h - 8) < 2), '8a80cc') for a in (90, 260, 330, 520)]
@@ -182,8 +190,21 @@ def thick(p): xx, yy = w.xx, w.yy; k = np.random.default_rng(6).random(w.W); v =
 piece('thick', 56 * D, 100 * D, thick); hang('thick', 246, 100, -14)
 import tomes; piece('tome_tops', 52 * D, 6 * D, tomes.tops); hang('tome_tops', 240, 81.5, 0)
 stand('page edge above', [(246, 104), (300, 104), (300, 68), (246, 68)], False, True); stand('page edge below', [(245.8, 60), (300, 60), (300, -10), (245.8, -10)], False, True); stand('left edge', [(-3, 104), (-1, 104), (-1, 22), (-3, 22)], False, True); stand('sky of the page', [(-3, 104), (300, 104), (300, 101), (-3, 101)], False, True)
+# ==== WHAT THE HERON DOES TO A LINE ====   a red stroke, and the thorns that come out of it
+def stroke(p):                                           # along the ground he stands on, and once more through the words below it
+    xx, yy = w.xx, w.yy; f = lambda y, a, k: np.abs(yy - y - a * np.sin(xx / 128. * 2 * np.pi * k))
+    for y, a, k, h in ((6, 1.2, 3, 2.7), (21, 1.8, 2, 2.4)): m = f(y, a, k) < h; p.put(m, 'c4322c'); p.put(m & (yy < y - .8), 'ff6a4a'); p.put(m & (f(y + 2.2, a, k) < .8), '741a26')
+    for x in range(5, 128, 17): p.put((np.abs(xx - x) < .8) & (yy > 8) & (yy < 11 + x % 5), 'c4322c')
+piece('strip_stroke', 128, 30, stroke)
+def thorn(p, k):
+    xx, yy = w.xx, w.yy; H_ = w.H; r = np.random.default_rng(5); h = (.35, .75, 1.)[k]
+    for i in range(16):
+        x, a, L = i * 8 + r.integers(-1, 3), r.uniform(-4, 4), (13 + r.integers(0, 14)) * h
+        for o in (-128, 0, 128): q = p.poly([(x + o - 4, H_), (x + o + a, H_ - L), (x + o + 4, H_)], INKD if i % 2 else INK); p.line([(x + o - 3, H_), (x + o + a, H_ - L)], INKL); k > 0 and p.put(np.hypot(xx - x - o - a, yy - H_ + L) < 1.4, 'ff6a4a')
+[piece(f'strip_thorns_{k}', 128, 30, lambda p: thorn(p, k)) for k in range(3)]
 # ==== WHO AND WHAT IS IN HERE ====
 book['rooms'] = [dict(name='The Painted Book', at=[0, 0, 300, 100], view=[0, 0, 300, 100])]; book['edge'] = [0, 0, 300, 100]
+book['desk'] = dict(left=12., right=54.5, floor=14., at=19., x=33.2, y=20.5)
 book['doors'] = [dict(name='DoorToLake', id='Archive_2', to='MirrorLake', target='Lake_1', at=[1.2, 14.], offset=[6., 1.5], size=[2., 7.])]
 book['throats'] = [dict(picture='Sky_Book', at=[266., 64.], above=11.5, way=[1, 0], id='Archive_1', to='Sky', target='Spires_2', enter=[231., 60.1], reach=0.)]
 book['things'] = [dict(kind='rest', id='archive_checkpoint', what='The Painted Book', x=199., y=60.), dict(kind='rest', id='archive_desk_checkpoint', what='Before the Last Page', x=70., y=20.), dict(kind='prize', id='archive_shelf_strength', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=203., y=92.)]

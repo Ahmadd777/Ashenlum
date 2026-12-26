@@ -28,6 +28,9 @@ public static class WorldReset {
             enemy.ResetToSpawn();
         }
 
+        // Four bodies and no health of their own.
+        foreach (LettersAI word in Object.FindObjectsByType<LettersAI>(FindObjectsSortMode.None)) word.ResetForRespawn();
+
         // Always active, so a search finds these - only dead enemies needed the registry.
         Sweep<Corpse>();
         Sweep<LumenPickup>(lumen => !lumen.IsFlying);

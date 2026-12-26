@@ -21,6 +21,8 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     public bool Staggered { get; set; }
     // Half there: a blow counts for half (the Hollow Librarian, away from lamplight).
     public bool Veiled { get; set; }
+    // It cannot fall below this share yet: something of the fight is still to come.
+    public float Holds { get; set; }
     public bool IsDead => hp <= 0;
     public int CurrentHP => hp;
     public float Normalized => Mathf.Clamp01((float)hp / maxHp);
@@ -43,6 +45,7 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
         if (IsDead || Time.time < safeUntil) return false;
 
         hp -= Staggered ? Mathf.RoundToInt(damage * staggeredMultiplier) : Veiled ? Mathf.Max(1, damage / 2) : damage;
+        if (Holds > 0f) hp = Mathf.Max(hp, Mathf.CeilToInt(maxHp * Holds));
         safeUntil = Time.time + iFrameTime;
 
         if (flash != null) StopCoroutine(flash);

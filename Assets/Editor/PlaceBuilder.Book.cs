@@ -10,8 +10,41 @@ public static partial class PlaceBuilder {
     [Serializable] private class Reading { public string name; public float y, speed, back; public Word[] words; }
     [Serializable] private class Leaf { public string name; public float x, y, high; }
 
+    [Serializable] private class Desk { public float left, right, floor, at, x, y; }
+
+    // The page nobody has written on yet, and whoever keeps it.
+    private static void Clerk(Desk s) {
+        Transform t = RegionKit.Child(RegionKit.Root, "The empty page");
+        var gates = new Object[2];
+        for (int i = 0; i < 2; i++) {
+            // He comes from the right. The way on is behind it.
+            var g = new GameObject(i == 0 ? "Red margin, in" : "Red margin, on") { layer = LayerMask.NameToLayer("Ground") };
+            g.transform.SetParent(t, false);
+            g.transform.position = new Vector3(i == 0 ? s.right : s.left, s.floor, 0f);
+            Object[] frames = Frames("ink_gate", 3, new Vector2(0.5f, 0f));
+            SpriteRenderer look = Picture(g.transform, "ink_gate_0", g.transform.position.x, s.floor, 4);
+            look.sprite = (Sprite)frames[0];
+            MireAssets.Set(look.gameObject.AddComponent<Flames>(), "picture", look, "frames", frames, "perSecond", 6f);
+            MireAssets.Box(g, new Vector2(0f, 12f), new Vector2(1f, 24f), false);
+            gates[i] = g;
+        }
+        // Not under Region, like the others: a blow asks for the root of whoever struck.
+        foreach (Librarian old in Object.FindObjectsByType<Librarian>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(old.gameObject);
+        var she = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(BookAssets.Boss))).GetComponent<Librarian>();
+        she.transform.position = new Vector3(s.at, s.floor, 0f);
+        Transform Edge(string name, float x) { Transform e = RegionKit.Child(t, name); e.position = new Vector3(x, s.floor, 0f); return e; }
+        MireAssets.Set(she, "leftEdge", Edge("Left edge", s.left + 0.8f), "rightEdge", Edge("Right edge", s.right - 0.8f));
+        Transform room = RegionKit.Child(RegionKit.Root, "Encounter The Librarian");
+        room.position = new Vector3(s.x, s.floor + 8f, 0f);
+        MireAssets.Box(room.gameObject, Vector2.zero, new Vector2(s.right - s.left - 8f, 16f), true);
+        var meets = room.gameObject.AddComponent<RegionEncounter>();
+        MireAssets.Set(meets, "bossId", "HollowLibrarian", "boss", she, "music", "BossLibrarian", "stillPicture", true, "middle", new Vector2(s.x, s.y), "wayOn", true, "gates", gates,
+            "gifts", new Object[] { AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Abilities/Lantern - Core.asset"), AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Strengths/StrengthUpgrade.asset") });
+    }
+
     [MenuItem("Ashenlum/Places/The painted book")]
     public static void Pages() {
+        BookAssets.Build();
         Build("Book");
     }
 
