@@ -189,3 +189,21 @@ One sentence: **everything in here moves on one beat, and so does the music.**
 - **The Matriarch:** a vulture mother whose wings are sewn from stolen kites. Swoop (jump over), hook (run in under it, she is stuck), gale with stones, kites on red threads (strike them back, each costs her 7), in the third part the whole nest tears loose and rises. Test player: won in 80 s with 32 of 100 life.
 - **Ways out:** engine (sideways, iron turns into stone), glass house (down through the clouds, back up only with wings), book (left of the nest).
 - **Learned:** a prize of the wrong kind stays empty without a word, so `RegionKit.Prize` now checks it. A fall while a hit still protects him went through the bottom, so a `Spike` under the world is `bottomless`. After every new place let the test player walk it from door to door without being put anywhere.
+
+## 12. Inside the book (new scene `Book`, replaces `DimArchive`) - brief
+
+One sentence: **he walks through a painted book, and the words are the ground.**
+
+- **Look:** an old painted book, not an engraving. Warm parchment, letters as tall as houses in red and blue with gold leaf, vines with fruit in the margins, small framed pictures. Ink is deep violet blue and always wet. No black and white. Dark in what it tells: somebody has cut the night out of every picture, and the holes are still there.
+- **Why:** the Librarian was told to make the book lie. The page he cut out says that the phoenix always came back.
+- **Way in:** a giant closed book hangs in chains left of the nest. A worm has eaten a corridor through its pages. Passage `Sky_Book`, sideways, floor 4 under the middle: cover, edges of pages, then paper with writing. Sky side: middle (16, 80), island `last` ends at x 46, a gap of 6 before the corridor so that he can also drop through it onto the wind down to dome_stone (x 14 to 34, top 50). Book side: middle (266, 64), enter (231, 61).
+- **Way out:** left edge of the left page, to the lake. A painted winter whose blue turns into ice.
+- **Plan (units):** box 0..248 x 0..100. Right page x 130..240, fold x 118..130, left page x 8..118. He comes from the right, so he goes against the reading.
+  - Right page: entry line y 60; great initial H (x 186..212, y 44..78), hearth on its bar; first line that is read (x 150..186, y 60); lines y 48, 36, 24 in zigzag down; framed court with a figure cut out (x 132..168, y 14..40); right margin vine up to a prize behind paper (`archive_shelf_strength`).
+  - Fold: threads of the binding are the steps, ink at the bottom.
+  - Left page: painted arcade in blue and gold (x 84..116, y 30..52), the torn hole with stars in it (x 44..80), loose letters hang in it as steps, the empty page of the Librarian (x 10..50), the winter picture at the left edge.
+- **Toy 1, a line that is read (`ReadLine`):** he steps on it, a gold light runs from the first letter to the last (12 units a second), read words fade and carry nobody for 4 s. With the reading he runs in front of the light. Against it he meets the hole and jumps it.
+- **Toy 2, paper (`PaperWall`):** he is a flame in a book. A page across the way burns when he dashes into it below a third of his life (Flare Dash) or when he spends light on it. Never on the main way, always a shorter way or a prize. This is the hook of the game: near death, more doors.
+- **Ink:** the bottom margin (`deep`).
+- **Creatures:** **blot** (a puddle that runs to him, stands up as his own shape and strikes the way he struck, 0.6 s later); **ink heron** (crosses the line he stands on out in red, 0.8 s later it falls); **letters** (five small ones with bird legs, they line up and spell what they do next: JUMP, BITE, RUN).
+- **Boss, the Librarian** (id stays `HollowLibrarian`): a secretary bird, quills behind the ear, a page knife. *He writes the fight down before it happens.* Over the empty page he writes FROM THE LEFT, FROM ABOVE, THE LINE BREAKS, and then it does. Second part: he crosses words out and writes others. Last part: he writes HE IS DEAD slowly over the whole page. The player strikes the word DEAD out of it, HE IS stays, and the Librarian falls.
