@@ -267,11 +267,12 @@ public static class RegionKit {
         return go;
     }
 
-    public static void Money(string id, float x, float floor) {
+    public static GameObject Money(string id, float x, float floor) {
         GameObject go = Prefab("Assets/prefabs/Builds/MoneyBox.prefab", id);
         var box = go.GetComponent<BoxCollider2D>();
         go.transform.position = new Vector3(x, floor - box.offset.y + box.size.y * 0.5f, 0f);
         MireAssets.Set(go.GetComponent<PersistentObject>(), "id", id);
+        return go;
     }
 
     public static void Rest(string id, float x, float floor) {

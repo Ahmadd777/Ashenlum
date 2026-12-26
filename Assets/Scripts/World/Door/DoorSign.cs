@@ -34,6 +34,7 @@ public class DoorSign : MonoBehaviour {
     public static Color TintOf(string scene) => scene switch {
         "Emberfall"   => new Color(1f, 0.78f, 0.5f),
         "Town"        => new Color(1f, 0.68f, 0.35f),
+        "Glass"       => new Color(0.77f, 0.86f, 0.42f),
         "Start"       => new Color(0.62f, 0.72f, 1f),
         "Right"       => new Color(0.62f, 0.95f, 0.42f),
         "Mire"        => new Color(0.3f, 0.9f, 0.75f),
@@ -48,7 +49,8 @@ public class DoorSign : MonoBehaviour {
 
     public void Build(string scene) {
         var box = GetComponent<Collider2D>();
-        if (box == null || Art("View" + scene) == null) return;
+        // A place that is left through a Throat has no windows: one walks out of it and is in the next.
+        if (box == null || Art("View" + scene) == null || FindFirstObjectByType<Throat>() != null) return;
         tint = TintOf(scene);
 
         Passage(this, out float inner, out float inward, out float floor, out float roof, out bool down);

@@ -23,8 +23,8 @@ public class PlayerInput : MonoBehaviour {
     public bool LookUpHeld { get; private set; }
     public bool LookDownHeld { get; private set; }
 
-#if UNITY_EDITOR
-    // Editor only: plays the game from a script, so a level can be tested end to end by the
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // Editor and test builds only: plays the game from a script, so a level can be tested end to end by the
     // same code path a real key takes. Null (always, outside a test) means the real devices.
     public struct Scripted {
         public Vector2 move;
@@ -47,6 +47,9 @@ public class PlayerInput : MonoBehaviour {
     }
 #endif
 
+    // The first step of a new scene comes before the first look at the keys. Whoever ran in is still running.
+    public void Keep(Vector2 held) => Movement = held;
+
     // The frame a menu closes, the press that closed it (B, A, Escape) must not also
     // dash or jump. One frame of silence after any panel is enough.
     private bool busyLastFrame;
@@ -55,7 +58,7 @@ public class PlayerInput : MonoBehaviour {
         // One gate, shared with Interactable and PauseManager. Keeping a private list
         // here is how the rest menu, the rest wave and the credits all ended up able
         // to flip the player and buffer a jump while he was meant to be frozen.
-        bool busy = UIState.Busy;
+        bool busy = UIState.HandsTied;
         bool justFreed = !busy && busyLastFrame;
         busyLastFrame = busy;
 
@@ -81,7 +84,7 @@ public class PlayerInput : MonoBehaviour {
             return;
         }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (Autoplay != null) {
             ReadScript();
             return;

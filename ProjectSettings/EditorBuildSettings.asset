@@ -44,5 +44,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Town.unity
     guid: 829a26d9f12bc1f40830693d5ae0531a
+  - enabled: 1
+    path: Assets/Scenes/Glass.unity
+    guid: 6af41e51578f71941a8a8fc4e130ba23
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

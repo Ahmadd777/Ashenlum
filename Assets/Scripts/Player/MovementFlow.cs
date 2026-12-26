@@ -84,6 +84,14 @@ public class MovementFlow : MonoBehaviour {
         lastHp = -1;
     }
 
+    // Into the next scene through a Throat: what he built up is still his on the other side.
+    public (int stacks, float pace) Kept => (stacks, flowMultiplier);
+    public void Keep((int stacks, float pace) from) {
+        stacks = from.stacks;
+        flowMultiplier = from.pace;
+        stillTime = 0f;
+    }
+
     // Called by PlayerMovement for air dashes, double jumps and wall jumps.
     public void AddStack() {
         if (stacks < maxStacks) stacks++;

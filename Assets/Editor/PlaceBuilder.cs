@@ -22,9 +22,11 @@ public static class PlaceBuilder {
     [Serializable] private class Thing { public string kind, id, what; public float x, y; }
     [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach; }
     [Serializable] private class Arena { public float left, right, level, top, gate_top; public float[] boss, trigger, gates; }
+    [Serializable] private class Her { public float left, bottom, chest; public float[] top, swell; }
+    [Serializable] private class Seed { public float x, y, height; }
     [Serializable] private class Book {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
-        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public float[] edge, deep;
+        public Bridge[] bridges; public Lift[] lifts; public Room[] rooms; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Her sleeper; public Seed[] seeds; public float[] edge, deep;
     }
 
     private static string folder;
@@ -36,6 +38,9 @@ public static class PlaceBuilder {
         TownAssets.Build();
         Build("Town");
     }
+
+    [MenuItem("Ashenlum/Places/The glass house")]
+    public static void Glass() => Build("Glass");
 
     // What one region has and no other: called after the list is built, with every named piece of it.
     public static readonly Dictionary<string, Action<Dictionary<string, Transform>>> Own = new();
@@ -66,12 +71,14 @@ public static class PlaceBuilder {
         foreach (Bridge b in book.bridges) Hang(b);
         foreach (Lift l in book.lifts) Pair(l);
         if (book.scales != null && book.scales.level > 0f) Weigh(book.scales);
+        if (book.sleeper != null && book.sleeper.top != null && book.sleeper.top.Length > 1) Sleeps(book.sleeper);
+        foreach (Seed s in book.seeds ?? new Seed[0]) Sow(s);
         foreach (Door d in book.doors) RegionKit.Door(d.name, new Vector2(d.at[0], d.at[1]), d.id, d.to, d.target, new Vector2(d.offset[0], d.offset[1]), new Vector2(d.size[0], d.size[1]));
         var rests = new List<(string, string)>();
         foreach (Thing t in book.things)
             switch (t.kind) {
                 case "foe": RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
-                case "money": RegionKit.Money(t.id, t.x, t.y); break;
+                case "money": Money(t.id, t.x, t.y); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
                 case "rest": RegionKit.Rest(t.id, t.x, t.y); rests.Add((t.id, t.what)); break;
                 default: Debug.LogError("[PLACE] nobody knows a " + t.kind); break;
@@ -228,6 +235,73 @@ public static class PlaceBuilder {
             r.sprite = Middle(file);
             return r;
         }
+    }
+
+    // The ground of the glass house: her back.
+    private static void Sleeps(Her h) {
+        var t = new GameObject("Sleeper") { layer = LayerMask.NameToLayer("Ground") };
+        t.transform.SetParent(RegionKit.Root, false);
+        t.AddComponent<MeshFilter>();
+        t.AddComponent<MeshRenderer>().sharedMaterial = plain;
+        // As she lies when she has breathed out. For the map, and for whoever looks at the scene.
+        t.AddComponent<EdgeCollider2D>().points = h.top.Select((y, i) => new Vector2(h.left + i, y)).ToArray();
+        var her = t.AddComponent<Sleeper>();
+        MireAssets.Set(her, "left", h.left, "bottom", h.bottom, "chest", h.chest, "picture", AssetDatabase.LoadAssetAtPath<Texture2D>(folder + "body.png"));
+        var so = new SerializedObject(her);
+        foreach (var (name, values) in new[] { ("top", h.top), ("swell", h.swell) }) {
+            SerializedProperty list = so.FindProperty(name);
+            list.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++) list.GetArrayElementAtIndex(i).floatValue = values[i];
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // The step is no child of the seed: both are moved every frame, and one would move the other a second time.
+    private static void Sow(Seed s) {
+        Transform t = RegionKit.Child(RegionKit.Root, "Seed " + s.x);
+        var pod = new GameObject("Pod") { layer = LayerMask.NameToLayer("Breakable") };
+        pod.transform.SetParent(t, false);
+        pod.transform.position = new Vector3(s.x, s.y, 0f);
+        SpriteRenderer look = Picture(pod.transform, "seed", s.x, s.y, 0);
+        look.sprite = Held("seed", new Vector2(0.5f, 1f / 31f));
+        MireAssets.Box(pod, new Vector2(0f, 0.9f), new Vector2(1.5f, 1.9f), true);
+
+        var cap = new GameObject("Step") { layer = LayerMask.NameToLayer("Ground") };
+        cap.transform.SetParent(t, false);
+        cap.transform.position = new Vector3(s.x, s.y, 0f);
+        SpriteRenderer top = Picture(cap.transform, "cap", s.x, s.y, -2);
+        Vector2 hold = new(0.5f, 13f / 16f);
+        top.sprite = Held("cap", hold);
+        var rb = cap.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        Collider2D step = MireAssets.Box(cap, new Vector2(0f, -0.2f), new Vector2(2.7f, 0.4f), false);
+        Through(step);
+        SpriteRenderer stalk = Picture(t, "stalk", s.x, s.y, -3);
+        stalk.sprite = Held("stalk", new Vector2(0.5f, 1f));
+        stalk.drawMode = SpriteDrawMode.Tiled;
+        MireAssets.Set(pod.AddComponent<SeedPod>(), "height", s.height, "pod", look, "cap", cap.AddComponent<LiftBasket>(), "capPicture", top, "stalk", stalk, "step", step,
+            "fresh", top.sprite, "tired", Held("cap_dry", hold));
+    }
+
+    // His money, as big as he is and nothing he has to jump over. The box of the old regions is a wall.
+    private static void Money(string id, float x, float floor) {
+        var box = RegionKit.Money(id, x, floor).GetComponent<BreakableMoneyBox>();
+        Transform t = box.transform;
+        t.position = new Vector3(x, floor, 0f);
+        t.localScale = Vector3.one;
+        var stages = new Object[4];
+        for (int i = 0; i < 4; i++) stages[i] = Held("money_" + i, new Vector2(0.5f, 0f));
+        var look = box.GetComponentInChildren<SpriteRenderer>(true);
+        look.transform.localScale = Vector3.one;
+        look.sprite = (Sprite)stages[0];
+        look.sharedMaterial = plain;
+        look.sortingOrder = 0;
+        var touch = box.GetComponent<BoxCollider2D>();
+        touch.isTrigger = true;
+        touch.offset = new Vector2(0f, 0.85f);
+        touch.size = new Vector2(1.8f, 1.7f);
+        MireAssets.Set(box, "stages", stages);
     }
 
     // The Weigher's arena: two pans, the nets that fall on either side, and her.

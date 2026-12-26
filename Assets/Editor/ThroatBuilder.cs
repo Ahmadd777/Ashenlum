@@ -16,6 +16,8 @@ public static class ThroatBuilder {
         t.SetParent(RegionKit.Root != null ? RegionKit.Root : GameObject.Find("Region").transform, false);
         t.position = middle;
         MireAssets.Set(t.gameObject.AddComponent<Throat>(), "id", id, "sceneToLoad", to, "targetId", target, "way", way);
+        // A lit one shows every step, so the next place has to be ready long before the middle.
+        if (Mathf.Abs(way.y) < 0.5f) MireAssets.Set(t.GetComponent<Throat>(), "dark", 24f);
 
         string file = Art + picture + ".png";
         AssetDatabase.ImportAsset(file);
@@ -34,7 +36,8 @@ public static class ThroatBuilder {
         e.SetParent(t, false);
         e.position = enter;
         MireAssets.Set(e.gameObject.AddComponent<SceneEntrance>(), "entranceId", id);
-        Widen(middle, size.x / 2f, reach, way);
+        // One that goes sideways lies inside the outline its place gives.
+        if (Mathf.Abs(way.y) > 0.5f) Widen(middle, size.x / 2f, reach, way);
     }
 
     // The camera has an outline it may not leave. The passage gets its own piece of it.

@@ -14,8 +14,11 @@ public static class UIState {
     // Set by cutscenes and credits, which are not panels.
     public static bool CutsceneActive;
 
-    public static bool Busy =>
-        PanelOpen || CutsceneActive || CheckPoint.Resting || Transitioning || CheatMenu.OverviewActive;
+    public static bool Busy => HandsTied || Transitioning;
+
+    // What takes the controls away. Running through a Throat is a change of scene that nobody is told about, so his hands stay his own.
+    public static bool HandsTied =>
+        PanelOpen || CutsceneActive || CheckPoint.Resting || CheatMenu.OverviewActive || (Transitioning && !GameManager.Instance.Crossing);
 
     private static bool Transitioning =>
         GameManager.Instance != null &&

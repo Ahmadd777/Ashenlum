@@ -95,6 +95,15 @@
 "follow": 0.0
 },
 {
+"file": "flare",
+"at": [
+179.0,
+51.0
+],
+"order": -7,
+"follow": 0.0
+},
+{
 "file": "door_post",
 "at": [
 127.0,
@@ -827,27 +836,33 @@
 "closed": true
 },
 {
-"name": "right end",
-"line": [
-192.5,
-0.0,
-192.5,
-72.0
-],
-"through": false,
-"closed": false
-},
-{
 "name": "last floor",
 "line": [
 172.0,
 61.0,
-192.0,
+246.0,
 61.0,
-192.0,
+246.0,
 57.8,
 172.0,
 57.8
+],
+"through": false,
+"closed": true
+},
+{
+"name": "way roof",
+"line": [
+192.0,
+69.4,
+222.0,
+69.4,
+246.0,
+71.4,
+246.0,
+74.0,
+192.0,
+74.0
 ],
 "through": false,
 "closed": true
@@ -1334,31 +1349,12 @@
 "at": [
 0,
 0,
-192,
-72
+246,
+78
 ]
 }
 ],
-"doors": [
-{
-"name": "Way to the glass house",
-"id": "Town_1",
-"to": "Right",
-"target": "Right_1",
-"at": [
-188.0,
-63.1
-],
-"offset": [
-3.0,
-0
-],
-"size": [
-2.0,
-6.0
-]
-}
-],
+"doors": [],
 "things": [
 {
 "kind": "rest",
@@ -1467,8 +1463,8 @@
 "edge": [
 -4,
 0,
-192,
-72
+244,
+78
 ],
 "throats": [
 {
@@ -1490,6 +1486,26 @@
 60.0
 ],
 "reach": 30.0
+},
+{
+"picture": "Town_Glass",
+"at": [
+218.0,
+65.0
+],
+"above": 14.0,
+"way": [
+1,
+0
+],
+"id": "Town_1",
+"to": "Glass",
+"target": "Glass_0",
+"enter": [
+188.0,
+63.1
+],
+"reach": 0.0
 }
 ],
 "deep": [

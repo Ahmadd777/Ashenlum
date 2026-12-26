@@ -7,12 +7,13 @@ using UnityEngine.SceneManagement;
 // the errors of each to Player.log, keeps a picture of it, and quits. Only in development builds. It
 // never loads a slot, and a run without a slot is never saved.
 // "Ashenlum.exe -throat" falls from the abbey into the hanging town three times and writes down how long the picture stood still.
+// "Ashenlum.exe -walk" does the same for the lit way between the hanging town and the glass house, three times there and back.
 public class BuildTour : MonoBehaviour {
     private int errors;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Spawn() {
-        if (!Asked("-tour") && !Asked("-throat")) return;
+        if (!Asked("-tour") && !Asked("-throat") && !Asked("-walk")) return;
         DontDestroyOnLoad(new GameObject("Build tour", typeof(BuildTour)));
     }
 
@@ -35,6 +36,7 @@ public class BuildTour : MonoBehaviour {
 
         GameManager.Instance.activeRun = new GameRunProfile { freshRun = true };
         if (Asked("-throat")) { yield return Fall(); Application.Quit(); yield break; }
+        if (Asked("-walk")) { yield return Walk(); Application.Quit(); yield break; }
         for (int i = 1; i < SceneManager.sceneCountInBuildSettings; i++) {
             string scene = System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
             errors = 0;
@@ -84,6 +86,51 @@ public class BuildTour : MonoBehaviour {
             Debug.Log($"[THROAT] round {round}: arrived {crossed > 0f}, long frames{told} ms, together {still:0} ms, worst before {worstBefore:0}, after {worstAfter:0}, errors {errors}");
         }
         Debug.Log("[THROAT] done");
+    }
+
+    private IEnumerator Walk() {
+        QualitySettings.vSyncCount = 1;
+        float way = 0f;
+        int kind = 0;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = way != 0f && kind == 1 && Time.time % 0.9f < 0.35f, dash = way != 0f && kind == 2 && Time.time % 0.8f < 0.1f };
+        GameManager.Instance.GoToScene("Town", "Town_1");
+        while (SceneManager.GetActiveScene().name != "Town") yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        for (int trip = 1; trip <= 6; trip++) {
+            bool there = trip % 2 == 1;
+            string to = there ? "Glass" : "Town";
+            way = there ? 1f : -1f;
+            var told = new System.Text.StringBuilder();
+            kind = (trip - 1) / 2;
+            var steps = new System.Collections.Generic.List<string>();
+            float last = float.NaN;
+            int after = -1;
+            float began = Time.realtimeSinceStartup, crossed = -1f, still = 0f, worst = 0f, slowest = 99f;
+            Rigidbody2D hero = null;
+            while (Time.realtimeSinceStartup - began < 12f && (crossed < 0f || Time.realtimeSinceStartup - crossed < 1.6f)) {
+                yield return null;
+                float took = Time.unscaledDeltaTime * 1000f, at = Time.realtimeSinceStartup - began;
+                if (crossed < 0f && SceneManager.GetActiveScene().name == to) crossed = Time.realtimeSinceStartup;
+                if (hero == null) { GameObject p = GameObject.FindGameObjectWithTag("Player"); if (p != null) hero = p.GetComponent<Rigidbody2D>(); }
+                if (hero != null && at > 0.6f) slowest = Mathf.Min(slowest, Mathf.Abs(hero.linearVelocity.x));
+                if (took > 25f) { still += took; told.Append($" {(crossed > 0f ? "after" : "before")} {took:0} at {(hero != null ? hero.position.x : 0f):0}"); }
+                worst = Mathf.Max(worst, took);
+                // Every frame around the change: how far he came and how fast he was. The middle of the way is at 218 in the town and at 26 in the glass house.
+                if (hero == null) continue;
+                float x = hero.transform.position.x, moved = x - last;
+                last = x;
+                if (crossed > 0f) after++;
+                steps.Add($"{(after == 0 ? "| " : "")}{(moved - 192f * Mathf.Round(moved / 192f)):0.00}/{hero.linearVelocity.x:0}");
+                if (after < 0 && steps.Count > 8) steps.RemoveAt(0);
+                if (after > 12) steps.RemoveAt(steps.Count - 1);
+            }
+            way = 0f;
+            Debug.Log($"[WALK] {(kind == 0 ? "running" : kind == 1 ? "jumping" : "dashing")}, step/speed: {string.Join(" ", steps)}");
+            Debug.Log($"[WALK] trip {trip} to {to}: arrived {crossed > 0f}, long frames{told} ms, together {still:0} ms, worst {worst:0}, slowest he ran {slowest:0.0}, errors {errors}");
+            yield return new WaitForSecondsRealtime(1.5f);
+        }
+        PlayerInput.Autoplay = null;
+        Debug.Log("[WALK] done");
     }
 }
 #endif

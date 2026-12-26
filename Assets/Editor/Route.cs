@@ -91,6 +91,7 @@ public static class Route {
                 case "run": yield return To(Number(w[1])); break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
+                case "breath": while (Sleeper.Breath < Number(w[1])) yield return null; break;
                 case "hold": way = Number(w[1]); yield return new WaitForSeconds(Number(w[2])); way = 0f; break;
                 case "strike": for (int i = 0; i < int.Parse(w[1]); i++) { strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.42f); } break;
                 case "land": yield return Land(); break;

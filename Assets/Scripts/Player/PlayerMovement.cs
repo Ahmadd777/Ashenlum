@@ -44,6 +44,8 @@ public class PlayerMovement : MonoBehaviour {
     private bool standing;
     // His speed up or down along ground that leans, and what is more than that: a jump, a blow.
     private float climb;
+    // Where he stopped on ground that leans and moves.
+    private float stoodAt = float.NaN;
     private const float Thrown = 2.5f;
     // How far his feet hang over ground that leans. His picture is set down by this much.
     public float FootGap { get; private set; }
@@ -153,10 +155,16 @@ public class PlayerMovement : MonoBehaviour {
         LastSafeGround = transform.position;
     }
 
+    // Neither in a jump nor in a dash: what he is doing now goes on by itself in another scene.
+    public bool Walks => standing && !state.IsDashing;
+    public (int, float) Pace => flow != null ? flow.Kept : (0, 1f);
     public bool FacesRight => facingDir != -1;
 
     // Out of a Throat, in the middle of a step or a fall.
-    public void Arrive(Vector2 at, Vector2 velocity, bool right) {
+    public void Arrive(Vector2 at, Vector2 velocity, Vector2 held, bool right, (int, float) pace) {
+        moveInput = held;
+        input.Keep(held);
+        if (flow != null) flow.Keep(pace);
         rb.position = at;
         rb.linearVelocity = velocity;
         facingDir = right ? 1 : -1;
@@ -461,8 +469,9 @@ public class PlayerMovement : MonoBehaviour {
     // Roofs, feathers, hanging bridges. On ground that leans he walks along it, and standing still he stays: his body is a box
     // without friction, so left alone he would hop downhill and creep. On flat ground nothing here does anything.
     private void FollowGround() {
-        float was = climb;
+        float was = climb, stood = stoodAt;
         climb = 0f;
+        stoodAt = float.NaN;
         FootGap = Mathf.MoveTowards(FootGap, 0f, 4f * Time.fixedDeltaTime);
         if (!standing || state.IsDashing || rb.linearVelocity.y > Mathf.Max(0f, was) + Thrown) return;
 
@@ -473,6 +482,11 @@ public class PlayerMovement : MonoBehaviour {
         float lean = -hit.normal.x / hit.normal.y, half = box.bounds.extents.x;
         // The corner of the box touches first, so his middle always stands this far over the ground.
         float over = box.bounds.min.y - hit.point.y, rest = half * Mathf.Abs(lean);
+        // Ground that rises pushes along its lean, and with every breath of the sleeper he would be a hand lower.
+        if (ride != null && carried.x == 0f && Mathf.Abs(moveInput.x) < 0.01f && Mathf.Abs(rb.linearVelocity.x) < 1f) {
+            stoodAt = float.IsNaN(stood) ? rb.position.x : stood;
+            rb.linearVelocity = new Vector2(Mathf.Clamp((stoodAt - rb.position.x) * 15f, -1f, 1f), rb.linearVelocity.y);
+        }
         climb = rb.linearVelocity.x * lean;
         float carry = ride != null ? ride.Velocity.y : 0f;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, climb + carry - Mathf.Clamp((over - rest) * 18f, -3f, 9f));

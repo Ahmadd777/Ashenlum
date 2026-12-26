@@ -25,6 +25,7 @@ public class RegionCard : MonoBehaviour {
     private static string LineOf(string scene) => scene switch {
         "Emberfall"   => "Where you fell",
         "Town"        => "Nobody here has touched the ground in years",
+        "Glass"       => "Walk softly",
         "Start"       => "Where the last light fell",
         "Right"       => "The wood that still breathes",
         "Mire"        => "Every lamp here is hungry",
@@ -57,6 +58,7 @@ public class RegionCard : MonoBehaviour {
     }
 
     private void Update() {
+        if (began >= 0f && !sounded && Throat.Within) began = Mathf.Max(began, Time.unscaledTime + 0.15f);
         if (began < 0f || Time.unscaledTime < began) return;
         float t = Time.unscaledTime - began, end = enter + stay + leave;
         // A menu opened in the middle of it wins.

@@ -26,6 +26,7 @@ public class MusicDirector : MonoBehaviour {
         { "MainMenu", new Place("Menu", null, false) },
         { "Emberfall", new Place("Ashfall", "AirAshfall") },
         { "Town", new Place("Ashfall", "AirSpires") },
+        { "Glass", new Place("Verdant", "AirVerdant") },
         { "Start", new Place("Ashfall", "AirAshfall") },
         { "Right", new Place("Verdant", "AirVerdant") },
         { "Mire", new Place("Mire", "AirMire") },

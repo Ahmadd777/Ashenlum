@@ -19,11 +19,11 @@ public class Throat : MonoBehaviour {
     [SerializeField] private float free = 40f;
 
     // How far he is put back when the next scene is not ready. In the dark that is not to be seen either.
-    private const float Again = 1.5f;
+    private const float Again = 1.5f, Patience = 14f;
     private const float Armed = 3f, ShortFrame = 1f / 30f;
     private const int CalmFrames = 12;
 
-    private struct Load { public string id; public Vector2 offset, velocity, eye; public Vector3 tracked; public bool right; }
+    private struct Load { public (int, float) pace; public string id; public Vector2 offset, velocity, held, eye; public Vector3 tracked; public bool right; }
 
     private static Load? carried;
     private static AsyncOperation next;
@@ -55,7 +55,7 @@ public class Throat : MonoBehaviour {
         carried = null;
         Vector2 at = (Vector2)transform.position + c.offset;
         hero.transform.position = at;
-        movement.Arrive(at, c.velocity, c.right);
+        movement.Arrive(at, c.velocity, c.held, c.right, c.pace);
         if (eye != null) eye.Carry(at + c.eye, c.tracked);
         here = this;
         stood = c.eye;
@@ -74,6 +74,9 @@ public class Throat : MonoBehaviour {
     }
 
     // Before the middle it is less than nothing, beyond it more.
+    // Between two places. Whoever wants to say where he has arrived waits until this is over.
+    public static bool Within => here != null && here.hero != null && Mathf.Abs(here.Depth(here.hero.position)) < 24f;
+
     private float Depth(Vector2 at) => Vector2.Dot(at - (Vector2)transform.position, way);
     private float Beside(Vector2 at) => Mathf.Abs(Vector2.Dot(at - (Vector2)transform.position, new Vector2(-way.y, way.x)));
 
@@ -92,13 +95,17 @@ public class Throat : MonoBehaviour {
             nextScene = sceneToLoad;
         }
         if (depth < 0f) return;
+        // A jump or a dash would break off in the middle. The picture is the same on both sides for a long way, so there is time to wait for his feet.
+        if (Mathf.Abs(way.x) > 0.5f && depth < Patience && !movement.Walks) return;
         if (next.progress < 0.9f) {
             hero.position = at - way * Again;
             if (eye != null) eye.Shift(-way * Again);
             return;
         }
         gone = true;
-        carried = new Load { id = targetId, offset = at - (Vector2)transform.position, velocity = hero.linearVelocity, right = movement.FacesRight,
+        // From where he was drawn, not from where his body is: that is up to a step ahead, and he would jump by it. One frame further on, because
+        // his body needs that long over there before it moves again.
+        carried = new Load { id = targetId, offset = (Vector2)hero.transform.position + hero.linearVelocity * Mathf.Min(Time.deltaTime, ShortFrame) - (Vector2)transform.position, velocity = hero.linearVelocity, held = movement.MoveInput, right = movement.FacesRight, pace = movement.Pace,
                              eye = seen, tracked = eye != null ? eye.Tracked : Vector3.zero };
         AsyncOperation ready = next;
         next = null;

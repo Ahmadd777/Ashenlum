@@ -71,10 +71,14 @@ q = Pic(); q.a, q.m = p.a[:, :959:-1], p.m[:, :959:-1]; save('branch_far', q) if
 def post_(p):                                            # the door frame, worn by hands. It also covers where the two pieces of the branch meet
     m = (w.xx >= 8) & (w.xx < 24); p.put(m, '4a2529'); p.put(m & (w.xx < 12), '7f4236'); p.put(m & (w.xx > 20), '2b141c'); [p.put(m & (np.abs((w.yy + v * (w.xx - 16) * .8) % 22 - 11) < 1), '8d4738') for v in (-1, 1)]
     for y0, y1 in ((0, 12), (128, 142)): c = (w.yy >= y0) & (w.yy < y1) & (w.xx > 2) & (w.xx < 30); p.put(c, '5a3029'); p.put(c & (w.yy < y0 + 2), 'c87a45'); p.put(c & (w.yy >= y1 - 2), '2b141c')
+def flare(p):                                            # ... and behind the last hall it is the whole trunk: from here on there is no sky. The rings run on in the passage, dot for dot
+    w.size(832, 448); k0 = noise(26, 2, 6)[:, :1].copy(); w.size(208, 448); xx, yy = w.xx, w.yy; q = Pic(); p.a, p.m = q.a, q.m; t = np.clip(xx / 176., 0, 1) ** 2.4; j = 5 * (noise(19, 2, 12) - .5)
+    m = ((yy < 138) & (yy > 134 - 134 * t + j)) | ((yy > 292) & (yy < 338 + 110 * t + j)); g = (yy + 10 * np.sin((xx - 208) / 41.) + 6 * k0) % 12; p.put(m, '1d1017'); p.put(m & (g < 2.4), '35202a'); p.put(m & (g < 1.1) & (yy > 300) & (yy < 336), '6b3b35'); e = edge(m, 1) | edge(m, 2) | edge(m, 0, -1) | edge(m, 0, -2) | edge(m, 1, 0) | edge(m, 2, 0); e &= m & (xx < 203); p.put(e & (yy < 110), '8d4738'); p.put(e & (yy > 336), '5d2a30')
+piece('flare', 208, 448, flare); hang('flare', 192, 79, -7, (208, 0))
 piece('door_post', 32, 142, post_); hang('door_post', 128, 61, -7, (16, 142))
 UND = 72 - 7.2
 stand('branch left', [(0, 72), (0, UND), (13.5, UND + .6), (13.5, 72)], False, True); stand('branch', [(19.6, 72), (19.6, UND + .6), (97, UND - .6), (103, 58), (103, 61.2), (105.5, 61.2), (105.5, 72)], False, True); stand('hall floor', [(103, 61), (HATCH[0], 61), (HATCH[0], 57.8), (103, 57.8)], False, True); stand('hall floor 2', [(HATCH[1], 61), (132, 61), (132, 57.8), (HATCH[1], 57.8)], False, True); stand('hatch', [(HATCH[0], 61), (HATCH[1], 61)]); stand('hall roof', [(105, 69.2), (131, 69.4), (133, 70), (171, 70), (173, 69.4), (192, 69.4), (192, 72), (105, 72)], False, True)
-stand('left end', [(-.5, 0), (-.5, 72)], False); stand('throat left', [(8, 114), (12.5, 114), (12.5, 82), (13.5, 72), (8, 72)], False, True); stand('throat right', [(20.5, 114), (25, 114), (25, 72), (19.6, 72), (20.5, 82)], False, True); stand('right end', [(192.5, 0), (192.5, 72)], False); stand('last floor', [(172, 61), (192, 61), (192, 57.8), (172, 57.8)], False, True)
+stand('left end', [(-.5, 0), (-.5, 72)], False); stand('throat left', [(8, 114), (12.5, 114), (12.5, 82), (13.5, 72), (8, 72)], False, True); stand('throat right', [(20.5, 114), (25, 114), (25, 72), (19.6, 72), (20.5, 82)], False, True); stand('last floor', [(172, 61), (246, 61), (246, 57.8), (172, 57.8)], False, True); stand('way roof', [(192, 69.4), (222, 69.4), (246, 71.4), (246, 74), (192, 74)], False, True)
 
 # ---- houses: a deck to walk on, a basket behind it, a roof he can run over
 def deck(p, x0, x1, y, seed=1):                          # planks lashed side by side; y: the row he walks on
@@ -181,9 +185,10 @@ und = lambda x: 69.9 if 133 < x < 171 else 60.8 if HATCH[0] < x < HATCH[1] else 
 for i, (x, y) in enumerate(ROPES):
     L = int((und(x) - y) * D)
     if L > 4: n = f'hang_{L}'; n in art or piece(n, 3, L, lambda p: (p.put(w.xx >= 0, INK), p.put((w.xx == 0) & (w.yy % 6 < 4), '8a5530'))); hang(n, x, y, -9, (1, L))
-book['rooms'] = [dict(name='The Hanging Town', at=[0, 0, 192, 72])]
-book['doors'] = [dict(name='Way to the glass house', id='Town_1', to='Right', target='Right_1', at=[188., 63.1], offset=[3., 0], size=[2., 6.])]
-book['edge'] = [-4, 0, 192, 72]; book['throats'] = [dict(picture='Emberfall_Town', at=[16.5, 98.], above=36., way=[0, 1], id='Town_0', to='', target='', enter=[16.5, 60.], reach=30.)]
+book['rooms'] = [dict(name='The Hanging Town', at=[0, 0, 246, 78])]
+import props; props.add(piece)
+book['doors'] = []
+book['edge'] = [-4, 0, 244, 78]; book['throats'] = [dict(picture='Emberfall_Town', at=[16.5, 98.], above=36., way=[0, 1], id='Town_0', to='', target='', enter=[16.5, 60.], reach=30.), dict(picture='Town_Glass', at=[218., 65.], above=14., way=[1, 0], id='Town_1', to='Glass', target='Glass_0', enter=[188., 63.1], reach=0.)]
 book['deep'] = [-20, -9, 214, 3.5]
 book['things'] = [dict(kind='rest', id='town_hall', what='The Weighing Hall', x=107.2, y=61.), dict(kind='prize', id='town_secret', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=100.2, y=57.), dict(kind='rest', id='town_checkpoint', what='The Hanging Town', x=62.6, y=36.), dict(kind='foe', id='town_kiwi_1', what='Enemies/Kiwi/Kiwi', x=70., y=15.7), dict(kind='foe', id='town_scav_1', what='Enemies/Scavenger/Scavenger', x=62., y=15.7), dict(kind='foe', id='town_kiwi_2', what='Enemies/Kiwi/Kiwi', x=89., y=35.2), dict(kind='foe', id='town_scav_2', what='Enemies/Scavenger/Scavenger', x=112., y=37.7), dict(kind='foe', id='town_weaver_1', what='Enemies/Town/Weaver', x=48.2, y=23.), dict(kind='foe', id='town_weaver_2', what='Enemies/Town/Weaver', x=52.5, y=44.), dict(kind='foe', id='town_weaver_3', what='Enemies/Town/Weaver', x=101., y=44.), dict(kind='money', id='town_money_1', what='', x=35., y=33.), dict(kind='money', id='town_money_2', what='', x=26.5, y=38.)]
 json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Town.json'), 'w'), indent=0)

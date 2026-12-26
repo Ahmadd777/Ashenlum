@@ -64,3 +64,6 @@ MonoBehaviour:
   - id: town_hall
     displayName: The Weighing Hall
     scene: Town
+  - id: glass_chest
+    displayName: The Sleeper
+    scene: Glass

@@ -262,6 +262,9 @@ public class GameManager : MonoBehaviour {
     // A scene that is let in only to get it out of the way (Throat). Nothing in it counts.
     public string Passing { get; set; }
 
+    // From the handover in a Throat until he stands in the next scene.
+    public bool Crossing { get; private set; }
+
     // Through a Throat: the scene is loaded already and nothing fades, he runs on.
     public void Cross(string sceneName, string entranceId, AsyncOperation ready) {
         activeRun.targetEntranceId = entranceId;
@@ -271,6 +274,7 @@ public class GameManager : MonoBehaviour {
         SaveNow();
         RegionCard.Expect(sceneName);
         IsLoading = true;
+        Crossing = true;
         pendingFadeIn = false;
         ready.allowSceneActivation = true;
     }
@@ -306,6 +310,7 @@ public class GameManager : MonoBehaviour {
     private IEnumerator NotifySceneReady() {
         yield return null;
         IsLoading = false;
+        Crossing = false;
         OnSceneReady?.Invoke();
     }
 

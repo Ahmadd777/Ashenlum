@@ -65,3 +65,36 @@ One sentence: **the arena is a pair of scales, and she is heavier than you.**
 - From a third of her life on: the rope frays, the pans swing, the pauses are shorter. She is the first creature in the game that shows him his own rule: the closer to the end, the stronger.
 - Her end: she takes off the belt, weight by weight, and her pan rises with every one. When the last is gone she is lighter than he is, and goes up out of the picture. No blood. The dash lies in the empty pan.
 - Until she is there, the dash lies in the gallery (`town_dash` in town.py). It has to go when she comes.
+
+### As built (2026-12-26)
+
+Health 84, three phases, a fight of about a minute. The camera stands still on the arena (it is exactly one picture wide). Whoever is thrown is in the air for almost two
+seconds, so her bill stays stuck for 2.6 s: a weak moment has to last until he can be there. Her body does not hurt while she is stuck or pulling free. "Tilt" was left out.
+Beaten, she gives the dash, and both gates stay open.
+
+## The passages between places
+
+No door, no black screen, no name plate. One picture, drawn dot for dot the same in both scenes, and he is handed over in its middle with the same speed and the same camera.
+- **Down** (abbey to town): a fall, dark in the middle, one way.
+- **Sideways, both ways** (town to glass house, and most others): a corridor that is lit and fills the whole screen, 52 units long, floor 4 units under the middle. It does not
+  have to be dark: the finished game loses one frame at most, and both sides show the same picture. **What it is made of changes on the way**: it begins as the place he leaves
+  and ends as the place he comes to. Dust and drifting things fade in there, because they are not the same on both sides. The name of the place comes when he is out of it.
+
+## The glass house on the sleeper (scene `Glass`, replaces `Right`)
+
+It is the crossroads of the game: town (left), lake, street, sky, the last stair behind the seal, the merchant's lantern. It also keeps wall jump, double jump and the spear's grave.
+
+**The one thing**: the ground is alive. All of it is one curve, her back, and it is drawn as one picture that swells in columns of whole dots. Iron does not breathe. So every gap
+between feathers and iron opens and closes, every five and a half seconds, and he learns to wait for her. **Seeds**: struck, they shoot up into a step, hold for six seconds, and wither.
+A seed that stands on her chest goes up with her chest. That is the whole vocabulary; everything else is made of these two.
+
+| Space | What it is for |
+| --- | --- |
+| 1 The fan | Grand arrival. All ribs run to one point, her face sleeps under his feet. One seed, one ledge: strike it by accident, learn it |
+| 2 The shoulder | The slope begins to move. An iron gallery that can be reached only when she has breathed in. Nothing can hurt him here |
+| 3 The chest | It moves most. Gardeners on it, a hearth on iron beside it. Seed and breath together: only both reach the high gallery |
+| 4 The galleries | Along the ribs, high up, back to the left over the fan. Glass moths, panes that break under him. Wall jump at the end, and a drop back into 1 |
+| 5 Under the wing | The crease behind the shoulder opens when she breathes in. Warm, dark, down; her heart is heard. Double jump. The way to the street |
+| 6 The tail | Long feathers as bridges over nothing. The way to the lake |
+| 7 The top of the dome | Outside, on the glass. The way to the sky, the merchant's lantern |
+| 8 The first gardener | Boss. She keeps the sleeper asleep. She cuts the seeds he grew, and he has to make her cut at the wrong moment |
