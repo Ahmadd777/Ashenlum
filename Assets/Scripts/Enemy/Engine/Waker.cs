@@ -26,7 +26,7 @@ public class Waker : RegionBoss {
     [Header("Iron")]
     [SerializeField] private int layers = 3;
     [SerializeField] private int struckDamage = 16;
-    [Tooltip("So many blows he lies under it: the next time it falls he is gone")] [SerializeField] private float lies = 3.1f, liesBare = 2f;
+    [Tooltip("So many blows he lies under it: the next time it falls he is gone")] [SerializeField] private float lies = 2.7f, liesBare = 1.8f;
     [Tooltip("How high the hammer comes to rest on his back, and how far beside it he can be and still be hit")] [SerializeField] private float back = 3f, wide = 3f;
 
     [Header("Moves")]
@@ -37,7 +37,7 @@ public class Waker : RegionBoss {
     private static bool met;
 
     private int iron, crows;
-    private bool open;
+    private bool open, leaves;
     private TinChick tin;
 
     public int Iron => iron;
@@ -82,11 +82,11 @@ public class Waker : RegionBoss {
     }
 
     private bool Grounded => transform.position.y < Floor + 0.6f;
-    private float High(Hammer h) => Fighting && !health.IsDead && Grounded && Mathf.Abs(transform.position.x - h.transform.position.x) < wide ? back : 0f;
+    private float High(Hammer h) => Fighting && !health.IsDead && !leaves && Grounded && Mathf.Abs(transform.position.x - h.transform.position.x) < wide ? back : 0f;
 
     private void Struck(Hammer h, bool onSomething) {
         if (tin != null) tin.Under(h.transform.position.x);
-        if (!onSomething || !Fighting || health.IsDead) return;
+        if (!onSomething || leaves || !Fighting || health.IsDead) return;
         open = true;
         health.TakeDamage(struckDamage, h.transform.position);
         open = false;
@@ -108,7 +108,10 @@ public class Waker : RegionBoss {
     protected override IEnumerator Down(float seconds) {
         yield return base.Down(seconds);
         contact.gameObject.SetActive(true);
-        if (crows < layers - iron) yield return Jump(Clear(player.position.x > Middle ? Left : Right), 0.55f, 4f);
+        if (crows >= layers - iron) yield break;
+        leaves = true;
+        yield return Jump(Clear(player.position.x > Middle ? Left : Right), 0.55f, 4f);
+        leaves = false;
     }
 
     protected override void Update() {
