@@ -11,6 +11,8 @@ public class RegionCard : MonoBehaviour {
     [SerializeField] private float stay = 1.9f;
     [SerializeField] private float leave = 0.9f;
 
+    private const float TitleAt = -295f, LineAt = -372f, UnderAt = -410f;
+
     private static string expected;
 
     private CanvasGroup card;
@@ -54,6 +56,11 @@ public class RegionCard : MonoBehaviour {
         if (card == null) Build();
         title.text = MapData.TitleOf(scene.name);
         under.text = LineOf(scene.name);
+        // In the book he walks on letters as tall as himself: the name goes below them, not across.
+        float down = scene.name == "Book" ? 112f : 0f;
+        title.rectTransform.anchoredPosition = new Vector2(0f, TitleAt - down);
+        line.anchoredPosition = new Vector2(0f, LineAt - down + (down > 0f ? 12f : 0f));
+        under.rectTransform.anchoredPosition = new Vector2(0f, UnderAt - down + (down > 0f ? 18f : 0f));
         title.color = Color.Lerp(DoorSign.TintOf(scene.name), Color.white, 0.6f);
         line.GetComponent<Image>().color = DoorSign.TintOf(scene.name);
         began = Time.unscaledTime + wait;
@@ -90,10 +97,10 @@ public class RegionCard : MonoBehaviour {
         card.alpha = 0f;
 
         // Low on the screen: the gate he came through fills the top.
-        title = Label("Title", -295f, 104f);
-        line = Child("Line", -372f, new Vector2(0f, 3f));
+        title = Label("Title", TitleAt, 104f);
+        line = Child("Line", LineAt, new Vector2(0f, 3f));
         line.gameObject.AddComponent<Image>().raycastTarget = false;
-        under = Label("Under", -410f, 32f);
+        under = Label("Under", UnderAt, 32f);
         under.color = new Color(1f, 0.95f, 0.86f);
     }
 

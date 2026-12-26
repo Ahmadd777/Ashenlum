@@ -94,8 +94,8 @@ public class BuildTour : MonoBehaviour {
     }
 
     // Every way from one place to the next that is walked: where he starts, which way he goes, and how far apart the two numbers of its middle are.
-    private static readonly (string from, string door, string to, float way, float apart)[] Sideways = {
-        ("Town", "Town_1", "Glass", 1f, 192f), ("Street", "Mire_1", "Glass", 1f, 198f), ("Engine", "Cinder_1", "Street", 1f, 261.75f), ("Sky", "Spires_1", "Engine", -1f, -232f), ("Sky", "Spires_2", "Book", -1f, 250f) };
+    private static readonly (string from, string door, string to, float way, float apart, Vector2 at)[] Sideways = {
+        ("Town", "Town_1", "Glass", 1f, 192f, default), ("Street", "Mire_1", "Glass", 1f, 198f, default), ("Engine", "Cinder_1", "Street", 1f, 261.75f, default), ("Sky", "Spires_1", "Engine", -1f, -232f, default), ("Sky", "Spires_2", "Book", -1f, 250f, new Vector2(37f, 77f)) };
 
     private IEnumerator Walk() {
         QualitySettings.vSyncCount = 1;
@@ -106,6 +106,8 @@ public class BuildTour : MonoBehaviour {
         GameManager.Instance.GoToScene(p.from, p.door);
         while (SceneManager.GetActiveScene().name != p.from) yield return null;
         yield return new WaitForSecondsRealtime(4f);
+        // Where the way begins behind a jump he is put down after it.
+        if (p.at != default) { GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>().position = p.at; yield return new WaitForSecondsRealtime(1f); }
         for (int trip = 1; trip <= 6; trip++) {
             bool there = trip % 2 == 1;
             string to = there ? p.to : p.from;
@@ -117,7 +119,7 @@ public class BuildTour : MonoBehaviour {
             int after = -1;
             float began = Time.realtimeSinceStartup, crossed = -1f, still = 0f, worst = 0f, slowest = 99f;
             Rigidbody2D hero = null;
-            while (Time.realtimeSinceStartup - began < 12f && (crossed < 0f || Time.realtimeSinceStartup - crossed < 1.6f)) {
+            while (Time.realtimeSinceStartup - began < 12f && (crossed < 0f || Time.realtimeSinceStartup - crossed < 1.1f)) {
                 yield return null;
                 float took = Time.unscaledDeltaTime * 1000f, at = Time.realtimeSinceStartup - began;
                 if (crossed < 0f && SceneManager.GetActiveScene().name == to) crossed = Time.realtimeSinceStartup;
