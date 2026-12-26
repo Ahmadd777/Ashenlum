@@ -12,7 +12,8 @@ public static partial class PlaceBuilder {
     [Serializable] private class Frozen { public string file; public float x, y; public float[] box; }
     [Serializable] private class Watcher { public string file; public float x, y; }
     [Serializable] private class Lantern { public string id; public float x, y; }
-    [Serializable] private class TwoSides { public float day, night, thick; public Gap[] holes; public Sky2[] sheets; public Glow[] windows; public Frozen thaw; public Watcher[] others; public Lantern lamp; }
+    [Serializable] private class TwoSides { public float day, night, thick; public Gap[] holes; public Sky2[] sheets; public Glow[] windows; public Frozen thaw; public Watcher[] others; public Lantern lamp; public Gap[] thin; public Meet meet; }
+    [Serializable] private class Meet { public float left, right, at; public float[] walls; }
     [Serializable] private class LakeBook { public TwoSides lake; }
 
     [MenuItem("Ashenlum/Places/The lake with two sides")]
@@ -111,6 +112,19 @@ public static partial class PlaceBuilder {
             r.transform.position = new Vector3(t.position.x, l.night - middle - (t.position.y - (l.day - middle)), 0f);
         }
 
+        Facing(l);
+
+        // WHERE IT BREAKS. What stands on it goes down with it: the kneeling birds, the snow, the blocks, and the dark ones under them.
+        Transform broken = RegionKit.Child(root, "Thin ice");
+        var thin = broken.gameObject.AddComponent<ThinIce>();
+        Pairs(thin, "free", l.thin.Select(h => new Vector2(h.left, h.right)).ToArray());
+        Vector2 centre = new(0.5f, 0.5f);
+        MireAssets.Set(thin, "rim", Held("rim", centre), "cracks", Enumerable.Range(0, 3).Select(i => (Object)Held("crack_" + i, centre)).ToArray(),
+            "gaps", Enumerable.Range(0, 4).Select(i => (Object)Held("gap_" + i, centre)).ToArray(), "film", film,
+            "ices", ices.Concat(under.Cast<Transform>()).Select(t => (Object)t.GetComponent<SpriteRenderer>()).ToArray(),
+            "slabs", Object.FindObjectsByType<PolygonCollider2D>(FindObjectsSortMode.None).Where(c => c.name.StartsWith("day ice ") || c.name.StartsWith("night ice ")).Cast<Object>().ToArray(),
+            "loose", Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Where(r => Loose(r, l)).Cast<Object>().ToArray());
+
         var twins = RegionKit.Child(root, "Twins").gameObject.AddComponent<LakeTwins>();
         MireAssets.Set(twins, "pale", Shaded("LakePale", "Ashenlum/LakePale"));
         so = new SerializedObject(twins);
@@ -121,9 +135,50 @@ public static partial class PlaceBuilder {
         }
         Fill("still", RegionKit.Scenery);
         // The ice itself lies on the line: it is its own twin. The ways to the other places are solid rock.
-        Fill("without", new[] { sky, skins, panes, under }.Concat(Object.FindObjectsByType<Throat>(FindObjectsSortMode.None).Select(t => t.transform))
+        Fill("without", new[] { sky, skins, panes, under, broken }.Concat(Object.FindObjectsByType<Throat>(FindObjectsSortMode.None).Select(t => t.transform))
             .Concat(ices).ToArray());
         so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // WHERE THE TWO OF THEM MEET. The walls stand on both sides of the ice at once, and nothing is shut before the fight begins: he can come from either end.
+    private static void Facing(TwoSides l) {
+        Transform t = RegionKit.Child(RegionKit.Root, "Where they meet");
+        var gates = new Object[2];
+        Sprite ice = Held("icewall", new Vector2(0.5f, 0f));
+        for (int i = 0; i < 2; i++) {
+            var g = new GameObject(i == 0 ? "Wall of ice, in" : "Wall of ice, on");
+            g.transform.SetParent(t, false);
+            foreach (float level in new[] { l.day, l.night }) {
+                SpriteRenderer look = Picture(g.transform, "icewall", l.meet.walls[i], level, 3);
+                look.sprite = ice;
+                look.flipX = i == 1;
+                look.gameObject.layer = LayerMask.NameToLayer("Ground");
+                MireAssets.Box(look.gameObject, new Vector2(0f, 20f), new Vector2(1.8f, 40f), false);
+            }
+            gates[i] = g;
+        }
+        foreach (OtherSelf old in Object.FindObjectsByType<OtherSelf>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(old.gameObject);
+        var one = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(IceAssets.Boss))).GetComponent<OtherSelf>();
+        one.transform.position = new Vector3(l.meet.at, l.night, 0f);
+        Transform Edge(string name, float x) { Transform e = RegionKit.Child(t, name); e.position = new Vector3(x, l.day, 0f); return e; }
+        MireAssets.Set(one, "leftEdge", Edge("Left edge", l.meet.left), "rightEdge", Edge("Right edge", l.meet.right));
+
+        Transform room = RegionKit.Child(RegionKit.Root, "Encounter His other self");
+        room.position = new Vector3(l.meet.at, l.day + 60f, 0f);
+        // Nobody walks into this one: the meeting begins it.
+        MireAssets.Box(room.gameObject, Vector2.zero, Vector2.one, true);
+        var meets = room.gameObject.AddComponent<RegionEncounter>();
+        MireAssets.Set(meets, "bossId", "MirrorKnight", "boss", one, "music", "BossMirror", "stillPicture", true, "middle", new Vector2(l.meet.at, l.day + 4.6f), "onTouch", false, "wayOn", false, "gates", gates,
+            "gifts", new Object[] { AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Talismen/MaxHealth+25.asset"), AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/Strengths/StrengthUpgrade.asset") });
+        MireAssets.Set(RegionKit.Child(RegionKit.Root, "The meeting").gameObject.AddComponent<LakeMeeting>(), "other", one, "fight", meets);
+    }
+
+    // Small things that stand on a stretch that can break.
+    private static bool Loose(SpriteRenderer r, TwoSides l) {
+        Bounds b = r.bounds;
+        if (b.size.x > 7f || b.size.y > 7f || r.sortingOrder < -7 || r.sortingOrder >= 40 || r.GetComponentInParent<Collider2D>() != null || r.GetComponentInParent<Throat>() != null) return false;
+        bool stands = Mathf.Abs(b.min.y - l.day) < 0.7f || Mathf.Abs(b.min.y - l.night) < 0.7f;
+        return stands && l.thin.Any(t => b.center.x > t.left && b.center.x < t.right);
     }
 
     private static void Pairs(Object on, string field, Vector2[] values) {

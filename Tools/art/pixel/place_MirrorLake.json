@@ -956,7 +956,7 @@
 "kind": "rest",
 "id": "lake_checkpoint",
 "what": "Mirror Lake",
-"x": 53.0,
+"x": 46.0,
 "y": 100.0
 },
 {
@@ -1014,6 +1014,41 @@
 "what": "",
 "x": 184.0,
 "y": 100.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_0",
+"what": "Enemies/Lake/Ice Crane",
+"x": 62.0,
+"y": 100.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_1",
+"what": "Enemies/Lake/Slider",
+"x": 90.0,
+"y": 0.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_2",
+"what": "Enemies/Lake/Slider",
+"x": 125.0,
+"y": 0.0
+},
+{
+"kind": "foe",
+"id": "lake_foe_3",
+"what": "Enemies/Lake/Anchor Man",
+"x": 123.4,
+"y": 107.6
+},
+{
+"kind": "foe",
+"id": "lake_foe_4",
+"what": "Enemies/Lake/Anchor Man",
+"x": 151.0,
+"y": 10.0
 }
 ],
 "seeds": [],
@@ -1631,6 +1666,25 @@
 }
 ],
 "ledges": [],
+"thin": [
+{
+"left": 43.0,
+"right": 66.6
+},
+{
+"left": 167.4,
+"right": 210.8
+}
+],
+"meet": {
+"left": 174.0,
+"right": 210.0,
+"at": 192.0,
+"walls": [
+172.9,
+211.1
+]
+},
 "thaw": {
 "file": "plug",
 "x": 141.0,

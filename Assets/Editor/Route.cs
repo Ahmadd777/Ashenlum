@@ -102,6 +102,7 @@ public static class Route {
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
                 case "climb": yield return Climb(Number(w[1])); break;
                 case "slay": yield return Slay(Number(w[1])); break;
+                case "mirror": yield return Mirrored(Number(w[1])); break;
                 case "spell": yield return Spelled(Number(w[1])); break;
                 case "page": yield return Written(Number(w[1])); break;
                 case "breath": while (Sleeper.Breath < Number(w[1])) yield return null; break;
@@ -431,6 +432,52 @@ public static class Route {
     }
 
     // Against any small creature: keeps two units away, strikes, and jumps when the warning is nearly over.
+    // Against his other self. He sees everything a little late, like somebody who plays it for the second time.
+    private static IEnumerator Mirrored(float most) {
+        const float Late = 0.2f;
+        OtherSelf it = null;
+        float began = Time.time;
+        while (it == null || !it.Fighting) { it = Object.FindFirstObjectByType<OtherSelf>(); if (Time.time - began > 12f) { Note("nobody to fight"); yield break; } yield return null; }
+        SpriteClips clips = it.GetComponentInChildren<SpriteClips>();
+        string saw = "", now = "";
+        float since = 0f, blow = 0f, said = 0f, held = 0f;
+        began = Time.time;
+        int hp = health.CurrentHP, hits = 0, its = it.Health.CurrentHP, through = 0;
+        bool under = Lake.Below;
+        while (it != null && !it.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float x = it.transform.position.x, me = hero.position.x, near = Mathf.Abs(x - me), side = Mathf.Sign(x - me);
+            if (clips.Now != saw) { saw = clips.Now; since = 0f; }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            if (Lake.Below != under) { under = Lake.Below; through++; }
+            bool stands = movement.LastOnGroundTime > 0f, apart = it.Below != Lake.Below, open = now is "spent" or "stagger" or "land" or "fall", leaps = false;
+            float want = me, gap = ThinIce.Here.Nearest(me), comes = it.ComesAt;
+            if (!apart) {
+                want = open ? x - side * 1.7f : now is "tell" or "tell2" ? x - side * 8f : now == "hang" ? comes + (me > comes ? 5f : -5f) : now is "low" ? me : x - side * 5f;
+                if (now == "dash" && near < 7f || saw == "dive" && it.transform.position.y - hero.position.y < 6f) leaps = true;
+            } else if (!float.IsNaN(comes)) want = comes + (me > comes ? 4.5f : -4.5f);
+            else if (!float.IsNaN(gap) && Mathf.Abs(gap - me) < 12f) want = gap;
+            foreach (IceWave wv in Object.FindObjectsByType<IceWave>(FindObjectsSortMode.None)) if (Mathf.Abs(wv.transform.position.x - me) < 3f && Mathf.Abs(wv.transform.position.y - hero.position.y) < 3f) leaps = true;
+            foreach (Upthrust u in Object.FindObjectsByType<Upthrust>(FindObjectsSortMode.None)) if (Mathf.Abs(u.transform.position.x - me) < 2f) want = u.transform.position.x + (me > 192f ? -3.5f : 3.5f);
+            want = Mathf.Clamp(want, 175.5f, 208.5f);
+            // Not into a hole by mistake.
+            if (!apart && stands && !float.IsNaN(gap) && Mathf.Abs(gap - me) < 4.2f && Mathf.Sign(gap - me) == Mathf.Sign(want - me) && Mathf.Abs(want - me) > 0.5f) leaps = true;
+            way = Mathf.Abs(want - me) < 0.35f ? 0f : Mathf.Sign(want - me);
+            held = leaps && stands ? 0.3f : held - Time.deltaTime;
+            jump = held > 0f;
+            strike = false;
+            blow -= Time.deltaTime;
+            if (!apart && near < 2.9f && blow <= 0f && Mathf.Abs(it.transform.position.y + 0.8f - hero.position.y) < 1.8f) { strike = true; blow = 0.42f; way = side * 0.2f; }
+            if (it.Health.CurrentHP < its) { hits++; its = it.Health.CurrentHP; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart, it {it.Doing}"); hp = health.CurrentHP; }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, it {it.Health.CurrentHP} phase {it.Phase} {it.Doing} {clips.Now} at {x:0.0},{it.transform.position.y:0.0} he {me:0.0},{hero.position.y:0.0} hits {hits} hp {health.CurrentHP} through {through}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note(it == null || it.Health.IsDead ? $"IT KNEELS after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}, through {through}" : $"NOT WON: it {it.Health.CurrentHP}, he {health.CurrentHP}, {Time.time - began:0} s, hits {hits}, through {through}");
+    }
+
     private static IEnumerator Slay(float seconds) {
         EnemyHealth foe = null;
         float near = 30f;

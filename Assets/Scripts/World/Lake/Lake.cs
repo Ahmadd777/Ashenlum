@@ -50,7 +50,7 @@ public class Lake : MonoBehaviour {
 
     public bool InHole(float x, float spare = 0f) {
         foreach (Vector2 h in holes) if (x > h.x + spare && x < h.y - spare) return true;
-        return false;
+        return ThinIce.Here != null && ThinIce.Here.Open(x);
     }
 
     private void Awake() => Here = this;

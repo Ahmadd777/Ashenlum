@@ -19,6 +19,16 @@ public class LakeTwins : MonoBehaviour {
     private Transform view, hero;
     private float next;
 
+    // Something that never moved begins to.
+    public void Loosen(SpriteRenderer r) {
+        foreach (Pair p in pairs) if (p.of == r) p.fixedOne = false;
+    }
+
+    // It has gone its own way: nobody walks under him now.
+    public bool Alone { get; set; }
+    // He gave it some of his light. Since then its fire is as warm as his.
+    public bool Warm { get; set; }
+
     // Where his other self hangs, for whoever wants to look at it.
     public SpriteRenderer Other { get; private set; }
 
@@ -63,14 +73,14 @@ public class LakeTwins : MonoBehaviour {
         SpriteRenderer r = p.of, t = p.twin;
         Vector3 at = r.transform.position;
         // Shown is only what is really drawn: his own picture can be replaced by a lower one.
-        t.enabled = r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff && (p.fixedOne || view == null || Mathf.Abs(at.x - view.position.x) < Near);
+        t.enabled = !(p.hero && Alone) && r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff && (p.fixedOne || view == null || Mathf.Abs(at.x - view.position.x) < Near);
         if (!t.enabled) return;
         bool below = lake.IsBelow(at.y);
         t.sprite = r.sprite;
         t.flipX = r.flipX;
         t.flipY = !r.flipY;
         t.color = p.hero ? r.color : r.color * (below ? night : day);
-        t.sharedMaterial = p.hero && pale != null ? pale : r.sharedMaterial;
+        t.sharedMaterial = p.hero && pale != null && !Warm ? pale : r.sharedMaterial;
         t.sortingLayerID = r.sortingLayerID;
         t.sortingOrder = r.sortingOrder;
         t.maskInteraction = r.maskInteraction;

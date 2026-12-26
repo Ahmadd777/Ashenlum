@@ -92,6 +92,44 @@ def film(p, k):                                          # what closes a hole: a
     r = np.random.default_rng(4)
     for i in range(9): x, y = r.integers(4, W - 4), (r.integers(0, H) - k * H / 8 * (1 + i % 2)) % H; f = 1 - abs(y - m) / m; f > .25 and p.put((np.abs(xx - x) + np.abs(yy - y)) < (1.6 if f > .7 else .9), 'dff4ff' if i % 2 else '9cc8ea')
 for k in range(8): piece(f'film_{k}', 5 * D, 44, lambda p: film(p, k))
+# Where a crane, or he himself from below, breaks it. The gap is a shape that is cut out of the ice; cracks and broken plates lie over it. Middle of the ice = middle of the picture
+def ragged(s, half): yy = w.yy; k = yy / 5.; return half + 2.6 * np.sin(k * 1.9 + s * 2) + 1.7 * np.sin(k * 4.3 + s) - 2.5 * np.abs((yy - w.H / 2) / 16.)
+def gap(p, half): x = w.xx - w.W / 2; p.put((x > -ragged(1, half)) & (x < ragged(2, half)) & (np.abs(w.yy - w.H / 2) < 17), 'ffffff')
+for k, half in enumerate((9, 20, 30, 39)): piece(f'gap_{k}', 96, 56, lambda p: gap(p, half))
+def crack(p, k):
+    r = np.random.default_rng(6); M = w.H / 2; T = M - 12; c = 48
+    for i, (dx, L) in enumerate(((-1, 13), (1, 15), (-1, 26), (1, 27), (-1, 39), (1, 38), (0, 5))):
+        if i // 2 > k and i < 6: continue
+        x, y = c + dx * 2, T; q = [(x, y)]
+        while abs(q[-1][0] - c) < L and q[-1][1] < M + 11: q.append((q[-1][0] + dx * r.integers(2, 6) + r.integers(-1, 2), q[-1][1] + r.integers(1, 6 if i > 1 else 8)))
+        q = [(float(a), float(min(b, M + 11))) for a, b in q]; p.line([(a + 1, b + 1) for a, b in q], '27497c'); p.line(q, 'ffffff', 2 if k > 1 and i < 4 else 1)
+    p.put((np.abs(w.xx - c) < (10, 24, 38)[k]) & (np.abs(w.yy - T) < 1) & (np.sin(w.xx * 1.7) > -.2), 'ffffff')
+for k in range(3): piece(f'crack_{k}', 96, 56, lambda p: crack(p, k))
+def rim(p):                                              # plates that were pushed up when it broke
+    xx, yy = w.xx, w.yy; M = w.H / 2; T = M - 12
+    for s, a in ((-1, 1), (1, 2)): e = 48 + s * ragged(a, 39); m = (np.abs(yy - M) < 11.5) & (s * (xx - e) >= 0) & (s * (xx - e) < 2.4); p.put(m, 'dff1f6'); p.put(m & (yy > M + 4), '8fbcd4')
+    for x, d, h, wd in ((7, -1, 13, 7), (15, 1, 9, 6), (88, 1, 14, 7), (80, -1, 8, 6)): p.poly([(x - wd, T + 3), (x + d * 5 - 2, T - h), (x + d * 5 + 2, T - h + 2), (x + wd, T + 3)], '8fbcd4'); p.poly([(x - wd, T + 3), (x + d * 5 - 2, T - h), (x - 1, T + 3)], 'e6f3f8'); p.line([(x + d * 5 - 2, T - h), (x + d * 5 + 2, T - h + 2)], 'ffffff')
+piece('rim', 96, 56, rim)
+lake['thin'] = [dict(left=43., right=66.6), dict(left=167.4, right=210.8)]              # only here is there nothing on either side
+# The small wave that runs over the ice when the anchor comes down, and freezes as it goes
+def ripple(p, k):
+    xx, yy = w.xx, w.yy; H = w.H - 4; h = (16, 24, 20)[k]; o = [(5, 0), (12, h * .5), (20, h * .95), (28, h * .96), (33, h * .62)]; i = [(33, h * .62), (26, h * .66), (23, h * .4), (28, 0)]; q = curve([(x, H - y) for x, y in o]).tolist() + curve([(x, H - y) for x, y in i]).tolist(); m = p.poly(q, '7eacc8'); d = nd.distance_transform_edt(np.pad(m, ((0, 1), (0, 0)), constant_values=True))[:-1]; p.put(m & (d > 3), '5b8bb2'); p.put(m & (d > 5), '8fbcd4'); p.put(m & (d < 1.8), 'ffffff'); e = nd.binary_dilation(m) & ~m & (yy < H); p.put(e, '2f5080')
+    for a, b in ((36, 6), (39, 13), (34, 24 - k * 2)): p.put(np.hypot(xx - a - k, yy - H + b) < 1.5, 'ffffff')
+for k in range(3): piece(f'ripple_{k}', 48, 34, lambda p: ripple(p, k))
+# What he sends up from below, the mark it leaves before, and the walls that grow when the two of them meet
+def spear(p):
+    xx, yy = w.xx, w.yy; H = w.H
+    for x, h, wd, l in ((9, 34, 8, -2), (25, 40, 9, 2), (17, 62, 13, 0)): p.poly([(x - wd / 2 - 1, H), (x + l - 1, H - h - 1), (x + l + 1, H - h - 1), (x + wd / 2 + 1, H)], '27497c'); p.poly([(x - wd / 2, H), (x + l, H - h), (x + wd / 2, H)], '7eacc8'); p.poly([(x - wd / 2, H), (x + l, H - h), (x - 1, H)], 'dff1f6'); p.line([(x + l, H - h), (x - wd / 2, H)], 'ffffff')
+piece('spear', 34, 66, spear)
+piece('knock_mark', 40, 8, lambda p: (p.put(np.hypot((w.xx - 20) / 19., (w.yy - 4) / 3.4) < 1, '58b4ff'), p.put(np.hypot((w.xx - 20) / 15., (w.yy - 4) / 2.) < 1, 'eefaff')) and None)
+def icewall(p):
+    xx, yy = w.xx, w.yy; H, W = w.H, w.W; r = np.random.default_rng(3)
+    for i, (x, h, wd, l) in enumerate(((9, 190, 17, 3), (31, 228, 16, -3), (20, 276, 22, 1), (5, 84, 12, -2), (36, 116, 12, 2), (14, 128, 13, 0), (28, 66, 14, 1))):
+        a, b, c, d = (x - wd / 2, H), (x - wd / 2 + l * .6, H - h * .86), (x + l, H - h), (x + wd / 2 + l * .6, H - h * .82); q = [a, b, c, d, (x + wd / 2, H)]; p.poly([(u + (-1 if u < x else 1), v - 1) for u, v in q], '2f5080'); p.poly(q, '7eacc8'); p.poly([a, b, c, (x + l * .5, H - h * .8), (x - 1, H)], 'c4e2ec'); p.poly([(x + wd * .2, H), (x + wd * .2 + l * .6, H - h * .8), d, (x + wd / 2, H)], '5b8bb2'); p.line([a, b, c], 'ffffff')
+        for k in range(3): y = H - h * r.uniform(.15, .75); p.line([(x - wd * .3, y), (x + wd * .2, y - 6)], 'eefaff')
+piece('icewall', 44, 280, icewall)
+lake['meet'] = dict(left=174., right=210., at=192., walls=[172.9, 211.1])
+piece('ice_piece', 24, 20, lambda p: (p.poly([(3, 8), (9, 3), (18, 5), (21, 11), (15, 17), (5, 15)], 'a3c9da'), p.poly([(9, 3), (18, 5), (14, 10), (6, 9)], 'dff1f6'), p.poly([(14, 10), (21, 11), (15, 17)], '5b8bb2'), p.line([(3, 8), (9, 3), (18, 5)], 'ffffff')) and None)
 
 # ==== WHAT STANDS ON THE DAY SIDE ====
 def wave(p, X, Y, outer, inner, sd, drips=()):           # a wave that stopped. outer and inner run from the foot to the tip and back
@@ -217,12 +255,12 @@ def lantern(p):                                          # it went out a long ti
     xx, yy = w.xx, w.yy; m = (np.abs(xx - 13.5) < 1.6) & (yy > 18); p.put(m, '7d8fb8'); p.put(m & (xx > 13.5), '4a5a86'); p.put((np.abs(xx - 13.5) < 6) & (yy > 56), '7d8fb8'); p.put((np.abs(xx - 13.5) < 8) & (yy > 59), '5a6b98'); q = p.poly([(6, 7), (21, 7), (19, 20), (8, 20)], 'dfeefc'); p.put(q & (xx > 14), 'b4cbe6'); p.put(edge(q, 0, 1) | edge(q, 0, -1), '5a6b98'); p.poly([(4, 7), (23, 7), (17, 1), (10, 1)], '7d8fb8'); p.put((yy > 19) & (yy < 23) & (np.abs(xx - 13.5) < 7), '5a6b98'); p.put(np.hypot(xx - 13.5, yy - 15) < 3, 'ffffff')
 piece('lantern', 27, 62, lantern); lake['lamp'] = dict(id='lake_lamp', x=147., y=10.)
 import props; props.add(piece)
-book['things'] = [dict(kind='rest', id='lake_checkpoint', what='Mirror Lake', x=53., y=100.), dict(kind='rest', id='lake_mirror_checkpoint', what='The Other Side', x=170., y=0.), dict(kind='prize', id='lake_hold_slot', what='good|Assets/Data/Talismen/Talisman Slot.asset', x=150., y=128.2)]
+book['things'] = [dict(kind='rest', id='lake_checkpoint', what='Mirror Lake', x=46., y=100.), dict(kind='rest', id='lake_mirror_checkpoint', what='The Other Side', x=170., y=0.), dict(kind='prize', id='lake_hold_slot', what='good|Assets/Data/Talismen/Talisman Slot.asset', x=150., y=128.2)]
 for i, (x, y) in enumerate(((75.4, 101.2), (90., 9.8), (123.6, 107.8), (129., 0.), (153., 25.8), (184., 100.))): book['things'].append(dict(kind='money', id=f'lake_money_{i + 1}', what='', x=x, y=y))
-FOES = (('Ice Crane', 63.6, 100.), ('Slider', 88., 0.), ('Wave Knight', 123.2, 107.7), ('Slider', 124., 0.), ('Wave Knight', 153.5, 10.), ('Ice Crane', 186., 100.), ('Ice Crane', 204., 100.))
+FOES = (('Ice Crane', 62., 100.), ('Slider', 90., 0.), ('Slider', 125., 0.), ('Anchor Man', 123.4, 107.6), ('Anchor Man', 151., 10.))
 
 if __name__ == '__main__':
-    for i, (what, x, y) in enumerate(FOES): '--foes' in sys.argv and book['things'].append(dict(kind='foe', id=f'lake_foe_{i}', what='Enemies/Lake/' + what, x=x, y=y))
+    for i, (what, x, y) in enumerate(FOES): book['things'].append(dict(kind='foe', id=f'lake_foe_{i}', what='Enemies/Lake/' + what, x=x, y=y))
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_MirrorLake.json'), 'w'), indent=0)
     im = Image.new('RGBA', (W_ * D, 84 * D), (0, 0, 0, 255)); mid = 42 * D        # as he sees it: day above, night hanging
     def lay(q, x, y):

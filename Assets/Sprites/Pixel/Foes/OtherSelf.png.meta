@@ -1,0 +1,2145 @@
+fileFormatVersion: 2
+guid: 5123d328525242149bcf7831ccc76179
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8737474745593784124
+    second: OtherSelf_0
+  - first:
+      213: 7188877761896647370
+    second: OtherSelf_1
+  - first:
+      213: -1047524632417404284
+    second: OtherSelf_2
+  - first:
+      213: -4240505027918224022
+    second: OtherSelf_3
+  - first:
+      213: 7681962321646512338
+    second: OtherSelf_4
+  - first:
+      213: -2008907451959239070
+    second: OtherSelf_5
+  - first:
+      213: 653459993019932819
+    second: OtherSelf_6
+  - first:
+      213: 8283634715145616479
+    second: OtherSelf_7
+  - first:
+      213: 2006799387475589417
+    second: OtherSelf_8
+  - first:
+      213: -662552225716297720
+    second: OtherSelf_9
+  - first:
+      213: -6116957085969543934
+    second: OtherSelf_10
+  - first:
+      213: 2435493635551763837
+    second: OtherSelf_11
+  - first:
+      213: 3286394828561212045
+    second: OtherSelf_12
+  - first:
+      213: 8915672124539761039
+    second: OtherSelf_13
+  - first:
+      213: -6033421289262503777
+    second: OtherSelf_14
+  - first:
+      213: -1082623552633097634
+    second: OtherSelf_15
+  - first:
+      213: 7993690073487601622
+    second: OtherSelf_16
+  - first:
+      213: -683452963571373260
+    second: OtherSelf_17
+  - first:
+      213: -1961068506185725015
+    second: OtherSelf_18
+  - first:
+      213: -1635481418505633623
+    second: OtherSelf_19
+  - first:
+      213: 8509057833728947252
+    second: OtherSelf_20
+  - first:
+      213: 2524979822853879733
+    second: OtherSelf_21
+  - first:
+      213: -7146221992444801660
+    second: OtherSelf_22
+  - first:
+      213: 3889507867561335842
+    second: OtherSelf_23
+  - first:
+      213: -4648192293576606238
+    second: OtherSelf_24
+  - first:
+      213: -7106493408482333976
+    second: OtherSelf_25
+  - first:
+      213: -2917412816719872653
+    second: OtherSelf_26
+  - first:
+      213: -6623173451482031876
+    second: OtherSelf_27
+  - first:
+      213: 4333292783883385073
+    second: OtherSelf_28
+  - first:
+      213: 4422217437242257327
+    second: OtherSelf_29
+  - first:
+      213: -1551103437855349743
+    second: OtherSelf_30
+  - first:
+      213: 356729495428108088
+    second: OtherSelf_31
+  - first:
+      213: -4409737106627668605
+    second: OtherSelf_32
+  - first:
+      213: -2275757397588829389
+    second: OtherSelf_33
+  - first:
+      213: -1298267102437824820
+    second: OtherSelf_34
+  - first:
+      213: -851501476897643136
+    second: OtherSelf_35
+  - first:
+      213: 3126295519535395945
+    second: OtherSelf_36
+  - first:
+      213: 7208402084392425374
+    second: OtherSelf_37
+  - first:
+      213: -5412193549832341850
+    second: OtherSelf_38
+  - first:
+      213: -7373428147801046657
+    second: OtherSelf_39
+  - first:
+      213: 7950006393786152500
+    second: OtherSelf_40
+  - first:
+      213: 6699461473088666819
+    second: OtherSelf_41
+  - first:
+      213: -3483365464808152311
+    second: OtherSelf_42
+  - first:
+      213: 4676122384975029326
+    second: OtherSelf_43
+  - first:
+      213: 3079859609237681780
+    second: OtherSelf_44
+  - first:
+      213: 2220157129127490071
+    second: OtherSelf_45
+  - first:
+      213: 4989092621172786032
+    second: OtherSelf_46
+  - first:
+      213: 6328616266969039783
+    second: OtherSelf_47
+  - first:
+      213: 1893367326715005341
+    second: OtherSelf_48
+  - first:
+      213: -6328476096035842442
+    second: OtherSelf_49
+  - first:
+      213: -3844723548565768248
+    second: OtherSelf_50
+  - first:
+      213: 6069720000613439275
+    second: OtherSelf_51
+  - first:
+      213: -992413196232995637
+    second: OtherSelf_52
+  - first:
+      213: 7799355887443808516
+    second: OtherSelf_53
+  - first:
+      213: -2754056875830989366
+    second: OtherSelf_54
+  - first:
+      213: 8005809390801042603
+    second: OtherSelf_55
+  - first:
+      213: 3582508649388632317
+    second: OtherSelf_56
+  - first:
+      213: -4565029862638988908
+    second: OtherSelf_57
+  - first:
+      213: -6910058681790773830
+    second: OtherSelf_58
+  - first:
+      213: -4322693739168531728
+    second: OtherSelf_59
+  - first:
+      213: -7510243988978594436
+    second: OtherSelf_60
+  - first:
+      213: 4454135845045858950
+    second: OtherSelf_61
+  - first:
+      213: -6106452582901633714
+    second: OtherSelf_62
+  - first:
+      213: 5652695559386740812
+    second: OtherSelf_63
+  - first:
+      213: 5588409357714756966
+    second: OtherSelf_64
+  - first:
+      213: 5514666072120361424
+    second: OtherSelf_65
+  - first:
+      213: -8302167382841612642
+    second: OtherSelf_66
+  - first:
+      213: -1055733945247413033
+    second: OtherSelf_67
+  - first:
+      213: -1422164817755624025
+    second: OtherSelf_68
+  - first:
+      213: 8254665299172724095
+    second: OtherSelf_69
+  - first:
+      213: -5713451543078870124
+    second: OtherSelf_70
+  - first:
+      213: 2402413394744021463
+    second: OtherSelf_71
+  - first:
+      213: -381026858431129580
+    second: OtherSelf_72
+  - first:
+      213: 4935403257417880633
+    second: OtherSelf_73
+  - first:
+      213: -6548213845874643925
+    second: OtherSelf_74
+  - first:
+      213: 6965740545996758148
+    second: OtherSelf_75
+  - first:
+      213: -2500751195144390423
+    second: OtherSelf_76
+  - first:
+      213: -2634316701713937874
+    second: OtherSelf_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: OtherSelf_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 653
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37601decfeb14970800000000000000
+      internalID: 8737474745593784124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_1
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 653
+        width: 36
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca0e837c3604c360800000000000000
+      internalID: 7188877761896647370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_2
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 653
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48af94795e17671f0800000000000000
+      internalID: -1047524632417404284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_3
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 653
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a652daee423b625c0800000000000000
+      internalID: -4240505027918224022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_4
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 653
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d8ecafd700db9a60800000000000000
+      internalID: 7681962321646512338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_5
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 653
+        width: 34
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e955be05dee14e0800000000000000
+      internalID: -2008907451959239070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_6
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 653
+        width: 46
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 390e1e6c66e811900800000000000000
+      internalID: 653459993019932819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_7
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 653
+        width: 46
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c395582e165f270800000000000000
+      internalID: 8283634715145616479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_8
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 653
+        width: 46
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92934f1196599db10800000000000000
+      internalID: 2006799387475589417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_9
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 657
+        width: 45
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8002905d2442ec6f0800000000000000
+      internalID: -662552225716297720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_10
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 653
+        width: 44
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d0a7870f33c1ba0800000000000000
+      internalID: -6116957085969543934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_11
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 653
+        width: 46
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d99c7ce8c9cc120800000000000000
+      internalID: 2435493635551763837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_12
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 529
+        width: 44
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82621c3fae9b9d20800000000000000
+      internalID: 3286394828561212045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_13
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 533
+        width: 45
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f817b0d5f84dabb70800000000000000
+      internalID: 8915672124539761039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_14
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 529
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98aa39cd4bf44ca0800000000000000
+      internalID: -6033421289262503777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_15
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 529
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5235d76d9fb9f0f0800000000000000
+      internalID: -1082623552633097634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_16
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 529
+        width: 48
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df6bcaf4ca4fee60800000000000000
+      internalID: 7993690073487601622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_17
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 529
+        width: 76
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43be3a59623e386f0800000000000000
+      internalID: -683452963571373260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_18
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 519
+        width: 60
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab08947592e8c4e0800000000000000
+      internalID: -1961068506185725015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_19
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 528
+        width: 52
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a04835a05a9d49e0800000000000000
+      internalID: -1635481418505633623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 529
+        width: 47
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4343ba0540f361670800000000000000
+      internalID: 8509057833728947252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_21
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 529
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7fb3e55c78a0320800000000000000
+      internalID: 2524979822853879733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_22
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 526
+        width: 59
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d4e3ec5f483dc90800000000000000
+      internalID: -7146221992444801660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_23
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 509
+        width: 61
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c941d4cce4af530800000000000000
+      internalID: 3889507867561335842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_24
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 405
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed78a57cbd4e7fb0800000000000000
+      internalID: -4648192293576606238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_25
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 405
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea61c495e9a06d90800000000000000
+      internalID: -7106493408482333976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_26
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 405
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d7d3410844387d0800000000000000
+      internalID: -2917412816719872653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_27
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 405
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf89d9246d2c514a0800000000000000
+      internalID: -6623173451482031876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_28
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 405
+        width: 63
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8f12304d2f22c30800000000000000
+      internalID: 4333292783883385073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_29
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 405
+        width: 67
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fafec5a445fde5d30800000000000000
+      internalID: 4422217437242257327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_30
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 410
+        width: 67
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114aeb034af597ae0800000000000000
+      internalID: -1551103437855349743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_31
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 410
+        width: 73
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f85e7069b53f400800000000000000
+      internalID: 356729495428108088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_32
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 405
+        width: 45
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385599e17777dc2c0800000000000000
+      internalID: -4409737106627668605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_33
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 404
+        width: 44
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b10c154b2ea60e0800000000000000
+      internalID: -2275757397588829389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_34
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 403
+        width: 33
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc62e97e2f0abfde0800000000000000
+      internalID: -1298267102437824820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_35
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 407
+        width: 39
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 085abcf0bebde24f0800000000000000
+      internalID: -851501476897643136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_36
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 288
+        width: 38
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9647dc01635d26b20800000000000000
+      internalID: 3126295519535395945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_37
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 290
+        width: 52
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9755660183690460800000000000000
+      internalID: 7208402084392425374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_38
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 273
+        width: 40
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a6359634a604e4b0800000000000000
+      internalID: -5412193549832341850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_39
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 282
+        width: 41
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71c3796a225ca990800000000000000
+      internalID: -7373428147801046657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_40
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 281
+        width: 80
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43635b7b1b8145e60800000000000000
+      internalID: 7950006393786152500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_41
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 281
+        width: 67
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc7dd9e6b449fc50800000000000000
+      internalID: 6699461473088666819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_42
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 319
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9032f3fb09998afc0800000000000000
+      internalID: -3483365464808152311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_43
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 327
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4460b2b88ce4e040800000000000000
+      internalID: 4676122384975029326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_44
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 283
+        width: 44
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4767fae2ffbddba20800000000000000
+      internalID: 3079859609237681780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_45
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 283
+        width: 45
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712f13365259fce10800000000000000
+      internalID: 2220157129127490071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_46
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 281
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 073c68c3e41dc3540800000000000000
+      internalID: 4989092621172786032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_47
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 315
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3c270e6f2c3d750800000000000000
+      internalID: 6328616266969039783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_48
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 281
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99cd2a5d87964a10800000000000000
+      internalID: 1893367326715005341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_49
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 278
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6769b36358cbc28a0800000000000000
+      internalID: -6328476096035842442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_50
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 273
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c778248d4cc4aac0800000000000000
+      internalID: -3844723548565768248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_51
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 275
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27d5aa8e2afb3450800000000000000
+      internalID: 6069720000613439275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_52
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 280
+        width: 44
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc4f10c47d3a32f0800000000000000
+      internalID: -992413196232995637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_53
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 281
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40190fb5bd0ec3c60800000000000000
+      internalID: 7799355887443808516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_54
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 157
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd2fd0fcdf97c9d0800000000000000
+      internalID: -2754056875830989366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_55
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 157
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacbe2e69395a1f60800000000000000
+      internalID: 8005809390801042603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_56
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 164
+        width: 44
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8e29bb2a0a7b130800000000000000
+      internalID: 3582508649388632317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_57
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 156
+        width: 43
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4915a58c681c5a0c0800000000000000
+      internalID: -4565029862638988908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_58
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 157
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5c1ce6d3a8a10a0800000000000000
+      internalID: -6910058681790773830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_59
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 157
+        width: 51
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fafd0462f4b204c0800000000000000
+      internalID: -4322693739168531728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_60
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 157
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d0b6c02e046c790800000000000000
+      internalID: -7510243988978594436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_61
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 157
+        width: 52
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682fa49b3f440dd30800000000000000
+      internalID: 4454135845045858950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_62
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 157
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4da16eaab5814ba0800000000000000
+      internalID: -6106452582901633714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_63
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 157
+        width: 43
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48bca879a8627e40800000000000000
+      internalID: 5652695559386740812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_64
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 157
+        width: 44
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6659e02c3b40e8d40800000000000000
+      internalID: 5588409357714756966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_65
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 157
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d102ab1397088c40800000000000000
+      internalID: 5514666072120361424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_66
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 33
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9624e780c6c8cc80800000000000000
+      internalID: -8302167382841612642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_67
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 33
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcc43002974951f0800000000000000
+      internalID: -1055733945247413033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_68
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 33
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad2e9912a4734ce0800000000000000
+      internalID: -1422164817755624025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_69
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 33
+        width: 35
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d0fe0ca567e8270800000000000000
+      internalID: 8254665299172724095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_70
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 33
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493606db71eb5b0b0800000000000000
+      internalID: -5713451543078870124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_71
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 33
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d19b550146175120800000000000000
+      internalID: 2402413394744021463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_72
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 33
+        width: 36
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418545d471256baf0800000000000000
+      internalID: -381026858431129580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_73
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 33
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934d2bd1d131e7440800000000000000
+      internalID: 4935403257417880633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_74
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 33
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ce85b73321025a0800000000000000
+      internalID: -6548213845874643925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_75
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 33
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c1ca9de184ba060800000000000000
+      internalID: 6965740545996758148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_76
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 33
+        width: 34
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8f8cd990c8b4dd0800000000000000
+      internalID: -2500751195144390423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OtherSelf_77
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 33
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a4670cae6017bd0800000000000000
+      internalID: -2634316701713937874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      OtherSelf_0: 8737474745593784124
+      OtherSelf_1: 7188877761896647370
+      OtherSelf_10: -6116957085969543934
+      OtherSelf_11: 2435493635551763837
+      OtherSelf_12: 3286394828561212045
+      OtherSelf_13: 8915672124539761039
+      OtherSelf_14: -6033421289262503777
+      OtherSelf_15: -1082623552633097634
+      OtherSelf_16: 7993690073487601622
+      OtherSelf_17: -683452963571373260
+      OtherSelf_18: -1961068506185725015
+      OtherSelf_19: -1635481418505633623
+      OtherSelf_2: -1047524632417404284
+      OtherSelf_20: 8509057833728947252
+      OtherSelf_21: 2524979822853879733
+      OtherSelf_22: -7146221992444801660
+      OtherSelf_23: 3889507867561335842
+      OtherSelf_24: -4648192293576606238
+      OtherSelf_25: -7106493408482333976
+      OtherSelf_26: -2917412816719872653
+      OtherSelf_27: -6623173451482031876
+      OtherSelf_28: 4333292783883385073
+      OtherSelf_29: 4422217437242257327
+      OtherSelf_3: -4240505027918224022
+      OtherSelf_30: -1551103437855349743
+      OtherSelf_31: 356729495428108088
+      OtherSelf_32: -4409737106627668605
+      OtherSelf_33: -2275757397588829389
+      OtherSelf_34: -1298267102437824820
+      OtherSelf_35: -851501476897643136
+      OtherSelf_36: 3126295519535395945
+      OtherSelf_37: 7208402084392425374
+      OtherSelf_38: -5412193549832341850
+      OtherSelf_39: -7373428147801046657
+      OtherSelf_4: 7681962321646512338
+      OtherSelf_40: 7950006393786152500
+      OtherSelf_41: 6699461473088666819
+      OtherSelf_42: -3483365464808152311
+      OtherSelf_43: 4676122384975029326
+      OtherSelf_44: 3079859609237681780
+      OtherSelf_45: 2220157129127490071
+      OtherSelf_46: 4989092621172786032
+      OtherSelf_47: 6328616266969039783
+      OtherSelf_48: 1893367326715005341
+      OtherSelf_49: -6328476096035842442
+      OtherSelf_5: -2008907451959239070
+      OtherSelf_50: -3844723548565768248
+      OtherSelf_51: 6069720000613439275
+      OtherSelf_52: -992413196232995637
+      OtherSelf_53: 7799355887443808516
+      OtherSelf_54: -2754056875830989366
+      OtherSelf_55: 8005809390801042603
+      OtherSelf_56: 3582508649388632317
+      OtherSelf_57: -4565029862638988908
+      OtherSelf_58: -6910058681790773830
+      OtherSelf_59: -4322693739168531728
+      OtherSelf_6: 653459993019932819
+      OtherSelf_60: -7510243988978594436
+      OtherSelf_61: 4454135845045858950
+      OtherSelf_62: -6106452582901633714
+      OtherSelf_63: 5652695559386740812
+      OtherSelf_64: 5588409357714756966
+      OtherSelf_65: 5514666072120361424
+      OtherSelf_66: -8302167382841612642
+      OtherSelf_67: -1055733945247413033
+      OtherSelf_68: -1422164817755624025
+      OtherSelf_69: 8254665299172724095
+      OtherSelf_7: 8283634715145616479
+      OtherSelf_70: -5713451543078870124
+      OtherSelf_71: 2402413394744021463
+      OtherSelf_72: -381026858431129580
+      OtherSelf_73: 4935403257417880633
+      OtherSelf_74: -6548213845874643925
+      OtherSelf_75: 6965740545996758148
+      OtherSelf_76: -2500751195144390423
+      OtherSelf_77: -2634316701713937874
+      OtherSelf_8: 2006799387475589417
+      OtherSelf_9: -662552225716297720
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -22,7 +22,10 @@ public class PixelFrame : CinemachineExtension {
     private const float StillIn = 0.35f, StillOut = 0.6f;
 
     // He was put somewhere else in the same scene, as far up or down as this. What the camera believes goes with him.
-    public static void Warp(float up) => warped += up;
+    public static void Warp(float up) {
+        warped += up;
+        if (holds) still.y += up;
+    }
     private static float warped;
 
     private const float HalfWide = 20f, HalfHigh = 11.25f;
