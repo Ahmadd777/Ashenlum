@@ -105,3 +105,22 @@ What I take from it:
 Counted from both games: about 90 fights. **One big creature on a level floor between two walls, that gets stuck so he can hit it, is a handful. All six of ours are that.**
 Seven things they vary, and we never do: how many, how big (as small as he / as big as the room), what it stands on, what is hit (all of it, the head, the
 lanterns, the child inside), when it is open, how it starts, how it ends.
+
+### Seen, not only read (pictures from 45 % into every fight; tool `Tools/watch/places.js`, 2026-12-26)
+
+Hollow Knight SE7kje3z9c8 (32 fights), Silksong 7cs48ezTz1M (36 looked at), Ori 2 DvuB8cImPIg (9, four pictures each).
+
+- **Correction of section 1:** a level closed floor is common in Hollow Knight as well (about 20 of 32). So the level floor alone is not our fault. What is done on it is.
+- Every place has ONE big shape one would know it by, and nothing else competes: window hall (Soul Master), three thrones (Mantis Lords), audience (arena), floating
+  iron platforms over green (Uumuu), a step in the middle (Nosk), hanging ledges (Flukemarm); ribs standing out of the floor (Skull Tyrant), an iron bridge over fire (Lace),
+  a face as big as the room (Fourth Chorus), walls of lava (Signis and Gron), a stage (Trobbio), black with one round of light (First Sinner), clouds and a skyline (Pinstress).
+- One colour per fight, and the hero is the lightest thing in it until something strikes. In a strike the whole middle goes white for a moment.
+- **Ori 2: three of nine "bosses" are no fight at all but an escape** (watermill, avalanche, ruins), and a fourth (Mora) breaks its fight in the middle with a chase. Kwolok goes from the bank to under the water: same enemy, other way of moving.
+- Length when played without a fault (chapter marks): Hollow Knight mostly 45-110 s, longest Radiance 225 s. Silksong mostly 50-110 s, longest First Sinner 206 s.
+
+### Two teachers
+
+- Itay Keren, talk "Boss Up" (GDC 2018; read in the Chinese translation on gcores.com): a boss is a reward, a high point, a joint in the story and a test. The place is cut to the boss, not the other
+  way round: small and open to make him attack, posts to hide behind when the boss is too quick to see, terrain that changes in the second part. Give more than one way to win. After the win no new task: it spoils it (he regrets doing that himself).
+- Mike Stout, "Boss Battle Design and Structure" (gamedeveloper.com, 2010): first list the SKILLS to test, then attacks that test each, only then how they look. Decide how the boss defends himself. A boss is a test and a story with a beginning, a middle and an end.
+  We did it the other way round: picture first, then moves. That is how six pictures got one test.
