@@ -64,6 +64,7 @@ public class RegionEncounter : MonoBehaviour {
         Run.defeatedBosses.Add(bossId);
         foreach (Object gift in gifts) {
             if (gift is CoreAbilityInfo info) GameManager.Instance.GrantAbility(info.ability);
+            else if (gift is ActiveAbility power) GameManager.Instance.GrantAbility(power);
             else if (gift is ShopGood good && !good.SoldOut(Run)) good.Purchase(Run);
         }
         OnWon?.Invoke();

@@ -126,7 +126,7 @@ def front(p): xx, yy = w.xx, w.yy - w.H + 480; p.put(xx < 1e9, gh.IRON); c = (xx
 piece('porch', 832, 992, front); hang('porch', 52., 54., -3, (832, 992))
 under = lambda p: (gh.feathers(p, w.xx < 1e9, 1056, 512, 24, 34))
 piece('porch_low', 832, 416, under); hang('porch_low', 52., 0., -7, (832, 416))
-book['throats'] = [dict(picture='Town_Glass', at=[26., 40.], above=14., way=[-1, 0], id='Glass_0', to='Town', target='Town_1', enter=[56., 38.1], reach=0.)]
+book['throats'] = [dict(picture='Town_Glass', at=[26., 40.], above=14., way=[-1, 0], id='Glass_0', to='Town', target='Town_1', enter=[56., 38.1], reach=0.), dict(picture='Street_Glass', at=[102., 12.], above=11.5, way=[-1, 0], id='Right_3', to='Street', target='Mire_1', enter=[139., 16.1], reach=0.)]
 
 # ==== UNDER THE WING ====   a still picture in front of her body: the mass above it swells, the room in it does not. Her heart is the lamp
 def bands(p, m, cx, cy, sq, cols, wob=17):               # light in rings with a living edge, nearest first
@@ -135,19 +135,21 @@ def bands(p, m, cx, cy, sq, cols, wob=17):               # light in rings with a
 def cave(p):
     xx, yy = w.xx, w.yy; q = lambda x, y: ((x - 124) * D, (40 - y) * D); n = noise(21, 2, 9); X = 124 + xx / D; Y = 40 - yy / D
     top = np.interp(X[0], (124, 128, 131, 136, 146, 158, 172, 186, 187.8, 188, 194, 194.2, 197, 199), (26, 27.6, 30, 32.6, 34.4, 35.2, 34.8, 35.8, 37, 40.2, 40.2, 37, 33, 29)); room = (Y < top[None] - .5 * noise(15, 2, 4)[:1] * (np.abs(X[0] - 191) > 3)) & (Y > 14) & (X > 127.6 + .9 * noise(17, 2, 6)[:, :1] + np.clip((20 - Y) / 6., 0, 1) ** 2 * 1.2) & (X < 198 - .6 * noise(17, 2, 8)[:, :1])
+    room |= (Y > 8) & (Y < 16.4 + .3 * np.sin(X[0] * 2.)[None]) & (X < 134.4 + .5 * noise(13, 2, 6)[:, :1] + np.clip(9.5 - Y, 0, 1) * .6)                                              # ... and the hole he crawls in through
     p.m[:] = False; rim = np.zeros_like(room); [rim.__ior__(np.roll(np.roll(room, dy, 0), dx, 1)) for dy, dx in ((26, 0), (-26, 0), (0, 40), (0, -40), (20, 26), (-20, 26), (20, -26), (-20, -26))]; rim &= (Y < 37) & (yy > 40)
     gh.feathers(p, (rim | room | (Y < 14)), *q(162, 60), 24, 34, ('3a2316', '4a2e1b', '5c3b22', '1c110c', '7d5830'))
     p.put(room, '241014'); bands(p, room, *q(160, 23), 1.5, ((330, '30141a'), (236, '431b1f'), (160, '5f2624'), (96, '85352a'), (52, 'b14c30')))
     r = np.random.default_rng(8)                         # the roots of her feathers hang through the roof, near ones dark
     for k in range(44): x = r.uniform(130, 186); L_ = r.uniform(1.2, 5.2); x0, y0 = q(x, np.interp(x, (128, 136, 158, 172, 186, 200), (28, 32.6, 35.2, 34.8, 35.8, 36)) + .5); c = ('5a2a22', '3a1a1a', '1c0c10')[k % 3]; t = curve([(x0, y0), (x0 + r.integers(-6, 7), y0 + L_ * 9), (x0 + r.integers(-12, 13), y0 + L_ * D)]).tolist(); p.line(t, c, 5 - k % 3); p.line([(a_ - 1, b_) for a_, b_ in t[:len(t) * 2 // 3]], '8a4a34' if k % 3 == 0 else '4a2220', 1)
     for x, h in ((133, 13), (143, 9), (177, 10), (188, 14)): x0, y0 = q(x, 14); t = curve([(x0, y0), (x0 - 10, y0 - h * 6), (x0 + 12, y0 - h * 11), (x0 + 4, y0 - h * D)]).tolist(); p.line(t, '1c0c10', 9); p.line([(a_ + 3, b_) for a_, b_ in t], '5a2a22', 1)
-    g = (Y <= 14) & (Y > 13.88) & (X > 127) & (X < 199); p.put(g, 'e08a4a'); p.put((Y <= 13.88) & (Y > 13.6) & (X > 127) & (X < 199), '7d4a2a')
+    [(p.put((Y <= f_) & (Y > f_ - .12) & (X > a_) & (X < b_), 'e08a4a'), p.put((Y <= f_ - .12) & (Y > f_ - .4) & (X > a_) & (X < b_), '7d4a2a')) for f_, a_, b_ in ((14, 134.6, 199), (8, 124, 134.8))]
     m = (Y < 24) & (Y > 21.4 + .8 * n) & (X > 127) & (X < 134.6 - 1.4 * (24 - Y) / 2.6); gh.feathers(p, m, *q(131, 40), 16, 22, ('3a2316', '4a2e1b', '5c3b22', '1c110c', '9a6c3a')); p.put(m & (Y > 23.88), 'e08a4a')
-piece('cave', 1216, 576, cave); hang('cave', 124, 40, -5, (0, 0))
+def flare(p): xx, yy = w.xx, w.yy; m = xx > 40 * noise(25, 2, 3) + (np.abs(yy - 150) / 150.) ** 2 * 60; m &= 40 - yy / D < np.minimum(TOP(104 + xx / D) - 6 + 1.2 * noise(25, 2, 5), 40); p.m[:] = False; gh.feathers(p, m, (162 - 104) * D, (40 - 60) * D, 24, 34, ('3a2316', '4a2e1b', '5c3b22', '1c110c', '7d5830'))
+piece('flare', 24 * D, 300, flare); hang('flare', 104, 40, -6, (0, 0)); piece('cave', 1216, 640, cave); hang('cave', 124, 40, -5, (0, 0))
 def down(p):                                             # the soft feathers that lie about in there, edges lit by the heart
     r = np.random.default_rng(4)
     for i in range(7): x = 12 + i * 11 + int(r.integers(-3, 4)); h = int(r.integers(12, 26)); s_ = (-1) ** i; t = curve([(x, 30), (x + s_ * 3, 30 - h * .6), (x + s_ * 9, 30 - h)]).tolist(); [p.line([(a_, b_), (a_ + s_ * 5 * np.sin(k / len(t) * 3.1), b_ + 4)], '4a2220') for k, (a_, b_) in enumerate(t)]; p.line(t, '8a4a34')
-piece('down', 96, 32, down); [hang('down', x, 14, -3, (48, 31)) for x in (133., 151., 169.5, 180., 195.)]
+piece('down', 96, 32, down); [hang('down', x, 14, -3, (48, 31)) for x in (140., 151., 169.5, 180., 195.)]
 def heart(k):                                            # five pictures between out and in
     def f(p):
         xx, yy = w.xx, w.yy; x, y, g = 48, 50, 1 + .055 * k; e = lambda a_, b_, ra, rb: np.hypot((xx - x - a_ * g) / (ra * g), (yy - y - b_ * g) / (rb * g)) < 1
@@ -155,13 +157,13 @@ def heart(k):                                            # five pictures between
         m = e(-9, -6, 17, 18) | e(9, -5, 16, 17) | e(0, 8, 17, 19) | e(2, 20, 9, 12); p.put(m, ('a8402e', 'b84a30', 'c85a34', 'd86c3a', 'e87e42')[k]); p.put(m & (e(-9, -8, 11, 11) | e(0, 6, 9, 12)), ('d06a3c', 'e07c44', 'f0924e', 'ffaa5e', 'ffc474')[k]); p.put(m & e(-11, -12, 5, 4), 'ffe9b0'); p.put(m & ~e(-3, 0, 21, 25), '7a2a2a'); [p.line(curve([(x + a_, y - 12), (x + a_ * 1.5, y + 2), (x + a_ * .7, y + 17)]).tolist(), '7a2a2a') for a_ in (-6, 7)]
     return f
 [piece(f'heart_{k}', 96, 96, heart(k)) for k in range(5)]; book['heart'] = dict(x=160., y=23.)
-stand('cave roof', [(126, 10), (128, 10), (128, 27.4), (131, 30), (136, 32.4), (146, 34.2), (158, 35), (172, 34.6), (186, 35.6), (188, 37), (188, 39.8), (182, 39.8), (126, 38)], False, True); stand('cave floor', [(120, 14), (199, 14), (199, 6), (120, 6)], False, True); stand('cave ledge', [(128, 24), (134.4, 24)])
+stand('cave roof', [(70, 24), (70, 16.3), (128, 16.3), (128, 27.4), (131, 30), (136, 32.4), (146, 34.2), (158, 35), (172, 34.6), (186, 35.6), (188, 37), (188, 39.8), (182, 39.8), (126, 38)], False, True); stand('cave floor', [(70, 8), (134.8, 8), (134.8, 14), (199, 14), (199, 4), (70, 4)], False, True); stand('cave ledge', [(128, 24), (134.4, 24)])
 def perch(wall):                                         # one of her own feathers for a step: out of the wall, or held by two roots
     def f(p):
         xx, yy = w.xx, w.yy; W_ = w.W - 4; v = np.clip((W_ - xx) / W_, 0, 1); e = 11 * np.clip(np.sin((.25 + .75 * v) * np.pi), 0, 1) ** .6 if wall else 9 * np.sin(np.clip(xx / W_, 0, 1) * np.pi) ** .5; m = (yy >= 5) & (yy < 7 + e) & (xx > 1) & (xx < W_ + (4 if wall else 0)); k = (xx + yy * 1.4) % 10
         p.put(m, '7a4a2a'); p.put(m & (k < 5), '935c34'); p.put(m & (yy > 4 + e), '4a2a1c'); p.put(m & (yy < 7), 'ffc474'); p.put(m & (yy == 7), 'b9773e'); p.put(m & (k < 1.2) & (yy > 7), '5a3420')
     return f
-piece('perch_wall', 124, 24, perch(True)); piece('perch', 84, 24, perch(False)); [(hang('perch_wall', 191., y, -4, (0, 5)), stand(f'perch {y}', [(191., y), (198.2, y)])) for y in (24., 34.)]
+piece('step_up', 58, 24, perch(False)); hang('step_up', 131.6, 11, -4, (29, 5)); stand('step up', [(129.9, 11), (133.3, 11)]); piece('perch_wall', 124, 24, perch(True)); piece('perch', 84, 24, perch(False)); [(hang('perch_wall', 191., y, -4, (0, 5)), stand(f'perch {y}', [(191., y), (198.2, y)])) for y in (24., 34.)]
 def root(p): t = curve([(8, 0), (4, w.H * .3), (12, w.H * .7), (8, w.H - 1)]).tolist(); p.line(t, '3a1a1a', 5); p.line([(a_ - 1, b_) for a_, b_ in t], '8a4a34')
 for y in (19., 29.): h = 36.4 - y; piece(f'root_{int(h)}', 17, int(h * D), root); [hang(f'root_{int(h)}', 186. + v, 36.4, -5, (8, 0)) for v in (-1.9, 1.9)]; hang('perch', 186., y, -4, (42, 5)); stand(f'perch {y}', [(183.5, y), (188.5, y)])
 def fold(k):                                             # her feathers over the crease: shut, trembling, drawn back
@@ -224,7 +226,7 @@ def ridge(p):                                            # iron with panes in it
 piece('ridge', 1504, 64, ridge); hang('ridge', 96, 90, -2, (0, 6)); stand('ridge left', [(96, 90), (149, 90), (149, 88.6), (96, 88.6)], False, True); stand('ridge right', [(155, 90), (190, 90), (190, 88.6), (155, 88.6)], False, True); [stand(f'outside {x}', [(x, 88), (x, 116)], False) for x in (96.4, 189.6)]
 
 for x, y in ((138.5, 14.), (227., 31.), (268., 31.)): book['seeds'].append(dict(x=x, y=y, height=4.6, still=True))
-book['doors'] = [dict(name='Way to the street', id='Right_3', to='Mire', target='Mire_1', at=[130., 16.1], offset=[4., 0], size=[2., 5.]), dict(name='Way to the lake', id='Right_5', to='MirrorLake', target='Lake_2', at=[309., 44.1], offset=[-4., 0], size=[2., 6.]),
+book['doors'] = [dict(name='Way to the lake', id='Right_5', to='MirrorLake', target='Lake_2', at=[309., 44.1], offset=[-4., 0], size=[2., 6.]),
     dict(name='Way to the sky', id='Right_4', to='Spires', target='Spires_3', at=[187., 92.1], offset=[-4., 0], size=[2., 6.]), dict(name='The last stair', id='Right_2', to='Ascent', target='Ascent_1', at=[99., 92.1], offset=[4., 0], size=[2., 6.])]
 # The merchant hangs his lantern where only those come by who can climb: at the end of the galleries, in the iron of the porch.
 gallery(56.4, 74., 7)
@@ -251,7 +253,7 @@ piece('stair', 152, 168, stair); hang('stair', 96.6, 90., -4, (0, 158))
 book['ins'] = [dict(name='The lantern', id='shop0', to='Shop', target='shop1', verb='Enter', at=[55.5, 74.], remembers='', picture='')]; book['seal'] = dict(x=108.5, y=90., high=10.5, eyes=6.625, ring=1.625)
 IN, OUT = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
 book['rooms'] = [dict(name='The Glass House', at=[0, 28, 124, 86], view=IN), dict(name='The chest', at=[124, 38, 200, 66], view=IN), dict(name='The galleries', at=[124, 66, 143, 86], view=IN), dict(name='The shaft', at=[143, 66, 161, 86], view=[96, 28, 190, 108]), dict(name='Under the ribs', at=[161, 66, 200, 86], view=IN),
-    dict(name='Under the wing', at=[124, 4, 200, 38], view=[124, 4, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OUT)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
+    dict(name='Out of the wall', at=[70, .5, 124, 20], view=[70, .5, 200, 41]), dict(name='Under the wing', at=[124, 4, 200, 38], view=[116, .5, 200, 41]), dict(name='The tail', at=[200, 28, 312, 86], view=IN), dict(name='The top of the dome', at=[96, 86, 190, 116], view=OUT)]; book['edge'] = [0, 5, 312, 116]; book['deep'] = [-20, -9, 330, 2.]
 book['things'] = [dict(kind='rest', id='glass_chest', what='The Sleeper', x=115., y=46.9), dict(kind='prize', id='glass_wall', what='coreAbility|Assets/Data/Abilities/WallJump - Core.asset', x=62.5, y=74.), dict(kind='prize', id='glass_double', what='coreAbility|Assets/Data/Abilities/DoubleJump - Core.asset', x=131., y=24.)] + [dict(kind='money', id=f'glass_money_{i}', x=x, y=y) for i, (x, y) in enumerate(((86.5, 41.), (131.5, 57.4), (118.6, 62.), (79., 72.), (184.5, 29.), (171., 14.), (297., 42.), (251., 31.), (114., 90.)))]
 # First one alone with room to run, then two that need each other. Nobody at the fan, nobody by her heart.
 for i, (what, x, y) in enumerate((('Gardener', 178., 43.6), ('Glass Moth', 101., 73.), ('Glass Moth', 83., 77.), ('Glass Moth', 71., 80.), ('Spitter', 246., 31.), ('Glass Moth', 233., 47.), ('Gardener', 266., 31.), ('Gardener', 205., 40.), ('Spitter', 138., 90.), ('Gardener', 158., 90.), ('Spitter', 122., 62.), ('Spitter', 288., 42.))):

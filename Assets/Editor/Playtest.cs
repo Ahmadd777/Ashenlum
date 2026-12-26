@@ -820,7 +820,7 @@ public static class Playtest {
         foreach ((string scene, string door, string boss, AbilityType[] gifts) in new[] {
             ("Town", "Town_1", "Weigher", new[] { AbilityType.Dash }),
             ("Glass", "Glass_0", "FirstGardener", new AbilityType[0]),
-            ("Mire", "Mire_1", "MireMother", new[] { AbilityType.Dive }),
+            ("Street", "Mire_1", "MireMother", new[] { AbilityType.Dive }),
             ("CinderWorks", "Cinder_1", "ForgeWarden", new[] { AbilityType.WallJump }),
             ("Spires", "Spires_1", "HarpyMatriarch", new[] { AbilityType.Glide, AbilityType.DoubleJump }),
             ("DimArchive", "Archive_1", "HollowLibrarian", new[] { AbilityType.Lantern }),
@@ -835,7 +835,7 @@ public static class Playtest {
             yield return new WaitForSecondsRealtime(4f);
             Dismiss();
             // Light Dive is not the Mother's to give: it lies behind her.
-            if (scene == "Mire") foreach (Reward prize in Object.FindObjectsByType<Reward>(FindObjectsSortMode.None)) if (prize.name.EndsWith("mire_light_dive")) {
+            if (scene == "Street") foreach (Reward prize in Object.FindObjectsByType<Reward>(FindObjectsSortMode.None)) if (prize.name.EndsWith("street_light_dive")) {
                 Put(prize.transform.position.x, prize.transform.position.y - 2.1f);
                 yield return new WaitForSecondsRealtime(1.5f);
                 prize.SendMessage("Interact");

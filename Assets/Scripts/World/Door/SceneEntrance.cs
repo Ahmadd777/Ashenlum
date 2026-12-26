@@ -10,7 +10,8 @@ public class SceneEntrance : MonoBehaviour {
 
         var run = GameManager.Instance.activeRun;
 
-        if (!run.isTransitioningScenes)
+        // A scene that is only let in to get it out of the way may not take him for its own.
+        if (!run.isTransitioningScenes || GameManager.Instance.Passing != null)
             return;
 
 

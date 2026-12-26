@@ -1,0 +1,1602 @@
+{
+"box": [
+0,
+0,
+300,
+78
+],
+"start": [
+18.0,
+34.0
+],
+"back": [
+{
+"name": "back_0",
+"set": "",
+"follow": 1.0,
+"w": 640,
+"h": 480
+},
+{
+"name": "back_1",
+"set": "",
+"follow": 0.8,
+"w": 1280,
+"h": 560
+},
+{
+"name": "back_2",
+"set": "",
+"follow": 0.58,
+"w": 1792,
+"h": 640
+}
+],
+"drift": [
+{
+"colour": "9fc8b0",
+"count": 22,
+"x": -0.35,
+"y": 0.05,
+"size": 1
+},
+{
+"colour": "4a7a74",
+"count": 16,
+"x": -0.7,
+"y": -0.1,
+"size": 2
+}
+],
+"pieces": [
+{
+"file": "house_1",
+"at": [
+3.90625,
+7.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_2",
+"at": [
+41.0625,
+7.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_3",
+"at": [
+76.59375,
+7.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_4",
+"at": [
+129.65625,
+7.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_5",
+"at": [
+166.75,
+7.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "house_6",
+"at": [
+208.75,
+7.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "tower",
+"at": [
+104.0,
+7.0
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "ledge",
+"at": [
+105.3,
+25.35
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "pole",
+"at": [
+30.424999999999997,
+7.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "pole",
+"at": [
+125.42500000000001,
+7.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "pole",
+"at": [
+243.025,
+7.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "pull",
+"at": [
+122.1045,
+57.1
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+11.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+37.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+52.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+71.5,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+96.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+102.5,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+128.5,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+159.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+170.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost_out",
+"at": [
+191.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost_out",
+"at": [
+206.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+230.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+248.6,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "lamppost",
+"at": [
+261.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "ground_0",
+"at": [
+0.0,
+0.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "ground_1",
+"at": [
+150.0,
+0.0
+],
+"order": -1,
+"follow": 0.0
+},
+{
+"file": "wall_left",
+"at": [
+0.0,
+7.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "wall_right",
+"at": [
+273.0,
+7.0
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "sill",
+"at": [
+274.0,
+13.5
+],
+"order": 43,
+"follow": 0.0
+},
+{
+"file": "pier",
+"at": [
+262.2,
+6.75
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "plinth",
+"at": [
+197.0,
+7.0
+],
+"order": -2,
+"follow": 0.0
+},
+{
+"file": "wash_1",
+"at": [
+62.0,
+28.225
+],
+"order": -5,
+"follow": 0.0
+},
+{
+"file": "wash_2",
+"at": [
+186.0,
+30.9
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "hook",
+"at": [
+198.6875,
+30.0
+],
+"order": -4,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+45.0,
+10.8375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+49.5,
+15.6375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+45.0,
+20.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+78.5,
+10.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+82.6,
+15.2375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+79.0,
+20.0375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+98.3,
+10.8375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+167.8,
+10.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+171.0,
+15.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+168.0,
+20.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+225.6,
+10.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+222.0,
+15.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+226.0,
+20.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+28.0,
+10.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+24.6,
+15.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+28.4,
+20.4375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+261.0,
+10.8375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+265.0,
+15.837499999999999
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "awning",
+"at": [
+262.0,
+20.0375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "roof_deck",
+"at": [
+52.6,
+33.375
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "way_rope",
+"at": [
+13.9,
+32.6
+],
+"order": -1,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "roof house_1",
+"line": [
+7.0,
+27.601,
+20.2575,
+33.4603,
+31.2,
+26.399
+],
+"through": true,
+"closed": false
+},
+{
+"name": "chimney house_1 23.4",
+"line": [
+23.6155,
+36.402,
+25.8155,
+36.2927
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_2",
+"line": [
+41.9,
+26.8861,
+53.6829,
+33.9531,
+68.1,
+28.1139
+],
+"through": true,
+"closed": false
+},
+{
+"name": "chimney house_2 49.6",
+"line": [
+47.4116,
+36.6661,
+49.6116,
+36.7692
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_3",
+"line": [
+80.2,
+27.2452,
+92.2667,
+31.9597,
+102.4,
+25.7548
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_4",
+"line": [
+129.9,
+28.0,
+142.8,
+35.0,
+158.1,
+28.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "chimney house_4 151.6",
+"line": [
+150.25,
+37.6,
+152.45,
+37.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_5",
+"line": [
+167.7,
+26.3529,
+176.548,
+31.2,
+185.9,
+27.6471
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof house_6",
+"line": [
+212.1,
+27.6471,
+221.452,
+31.2,
+230.3,
+26.3529
+],
+"through": true,
+"closed": false
+},
+{
+"name": "house_4 floor 1",
+"line": [
+133.4,
+13.0,
+149.3,
+13.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "house_4 floor 2",
+"line": [
+138.7,
+19.0,
+154.8,
+19.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 12.0",
+"line": [
+117.19,
+12.0,
+122.95,
+12.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 17.0",
+"line": [
+110.7,
+17.0,
+116.46,
+17.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 22.0",
+"line": [
+118.29,
+22.0,
+124.05,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 27.0",
+"line": [
+111.8,
+27.0,
+117.56,
+27.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 32.0",
+"line": [
+119.39,
+32.0,
+125.15,
+32.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 37.0",
+"line": [
+112.9,
+37.0,
+118.66,
+37.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 42.0",
+"line": [
+120.49,
+42.0,
+126.25,
+42.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 47.0",
+"line": [
+114.0,
+47.0,
+119.76,
+47.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "landing 52.0",
+"line": [
+121.59,
+52.0,
+127.35,
+52.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "belfry",
+"line": [
+112.06,
+57.0,
+130.94,
+57.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "tower ledge",
+"line": [
+105.4,
+26.6,
+109.6,
+26.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "street",
+"line": [
+-2.0,
+7.0,
+302.0,
+7.0,
+302.0,
+0.0,
+-2.0,
+0.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "left end",
+"line": [
+0.4,
+0.0,
+0.4,
+90.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "right end",
+"line": [
+299.6,
+0.0,
+299.6,
+25.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "right end up",
+"line": [
+299.6,
+35.0,
+299.6,
+90.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "sea wall",
+"line": [
+273.7,
+25.5,
+334.0,
+25.5,
+334.0,
+14.0,
+276.4,
+14.0,
+274.0,
+15.6
+],
+"through": false,
+"closed": true
+},
+{
+"name": "sea wall top",
+"line": [
+276.0,
+35.0,
+288.0,
+34.8,
+300.0,
+33.9,
+334.0,
+33.9,
+334.0,
+60.0,
+273.8,
+60.0,
+273.8,
+36.6
+],
+"through": false,
+"closed": true
+},
+{
+"name": "pier",
+"line": [
+262.2,
+25.5,
+274.0,
+25.5
+],
+"through": true,
+"closed": false
+},
+{
+"name": "plinth",
+"line": [
+197.1,
+22.375,
+200.9,
+22.375
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 47 12.4",
+"line": [
+45.15,
+12.4,
+48.85,
+12.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 51.5 17.2",
+"line": [
+49.65,
+17.2,
+53.35,
+17.2
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 47 22.0",
+"line": [
+45.15,
+22.0,
+48.85,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 80.5 12.0",
+"line": [
+78.65,
+12.0,
+82.35,
+12.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 84.6 16.8",
+"line": [
+82.75,
+16.8,
+86.45,
+16.8
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 81 21.6",
+"line": [
+79.15,
+21.6,
+82.85,
+21.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 100.3 12.4",
+"line": [
+98.45,
+12.4,
+102.15,
+12.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 169.8 12.0",
+"line": [
+167.95,
+12.0,
+171.65,
+12.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 173 17.0",
+"line": [
+171.15,
+17.0,
+174.85,
+17.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 170 22.0",
+"line": [
+168.15,
+22.0,
+171.85,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 227.6 12.0",
+"line": [
+225.75,
+12.0,
+229.45,
+12.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 224 17.0",
+"line": [
+222.15,
+17.0,
+225.85,
+17.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 228 22.0",
+"line": [
+226.15,
+22.0,
+229.85,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 30 12.0",
+"line": [
+28.15,
+12.0,
+31.85,
+12.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 26.6 17.0",
+"line": [
+24.75,
+17.0,
+28.45,
+17.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 30.4 22.0",
+"line": [
+28.55,
+22.0,
+32.25,
+22.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 263 12.4",
+"line": [
+261.15,
+12.4,
+264.85,
+12.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 267 17.4",
+"line": [
+265.15,
+17.4,
+268.85,
+17.4
+],
+"through": true,
+"closed": false
+},
+{
+"name": "awning 264 21.6",
+"line": [
+262.15,
+21.6,
+265.85,
+21.6
+],
+"through": true,
+"closed": false
+},
+{
+"name": "roof deck",
+"line": [
+52.6,
+35.0,
+61.6,
+35.0
+],
+"through": true,
+"closed": false
+}
+],
+"bridges": [],
+"lifts": [],
+"rooms": [
+{
+"name": "The Drowned Street",
+"at": [
+0,
+0,
+300,
+78
+],
+"view": [
+0,
+1.5,
+300,
+78
+]
+},
+{
+"name": "Into the wall",
+"at": [
+300,
+20,
+334,
+40
+],
+"view": [
+0,
+1.5,
+334,
+78
+]
+}
+],
+"doors": [
+{
+"name": "Way to the lake",
+"id": "Mire_4",
+"to": "MirrorLake",
+"target": "Lake_3",
+"at": [
+294.0,
+9.1
+],
+"offset": [
+4.6,
+0
+],
+"size": [
+2.0,
+6.0
+]
+},
+{
+"name": "Way to the engine",
+"id": "Mire_3",
+"to": "CinderWorks",
+"target": "Cinder_1",
+"at": [
+7.0,
+9.1
+],
+"offset": [
+-5.6,
+0
+],
+"size": [
+2.0,
+6.0
+]
+}
+],
+"things": [
+{
+"kind": "rest",
+"id": "street_rest",
+"what": "The Drowned Street",
+"x": 57.0,
+"y": 35.0
+},
+{
+"kind": "rest",
+"id": "street_pier",
+"what": "The Quay",
+"x": 268.0,
+"y": 25.5
+},
+{
+"kind": "prize",
+"id": "street_light_dive",
+"what": "coreAbility|Assets/Data/Abilities/Dive - Core.asset",
+"x": 119.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_0",
+"x": 36.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_1",
+"x": 67.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_2",
+"x": 88.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_3",
+"x": 146.4,
+"y": 13.0
+},
+{
+"kind": "money",
+"id": "street_money_4",
+"x": 152.4,
+"y": 19.0
+},
+{
+"kind": "money",
+"id": "street_money_5",
+"x": 166.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_6",
+"x": 240.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_7",
+"x": 258.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_8",
+"x": 282.0,
+"y": 7.0
+},
+{
+"kind": "money",
+"id": "street_money_9",
+"x": 112.0,
+"y": 57.0
+},
+{
+"kind": "money",
+"id": "street_money_10",
+"x": 122.4,
+"y": 57.0
+},
+{
+"kind": "prize",
+"id": "street_katana",
+"what": "good|Assets/Data/Weapons/Moonless Katana.asset",
+"x": 149.4,
+"y": 19.0
+},
+{
+"kind": "foe",
+"id": "street_foe_0",
+"what": "Enemies/Street/Two Eyes",
+"x": 37.5,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "street_foe_1",
+"what": "Enemies/Street/Lamp Thief",
+"x": 93.0,
+"y": 32.4
+},
+{
+"kind": "foe",
+"id": "street_foe_2",
+"what": "Enemies/Street/Two Eyes",
+"x": 122.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "street_foe_3",
+"what": "Enemies/Street/Lamp Thief",
+"x": 147.0,
+"y": 34.4
+},
+{
+"kind": "foe",
+"id": "street_foe_4",
+"what": "Enemies/Street/Stilt Priest",
+"x": 163.4,
+"y": 22.4
+},
+{
+"kind": "foe",
+"id": "street_foe_5",
+"what": "Enemies/Street/Two Eyes",
+"x": 163.0,
+"y": 7.0
+},
+{
+"kind": "foe",
+"id": "street_foe_6",
+"what": "Enemies/Street/Lamp Thief",
+"x": 226.0,
+"y": 29.4
+},
+{
+"kind": "foe",
+"id": "street_foe_7",
+"what": "Enemies/Street/Stilt Priest",
+"x": 241.0,
+"y": 22.4
+},
+{
+"kind": "foe",
+"id": "street_foe_8",
+"what": "Enemies/Street/Two Eyes",
+"x": 254.0,
+"y": 7.0
+}
+],
+"seeds": [],
+"throats": [
+{
+"picture": "Street_Glass",
+"at": [
+300.0,
+29.5
+],
+"above": 11.5,
+"way": [
+1,
+0
+],
+"id": "Mire_1",
+"to": "Glass",
+"target": "Right_3",
+"enter": [
+270.0,
+27.6
+],
+"reach": 0.0
+}
+],
+"ins": [
+{
+"name": "The rope",
+"id": "Mire_2",
+"to": "Town",
+"target": "Town_2",
+"verb": "Climb up",
+"at": [
+14.4,
+31.6
+],
+"remembers": "",
+"picture": ""
+}
+],
+"bells": [
+{
+"x": 33.4,
+"y": 27.05,
+"great": false
+},
+{
+"x": 128.4,
+"y": 27.05,
+"great": false
+},
+{
+"x": 246.0,
+"y": 27.05,
+"great": false
+},
+{
+"x": 122.292,
+"y": 64.2,
+"great": true
+},
+{
+"x": 199,
+"y": 30.1,
+"great": false
+}
+],
+"boats": [
+{
+"x": 74.4,
+"half": 2.4,
+"lies": 8.6,
+"mast": false
+},
+{
+"x": 163.2,
+"half": 2.4,
+"lies": 8.6,
+"mast": true
+},
+{
+"x": 235.6,
+"half": 2.4,
+"lies": 8.6,
+"mast": true
+},
+{
+"x": 244.6,
+"half": 2.4,
+"lies": 8.6,
+"mast": false
+},
+{
+"x": 254.6,
+"half": 2.4,
+"lies": 8.6,
+"mast": true
+}
+],
+"glows": [
+{
+"x": 12.0,
+"y": 18.9375
+},
+{
+"x": 38.0,
+"y": 18.9375
+},
+{
+"x": 53.0,
+"y": 18.9375
+},
+{
+"x": 72.5,
+"y": 18.9375
+},
+{
+"x": 97.0,
+"y": 18.9375
+},
+{
+"x": 103.5,
+"y": 18.9375
+},
+{
+"x": 129.5,
+"y": 18.9375
+},
+{
+"x": 160.0,
+"y": 18.9375
+},
+{
+"x": 171.0,
+"y": 18.9375
+},
+{
+"x": 231.0,
+"y": 18.9375
+},
+{
+"x": 249.6,
+"y": 18.9375
+},
+{
+"x": 262.0,
+"y": 18.9375
+}
+],
+"perches": [
+{
+"x": 24.718249999999998,
+"y": 36.39731707317074
+},
+{
+"x": 48.50914634146341,
+"y": 36.7676569037657
+},
+{
+"x": 151.35,
+"y": 37.650000000000006
+},
+{
+"x": 110.5,
+"y": 57.1
+},
+{
+"x": 276.5,
+"y": 35.05
+},
+{
+"x": 178.0,
+"y": 31.3
+}
+],
+"tide": {
+"high": 24.0,
+"low": 5.4,
+"stays": 15.0,
+"body": "water_body",
+"lines": [
+{
+"name": "water_line_0",
+"down": 0.0,
+"speed": 0.5
+},
+{
+"name": "water_line_1",
+"down": 0.42,
+"speed": -0.7
+},
+{
+"name": "water_line_2",
+"down": 1.05,
+"speed": 0.35
+}
+]
+},
+"edge": [
+0,
+1.5,
+334,
+78
+],
+"eater": {
+"left": 180.6,
+"right": 217.4,
+"street": 7.0,
+"at": 199.0,
+"y": 27.6,
+"low": 15.6,
+"bell": "Bell 199",
+"lamps": [
+{
+"x": 192.0,
+"y": 18.9375
+},
+{
+"x": 207.0,
+"y": 18.9375
+}
+]
+}
+}

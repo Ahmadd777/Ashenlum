@@ -1473,7 +1473,7 @@
 {
 "name": "The rope",
 "id": "Town_2",
-"to": "Mire",
+"to": "Street",
 "target": "Mire_2",
 "verb": "Climb down",
 "at": [

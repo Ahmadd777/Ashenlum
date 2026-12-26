@@ -20,6 +20,7 @@ public class Notification : MonoBehaviour {
     [SerializeField] private float showTime = 3f;
     [SerializeField] private float fadeTime = 0.5f;
 
+    private const float LongestName = 550f;
     private float hideAt;
 
     private void Awake() {
@@ -46,6 +47,9 @@ public class Notification : MonoBehaviour {
         if (Instance != null) Instance.Fill(sprite, title, body, float.PositiveInfinity);
     }
 
+    // The corner is taken. Whoever else wants to say something there waits.
+    public static bool Showing => Instance != null && Instance.panel != null && Instance.panel.activeSelf;
+
     public static void Release() {
         if (Instance != null) Instance.Clear();
     }
@@ -56,7 +60,13 @@ public class Notification : MonoBehaviour {
             icon.enabled = sprite != null;
         }
 
-        if (nameText != null) nameText.text = title;
+        if (nameText != null) {
+            // One line, always: a second one would lie on the words below it. A long name gets the small letters.
+            nameText.textWrappingMode = TextWrappingModes.NoWrap;
+            nameText.text = title;
+            DotLetters.Cut(nameText, 1);
+            if (nameText.GetPreferredValues(title).x > LongestName) DotLetters.Cut(nameText, 0);
+        }
         if (descriptionText != null) descriptionText.text = body;
 
         if (group != null) group.alpha = 1f;

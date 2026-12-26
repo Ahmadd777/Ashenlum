@@ -30,6 +30,7 @@ public class MusicDirector : MonoBehaviour {
         { "Start", new Place("Ashfall", "AirAshfall") },
         { "Right", new Place("Verdant", "AirVerdant") },
         { "Mire", new Place("Mire", "AirMire") },
+        { "Street", new Place("Mire", "AirMire") },
         { "CinderWorks", new Place("Cinder", "AirCinder") },
         { "Spires", new Place("Spires", "AirSpires") },
         { "DimArchive", new Place("Archive", "AirArchive") },

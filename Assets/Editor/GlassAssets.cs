@@ -11,7 +11,7 @@ public static class GlassAssets {
     private const int Player = 1 << 7;
     private static int Ground => LayerMask.GetMask("Ground");
     private static int Enemies => LayerMask.GetMask("Enemy");
-    private static Material skin;
+    internal static Material skin;
 
     [MenuItem("Ashenlum/Places/Who lives in the glass house")]
     public static void Build() {
@@ -24,7 +24,7 @@ public static class GlassAssets {
         Debug.Log("[GLASS] gardener, spitter and moth are ready");
     }
 
-    private static Dictionary<string, Sprite> Sheet(string name) {
+    internal static Dictionary<string, Sprite> Sheet(string name) {
         ArtSheetImporter.Import(Art + name + ".png", Notes + name + ".json", PixelWorld.DotsPerUnit);
         PixelThings.Sharp((TextureImporter)AssetImporter.GetAtPath(Art + name + ".png"));
         return ArtSheetImporter.Load(Art + name + ".png");
@@ -37,7 +37,7 @@ public static class GlassAssets {
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
-    private static GameObject Creature(string name, Sprite first, int hp, bool knocks, float gravity, Vector2 at, Vector2 size, bool trigger, int min, int max,
+    internal static GameObject Creature(string name, Sprite first, int hp, bool knocks, float gravity, Vector2 at, Vector2 size, bool trigger, int min, int max,
         out SpriteRenderer sr, out Rigidbody2D rb, out EnemyState state, out Transform sided) {
         var go = new GameObject(name) { layer = LayerMask.NameToLayer("Enemy") };
         sr = M.Renderer(go, first, 2, skin);
@@ -54,7 +54,7 @@ public static class GlassAssets {
         return go;
     }
 
-    private static void Senses(Foe ai, SpriteClips clips, SpriteRenderer sr, EnemyState state, Rigidbody2D rb, Transform sided, float sight, float leash) =>
+    internal static void Senses(Foe ai, SpriteClips clips, SpriteRenderer sr, EnemyState state, Rigidbody2D rb, Transform sided, float sight, float leash) =>
         M.Set(ai, "clips", clips, "sprite", sr, "state", state, "body", rb, "sided", sided, "groundLayers", Ground, "sight", sight, "leash", leash);
 
     private static T Save<T>(GameObject go) where T : Component {
@@ -63,7 +63,7 @@ public static class GlassAssets {
         return made.GetComponent<T>();
     }
 
-    private static void List(Object target, string field, params Sprite[] sprites) => M.Set(target, field, (object)sprites.Cast<Object>().ToArray());
+    internal static void List(Object target, string field, params Sprite[] sprites) => M.Set(target, field, (object)sprites.Cast<Object>().ToArray());
 
     private static void Gardener() {
         Dictionary<string, Sprite> art = Sheet("Gardener");

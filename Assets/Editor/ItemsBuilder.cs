@@ -21,7 +21,7 @@ public static class ItemsBuilder {
 
         Chart("Town", "Chart of the Hanging Town", 60);
         Chart("Glass", "Chart of the Glass House", 80);
-        Chart("Mire", "Chart of the Mire", 100);
+        Chart("Street", "Chart of the Drowned Street", 100);
         Chart("CinderWorks", "Chart of the Cinder Works", 120);
         Chart("Spires", "Chart of the Spires", 140);
         Chart("DimArchive", "Chart of the Archive", 160);

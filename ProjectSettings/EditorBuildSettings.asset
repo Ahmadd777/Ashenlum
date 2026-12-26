@@ -20,7 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Shop.unity
     guid: fbe1a75b932b537409b74248b3ae0177
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Mire.unity
     guid: 4a7b2685c51f22a48a0c276e03b86678
   - enabled: 1
@@ -47,5 +47,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Glass.unity
     guid: 6af41e51578f71941a8a8fc4e130ba23
+  - enabled: 1
+    path: Assets/Scenes/Street.unity
+    guid: 5347e15a3ae777340a423d9346d34b7b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

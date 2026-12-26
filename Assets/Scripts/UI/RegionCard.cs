@@ -29,6 +29,7 @@ public class RegionCard : MonoBehaviour {
         "Start"       => "Where the last light fell",
         "Right"       => "The wood that still breathes",
         "Mire"        => "Every lamp here is hungry",
+        "Street"      => "Ring, and it all comes back up",
         "CinderWorks" => "The fires went out. Not all of them.",
         "Spires"      => "The wind kept its promises",
         "DimArchive"  => "Read quietly. It is listening.",

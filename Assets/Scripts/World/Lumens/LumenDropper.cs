@@ -22,8 +22,11 @@ public class LumenDropper : MonoBehaviour {
     }
 
     public void Drop() {
-        int amount = Mathf.Max(1, Mathf.RoundToInt(Random.Range(minDrop, maxDrop + 1) * Greed()));
+        Give(Mathf.Max(1, Mathf.RoundToInt(Random.Range(minDrop, maxDrop + 1) * Greed())));
+    }
 
+    // So many and no more: what somebody took from him comes back whole.
+    public void Give(int amount) {
         for (int i = 0; i < amount; i++) {
             Vector2 spawnPos = (Vector2)transform.position + Random.insideUnitCircle * 0.3f;
             Instantiate(lumenPrefab, spawnPos, Quaternion.identity);

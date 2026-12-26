@@ -157,6 +157,8 @@ public class PlayerMovement : MonoBehaviour {
 
     // Neither in a jump nor in a dash: what he is doing now goes on by itself in another scene.
     public bool Walks => standing && !state.IsDashing;
+    // Up to his chest in water he is slower. The water says so.
+    public float Wade { get; set; } = 1f;
     public (int, float) Pace => flow != null ? flow.Kept : (0, 1f);
     public bool FacesRight => facingDir != -1;
 
@@ -255,6 +257,9 @@ public class PlayerMovement : MonoBehaviour {
         state.IsGrounded = LastOnGroundTime > 0f;
     }
 
+    // A wall holds him when he falls. On his way up it may not cost him the jump: a step as high as he can jump must stay one.
+    private bool Rises => rb.linearVelocity.y > 0.5f;
+
     // What are we touching this frame - ground, wall, and are we sliding down it.
     private void CheckCollisions() {
         if (state.CurrentState != PlayerStateType.Dash) {
@@ -284,7 +289,7 @@ public class PlayerMovement : MonoBehaviour {
             //Slide Check
             bool pressingIntoWall = (LastOnWallRightTime > 0 && moveInput.x > 0) || (LastOnWallLeftTime > 0 && moveInput.x < 0);
 
-            state.IsSliding = GameManager.Instance.activeRun.isWallJumpUnlocked && LastOnGroundTime <= 0 && LastOnWallTime > 0 && pressingIntoWall;
+            state.IsSliding = GameManager.Instance.activeRun.isWallJumpUnlocked && LastOnGroundTime <= 0 && LastOnWallTime > 0 && pressingIntoWall && !Rises;
         }
     }
 
@@ -482,8 +487,8 @@ public class PlayerMovement : MonoBehaviour {
         float lean = -hit.normal.x / hit.normal.y, half = box.bounds.extents.x;
         // The corner of the box touches first, so his middle always stands this far over the ground.
         float over = box.bounds.min.y - hit.point.y, rest = half * Mathf.Abs(lean);
-        // Ground that rises pushes along its lean, and with every breath of the sleeper he would be a hand lower.
-        if (ride != null && carried.x == 0f && Mathf.Abs(moveInput.x) < 0.01f && Mathf.Abs(rb.linearVelocity.x) < 1f) {
+        // Two bodies that touch are pushed apart along the lean, and so he would creep down every roof. Ground that breathes does it even more.
+        if (carried.x == 0f && Mathf.Abs(moveInput.x) < 0.01f && Mathf.Abs(rb.linearVelocity.x) < 1f) {
             stoodAt = float.IsNaN(stood) ? rb.position.x : stood;
             rb.linearVelocity = new Vector2(Mathf.Clamp((stoodAt - rb.position.x) * 15f, -1f, 1f), rb.linearVelocity.y);
         }
@@ -605,7 +610,7 @@ public class PlayerMovement : MonoBehaviour {
 
         //Calculate the direction we want to move in and our desired velocity
         float speedMult = flow != null ? flow.SpeedMultiplier : 1f;
-        float targetSpeed = moveInput.x * physicsData.runMaxSpeed * speedMult;
+        float targetSpeed = moveInput.x * physicsData.runMaxSpeed * speedMult * Wade;
 
 
         //Gets an acceleration value based on if we are accelerating (includes turning)
@@ -851,7 +856,7 @@ public class PlayerMovement : MonoBehaviour {
     public bool CanSlide() {
         if (!GameManager.Instance.activeRun.isWallJumpUnlocked) return false;
 
-        if (LastOnWallTime > 0 && state.CurrentState != PlayerStateType.Jump && state.CurrentState != PlayerStateType.Dash && LastOnGroundTime <= 0)
+        if (LastOnWallTime > 0 && !Rises && state.CurrentState != PlayerStateType.Jump && state.CurrentState != PlayerStateType.Dash && LastOnGroundTime <= 0)
             return true;
         else
             return false;

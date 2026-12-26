@@ -272,6 +272,25 @@ def MirrorDash(): return mix((whoosh(.55, 200, 1000, 180, .04, .4, .8), 1, 0), (
 def MirrorSlam(): return mix((sub(35, 1.8, .46), 2.5, 0), (ice(12, .7), .5, .02), (thud(45, 600, .6, .12), 1.2, 0))
 
 
+# ── the drowned street ──
+def bubbles(sec, count, lo=90, hi=420): return mix(*[(tone(slide(d, [(0, f), (d, f * 1.7)]), None, (1, .2)) * hit(d, .008, d * .4), rng.uniform(.2, .8), a) for d, f, a in [(rng.uniform(.05, .16), rng.uniform(lo, hi), rng.uniform(0, sec)) for _ in range(count)]])
+def wash(sec, a, b, up, down): return rough(band(noise(sec), a, b, 1), 5, .5) * swell(sec, up, down)
+@sound(-13, 2, .6, 5., 2600)
+def BellToll(): return lay((toll(38, 6., 2.4), 1, 0), (iron(v(147), 4.5, 1.6, .7), .35, 0), (sub(49, 1.4, .4), 1.6, 0), (thud(180, 1400, .08, .02), .8, 0))
+@sound(-15, 1, .5, 3.6, 2200)
+def WaterGoes(): return mix((wash(2.6, 60, 900, .2, 1.8), 1, 0), (whoosh(2.4, 900, 380, 70, .3, 1.6, 1.1), .8, .1), (bubbles(2.4, 46, 60, 260), .55, .2), (sub(36, 2., .6), 1.8, .1))
+@sound(-16, 1, .55, 3.8, 2000)
+def WaterComes(): return mix((wash(3.6, 50, 700, 1.8, 1.4), 1, 0), (sub(33, 3., .9), 1.8, 0), (whoosh(3.4, 70, 330, 160, 1.8, 1.3, 1.1), .9, 0), (bubbles(3.2, 40, 60, 220), .4, .3))
+@sound(-19, 3, .35, 1.8, 3000)
+def Splash(): return mix((band(noise(.5), 250, 3200, 1) * hit(.5, .006, .11), .8, 0), (sub(74, .3, .07), 1.2, 0), (bubbles(.5, 12), .5, .06), (grains(.5, 10, 700, 3000, .012), .35, .1))
+@sound(-12, 1, .6, 4., 2400)
+def LampEaterCry(): return lay((throat([(0, 58), (.5, 96), (2.4, 40)], 2.4, 'oa', 1., .8, 2.) * swell(2.4, .1, 1.5), 1, 0), (throat([(0, 120), (.4, 190), (2.2, 82)], 2.2, 'or', 1., .7, 1.5) * swell(2.2, .1, 1.3), .6, .03), (bubbles(2.2, 30, 60, 200), .5, .1), (sub(36, 1.8, .5), 1.6, 0))
+@sound(-14, 2, .4, 2.4, 2800)
+def LampEaterSnap(): return mix((band(noise(.7), 120, 2400, 1) * hit(.7, .01, .16), 1, 0), (sub(40, 1., .26), 2.2, .02), (thud(200, 1600, .08, .02), 1.1, .16), (bubbles(.7, 16), .5, .1))
+@sound(-17, 2, .4, 2.4, 3200)
+def LampSpit(): return mix((whoosh(.45, 180, 760, 240, .05, .3, .8), 1, 0), (rasp([(0, 120), (.3, 64)], .32, 'uo', .01, .26, 1.6), .7, 0), (iron(v(392), .9, .2, .6), .2, .04))
+
+
 def ear(y):
     """How long a sound lives and where it sits, to compare with the games it should resemble."""
     m = both(y).mean(1); w = n(.02); r = np.array([np.mean(m[i:i + w] ** 2) for i in range(0, max(1, len(m) - w), w)]) + 1e-12; p = r.argmax(); d = next(((k - p) * .02 for k in range(p, len(r)) if r[k] < r[p] / 10), (len(r) - p) * .02)

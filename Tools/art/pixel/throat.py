@@ -55,5 +55,42 @@ def town_glass(half=26, high=14):                        # out of the wood of th
     for x0, r in ((14.6, 15), (17.4, 10), (24., 19)): gh.bush(p, X(x0), Y(-4) - r * .55, r, '3f5a36' if r > 12 else '4d6b40')
     m = (yy >= ground[None]) & (x >= 11); gh.feathers(p, m & (yy > ground[None] + 14), X(40), Y(-46), 24, 34); gh.moss(p, m, ground[None], 14, -1, 12)
     p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
-for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass)):
+def street_glass(half=26, high=11.5):                    # out of the harbour wall of the drowned street into the bird the glass house stands on. The stones lie as in the wall over there, the feathers as in her belly
+    w.size(half * 2 * D, int(high * 2 * D)); p = Pic('2d3a42'); xx, yy = w.xx, w.yy; x = (xx + .5) / D - half; Y = lambda v: (high - v) * D; X = lambda v: (v + half) * D; q = lambda gx, gy: ((gx - 76) * D, (23.5 - gy) * D)
+    n = clumps(61); n = (n - n.min()) / (n.max() - n.min()); t = big(n < rise(x, -13, 9) * 1.05, 160); BIRD = ('3a2316', '4a2e1b', '5c3b22', '1c110c', '7d5830')
+    a, b = xx + 16, yy + 80; row = np.floor(b / 14.); st = ((a + 17 * (row % 2)) // 34).astype(int); k = np.random.default_rng(9).random((120, 60))[np.clip(row, 0, 119).astype(int), np.clip(st, 0, 59)]
+    p.put(k > .7, '3a4a52'); p.put(k < .28, '222d34'); p.put((b % 14 < 1) | ((a + 17 * (row % 2)) % 34 < 1), '141c22')
+    # the harbour gets darker the deeper he is in the wall, and there is moss where the wet comes through
+    far = rise(x, -26, -6) + .2 * (n - .5); [p.shade((far > v) & ~t, (kk, kk, kk)) for v, kk in ((.3, .88), (.6, .86), (.85, .84))]
+    gh.feathers(p, t, *q(162, 60), 24, 34, BIRD); lip = ~t & (np.roll(t, 3, 1) | np.roll(t, -3, 1) | np.roll(t, 3, 0) | np.roll(t, -3, 0)); p.put(lip, '0e1417'); p.put(t & ~np.roll(t, 3, 1) & (n > .3), '9a6c3a')
+    # the way through: square and built at first, then round and grown
+    roof = Y(5.5) + 26 * (1 - np.sqrt(np.clip(1 - ((a[0] - 40) / 40.) ** 2, 0, 1))) * (a[0] < 40); r0 = Y(4.4) + 9 * np.sin(x[0] * .55) + 6 * (noise(17, 2, 4)[0] - .5); u = rise(x[0], -9, 2); u = u * u * (3 - 2 * u); roof = np.round(roof * (1 - u) + r0 * u); ground = Y(-4.)
+    inside = (yy > roof[None]) & (yy < ground); wall = inside
+    p.put(wall, '101a20'); m = wall & (k > .55); p.put(m, '14212a'); p.put(wall & ((b % 14 < 1) | ((a + 17 * (row % 2)) % 34 < 1)), '0b1318')
+    s_ = wall & big(n < rise(x, -14, 5) * 1.05, 160); p.put(s_, '1e1216'); gh.feathers(p, s_, *q(150, 48), 30, 44, ('1e1014', '241014', '2b151a', '170a0d', '3a1d20')); fade = clumps(77); fade = (fade - fade.min()) / (fade.max() - fade.min()); p.put(wall & big(fade < rise(x, 8, 22) * 1.05, 120), '241014')
+    # one lamp somebody still fills, and what it shows of the wall
+    lx = -17.5; d = np.hypot((xx - X(lx)) / 1.25, yy - Y(1.6)) + 9 * (noise(26, 2, 12) - .5); [p.put(wall & (d < rr) & ~s_, c) for rr, c in ((104, '1a2a2e'), (74, '27393a'), (46, '3d4d42'), (26, '6b6a48'))]; g = wall & ((b % 14 < 1) | ((a + 17 * (row % 2)) % 34 < 1)) & (d < 104) & ~s_; p.put(g, '13201f'); p.put(g & (d < 60), '1f2e2c')
+    p.line([(X(lx), roof[int(X(lx))]), (X(lx), Y(2.5))], '0a1114', 3); p.poly([(X(lx) - 6, Y(2.5)), (X(lx) + 6, Y(2.5)), (X(lx) + 8, Y(2.1)), (X(lx) - 8, Y(2.1))], '0a1114'); p.poly([(X(lx) - 5, Y(2.1)), (X(lx) + 5, Y(2.1)), (X(lx) + 4, Y(1.1)), (X(lx) - 4, Y(1.1))], 'ffd37a'); p.put((np.abs(xx - X(lx)) < 2) & (yy > Y(1.95)) & (yy < Y(1.3)), 'fff3c4'); p.poly([(X(lx) - 6, Y(1.1)), (X(lx) + 6, Y(1.1)), (X(lx) + 4, Y(.85)), (X(lx) - 4, Y(.85))], '0a1114')
+    # beams of the harbour, and a grate that she has pushed out of the wall in her sleep
+    for v in (-24.2, -21.6, -13.4, -10.8): p.line([(X(v), roof[int(X(v))]), (X(v), Y(3.6))], '0a1114', 4)
+    p.line([(X(-25.2), Y(3.6)), (X(-9.6), Y(3.6))], '0a1114', 3); p.line([(X(-25.2), Y(3.6) - 2), (X(-9.6), Y(3.6) - 2)], '34464a', 1)
+    for i, v in enumerate((-7.2, -6.0, -4.8, -3.6)): p.line(curve([(X(v), roof[int(X(v))] - 3), (X(v + .5 + i * .22), Y(1.8)), (X(v + .3 + i * .5), Y(-1.2 + i * .35))]).tolist(), '0a1114', 4); p.line(curve([(X(v) - 1, roof[int(X(v))] - 3), (X(v + .5 + i * .22) - 1, Y(1.8)), (X(v + .3 + i * .5) - 1, Y(-1.2 + i * .35))]).tolist(), '4d5a55', 1)
+    # quills that came through the wall: the first thing of her he sees
+    for v, y0, L, sl in ((-11.5, -4.0, 3.4, .5), (-8.6, -4.0, 5.2, .8), (-2.2, -4.0, 4.2, -.6), (3.4, -4.0, 3.2, .6)):
+        c = curve([(X(v), Y(y0)), (X(v + sl * .4), Y(y0 + L * .5)), (X(v + sl * 1.4), Y(y0 + L))]); L_ = len(c)
+        for side, col, lit in ((-1, '6b4526', '9a6c3a'), (1, '4a2e1b', '5c3b22')):
+            f = [(cx, cy, np.sin(np.clip((i / L_ - .2) / .8, 0, 1) * np.pi) ** .6 * (11 - 3 * ((i // 9) % 2 == 1) * (i % 9 < 4))) for i, (cx, cy) in enumerate(c) if i / L_ > .2]; p.poly([(a_, b_) for a_, b_, _ in f] + [(a_ + side * e, b_ + e * .6) for a_, b_, e in f[::-1]], col); p.line([(a_ + side * e, b_ + e * .6) for a_, b_, e in f], lit, 1)
+        p.line(c.tolist(), 'e0b070', 2)
+    # one ray of green day from the glass house over her, down through a gap in the feathers
+    gx = 9.; m = inside & (xx > X(gx) - (yy - Y(4.4)) * .30) & (xx < X(gx + 1.3) - (yy - Y(4.4)) * .16); p.put(m, '2e3a22'); m2 = inside & (xx > X(gx + .35) - (yy - Y(4.4)) * .25) & (xx < X(gx + 1.) - (yy - Y(4.4)) * .19); p.put(m2, '55662f'); p.put(m & (np.random.default_rng(6).random(m.shape) > .996), 'd9de94')
+    gap = (yy <= roof[None] + 1) & (yy > roof[None] - 30) & (np.abs(xx - X(gx + .75) - (roof[None] - yy) * .25) < 8 - (roof[None] - yy) * .12); p.put(gap, 'a9bf5e'); p.put(gap & (np.abs(xx - X(gx + .75) - (roof[None] - yy) * .25) < 4), 'e6dd9c')
+    # roots of her feathers through the roof, as in the big room behind
+    r = np.random.default_rng(12)
+    for i in range(26): v = r.uniform(-1, 25.6); L = r.uniform(.8, 2.9); x0, y0 = X(v), roof[int(X(v))] - 6; c = ('5a2a22', '3a1a1a', '1c0c10')[i % 3]; c_ = curve([(x0, y0), (x0 + r.integers(-6, 7), y0 + L * 9), (x0 + r.integers(-10, 11), y0 + L * D)]).tolist(); p.line(c_, c, 5 - i % 3); p.line([(a_ - 1, b_) for a_, b_ in c_[:len(c_) * 2 // 3]], '8a4a34' if i % 3 == 0 else '4a2220', 1)
+    # the floor: wet slabs, then feathers. The same bright line as on both sides
+    v = big(n < rise(x, -12, 2) * 1.05, 160) & (x > -11); rim = (yy >= ground) & (yy < ground + 2); p.put((yy < ground) & (yy >= ground - 2) & ~v & inside, 'c3dcd4'); p.put(rim & ~v, '7f9f9a'); p.put(rim & v, 'e08a4a'); p.put((yy >= ground + 2) & (yy < ground + 6) & v, '7d4a2a'); p.put((yy < ground) & (yy >= ground - 2) & (x > 1), '241014'); p.put(rim & (x > 1), 'e08a4a')
+    for v, wd in ((-22.6, 1.5), (-14.2, 2.2)): m = (np.hypot((xx - X(v)) / (wd * D), (yy - ground - 1) / 5.) < 1) & (yy >= ground - 2); p.put(m, '1f3f42'); p.put(m & (yy < ground + 1), '9fd0c0')
+    top = inside & ~np.roll(inside, 1, 0); p.put(top & ~t, '05090c'); p.put((yy <= roof[None]) & (yy > roof[None] - 2) & t, '9a6c3a')
+    p.m[:] = True; return np.dstack([p.a, np.full(p.m.shape, 255, 'u1')])
+for name, fn in (('Emberfall_Town', abbey_town), ('Town_Glass', town_glass), ('Street_Glass', street_glass)):
     a = fn(); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); o = Image.new('RGB', im.size, (120, 60, 120)); o.paste(im, (0, 0), im); o.save(f'{ROOT}/Temp/places/throat_{name}.png'); print(name, im.size)

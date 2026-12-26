@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PlayerRespawn : MonoBehaviour {
     private void Start() {
-        // traveling through a door
-        if (GameManager.Instance.activeRun.isTransitioningScenes) {
+        // traveling through a door, or in a scene that is gone again in a moment
+        if (GameManager.Instance.activeRun.isTransitioningScenes || GameManager.Instance.Passing != null) {
             return;
         }
 

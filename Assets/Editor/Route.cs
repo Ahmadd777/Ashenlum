@@ -24,6 +24,7 @@ public static class Route {
     private static string stills, log;
     private static int frame;
     private static StringBuilder notes;
+    private static Coroutine running;
 
     [UnityEditor.InitializeOnLoadMethod]
     private static void Restore() => UnityEditor.EditorApplication.playModeStateChanged += how => {
@@ -37,7 +38,9 @@ public static class Route {
         File.WriteAllText(log, "");
         way = 0f;
         jump = strike = watching = false;
-        GameManager.Instance.StartCoroutine(Run(File.ReadAllLines(file)));
+        if (running != null) GameManager.Instance.StopCoroutine(running);
+        End();
+        running = GameManager.Instance.StartCoroutine(Run(File.ReadAllLines(file)));
     }
 
     // What he owns, who is beaten, which gates of a boss's room are shut.
@@ -73,7 +76,7 @@ public static class Route {
     }
 
     private static IEnumerator Run(string[] lines) {
-        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = jump, attack = strike, use = use };
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, rise), jump = jump, attack = strike, use = use };
         foreach (string line in lines) {
             string[] w = line.Split(' ');
             switch (w[0]) {
@@ -90,6 +93,7 @@ public static class Route {
                 case "cut": End(); break;
                 case "run": yield return To(Number(w[1])); break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
+                case "leave": yield return Leave(Number(w[1]), w[2]); break;
                 case "hop": jump = true; yield return new WaitForSeconds(Number(w[1])); jump = false; break;
                 case "climb": yield return Climb(Number(w[1])); break;
                 case "slay": yield return Slay(Number(w[1])); break;
@@ -107,6 +111,10 @@ public static class Route {
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
                 case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) b.Health.TakeDamage(9999, hero.position); break;
                 case "tell": Tell(); break;
+                case "ring": Tide.Ring(); break;
+                case "eat": yield return Eaten(Number(w[1])); break;
+                case "up": rise = Number(w[1]); break;
+                case "mind": yield return Mind(Number(w[1])); break;
                 case "card": foreach (AbilityGetUI c in Object.FindObjectsByType<AbilityGetUI>(FindObjectsSortMode.None)) if (AbilityGetUI.IsOpen) c.SendMessage("Close"); break;
                 case "look": yield return new WaitForSecondsRealtime(Number(w[1])); break;
                 case "cross": while (SceneManager.GetActiveScene().name != w[1]) yield return null; hero = null; yield return null; break;
@@ -117,6 +125,41 @@ public static class Route {
         End();
         PlayerInput.Autoplay = null;
         File.AppendAllText(log, "DONE\n");
+    }
+
+    private static float rise;
+
+    // On and on to one side until another place is there around him.
+    private static IEnumerator Leave(float side, string to) {
+        way = side;
+        float t = 0f;
+        for (; t < 25f && SceneManager.GetActiveScene().name != to; t += Time.unscaledDeltaTime) yield return null;
+        if (t >= 25f) Note("NEVER ARRIVED in " + to);
+        hero = null;
+        yield return null;
+        Find();
+    }
+
+    // What do they do around him, for so many seconds?
+    private static IEnumerator Mind(float seconds) {
+        string said = "";
+        int hp = health.CurrentHP;
+        for (float t = 0f; t < seconds && hero != null; t += Time.deltaTime) {
+            var s = new StringBuilder();
+            foreach (Foe f in Object.FindObjectsByType<Foe>(FindObjectsSortMode.None)) {
+                if (Mathf.Abs(f.transform.position.x - hero.position.x) > 22f) continue;
+                SpriteClips c = f.GetComponentInChildren<SpriteClips>();
+                s.Append($" {f.GetType().Name}:{(c != null ? c.Now : "")}");
+            }
+            if (health.CurrentHP != hp) { Note($"HIT {hp - health.CurrentHP} at {t:0.0} s, money {GameManager.Instance.CurrentLumens}"); hp = health.CurrentHP; }
+            if (s.ToString() != said) {
+                said = s.ToString();
+                var where = new StringBuilder();
+                foreach (Foe f in Object.FindObjectsByType<Foe>(FindObjectsSortMode.None)) if (Mathf.Abs(f.transform.position.x - hero.position.x) <= 22f) where.Append($" {f.transform.position.x:0.0},{f.transform.position.y:0.0}");
+                Note($"{t:0.0} s water {Tide.Level:0.0} money {GameManager.Instance.CurrentLumens}{said} at{where}");
+            }
+            yield return null;
+        }
     }
 
     private static IEnumerator To(float x) {
@@ -171,6 +214,69 @@ public static class Route {
         way = 0f;
         jump = strike = false;
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}");
+    }
+
+    // The Lamp Eater: away from the light when it stands still under him, over her when she skims, to the bell when it is down, and at her whenever
+    // she floats or lies. He reads all of it 0.22 s late.
+    private static IEnumerator Eaten(float most) {
+        const float Late = 0.22f;
+        LampEater she = Object.FindFirstObjectByType<LampEater>();
+        ChainBell bell = Object.FindFirstObjectByType<ChainBell>();
+        if (she == null) { Note("nobody to fight"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        SpriteRenderer light = she.transform.Find("Light in the deep").GetComponent<SpriteRenderer>();
+        string saw = "", now = "";
+        float since = 0f, began = Time.time, blow = 0f, said = 0f, stillFor = 0f, was = 0f, wetTime = 0f, openTime = 0f;
+        int hp = health.CurrentHP, flee = 0, rings = 0, hits = 0, her0 = she.Health.CurrentHP;
+        bool rang = false;
+        while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float x = she.transform.position.x, me = hero.position.x, apart = x - me, near = Mathf.Abs(apart), side = Mathf.Sign(apart);
+            string does = clips.Now == "idle" ? "under" : clips.Now;
+            if (does != saw) { saw = does; since = 0f; }
+            since += Time.deltaTime;
+            if (since > Late) now = saw;
+            stillFor = light.enabled && Mathf.Abs(x - was) < 0.2f ? stillFor + Time.deltaTime : 0f;
+            was = x;
+            if (Tide.Out && !rang) { rings++; Note($"{Time.time - began:0.0} s RING {rings}, she {she.Health.CurrentHP}, he {health.CurrentHP}"); }
+            rang = Tide.Out;
+            if (!Tide.Out) wetTime += Time.deltaTime;
+            bool stands = movement.LastOnGroundTime > 0f, dry = Tide.Dry, open = now is "swim" or "stagger" or "stuck" or "fill" or "spit" or "land";
+            if (open) openTime += Time.deltaTime;
+            float want = me, middle = 199f;
+            bool leaps = false;
+            if (saw != "under" && saw != "rise") flee = 0;
+            strike = false;
+            blow -= Time.deltaTime;
+            if (saw == "under" && stillFor > Late && near < 5f || saw == "rise") {
+                // One way, and that he keeps to: the one with more room.
+                if (flee == 0) flee = near > 0.8f && Mathf.Abs(me - middle) < 8f ? (int)-side : me > middle ? -1 : 1;
+                want = me + 7f * flee * (near < 5f ? 1f : 0f);
+            }
+            else if (now == "skim" || saw == "back" && near < 9f && since > 0.6f) { want = me; leaps = near < 13f; }
+            else if (now == "back") want = x + (x > middle ? -20f : 20f);
+            else if (now == "aim" || now == "peck") want = me - side * (near < 10.5f ? 6f : 0f);
+            else if (saw == "air") want = me + (me > middle ? -8f : 8f);
+            else if (open) want = x - side * 3.5f;
+            else if (!Tide.Out && bell.Low) want = middle - 1.5f;
+            else if (dry) want = x - side * 11f;
+            foreach (Swell s in Object.FindObjectsByType<Swell>(FindObjectsSortMode.None)) if (Mathf.Abs(s.transform.position.x - me) < 4.5f) leaps = true;
+            // Off the plinth: she lies down in the street.
+            if (Tide.Out && hero.position.y > she.transform.position.y + 8f && stands) want = me + (me > middle ? 6f : -6f);
+            way = Mathf.Abs(want - me) < 0.4f ? 0f : Mathf.Sign(want - me);
+            // Under the bell he jumps and strikes at the height of it.
+            bool atBell = !Tide.Out && bell.Low && !open && Mathf.Abs(me - middle) < 2.2f && saw != "rise";
+            if (atBell) leaps = true;
+            jump = stands && leaps || !stands && hero.linearVelocity.y > 0f && jump;
+            if (atBell && hero.position.y > 26.4f && blow <= 0f) { strike = true; way = Mathf.Sign(middle - me) * 0.2f; blow = 0.42f; }
+            if (open && near < 5.4f && blow <= 0f) { strike = true; blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
+            if (she.Health.CurrentHP < her0) { hits++; her0 = she.Health.CurrentHP; }
+            if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart"); hp = health.CurrentHP; }
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {clips.Now} at {x:0.0},{she.transform.position.y:0.0} water {Tide.Level:0.0} bell {(bell.Low ? "low" : "up")} hits {hits} open {openTime:0.0}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, {rings} rings, {hits} hits, open {openTime:0.0} s, water {wetTime:0} s");
     }
 
     // The First Gardener: he keeps his distance, jumps the low cut, steps out from under the high one and strikes whenever she is open. With the

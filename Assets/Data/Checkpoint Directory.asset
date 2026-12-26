@@ -67,3 +67,9 @@ MonoBehaviour:
   - id: glass_chest
     displayName: The Sleeper
     scene: Glass
+  - id: street_rest
+    displayName: The Drowned Street
+    scene: Street
+  - id: street_pier
+    displayName: The Quay
+    scene: Street

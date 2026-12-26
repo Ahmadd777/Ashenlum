@@ -281,8 +281,8 @@ public class GameRunProfile {
         return save;
     }
 
-    private static string Heir(string scene) => scene == "Start" ? "Town" : scene == "Right" ? "Glass" : scene;
-    private static string FirstRest(string scene) => scene == "Town" ? "town_checkpoint" : "glass_chest";
+    public static string Heir(string scene) => scene switch { "Start" => "Town", "Right" => "Glass", "Mire" => "Street", _ => scene };
+    private static string FirstRest(string scene) => scene switch { "Town" => "town_checkpoint", "Glass" => "glass_chest", _ => "street_rest" };
 
     public void ApplySave(RunSave save, GameAssetDatabase db) {
         if (save == null) return;
@@ -307,7 +307,7 @@ public class GameRunProfile {
         isDiveUnlocked       = save.isDiveUnlocked;
         isGlideUnlocked      = save.isGlideUnlocked;
         isLanternUnlocked    = save.isLanternUnlocked;
-        // Two of the first places were built again from nothing. Whoever saved in one of them wakes at the first hearth of its heir.
+        // Some of the first places were built again from nothing. Whoever saved in one of them wakes at the first hearth of its heir.
         currentArea = Heir(currentArea);
         if (Heir(resumeScene) != resumeScene) { resumeScene = Heir(resumeScene); resumeType = ResumeType.Checkpoint; resumeId = FirstRest(resumeScene); }
         if (Heir(checkpointScene) != checkpointScene) { checkpointScene = Heir(checkpointScene); checkpointEntranceId = FirstRest(checkpointScene); hasCheckpoint = true; }
@@ -326,7 +326,8 @@ public class GameRunProfile {
         permanentRemoved  = new HashSet<string>(save.permanentRemoved);
         temporaryRemoved  = new HashSet<string>();
         visitedRooms      = new HashSet<string>(save.visitedRooms);
-        ownedAreaMaps     = new HashSet<string>(save.ownedAreaMaps);
+        ownedAreaMaps     = new HashSet<string>();
+        foreach (string area in save.ownedAreaMaps) ownedAreaMaps.Add(Heir(area));
 
         ownedTalismans = new List<Talisman>();
         equippedTalismans = new Talisman[TalismanSlots + extraTalismanSlots];

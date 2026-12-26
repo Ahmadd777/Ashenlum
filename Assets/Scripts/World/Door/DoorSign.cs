@@ -38,6 +38,7 @@ public class DoorSign : MonoBehaviour {
         "Start"       => new Color(0.62f, 0.72f, 1f),
         "Right"       => new Color(0.62f, 0.95f, 0.42f),
         "Mire"        => new Color(0.3f, 0.9f, 0.75f),
+        "Street"      => new Color(0.55f, 0.86f, 0.62f),
         "CinderWorks" => new Color(1f, 0.55f, 0.22f),
         "Spires"      => new Color(0.56f, 0.91f, 1f),
         "DimArchive"  => new Color(0.62f, 0.58f, 1f),

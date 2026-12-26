@@ -103,7 +103,7 @@ public class MapUI : MonoBehaviour {
 
     // The map's button stands on the screen until he has used it once: nobody finds a key he is never told about.
     private void ShowHint() {
-        bool show = Run != null && !Run.seenEvents.Contains(Used) && data != null && !UIState.Busy && data.Find(SceneManager.GetActiveScene().name) != null;
+        bool show = Run != null && !Run.seenEvents.Contains(Used) && data != null && !UIState.Busy && !Notification.Showing && data.Find(SceneManager.GetActiveScene().name) != null;
         if (hint == null) {
             if (!show) return;
             BuildHint();

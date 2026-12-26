@@ -237,6 +237,8 @@ public class GameManager : MonoBehaviour {
     }
 
     public void GoToScene(string sceneName, string entranceId) {
+        // Doors of the places not yet built again still name the old ones.
+        sceneName = GameRunProfile.Heir(sceneName);
         activeRun.targetEntranceId = entranceId;
         activeRun.isTransitioningScenes = true;
 
