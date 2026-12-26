@@ -67,3 +67,41 @@ What I take from it:
 6. **The place changes with difficulty, not only the numbers.** For the hard versions the makers took the floor away (Gorb, Xero, Markoth, Gruz Mother),
    put thorns round it (Marmu, No Eyes) or made it wider (Traitor Lord, Crystal Guardian). The same moves on other ground are another fight.
 7. **Leaving is allowed** in some (Flukemarm, Moss Charger). Not every fight has walls that shut.
+
+## 3. Silksong, fight by fight (same source, 45 pages, 2026-12-26)
+
+| Fight | The place is... | What is new about it |
+|---|---|---|
+| Moss Mother | ceiling that drops grubs or stone when she butts it | the second time a second one joins at half life |
+| Bell Beast | floor she lives under | dust shows where she comes up; never twice more from the same side |
+| Lace | wide bridge, bare | she parries: hitting at the wrong moment is punished |
+| Fourth Chorus | rows of small platforms over lava, a giant behind | body does no harm, only the hands; one hand's blow sinks his platforms; only the head can be hit |
+| Skull Tyrant | den | lies still until his skull is struck; next time he drops from the ceiling instead |
+| Sister Splinter | hanging from the ceiling | her thorn walls cut the room up; her own blows break them |
+| Widow | room of bells | pulls the room down on him |
+| Great Conchflies | burrows on all four sides | two, one bait and one blow |
+| Last Judge | gate | her first throw kills the pilgrims standing there: the weapon is introduced by what it does to others |
+| Moorwing | platforms she breaks for good | room gets poorer; a friend may help |
+| Phantom | organ hall with pipes of steam | fog hides her |
+| Broodmother | pit | waves first; slime that holds him fast, no damage |
+| Cogwork Dancers | bare round floor | TWO, ON A BEAT; a line of light shows each path; when one dies the other dances alone, slower and sad |
+| Lugoli | kitchen, he rings the gong himself | he starts it |
+| Father of the Flame | shaft without walls to climb, four lanterns high up | the boss is a climb: strike four lanterns, stepping from pouch to pouch |
+| Signis and Gron | two streams of lava are the walls | second brother later, other weapon |
+| Groal | ledges over poison | a third of the floor is unusable. The most hated fight of the game (see difficulty) |
+| Grand Mother Silk | she floats behind, high | blades only; needle walls with gaps |
+| Trobbio | a stage with trapdoors, spotlights, fireworks | the show is the warning: the light follows him even under the floor |
+| Voltvyrm | three holes in the ceiling | which hole? then patterns of columns |
+| Unravelled | dark pit, brighter with each wave | light as reward |
+| Bell Eater | HER BODY is the walls and floor of the ring | hit head or tail, whichever shows |
+| Nyleth | walls full of thorns wherever she clings; thorn pits; floor breaks under him at the start | walls are hers |
+| Zango | a poor sick man who heals himself all the time | keep hitting or it was for nothing |
+| Lost Lace | floor is void, she swims in it | old duel on new ground |
+| Seth | sits; starts only if he talks, challenges, or passes | shield that is also thrown |
+| Garmond, Shakra | friendly bouts | a fight without death |
+| Abersham, Blueblood | flee at 30 % and are met again at home | one enemy, two places |
+| Pinstress, Watcher | come only when called or woken with music | he goes to them |
+
+Counted from both games: about 90 fights. **One big creature on a level floor between two walls, that gets stuck so he can hit it, is a handful. All six of ours are that.**
+Seven things they vary, and we never do: how many, how big (as small as he / as big as the room), what it stands on, what is hit (all of it, the head, the
+lanterns, the child inside), when it is open, how it starts, how it ends.
