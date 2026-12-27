@@ -82,3 +82,6 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - The fire must stop BELOW the last bone and its knot. It stood at 108 over a bone at 104, and whoever came late could not get out any more. Now 101.
 - The neck, first try: every vertebra had its own speed, so the next one was in reach by luck. In 60 s he never got past the second. Now one beat for all: those that turn the same way keep their distance, those that turn against it are in reach for less than a second in every round.
 - Resting at the hearth of the tail, dying in the deep: he wakes at that hearth with full life.
+- One jump takes a second, so every vertebra comes a second (.16 of its round of 6 s) after the one below. With that the test player climbed the whole neck in 8.7 s with 8 jumps, 3 joints and no fall. Before it, with other gaps, he fell at the same bone every time. This is the rule for every moving climb.
+- Too easy as it stands: nothing hurts yet and a fall costs only time. Next: the bird resists (a shudder that runs up the neck and must be jumped), and every joint put out makes it turn faster.
+- Second race with the lower fire: 10.3 s, no touch, 80 life left.

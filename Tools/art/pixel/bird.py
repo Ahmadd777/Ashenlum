@@ -22,5 +22,6 @@ for i, k in enumerate((0, .7, 1.4, .7)): piece(f'knot_{i}', 32, 32, lambda p: kn
 piece('knot_dead', 32, 32, lambda p: knot(p, 0, True))
 # how high, where in its round it begins (0..1), seconds for one round, whether it carries a knot of fire, which way it turns.
 # One beat for all: the next one of the same way keeps its distance, one that turns against it is in reach for less than a second in every round.
-book['rings'] = dict(middle=float(C), wide=15.5, bones=[11., 1., 6., 0., 1., 16.5, .85, 6., 1., 1., 22., .71, 6., 0., -1., 27.5, .56, 6., 0., -1., 33., .42, 6., 1., 1., 38.5, .58, 6., 0., 1., 44., .36, 6., 0., -1., 49.5, .21, 6., 1., -1.])
+# A jump from one to the next takes a second, so each comes a second (.16 of a round) after the one below: the neck is a song he climbs to.
+book['rings'] = dict(middle=float(C), wide=15.5, bones=[v for i, (joint, way) in enumerate(((0, 1), (1, 1), (0, -1), (0, -1), (1, 1), (0, 1), (0, -1), (1, -1))) for v in (11 + 5.5 * i, round((1 - .16 * i) % 1, 2), 6., float(joint), float(way))])
 json.dump(book, open(f'{ROOT}/Tools/art/pixel/place_Bird.json', 'w'), indent=0); print(len(art), 'pictures')
