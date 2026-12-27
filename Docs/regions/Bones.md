@@ -1,4 +1,4 @@
-# The bird of bones (scene `Ascent`), design 2026-12-27, nothing built yet
+# The bird of bones (scene `Ascent`), design 2026-12-27; tail, rib cage, wing and brow are built (`bones.py`, scene `Bones`), creatures, boss and the way in are not
 
 One sentence: **he climbs the last phoenix from tail to skull, and every bone he wakes lets the fire below him rise.**
 
@@ -51,3 +51,11 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - A knot sits so that he runs TOWARDS it, or he has to turn round first and loses half a second with the fire under him.
 - **From every point there is a bone at most 6 units above.** Under the second shaft there was none: once the fire had him he bounced on it until he died.
 - Fourth try: race one took 15 s, the fire had him three times (30 life) and he climbed every step himself. That is the length and the price to aim for.
+
+## As built (2026-12-27)
+
+- Tail (x 0-60, hearth at 48), rib cage (x 60-104, races 8 to 60 and 60 to 114), left wing (y 60, off the collarbone; the hole in it drops back to the tail), brow (y 114, hearth, door to the throne).
+- A test player climbed the drawn cage: 16 s and 22 s, burned 9 times, 18 of 100 life left at the top. No person has tried it.
+- A bottomless zone always reaches 40 down. Never put one above another room.
+- Open: maggots of fire, the old guard, the boss, the door from the glass house (`Right_2` still leads to `Ascent`), hearth and door sign in the old look, map.
+

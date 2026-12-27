@@ -85,7 +85,7 @@ def fire(p, f):
         for _ in range(int(w.W / 12 / big)):
             c = g.uniform(-10, w.W + 10); a = g.uniform(8, 17) * big; hh = g.uniform(8, 32) * big * (.78 + .3 * np.sin(g.uniform(0, 6.28) + f * np.pi / 3)); u = (x - c - 2 * np.sin(c + f * np.pi / 3)) / a; top = np.minimum(top, y0 - hh * np.clip(1 - np.abs(u), 0, 1) ** 1.7)
         p.put(w.yy > np.maximum(top, 1)[None], col)
-    for a, c in ((76, 'ffb03a'), (104, 'e8641e'), (150, 'a8301e'), (230, '742238')): p.put(w.yy > a + 7 * np.sin(x / 21. + a)[None], c)
+    for a, c in ((66, 'ffb03a'), (78, 'e8641e'), (100, 'a8301e'), (136, '742238'), (190, '461334')): p.put(w.yy > a + 7 * np.sin(x / 21. + a)[None], c)
 for f in range(6): piece(f'fire_{f}', 44 * D, 26 * D, lambda p: fire(p, f))
 
 # ==== THE ROOMS ====
@@ -105,7 +105,7 @@ knot_at(C + 17, 60, 108, folded(65, False)); lay(C + 17, C + 24, 70); lay(C + 34
 lay(C + 18, C + 25, 104); knot_at(C + 24.4, 104, 0, folded(109, True)); broad(C + 5, C + 44, 114, 'brow')
 hit(C + 17, False); go(9, 19, 36, 26, 13, 3); way += ['climb 103']; go(9, 21); hit(C + 24.4, True); go(36, 30)
 # the left wing: opened out over the night, the only wide place
-broad(0, 24, 60, 'wing_a'); broad(30, 61, 60, 'wing_b'); lay(12, 19, 65); lay(24, 31, 69); lay(38, 44, 74); stand('wing end', [(0, 60), (0, 92)])
+broad(0, 9, 60, 'wing_a'); broad(15, 61, 60, 'wing_b'); lay(12, 19, 65); lay(24, 31, 69); lay(38, 44, 74); stand('wing end', [(0, 60), (0, 92)])
 def feather(p, L, seed): bone(p, [(8, 4), (12, L * .4), (30, L * .75), (62, L - 6)], [6, 5, 3.4, .8], MID, seed, crack=False)
 for i in range(9): L = 150 + 18 * (i % 4); piece(f'feather_{i % 4}', 70, L, lambda p: feather(p, L, i)); put(f'feather_{i % 4}', 2 + i * 6.4, 58 - L / D, -2)
 for y in np.arange(0, 140, SEG / D):
@@ -113,11 +113,11 @@ for y in np.arange(0, 140, SEG / D):
 def wall(x, spans): [stand(f'side {x} {a:.0f}', [(x, a), (x, b)]) for a, b in spans]
 wall(C + 1, [(15, 60), (67, 140)]); wall(C + 43, [(0, 114), (121, 140)])
 book['bones'] = dict(knots=knots, ribs=ribs, fire=[float(C), 3.], width=44.)
-book['deeps'] = [dict(name='', at=[25, -8, 35, 1], view=[0, 0, 0, 0]), dict(name='', at=[23, 40, 31, 52], view=[0, 0, 0, 0])]; book['deep'] = [-4, -40, WIDE + 4, -30]; book['edge'] = [0, 0, WIDE, HIGH]
+book['deeps'] = [dict(name='', at=[25, -8, 35, 1], view=[0, 0, 0, 0])]                                                              # NOT under the wing: a deep reaches 40 down, right into the air over the tail; book['deep'] = [-4, -40, WIDE + 4, -30]; book['edge'] = [0, 0, WIDE, HIGH]
 book['doors'] = [dict(name='The way in', id='Ascent_1', to='Glass', target='Right_2', at=[8., 8.9], offset=[-7., 1.5], size=[.8, 6.]), dict(name='The brow', id='Ascent_2', to='Finish', target='Finish_1', at=[C + 36., 114.9], offset=[7.4, 1.5], size=[.8, 6.])]
-book['rooms'] = [dict(name='The Tail', at=[0, 0, C, 40], view=[0, 0, C, 40]), dict(name='The Rib Cage', at=[C, 0, C + 44, HIGH], view=[C, 0, C + 44, HIGH]), dict(name='The Left Wing', at=[0, 46, C, 92], view=[0, 46, C, 92])]
+book['rooms'] = [dict(name='The Tail', at=[0, 0, C, 54], view=[0, 0, C, 54]), dict(name='The Rib Cage', at=[C, 0, C + 44, HIGH], view=[C, 0, C + 44, HIGH]), dict(name='The Left Wing', at=[0, 54, C, 92], view=[0, 54, C, 92])]
 import props; props.add(piece)
-book['things'] = [dict(kind='rest', id='bones_tail', what='', x=48., y=8.), dict(kind='rest', id='bones_brow', what='', x=C + 14., y=114.), dict(kind='money', id='bones_money_0', what='', x=6., y=60.), dict(kind='money', id='bones_money_1', what='', x=41., y=74.)]
+book['things'] = [dict(kind='rest', id='bones_tail', what='', x=48., y=8.), dict(kind='rest', id='bones_brow', what='', x=C + 14., y=114.), dict(kind='money', id='bones_money_0', what='', x=4., y=60.), dict(kind='money', id='bones_money_1', what='', x=41., y=74.)]
 
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Bones.json'), 'w'), indent=0)
