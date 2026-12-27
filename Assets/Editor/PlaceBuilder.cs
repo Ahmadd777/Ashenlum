@@ -416,6 +416,8 @@ public static partial class PlaceBuilder {
         var lights = new Object[s.lamps.Length];
         for (int i = 0; i < lights.Length; i++) {
             SpriteRenderer l = Picture(RegionKit.Scenery, "lamp_glow", s.lamps[i].x, s.lamps[i].y, 41);
+            // Six of them side by side: each one softer, or together they are a fog.
+            l.color = new Color(1f, 1f, 1f, 0.45f);
             l.sprite = Middle("lamp_glow");
             // With the light the lamp itself is back.
             Picture(l.transform, "lamppost", s.lamps[i].x, s.street, -1).sprite = Held("lamppost", new Vector2(0.5f, 0f));

@@ -189,6 +189,8 @@ def windwall(p): xx, yy = w.xx, w.yy; r = np.random.default_rng(6); [p.line([(x,
 for k in range(3): piece(f'windwall_{k}', 30, 22 * D, lambda p: (windwall(p), setattr(p, 'a', np.roll(p.a, -k * 57, 0)), setattr(p, 'm', np.roll(p.m, -k * 57, 0))))
 def level(p, n): q = [(3 + k * n, 7 + 2.4 * np.sin(k * 4.6 + n)) for k in np.linspace(0, 1, 30)]; p.line(q, '8fb4c8'); p.line(q[6:27], 'd4e6ea', 2); p.line(q[12:24], 'ffffff')
 for j, n in enumerate((40, 70, 104)): piece(f'level_{j}', n + 6, 14, lambda p: level(p, n))
+def rises(p, n): q = [(7 + 2.4 * np.sin(k * 4.6 + n), 3 + k * n) for k in np.linspace(0, 1, 30)]; p.line(q, '8fb4c8'); p.line(q[6:27], 'd4e6ea', 2); p.line(q[12:24], 'ffffff')
+for j, n in enumerate((40, 70, 104)): piece(f'rise_{j}', 14, n + 6, lambda p: rises(p, n))
 def grapnel(p):                                           # bites with its points down; the ring is where the chain ends
     I0, I1, I2, I3 = '2a3246', '4c5870', '93a5b8', 'eef4f4'; xx, yy = w.xx, w.yy; q = np.hypot(xx - 20, yy - 6); p.put((q < 5.4) & (q > 2.6), I1); p.put((q < 5.4) & (q > 2.6) & (yy < 5), I2); p.line([(20, 11), (20, 40)], I1, 6); p.line([(18, 11), (18, 38)], I2, 2)
     for d in (-1, 1): c = curve([(20, 39), (20 + d * 9, 41), (20 + d * 15, 33), (20 + d * 16, 25)]).tolist(); p.line(c, I0, 7); p.line(c, I1, 5); p.line([(x - 1, y - 1) for x, y in c], I2, 2); p.poly([(20 + d * 10, 28), (20 + d * 17, 15), (20 + d * 19.5, 29)], I2); p.line([(20 + d * 10, 28), (20 + d * 17, 15)], I3)
@@ -213,7 +215,7 @@ def nestback(p):
         cy = H_ - R * 1.1; e = np.hypot((xx - x) / R, (yy - cy) / (R * (1.36 - .14 * (yy > cy)))) < 1; j = 5 * np.abs(((xx - x + 40) / 7.) % 2 - 1) - 3; op = e & (yy < cy - R * .35 + j); shell = e & ~op; p.put(e, '151b38'); p.put(shell, '7d8098'); p.put(shell & (xx > x + R * .3), '585f80'); p.put(shell & (xx < x - R * .45), 'a3a0a6'); p.put(edge(shell, 1) & (xx < x + R * .3), 'c9c0b6'); [p.put(shell & (np.hypot(xx - x - a * R, yy - cy - b * R) < q), '5f5474') for a, b, q in ((-.4, .5, 3.4), (.2, .2, 2.4), (.45, .7, 3.8), (-.1, .85, 2.6))]
         link(p, (x - R - 5, cy + R * .1), (x + R + 5, cy + R * .55), ('1a2040', '7f93b4'), .9); link(p, (x + R + 4, cy - R * .1), (x - R - 5, cy + R * .9), ('1a2040', '7f93b4'), .9)
 piece('nest_back', 41 * D, 11 * D, nestback); hang('nest_back', 74.5, 76.1, -8, (0, 11 * D))
-book['mother'] = dict(left=75., right=115., floor=76., at=86., x=95., y=83.6)
+book['mother'] = dict(left=75., right=115., floor=76., at=86., x=95., y=83.6, high=104.)
 
 # ==== WAYS, ROOMS, THINGS ====
 book['deep'] = [-12.2, -6, 250, 3.]; book['deeps'] = [dict(at=[-66, -10, -35, 22]), dict(at=[-23, -10, -12.2, 22])]

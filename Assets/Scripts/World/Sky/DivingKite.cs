@@ -12,6 +12,8 @@ public class DivingKite : MonoBehaviour, IDamageable {
 
     private Matriarch hers;
     private bool stuck, leaves;
+    public bool Stuck => stuck;
+    public float Lands { get; private set; }
 
     private void Awake() {
         nose.gameObject.SetActive(false);
@@ -20,6 +22,7 @@ public class DivingKite : MonoBehaviour, IDamageable {
 
     public void Fall(float x, float floor, int side, float warns, Matriarch mother) {
         hers = mother;
+        Lands = x;
         StartCoroutine(Falling(new Vector2(x + side * height * 0.25f, floor + height), new Vector2(x, floor + 0.9f), warns));
     }
 

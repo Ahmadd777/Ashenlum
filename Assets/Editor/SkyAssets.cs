@@ -114,6 +114,26 @@ public static partial class SkyAssets {
         M.Set(dives, "clips", waves, "look", face, "mark", spot, "thread", thread, "body", reach, "nose", M.Hitbox(kite.transform, "Nose", Blow, new Vector2(0f, 0.2f), new Vector2(1.3f, 1.9f), 12));
         DivingKite young = Save(kite).GetComponent<DivingKite>();
 
+        // The broad ones, for his feet.
+        Dictionary<string, Sprite> broad = G.Sheet("StepKite");
+        var step = new GameObject("Step Kite") { layer = LayerMask.NameToLayer("Ground") };
+        var held = step.AddComponent<Rigidbody2D>();
+        held.bodyType = RigidbodyType2D.Kinematic;
+        held.interpolation = RigidbodyInterpolation2D.Interpolate;
+        SpriteRenderer sail = Look(step.transform, "Look", broad["hang_0"], 0);
+        SpriteClips flaps = M.Clips(sail.gameObject, sail, broad, "hang", new Dictionary<string, (float, bool)> { ["hang"] = (0.3f, true), ["bends"] = (0.16f, true), ["drops"] = (0.07f, true) });
+        var cord = new GameObject("Thread").AddComponent<LineRenderer>();
+        cord.transform.SetParent(step.transform, false);
+        cord.sharedMaterial = flat;
+        cord.widthMultiplier = 1f / PixelWorld.DotsPerUnit;
+        cord.startColor = cord.endColor = new Color(0.85f, 0.16f, 0.2f);
+        cord.sortingOrder = -1;
+        cord.positionCount = 10;
+        BoxCollider2D plank = M.Box(step, new Vector2(0f, -0.15f), new Vector2(4.2f, 0.3f), false);
+        PlaceBuilder.Through(plank);
+        M.Set(step.AddComponent<StepKite>(), "clips", flaps, "ground", plank, "thread", cord);
+        StepKite carries = Save(step).GetComponent<StepKite>();
+
         Dictionary<string, Sprite> art = G.Sheet("Matriarch");
         var go = new GameObject("The Matriarch") { layer = Foe };
         Transform visual = new GameObject("Visual") { layer = Foe }.transform;
@@ -126,7 +146,7 @@ public static partial class SkyAssets {
         hurt.transform.SetParent(visual, false);
         BoxCollider2D box = M.Box(hurt, new Vector2(0.4f, 3.2f), new Vector2(4.6f, 5.4f), true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 300, "staggeredMultiplier", 2f, "flash0", 0.3f);
+        M.Set(health, "sprite", sr, "maxHp", 180, "staggeredMultiplier", 2f, "flash0", 0.3f);
         EnemyHitbox contact = M.Hitbox(visual, "Contact", Foe, new Vector2(0f, 2.8f), new Vector2(2.6f, 3.4f), 10);
         SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), null, 4, flat);
         marker.transform.SetParent(go.transform, false);
@@ -136,8 +156,8 @@ public static partial class SkyAssets {
         var boss = go.AddComponent<Matriarch>();
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker,
             "glow", M.Light(go.transform, "Glow", new Vector2(0f, 3f), 7f, 0.35f), "lumens", M.Dropper(go.transform, 90, 110), "title", "The Matriarch", "cry", (int)SoundId.MatriarchCry,
-            "claws", M.Hitbox(visual, "Claws", Blow, new Vector2(1.2f, 1.7f), new Vector2(5.6f, 2.8f), 17), "hook", hook.transform,
-            "hookHit", M.Hitbox(hook.transform, "Bite", Blow, new Vector2(0f, 0.9f), new Vector2(2f, 2f), 17), "links", links, "kitePrefab", young, "stonePrefab", made);
+            "claws", M.Hitbox(visual, "Claws", Blow, new Vector2(1.2f, 1.7f), new Vector2(5f, 2.6f), 14), "hook", hook.transform,
+            "hookHit", M.Hitbox(hook.transform, "Bite", Blow, new Vector2(0f, 0.9f), new Vector2(2f, 2f), 14), "links", links, "kitePrefab", young, "stepPrefab", carries, "stonePrefab", made);
         PrefabUtility.SaveAsPrefabAsset(go, Boss);
         Object.DestroyImmediate(go);
     }

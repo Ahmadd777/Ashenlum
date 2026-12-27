@@ -299,6 +299,42 @@ public static class Route {
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}, {rings} rings, {hits} hits, open {openTime:0.0} s, water {wetTime:0} s");
     }
 
+    private static float seen, press, struck;
+    private static string sawUp = "";
+    private static StepKite goal;
+
+    // From kite to kite: off the one that shivers, away from where the air runs up, over her when she comes through, and next to her when she hangs still.
+    private static void InTheAir(Matriarch she, string now) {
+        string all = she.Doing + now;
+        if (all != sawUp) { sawUp = all; seen = 0f; }
+        seen += Time.deltaTime;
+        Vector2 me = hero.position, her = she.transform.position;
+        StepKite[] up = StepKite.All.Where(k => k != null && k.Up).ToArray();
+        StepKite mine = up.FirstOrDefault(k => k.Carries);
+        StepKite Nearest(Vector2 to, System.Func<StepKite, bool> fits) => up.Where(fits).OrderBy(k => Vector2.Distance(k.transform.position, to)).FirstOrDefault();
+        bool stands = movement.LastOnGroundTime > 0f, hangs = now == "fly" && Mathf.Abs(her.x - she.Look.x) < 18f && Mathf.Abs(her.y - me.y) < 8f && seen > 0.22f, leaps = false;
+        DivingKite[] young = Object.FindObjectsByType<DivingKite>(FindObjectsSortMode.None);
+        if (goal == null || !goal.Up) goal = mine != null ? mine : Nearest(me + Vector2.down * 2f, k => true);
+        if (hangs && (stands || goal == null)) goal = Nearest(her + Vector2.up * 1.6f, k => !k.Shivers) ?? goal;
+        if (mine != null && mine.Shivers && goal == mine) goal = Nearest(me, k => k != mine && !k.Shivers) ?? goal;
+        if (she.Doing == "Rise" && !hangs && seen > 0.75f && mine != null && goal == mine) goal = Nearest(me, k => k != mine && Mathf.Abs(k.transform.position.x - me.x) > 4.5f) ?? goal;
+        if (she.Doing == "Young" && young.Length >= up.Length - 1 && young.Length > 0) goal = up.OrderByDescending(k => young.Min(y => Mathf.Abs(y.Lands - k.transform.position.x))).First();
+        if (she.Doing == "Pass" && now == "swoop" && Mathf.Abs(her.x - me.x) < 13f && Mathf.Abs(her.x - me.x) > 3f && stands) leaps = true;
+        float gx = goal != null ? goal.transform.position.x : she.Look.x, side = Mathf.Sign(her.x - me.x), apart = Mathf.Abs(her.x - me.x);
+        if (goal != null && goal == mine && hangs) gx += Mathf.Clamp(her.x - gx, -1.5f, 1.5f);
+        if (stands && goal != null && goal != mine) leaps = true;
+        if (leaps && stands && press < -0.1f) press = 0.34f;
+        press -= Time.deltaTime;
+        way = Mathf.Abs(gx - me.x) < 0.4f ? 0f : Mathf.Sign(gx - me.x);
+        // Wings when it is far.
+        jump = press > 0f || !stands && press < -0.05f && hero.linearVelocity.y < 0f && Mathf.Abs(gx - me.x) > 3f && goal != null && me.y > goal.Top;
+        strike = false;
+        struck -= Time.deltaTime;
+        if (now != "swoop" && apart < 4.6f && Mathf.Abs(her.y + 3f - me.y) < 3.6f && struck <= 0f) { strike = true; struck = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
+        DivingKite stuck = young.FirstOrDefault(y => y.Stuck && Mathf.Abs(y.transform.position.x - me.x) < 2.6f && Mathf.Abs(y.transform.position.y - me.y) < 2.5f);
+        if (stuck != null && struck <= 0f) { strike = true; struck = 0.42f; way = Mathf.Sign(stuck.transform.position.x - me.x) * 0.2f; }
+    }
+
     // The Waker: back when he leans back, away from where he comes down, over the fires, at him whenever he is stuck, open or down, and never
     // under a hammer whose plate is lit. He reads all of it 0.22 s late.
     // Against the Matriarch, as somebody does who has read what she shows him, a fifth of a second late.
@@ -311,6 +347,14 @@ public static class Route {
         float since = 0f, began = Time.time, blow = 0f, said = 0f, held = 0f;
         int hp = health.CurrentHP, hers = she.Health.CurrentHP, hits = 0, loose = 0;
         while (she != null && !she.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            if (she.Aloft) {
+                if (she.Health.CurrentHP < hers) { hits++; hers = she.Health.CurrentHP; }
+                if (health.CurrentHP < hp) { Note($"HIT by {clips.Now} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, she {she.Doing}, he {hero.position.x - she.Look.x:0.0},{hero.position.y - she.Look.y:0.0}"); hp = health.CurrentHP; }
+                if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, she {she.Health.CurrentHP} phase {she.Phase} {she.Doing} {clips.Now} he {hero.position.x - she.Look.x:0.0},{hero.position.y - she.Look.y:0.0} hits {hits}"); }
+                InTheAir(she, clips.Now);
+                yield return null;
+                continue;
+            }
             float x = she.transform.position.x, me = hero.position.x, apart = x - me, near = Mathf.Abs(apart), side = Mathf.Sign(apart), up = she.transform.position.y - 76f;
             if (clips.Now != saw) { saw = clips.Now; since = 0f; }
             since += Time.deltaTime;
@@ -480,11 +524,11 @@ public static class Route {
             since += Time.deltaTime;
             if (since > Late) now = saw;
             if (Lake.Below != under) { under = Lake.Below; through++; }
-            bool stands = movement.LastOnGroundTime > 0f, apart = it.Below != Lake.Below, open = now is "spent" or "stagger" or "land" or "fall", leaps = false;
+            bool stands = movement.LastOnGroundTime > 0f, apart = it.Below != Lake.Below, open = now is "spent" or "stagger" or "land" or "fall", leaps = false, meets = saw is "tell" or "tell2" && near < 5.5f && it.Health.CurrentHP % 3 != 0;
             float want = me, gap = ThinIce.Here.Nearest(me), comes = it.ComesAt;
             if (!apart) {
-                want = open ? x - side * 1.7f : now is "tell" or "tell2" ? x - side * 8f : now == "hang" ? comes + (me > comes ? 5f : -5f) : now is "low" ? me : x - side * 5f;
-                if (now == "dash" && near < 7f || saw == "dive" && it.transform.position.y - hero.position.y < 6f) leaps = true;
+                want = open || meets ? x - side * 1.7f : now is "tell" or "tell2" ? x - side * 8f : now == "hang" ? comes + (me > comes ? 5f : -5f) : now is "low" ? me : x - side * 5f;
+                if (saw == "dash" && near < 8f || saw == "dive" && it.transform.position.y - hero.position.y < 6f) leaps = true;
             } else if (!float.IsNaN(comes)) want = comes + (me > comes ? 4.5f : -4.5f);
             else if (!float.IsNaN(gap) && Mathf.Abs(gap - me) < 12f) want = gap;
             foreach (IceWave wv in Object.FindObjectsByType<IceWave>(FindObjectsSortMode.None)) if (Mathf.Abs(wv.transform.position.x - me) < 3f && Mathf.Abs(wv.transform.position.y - hero.position.y) < 3f) leaps = true;
@@ -497,7 +541,9 @@ public static class Route {
             jump = held > 0f;
             strike = false;
             blow -= Time.deltaTime;
-            if (!apart && near < 2.9f && blow <= 0f && Mathf.Abs(it.transform.position.y + 0.8f - hero.position.y) < 1.8f) { strike = true; blow = 0.42f; way = side * 0.2f; }
+            // Into its blow, as somebody does who has heard it draw breath a few times. Now and then he strikes when he should not.
+            bool dares = meets ? since > (saw == "tell" ? 0.36f : 0.2f) : open || now is "idle" or "run" && Random.value < 0.02f;
+            if (!apart && dares && near < 2.9f && blow <= 0f && Mathf.Abs(it.transform.position.y + 0.8f - hero.position.y) < 1.8f) { strike = true; blow = 0.42f; way = side * 0.2f; }
             if (it.Health.CurrentHP < its) { hits++; its = it.Health.CurrentHP; }
             if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart, it {it.Doing}"); hp = health.CurrentHP; }
             if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, it {it.Health.CurrentHP} phase {it.Phase} {it.Doing} {clips.Now} at {x:0.0},{it.transform.position.y:0.0} he {me:0.0},{hero.position.y:0.0} hits {hits} hp {health.CurrentHP} through {through}"); }

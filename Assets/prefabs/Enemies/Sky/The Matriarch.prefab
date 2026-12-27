@@ -2468,7 +2468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc7c0c6ea8d40dba4f7b51f4db854b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MireMotherHealth
-  maxHp: 300
+  maxHp: 180
   hitFlashTime: 0.12
   flash0: 0.3
   iFrameTime: 0.1
@@ -4560,7 +4560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1035df2f40f5838419f29dc99c94181d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
-  damage: 17
+  damage: 14
   hitCooldown: 0.5
   playerLayer:
     serializedVersion: 2
@@ -5409,9 +5409,17 @@ MonoBehaviour:
   warns: []
   gales: []
   rising: {fileID: 0}
+  stepPrefab: {fileID: 4615256183182923354, guid: 626c0b56369e2dd4297a911ac2873bd9, type: 3}
+  under: {fileID: 0}
+  low: {x: 0, y: 0}
+  high: {x: 0, y: 0}
+  passSpeed: 30
+  riseSpeed: 34
+  hangs: 2.1
+  lift: 26
+  falls: 10
   swoopSpeed: 33
   outside: 7
-  bound: 2.7
   push: 7.5
   blows: 3.6
   freed: 7
@@ -6268,7 +6276,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.6, y: 2.8}
+  m_Size: {x: 5, y: 2.6}
   m_EdgeRadius: 0
 --- !u!114 &3833581556466803953
 MonoBehaviour:
@@ -6282,7 +6290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1035df2f40f5838419f29dc99c94181d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
-  damage: 17
+  damage: 14
   hitCooldown: 0.5
   playerLayer:
     serializedVersion: 2

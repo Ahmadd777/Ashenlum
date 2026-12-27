@@ -291,4 +291,9 @@ What repeats: none of them dies. The picture goes grey, she kneels to them, whit
 | The Hollow Knight (HK 2776-2808) | A blow for him about every 0.6 s, the most of all. The two grow quieter together: near the end the knight stabs himself, and for 3-4 s there is nothing to do but strike and feel sorry. The story is told by a MOVE, not by a text. |
 | Watcher Knights (HK 1200-1232) | One wakes first and alone, the second 9 s later. Never more than two at a time. In between the hero hangs on the wall for 1-2 s at a time: the walls are his place to breathe. |
 
+| Lace, first (Silksong 131-155) | A sound of steel every 0.4-0.7 s. She strikes, she leaps away, she waits half a second, she is back. At 146.5 the two blades meet: a white burst, both thrown apart. The whole bridge is one picture wide and nothing on it is in the way. |
+| First Sinner (Silksong 1905-1929) | She vanishes and is somewhere else every 1-1.5 s. After a part ends the hall is EMPTY for 3 s (1913-1916): no foe, no blow, only dust. Then she comes back stronger. The pause frightens more than the noise. |
+| Karmelita (Silksong 3400-3424) | Her cry fills 3 s, he may use them to heal. Then a leap as a red ball, a ring thrown out and back, blades from the floor: three shapes, each one colour. About one blow for him every 2 s, each after she has landed. |
+| Cogwork Dancers (Silksong 845-856, only the first 11 s, without its sound) | Lines are drawn first, with a ring at each end; then both of them run along the lines. The warning is the whole path, not a flash. |
+
 So the time for a blow is short and comes often. Ours were the other way round: long waits, then three seconds in which she cannot move.

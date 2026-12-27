@@ -1,0 +1,41 @@
+# The bird of bones (scene `Ascent`), design 2026-12-27, nothing built yet
+
+One sentence: **he climbs the last phoenix from tail to skull, and every bone he wakes lets the fire below him rise.**
+
+Six answers are in `Docs/study/WORLDS.md`. What nobody else has: the picture is TALL (every room higher than wide), bone is pale on a red night, the ground is round and turns.
+
+## The toy: marrow
+
+- In the big bones sits marrow, a knot that still glows. He strikes it: the bone remembers how to move. A rib folds down as a bridge, a wing opens as a roof over a drop, a vertebra turns and carries him round.
+- Every knot he wakes also feeds the fire at the foot of the bird. It rises one step and stays there. So the way back is always different from the way up, and somebody who wakes everything has less floor.
+- The hook of the game: below a third of his life the fire takes him for one of its own. It reaches for him more slowly, and he may stand in its edge.
+- Twice the fire does not rise by a step, it COMES: through the rib cage, and up the neck. Those two are races, 25 s each, with one place to breathe in the middle.
+
+## Rooms, from below
+
+| Room | What it is for | What he sees |
+|---|---|---|
+| Tail | arriving, first knot, safe | long feathers of bone hang over the drop like a gate, the whole bird above them |
+| Hip | hearth; learns that the fire has risen (his own way in is gone) | a bowl of bone, embers in it |
+| Rib cage | race one | ribs close over him one after the other |
+| Left wing | way aside, a prize: a wing opened by three knots, two old guards on it | the only wide room; the night behind |
+| Breastbone | choice: up quickly past the maggots, or slowly round the outside | keel like a ship |
+| Neck | race two, vertebrae that turn under him | the narrowest room, the fire one picture below |
+| Skull | hearth, then the fight | two eyes as windows |
+
+## Who lives there
+
+- **Maggot of fire:** lives in marrow. Comes out when the knot is struck, runs along the bone on any side of it, bursts when it is hit from above, so it is hit from the side. Three together make him choose where to stand.
+- **The old guard:** armour with nobody in it, pale plume of ash. Holds its shield to where he IS, so he has to make the bone turn it round. After its fall the armour gets up again unless he strikes the ember that rolls out.
+- **Ash moth** (third kind, small): sits where he wants to land, flies up when he comes and leaves a cloud he cannot see through.
+
+## The boss: the bird itself (the row "climbs it" in `bosses.md`)
+
+It stands up with him on its back. No arena: four joints burn (hip, wing, neck, brow). He climbs from one to the next while it shakes, folds a wing over him, and turns so that floor becomes wall.
+Nobody strikes a body here. When the fourth joint is out it lies down again, slowly, with him on its brow, and the fire goes home into it.
+
+## To be tried first in grey
+
+1. A round bone that turns with him standing on it (does he slide, does the camera follow).
+2. A race of 25 s over ribs that fold down, with the jump as it is.
+3. A floor that rises for good and stays risen after a rest.

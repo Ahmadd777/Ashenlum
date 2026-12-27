@@ -167,5 +167,13 @@ Rule: hearth within 20 s; one danger from the place OR a second enemy, never bot
 | Wax (to come) | fights **in light that burns down** | the flame, not the king | hall that melts lower | one that gets smaller | - | - |
 | Last run (to come) | **runs**: no fight | nothing | back through the world | - | - | - |
 
+Built and played by a test player (2026-12-27): Weigher, First Gardener, Lamp Eater (95 s, 24 of 100 life left), Waker, Matriarch (no floor), Librarian (117 s, 16 left), Other self. No real person has fought them yet.
+What building them taught:
+- A chase needs both sides: she crawls to the wheel, he stops her. If only one of the two wants something, it is waiting.
+- Taking the floor away changes a fight more than three new blows. The steps must give way under him, or he stands on one of them for the whole fight.
+- A clash of blades has to throw both apart, and may not work twice running, or it becomes the only move.
+- Nobody may strike a small foe from behind for free: two blows, then it has turned round.
+- The part of a fight changes on a rounded number. Round DOWN, or it waits for a blow that never comes.
+
 Rules for the code: no boss may use the words "stuck" and "strike it back" except the Weigher. `RegionBoss` must not decide the parts, the start and the end for all of them.
 Before a boss is built, its row is read aloud against all others. If he does the same thing in two rows, one of them is wrong.

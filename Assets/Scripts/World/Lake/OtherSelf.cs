@@ -3,6 +3,8 @@ using UnityEngine;
 
 // His own picture in the ice. One day it stopped doing what he does.
 // It is as small and as quick as he is. While they are on the same side it is a duel; its fire grows before every blow.
+// It never lies about and waits. Struck while it stands ready it turns the blade aside and answers at once. It is open for the half second after its own
+// blows, from behind, and when both strike in the same moment: then the blades meet and it is thrown back.
 //   CUT    it runs up, one stroke, and a second one the other way
 //   DASH   low, straight through him; later it sends a wave back from where it stops
 //   DIVE   over his head and down, through the ice: that is how it gets to the other side
@@ -21,9 +23,13 @@ public class OtherSelf : RegionBoss {
 
     [Header("Moves")]
     [SerializeField] private float runs = 15f;
-    [SerializeField] private float dashes = 25f, dives = 36f, high = 8.5f, warns = 0.85f, stays = 6.5f, follows = 1.5f, tired = 1.15f, caught = 1.8f, knockEvery = 0.62f;
+    [SerializeField] private float dashes = 25f, dives = 36f, high = 8.5f, warns = 0.85f, gapes = 4.5f, follows = 1.5f, bare = 0.55f, meets = 0.3f, reels = 0.9f, answers = 0.34f, caught = 1.8f, knockEvery = 0.62f;
 
-    private bool below, given;
+    private bool below, given, turned;
+    private float strikesAt = -9f;
+    private int backs;
+    private bool clashed;
+    private float clashedAt = -9f;
     private int lurked;
     private LakeTwins twins;
 
@@ -34,13 +40,14 @@ public class OtherSelf : RegionBoss {
 
     protected override float Floor => Lake.Here != null ? Lake.Here.Level(below) : base.Floor;
     protected override float Margin => 1.2f;
-    protected override string[] Moves(int phase) => phase == 1 ? new[] { "CUT", "DASH", "DIVE" } : new[] { "CUT", "DASH", "DIVE", "DIVE" };
+    protected override string[] Moves(int phase) => phase == 1 ? new[] { "CUT", "DASH" } : phase == 2 ? new[] { "CUT", "DASH", "DIVE" } : new[] { "CUT", "DASH", "DIVE", "CUT" };
     protected override string Opener(int phase) => "DIVE";
 
     protected override void Awake() {
         base.Awake();
         gift.gameObject.SetActive(false);
         gift.Given += () => given = true;
+        health.Meets = Met;
         visual.gameObject.SetActive(false);
     }
 
@@ -54,6 +61,48 @@ public class OtherSelf : RegionBoss {
     protected override void Cleared() {
         foreach (IceWave w in FindObjectsByType<IceWave>(FindObjectsSortMode.None)) Destroy(w.gameObject);
         if (ThinIce.Here != null) ThinIce.Here.Heal();
+    }
+
+    // What becomes of his blow.
+    private int Met(int damage, Vector2 from) {
+        bool behind = (from.x - transform.position.x) * facing < -0.3f, open = health.Staggered || clips.Now is "spent" or "stagger" or "land" or "fall" or "brake" or "kneel";
+        // Two in the back. For the third it has turned round.
+        if (open || behind && ++backs <= 2) return damage;
+        if (behind) { backs = 0; Face(); }
+        Vector2 between = new((transform.position.x + from.x) * 0.5f, transform.position.y + 0.9f);
+        float left = strikesAt - Time.time;
+        // Both in the same moment. It does not fall for that twice running.
+        if (left > -0.08f && left < meets && Time.time - clashedAt > 4f) {
+            clashed = true;
+            clashedAt = Time.time;
+            IceBits.At(between, 14, 0.6f, 9f, IceBits.Hot);
+            SoundManager.PlayFrom(SoundId.HammerFalls, between);
+            Stagger(reels);
+            return damage;
+        }
+        SoundManager.PlayFrom(SoundId.Clang, between);
+        PixelSpark.Show(between, facing > 0, false);
+        turned = true;
+        return 0;
+    }
+
+    // The blades have met: it is thrown back over the ice, and he has to run if he wants to use it.
+    protected override IEnumerator Down(float seconds) {
+        if (!clashed) { yield return base.Down(seconds); yield break; }
+        clashed = false;
+        Quiet();
+        clips.Play("stagger", 0.3f);
+        Shake(0.3f, 2.2f);
+        if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.12f);
+        yield return Slides(player.position.x > transform.position.x ? -6.5f : 6.5f, 0.3f);
+        yield return new WaitForSeconds(seconds);
+        turned = false;
+    }
+
+    // Between two moves it circles him. It does not sleep.
+    protected override IEnumerator Rest() {
+        float time = phase == 1 ? 0.55f : phase == 2 ? 0.4f : 0.3f;
+        for (float t = 0f; t < time && !turned; t += Time.deltaTime) { if (!Apart) Face(); yield return null; }
     }
 
     // THE MEETING. It stands exactly where his reflection stood, and the reflection is gone.
@@ -73,11 +122,14 @@ public class OtherSelf : RegionBoss {
 
     protected override IEnumerator Do(string move) {
         if (Apart) {
+            turned = false;
+            backs = 0;
             lurked++;
             if (phase > 1 && lurked % 2 == 0) yield return Knocks();
             yield return Under();
             yield break;
         }
+        if (turned) { yield return Answer(); yield break; }
         switch (move) {
             case "CUT": yield return Cut(); break;
             case "DASH": yield return Dash(); break;
@@ -88,7 +140,7 @@ public class OtherSelf : RegionBoss {
     // ON HIS SIDE
 
     private IEnumerator Near(float want, float most) {
-        for (float t = 0f; t < most && Gap > want && !Apart; t += Time.deltaTime) {
+        for (float t = 0f; t < most && Gap > want && !Apart && !turned; t += Time.deltaTime) {
             Face();
             Now("run");
             Go(transform.position.x + facing * runs * Time.deltaTime, Floor);
@@ -107,12 +159,29 @@ public class OtherSelf : RegionBoss {
         }
     }
 
+    // It has turned his blade aside, and here is its own.
+    private IEnumerator Answer() {
+        turned = false;
+        Face();
+        clips.Play("tell2", answers);
+        strikesAt = Time.time + answers;
+        yield return new WaitForSeconds(answers);
+        clips.Play("cut2", 0.3f);
+        SoundManager.PlayFrom(SoundId.MirrorSlash, transform.position);
+        StartCoroutine(Hit(back, 0.14f));
+        yield return Slides(facing * 3f, 0.2f);
+        yield return Spent(bare);
+    }
+
     private IEnumerator Cut() {
         yield return Near(4.6f, 1.1f);
+        if (turned) { yield return Answer(); yield break; }
         Face();
         clips.Play("tell", Windup(0.62f));
+        strikesAt = Time.time + Windup(0.62f);
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
         yield return new WaitForSeconds(Windup(0.62f));
+        turned = false;
         clips.Play("cut", 0.3f);
         SoundManager.PlayFrom(SoundId.MirrorSlash, transform.position);
         StartCoroutine(Hit(blade, 0.14f));
@@ -121,6 +190,7 @@ public class OtherSelf : RegionBoss {
         if (!Apart) {
             Face();
             clips.Play("tell2", Windup(0.5f));
+            strikesAt = Time.time + Windup(0.5f);
             yield return new WaitForSeconds(Windup(0.5f));
             clips.Play("cut2", 0.3f);
             SoundManager.PlayFrom(SoundId.MirrorSlash, transform.position);
@@ -128,7 +198,7 @@ public class OtherSelf : RegionBoss {
             yield return Slides(facing * 3.4f, 0.2f);
             yield return new WaitForSeconds(0.1f);
         }
-        yield return Spent(tired);
+        yield return Spent(bare);
     }
 
     private IEnumerator Dash() {
@@ -164,7 +234,7 @@ public class OtherSelf : RegionBoss {
             Wave(transform.position.x + facing * 1.4f, facing);
             yield return new WaitForSeconds(0.28f);
         }
-        yield return Spent(tired);
+        yield return Spent(bare);
     }
 
     private IEnumerator Dive() {
@@ -202,8 +272,8 @@ public class OtherSelf : RegionBoss {
         SoundManager.PlayFrom(SoundId.MirrorSlam, transform.position);
         Wave(x + 1.2f, 1);
         Wave(x - 1.2f, -1);
-        bool open = ThinIce.Here != null && (ThinIce.Here.Break(x, 0.02f, stays) || ThinIce.Here.Open(x));
-        if (!open) { clips.Play("land", 0.2f); yield return new WaitForSeconds(0.2f); yield return Spent(tired); yield break; }
+        bool open = ThinIce.Here != null && (ThinIce.Here.Break(x, 0.02f, gapes) || ThinIce.Here.Open(x));
+        if (!open) { clips.Play("land", 0.2f); yield return new WaitForSeconds(0.2f); yield return Spent(bare); yield break; }
 
         // Through. It comes out on the other side like he would.
         yield return null;
@@ -215,7 +285,7 @@ public class OtherSelf : RegionBoss {
         clips.Play("land", 0.2f);
         yield return new WaitForSeconds(0.2f);
         // He went after it.
-        if (!Apart) { yield return Spent(tired); yield break; }
+        if (!Apart) { yield return Spent(bare); yield break; }
         for (float t = 0f; t < 0.7f; t += Time.deltaTime) { Now("idle"); if (!Apart) { Surprised(); yield break; } yield return null; }
     }
 
@@ -237,6 +307,7 @@ public class OtherSelf : RegionBoss {
     }
 
     private IEnumerator Spent(float seconds) {
+        turned = false;
         clips.Play("spent");
         for (float t = 0f; t < seconds; t += Time.deltaTime) yield return null;
     }
@@ -276,7 +347,7 @@ public class OtherSelf : RegionBoss {
         Face();
         clips.Play("knock", warn);
         SoundManager.PlayFrom(SoundId.BellToll, player.position);
-        bool breaks = ThinIce.Here != null && ThinIce.Here.Break(x, warn, stays);
+        bool breaks = ThinIce.Here != null && ThinIce.Here.Break(x, warn, gapes);
         for (float t = 0f; t < warn; t += Time.deltaTime) {
             // Where it is open already nothing cracks. There the water boils.
             if (!breaks && Mathf.Repeat(t, 0.16f) < Time.deltaTime) IceBits.At(new Vector2(x, Lake.Here.Level(!below)), 4, 1.2f, 8f);
@@ -302,7 +373,7 @@ public class OtherSelf : RegionBoss {
         yield return Arc(new Vector2(x + side * 4.6f, Floor), 0.6f, 0.5f);
         clips.Play("land", 0.2f);
         yield return new WaitForSeconds(0.2f);
-        yield return Spent(tired + 0.25f);
+        yield return Spent(bare + 0.25f);
     }
 
     private IEnumerator Knocks() {

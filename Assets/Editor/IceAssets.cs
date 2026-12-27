@@ -88,7 +88,7 @@ public static partial class IceAssets {
         hurt.transform.SetParent(visual, false);
         BoxCollider2D box = M.Box(hurt, new Vector2(0f, 0.95f), new Vector2(1.3f, 1.9f), true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 210, "staggeredMultiplier", 1.7f, "flash0", 0.6f);
+        M.Set(health, "sprite", sr, "maxHp", 150, "staggeredMultiplier", 1.7f, "flash0", 0.6f);
         EnemyHitbox contact = M.Hitbox(visual, "Contact", Foe, new Vector2(0f, 0.9f), new Vector2(0.5f, 0.5f), 1),
             blade = M.Hitbox(visual, "Cut", Blow, new Vector2(1.5f, 1.2f), new Vector2(2.4f, 2.2f), 14), back = M.Hitbox(visual, "Cut back", Blow, new Vector2(1.6f, 1.3f), new Vector2(2.2f, 2.8f), 14),
             body = M.Hitbox(visual, "Dash", Blow, new Vector2(0.4f, 0.7f), new Vector2(2.2f, 0.8f), 15), heel = M.Hitbox(visual, "Dive", Blow, new Vector2(0f, 0.6f), new Vector2(1.2f, 2f), 16),
