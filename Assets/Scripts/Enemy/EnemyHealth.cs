@@ -49,6 +49,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
         sprite = GetComponent<SpriteRenderer>();
         mat = sprite.material = new Material(sprite.material);
         persistentObject = GetComponent<PersistentObject>();
+        Flesh.Attach(gameObject, sprite);
         // Nameless ones would all share one grave: the first to die would take the rest with it.
         if (persistentObject != null && string.IsNullOrEmpty(persistentObject.Id)) persistentObject = null;
 

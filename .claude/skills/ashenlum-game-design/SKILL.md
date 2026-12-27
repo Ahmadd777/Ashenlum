@@ -171,3 +171,9 @@ session, in one line, with the reason. Remove what turns out to be wrong.
 - Empty rooms: draw a small set of things in the region's colours (`Tools/art/life.js`), let `LifeDresser` lay them by rule, photograph, fix the rule,
   not the piece. Ruins need solid rock under their whole width, or they hang over ledges.
 - When he says the look changed, compare settings and lights against the old commit and measure two pictures of the same frozen frame before blaming one.
+
+## Hit boxes (2026-12-27, the user felt them)
+- What can be hit is what is drawn: after every new or changed creature sheet run `py -3 flesh.py look` in `Tools/art/pixel` and look at the outlines. `Flesh` does the rest by itself.
+- A strike drawn in the creature's own picture goes into `STRIKES` in `flesh.py` and its box name into `Flesh.InPicture`: then it hurts only where the weapon is.
+- What hurts him is a little smaller than the picture, what he hits a little bigger. Details and what is still open: `Docs/study/hitboxes.md`.
+- After hit boxes change, time the boss fights again: a head that can suddenly be hit halved one fight.

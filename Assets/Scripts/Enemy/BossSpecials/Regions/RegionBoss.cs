@@ -94,6 +94,7 @@ public abstract class RegionBoss : MonoBehaviour {
         health.OnDied += Die;
         marker.enabled = false;
         contact.gameObject.SetActive(false);
+        Flesh.Attach(health.gameObject, sprite);
         Quiet();
     }
 

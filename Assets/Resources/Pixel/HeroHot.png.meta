@@ -302,7 +302,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 198
+        y: 209
         width: 32
         height: 47
       alignment: 9
@@ -324,7 +324,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 33
-        y: 196
+        y: 207
         width: 33
         height: 49
       alignment: 9
@@ -346,7 +346,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 67
-        y: 198
+        y: 209
         width: 34
         height: 47
       alignment: 9
@@ -368,7 +368,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 102
-        y: 196
+        y: 207
         width: 34
         height: 49
       alignment: 9
@@ -390,7 +390,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 137
-        y: 198
+        y: 209
         width: 33
         height: 47
       alignment: 9
@@ -412,7 +412,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 171
-        y: 197
+        y: 208
         width: 31
         height: 48
       alignment: 9
@@ -434,7 +434,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 203
-        y: 212
+        y: 223
         width: 43
         height: 33
       alignment: 9
@@ -456,7 +456,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 247
-        y: 211
+        y: 222
         width: 45
         height: 34
       alignment: 9
@@ -478,7 +478,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 293
-        y: 210
+        y: 221
         width: 45
         height: 35
       alignment: 9
@@ -500,7 +500,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 339
-        y: 212
+        y: 223
         width: 42
         height: 33
       alignment: 9
@@ -522,7 +522,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 382
-        y: 212
+        y: 223
         width: 42
         height: 33
       alignment: 9
@@ -544,7 +544,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 425
-        y: 211
+        y: 222
         width: 45
         height: 34
       alignment: 9
@@ -566,7 +566,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 471
-        y: 210
+        y: 221
         width: 45
         height: 35
       alignment: 9
@@ -588,7 +588,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 517
-        y: 212
+        y: 223
         width: 42
         height: 33
       alignment: 9
@@ -610,7 +610,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 560
-        y: 206
+        y: 217
         width: 41
         height: 39
       alignment: 9
@@ -632,7 +632,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 602
-        y: 210
+        y: 221
         width: 35
         height: 35
       alignment: 9
@@ -654,7 +654,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 638
-        y: 206
+        y: 217
         width: 45
         height: 39
       alignment: 9
@@ -676,7 +676,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 684
-        y: 200
+        y: 211
         width: 41
         height: 45
       alignment: 9
@@ -698,7 +698,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 726
-        y: 197
+        y: 208
         width: 43
         height: 48
       alignment: 9
@@ -720,7 +720,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 770
-        y: 190
+        y: 201
         width: 41
         height: 55
       alignment: 9
@@ -742,7 +742,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 812
-        y: 188
+        y: 199
         width: 42
         height: 57
       alignment: 9
@@ -764,7 +764,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 855
-        y: 195
+        y: 206
         width: 43
         height: 50
       alignment: 9
@@ -786,7 +786,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 899
-        y: 200
+        y: 211
         width: 41
         height: 45
       alignment: 9
@@ -808,7 +808,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 941
-        y: 197
+        y: 208
         width: 28
         height: 48
       alignment: 9
@@ -830,7 +830,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 970
-        y: 202
+        y: 213
         width: 44
         height: 43
       alignment: 9
@@ -852,11 +852,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 140
-        width: 61
-        height: 47
+        y: 144
+        width: 69
+        height: 54
       alignment: 9
-      pivot: {x: 0.3442623, y: 0.29787233}
+      pivot: {x: 0.3043478, y: 0.25925925}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -873,12 +873,12 @@ TextureImporter:
       name: strike_3
       rect:
         serializedVersion: 2
-        x: 62
-        y: 149
-        width: 68
-        height: 38
+        x: 70
+        y: 155
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.4117647, y: 0.36842105}
+      pivot: {x: 0.36842105, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -895,12 +895,12 @@ TextureImporter:
       name: strike_4
       rect:
         serializedVersion: 2
-        x: 131
-        y: 144
-        width: 56
+        x: 147
+        y: 155
+        width: 63
         height: 43
       alignment: 9
-      pivot: {x: 0.2857143, y: 0.3255814}
+      pivot: {x: 0.25396827, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -917,8 +917,8 @@ TextureImporter:
       name: strike_5
       rect:
         serializedVersion: 2
-        x: 188
-        y: 145
+        x: 211
+        y: 156
         width: 49
         height: 42
       alignment: 9
@@ -939,8 +939,8 @@ TextureImporter:
       name: strike_6
       rect:
         serializedVersion: 2
-        x: 238
-        y: 141
+        x: 261
+        y: 152
         width: 44
         height: 46
       alignment: 9
@@ -961,8 +961,8 @@ TextureImporter:
       name: hurt_0
       rect:
         serializedVersion: 2
-        x: 310
-        y: 91
+        x: 414
+        y: 97
         width: 34
         height: 44
       alignment: 9
@@ -983,8 +983,8 @@ TextureImporter:
       name: hurt_1
       rect:
         serializedVersion: 2
-        x: 345
-        y: 94
+        x: 449
+        y: 100
         width: 41
         height: 41
       alignment: 9
@@ -1005,8 +1005,8 @@ TextureImporter:
       name: hurt_2
       rect:
         serializedVersion: 2
-        x: 387
-        y: 93
+        x: 491
+        y: 99
         width: 40
         height: 42
       alignment: 9
@@ -1027,8 +1027,8 @@ TextureImporter:
       name: up_0
       rect:
         serializedVersion: 2
-        x: 664
-        y: 147
+        x: 710
+        y: 158
         width: 49
         height: 40
       alignment: 9
@@ -1049,8 +1049,8 @@ TextureImporter:
       name: up_1
       rect:
         serializedVersion: 2
-        x: 714
-        y: 159
+        x: 760
+        y: 170
         width: 65
         height: 28
       alignment: 9
@@ -1071,12 +1071,12 @@ TextureImporter:
       name: up_2
       rect:
         serializedVersion: 2
-        x: 780
-        y: 136
-        width: 58
-        height: 51
+        x: 826
+        y: 142
+        width: 65
+        height: 56
       alignment: 9
-      pivot: {x: 0.44827586, y: 0.27450982}
+      pivot: {x: 0.4, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1093,12 +1093,12 @@ TextureImporter:
       name: up_3
       rect:
         serializedVersion: 2
-        x: 839
-        y: 137
-        width: 44
-        height: 50
+        x: 892
+        y: 142
+        width: 50
+        height: 56
       alignment: 9
-      pivot: {x: 0.6363636, y: 0.28}
+      pivot: {x: 0.6, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1115,12 +1115,12 @@ TextureImporter:
       name: up_4
       rect:
         serializedVersion: 2
-        x: 884
-        y: 137
-        width: 51
-        height: 50
+        x: 943
+        y: 142
+        width: 54
+        height: 56
       alignment: 9
-      pivot: {x: 0.7058824, y: 0.28}
+      pivot: {x: 0.6666667, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1137,8 +1137,8 @@ TextureImporter:
       name: up_5
       rect:
         serializedVersion: 2
-        x: 936
-        y: 139
+        x: 0
+        y: 93
         width: 40
         height: 48
       alignment: 9
@@ -1159,8 +1159,8 @@ TextureImporter:
       name: up_6
       rect:
         serializedVersion: 2
-        x: 977
-        y: 139
+        x: 41
+        y: 93
         width: 36
         height: 48
       alignment: 9
@@ -1181,8 +1181,8 @@ TextureImporter:
       name: down_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 87
+        x: 78
+        y: 93
         width: 34
         height: 48
       alignment: 9
@@ -1203,8 +1203,8 @@ TextureImporter:
       name: down_1
       rect:
         serializedVersion: 2
-        x: 35
-        y: 91
+        x: 113
+        y: 97
         width: 45
         height: 44
       alignment: 9
@@ -1225,12 +1225,12 @@ TextureImporter:
       name: down_2
       rect:
         serializedVersion: 2
-        x: 81
+        x: 159
         y: 65
-        width: 49
-        height: 70
+        width: 56
+        height: 76
       alignment: 9
-      pivot: {x: 0.2857143, y: 0.32857144}
+      pivot: {x: 0.25, y: 0.38157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1247,12 +1247,12 @@ TextureImporter:
       name: down_3
       rect:
         serializedVersion: 2
-        x: 131
+        x: 216
         y: 61
-        width: 46
-        height: 74
+        width: 55
+        height: 80
       alignment: 9
-      pivot: {x: 0.4347826, y: 0.3108108}
+      pivot: {x: 0.43636364, y: 0.3625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1269,12 +1269,12 @@ TextureImporter:
       name: down_4
       rect:
         serializedVersion: 2
-        x: 178
+        x: 272
         y: 63
-        width: 48
-        height: 72
+        width: 58
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.31944445}
+      pivot: {x: 0.5, y: 0.37179488}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1291,8 +1291,8 @@ TextureImporter:
       name: down_5
       rect:
         serializedVersion: 2
-        x: 227
-        y: 81
+        x: 331
+        y: 87
         width: 39
         height: 54
       alignment: 9
@@ -1313,8 +1313,8 @@ TextureImporter:
       name: down_6
       rect:
         serializedVersion: 2
-        x: 267
-        y: 80
+        x: 371
+        y: 86
         width: 42
         height: 55
       alignment: 9
@@ -1335,8 +1335,8 @@ TextureImporter:
       name: dash_0
       rect:
         serializedVersion: 2
-        x: 428
-        y: 106
+        x: 532
+        y: 112
         width: 43
         height: 29
       alignment: 9
@@ -1357,8 +1357,8 @@ TextureImporter:
       name: dash_1
       rect:
         serializedVersion: 2
-        x: 472
-        y: 116
+        x: 576
+        y: 122
         width: 51
         height: 19
       alignment: 9
@@ -1379,8 +1379,8 @@ TextureImporter:
       name: dash_2
       rect:
         serializedVersion: 2
-        x: 524
-        y: 112
+        x: 628
+        y: 118
         width: 52
         height: 23
       alignment: 9
@@ -1401,8 +1401,8 @@ TextureImporter:
       name: dash_3
       rect:
         serializedVersion: 2
-        x: 577
-        y: 100
+        x: 681
+        y: 106
         width: 42
         height: 35
       alignment: 9
@@ -1423,8 +1423,8 @@ TextureImporter:
       name: kneel_0
       rect:
         serializedVersion: 2
-        x: 620
-        y: 90
+        x: 724
+        y: 96
         width: 29
         height: 45
       alignment: 9
@@ -1445,8 +1445,8 @@ TextureImporter:
       name: kneel_1
       rect:
         serializedVersion: 2
-        x: 650
-        y: 93
+        x: 754
+        y: 99
         width: 29
         height: 42
       alignment: 9
@@ -1467,8 +1467,8 @@ TextureImporter:
       name: kneel_2
       rect:
         serializedVersion: 2
-        x: 680
-        y: 92
+        x: 784
+        y: 98
         width: 29
         height: 43
       alignment: 9
@@ -1489,8 +1489,8 @@ TextureImporter:
       name: kneel_3
       rect:
         serializedVersion: 2
-        x: 710
-        y: 93
+        x: 814
+        y: 99
         width: 30
         height: 42
       alignment: 9
@@ -1511,8 +1511,8 @@ TextureImporter:
       name: kneel_4
       rect:
         serializedVersion: 2
-        x: 741
-        y: 83
+        x: 845
+        y: 89
         width: 31
         height: 52
       alignment: 9
@@ -1533,8 +1533,8 @@ TextureImporter:
       name: dead_0
       rect:
         serializedVersion: 2
-        x: 773
-        y: 93
+        x: 877
+        y: 99
         width: 42
         height: 42
       alignment: 9
@@ -1555,8 +1555,8 @@ TextureImporter:
       name: dead_1
       rect:
         serializedVersion: 2
-        x: 816
-        y: 94
+        x: 920
+        y: 100
         width: 54
         height: 41
       alignment: 9
@@ -1577,8 +1577,8 @@ TextureImporter:
       name: dead_2
       rect:
         serializedVersion: 2
-        x: 871
-        y: 99
+        x: 975
+        y: 105
         width: 42
         height: 36
       alignment: 9
@@ -1599,8 +1599,8 @@ TextureImporter:
       name: dead_3
       rect:
         serializedVersion: 2
-        x: 914
-        y: 112
+        x: 0
+        y: 37
         width: 43
         height: 23
       alignment: 9
@@ -1621,8 +1621,8 @@ TextureImporter:
       name: dead_4
       rect:
         serializedVersion: 2
-        x: 958
-        y: 119
+        x: 44
+        y: 44
         width: 52
         height: 16
       alignment: 9
@@ -1643,7 +1643,7 @@ TextureImporter:
       name: dead_5
       rect:
         serializedVersion: 2
-        x: 0
+        x: 97
         y: 50
         width: 52
         height: 10
@@ -1665,7 +1665,7 @@ TextureImporter:
       name: dead_6
       rect:
         serializedVersion: 2
-        x: 53
+        x: 150
         y: 44
         width: 52
         height: 16
@@ -1687,7 +1687,7 @@ TextureImporter:
       name: wall_0
       rect:
         serializedVersion: 2
-        x: 106
+        x: 203
         y: 0
         width: 33
         height: 60
@@ -1709,7 +1709,7 @@ TextureImporter:
       name: wall_1
       rect:
         serializedVersion: 2
-        x: 140
+        x: 237
         y: 3
         width: 33
         height: 57
@@ -1731,8 +1731,8 @@ TextureImporter:
       name: strike2_0
       rect:
         serializedVersion: 2
-        x: 283
-        y: 143
+        x: 306
+        y: 154
         width: 43
         height: 44
       alignment: 9
@@ -1753,8 +1753,8 @@ TextureImporter:
       name: strike2_1
       rect:
         serializedVersion: 2
-        x: 327
-        y: 148
+        x: 350
+        y: 159
         width: 45
         height: 39
       alignment: 9
@@ -1775,12 +1775,12 @@ TextureImporter:
       name: strike2_2
       rect:
         serializedVersion: 2
-        x: 373
-        y: 144
-        width: 66
-        height: 43
+        x: 396
+        y: 149
+        width: 74
+        height: 49
       alignment: 9
-      pivot: {x: 0.3939394, y: 0.3255814}
+      pivot: {x: 0.35135135, y: 0.2857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1797,12 +1797,12 @@ TextureImporter:
       name: strike2_3
       rect:
         serializedVersion: 2
-        x: 440
-        y: 136
-        width: 64
-        height: 51
+        x: 471
+        y: 143
+        width: 72
+        height: 55
       alignment: 9
-      pivot: {x: 0.375, y: 0.27450982}
+      pivot: {x: 0.33333334, y: 0.25454545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1819,12 +1819,12 @@ TextureImporter:
       name: strike2_4
       rect:
         serializedVersion: 2
-        x: 505
-        y: 141
-        width: 72
-        height: 46
+        x: 544
+        y: 145
+        width: 79
+        height: 53
       alignment: 9
-      pivot: {x: 0.43055555, y: 0.3043478}
+      pivot: {x: 0.39240506, y: 0.26415095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1841,8 +1841,8 @@ TextureImporter:
       name: strike2_5
       rect:
         serializedVersion: 2
-        x: 578
-        y: 140
+        x: 624
+        y: 151
         width: 42
         height: 47
       alignment: 9
@@ -1863,8 +1863,8 @@ TextureImporter:
       name: strike2_6
       rect:
         serializedVersion: 2
-        x: 621
-        y: 139
+        x: 667
+        y: 150
         width: 42
         height: 48
       alignment: 9
@@ -1885,7 +1885,7 @@ TextureImporter:
       name: glide_0
       rect:
         serializedVersion: 2
-        x: 174
+        x: 271
         y: 15
         width: 69
         height: 45
@@ -1907,7 +1907,7 @@ TextureImporter:
       name: glide_1
       rect:
         serializedVersion: 2
-        x: 244
+        x: 341
         y: 15
         width: 69
         height: 45
@@ -1929,7 +1929,7 @@ TextureImporter:
       name: glide_2
       rect:
         serializedVersion: 2
-        x: 314
+        x: 411
         y: 15
         width: 69
         height: 45
@@ -1951,7 +1951,7 @@ TextureImporter:
       name: glide_3
       rect:
         serializedVersion: 2
-        x: 384
+        x: 481
         y: 15
         width: 69
         height: 45

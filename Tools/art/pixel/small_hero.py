@@ -3102,6 +3102,7 @@ def arc(kind, cx, cy, R, a0, a1, th, low):                 # full: smear() itsel
         for a, b, off, wide, c in ((.22, .33, .3, 1.1, 'e'), (.40, .56, .8, 1.2, 'i'), (.62, .80, 1.4, 1.6, 'i'), (.70, .84, 5.2, 1.1, 'e'), (.86, .99, 2.6, 1.3, 'i')): s[(u > a) & (u < b) & (r > R + .5 - off - wide) & (r < R + .5 - off)] = c
     s[int(low) + OY + 1:] = '.'; return s
 def draw(p, hot=0):
+    if 'arc' in p and hot: q = p['arc']; p = dict(p, arc=[*q[:3], float(q[3]) * 1.22, *q[4:]])      # near death his blow reaches a quarter further, and that has to be seen
     g = arc(*p['arc']) if 'arc' in p else np.full((H, W), '.', '<U1')
     if 'skull' in p: k, sx, sy = p['skull'][0], *map(int, p['skull'][1:]); t, cx, cy = SK[k[-1]]
     if 'flame' in p:

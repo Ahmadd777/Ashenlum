@@ -11,6 +11,8 @@ public class PixelHero : MonoBehaviour {
     private const float Stride = 88f / PixelWorld.DotsPerUnit;
     // The blow lands when the key is pressed, so the picture begins where the arc is out. What comes before it is for the store film.
     private const int HitFrame = 2;
+    // The arc and its two fading pictures.
+    public const float BlowTime = 0.14f;
     private const float LandTime = 0.13f, HardLanding = -9f;
     // Two cuts in a row are not the same picture twice: the second comes back the way the first went.
     private const float NextCut = 0.7f;

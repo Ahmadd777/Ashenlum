@@ -13,6 +13,7 @@ public class SpriteClips : MonoBehaviour {
     }
 
     [SerializeField] private SpriteRenderer target;
+    public SpriteRenderer Target => target != null ? target : GetComponentInChildren<SpriteRenderer>();
     [SerializeField] private Clip[] clips;
     [SerializeField] private string playOnEnable = "idle";
 

@@ -76,7 +76,7 @@ public static class TownAssets {
         Vector2 at = new(0f, 2.5f), size = new(2.8f, 4.4f);
         BoxCollider2D box = M.Box(hurt, at, size, true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 84);
+        M.Set(health, "sprite", sr, "maxHp", 125);
         EnemyHitbox contact = M.Hitbox(go.transform, "Contact", foe, at, size * 0.7f, 12);
         const string dark = "Assets/Sprites/Pixel/Places/Town/her_shadow.png";
         AssetDatabase.ImportAsset(dark);

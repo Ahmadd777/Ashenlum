@@ -137,7 +137,7 @@ public static partial class IceAssets {
         GameObject go = G.Creature("Anchor Man", art["frozen_0"], 36, false, 6f, new Vector2(0f, 1.4f), new Vector2(1.3f, 2.8f), false, 10, 14, out var sr, out var rb, out var state, out var sided);
         SpriteClips clips = M.Clips(go, sr, art, "frozen", new Dictionary<string, (float, bool)> {
             ["frozen"] = (1f, true), ["crack"] = (0.25f, false), ["stand"] = (0.4f, true), ["walk"] = (0.2f, true), ["tell"] = (0.3f, false), ["blow"] = (0.08f, false), ["held"] = (0.25f, true), ["freeze"] = (0.3f, false) });
-        EnemyHitbox anchor = M.Hitbox(sided, "Anchor", Blow, new Vector2(2.6f, 0.7f), new Vector2(3.2f, 3.6f), 18);
+        EnemyHitbox anchor = M.Hitbox(sided, "Anchor", Blow, new Vector2(2.5f, 1.2f), new Vector2(3f, 2.7f), 18);
         var ai = go.AddComponent<AnchorManAI>();
         G.Senses(ai, clips, sr, state, rb, sided, 12f, 16f);
         go.AddComponent<LakeFaller>();

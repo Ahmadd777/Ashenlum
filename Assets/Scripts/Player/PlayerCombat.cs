@@ -84,7 +84,7 @@ public class PlayerCombat : MonoBehaviour {
     private float lastAttackTime;
     private ContactFilter2D filter;
     private ContactFilter2D gfilter;
-    private Collider2D[] results = new Collider2D[10];
+    private Collider2D[] results = new Collider2D[32];
 
 
     private HashSet<IDamageable> hitDamageables = new();
@@ -188,12 +188,36 @@ public class PlayerCombat : MonoBehaviour {
     private void Start() {
         if (PixelWorld.Here) {
             dots = PixelHero.Attach(movement.Body, state);
+            CutToTheArc();
             return;
         }
         // First: it changes what he is drawn with, and the arms take the same.
         HeroFire.Attach(movement.Body, state);
         HeroBody.Attach(movement.Body, state);
         view = WeaponView.Attach(movement.Body, this, state);
+    }
+
+    // The blow as it is drawn, in units from his middle, a little over its rim. Four boxes from before the pixel art missed everything above his head,
+    // where half of the arc is, and reached a whole unit further down than the blade.
+    private static readonly Vector2[] ArcAhead = { new(-0.5f, 0.9f), new(-0.3f, 1.9f), new(0.4f, 2.25f), new(1.2f, 2.1f), new(1.9f, 1.65f), new(2.4f, 0.95f), new(2.6f, 0.1f), new(2.55f, -0.5f), new(2.4f, -0.72f), new(-0.2f, -0.72f) };
+    private static readonly Vector2[] ArcUp = { new(-1.8f, 0.4f), new(-1.65f, 1.4f), new(-1f, 2.2f), new(0f, 2.5f), new(1f, 2.2f), new(1.65f, 1.4f), new(1.8f, 0.4f) };
+    private static readonly Vector2[] ArcDown = { new(-1.8f, 0f), new(-1.6f, -1f), new(-1f, -1.65f), new(0f, -1.9f), new(1f, -1.65f), new(1.6f, -1f), new(1.8f, 0f) };
+
+    private void CutToTheArc() {
+        for (int i = 0; i < attackScalers.Length; i++) {
+            var blade = attackScalers[i].GetComponent<PolygonCollider2D>();
+            if (blade == null) continue;
+            Vector3 his = attackScalers[i].parent.lossyScale;
+            Vector2[] arc = i < 2 ? ArcAhead : i == 2 ? ArcUp : ArcDown;
+            var points = new Vector2[arc.Length];
+            for (int k = 0; k < arc.Length; k++) points[k] = new Vector2(arc[k].x * (i == 1 ? -1f : 1f) / his.x, arc[k].y / his.y);
+            blade.pathCount = 1;
+            blade.offset = Vector2.zero;
+            blade.SetPath(0, points);
+            attackScalers[i].localRotation = Quaternion.identity;
+            attackBaseScales[i] = Vector3.one;
+            attackBasePositions[i] = Vector3.zero;
+        }
     }
 
     private enum AttackType {
@@ -228,6 +252,8 @@ public class PlayerCombat : MonoBehaviour {
 
         // Not scaled by stability: the window to land a hit never shrinks.
         float active = attackDuration / attackSpeed;
+        // As long as the arc is seen.
+        if (dots != null) active = Mathf.Min(PixelHero.BlowTime, CooldownNow - 0.04f);
 
         var (activeCollider, attackType) = GetAttackData();
 
@@ -283,7 +309,7 @@ public class PlayerCombat : MonoBehaviour {
         ProcessAttackHit(activeCollider, attackType);
         if (weapon != null && weapon.lanceLength > 0f && Stability == StabilityState.Low) ThrowLance(weapon, activeCollider, attackType);
         if (drawing && weapon.drawEcho > 0f && Stability == StabilityState.Low) StartCoroutine(Echo(activeCollider.bounds, damage * weapon.drawEcho));
-        Swung?.Invoke(activeCollider.bounds.center);
+        Swung?.Invoke(dots != null && attackType == AttackType.Side ? (Vector2)transform.position + Vector2.right * (attackDir * 1.4f * Reach) : activeCollider.bounds.center);
 
         // Looked at every step while the blade is out, so what steps into the swing is hit as well.
         for (float until = Time.time + active; Time.time < until;) {
@@ -371,6 +397,7 @@ public class PlayerCombat : MonoBehaviour {
         for (int i = 0; i < count; i++) {
             if (results[i].transform.root == transform)
                 continue;
+            if (!Flesh.Counts(results[i])) continue;
 
             IDamageable damageable = results[i].GetComponentInParent<IDamageable>();
 
@@ -403,7 +430,10 @@ public class PlayerCombat : MonoBehaviour {
             }
         }
 
-        int groundHits = activeCollider.Overlap(gfilter, results);
+        // The arc reaches over his head and down to the floor. Only a wall in front of him throws him back.
+        float tip = 2.6f * Reach * SizeFor(Stability);
+        int groundHits = dots == null ? activeCollider.Overlap(gfilter, results)
+            : Physics2D.OverlapBox((Vector2)transform.position + Vector2.right * (attackDir * tip * 0.5f), new Vector2(tip, 1.2f), 0f, gfilter, results);
 
         for (int i = 0; i < groundHits; i++) {
             if (results[i].transform.root == transform)
@@ -459,8 +489,8 @@ public class PlayerCombat : MonoBehaviour {
     private void ThrowLance(Weapon weapon, Collider2D box, AttackType type) {
         SoundManager.Play(SoundId.Lance);
         Vector2 dir = type == AttackType.Up ? Vector2.up : type == AttackType.Down ? Vector2.down : Vector2.right * attackDir;
-        Vector2 from = box.bounds.center;
         float tip = type == AttackType.Side ? box.bounds.extents.x : box.bounds.extents.y;
+        Vector2 from = dots != null ? (Vector2)transform.position + dir * tip : box.bounds.center;
 
         RaycastHit2D wall = Physics2D.Raycast(from, dir, tip + weapon.lanceLength, groundLayer);
         float length = wall.collider != null ? wall.distance : tip + weapon.lanceLength;

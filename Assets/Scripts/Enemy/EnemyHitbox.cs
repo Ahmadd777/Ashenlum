@@ -11,6 +11,7 @@ public class EnemyHitbox : MonoBehaviour {
 
     private Collider2D bodyCollider;
     private BoxCollider2D box;
+    private SpriteRenderer picture;
 
     private ContactFilter2D filter;
     private readonly Collider2D[] results = new Collider2D[5];
@@ -18,6 +19,11 @@ public class EnemyHitbox : MonoBehaviour {
     private void Awake() {
         bodyCollider = GetComponent<Collider2D>();
         box = bodyCollider as BoxCollider2D;
+        // The creature's own picture: beside it for a boss, above it for everybody else.
+        for (Transform t = transform; t != null && picture == null; t = t.parent) {
+            var clips = t.GetComponentInChildren<SpriteClips>(true);
+            if (clips != null) picture = clips.Target;
+        }
 
         filter = new ContactFilter2D();
         filter.SetLayerMask(playerLayer);
@@ -33,6 +39,8 @@ public class EnemyHitbox : MonoBehaviour {
         for (int i = 0; i < count; i++) {
             PlayerHealth player =
                 results[i].GetComponentInParent<PlayerHealth>();
+
+            if (player != null && !Flesh.Reaches(this, picture, results[i].bounds)) continue;
 
             // Only a blow that landed starts the wait. One spent on a player who was still safe
             // used to come back half a second later, with no attack anywhere to be seen.
