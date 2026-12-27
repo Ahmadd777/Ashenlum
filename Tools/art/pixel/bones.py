@@ -20,8 +20,9 @@ def night(p):
     n = noise(150, 3, 3); g = 1 - w.yy / w.H
     p.put(w.xx >= 0, '94303a'); [p.put(g + (n - .5) * .16 > a, c) for a, c in ((.02, '742238'), (.09, '5a1936'), (.2, '461334'), (.36, '360f30'), (.56, '2a0e2c'), (.78, '1e0a26'))]
     for x, y in np.random.default_rng(5).integers(0, (w.W, 1500), (170, 2)): p.put((w.xx == x) & (w.yy == y), 'c98a9a')
-piece('night', WIDE * D, HIGH * D, night); put('night', 0, 0, -30)
-piece('night_left', 52 * D, HIGH * D, night); put('night_left', -52, 0, -30)      # over the passage
+# One sky, cut in two only because it is too wide for one picture: the left part hangs over the passage.
+piece('night', (WIDE + 52) * D, HIGH * D, night); whole = art['night']
+for name, l, r in (('night_left', 0, 52 * D), ('night', 52 * D, whole.width)): art[name] = whole.crop((l, 0, r, whole.height)); art[name].save(f'{OUT}/{name}.png'); put(name, l / D - 52, 0, -30)
 def skull(p):
     from bone_look import spline
     for i, (x, y) in enumerate(spline([(10, 470), (30, 330), (96, 190), (190, 120), (290, 84), (392, 66)], 38)): s = .95 - i * .011; bone(p, [(x - 13 * s, y + 9 * s), (x, y), (x + 9 * s, y - 14 * s)], [5 * s, 11 * s, 4 * s], FAR, i, crack=False)

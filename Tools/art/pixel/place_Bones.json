@@ -21,18 +21,18 @@
 ],
 "pieces": [
 {
-"file": "night",
+"file": "night_left",
 "at": [
-0.0,
+-52.0,
 0.0
 ],
 "order": -30,
 "follow": 0.0
 },
 {
-"file": "night_left",
+"file": "night",
 "at": [
--52.0,
+0.0,
 0.0
 ],
 "order": -30,
