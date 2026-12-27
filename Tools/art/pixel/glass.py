@@ -250,7 +250,7 @@ piece('seal_gate', 88, 168, gate5); piece('seal_eye', 17, 15, lambda p: (p.put(n
 def stair(p):
     for i in range(9):
         x, y = 128 - i * 15, 150 - i * 14; v = curve([(x - 13, y - 2), (x - 6, y - 6), (x + 6, y - 6), (x + 13, y - 2), (x + 10, y + 5), (x - 10, y + 5), (x - 13, y - 2)]).tolist(); c = p.poly(v, 'd8d0b0' if i < 6 else 'dcdcae'); p.put(c & (w.yy > y + 1), 'a8a080' if i < 6 else 'c4cc98'); p.put(edge(c, 1), 'f8f4dc'); p.line([(x - 2, y + 5), (x - 9, y + 15)], '8a8468' if i < 6 else 'b0ba8a', 3)
-book['throats'].append(dict(picture='Glass_Bones', at=[216., 94.], above=11.5, way=[1, 0], id='Right_2', to='Bones', target='Ascent_1', enter=[186.8, 90.1], reach=0.))
+book['throats'].append(dict(picture='Glass_Bones', at=[216., 94.], above=11.5, way=[1, 0], id='Right_2', to='Bones', target='Ascent_1', enter=[186.8, 90.1], reach=0.)); stand('into the evening', [(189, 90), (252, 90)], False); stand('evening end', [(252, 88), (252, 112)], False)
 book['ins'] = [dict(name='The lantern', id='shop0', to='Shop', target='shop1', verb='Enter', at=[55.5, 74.], remembers='', picture='')]; book['seal'] = dict(x=183.5, y=90., high=10.5, eyes=6.625, ring=1.625)
 IN, OVER = [0, 5, 312, 88], [96, 82, 190, 116]           # what the picture may show from there: inside never the sky's edge, outside never the inside's
 book['rooms'] = [dict(name='The Glass House', at=[0, 28, 124, 86], view=IN), dict(name='The chest', at=[124, 38, 200, 66], view=IN), dict(name='The galleries', at=[124, 66, 143, 86], view=IN), dict(name='The shaft', at=[143, 66, 161, 86], view=[96, 28, 190, 108]), dict(name='Under the ribs', at=[161, 66, 200, 86], view=IN),

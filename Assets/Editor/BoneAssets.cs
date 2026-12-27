@@ -48,6 +48,8 @@ public static class BoneAssets {
         var ai = go.AddComponent<MaggotAI>();
         G.Senses(ai, clips, sr, state, rb, sided, 12f, 18f);
         M.Set(ai, "hot", hot, "flame", flame);
+        // They lie as they died: turned over like a bird they would hang in the air.
+        M.Set(go.GetComponent<EnemyHealth>(), "deadPicture", art["spent_1"]);
         Save(go);
     }
 
@@ -75,6 +77,7 @@ public static class BoneAssets {
         var ai = go.AddComponent<OldGuardAI>();
         G.Senses(ai, clips, sr, state, rb, sided, 13f, 20f);
         M.Set(ai, "axe", axe, "body2", go.GetComponent<BoxCollider2D>(), "coal", coal, "life", go.GetComponent<EnemyHealth>());
+        M.Set(go.GetComponent<EnemyHealth>(), "deadPicture", art["heap_0"]);
         ember.SetActive(false);
         Save(go);
     }

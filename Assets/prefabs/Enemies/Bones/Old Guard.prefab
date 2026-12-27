@@ -205,7 +205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   corpsePrefab: {fileID: 7912412954191203423, guid: c78c2af8ac924354e9982845ae93e6d5, type: 3}
-  deadPicture: {fileID: 0}
+  deadPicture: {fileID: 1429388044, guid: 6abed9fab1de90340833da44711255aa, type: 3}
   hp: 9999
   knockbackable: 0
   knockbackStrength: 5

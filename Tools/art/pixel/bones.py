@@ -96,7 +96,7 @@ def folded(y, right): ribs.extend([float(C + 43 if right else C + 1), float(y), 
 def hit(x, right): way.extend([f'run {x - 1.4 if right else x + 1.4}', 'strike 1'])
 def go(*xs): way.extend(f'leap {C + x}' for x in xs)
 # the tail: long joints that lie in the night. Quiet, nothing hurts, and the first small knot shows what marrow does
-broad(0, 26, 8, 'tail_a'); broad(34, 61, 8, 'tail_b'); stand('tail edge', [(26, 8), (26, 0)]); stand('tail edge 2', [(34, 0), (34, 8)]); stand('way in', [(0, 8), (0, 40)])
+broad(0, 26, 8, 'tail_a'); broad(34, 61, 8, 'tail_b'); stand('evening', [(-58, 8), (1, 8)]); stand('evening end', [(-58, 6), (-58, 30)]); stand('tail edge', [(26, 8), (26, 0)]); stand('tail edge 2', [(34, 0), (34, 8)])
 # race one
 broad(C, C + 44, 8, 'hip'); knot_at(C + 22, 8, 54)
 grow(False, 13); lay(C + 17, C + 24, 18); knot_at(C + 23.4, 18, 0, folded(23, True)); pillar(C + 34, 28); lay(C + 14, C + 21, 44); knot_at(C + 14.8, 44, 0, folded(49, False)); lay(C + 40, C + 43, 28.5); lay(C + 40, C + 43, 34.5); lay(C + 27, C + 31, 39.5); lay(C + 26, C + 30, 45.5); lay(C + 30, C + 34, 50.5); lay(C + 17, C + 27, 54); broad(C + 1, C + 39, 60, 'collar')

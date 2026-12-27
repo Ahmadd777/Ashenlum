@@ -61,3 +61,19 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - Creatures in the wing only: maggot of fire (`MaggotAI`: rolls, leaves flames for 2 s, then lies spent), old guard (`OldGuardAI`: 12 worth of blows and it falls apart, strike the `Coal` or it stands up again).
 - Open: the boss, hearth and door sign in the old look, map, more creatures.
 
+
+## The boss, plan for the grey try-out (2026-12-27, nothing built)
+
+**The Last Phoenix.** One sentence: he does not fight it, he keeps it from burning up with him on its back.
+
+- Where: over the brow, a room of its own (x 60-104, y 140 upwards), one picture wide and five high: neck, throat, jaw, crest. The hearth on the brow is less than 20 s away.
+- How it begins: he steps on the brow and the ground breathes in. The far skull he has seen since the tail turns its eye. It stands up: the whole room climbs, and he with it.
+- The bar has four marks. It falls only when a joint goes out. No blow hits a body anywhere.
+- **Joint 1, the neck (learn):** vertebrae come round one after the other. He stands on one, is carried, strikes the knot when it passes. Nothing hurts but the fall.
+- **Joint 2, the wing (space):** the wing sweeps over the room from one side, 0.9 s after the feathers have spread. One gap in it, where a feather is missing. He stands in the gap.
+- **Joint 3, the throat (time):** it draws breath (everything flows towards the throat, 1 s) and then the fire comes up as in the races. Shelter behind the closed jaw bones.
+- **Joint 4, the crest (all of it):** it tilts its head, floor becomes slope, everything above at once but slower. Below a third of his life the fire reaches slower: the hook.
+- The end: the last joint goes out, it lies down slowly with him on its brow, the fire goes home into it and the first new feather grows. No explosion.
+- Fall = back to the last joint that went out, 15 life. Never to the start.
+- To be tried in grey first: vertebrae that carry him (`ICarries`), wing with a gap, breath and shelter. If the vertebra is no fun, the fight starts at joint 2.
+- Different from the others: Waker (rhythm), Matriarch (kites over clouds), Librarian (words), Lamp Eater (water): there is an enemy to hit in all of them. Here there is none.
