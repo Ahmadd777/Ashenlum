@@ -23,7 +23,8 @@ public class PixelHero : MonoBehaviour {
     private PlayerHealth health;
     private Rigidbody2D rb;
 
-    private string now = "", blow;
+    private string now = "", blow, worn, wornFor;
+    private Weapon wornBy;
     private int frame, lastHp;
     private float clock, way, landed, fell, sinking, lastCut = -9f;
     private bool back;
@@ -106,8 +107,20 @@ public class PixelHero : MonoBehaviour {
         }
 
         var looks = health.CurrentStabilityState == StabilityState.Low ? burning : whole;
-        body.sprite = looks[now].frames[frame];
+        body.sprite = looks[Worn(looks)].frames[frame];
         SetDown();
+    }
+
+    // The same picture with the weapon he really holds. Weapons without pictures of their own look like the sword.
+    private string Worn(Dictionary<string, PixelSheet.Move> looks) {
+        GameRunProfile run = GameManager.Instance != null ? GameManager.Instance.activeRun : null;
+        Weapon held = run != null ? run.equippedWeapon : null;
+        if (now != wornFor || held != wornBy) {
+            wornFor = now;
+            wornBy = held;
+            worn = held != null && looks.ContainsKey(now + "-" + held.Id) ? now + "-" + held.Id : now;
+        }
+        return worn;
     }
 
     // On a roof or a bridge his body, a box, hangs a little over the ground. Then a second picture of him is shown that far lower.

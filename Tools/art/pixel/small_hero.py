@@ -3108,8 +3108,8 @@ BLADE = {'strike': {2: (17, -14, 38, -9), 3: (20, -9, 37, 0), 4: (18, -5, 35, 0)
          'up': {2: (-5, -33, -13, -50), 3: (-9, -29, -23, -42), 4: (-9, -23.5, -30, -30), 5: (-12, -17.5, -30, -17.5), 6: (4, -9, 20, 0)},
          'down': {2: (2, -9, 0, 7), 3: (-4, -10, -17, 3), 4: (-7, -11, -24, -3), 5: (-8, -14, -25, -9), 6: (-9, -17, -26, -21)}}
 MIDDLE = -16                                             # the height of the middle of his body: the boxes are stretched from there
-def bare(p, n, i):                                       # the same picture with an empty hand
-    x0, y0, x1, y1 = BLADE[n][i]; L = np.hypot(x1 - x0, y1 - y0)
+def bare(p, n, i, line=None):                                       # the same picture with an empty hand
+    x0, y0, x1, y1 = line or BLADE[n][i]; L = np.hypot(x1 - x0, y1 - y0)
     def out(b, x, y):
         b = b.copy(); yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]] + .5; xx, yy = xx + int(x) - x0, yy + int(y) - y0; u, v = (xx * (x1 - x0) + yy * (y1 - y0)) / L, (xx * (y1 - y0) - yy * (x1 - x0)) / L
         b[(u > 1.5) & (u < L + 4) & (abs(v) < 2.6) & np.isin(b, list('kiwWeI'))] = '.'; return b
@@ -3126,9 +3126,35 @@ def shaft(hand, way, back, ahead):                       # a black spear, its ed
         j, i = int(np.floor(y + b * t - .9 * abs(a) + OY)), int(np.floor(x + a * t - .9 * abs(b) + OX))
         if not head and 0 <= j < H and 0 <= i < W: g[j, i] = 'i'
     return g
+# the blade where no blow is drawn: found by its lit edge, the longest straight line of that colour. These few hide behind his cloak and were read off the picture
+HIDDEN = {('jump', 1): (-9, -5.5, -14.5, 3), ('jump', 2): (-12, -9.5, -20.5, -1), ('jump', 3): (-16, -11.5, -26.5, -8.5), ('jump', 4): (-18, -16.5, -28.5, -16), ('dash', 1): (-17, -6, -27, -5.5), ('dash', 2): (-17, -6, -27.5, -5.5)}
+def blade(p, n, i):
+    if n == 'glide': n, i = 'jump', 3
+    if (n, i) in HIDDEN: return HIDDEN[n, i]
+    P = np.array([(a + int(x) + .5, b + int(y) + .5) for g, x, y in [(p['body'], *p['at'])] + ([p['over']] if 'over' in p else []) for b, a in zip(*np.nonzero(g == 'i'))]); best = None
+    for a in range(len(P)):
+        for b in range(a):
+            d = P[a] - P[b]; L = np.hypot(*d)
+            if L < 8: continue
+            m = abs((P[:, 0] - P[b, 0]) * d[1] - (P[:, 1] - P[b, 1]) * d[0]) / L < 1.1
+            if best is None or m.sum() > best[0]: best = (m.sum(), m, d / L, P[b])
+    _, m, d, o = best; t = (P[m] - o) @ d; e = sorted((o + d * t.min(), o + d * t.max()), key=lambda q: np.hypot(q[0], q[1] + 14)); return (*e[0], *e[1])
+def carried(m):                                          # the same life with another weapon in his hand
+    out = {}
+    for n, v in m.items():
+        if n in BLADE: continue
+        fists, spear = [], []
+        for i, p in enumerate(v):
+            l = blade(p, n, i); q = bare(p, n, i, l); fists.append(q); x, y, a, b = l; d = np.array((a - x, b - y)) / np.hypot(a - x, b - y)
+            if n in ('idle', 'kneel') or (n, i) in (('hurt', 2), ('jump', 8)): way, back, ahead = (.06, -1), -y - .5, 46 + y        # upright beside him, its foot on the floor
+            elif n in ('run', 'jump', 'dash', 'glide'): way, back, ahead = tuple(-d), 20, 34                                       # carried by the middle, the head in front
+            else: way, back, ahead = tuple(d), 10, 34
+            spear.append(dict(q, under=((x, y), way, back, ahead), dry=n in ('idle', 'run', 'kneel', 'dead') or (n, i) in (('jump', 0), ('jump', 7), ('jump', 8), ('hurt', 2))))
+        out[n + '-cinder-fists'], out[n + '-lumen-spear'] = fists, spear
+    return out
 def armed(m, hot=0):
     def pose(n, i, ms, **k): p = bare(m[n][i], n, i) if k.pop('empty', 1) else dict(m[n][i]); p.pop('arc', None); p.update(ms=ms, **k); return p
-    out = {}
+    out = carried(m)
     T = {2: 70, 3: 35, 4: 35, 5: 110, 6: 60}; TIP = {'s': (7.5, -16, 33, -62, 48), 'u': (0, -20, 32, -148, -42), 'd': (3, -19, 32, 35, 145)}      # the wind round the head of a thrust
     for n in BLADE:
         up = n in ('up', 'down')
@@ -3147,7 +3173,10 @@ def draw(p, hot=0):
     if 'arc' in p and 'stretch' in p:
         a, b = (v * (1.22 if hot else 1) for v in p['stretch']); jj, ii = np.mgrid[0:H, 0:W] + .5; jj, ii = np.floor((jj - OY - MIDDLE) / b + MIDDLE + OY).astype(int), np.floor((ii - OX) / a + OX).astype(int); ok = (jj >= 0) & (jj < H) & (ii >= 0) & (ii < W)
         z = np.full((H, W), '.', '<U1'); z[ok] = g[jj[ok], ii[ok]]; g = z; g[int(float(p['arc'][-1])) + OY + 1:] = '.'
-    if 'under' in p: z = shaft(*p['under']); g[z != '.'] = z[z != '.']
+    if 'under' in p:
+        z = shaft(*p['under'])
+        if p.get('dry'): z[OY:] = '.'                      # nothing of it goes into the floor
+        g[z != '.'] = z[z != '.']
     if 'skull' in p: k, sx, sy = p['skull'][0], *map(int, p['skull'][1:]); t, cx, cy = SK[k[-1]]
     if 'flame' in p:
         f, fx, fy = FL[hot][p['flame'][0], int(p['flame'][1])]

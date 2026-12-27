@@ -40,3 +40,9 @@ and the last part is fought at the bottom of a well of wax, near the dark, face 
 - One candle: struck, sinks, he gets over it. Works.
 - The pair at 2 units a second: he can only step up when the burning one is below 14, and by then the other is nearly out of reach: about 1.5 s. He missed it and stood in front of a pillar. At 1.2 units a second he got on, rode up to 20 and reached the shelf. Speed is now 1.2.
 - Missed it all the same? Striking the tall one turns the wax round again, so nobody is shut in. Not tried by script.
+
+## The way as built in grey (2026-12-27, `wax.py`)
+Doorstep with the pool (x 14–28), first candle (36), pair (63, 66.2) up to the first storey (y 18). Under that storey, behind the pair, a pocket (70–88): room for the prize in the dark corner. Long table: pit x 96–121 with three candles (106.5, 112, 117.5) that melt 2.5 a second; each has to be stopped while it is low enough to jump on and high enough for the next. Out at y 36. Burning stairs: crossing x 126 lights five candles (131–151), .8 a second; the last must still be at 57.5 when he jumps to the hall of the chair (y 64).
+A candle stands again as it stood when he is 26 units away; the stairs grow back by themselves when they are burned down. Between two pillars he can always strike his way out.
+**Walked by the test player in one go** (pit to the hall, about 35 s, no hit, by script that knows the way; no person yet). Found on the way: a side blow also lit the candle under his feet (the place to strike now ends .6 below the top); pillars 5.5 apart were just out of reach of the sword (now 5). With the fists (reach 1.6) the pit cannot be done yet: they need another way to light the next candle.
+Still open: nothing presses him while he waits for a candle. That is the work of bearer and snuffer.

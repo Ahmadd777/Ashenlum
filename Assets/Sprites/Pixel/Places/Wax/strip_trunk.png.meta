@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f49aec1dd136d3044a5ca36aa437beaa
+guid: 82b0eddc684c94f4997045238cc3d1ea
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9120211361127971695
-    second: trunk_0
+      213: -4738895537086491388
+    second: strip_trunk_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -24,7 +24,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -40,17 +40,17 @@ TextureImporter:
     filterMode: 0
     aniso: 1
     mipBias: 0
-    wrapU: 1
-    wrapV: 1
-    wrapW: 1
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 6
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.5, y: 1}
   spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: trunk_0
+      name: strip_trunk_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 48
-        height: 256
+        height: 64
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f6bb38879ef719e70800000000000000
-      internalID: 9120211361127971695
+      spriteID: 4059644ed9f0c3eb0800000000000000
+      internalID: -4738895537086491388
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      trunk_0: 9120211361127971695
+      strip_trunk_0: -4738895537086491388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
