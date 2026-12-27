@@ -103,7 +103,7 @@ broad(C, C + 44, 8, 'hip'); knot_at(C + 22, 8, 54)
 grow(False, 13); lay(C + 17, C + 24, 18); knot_at(C + 23.4, 18, 0, folded(23, True)); pillar(C + 34, 28); lay(C + 14, C + 21, 44); knot_at(C + 14.8, 44, 0, folded(49, False)); lay(C + 40, C + 43, 28.5); lay(C + 40, C + 43, 34.5); lay(C + 27, C + 31, 39.5); lay(C + 26, C + 30, 45.5); lay(C + 30, C + 34, 50.5); lay(C + 17, C + 27, 54); broad(C + 1, C + 39, 60, 'collar')
 way += ['run 20', 'leap 40']; hit(C + 22, True); go(8, 20); hit(C + 23.4, True); go(38); way += ['climb 42']; go(35, 18.5); hit(C + 14.8, False); go(8, 20, 24); way += ['look 3']
 # race two. Only the knot opens the way on
-knot_at(C + 17, 60, 108, folded(65, False)); lay(C + 17, C + 24, 70); lay(C + 34, C + 38, 73); lay(C + 24, C + 28, 77); lay(C + 11, C + 15, 80); lay(C + 1, C + 5, 84); pillar(C + 8, 89); lay(C + 14, C + 18, 86); lay(C + 13, C + 17, 92); lay(C + 13, C + 17, 98)
+knot_at(C + 17, 60, 101, folded(65, False)); lay(C + 17, C + 24, 70); lay(C + 34, C + 38, 73); lay(C + 24, C + 28, 77); lay(C + 11, C + 15, 80); lay(C + 1, C + 5, 84); pillar(C + 8, 89); lay(C + 14, C + 18, 86); lay(C + 13, C + 17, 92); lay(C + 13, C + 17, 98)
 lay(C + 8, C + 13, 102); lay(C + 18, C + 25, 104); knot_at(C + 24.4, 104, 0, folded(109, True)); broad(C + 5, C + 44, 114, 'brow')
 hit(C + 17, False); go(9, 19, 36, 26, 13, 3); way += ['climb 103']; go(9, 21); hit(C + 24.4, True); go(36, 30)
 # the left wing: opened out over the night, the only wide place

@@ -77,3 +77,8 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - Fall = back to the last joint that went out, 15 life. Never to the start.
 - To be tried in grey first: vertebrae that carry him (`ICarries`), wing with a gap, breath and shelter. If the vertebra is no fun, the fight starts at joint 2.
 - Different from the others: Waker (rhythm), Matriarch (kites over clouds), Librarian (words), Lamp Eater (water): there is an enemy to hit in all of them. Here there is none.
+
+### Learned from the first tries (test player only, 2026-12-27)
+- The fire must stop BELOW the last bone and its knot. It stood at 108 over a bone at 104, and whoever came late could not get out any more. Now 101.
+- The neck, first try: every vertebra had its own speed, so the next one was in reach by luck. In 60 s he never got past the second. Now one beat for all: those that turn the same way keep their distance, those that turn against it are in reach for less than a second in every round.
+- Resting at the hearth of the tail, dying in the deep: he wakes at that hearth with full life.

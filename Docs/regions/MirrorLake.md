@@ -1,7 +1,7 @@
 # Mirror Lake: what was built (2026-12-23)
 
 **Some steps exist only in the reflection.** The Lantern makes them real. Without it they are not there.
-Scene `MirrorLake`, built by `LakeBuilder`, creatures by `RegionFoes.Lake`.
+Scene `MirrorLake`, drawn by `Tools/art/pixel/lake.py`, built by `PlaceBuilder.Ice()`, creatures by `IceAssets`.
 
 | # | Room | Area (x, y) | Job |
 | --- | --- | --- | --- |

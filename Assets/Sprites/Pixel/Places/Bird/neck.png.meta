@@ -1,0 +1,897 @@
+fileFormatVersion: 2
+guid: 62714eb3b777f4644ab8ce0af9dab54a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1386420493513364917
+    second: neck_0
+  - first:
+      213: 8586074904964095494
+    second: neck_1
+  - first:
+      213: -3251328428529402556
+    second: neck_2
+  - first:
+      213: 6777750511111914134
+    second: neck_3
+  - first:
+      213: -6785365741568845509
+    second: neck_4
+  - first:
+      213: -5288491755720288448
+    second: neck_5
+  - first:
+      213: -3166496453887944896
+    second: neck_6
+  - first:
+      213: -6807363241819250914
+    second: neck_7
+  - first:
+      213: -390625730058437413
+    second: neck_8
+  - first:
+      213: 5019420062069876491
+    second: neck_9
+  - first:
+      213: 6569001770107885839
+    second: neck_10
+  - first:
+      213: 1664281147008028058
+    second: neck_11
+  - first:
+      213: -9144625280010450179
+    second: neck_12
+  - first:
+      213: -4603065556712944804
+    second: neck_13
+  - first:
+      213: -8112312348333845090
+    second: neck_14
+  - first:
+      213: -4047090413174592907
+    second: neck_15
+  - first:
+      213: 8639311663465470546
+    second: neck_16
+  - first:
+      213: 6682092082844997054
+    second: neck_17
+  - first:
+      213: -4393866572601812808
+    second: neck_18
+  - first:
+      213: 4422970931983872063
+    second: neck_19
+  - first:
+      213: 2275142371706561396
+    second: neck_20
+  - first:
+      213: -550854644549687476
+    second: neck_21
+  - first:
+      213: -2750062255406173745
+    second: neck_22
+  - first:
+      213: 6148926095226531312
+    second: neck_23
+  - first:
+      213: -2556364030570922423
+    second: neck_24
+  - first:
+      213: 5714877559973192686
+    second: neck_25
+  - first:
+      213: 7729412171059016610
+    second: neck_26
+  - first:
+      213: 4627654554660284607
+    second: neck_27
+  - first:
+      213: -6395317705300922514
+    second: neck_28
+  - first:
+      213: -7812646397032914075
+    second: neck_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 6
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neck_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1109
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a60de18e172cce0800000000000000
+      internalID: -1386420493513364917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1071
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ed74592add72770800000000000000
+      internalID: 8586074904964095494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_2
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1033
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d30614506f0e2d0800000000000000
+      internalID: -3251328428529402556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_3
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 995
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6924c070e286f0e50800000000000000
+      internalID: 6777750511111914134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_4
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 957
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b391fa6fec985d1a0800000000000000
+      internalID: -6785365741568845509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_5
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 919
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047d5be84c08b96b0800000000000000
+      internalID: -5288491755720288448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_6
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 881
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047997380485e04d0800000000000000
+      internalID: -3166496453887944896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_7
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 843
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1fdf42d2336781a0800000000000000
+      internalID: -6807363241819250914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_8
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 805
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc3db7d7f7349af0800000000000000
+      internalID: -390625730058437413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_9
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 767
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07e422d3ff88a540800000000000000
+      internalID: 5019420062069876491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_10
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 729
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09513c4e48c92b50800000000000000
+      internalID: 6569001770107885839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_11
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 691
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d0bcda2e6b81710800000000000000
+      internalID: 1664281147008028058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_12
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 653
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa8be412c3c71180800000000000000
+      internalID: -9144625280010450179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_13
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 615
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b0a46a340ae10c0800000000000000
+      internalID: -4603065556712944804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_14
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 577
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95db8a66e64b6f80800000000000000
+      internalID: -8112312348333845090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_15
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 539
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ae6dc26b8d5d7c0800000000000000
+      internalID: -4047090413174592907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 501
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a9fb45f2005e770800000000000000
+      internalID: 8639311663465470546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_17
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 463
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb51d6a985f8bbc50800000000000000
+      internalID: 6682092082844997054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_18
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 425
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b81b95c1a9d503c0800000000000000
+      internalID: -4393866572601812808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_19
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 387
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30f6c4f0ac816d30800000000000000
+      internalID: 4422970931983872063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_20
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 349
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473620fceede29f10800000000000000
+      internalID: 2275142371706561396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_21
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 311
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47edbc8e98fa58f0800000000000000
+      internalID: -550854644549687476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_22
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 273
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc13e4cf2f0d5d9d0800000000000000
+      internalID: -2750062255406173745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_23
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 235
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd6b1884bf555550800000000000000
+      internalID: 6148926095226531312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_24
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 197
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94efb395578f58cd0800000000000000
+      internalID: -2556364030570922423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_25
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 159
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3ad01bcd25f4f40800000000000000
+      internalID: 5714877559973192686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_26
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 121
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3bd8ada63644b60800000000000000
+      internalID: 7729412171059016610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_27
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 83
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8aeb19c4bb83040800000000000000
+      internalID: 4627654554660284607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_28
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 45
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fa5cd4e644f37a0800000000000000
+      internalID: -6395317705300922514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neck_29
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 7
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5632e1dbe77e39390800000000000000
+      internalID: -7812646397032914075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neck_0: -1386420493513364917
+      neck_1: 8586074904964095494
+      neck_10: 6569001770107885839
+      neck_11: 1664281147008028058
+      neck_12: -9144625280010450179
+      neck_13: -4603065556712944804
+      neck_14: -8112312348333845090
+      neck_15: -4047090413174592907
+      neck_16: 8639311663465470546
+      neck_17: 6682092082844997054
+      neck_18: -4393866572601812808
+      neck_19: 4422970931983872063
+      neck_2: -3251328428529402556
+      neck_20: 2275142371706561396
+      neck_21: -550854644549687476
+      neck_22: -2750062255406173745
+      neck_23: 6148926095226531312
+      neck_24: -2556364030570922423
+      neck_25: 5714877559973192686
+      neck_26: 7729412171059016610
+      neck_27: 4627654554660284607
+      neck_28: -6395317705300922514
+      neck_29: -7812646397032914075
+      neck_3: 6777750511111914134
+      neck_4: -6785365741568845509
+      neck_5: -5288491755720288448
+      neck_6: -3166496453887944896
+      neck_7: -6807363241819250914
+      neck_8: -390625730058437413
+      neck_9: 5019420062069876491
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

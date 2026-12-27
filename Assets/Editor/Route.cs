@@ -122,6 +122,9 @@ public static class Route {
                 case "beat": foreach (string b in w[1].Split(',')) GameManager.Instance.activeRun.defeatedBosses.Add(b); break;
                 case "forget": foreach (string e in w[1].Split(',')) { GameManager.Instance.activeRun.seenEvents.Remove(e); GameManager.Instance.activeRun.defeatedBosses.Remove(e); } break;
                 case "weed": yield return Garden(Number(w[1])); break;
+                // A try-out room without an entrance never tells the game that he has arrived.
+                case "free": GameManager.Instance.activeRun.isTransitioningScenes = false; break;
+                case "neck": yield return Necked(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
                 case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) { b.Health.Holds = 0f; b.Health.TakeDamage(9999, hero.position); } break;
@@ -236,6 +239,67 @@ public static class Route {
 
     // The Lamp Eater: away from the light when it stands still under him, over her when she skims, to the bell when it is down. In the dry street he is behind her,
     // on the side away from the drain, and strikes until she turns on him. He reads all of it 0.22 s late.
+    // Up the neck of the standing bird: from one turning vertebra to the next, and he puts out every joint he rides past.
+    private static IEnumerator Necked(float most) {
+        const float Left = 6.5f, Right = 37.5f;
+        TurningBone[] bones = Object.FindObjectsByType<TurningBone>(FindObjectsSortMode.None);
+        System.Array.Sort(bones, (a, b) => a.transform.position.y.CompareTo(b.transform.position.y));
+        float began = Time.time, best = 0f, ready = 0f, blow = 0f;
+        int falls = 0, jumps = 0, stood = -1;
+        TurningBone goal = null;
+        while (hero != null && Time.time - began < most) {
+            float me = hero.position.x, feet = hero.position.y - 0.83f;
+            bool stands = movement.LastOnGroundTime > 0f && hero.linearVelocity.y < 1f;
+            int on = -1, lit = 0;
+            for (int i = 0; i < bones.Length; i++) {
+                Vector2 b = bones[i].transform.position;
+                if (stands && bones[i].Front && Mathf.Abs(feet - b.y) < 0.6f && Mathf.Abs(me - b.x) < 2.8f) on = i;
+                if (Unlit(bones[i]) != null) lit++;
+            }
+            if (stands && on != stood) {
+                if (on < stood) { falls++; Note($"{Time.time - began:0.0} s FELL from {stood} to {on}"); }
+                else Note($"{Time.time - began:0.0} s stands on {on}, joints left {lit}");
+                stood = on;
+                goal = null;
+                jump = false;
+            }
+            best = Mathf.Max(best, feet);
+            if (on == bones.Length - 1 && lit == 0) { Note("UP, all joints out"); break; }
+            strike = false;
+            blow -= Time.deltaTime;
+            float want = me;
+            if (stands) {
+                Transform joint = on >= 0 ? Unlit(bones[on]) : null;
+                want = on >= 0 ? bones[on].transform.position.x : 9f;
+                if (joint != null) {
+                    float gap = joint.position.x - me;
+                    want = Mathf.Abs(gap) > 0.5f ? joint.position.x : me - 1.5f;
+                    if (Mathf.Abs(gap) > 0.5f && Mathf.Abs(gap) < 2f && blow <= 0f) { strike = true; blow = 0.4f; }
+                } else if (on + 1 < bones.Length) {
+                    TurningBone next = bones[on + 1];
+                    float x = next.transform.position.x, v = next.Velocity.x;
+                    bool can = next.Front && Mathf.Abs(v) > 1f && (v > 0f ? Right - x : x - Left) / Mathf.Abs(v) > 1.1f && Mathf.Abs(x + v * 0.55f - me) < 7f;
+                    // Nobody jumps in the very moment it becomes possible.
+                    ready = can ? ready + Time.deltaTime : 0f;
+                    if (ready > 0.12f) { goal = next; jump = true; jumps++; ready = 0f; }
+                }
+            }
+            if (goal != null) {
+                want = goal.transform.position.x + goal.Velocity.x * 0.12f;
+                if (!stands && hero.linearVelocity.y < 0f) jump = false;
+            }
+            way = Mathf.Abs(want - me) < 0.35f ? 0f : Mathf.Sign(want - me);
+            yield return null;
+        }
+        way = 0f; jump = strike = false;
+        Note($"NECK {Time.time - began:0.0} s, highest {best:0.0}, jumps {jumps}, falls {falls}");
+    }
+
+    private static Transform Unlit(TurningBone b) {
+        Marrow m = b.GetComponentInChildren<Marrow>();
+        return m != null && m.GetComponentInChildren<SpriteRenderer>().sprite.name != "knot_dead" ? m.transform : null;
+    }
+
     private static IEnumerator Eaten(float most) {
         const float Late = 0.22f;
         LampEater she = Object.FindFirstObjectByType<LampEater>();
