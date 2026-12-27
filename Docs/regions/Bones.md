@@ -57,5 +57,7 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - Tail (x 0-60, hearth at 48), rib cage (x 60-104, races 8 to 60 and 60 to 114), left wing (y 60, off the collarbone; the hole in it drops back to the tail), brow (y 114, hearth, door to the throne).
 - A test player climbed the drawn cage: 16 s and 22 s, burned 9 times, 18 of 100 life left at the top. No person has tried it.
 - A bottomless zone always reaches 40 down. Never put one above another room.
-- Open: maggots of fire, the old guard, the boss, the door from the glass house (`Right_2` still leads to `Ascent`), hearth and door sign in the old look, map.
+- The way in: right end of the glass house's roof, behind the door with five eyes, over the passage `Glass_Bones` (evening turns to fire, the feather to bone). `Ascent` is out of the way of the game.
+- Creatures in the wing only: maggot of fire (`MaggotAI`: rolls, leaves flames for 2 s, then lies spent), old guard (`OldGuardAI`: 12 worth of blows and it falls apart, strike the `Coal` or it stands up again).
+- Open: the boss, hearth and door sign in the old look, map, more creatures.
 

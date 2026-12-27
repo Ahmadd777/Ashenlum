@@ -30,6 +30,15 @@
 "follow": 0.0
 },
 {
+"file": "night_left",
+"at": [
+-52.0,
+0.0
+],
+"order": -30,
+"follow": 0.0
+},
+{
 "file": "cage",
 "at": [
 60.0,
@@ -358,6 +367,24 @@
 "at": [
 61.0,
 93.4
+],
+"order": -3,
+"follow": 0.0
+},
+{
+"file": "bone_80",
+"at": [
+68.0,
+100.0
+],
+"order": 1,
+"follow": 0.0
+},
+{
+"file": "arm_152_0",
+"at": [
+61.0,
+97.4
 ],
 "order": -3,
 "follow": 0.0
@@ -875,6 +902,17 @@
 "closed": false
 },
 {
+"name": "bone 68 102",
+"line": [
+68.0,
+102.0,
+73.0,
+102.0
+],
+"through": true,
+"closed": false
+},
+{
 "name": "bone 78 104",
 "line": [
 78.0,
@@ -1005,11 +1043,37 @@
 ],
 "through": false,
 "closed": false
+},
+{
+"name": "side 0 24",
+"line": [
+0.0,
+23.5,
+0.0,
+140.0
+],
+"through": false,
+"closed": false
 }
 ],
 "bridges": [],
 "lifts": [],
 "rooms": [
+{
+"name": "The evening",
+"at": [
+-52,
+0,
+0,
+54
+],
+"view": [
+-48,
+0.5,
+60,
+23.5
+]
+},
 {
 "name": "The Tail",
 "at": [
@@ -1019,8 +1083,8 @@
 54
 ],
 "view": [
-0,
-0,
+-48,
+0.5,
 60,
 54
 ]
@@ -1057,24 +1121,6 @@
 }
 ],
 "doors": [
-{
-"name": "The way in",
-"id": "Ascent_1",
-"to": "Glass",
-"target": "Right_2",
-"at": [
-8.0,
-8.9
-],
-"offset": [
--7.0,
-1.5
-],
-"size": [
-0.8,
-6.0
-]
-},
 {
 "name": "The brow",
 "id": "Ascent_2",
@@ -1122,10 +1168,45 @@
 "what": "",
 "x": 41.0,
 "y": 74.0
+},
+{
+"kind": "foe",
+"id": "bones_foe_0",
+"what": "Enemies/Bones/Maggot",
+"x": 40.0,
+"y": 60.0
+},
+{
+"kind": "foe",
+"id": "bones_foe_1",
+"what": "Enemies/Bones/Old Guard",
+"x": 22.0,
+"y": 60.0
 }
 ],
 "seeds": [],
-"throats": [],
+"throats": [
+{
+"picture": "Glass_Bones",
+"at": [
+-22.0,
+12.0
+],
+"above": 11.5,
+"way": [
+-1,
+0
+],
+"id": "Ascent_1",
+"to": "Glass",
+"target": "Right_2",
+"enter": [
+8.0,
+8.1
+],
+"reach": 0.0
+}
+],
 "ins": [],
 "streams": [],
 "tied": [],
@@ -1188,5 +1269,17 @@
 0
 ]
 }
+],
+"deep": [
+-4,
+-40,
+108,
+-30
+],
+"edge": [
+-48,
+0,
+104,
+140
 ]
 }

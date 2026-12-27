@@ -15413,7 +15413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7351760623c08ac438539e38f5bd703d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  sceneToLoad: Ascent
+  sceneToLoad: Bones
   targetEntranceId: Ascent_2
 --- !u!114 &526897708
 MonoBehaviour:

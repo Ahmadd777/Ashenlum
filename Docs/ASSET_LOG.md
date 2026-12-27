@@ -41,3 +41,4 @@ for the Steam AI disclosure.
 - `Assets/Sprites/Pixel/Foes/StepKite.png`, `Assets/Sprites/Pixel/Places/Sky/rise_*.png`, `Assets/Sprites/Pixel/Places/Street/drain_*.png`, the great librarian and the growing garden (2026-12-27): drawn by code (`Tools/art/pixel/step_kite.py`, `sky.py`, `street.py`, `great_librarian.py`, `garden.py`). AI-made: disclose on Steam.
 
 - 2026-12-27: `Assets/Sprites/Pixel/Places/Bones/*` (the bird of bones: night, ribs, spine, bones, marrow, fire). Drawn by code written by Claude (`Tools/art/pixel/bones.py`, `bone_look.py`). No outside pictures.
+- 2026-12-27: `Assets/Sprites/Pixel/Foes/{Maggot,BoneFlame,OldGuard,Coal}.png` (`bone_foes.py`) and `Places/Throats/Glass_Bones.png` (`boneways.py`). Drawn by code written by Claude. No outside pictures.

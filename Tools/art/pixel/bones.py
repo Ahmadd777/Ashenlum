@@ -21,6 +21,7 @@ def night(p):
     p.put(w.xx >= 0, '94303a'); [p.put(g + (n - .5) * .16 > a, c) for a, c in ((.02, '742238'), (.09, '5a1936'), (.2, '461334'), (.36, '360f30'), (.56, '2a0e2c'), (.78, '1e0a26'))]
     for x, y in np.random.default_rng(5).integers(0, (w.W, 1500), (170, 2)): p.put((w.xx == x) & (w.yy == y), 'c98a9a')
 piece('night', WIDE * D, HIGH * D, night); put('night', 0, 0, -30)
+piece('night_left', 52 * D, HIGH * D, night); put('night_left', -52, 0, -30)      # over the passage
 def skull(p):
     from bone_look import spline
     for i, (x, y) in enumerate(spline([(10, 470), (30, 330), (96, 190), (190, 120), (290, 84), (392, 66)], 38)): s = .95 - i * .011; bone(p, [(x - 13 * s, y + 9 * s), (x, y), (x + 9 * s, y - 14 * s)], [5 * s, 11 * s, 4 * s], FAR, i, crack=False)
@@ -102,7 +103,7 @@ grow(False, 13); lay(C + 17, C + 24, 18); knot_at(C + 23.4, 18, 0, folded(23, Tr
 way += ['run 20', 'leap 40']; hit(C + 22, True); go(8, 20); hit(C + 23.4, True); go(38); way += ['climb 42']; go(35, 18.5); hit(C + 14.8, False); go(8, 20, 24); way += ['look 3']
 # race two. Only the knot opens the way on
 knot_at(C + 17, 60, 108, folded(65, False)); lay(C + 17, C + 24, 70); lay(C + 34, C + 38, 73); lay(C + 24, C + 28, 77); lay(C + 11, C + 15, 80); lay(C + 1, C + 5, 84); pillar(C + 8, 89); lay(C + 14, C + 18, 86); lay(C + 13, C + 17, 92); lay(C + 13, C + 17, 98)
-lay(C + 18, C + 25, 104); knot_at(C + 24.4, 104, 0, folded(109, True)); broad(C + 5, C + 44, 114, 'brow')
+lay(C + 8, C + 13, 102); lay(C + 18, C + 25, 104); knot_at(C + 24.4, 104, 0, folded(109, True)); broad(C + 5, C + 44, 114, 'brow')
 hit(C + 17, False); go(9, 19, 36, 26, 13, 3); way += ['climb 103']; go(9, 21); hit(C + 24.4, True); go(36, 30)
 # the left wing: opened out over the night, the only wide place
 broad(0, 9, 60, 'wing_a'); broad(15, 61, 60, 'wing_b'); lay(12, 19, 65); lay(24, 31, 69); lay(38, 44, 74); stand('wing end', [(0, 60), (0, 92)])
@@ -113,11 +114,16 @@ for y in np.arange(0, 140, SEG / D):
 def wall(x, spans): [stand(f'side {x} {a:.0f}', [(x, a), (x, b)]) for a, b in spans]
 wall(C + 1, [(15, 60), (67, 140)]); wall(C + 43, [(0, 114), (121, 140)])
 book['bones'] = dict(knots=knots, ribs=ribs, fire=[float(C), 3.], width=44.)
-book['deeps'] = [dict(name='', at=[25, -8, 35, 1], view=[0, 0, 0, 0])]                                                              # NOT under the wing: a deep reaches 40 down, right into the air over the tail; book['deep'] = [-4, -40, WIDE + 4, -30]; book['edge'] = [0, 0, WIDE, HIGH]
-book['doors'] = [dict(name='The way in', id='Ascent_1', to='Glass', target='Right_2', at=[8., 8.9], offset=[-7., 1.5], size=[.8, 6.]), dict(name='The brow', id='Ascent_2', to='Finish', target='Finish_1', at=[C + 36., 114.9], offset=[7.4, 1.5], size=[.8, 6.])]
-book['rooms'] = [dict(name='The Tail', at=[0, 0, C, 54], view=[0, 0, C, 54]), dict(name='The Rib Cage', at=[C, 0, C + 44, HIGH], view=[C, 0, C + 44, HIGH]), dict(name='The Left Wing', at=[0, 54, C, 92], view=[0, 54, C, 92])]
+# No deep under the wing: it reaches 40 down, right into the air over the tail.
+wall(0, [(23.5, 140)])
+book['deeps'] = [dict(name='', at=[25, -8, 35, 1], view=[0, 0, 0, 0])]; book['deep'] = [-4, -40, WIDE + 4, -30]; book['edge'] = [-48, 0, WIDE, HIGH]
+book['doors'] = [dict(name='The brow', id='Ascent_2', to='Finish', target='Finish_1', at=[C + 36., 114.9], offset=[7.4, 1.5], size=[.8, 6.])]
+book['throats'] = [dict(picture='Glass_Bones', at=[-22., 12.], above=11.5, way=[-1, 0], id='Ascent_1', to='Glass', target='Right_2', enter=[8., 8.1], reach=0.)]
+book['rooms'] = [dict(name='The evening', at=[-52, 0, 0, 54], view=[-48, .5, C, 23.5]), dict(name='The Tail', at=[0, 0, C, 54], view=[-48, .5, C, 54]), dict(name='The Rib Cage', at=[C, 0, C + 44, HIGH], view=[C, 0, C + 44, HIGH]), dict(name='The Left Wing', at=[0, 54, C, 92], view=[0, 54, C, 92])]
 import props; props.add(piece)
 book['things'] = [dict(kind='rest', id='bones_tail', what='', x=48., y=8.), dict(kind='rest', id='bones_brow', what='', x=C + 14., y=114.), dict(kind='money', id='bones_money_0', what='', x=4., y=60.), dict(kind='money', id='bones_money_1', what='', x=41., y=74.)]
+# In the wing, never in the race: the fire is enough there
+for i, (what, x, y) in enumerate((('Maggot', 40., 60.), ('Old Guard', 22., 60.))): book['things'].append(dict(kind='foe', id=f'bones_foe_{i}', what='Enemies/Bones/' + what, x=x, y=y))
 
 if __name__ == '__main__':
     json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Bones.json'), 'w'), indent=0)

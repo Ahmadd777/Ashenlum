@@ -617,15 +617,6 @@
 "follow": 0.0
 },
 {
-"file": "stair",
-"at": [
-96.6,
-89.375
-],
-"order": -4,
-"follow": 0.0
-},
-{
 "file": "sky_chain",
 "at": [
 172.1,
@@ -1098,17 +1089,6 @@
 "closed": false
 },
 {
-"name": "outside 189.6",
-"line": [
-189.6,
-88.0,
-189.6,
-116.0
-],
-"through": false,
-"closed": false
-},
-{
 "name": "deck 56.4",
 "line": [
 52.9,
@@ -1270,7 +1250,7 @@
 "at": [
 96,
 86,
-190,
+178,
 116
 ],
 "view": [
@@ -1279,28 +1259,24 @@
 190,
 116
 ]
-}
-],
-"doors": [
+},
 {
-"name": "The last stair",
-"id": "Right_2",
-"to": "Ascent",
-"target": "Ascent_1",
+"name": "Where the evening burns",
 "at": [
-99.0,
-92.1
+178,
+86,
+250,
+116
 ],
-"offset": [
-4.0,
-0
-],
-"size": [
-2.0,
-6.0
+"view": [
+96,
+82.5,
+242,
+105.5
 ]
 }
 ],
+"doors": [],
 "things": [
 {
 "kind": "rest",
@@ -1602,6 +1578,26 @@
 "enter": [
 300.0,
 43.1
+],
+"reach": 0.0
+},
+{
+"picture": "Glass_Bones",
+"at": [
+216.0,
+94.0
+],
+"above": 11.5,
+"way": [
+1,
+0
+],
+"id": "Right_2",
+"to": "Bones",
+"target": "Ascent_1",
+"enter": [
+186.8,
+90.1
 ],
 "reach": 0.0
 },
@@ -1962,7 +1958,7 @@
 }
 ],
 "seal": {
-"x": 108.5,
+"x": 183.5,
 "y": 90.0,
 "high": 10.5,
 "eyes": 6.625,
