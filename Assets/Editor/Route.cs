@@ -124,6 +124,9 @@ public static class Route {
                 case "weed": yield return Garden(Number(w[1])); break;
                 // A try-out room without an entrance never tells the game that he has arrived.
                 case "free": GameManager.Instance.activeRun.isTransitioningScenes = false; break;
+                case "wing": yield return Winged(Number(w[1]), "The wing", 56f, 0f); break;
+                case "crest": yield return Winged(Number(w[1]), "The crest", 78f, 5f); break;
+                case "throat": yield return Swallowed(Number(w[1])); break;
                 case "neck": yield return Necked(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
@@ -293,6 +296,66 @@ public static class Route {
         }
         way = 0f; jump = strike = false;
         Note($"NECK {Time.time - began:0.0} s, highest {best:0.0}, jumps {jumps}, falls {falls}");
+    }
+
+    // Puts out what lies open: he runs at it and strikes on the way.
+    private static float blowIn;
+    private static float At(Vector2 joint, float me) {
+        float gap = joint.x - me;
+        strike = false;
+        blowIn -= Time.deltaTime;
+        if (Mathf.Abs(gap) > 0.4f && Mathf.Abs(gap) < 2.1f && blowIn <= 0f) { strike = true; blowIn = 0.4f; }
+        return Mathf.Abs(gap) > 0.4f ? joint.x : me + 1.5f;
+    }
+
+    // The wing: he sees where the feather is missing, a moment later he goes there.
+    private static IEnumerator Winged(float most, string name, float floor, float low) {
+        BirdWing it = GameObject.Find(name).GetComponent<BirdWing>();
+        bool crest = low > 0f;
+        float began = Time.time, saw = 0f;
+        int hp = health.CurrentHP, goal = 0;
+        while (!it.Out && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float me = hero.position.x, feet = hero.position.y - 0.83f, want = me;
+            bool stands = movement.LastOnGroundTime > 0f && hero.linearVelocity.y < 1f;
+            saw = it.Warns || it.Sweeps ? saw + Time.deltaTime : 0f;
+            if (saw > 0.25f) goal = it.Level;
+            strike = false;
+            // Places from the ground up: floor, sides, middle, sides again. In the crest the floor is no place.
+            int on = feet > floor + 15f ? 3 : feet > floor + 9.5f ? 2 : feet > floor + 4f ? 1 : 0;
+            int to = it.Stuck && crest ? 2 : crest ? goal + 1 : goal;
+            if (it.Stuck && on == to || it.Stuck && !crest) want = At(it.Joint, me);
+            else {
+                float near = me < 22f ? 14f : 30f;
+                if (on == to) want = to == 0 ? 22f + Mathf.Sign(me - 22f) * 2f : to == 2 ? 22f : near;
+                else if (on < to) {
+                    want = on == 1 ? 22f : near;
+                    if (stands && (on > 0 || Mathf.Abs(me - near) < 2f)) jump = true;
+                } else want = on == 2 ? near : 22f + Mathf.Sign(me - 22f) * 1f;
+            }
+            if (!stands && hero.linearVelocity.y < 0f) jump = false;
+            way = Mathf.Abs(want - me) < 0.35f ? 0f : Mathf.Sign(want - me);
+            yield return null;
+        }
+        way = 0f; jump = strike = false;
+        Note($"{name} {(it.Out ? "OUT" : "not out")} {Time.time - began:0.0} s, lost {hp - health.CurrentHP}");
+    }
+
+    private static IEnumerator Swallowed(float most) {
+        BirdThroat it = Object.FindFirstObjectByType<BirdThroat>();
+        float began = Time.time, saw = 0f;
+        int hp = health.CurrentHP;
+        while (!it.Out && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float me = hero.position.x, want = me;
+            saw = it.Now == BirdThroat.Does.Breathes ? saw + Time.deltaTime : 0f;
+            strike = false;
+            if (it.Now == BirdThroat.Does.Coughs) want = At(it.Joint, me);
+            else if (it.Now == BirdThroat.Does.Burns || saw > 0.3f) want = it.Safe;
+            else want = 22f;
+            way = Mathf.Abs(want - me) < 0.35f ? 0f : Mathf.Sign(want - me);
+            yield return null;
+        }
+        way = 0f; strike = false;
+        Note($"THROAT {(it.Out ? "OUT" : "not out")} {Time.time - began:0.0} s, lost {hp - health.CurrentHP}");
     }
 
     private static Transform Unlit(TurningBone b) {

@@ -11,6 +11,8 @@ public class Marrow : MonoBehaviour, IDamageable {
     [SerializeField] private Collider2D ribGround;
     [SerializeField] private float falls = 0.32f;
 
+    public bool Woken => woken;
+
     private bool woken;
 
     private void Update() { if (!woken) picture.sprite = glows[(int)(Time.time * 5f) % glows.Length]; }
