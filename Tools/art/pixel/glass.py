@@ -218,7 +218,7 @@ def outside(p):
     for y, a_, c, sd in ((300, 34, 'c9cf8e', 3), (352, 30, 'b4c084', 5)): n = noise(70, 3, sd); p.put((yy > y - a_ * n[:1] * 2) & (yy < y + 60), c)
     for cx, rr, c, l in ((190, 170, '93a873', 'b4c084'), (560, 120, 'a4b57c', 'c4d295'), (1290, 210, '8a9f6e', 'b4c084')):    # the other houses of the garden, each with its own sleeper under it, or none
         e = np.hypot(xx - cx, (yy - H_) * .92); m = e < rr; p.put(m, c); p.put(m & (np.abs(((np.arctan2(xx - cx, H_ - yy) * 9) % 1) - .5) > .46), l); p.put(m & (np.abs((e % 44) - 22) > 20.6), l); p.put(edge(m, 1) | edge(m, 2), 'e8eab0'); p.line([(cx, UP + H_ - rr / .92), (cx, UP + H_ - rr / .92 - 26)], l, 3)
-piece('outside', 1504, 416 + UP, outside); hang('outside', 96, 116 + UP / D, -45, (0, 0))
+piece('outside', 1664, 416 + UP, outside); hang('outside', 96, 116 + UP / D, -45, (0, 0))
 def ridge(p):                                            # iron with panes in it. Whoever looks down sees where he was
     xx, yy = w.xx, w.yy; m = (yy >= 6) & (yy < 30) & ~((xx > 53 * D) & (xx < 59 * D)); c = xx % 64; p.put(m, gh.IRON); g = m & (yy > 11) & (yy < 24) & (c > 5) & (c < 59); p.put(g, '7f9a5c'); p.put(g & ((xx + yy) % 41 < 9), 'b3c47e'); p.put(g & (yy < 13), 'c4dc6c'); p.put(m & (yy < 8), 'e6ecb0'); p.put(m & (yy >= 8) & (yy < 10), gh.IRONLIT); p.put(m & (yy >= 28), '0e1a14'); r = np.random.default_rng(3)
     for x in range(14, w.W - 10, 23): x += int(r.integers(-6, 7)); (850 < x < 942) or gh.ivy(p, x, 26, int(r.integers(12, 34)), x)
