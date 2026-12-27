@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8325299765f2d4444b7655f09303c481
+guid: 6e3a9d7844e97f048b03379bf1fc3b14
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6927481574241180870
-    second: step_544_0
+      213: 2681962605786258866
+    second: knot_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,7 +49,7 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 6
+  alignment: 9
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: step_544_0
+      name: knot_2_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1
         y: 0
-        width: 544
-        height: 14
+        width: 30
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6cc95b4d9cb532060800000000000000
-      internalID: 6927481574241180870
+      spriteID: 2bd55c2c7ce383520800000000000000
+      internalID: 2681962605786258866
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      step_544_0: 6927481574241180870
+      knot_2_0: 2681962605786258866
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

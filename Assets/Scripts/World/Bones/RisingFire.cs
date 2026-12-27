@@ -3,7 +3,8 @@ using UnityEngine;
 // The fire at the foot of the dead bird. Every big knot of marrow he wakes lets it rise, and it never goes down again.
 public class RisingFire : MonoBehaviour {
     [SerializeField] private SpriteRenderer picture;
-    [SerializeField] private float wide = 44f;
+    [SerializeField] private Sprite[] frames;
+    [Tooltip("It burns from its own place so far to the right. Beside it he is safe")] [SerializeField] private float wide = 44f;
     [SerializeField] private float speed = 3.1f;
     [Tooltip("Further under him than this it hurries: he must always see it at the lower edge of the picture")] [SerializeField] private float near = 8f;
     [SerializeField] private float hurry = 6.5f;
@@ -46,15 +47,16 @@ public class RisingFire : MonoBehaviour {
             body = legs.GetComponent<Rigidbody2D>();
         }
         bool weak = life.CurrentHP * 3 < life.MaxHP;
-        picture.transform.localPosition = new Vector3(-Mathf.Repeat(Time.time * 3f, 5.5f), picture.transform.localPosition.y, 0f);
+        picture.sprite = frames[(int)(Time.time * 9f) % frames.Length];
+        bool over = body.position.x > transform.position.x && body.position.x < transform.position.x + wide;
         if (Rising && Time.time > full) {
             // It starts softly: the first second belongs to him.
-            float wants = body.position.y - Level > near ? hurry : speed * (weak ? kin : 1f);
+            float wants = over && body.position.y - Level > near ? hurry : speed * (weak ? kin : 1f);
             pace = Mathf.MoveTowards(pace, wants, 14f * Time.deltaTime);
             transform.position = new Vector3(transform.position.x, Mathf.Min(goal, Level + pace * Time.deltaTime), 0f);
             if (!Rising) Debug.Log($"[BONES] the fire stands at {goal} after {Time.time - woke:0.0} s, he is at {body.position.y:0.0}, touched {touched} times, life {life.CurrentHP}");
         } else pace = 0f;
-        Throw(weak);
+        if (over) Throw(weak);
     }
 
     // It does not swallow him, it throws him up: the race goes on, only with less life.

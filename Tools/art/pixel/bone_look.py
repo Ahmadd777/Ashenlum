@@ -59,4 +59,4 @@ def draw():
     for _ in range(70): x, y = int(g.integers(0, 640)), int(360 - 330 * g.random() ** 1.6); s = 2 if g.random() < .3 else 1; p.put((X >= x) & (X < x + s) & (Y >= y) & (Y < y + s), g.choice(('f8922e', 'ffd070', 'd8541e')))
     im = Image.fromarray(p.a).convert('RGBA'); import json; j = json.load(open('Hero.json')); it = {q['name']: q for q in j['items']}; q = it['idle_0']; sh = Image.open(os.path.join(w.sm.ROOT, 'Assets', 'Resources', 'Pixel', 'Hero.png')).convert('RGBA'); hr = sh.crop((q['x'], q['y'], q['x'] + q['w'], q['y'] + q['h']))
     im.alpha_composite(hr, (176, 245 - q['h'] + 1)); im.convert('RGB').save(os.path.join(w.OUT, 'bones.png')); im.convert('RGB').resize((1280, 720), 0).save(os.path.join(w.OUT, 'bones_2x.png'))
-draw()
+if __name__ == "__main__": draw()

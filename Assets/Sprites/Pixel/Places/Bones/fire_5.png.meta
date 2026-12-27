@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 680fd6816b0578f47bbc0036bd4723e7
+guid: 5caf5ccf86327c54089f549bae972d6b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3778137841490874880
-    second: step_112_0
+      213: 6693708363027174602
+    second: fire_5_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,8 +49,8 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 6
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0, y: 0.90384614}
   spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: step_112_0
+      name: fire_5_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 112
-        height: 14
+        width: 704
+        height: 415
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00ea97d86ab519bc0800000000000000
-      internalID: -3778137841490874880
+      spriteID: ac4db489a44d4ec50800000000000000
+      internalID: 6693708363027174602
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      step_112_0: -3778137841490874880
+      fire_5_0: 6693708363027174602
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

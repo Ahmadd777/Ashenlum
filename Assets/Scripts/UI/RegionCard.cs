@@ -38,6 +38,7 @@ public class RegionCard : MonoBehaviour {
         "Book"        => "What is written here has happened",
         "DimArchive"  => "Read quietly. It is listening.",
         "MirrorLake"  => "Somebody down there is still you",
+        "Bones"       => "It burned for everyone, until it could not",
         "Ascent"      => "Everything you crossed, once more",
         "Finish"      => "What is left of the sun",
         _             => "",

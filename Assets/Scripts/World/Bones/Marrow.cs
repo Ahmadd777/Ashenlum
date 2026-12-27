@@ -4,6 +4,8 @@ using UnityEngine;
 // A knot of marrow that still glows. Struck, the bone remembers how to move: a rib folds down to stand on. The big ones feed the fire as well.
 public class Marrow : MonoBehaviour, IDamageable {
     [SerializeField] private SpriteRenderer picture;
+    [SerializeField] private Sprite[] glows;
+    [SerializeField] private Sprite dead;
     [Tooltip("The fire rises to here. 0 = it does not notice")] [SerializeField] private float feeds;
     [SerializeField] private Transform rib;
     [SerializeField] private Collider2D ribGround;
@@ -11,10 +13,13 @@ public class Marrow : MonoBehaviour, IDamageable {
 
     private bool woken;
 
+    private void Update() { if (!woken) picture.sprite = glows[(int)(Time.time * 5f) % glows.Length]; }
+
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (woken) return false;
         woken = true;
-        picture.color = new Color(0.45f, 0.4f, 0.4f);
+        picture.sprite = dead;
+        IceBits.At(transform.position, feeds > 0f ? 18 : 9, 0.6f, 7f, IceBits.Hot);
         SoundManager.PlayFrom(SoundId.BellToll, transform.position);
         LightFlash.Ring(transform.position, 4f, 0.4f, new Color(1f, 0.6f, 0.25f));
         if (feeds > 0f && RisingFire.Now != null) RisingFire.Now.Feed(feeds);

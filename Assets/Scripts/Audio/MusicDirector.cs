@@ -40,6 +40,7 @@ public class MusicDirector : MonoBehaviour {
         { "MirrorLake", new Place("Lake", "AirLake") },
         { "Shop", new Place("Shop", "AirShop", false) },
         { "Finish", new Place("Throne", "AirThrone") },
+        { "Bones", new Place("Throne", "AirThrone") },
         { "Ascent", new Place("Throne", "AirThrone") },
     };
 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 55d56c2ac113052458170149a50ada4e
+guid: 0c7de67c8ed0a4742a433a367b9627c3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -542086660072011655
-    second: step_64_0
+      213: -5009615479381634384
+    second: feather_3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: step_64_0
+      name: feather_3_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 14
+        x: 2
+        y: 4
+        width: 62
+        height: 200
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9780ee40e0f1a78f0800000000000000
-      internalID: -542086660072011655
+      spriteID: 0b2d82a73454a7ab0800000000000000
+      internalID: -5009615479381634384
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      step_64_0: -542086660072011655
+      feather_3_0: -5009615479381634384
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

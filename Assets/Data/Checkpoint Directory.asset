@@ -79,3 +79,9 @@ MonoBehaviour:
   - id: engine_boiler
     displayName: The Boilers
     scene: Engine
+  - id: bones_tail
+    displayName: 
+    scene: Bones
+  - id: bones_brow
+    displayName: 
+    scene: Bones

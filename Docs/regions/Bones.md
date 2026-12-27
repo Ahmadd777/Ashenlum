@@ -49,3 +49,5 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - An even staircase is dull. Each race has one shaft between bone and wall, one long gap, small steps, and a rib that has to be struck down.
 - Fire 3.1 a second, 6.5 when it hurries. 4.4 caught even a test player that makes no mistakes.
 - A knot sits so that he runs TOWARDS it, or he has to turn round first and loses half a second with the fire under him.
+- **From every point there is a bone at most 6 units above.** Under the second shaft there was none: once the fire had him he bounced on it until he died.
+- Fourth try: race one took 15 s, the fire had him three times (30 life) and he climbed every step himself. That is the length and the price to aim for.
