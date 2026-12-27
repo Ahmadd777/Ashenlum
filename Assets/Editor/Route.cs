@@ -313,7 +313,7 @@ public static class Route {
         BirdWing it = GameObject.Find(name).GetComponent<BirdWing>();
         bool crest = low > 0f;
         float began = Time.time, saw = 0f;
-        int hp = health.CurrentHP, goal = 0;
+        int hp = health.CurrentHP, goal = 0, on = 0;
         while (!it.Out && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
             float me = hero.position.x, feet = hero.position.y - 0.83f, want = me;
             bool stands = movement.LastOnGroundTime > 0f && hero.linearVelocity.y < 1f;
@@ -321,7 +321,7 @@ public static class Route {
             if (saw > 0.25f) goal = it.Level;
             strike = false;
             // Places from the ground up: floor, sides, middle, sides again. In the crest the floor is no place.
-            int on = feet > floor + 15f ? 3 : feet > floor + 9.5f ? 2 : feet > floor + 4f ? 1 : 0;
+            if (stands) on = feet > floor + 15f ? 3 : feet > floor + 9.5f ? 2 : feet > floor + 4f ? 1 : 0;
             int to = it.Stuck && crest ? 2 : crest ? goal + 1 : goal;
             if (it.Stuck && on == to || it.Stuck && !crest) want = At(it.Joint, me);
             else {

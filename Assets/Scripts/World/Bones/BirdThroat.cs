@@ -9,7 +9,7 @@ public class BirdThroat : MonoBehaviour {
     [SerializeField] private Marrow joint;
     [SerializeField] private GameObject above;
     [SerializeField] private float floor, middle, half = 2.2f;
-    [SerializeField] private float breath = 1.5f, burns = 0.9f, rests = 0.5f, coughs = 2.8f, pull = 6f;
+    [SerializeField] private float breath = 1.7f, burns = 0.9f, rests = 0.5f, coughs = 2.8f, pull = 5f;
     [SerializeField] private int fires = 4, damage = 20;
 
     public enum Does { Nothing, Breathes, Burns, Rests, Coughs }

@@ -85,3 +85,15 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - One jump takes a second, so every vertebra comes a second (.16 of its round of 6 s) after the one below. With that the test player climbed the whole neck in 8.7 s with 8 jumps, 3 joints and no fall. Before it, with other gaps, he fell at the same bone every time. This is the rule for every moving climb.
 - Too easy as it stands: nothing hurts yet and a fall costs only time. Next: the bird resists (a shudder that runs up the neck and must be jumped), and every joint put out makes it turn faster.
 - Second race with the lower fire: 10.3 s, no touch, 80 life left.
+
+### The whole boss in grey (scene `Bird`, test player only, 2026-12-27)
+| Joint | What he does | Time | Hits |
+|---|---|---|---|
+| Neck | rides and jumps on the beat | 8.7-13 s | 0 |
+| Wing | be as high as the missing feather, 5 sweeps, never more than one place up or down | 17 s | 0 |
+| Throat | against the pull behind the jaw that closed, 4 fires | 14 s | 0 (pull 6-8: burned every time, now 5) |
+| Crest | floor burns, wing sweeps, last joint on the highest bone, 4 sweeps | 18 s | 0 |
+
+- No joint was ever put out in one go with all four AND full life: neck and wing are one film, throat and crest another. First full try died in the crest.
+- The test player sees the gap after .25 s and never doubts. A person will take longer: do not make it harder before a person has played it.
+- Still to do: drawings, the standing up at the start, life back / where he wakes after death (last joint), boss bar with four marks, the end with the first new feather, sound, music, the way from the brow.
