@@ -62,3 +62,15 @@ Still open: nothing presses him while he waits for a candle. That is the work of
 - **Candle bearer**: 13 wax per size, a second awake takes 1, a blow its damage. Three sizes; shuffles back while it rears. First try had 9 wax: dead in 6.1 s, too easy; the new numbers are not timed yet.
 - **The fists** cross the pit since the wicks are 5.8 wide: plank to hall in one go. At the edge of a candle a fist blow steps him forward half a unit, so he can fall.
 - Drawn after `wax()` in `worlds.py`: `wax_look.py`. Pillars behind stay darker than the bearer, or he would not be seen.
+
+## The King, first fight in the game (2026-12-28)
+Built: `WaxKing.cs`, `SinkingHall.cs`, `CrownFlame.cs`, `Gloom.cs`; drawn by `wax_king.py`; room `PlaceBuilder.Wax.cs` `Chair()`; test player `king <s>` in `Route.cs` (`Temp/route/king1.txt`).
+- Test player won in 84 s with 90 of 100 left and was hit once (190 life, three parts at 30 s and 62 s). **Too easy.** Warnings, rests and rows made shorter afterwards; that is not played yet.
+- The floor sinks 64 -> 52 -> 38 with both on it and keeps them. The dark (`Gloom`, own dots, order 45) works: at the bottom only two flames are seen. The nearer he is to death the wider his light.
+- The fists reach the next candle (wick 7 wide, pairs 4.6). A script that jumps blind can miss when a candle burned lower; a person sees it. Anyone can lower the next one more.
+
+### Still open
+1. **The end.** He must not die: held at a last bit of life (`Holds` in part 3) he kneels. *Keep*: strike, take the flame, sit down. *Give*: hold E until nothing is left (`PlayerHealth.Drain` stops at 1, so the last point needs its own way). Then film, credits. Boss id becomes `KingOfLum` (now `WaxKing` for the try-out), `SealGate` and `Playtest.Story` ask for it.
+2. He should sit until he is spoken to, not until somebody walks in.
+3. A hearth before the hall; the prize in the pocket; the scene takes the place of `Finish` (door `Finish_1`, from Bones `Ascent_2`), with a smooth way in.
+4. Walk with the old enemies' and boss's prompts, map, finished build.

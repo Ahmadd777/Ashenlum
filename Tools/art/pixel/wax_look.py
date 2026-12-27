@@ -59,9 +59,10 @@ def molten(p):                                           # soft and hot: he sink
     f = 3 + 1.6 * np.sin(w.xx / 11.) + np.sin(w.xx / 4.3); m = w.yy > f; p.put(m, 'f2b44a'); p.put(m & (w.yy > 13 + 2 * np.sin(w.xx / 17.)), 'e0912e'); p.put(m & (w.yy > 24 + 2 * np.sin(w.xx / 13. + 2)), 'b9611f'); p.put(m & (w.yy < f + 3), 'fff6d8'); p.put(m & (w.yy >= f + 3) & (w.yy < f + 5), 'ffd98a')
     for x, y, r in ((22, 9, 3), (61, 12, 4), (104, 8, 3), (139, 13, 5), (187, 9, 3), (208, 15, 3)): e = np.hypot(w.xx - x, w.yy - y); p.put(e < r, 'ffd98a'); p.put(e < r - 1.5, 'f2b44a'); p.put(np.hypot(w.xx - x + 1, w.yy - y + 1) < 1, 'fffbe0')
 def well(p):                                             # what is under the hall: old wax, and in it more of those who came before
+    p.put((w.yy > 1 + 2 * np.sin(w.xx / 19.)) & (w.yy < 9), 'cfa264')
     n = (noise(70, 3, 12) - .5) * 60; p.put(w.yy > 4 + 2 * np.sin(w.xx / 19.), '744426'); [p.put(w.yy + n > a, c) for a, c in ((120, '5e3420'), (300, '47261c'), (520, '331a1a'), (760, '241218'))]
     for x, y, c in ((60, 60, '8a5432'), (190, 200, '744426'), (330, 90, '8a5432'), (480, 260, '6a3c24'), (120, 420, '56301f'), (400, 520, '43241d'), (260, 700, '331c1c')):          # runs down the wall
-        L = 150; m = (np.abs(w.xx - x) < 9) & (w.yy > y) & (w.yy < y + L) | (np.hypot(w.xx - x, w.yy - y - L) < 11); p.put(m, c)
+        L = 150; m = np.hypot(w.xx - x, (w.yy - y) * .5) < 9; p.put(m & (w.yy <= y), c); m = (np.abs(w.xx - x) < 9) & (w.yy > y) & (w.yy < y + L) | (np.hypot(w.xx - x, w.yy - y - L) < 11); p.put(m, c)
     keep = MID[:]
     for x, y, f, t in ((110, 250, 1, ('4a2a1e', '5e3622', '744830', '8c5c3a')), (420, 420, -1, ('3a201c', '4a2a20', '5c382a', '704834')), (180, 620, 1, ('2c181a', '38201e', '462a24', '563630'))):
         globals()['MID'] = t; caught(p, x, y, f, 2.2)

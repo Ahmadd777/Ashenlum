@@ -11,7 +11,8 @@ public class WaxKing : RegionBoss {
     [SerializeField] private CrownFlame crownFlame;
     [SerializeField] private Material plain;
     [SerializeField] private float strides = 4.6f, hurries = 7f, flees = 9.5f;
-    [SerializeField] private float apart = 2.4f, volley = 0.95f;
+    [SerializeField] private float apart = 2.4f, volley = 0.85f;
+    [Tooltip("How long he rests between two moves, in each part")] [SerializeField] private float[] rests = { 0.4f, 0.25f, 0.1f };
 
     private static readonly string[] Coats = { "a", "b", "c" };
     private Gloom gloom;
@@ -92,6 +93,8 @@ public class WaxKing : RegionBoss {
         _ => Flee(),
     };
 
+    protected override IEnumerator Rest() { yield return new WaitForSeconds(rests[phase - 1]); }
+
     private void Step(float speed) => Go(transform.position.x + facing * speed * Time.deltaTime, Floor);
 
     // The whole sleeve goes over the floor before him. Over it, or away.
@@ -102,7 +105,7 @@ public class WaxKing : RegionBoss {
             clips.Play("walk");
             for (float t = 0f; t < 1.3f && Gap > reach; t += Time.deltaTime) { Face(); Step(phase == 1 ? strides : hurries); yield return null; }
             Face();
-            float tell = Windup(n == 0 ? 0.8f : 0.55f);
+            float tell = Windup(n == 0 ? 0.64f : 0.5f);
             clips.Play("sweeptell", tell);
             SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
             yield return new WaitForSeconds(tell);
@@ -113,13 +116,13 @@ public class WaxKing : RegionBoss {
             box.gameObject.SetActive(true);
             for (float t = 0f; t < 0.2f; t += Time.deltaTime) { Step(9f); yield return null; }
             box.gameObject.SetActive(false);
-            yield return new WaitForSeconds(n == times - 1 ? 0.7f : 0.25f);
+            yield return new WaitForSeconds(n == times - 1 ? 0.5f : 0.2f);
         }
     }
 
     // The floor burns from wall to wall but for one gap, and the gap walks. He walks with it.
     private IEnumerator Row() {
-        float tell = Windup(0.95f);
+        float tell = Windup(0.75f);
         Face();
         clips.Play("lighttell", tell);
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
@@ -127,7 +130,7 @@ public class WaxKing : RegionBoss {
         clips.Play("light");
         int slots = Mathf.FloorToInt((Right - Left - 1f) / apart);
         int gap = Mathf.Clamp(Mathf.RoundToInt((player.position.x - Left - 1f) / apart), 1, slots - 2), way = gap > slots / 2 ? -1 : 1;
-        int rows = phase == 1 ? 4 : 5;
+        int rows = phase == 1 ? 5 : 6;
         for (int r = 0; r < rows; r++) {
             for (int i = 0; i < slots; i++) {
                 float x = Left + 1f + (i + 0.5f) * apart;
@@ -145,7 +148,7 @@ public class WaxKing : RegionBoss {
     // Without the flame he is only a bird in a coat. He has to go and get it, and the way leads past the hero.
     private IEnumerator Throw() {
         Face();
-        float tell = Windup(0.75f);
+        float tell = Windup(0.62f);
         clips.Play("throwtell", tell);
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
         yield return new WaitForSeconds(tell);
