@@ -10,7 +10,7 @@ SKIP = ('Bloom', 'Clips', 'Words', 'WordsWide', 'GreatWords', 'Letters', 'Coal',
 # How thick a thing must be to be flesh, in dots. Big birds have thicker feathers.
 THICK = {'Matriarch': 9, 'Waker': 9, 'WakerTin': 9, 'LampEater': 9, 'Weigher': 7, 'Bloom': 7, 'GreatLibrarian': 9, 'Maggot': 3, 'GlassMoth': 3, 'PipeBat': 3, 'SparkBat': 3, 'Blot': 3, 'Kiwi': 3, 'Pegion': 3, 'OtherSelf': 4, 'Scavenger': 2, 'GlassCrane': 2, 'InkHeron': 4, 'Slider': 3}
 # Pictures on which something is drawn that is not the creature (fire, a wave, a weapon): only what lies in this frame counts, in units: left, bottom, right, top.
-ONLY = {'OtherSelf/burst': (-1, 0, 1, 2), 'FurnaceGrub/fire': (-9, 0, 2.9, 4), 'CeilingShooter/': (-1.5, -9, 1.5, 1.6), 'Stoker/': (-9, 0, 2.0, 3.6), 'AnchorMan/': (-1.7, 0, 1.6, 4.2), 'OldGuard/': (-1.6, 0, 1.9, 4), 'OldGuard/blow': (-1.6, 0, 1.9, 4.2), 'LampThief/': (-1.2, 0, 1.4, 2.4), 'StiltPriest/': (-2, -.6, 2, 5), 'StiltPriest/idle': (-2, .3, 2, 5), 'StiltPriest/walk': (-2, .3, 2, 5)}
+ONLY = {'Bearer/blowa': (-2, 0, 2.8, 4), 'Bearer/blowb': (-2, 0, 2.2, 4), 'Snuffer/': (-1.4, 0, 1.3, 3.7), 'OtherSelf/burst': (-1, 0, 1, 2), 'FurnaceGrub/fire': (-9, 0, 2.9, 4), 'CeilingShooter/': (-1.5, -9, 1.5, 1.6), 'Stoker/': (-9, 0, 2.0, 3.6), 'AnchorMan/': (-1.7, 0, 1.6, 4.2), 'OldGuard/': (-1.6, 0, 1.9, 4), 'OldGuard/blow': (-1.6, 0, 1.9, 4.2), 'LampThief/': (-1.2, 0, 1.4, 2.4), 'StiltPriest/': (-2, -.6, 2, 5), 'StiltPriest/idle': (-2, .3, 2, 5), 'StiltPriest/walk': (-2, .3, 2, 5)}
 
 def shape(a, k, only, px, py):                           # k 0: everything drawn, for a strike
     h, w = a.shape; m = a > 100

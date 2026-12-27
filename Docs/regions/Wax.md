@@ -31,6 +31,16 @@
 He is not trying to stop you. He sits, and asks. Fight, and the end with *keep* and *give*, stay as in `GAME.md`; the hall gives it a new body: his attacks light the candles round the chair, the floor goes down with them,
 and the last part is fought at the bottom of a well of wax, near the dark, face to face with an old small bird. To be tried in grey like the phoenix.
 
+### The fight, blow by blow (plan of 2026-12-27, nothing built)
+**In one sentence:** he burns his own house to stay bright, so the longer he fights the lower, darker and smaller everything gets, him too.
+What no other boss of ours does: the *room* is his life. Three great candles carry the floor of the hall. He is struck, he pulls light out of one of them, it burns down, the floor sinks with both of them.
+1. **At the chair (light).** He sits. *E*: he asks. Struck, he gets up: a coat of wax three times as tall as the hero, crown of three flames. Sweep of the coat (jump), candles that light in a row towards him (the gap walks), he throws one flame of his crown and has to fetch it back: **without it he is open**.
+2. **The floor goes down (half light).** The coat has run off to the waist, he is half as tall and twice as quick. Same three blows, shorter; the wax that ran off him lies as soft pools. Who stands still sinks.
+3. **At the bottom of the well (dark).** An old small bird, the hero's size, one flame in his hands. No coat, no crown. The only light is his flame and the hero's; near death the hero's own burns brighter, so whoever is badly hurt *sees more*. He runs from the hero, not at him. He does not strike unless cornered.
+4. **Keep / give** as in `GAME.md`.
+Check against the others: no wave along the floor (Waker), no fetching bird (Matriarch), no steps that fall (Phoenix), no double (Other self).
+To be tried in grey first: does sinking 12 units while fighting feel good, and is part 3 a hunt or a bore?
+
 ## Before anything is drawn
 1. Grey: one candle, one pair, soft floor. If lighting and blowing out is no fun after ten minutes, the toy is thrown away.
 2. Numbers to find: how fast it melts (start 1 u/s), how fast he sinks (start .5 s until it shows, 1.6 s until he is stuck).
@@ -46,3 +56,9 @@ Doorstep with the pool (x 14–28), first candle (36), pair (63, 66.2) up to the
 A candle stands again as it stood when he is 26 units away; the stairs grow back by themselves when they are burned down. Between two pillars he can always strike his way out.
 **Walked by the test player in one go** (pit to the hall, about 35 s, no hit, by script that knows the way; no person yet). Found on the way: a side blow also lit the candle under his feet (the place to strike now ends .6 below the top); pillars 5.5 apart were just out of reach of the sword (now 5). With the fists (reach 1.6) the pit cannot be done yet: they need another way to light the next candle.
 Still open: nothing presses him while he waits for a candle. That is the work of bearer and snuffer.
+
+## Its servants and its look (2026-12-27)
+- **Snuffer** (12 life): goes to the nearest burning candle on its own floor, 0.8 s of warning, puts it out, walks off. Never aims at him. Seen in the game: works at once as pressure.
+- **Candle bearer**: 13 wax per size, a second awake takes 1, a blow its damage. Three sizes; shuffles back while it rears. First try had 9 wax: dead in 6.1 s, too easy; the new numbers are not timed yet.
+- **The fists** cross the pit since the wicks are 5.8 wide: plank to hall in one go. At the edge of a candle a fist blow steps him forward half a unit, so he can fall.
+- Drawn after `wax()` in `worlds.py`: `wax_look.py`. Pillars behind stay darker than the bearer, or he would not be seen.

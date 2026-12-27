@@ -129,6 +129,7 @@ public static class Route {
                 case "crest": yield return Winged(Number(w[1]), "The crest", 196f, 5f); break;
                 case "throat": yield return Swallowed(Number(w[1])); break;
                 case "neck": yield return Necked(Number(w[1])); break;
+                case "king": yield return Crowned(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
                 case "win": foreach (RegionBoss b in Object.FindObjectsByType<RegionBoss>(FindObjectsSortMode.None)) { b.Health.Holds = 0f; b.Health.TakeDamage(9999, hero.position); } break;
@@ -682,6 +683,55 @@ public static class Route {
         Note(it == null || it.Health.IsDead ? $"IT KNEELS after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}, through {through}" : $"NOT WON: it {it.Health.CurrentHP}, he {health.CurrentHP}, {Time.time - began:0} s, hits {hits}, through {through}");
     }
 
+    // The King in his coat of wax. He keeps out of the sleeve, walks with the gap, puts out the thrown flame, and hunts the old bird.
+    private static IEnumerator Crowned(float most) {
+        WaxKing it = null;
+        float began = Time.time;
+        while (it == null || !it.Fighting) { it = Object.FindFirstObjectByType<WaxKing>(); if (Time.time - began > 12f) { Note("nobody to fight"); yield break; } yield return null; }
+        SpriteClips clips = it.GetComponentInChildren<SpriteClips>();
+        string saw = "", now = "";
+        float since = 0f, blow = 0f, said = 0f, held = 0f;
+        began = Time.time;
+        int hp = health.CurrentHP, hits = 0, its = it.Health.CurrentHP, part = 0;
+        while (it != null && !it.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+            float x = it.transform.position.x, me = hero.position.x, near = Mathf.Abs(x - me), side = Mathf.Sign(x - me);
+            if (clips.Now != saw) { saw = clips.Now; since = 0f; }
+            since += Time.deltaTime;
+            if (since > 0.2f) now = saw;
+            if (it.Phase != part) { part = it.Phase; Note($"PART {part} at {Time.time - began:0.0} s, floor {it.transform.position.y:0.0}, he has {health.CurrentHP}"); }
+            float reach = it.Phase == 3 ? 1.6f : 2.3f, want = x - side * reach;
+            Transform aim = it.transform;
+            if (now is "sweeptell") want = me - side * 6f;
+            var lies = Object.FindFirstObjectByType<CrownFlame>();
+            if (lies != null && lies.Lies && !lies.Out) { aim = lies.transform; want = aim.position.x - Mathf.Sign(aim.position.x - me) * 1.9f; }
+            BoneFlame[] fire = Object.FindObjectsByType<BoneFlame>(FindObjectsSortMode.None);
+            if (fire.Length > 0) {
+                float best = 99f;
+                for (float at = 163f; at < 197f; at += 0.4f) {
+                    bool free = Mathf.Abs(at - x) > 2.2f || it.Phase == 3;
+                    foreach (BoneFlame f in fire) if (Mathf.Abs(f.transform.position.x - at) < 1.35f) free = false;
+                    if (free && Mathf.Abs(at - me) < best) { best = Mathf.Abs(at - me); want = at; }
+                }
+            }
+            want = Mathf.Clamp(want, 162.8f, 197.2f);
+            way = Mathf.Abs(want - me) < 0.3f ? 0f : Mathf.Sign(want - me);
+            held = saw == "sweep" && near < 7f && movement.LastOnGroundTime > 0f ? 0.3f : held - Time.deltaTime;
+            jump = held > 0f;
+            strike = false;
+            blow -= Time.deltaTime;
+            float to = aim.position.x - me;
+            if (Mathf.Abs(to) < reach + 0.5f && blow <= 0f && now != "sweeptell" && movement.LastOnGroundTime > 0f) { strike = true; blow = 0.42f; way = Mathf.Sign(to) * 0.2f; }
+            if (it.Health.CurrentHP < its) { hits++; its = it.Health.CurrentHP; }
+            if (health.CurrentHP < hp) Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart, it {it.Doing}, fires {fire.Length}");
+            hp = health.CurrentHP;
+            if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, it {it.Health.CurrentHP} phase {it.Phase} {it.Doing} {clips.Now} at {x:0.0},{it.transform.position.y:0.0} he {me:0.0},{hero.position.y:0.0} hits {hits} hp {health.CurrentHP}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = strike = false;
+        Note(it == null || it.Health.IsDead ? $"THE KING FALLS after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}" : $"NOT WON: it {it.Health.CurrentHP}, he {health.CurrentHP}, {Time.time - began:0} s, hits {hits}");
+    }
+
     private static IEnumerator Slay(float seconds) {
         EnemyHealth foe = null;
         float near = 30f;
@@ -695,7 +745,7 @@ public static class Route {
         while (foe != null && foe.gameObject.activeInHierarchy && Time.time < start + seconds) {
             float gap = foe.transform.position.x - hero.position.x, side = Mathf.Sign(gap);
             string now = clips != null ? clips.Now : "";
-            told = now == "tell" ? told + Time.deltaTime : 0f;
+            told = now.StartsWith("tell") ? told + Time.deltaTime : 0f;
             if (told > 0.6f) { jump = true; way = side; yield return new WaitForSeconds(0.45f); jump = false; way = 0f; told = 0f; continue; }
             way = Mathf.Abs(gap) > 2f ? side : 0f;
             if (Mathf.Abs(gap) < 2.2f) { way = side; yield return null; way = 0f; strike = true; yield return null; yield return null; strike = false; yield return new WaitForSeconds(0.25f); }

@@ -40,6 +40,10 @@ public class Candle : MonoBehaviour, ICarries {
         SoundManager.PlayFrom(Lit ? SoundId.Ignite : SoundId.LampOut, transform.position);
     }
 
+    public void Light() { if (!Lit) Struck(); }
+    public void Snuff() { if (Lit) Struck(); }
+    public float Foot => foot;
+
     public void Regrow() { Lit = false; growing = true; }
 
     private void Update() {

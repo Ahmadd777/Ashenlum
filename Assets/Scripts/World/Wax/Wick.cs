@@ -7,6 +7,8 @@ public class Wick : MonoBehaviour, IDamageable {
 
     private float ready;
 
+    public Candle Of => candle;
+
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (Time.time < ready) return false;
         ready = Time.time + again;
