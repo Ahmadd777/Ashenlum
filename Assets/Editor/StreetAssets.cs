@@ -44,7 +44,7 @@ public static class StreetAssets {
         SpriteRenderer look = M.Renderer(turns, One(Place + "lampball.png", false), 44, G.skin);
         EnemyHitbox fire = M.Hitbox(lamp.transform, "Fire", blow, new Vector2(0f, 0.7f), new Vector2(2.4f, 1.3f), 10);
         var burning = lamp.AddComponent<BurningLamp>();
-        M.Set(burning, "look", look, "fire", fire, "playerLayers", 1 << 7, "enemyLayers", 1 << Foe, "groundLayers", 1 << LayerMask.NameToLayer("Ground"));
+        M.Set(burning, "look", look, "fire", fire, "playerLayers", 1 << 7, "groundLayers", 1 << LayerMask.NameToLayer("Ground"));
         G.List(burning, "burns", One(Place + "burn_0.png", true), One(Place + "burn_1.png", true), One(Place + "burn_2.png", true));
         Save(lamp);
 

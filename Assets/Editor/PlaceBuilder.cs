@@ -34,7 +34,7 @@ public static partial class PlaceBuilder {
     [Serializable] private class Shutter { public float x, y, high, lift; }
     [Serializable] private class Float { public float x, half, lies; public bool mast; }
     [Serializable] private class Glow { public float x, y; }
-    [Serializable] private class Square { public float left, right, street, at, y, low; public string bell; public Glow[] lamps; }
+    [Serializable] private class Square { public float left, right, street, at, y, low; public string bell; public Glow[] lamps; public float[] drains; }
     [Serializable] private class Book {
         public float[] box, start; public PixelWorldBuilder.Sheet[] back; public PixelWorldBuilder.Drift[] drift; public Piece[] pieces; public Solid[] solids;
         public Bridge[] bridges; public Lift[] lifts; public Room[] rooms, deeps; public Door[] doors; public Thing[] things; public Way[] throats; public Arena scales; public Keeper keeper; public In[] ins; public Seal seal; public Her sleeper; public Spot[] panes; public Spot crease, heart; public Seed[] seeds; public float[] edge, deep; public Water tide; public Bell[] bells; public Float[] boats; public Glow[] glows, perches; public Square eater; public Loft waker;
@@ -432,6 +432,16 @@ public static partial class PlaceBuilder {
         she.transform.position = new Vector3(s.at, s.street, 0f);
         Transform Edge(string name, float x) { Transform e = RegionKit.Child(t, name); e.position = new Vector3(x, s.street, 0f); return e; }
         MireAssets.Set(she, "leftEdge", Edge("Left edge", s.left + 0.7f), "rightEdge", Edge("Right edge", s.right - 0.7f), "bell", bell, "street", s.street, "lookHigh", s.y, "lookLow", s.low);
+        var wheels = new SerializedObject(she);
+        SerializedProperty two = wheels.FindProperty("drains");
+        two.arraySize = s.drains.Length;
+        for (int i = 0; i < s.drains.Length; i++) {
+            Picture(t, "drain_post", s.drains[i], s.street, -1).sprite = Held("drain_post", new Vector2(0.5f, 0f));
+            SpriteRenderer wheel = Picture(t, "drain_wheel", s.drains[i], s.street + 2.5f, 0);
+            wheel.sprite = Middle("drain_wheel");
+            two.GetArrayElementAtIndex(i).objectReferenceValue = wheel.transform;
+        }
+        wheels.ApplyModifiedPropertiesWithoutUndo();
 
         Transform room = RegionKit.Child(RegionKit.Root, "Encounter The Lamp Eater");
         room.position = new Vector3(s.at, 20f, 0f);

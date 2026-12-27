@@ -36,7 +36,7 @@ public class Librarian : RegionBoss {
     [SerializeField] private SpriteRenderer glint, stroke, thorns, margin;
     [SerializeField] private Sprite[] grows;
     [SerializeField] private BoxCollider2D pricks, marginPricks;
-    [SerializeField] private float rainEvery = 0.42f, thornsHalf = 8f, blows = 5.5f, quillSpeed = 18f;
+    [SerializeField] private float rainEvery = 0.42f, thornsHalf = 6f, blows = 5.5f, quillSpeed = 18f;
     [Tooltip("How long a word stands before she pecks at whoever hides, in each part")] [SerializeField] private float[] patience = { 9f, 6f, 6f };
 
     // What a test player may know, because it is there to be seen.
@@ -313,15 +313,16 @@ public class Librarian : RegionBoss {
             Shake(0.2f, 1f);
             pricks.size = new Vector2(b - a, 1.1f);
             pricks.offset = new Vector2((b - a) * 0.5f, 0.55f);
-            for (float t = 0f; t < 1f; t += Time.deltaTime) {
-                thorns.sprite = grows[t < 0.07f ? 0 : t < 0.14f ? 1 : t < 0.88f ? 2 : 0];
+            for (float t = 0f; t < 0.85f; t += Time.deltaTime) {
+                thorns.sprite = grows[t < 0.07f ? 0 : t < 0.14f ? 1 : t < 0.73f ? 2 : 0];
                 Lay(thorns, a, b);
-                pricks.enabled = t > 0.07f && t < 0.88f;
+                pricks.enabled = t > 0.07f && t < 0.73f;
                 yield return null;
             }
             thorns.gameObject.SetActive(false);
             Grows = Vector2.zero;
-            yield return new WaitForSeconds(0.45f);
+            // Room for two blows on the ground, or the word could only be struck from the air.
+            yield return new WaitForSeconds(0.85f);
         }
     }
 

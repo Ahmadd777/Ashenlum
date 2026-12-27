@@ -138,7 +138,7 @@ _q = np.array(art['lamppost']); _b = (_q[..., :3].astype(int).sum(2) > 420) & (_
 W_ = 208; w.size(W_, W_); d = np.hypot(w.xx - W_ / 2 + .5, w.yy - W_ / 2 + .5) / (W_ / 2) + .07 * (noise(17, 2, 6) - .5); a = np.zeros((W_, W_, 4), 'u1')
 for lim, al, c in ((1., 22, (120, 220, 150)), (.76, 34, (140, 230, 150)), (.54, 48, (170, 240, 160)), (.32, 64, (210, 250, 180))): a[d < lim] = (*c, al)
 keep('lamp_glow', a)
-for x in (12., 38., 53., 72.5, 97., 103.5, 129.5, 160., 171., 192., 207., 231., 249.6, 262.): hang('lamppost_out' if x in (192., 207.) else 'lamppost', x, FLOOR, -2, (16, 208)); book['glows'].append(dict(x=x, y=FLOOR + 208 / D - 17 / D))
+for x in (12., 38., 53., 72.5, 97., 103.5, 129.5, 160., 171., 192., 207., 231., 249.6, 262.): hang('lamppost', x, FLOOR, -2, (16, 208)) if x not in (192., 207.) else 0; book['glows'].append(dict(x=x, y=FLOOR + 208 / D - 17 / D))
 
 # ==== THE GROUND, THE WALLS AT BOTH ENDS ====
 def ground(a):
@@ -206,7 +206,18 @@ book['things'].append(dict(kind='prize', id='street_katana', what='good|Assets/D
 book['perches'] += [dict(x=110.5, y=57.1), dict(x=276.5, y=35.05), dict(x=178., y=31.3)]
 for i, (what, x, y) in enumerate((('Two Eyes', 37.5, FLOOR), ('Lamp Thief', 92.2, 31.96), ('Two Eyes', 122., FLOOR), ('Lamp Thief', 147., 34.4), ('Stilt Priest', 163.4, 22.4), ('Two Eyes', 163., FLOOR), ('Lamp Thief', 226., 29.4), ('Stilt Priest', 241., 22.4), ('Two Eyes', 254., FLOOR), ('Stilt Priest', 36.5, 22.4), ('Two Eyes', 88., FLOOR), ('Stilt Priest', 106., 22.4), ('Lamp Thief', 123., 42.4))): book['things'].append(dict(kind='foe', id=f'street_foe_{i}', what='Enemies/Street/' + what, x=x, y=y))
 # The square: she who swallowed its two lamps lives in it. Two lock gates shut it, and the bell over the plinth is the only thing that helps.
-book['eater'] = dict(left=180.6, right=217.4, street=FLOOR, at=199., y=27.6, low=15.6, bell='Bell 199', lamps=[dict(x=x, y=FLOOR + 208 / D - 17 / D) for x in (192., 207.)]); book['glows'] = [g for g in book['glows'] if g['x'] not in (192., 207.)]
+# She has six lamps in her, and each has a post here. At both walls a wheel over a drain calls the water back.
+HERS = (188.6, 192.1, 195.4, 202.6, 205.9, 209.4)
+def drain_post(p):
+    xx, yy = w.xx, w.yy; p.put((np.abs(xx - 24) < 5) & (yy > 14) & (yy < 50), '1b2624'); p.put((np.abs(xx - 22) < 1.5) & (yy > 14) & (yy < 50), '5f7d63'); m = p.poly([(12, 46), (36, 46), (40, 55), (8, 55)], '2f443f'); p.put(m & edge(m, 0, 1), '7fa09c')
+    g = (yy >= 53); p.put(g, '101a18'); p.put(g & (xx % 6 < 3), '455b4e'); p.put(yy == 53, '7fa09c')
+piece('drain_post', 48, 56, drain_post)
+def drain_wheel(p):
+    r = np.hypot(w.xx - 17.5, w.yy - 17.5); a = np.arctan2(w.yy - 17.5, w.xx - 17.5); p.put(r < 17, '2a0f0c'); p.put((r < 16) & (r > 11.5), 'b5432a'); p.put((r < 15) & (r > 13.2) & (a < -.4) & (a > -2.8), 'f08a4a')
+    for q in (0, 1, 2): c, s = np.cos(q * np.pi / 3 + .3), np.sin(q * np.pi / 3 + .3); p.line([(17.5 - 12 * c, 17.5 - 12 * s), (17.5 + 12 * c, 17.5 + 12 * s)], '8a2f20', 3)
+    q = np.array(p.a) if hasattr(p, 'a') else None; p.put(r < 4, 'f08a4a'); p.put(r < 2, '2a0f0c')
+piece('drain_wheel', 36, 36, drain_wheel)
+book['eater'] = dict(left=180.6, right=217.4, street=FLOOR, at=199., y=27.6, low=15.6, bell='Bell 199', drains=[182.9, 215.1], lamps=[dict(x=x, y=FLOOR + 208 / D - 17 / D) for x in HERS]); [hang('lamppost_out', x, FLOOR, -2, (16, 208)) for x in HERS]; book['glows'] = [g for g in book['glows'] if g['x'] not in (192., 207.)]
 # The low way out on the left stays dry: an iron gate runs down in its grooves before the water is back. A bell hangs inside for whoever stands behind it.
 def lowgate(p):
     xx, yy = w.xx, w.yy; p.put(np.ones((w.H, w.W), bool), '1b2624'); [p.put((xx >= u) & (xx < u + 3), '2f443f') for u in (1, 7, 13)]; [p.put((xx == u), '5f7d63') for u in (1, 7, 13)]; [p.put((yy >= v) & (yy < v + 4), '26352f') or p.put(yy == v, '5f7d63') for v in range(6, w.H, 26)]; p.put(yy > w.H - 5, '101a18'); p.put(yy == w.H - 5, '5f7d63')

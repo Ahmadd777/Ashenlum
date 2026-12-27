@@ -234,8 +234,8 @@ public static class Route {
         Note($"DUEL over after {Time.time - began:0.0} s, she {(she == null ? 0 : she.Health.CurrentHP)}");
     }
 
-    // The Lamp Eater: away from the light when it stands still under him, over her when she skims, to the bell when it is down, and at her whenever
-    // she floats or lies. He reads all of it 0.22 s late.
+    // The Lamp Eater: away from the light when it stands still under him, over her when she skims, to the bell when it is down. In the dry street he is behind her,
+    // on the side away from the drain, and strikes until she turns on him. He reads all of it 0.22 s late.
     private static IEnumerator Eaten(float most) {
         const float Late = 0.22f;
         LampEater she = Object.FindFirstObjectByType<LampEater>();
@@ -258,7 +258,7 @@ public static class Route {
             if (Tide.Out && !rang) { rings++; Note($"{Time.time - began:0.0} s RING {rings}, she {she.Health.CurrentHP}, he {health.CurrentHP}"); }
             rang = Tide.Out;
             if (!Tide.Out) wetTime += Time.deltaTime;
-            bool stands = movement.LastOnGroundTime > 0f, dry = Tide.Dry, open = now is "swim" or "stagger" or "stuck" or "fill" or "spit" or "land";
+            bool stands = movement.LastOnGroundTime > 0f, dry = Tide.Dry, open = Tide.Out && (now is "stagger" or "stand" or "walk" or "land" || she.Turning);
             if (open) openTime += Time.deltaTime;
             float want = me, middle = 199f;
             bool leaps = false;
@@ -272,9 +272,9 @@ public static class Route {
             }
             else if (now == "skim" || saw == "back" && near < 9f && since > 0.6f) { want = me; leaps = near < 13f; }
             else if (now == "back") want = x + (x > middle ? -20f : 20f);
-            else if (now == "aim" || now == "peck") want = me - side * (near < 10.5f ? 6f : 0f);
+            else if ((now == "aim" || now == "peck") && !she.Turning) want = me - side * (near < 10.5f ? 6f : 0f);
             else if (saw == "air") want = me + (me > middle ? -8f : 8f);
-            else if (open) want = x - side * 3.5f;
+            else if (open) want = x - she.Toward * 3.5f;
             else if (!Tide.Out && bell.Low) want = middle - 1.5f;
             else if (dry) want = x - side * 11f;
             foreach (Swell s in Object.FindObjectsByType<Swell>(FindObjectsSortMode.None)) if (Mathf.Abs(s.transform.position.x - me) < 4.5f) leaps = true;
@@ -286,6 +286,8 @@ public static class Route {
             if (atBell) leaps = true;
             jump = stands && leaps || !stands && hero.linearVelocity.y > 0f && jump;
             if (atBell && hero.position.y > 26.4f && blow <= 0f) { strike = true; way = Mathf.Sign(middle - me) * 0.2f; blow = 0.42f; }
+            // Wrong side of her: over her back.
+            if (open && side * she.Toward < 0f && near < 7f && now != "stagger") leaps = true;
             if (open && near < 5.4f && blow <= 0f) { strike = true; blow = 0.42f; if (Mathf.Abs(way) < 0.1f) way = side * 0.2f; }
             if (she.Health.CurrentHP < her0) { hits++; her0 = she.Health.CurrentHP; }
             if (health.CurrentHP < hp) { Note($"HIT by {saw} for {hp - health.CurrentHP} at {Time.time - began:0.0} s, {near:0.0} apart"); hp = health.CurrentHP; }

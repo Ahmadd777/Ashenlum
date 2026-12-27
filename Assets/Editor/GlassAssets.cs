@@ -169,7 +169,7 @@ public static class GlassAssets {
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
             "title", "The First Gardener", "cry", (int)SoundId.MatriarchCry, "sproutPrefab", sprout, "weedPrefab", weed, "vines", vines,
             // The first from the neck to the points of the shears, the second from her hat to where the points are at the top of her stretch.
-            "low", M.Hitbox(visual, "Low", blow, new Vector2(5.3f, 1f), new Vector2(5.6f, 1.3f), 16),
+            "low", M.Hitbox(visual, "Low", blow, new Vector2(5.3f, 1f), new Vector2(5.6f, 1.3f), 13),
             "high", M.Hitbox(visual, "High", blow, new Vector2(1.9f, 7f), new Vector2(2.6f, 5f), 14));
         List(boss, "holds", grown["hold_0"], grown["hold_1"], grown["hold_2"], grown["hold_3"]);
         PrefabUtility.SaveAsPrefabAsset(go, Boss);

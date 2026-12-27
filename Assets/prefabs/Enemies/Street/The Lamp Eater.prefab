@@ -756,28 +756,36 @@ MonoBehaviour:
   eaves: 6.4
   lookHigh: 27.6
   lookLow: 15.6
-  lasts: 030000000300000004000000
-  dry:
-  - 13
-  - 11.5
-  - 10
-  stranded: 6.4
+  lasts: 020000000200000003000000
+  dry: 45
+  stranded: 1.5
   hunts: 1.7
   huntSpeed: 11
   stillTime: 0.8
   againAfter: 0.9
-  floats: 1.5
+  floats: 0.35
   fillTime: 0.95
   flight: 1.05
   pull: 30
   apart: 4.6
   backTime: 1
   skimSpeed: 28
-  dazed: 1.7
-  walk: 6.5
-  aimTime: 0.9
-  secondAim: 0.55
-  stuckTime: 1.7
+  dazed: 0.6
+  drains: []
+  crawl:
+  - 3.4
+  - 4.2
+  - 5.2
+  heldUp: 0.3
+  reach: 5.8
+  turnTime: 1.7
+  flung: 6
+  letsGo: 3
+  bears: 0.55
+  walk: 9
+  aimTime: 0.8
+  secondAim: 0.5
+  after: 0.45
   crouchTime: 0.85
   leap: 7
   leapTime: 0.8

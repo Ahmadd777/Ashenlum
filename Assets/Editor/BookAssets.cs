@@ -164,7 +164,7 @@ public static partial class BookAssets {
         SpriteRenderer red = Look(go.transform, "Stroke", Strip("strip_stroke", 22f / 30f), 3), black = Look(go.transform, "Thorns", Strip("strip_thorns_0", 1f / 30f), 3), edge = Look(go.transform, "Thorns at the edge", Strip("strip_thorns_0", 1f / 30f), 3),
             glint = Look(go.transform, "Glint", One("great_glint", new Vector2(0.5f, 0.5f)), 47);
         red.drawMode = black.drawMode = edge.drawMode = SpriteDrawMode.Tiled;
-        EnemyHitbox prick = M.Hitbox(black.transform, "Prick", Blow, Vector2.zero, new Vector2(1f, 1.1f), 14), prick2 = M.Hitbox(edge.transform, "Prick", Blow, new Vector2(1.5f, 0.55f), new Vector2(3f, 1.1f), 14);
+        EnemyHitbox prick = M.Hitbox(black.transform, "Prick", Blow, Vector2.zero, new Vector2(1f, 1.1f), 11), prick2 = M.Hitbox(edge.transform, "Prick", Blow, new Vector2(1.5f, 0.55f), new Vector2(3f, 1.1f), 11);
         Sentence line = Writes(go.transform);
         RedWord first = Reds(go.transform, "The red word"), next = Reds(go.transform, "The other red word");
         var word = new GameObject("The full stop") { layer = Foe };
