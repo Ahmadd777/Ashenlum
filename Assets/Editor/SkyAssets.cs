@@ -146,7 +146,7 @@ public static partial class SkyAssets {
         hurt.transform.SetParent(visual, false);
         BoxCollider2D box = M.Box(hurt, new Vector2(0.4f, 3.2f), new Vector2(4.6f, 5.4f), true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 180, "staggeredMultiplier", 2f, "flash0", 0.3f);
+        M.Set(health, "sprite", sr, "maxHp", 145, "staggeredMultiplier", 2f, "flash0", 0.3f);
         EnemyHitbox contact = M.Hitbox(visual, "Contact", Foe, new Vector2(0f, 2.8f), new Vector2(2.6f, 3.4f), 10);
         SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), null, 4, flat);
         marker.transform.SetParent(go.transform, false);

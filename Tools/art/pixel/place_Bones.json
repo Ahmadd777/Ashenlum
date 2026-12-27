@@ -1,0 +1,454 @@
+{
+"box": [
+0,
+0,
+44,
+140
+],
+"start": [
+8.0,
+10.9
+],
+"back": [],
+"drift": [],
+"pieces": [
+{
+"file": "cage",
+"at": [
+0,
+0
+],
+"order": -20,
+"follow": 0.0
+},
+{
+"file": "floor",
+"at": [
+0,
+0
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "wall",
+"at": [
+-1,
+0
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "wall",
+"at": [
+43,
+0
+],
+"order": 3,
+"follow": 0.0
+},
+{
+"file": "step_176",
+"at": [
+1,
+14.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_112",
+"at": [
+17,
+19.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "pillar",
+"at": [
+34,
+30
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_112",
+"at": [
+14,
+45.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_160",
+"at": [
+17,
+55.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_544",
+"at": [
+5,
+60.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_112",
+"at": [
+17,
+70.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_64",
+"at": [
+34,
+73.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_64",
+"at": [
+24,
+77.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_64",
+"at": [
+11,
+80.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "pillar",
+"at": [
+8,
+90
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_112",
+"at": [
+18,
+104.125
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "step_544",
+"at": [
+5,
+114.125
+],
+"order": 0,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "floor",
+"line": [
+-2.0,
+10.0,
+46.0,
+10.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "left",
+"line": [
+1.0,
+0.0,
+1.0,
+140.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "right",
+"line": [
+43.0,
+0.0,
+43.0,
+140.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "step 15",
+"line": [
+1.0,
+15.0,
+12.0,
+15.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 20",
+"line": [
+17.0,
+20.0,
+24.0,
+20.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "pillar 30",
+"line": [
+34.0,
+30.0,
+34.0,
+43.0,
+36.0,
+43.0,
+36.0,
+30.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "step 46",
+"line": [
+14.0,
+46.0,
+21.0,
+46.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 56",
+"line": [
+17.0,
+56.0,
+27.0,
+56.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 61",
+"line": [
+5.0,
+61.0,
+39.0,
+61.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 71",
+"line": [
+17.0,
+71.0,
+24.0,
+71.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 74",
+"line": [
+34.0,
+74.0,
+38.0,
+74.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 78",
+"line": [
+24.0,
+78.0,
+28.0,
+78.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 81",
+"line": [
+11.0,
+81.0,
+15.0,
+81.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "pillar 90",
+"line": [
+8.0,
+90.0,
+8.0,
+103.0,
+10.0,
+103.0,
+10.0,
+90.0
+],
+"through": false,
+"closed": true
+},
+{
+"name": "step 105",
+"line": [
+18.0,
+105.0,
+25.0,
+105.0
+],
+"through": true,
+"closed": false
+},
+{
+"name": "step 115",
+"line": [
+5.0,
+115.0,
+39.0,
+115.0
+],
+"through": true,
+"closed": false
+}
+],
+"bridges": [],
+"lifts": [],
+"rooms": [
+{
+"name": "The Rib Cage",
+"at": [
+0,
+0,
+44,
+140
+],
+"view": [
+0,
+0,
+44,
+140
+]
+}
+],
+"doors": [
+{
+"name": "DoorOut",
+"id": "Bones_1",
+"to": "Emberfall",
+"target": "",
+"at": [
+8.0,
+10.9
+],
+"offset": [
+-20.0,
+1.5
+],
+"size": [
+0.6,
+4.0
+]
+}
+],
+"things": [],
+"seeds": [],
+"throats": [],
+"ins": [],
+"streams": [],
+"tied": [],
+"bones": {
+"knots": [
+22.0,
+11.2,
+56.0,
+-1.0,
+23.4,
+21.2,
+0.0,
+0.0,
+14.8,
+47.2,
+0.0,
+1.0,
+17.0,
+62.2,
+110.0,
+2.0,
+24.4,
+106.2,
+0.0,
+3.0
+],
+"ribs": [
+43.0,
+25.0,
+1.0,
+1.0,
+51.0,
+0.0,
+1.0,
+66.0,
+0.0,
+43.0,
+110.0,
+1.0
+],
+"fire": [
+0.0,
+5.0
+]
+},
+"deep": [
+-4,
+-40,
+48,
+-30
+],
+"edge": [
+0,
+0,
+44,
+140
+]
+}

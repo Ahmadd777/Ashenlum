@@ -1,0 +1,70 @@
+using UnityEngine;
+
+// The fire at the foot of the dead bird. Every big knot of marrow he wakes lets it rise, and it never goes down again.
+public class RisingFire : MonoBehaviour {
+    [SerializeField] private SpriteRenderer picture;
+    [SerializeField] private float wide = 44f;
+    [SerializeField] private float speed = 4.4f;
+    [Tooltip("Further under him than this it hurries: he must always see it at the lower edge of the picture")] [SerializeField] private float near = 7f;
+    [SerializeField] private float hurry = 9f;
+    [Tooltip("Below a third of his life it takes him for one of its own")] [SerializeField] private float kin = 0.7f;
+    [SerializeField] private int burns = 10, burnsKin = 4;
+    [SerializeField] private float throws = 27f;
+
+    public static RisingFire Now { get; private set; }
+    public float Level => transform.position.y;
+    public bool Rising => Level < goal - 0.01f;
+
+    private float goal, pace, thrown, woke;
+    private int touched;
+    private PlayerMovement legs;
+    private PlayerHealth life;
+    private Rigidbody2D body;
+
+    private void Awake() {
+        Now = this;
+        goal = Level;
+    }
+
+    private void OnDestroy() { if (Now == this) Now = null; }
+
+    public void Feed(float to) {
+        if (to <= goal) return;
+        goal = to;
+        woke = Time.time;
+        touched = 0;
+        SoundManager.Play(SoundId.MatriarchGust);
+        if (CameraShakeManager.Instance != null) CameraShakeManager.Instance.Shake(0.8f, 2.4f, 2f);
+    }
+
+    private void Update() {
+        if (legs == null) {
+            legs = FindFirstObjectByType<PlayerMovement>();
+            if (legs == null) return;
+            life = legs.GetComponent<PlayerHealth>();
+            body = legs.GetComponent<Rigidbody2D>();
+        }
+        bool weak = life.CurrentHP * 3 < life.MaxHP;
+        picture.transform.localPosition = new Vector3(-Mathf.Repeat(Time.time * 3f, 5.5f), picture.transform.localPosition.y, 0f);
+        if (Rising) {
+            // It starts softly: the first second belongs to him.
+            float wants = body.position.y - Level > near ? hurry : speed * (weak ? kin : 1f);
+            pace = Mathf.MoveTowards(pace, wants, 14f * Time.deltaTime);
+            transform.position = new Vector3(transform.position.x, Mathf.Min(goal, Level + pace * Time.deltaTime), 0f);
+            if (!Rising) Debug.Log($"[BONES] the fire stands at {goal} after {Time.time - woke:0.0} s, he is at {body.position.y:0.0}, touched {touched} times, life {life.CurrentHP}");
+        } else pace = 0f;
+        Throw(weak);
+    }
+
+    // It does not swallow him, it throws him up: the race goes on, only with less life.
+    private void Throw(bool weak) {
+        thrown -= Time.deltaTime;
+        if (thrown < 0f && body.position.y - 0.6f < Level && life.CurrentHP > 0) {
+            thrown = 0.35f;
+            touched++;
+            life.TakeDamage(weak ? burnsKin : burns, body.position + Vector2.down);
+            legs.Launch();
+        }
+        if (thrown > 0f) body.linearVelocity = new Vector2(body.linearVelocity.x, throws);
+    }
+}
