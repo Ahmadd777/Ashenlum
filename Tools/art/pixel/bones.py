@@ -49,7 +49,7 @@ step(14, 21, 46); knot_at(14.8, 46, 0, folded(51, False)); way += ['leap 18.5'];
 step(17, 27, 56); step(5, 39, 61); way += ['leap 8', 'leap 20', 'leap 24', 'look 3']
 # RACE TWO: only the knot opens the way on. Small steps, a gap to both sides, a shaft on the other side, a rib that falls
 knot_at(17, 61, 110, folded(66, False)); hit(17, False)
-step(17, 24, 71); step(34, 38, 74); step(24, 28, 78); step(11, 15, 81); pillar(8, 90); way += ['leap 9', 'leap 19', 'leap 36', 'leap 26', 'leap 13', 'leap 5', 'climb 104', 'leap 9']
+step(17, 24, 71); step(34, 38, 74); step(24, 28, 78); step(11, 15, 81); pillar(8, 90); way += ['leap 9', 'leap 19', 'leap 36', 'leap 26', 'leap 13', 'hold -1 .5', 'climb 104', 'leap 9']
 step(18, 25, 105); knot_at(24.4, 105, 0, folded(110, True)); way += ['leap 21']; hit(24.4, True)
 step(5, 39, 115); way += ['leap 36', 'leap 30']
 book['bones'] = dict(knots=knots, ribs=ribs, fire=[0., 5.])                         # knot: x, y, how high the fire goes (0 = not at all), which rib falls
@@ -63,5 +63,5 @@ if __name__ == '__main__':
     im = Image.new('RGBA', (WIDE * D, HIGH * D))
     def lay(n, x, y): q = art[n]; x0 = int(x * D); im.alpha_composite(q.crop((max(0, -x0), 0, q.width, q.height)), (max(0, x0), int((HIGH - y) * D) - q.height))
     [lay(q['file'], *q['at']) for q in book['pieces']]; [lay('knot', knots[i] - .75, knots[i + 1] - .75) for i in range(0, len(knots), 4)]; im.convert('RGB').save(os.path.join(ROOT, 'Temp', 'places', 'Bones.png'))
-    open(os.path.join(ROOT, 'Temp', 'route', 'bones.txt'), 'w').write('\n'.join(['look 1', 'card', 'scene Bones Bones_1', 'wait 2', 'full', 'film Temp/film/great/b3.mp4', 'wait 1'] + way + ['wait 3', 'look 1', 'cut', 'wait .4']) + '\n')
+    open(os.path.join(ROOT, 'Temp', 'route', 'bones.txt'), 'w').write('\n'.join(['look 1', 'card', 'scene Bones Bones_1', 'wait 2', 'full', 'film Temp/film/great/b7.mp4', 'wait 1'] + way + ['wait 3', 'look 1', 'cut', 'wait .4']) + '\n')
     print(len(knots) // 4, 'knots', len(ribs) // 3, 'folding ribs', len(way), 'steps for the test')

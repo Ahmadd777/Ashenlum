@@ -39,3 +39,13 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 1. A round bone that turns with him standing on it (does he slide, does the camera follow).
 2. A race of 25 s over ribs that fold down, with the jump as it is.
 3. A floor that rises for good and stays risen after a rest.
+
+## What the grey try-outs said (2026-12-27, `bones.py`, `PlaceBuilder.Bones()`, scene `Bones`, a test player only)
+
+- The idea works: knot, rib falls, fire rises, he climbs. A race is about 9 to 13 s, not 25: 45 to 50 units each.
+- **The fire has to be in every picture.** 13 units under him was out of sight and nobody was afraid. Now it hurries as soon as it is more than 8 behind.
+- **Being burned must never be a short cut.** The first throw carried him past half the climb. It may only reach the next bone, and then the fire draws breath for a second.
+- **The way on hangs on the knot that wakes the fire.** Else he walks past and there is no race.
+- An even staircase is dull. Each race has one shaft between bone and wall, one long gap, small steps, and a rib that has to be struck down.
+- Fire 3.1 a second, 6.5 when it hurries. 4.4 caught even a test player that makes no mistakes.
+- A knot sits so that he runs TOWARDS it, or he has to turn round first and loses half a second with the fire under him.

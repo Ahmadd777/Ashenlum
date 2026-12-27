@@ -4,18 +4,19 @@ using UnityEngine;
 public class RisingFire : MonoBehaviour {
     [SerializeField] private SpriteRenderer picture;
     [SerializeField] private float wide = 44f;
-    [SerializeField] private float speed = 4.4f;
-    [Tooltip("Further under him than this it hurries: he must always see it at the lower edge of the picture")] [SerializeField] private float near = 7f;
-    [SerializeField] private float hurry = 9f;
+    [SerializeField] private float speed = 3.1f;
+    [Tooltip("Further under him than this it hurries: he must always see it at the lower edge of the picture")] [SerializeField] private float near = 8f;
+    [SerializeField] private float hurry = 6.5f;
     [Tooltip("Below a third of his life it takes him for one of its own")] [SerializeField] private float kin = 0.7f;
     [SerializeField] private int burns = 10, burnsKin = 4;
-    [SerializeField] private float throws = 27f;
+    [Tooltip("Up to the next bone and no further, or being burned is a short cut")] [SerializeField] private float throws = 21f;
+    [Tooltip("After it had him it draws breath")] [SerializeField] private float breath = 1.2f;
 
     public static RisingFire Now { get; private set; }
     public float Level => transform.position.y;
     public bool Rising => Level < goal - 0.01f;
 
-    private float goal, pace, thrown, woke;
+    private float goal, pace, thrown, woke, full;
     private int touched;
     private PlayerMovement legs;
     private PlayerHealth life;
@@ -46,7 +47,7 @@ public class RisingFire : MonoBehaviour {
         }
         bool weak = life.CurrentHP * 3 < life.MaxHP;
         picture.transform.localPosition = new Vector3(-Mathf.Repeat(Time.time * 3f, 5.5f), picture.transform.localPosition.y, 0f);
-        if (Rising) {
+        if (Rising && Time.time > full) {
             // It starts softly: the first second belongs to him.
             float wants = body.position.y - Level > near ? hurry : speed * (weak ? kin : 1f);
             pace = Mathf.MoveTowards(pace, wants, 14f * Time.deltaTime);
@@ -59,8 +60,10 @@ public class RisingFire : MonoBehaviour {
     // It does not swallow him, it throws him up: the race goes on, only with less life.
     private void Throw(bool weak) {
         thrown -= Time.deltaTime;
-        if (thrown < 0f && body.position.y - 0.6f < Level && life.CurrentHP > 0) {
-            thrown = 0.35f;
+        if (thrown < -0.3f && body.position.y - 0.6f < Level && life.CurrentHP > 0) {
+            thrown = 0.12f;
+            full = Time.time + breath;
+            pace = 0f;
             touched++;
             life.TakeDamage(weak ? burnsKin : burns, body.position + Vector2.down);
             legs.Launch();
