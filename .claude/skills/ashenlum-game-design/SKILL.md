@@ -112,6 +112,13 @@ Mike compared the second Mire with professional games and it lost. What fixed it
 - Use the lists: `MireMother.cs` for the brain, `MireEncounter.cs` for gates, saving and the prize.
 - Sound is made as code too (`Tools/audio`): give every new attack its own sound and every region a track, by the lines in `Docs/DESIGN_RULES.md`.
 
+- (2026-12-27, the last phoenix) A boss can be a place: nobody is hit, he puts out joints while it stands up under him. It costs one leading script and four small ones, each playable alone in grey first.
+- Steps that move come one second apart (one jump = one second). Every step at its own speed is luck, not skill.
+- Fire that rises stops BELOW the last step and what hangs on it. A pull of 5 can be beaten, 6 burned the test player every time.
+- A floor that switches the next one on must be put to sleep at the end, or it puts it back every frame. Waking at the hearth must not start the fight: first he has to have stood away from it.
+- A boss that ends a region stands IN the region (pieces of its own file moved by a fixed step), never behind a door.
+- The test player with .25 s of reaction losing nothing says "possible", not "right". Do not make it harder before a person has played.
+
 ## Drawing as code
 
 - `Tools/art/kit.js` has the parts: feathers, cloaks, tubes, glows, smooth outlines, sheets. A creature is a

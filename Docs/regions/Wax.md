@@ -1,0 +1,37 @@
+# The House of Wax (scene `Finish`, plan of 2026-12-27, nothing built)
+
+**One sentence:** the King's own house is made of candles he never dares to blow out, and you decide which of them burn down.
+
+- What it is: a hall of ten thousand candles. The brightest and warmest room of the game, and the worst: everything in it is being used up.
+- He stands on: wax. Still soft where a flame is near: stand still and he sinks in (feet, knees, then stuck until he jumps out), keep moving and it holds.
+- Held up by: candles grown together into pillars. Light: everywhere, too much; shadow is the rare thing. The picture lies even, and in its middle, far away, stands a very small chair.
+
+## The toy: light it and it sinks, blow it out and it stays
+- A big candle is a pillar he can stand on. His blow lights it (he is a flame), the next blow puts it out.
+- While it burns it gets lower, 1 unit a second. Out, it stays as high as it is. Wax is never lost: what runs off drips on the stump under it, and that one grows by as much.
+- So every candle is a lift, a door (a wall that melts away) and a clock at once, and a pair of them is a scale.
+- He can never lock himself out: a room sets its candles back when he leaves it, and every candle grows back at the hearth.
+
+| Room | It teaches | How |
+|---|---|---|
+| 1 The doorstep | wax is soft | flat, warm, one shallow pool. Who stands and looks sinks. Nothing hurts |
+| 2 The first candle | burning = lower | a candle blocks the way at the height of his chest. The blow he would use anyway lights it, and it melts down to a step |
+| 3 The pair | what runs off grows elsewhere | light the high one while standing on the low one: it carries him up |
+| 4 The long table | stop in time | four candles, each has to be blown out at the right height, two bearers walk between them |
+| 5 The dark corner | the only cold room | a candle never lit. Prize for whoever leaves it so: a way up by hand, no light |
+| 6 The stairs | all of it, upwards | they burn already, he is late: every step gets lower while he climbs |
+| 7 The small chair | the King | hearth in the room before |
+
+## Who lives here
+- **Candle bearer:** a tall thin bird of wax with its flame on its head. Slow and strong at first; it melts while it fights, and gets smaller, faster and weaker. To wait is also a way to win. Its flame lights candles.
+- **Snuffer:** a hooded servant with a long hook. Does not look at him, goes from candle to candle and puts out what he has lit. The way to be rid of the trouble is to kill it, or to be quicker.
+- **Drip:** hangs from the ceiling, lets hot wax fall where he stands still for more than a second. Changes the feet: do not stop.
+
+## The King
+He is not trying to stop you. He sits, and asks. Fight, and the end with *keep* and *give*, stay as in `GAME.md`; the hall gives it a new body: his attacks light the candles round the chair, the floor goes down with them,
+and the last part is fought at the bottom of a well of wax, near the dark, face to face with an old small bird. To be tried in grey like the phoenix.
+
+## Before anything is drawn
+1. Grey: one candle, one pair, soft floor. If lighting and blowing out is no fun after ten minutes, the toy is thrown away.
+2. Numbers to find: how fast it melts (start 1 u/s), how fast he sinks (start .5 s until it shows, 1.6 s until he is stuck).
+3. Must differ from the other lifts we have: scales in the town (weight), boat and tide (water), vertebrae (time). Here it is *his own choice when to stop*.

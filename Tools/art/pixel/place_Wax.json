@@ -1,0 +1,186 @@
+{
+"box": [
+0,
+0,
+124,
+34
+],
+"start": [
+6.0,
+6.9
+],
+"back": [],
+"drift": [],
+"pieces": [
+{
+"file": "hall",
+"at": [
+0.0,
+0.0
+],
+"order": -30,
+"follow": 0.0
+},
+{
+"file": "floor_a",
+"at": [
+0.0,
+0.0
+],
+"order": 1,
+"follow": 0.0
+},
+{
+"file": "floor_b",
+"at": [
+28.0,
+0.0
+],
+"order": 1,
+"follow": 0.0
+},
+{
+"file": "bed",
+"at": [
+14.0,
+0.0
+],
+"order": 0,
+"follow": 0.0
+},
+{
+"file": "shelf",
+"at": [
+70.5,
+16.75
+],
+"order": 1,
+"follow": 0.0
+}
+],
+"solids": [
+{
+"name": "floor a",
+"line": [
+0.0,
+6.0,
+14.0,
+6.0,
+14.0,
+4.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "floor b",
+"line": [
+28.0,
+4.0,
+28.0,
+6.0,
+124.0,
+6.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "left",
+"line": [
+1.0,
+0.0,
+1.0,
+34.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "right",
+"line": [
+123.0,
+0.0,
+123.0,
+34.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "shelf",
+"line": [
+70.5,
+18.0,
+88.5,
+18.0
+],
+"through": false,
+"closed": false
+},
+{
+"name": "shelf side",
+"line": [
+70.5,
+18.0,
+70.5,
+16.8,
+88.5,
+16.8,
+88.5,
+18.0
+],
+"through": false,
+"closed": false
+}
+],
+"bridges": [],
+"lifts": [],
+"rooms": [
+{
+"name": "The House of Wax",
+"at": [
+0,
+0,
+124,
+34
+],
+"view": [
+0,
+0,
+124,
+34
+]
+}
+],
+"doors": [],
+"things": [],
+"seeds": [],
+"throats": [],
+"ins": [],
+"streams": [],
+"tied": [],
+"candles": [
+36.0,
+15.0,
+-1.0,
+2.0,
+63.0,
+15.0,
+2.0,
+2.0,
+66.2,
+2.0,
+1.0,
+2.0,
+104.0,
+15.0,
+-1.0,
+2.0
+],
+"pool": [
+14.0,
+28.0,
+6.0
+]
+}
