@@ -302,7 +302,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 209
+        y: 638
         width: 32
         height: 47
       alignment: 9
@@ -324,7 +324,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 33
-        y: 207
+        y: 636
         width: 33
         height: 49
       alignment: 9
@@ -346,7 +346,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 67
-        y: 209
+        y: 638
         width: 34
         height: 47
       alignment: 9
@@ -368,7 +368,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 102
-        y: 207
+        y: 636
         width: 34
         height: 49
       alignment: 9
@@ -390,7 +390,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 137
-        y: 209
+        y: 638
         width: 33
         height: 47
       alignment: 9
@@ -412,7 +412,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 171
-        y: 208
+        y: 637
         width: 31
         height: 48
       alignment: 9
@@ -434,7 +434,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 203
-        y: 223
+        y: 652
         width: 43
         height: 33
       alignment: 9
@@ -456,7 +456,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 247
-        y: 222
+        y: 651
         width: 45
         height: 34
       alignment: 9
@@ -478,7 +478,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 293
-        y: 221
+        y: 650
         width: 45
         height: 35
       alignment: 9
@@ -500,7 +500,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 339
-        y: 223
+        y: 652
         width: 42
         height: 33
       alignment: 9
@@ -522,7 +522,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 382
-        y: 223
+        y: 652
         width: 42
         height: 33
       alignment: 9
@@ -544,7 +544,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 425
-        y: 222
+        y: 651
         width: 45
         height: 34
       alignment: 9
@@ -566,7 +566,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 471
-        y: 221
+        y: 650
         width: 45
         height: 35
       alignment: 9
@@ -588,7 +588,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 517
-        y: 223
+        y: 652
         width: 42
         height: 33
       alignment: 9
@@ -610,7 +610,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 560
-        y: 217
+        y: 646
         width: 41
         height: 39
       alignment: 9
@@ -632,7 +632,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 602
-        y: 221
+        y: 650
         width: 35
         height: 35
       alignment: 9
@@ -654,7 +654,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 638
-        y: 217
+        y: 646
         width: 45
         height: 39
       alignment: 9
@@ -676,7 +676,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 684
-        y: 211
+        y: 640
         width: 41
         height: 45
       alignment: 9
@@ -698,7 +698,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 726
-        y: 208
+        y: 637
         width: 43
         height: 48
       alignment: 9
@@ -720,7 +720,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 770
-        y: 201
+        y: 630
         width: 41
         height: 55
       alignment: 9
@@ -742,7 +742,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 812
-        y: 199
+        y: 628
         width: 42
         height: 57
       alignment: 9
@@ -764,7 +764,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 855
-        y: 206
+        y: 635
         width: 43
         height: 50
       alignment: 9
@@ -786,7 +786,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 899
-        y: 211
+        y: 640
         width: 41
         height: 45
       alignment: 9
@@ -808,7 +808,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 941
-        y: 208
+        y: 637
         width: 28
         height: 48
       alignment: 9
@@ -830,7 +830,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 970
-        y: 213
+        y: 642
         width: 44
         height: 43
       alignment: 9
@@ -852,7 +852,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 144
+        y: 573
         width: 69
         height: 54
       alignment: 9
@@ -874,7 +874,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 70
-        y: 155
+        y: 584
         width: 76
         height: 43
       alignment: 9
@@ -896,7 +896,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 147
-        y: 155
+        y: 584
         width: 63
         height: 43
       alignment: 9
@@ -918,7 +918,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 211
-        y: 156
+        y: 585
         width: 49
         height: 42
       alignment: 9
@@ -940,7 +940,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 261
-        y: 152
+        y: 581
         width: 44
         height: 46
       alignment: 9
@@ -962,7 +962,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 414
-        y: 97
+        y: 526
         width: 34
         height: 44
       alignment: 9
@@ -984,7 +984,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 449
-        y: 100
+        y: 529
         width: 41
         height: 41
       alignment: 9
@@ -1006,7 +1006,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 491
-        y: 99
+        y: 528
         width: 40
         height: 42
       alignment: 9
@@ -1028,7 +1028,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 710
-        y: 158
+        y: 587
         width: 49
         height: 40
       alignment: 9
@@ -1050,7 +1050,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 760
-        y: 170
+        y: 599
         width: 65
         height: 28
       alignment: 9
@@ -1072,7 +1072,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 826
-        y: 142
+        y: 571
         width: 65
         height: 56
       alignment: 9
@@ -1094,7 +1094,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 892
-        y: 142
+        y: 571
         width: 50
         height: 56
       alignment: 9
@@ -1116,7 +1116,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 943
-        y: 142
+        y: 571
         width: 54
         height: 56
       alignment: 9
@@ -1138,7 +1138,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 93
+        y: 522
         width: 40
         height: 48
       alignment: 9
@@ -1160,7 +1160,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 41
-        y: 93
+        y: 522
         width: 36
         height: 48
       alignment: 9
@@ -1182,7 +1182,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 78
-        y: 93
+        y: 522
         width: 34
         height: 48
       alignment: 9
@@ -1204,7 +1204,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 113
-        y: 97
+        y: 526
         width: 45
         height: 44
       alignment: 9
@@ -1226,7 +1226,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 159
-        y: 65
+        y: 494
         width: 56
         height: 76
       alignment: 9
@@ -1248,7 +1248,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 216
-        y: 61
+        y: 490
         width: 55
         height: 80
       alignment: 9
@@ -1270,7 +1270,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 272
-        y: 63
+        y: 492
         width: 58
         height: 78
       alignment: 9
@@ -1292,7 +1292,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 331
-        y: 87
+        y: 516
         width: 39
         height: 54
       alignment: 9
@@ -1314,7 +1314,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 371
-        y: 86
+        y: 515
         width: 42
         height: 55
       alignment: 9
@@ -1336,7 +1336,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 532
-        y: 112
+        y: 541
         width: 43
         height: 29
       alignment: 9
@@ -1358,7 +1358,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 122
+        y: 551
         width: 51
         height: 19
       alignment: 9
@@ -1380,7 +1380,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 628
-        y: 118
+        y: 547
         width: 52
         height: 23
       alignment: 9
@@ -1402,7 +1402,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 681
-        y: 106
+        y: 535
         width: 42
         height: 35
       alignment: 9
@@ -1424,7 +1424,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 724
-        y: 96
+        y: 525
         width: 29
         height: 45
       alignment: 9
@@ -1446,7 +1446,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 754
-        y: 99
+        y: 528
         width: 29
         height: 42
       alignment: 9
@@ -1468,7 +1468,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 784
-        y: 98
+        y: 527
         width: 29
         height: 43
       alignment: 9
@@ -1490,7 +1490,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 814
-        y: 99
+        y: 528
         width: 30
         height: 42
       alignment: 9
@@ -1512,7 +1512,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 845
-        y: 89
+        y: 518
         width: 31
         height: 52
       alignment: 9
@@ -1534,7 +1534,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 877
-        y: 99
+        y: 528
         width: 42
         height: 42
       alignment: 9
@@ -1556,7 +1556,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 920
-        y: 100
+        y: 529
         width: 54
         height: 41
       alignment: 9
@@ -1578,7 +1578,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 975
-        y: 105
+        y: 534
         width: 42
         height: 36
       alignment: 9
@@ -1600,7 +1600,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 37
+        y: 466
         width: 43
         height: 23
       alignment: 9
@@ -1622,7 +1622,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 44
-        y: 44
+        y: 473
         width: 52
         height: 16
       alignment: 9
@@ -1644,7 +1644,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 97
-        y: 50
+        y: 479
         width: 52
         height: 10
       alignment: 9
@@ -1666,7 +1666,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 44
+        y: 473
         width: 52
         height: 16
       alignment: 9
@@ -1688,7 +1688,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 203
-        y: 0
+        y: 429
         width: 33
         height: 60
       alignment: 9
@@ -1710,7 +1710,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 237
-        y: 3
+        y: 432
         width: 33
         height: 57
       alignment: 9
@@ -1732,7 +1732,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 306
-        y: 154
+        y: 583
         width: 43
         height: 44
       alignment: 9
@@ -1754,7 +1754,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 159
+        y: 588
         width: 45
         height: 39
       alignment: 9
@@ -1776,7 +1776,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 396
-        y: 149
+        y: 578
         width: 74
         height: 49
       alignment: 9
@@ -1798,7 +1798,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 471
-        y: 143
+        y: 572
         width: 72
         height: 55
       alignment: 9
@@ -1820,7 +1820,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 544
-        y: 145
+        y: 574
         width: 79
         height: 53
       alignment: 9
@@ -1842,7 +1842,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 624
-        y: 151
+        y: 580
         width: 42
         height: 47
       alignment: 9
@@ -1864,7 +1864,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 667
-        y: 150
+        y: 579
         width: 42
         height: 48
       alignment: 9
@@ -1886,7 +1886,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 271
-        y: 15
+        y: 444
         width: 69
         height: 45
       alignment: 9
@@ -1908,7 +1908,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 341
-        y: 15
+        y: 444
         width: 69
         height: 45
       alignment: 9
@@ -1930,7 +1930,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 411
-        y: 15
+        y: 444
         width: 69
         height: 45
       alignment: 9
@@ -1952,7 +1952,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 481
-        y: 15
+        y: 444
         width: 69
         height: 45
       alignment: 9
@@ -1965,6 +1965,2470 @@ TextureImporter:
       bones: []
       spriteID: dea7503d4c022f4459f858aeea0b3968
       internalID: -1394268830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_0
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 441
+        width: 28
+        height: 48
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01ca2448316babc40a7ead56b2e61a4e
+      internalID: 329406896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_1
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 446
+        width: 44
+        height: 43
+      alignment: 9
+      pivot: {x: 0.72727275, y: 0.3255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bef7a83012ffa224dae7e87aec742a65
+      internalID: 1871936721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_2
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 439
+        width: 50
+        height: 50
+      alignment: 9
+      pivot: {x: 0.42, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b556f3d94cf3bb149aa46c9cb1cf202a
+      internalID: 543357349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_3
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 445
+        width: 50
+        height: 44
+      alignment: 9
+      pivot: {x: 0.42, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcf7bcb47b28fcf468b3abbf9a05a28c
+      internalID: 1801040815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_4
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 449
+        width: 57
+        height: 40
+      alignment: 9
+      pivot: {x: 0.49122807, y: 0.35}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1454668655be0b34c91367a6d5d27b3f
+      internalID: -1493554551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_5
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 448
+        width: 32
+        height: 41
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.34146342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f4ab1d25517ea7458ec8506d1f3565e
+      internalID: -1705000385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-cinder-fists_6
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 443
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5925926, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66dee80bb1b2eb346bb29dda2b9fa803
+      internalID: 1403235305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_0
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 441
+        width: 28
+        height: 48
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d833ceddc01ed254e843f314a2bd1ab0
+      internalID: 1262235657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_1
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 446
+        width: 44
+        height: 43
+      alignment: 9
+      pivot: {x: 0.72727275, y: 0.3255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e531ea1b73240a843a0748fd6bbfed1d
+      internalID: 1436856880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_2
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 445
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.21212122, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f96f1e50e095db4da2c9ad181b31046
+      internalID: 1457701156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.21212122, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37c8fd942a7212b43a80af4be5fa60a7
+      internalID: 77781108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_4
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 384
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.21212122, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d4c91b63a52934a9aa6f41a1d62005
+      internalID: -361178791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 384
+        width: 73
+        height: 44
+      alignment: 9
+      pivot: {x: 0.28767124, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88c0bae9c3587b643bf11bdd68fa68c9
+      internalID: 170848013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-lumen-spear_6
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 384
+        width: 68
+        height: 44
+      alignment: 9
+      pivot: {x: 0.30882353, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e2b0e7ca0c1f44baa232554af6e1cf
+      internalID: -2049247663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_0
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 380
+        width: 28
+        height: 48
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a09044b6091ee4246be729b49b27e261
+      internalID: 738302485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_1
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 385
+        width: 44
+        height: 43
+      alignment: 9
+      pivot: {x: 0.72727275, y: 0.3255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc5d2b87a2e4cd4ebf44ca37e21c566
+      internalID: -381301556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_2
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 382
+        width: 77
+        height: 46
+      alignment: 9
+      pivot: {x: 0.27272728, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6575da78dd1f89649b6312ba970ec300
+      internalID: 1026812799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_3
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 391
+        width: 84
+        height: 37
+      alignment: 9
+      pivot: {x: 0.33333334, y: 0.3783784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cffb4911a27b98e4e81fd96f8b479ba4
+      internalID: 483644440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_4
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 385
+        width: 72
+        height: 43
+      alignment: 9
+      pivot: {x: 0.22222222, y: 0.3255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f70628c925698479d18718c354bed4
+      internalID: -1084553764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_5
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 386
+        width: 49
+        height: 42
+      alignment: 9
+      pivot: {x: 0.30612245, y: 0.35714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b240b10ea426ff40b11b36a45198088
+      internalID: 503755529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana_6
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 382
+        width: 44
+        height: 46
+      alignment: 9
+      pivot: {x: 0.36363637, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cf20d53ea8fe1a44bfdcb170213341a
+      internalID: 951683501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_0
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 380
+        width: 28
+        height: 48
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d7d341cc5335a4e94ea6c1b5685dcf
+      internalID: -1200067135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_1
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 385
+        width: 44
+        height: 43
+      alignment: 9
+      pivot: {x: 0.72727275, y: 0.3255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13282ef3bad23f34a9507ec613c2e8ec
+      internalID: 1574738885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_2
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 382
+        width: 97
+        height: 46
+      alignment: 9
+      pivot: {x: 0.21649484, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f7a5b50af756674c90d7193cb4845b2
+      internalID: -1021412021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_3
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 391
+        width: 104
+        height: 37
+      alignment: 9
+      pivot: {x: 0.26923078, y: 0.3783784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5adacbe645272d44a453979b6b372ce
+      internalID: -123024193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 92
+        height: 43
+      alignment: 9
+      pivot: {x: 0.17391305, y: 0.3255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e2420f09d62a3a4b8c561f2d706857a
+      internalID: -1517492800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_5
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 337
+        width: 49
+        height: 42
+      alignment: 9
+      pivot: {x: 0.30612245, y: 0.35714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afcc41ddff8fbfa4ea1aa700ab3d26bb
+      internalID: 1327970337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike-moonless-katana-drawn_6
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 333
+        width: 44
+        height: 46
+      alignment: 9
+      pivot: {x: 0.36363637, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16bf5a2db73b46d4b8fb116b89512b04
+      internalID: -1573216375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_0
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 335
+        width: 43
+        height: 44
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 986e21edad8846f46ba14f564c8a2428
+      internalID: -697994859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_1
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 340
+        width: 45
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.35897437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 918c910462ada6a42a30bd0043618410
+      internalID: -908645163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_2
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 333
+        width: 57
+        height: 46
+      alignment: 9
+      pivot: {x: 0.49122807, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eae3a88453ca004fb2c08a030dc980e
+      internalID: -444321399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 328
+        width: 57
+        height: 51
+      alignment: 9
+      pivot: {x: 0.49122807, y: 0.27450982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a858a061771209e48be6353322e69344
+      internalID: 188833431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_4
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 330
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.3478261, y: 0.2857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d24b257efa74ec469368616c18a0583
+      internalID: -2084155557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_5
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 338
+        width: 32
+        height: 41
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.34146342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c140f4f4787f102429c8c8d4d4be2b4c
+      internalID: 580537108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-cinder-fists_6
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 333
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5925926, y: 0.3043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24a0f35df584ee042b1ec397fd1d3ebb
+      internalID: 813175176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_0
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 335
+        width: 43
+        height: 44
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8a9917273f38b43b96fd50793b610f
+      internalID: -2099601188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_1
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 340
+        width: 45
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.35897437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b811ab1cc5ab1f44f9f9f61d01bf442d
+      internalID: 447317400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_2
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 335
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.21212122, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b338dd897cafc74bb2c494e0388b308
+      internalID: -1082666736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_3
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 335
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.21212122, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b867b35017e834f80ee31673e39b60
+      internalID: -2002266395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_4
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 335
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.21212122, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d290679f7d3aa074292dbc7fd83b6e9a
+      internalID: -758153335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_5
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 335
+        width: 73
+        height: 44
+      alignment: 9
+      pivot: {x: 0.28767124, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 066c9c2afe7786e4285f4c564d1dc591
+      internalID: 1307997593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-lumen-spear_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 283
+        width: 68
+        height: 44
+      alignment: 9
+      pivot: {x: 0.30882353, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48d27156f1a444247a92a4c87d3b7e85
+      internalID: 581857343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_0
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 283
+        width: 43
+        height: 44
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6803eb61627604343a5c7830538d7f54
+      internalID: 348270554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 288
+        width: 45
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.35897437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdd44da0f5971dc40b22b117ff0b3076
+      internalID: 361576900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 285
+        width: 82
+        height: 42
+      alignment: 9
+      pivot: {x: 0.31707317, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dfe6bee6cf3bcd4bab958a811c6a64c
+      internalID: -870619759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_3
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 276
+        width: 80
+        height: 51
+      alignment: 9
+      pivot: {x: 0.3, y: 0.27450982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e4e43d3f56afd49b6579e17949009f
+      internalID: 680470361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_4
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 282
+        width: 89
+        height: 45
+      alignment: 9
+      pivot: {x: 0.3483146, y: 0.31111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bb00ec0032659f49b6a2cf42bb80675
+      internalID: 810908401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_5
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 280
+        width: 42
+        height: 47
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.29787233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 978d08b4b0f83ca488c89370e662f1a4
+      internalID: 1582400680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana_6
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 279
+        width: 42
+        height: 48
+      alignment: 9
+      pivot: {x: 0.3809524, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48c4d02fda42f184baa980eddd3c0978
+      internalID: 2054971723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_0
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 283
+        width: 43
+        height: 44
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.3181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09ba8ccd979ecb048bed6f207b9995d8
+      internalID: 507052158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 288
+        width: 45
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.35897437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 211b81a73f8fa0142818b7d515ba1bfd
+      internalID: -1609145782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_2
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 285
+        width: 102
+        height: 42
+      alignment: 9
+      pivot: {x: 0.25490198, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7da15483a8ebc446b3fdd9e50fed06a
+      internalID: -835453874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_3
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 276
+        width: 100
+        height: 51
+      alignment: 9
+      pivot: {x: 0.24, y: 0.27450982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20cafdac1abe0104e941ebadde05b0a2
+      internalID: 475169664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_4
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 282
+        width: 109
+        height: 45
+      alignment: 9
+      pivot: {x: 0.28440368, y: 0.31111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de26a8fcdf98fcb488b5813b9d6fd2e2
+      internalID: -840582747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_5
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 280
+        width: 42
+        height: 47
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.29787233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a88fada37a2c57348ac064b85f79fee2
+      internalID: 1247849408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strike2-moonless-katana-drawn_6
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 279
+        width: 42
+        height: 48
+      alignment: 9
+      pivot: {x: 0.3809524, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3b083e3253b6b642904c948fe1337ff
+      internalID: -1695981098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 235
+        width: 49
+        height: 40
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.35}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 456958b09c1db8a479b906177dfb9ab3
+      internalID: 642794481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 247
+        width: 65
+        height: 28
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c91fed0aa2cabc47850df749107168b
+      internalID: -18266066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 234
+        width: 61
+        height: 41
+      alignment: 9
+      pivot: {x: 0.4262295, y: 0.34146342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a0e2661a41f82f4cbe836d4c7d08efe
+      internalID: 2014616372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_3
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 234
+        width: 45
+        height: 41
+      alignment: 9
+      pivot: {x: 0.6, y: 0.34146342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b2894a4360d9a04eab28bf7f8805924
+      internalID: 2038354823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 234
+        width: 45
+        height: 41
+      alignment: 9
+      pivot: {x: 0.64444447, y: 0.34146342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99b1dd95fb2b50d4bad4042613d1e2c9
+      internalID: -1482266636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_5
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 227
+        width: 30
+        height: 48
+      alignment: 9
+      pivot: {x: 0.7, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ce7070cd6634644497ca97b86416bbc
+      internalID: 443547857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-cinder-fists_6
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 227
+        width: 23
+        height: 48
+      alignment: 9
+      pivot: {x: 0.65217394, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2ea515a4bada5244bcff11670b5ef52
+      internalID: 1491098481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_0
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 235
+        width: 49
+        height: 40
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.35}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4475dae3c3a96e944b4c3622b95fd50b
+      internalID: 1113894391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_1
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 247
+        width: 65
+        height: 28
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e36f71fc4b4840340b8289ca953bb85d
+      internalID: -636203701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_2
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 194
+        width: 42
+        height: 81
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.17283951}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e06c331f0b7bb474bb4d54417b6e94b4
+      internalID: -1365285306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_3
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 194
+        width: 42
+        height: 81
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.17283951}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d422f4f182c19242b432755d8469111
+      internalID: -1406767983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_4
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 194
+        width: 41
+        height: 81
+      alignment: 9
+      pivot: {x: 0.63414633, y: 0.17283951}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a403fb6b9e690442be7de79eff30947
+      internalID: 1931458914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_5
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 214
+        width: 35
+        height: 61
+      alignment: 9
+      pivot: {x: 0.74285716, y: 0.22950819}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6df744cf9c81f3146a6164eea64609ea
+      internalID: -1024685245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-lumen-spear_6
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 219
+        width: 35
+        height: 56
+      alignment: 9
+      pivot: {x: 0.74285716, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fc180935b8456241bc3f1750d96f126
+      internalID: 34143903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_0
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 235
+        width: 49
+        height: 40
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.35}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ffe65b3e022f00449a9102a688f8410
+      internalID: -856096026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_1
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 247
+        width: 65
+        height: 28
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b11448dd61ed434e94f895bf06fad51
+      internalID: 2048414516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_2
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 212
+        width: 57
+        height: 63
+      alignment: 9
+      pivot: {x: 0.45614034, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc455a73b3154694087a83efc3034055
+      internalID: 323691432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_3
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 212
+        width: 44
+        height: 63
+      alignment: 9
+      pivot: {x: 0.6363636, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4aeac4d535f67f48b3294d83f9e9f42
+      internalID: 978289213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_4
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 212
+        width: 51
+        height: 63
+      alignment: 9
+      pivot: {x: 0.7058824, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb7736e71ff780946a95c84110405078
+      internalID: -1783161870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_5
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 227
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.775, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d8f043bf50ade143b55cdced02f8c94
+      internalID: -2065625859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana_6
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 227
+        width: 36
+        height: 48
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf08414cb597ca448a2078240fc65833
+      internalID: 596767447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 153
+        width: 49
+        height: 40
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.35}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 587cb530c33652d40b185cf82b4b3519
+      internalID: -314128281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 165
+        width: 65
+        height: 28
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9869394ae4b5254c9b921ffb5602166
+      internalID: 1775218322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 113
+        width: 57
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45614034, y: 0.175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aea5a01289399046aea58272f9001df
+      internalID: 1481109257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_3
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 113
+        width: 44
+        height: 80
+      alignment: 9
+      pivot: {x: 0.6363636, y: 0.175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6214bc85546cc20488c5ea07d6378ccd
+      internalID: 1050343318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_4
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 113
+        width: 51
+        height: 80
+      alignment: 9
+      pivot: {x: 0.7058824, y: 0.175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 743c6f1e48de0964abab9bad93d57759
+      internalID: -1951301972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_5
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 145
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.775, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdde1185441fad1489b24c0a82a27101
+      internalID: 1292140531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: up-moonless-katana-drawn_6
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 145
+        width: 36
+        height: 48
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.29166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052ac743a4d544f4a8d6ef6b99b05650
+      internalID: 1930845089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_0
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 145
+        width: 34
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5882353, y: 0.14583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e701d6a9e5b26943a8cf4a86a9c3245
+      internalID: -1842150174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 149
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.37777779, y: 0.11363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e14c113bd114814cbab27d412235d4f
+      internalID: 275416444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_2
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 130
+        width: 52
+        height: 63
+      alignment: 9
+      pivot: {x: 0.26923078, y: 0.25396827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 125dbcecb92775641aa0e1a12cff7179
+      internalID: 240295761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_3
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 130
+        width: 51
+        height: 63
+      alignment: 9
+      pivot: {x: 0.43137255, y: 0.25396827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e1b5b1a7a6c1a54297ff95d1d83cdc8
+      internalID: 78159031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_4
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 126
+        width: 50
+        height: 67
+      alignment: 9
+      pivot: {x: 0.48, y: 0.23880596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20bf29e26e8b3b94cad107b6ad447f9b
+      internalID: -1376669382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_5
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 139
+        width: 31
+        height: 54
+      alignment: 9
+      pivot: {x: 0.58064514, y: 0.12962963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58530d775fafff4e95d8516dda5ec6f
+      internalID: 287907171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-cinder-fists_6
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 138
+        width: 35
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5714286, y: 0.21818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5a3d33fb171c3e40ae8db31d16e16d9
+      internalID: 1648628047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_0
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 145
+        width: 34
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5882353, y: 0.14583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58eef50e978b734c9d13d89d2ab1af1
+      internalID: -1432307216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_1
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 149
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.37777779, y: 0.11363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 025590d6cdf0eaf42b02ae329739a1b3
+      internalID: -1387221601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_2
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 98
+        width: 34
+        height: 95
+      alignment: 9
+      pivot: {x: 0.44117647, y: 0.50526315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285c40d98115baf4dba6b27d047459c1
+      internalID: -359640773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 98
+        width: 29
+        height: 95
+      alignment: 9
+      pivot: {x: 0.51724136, y: 0.50526315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c569b17214d5a854f9d9c20da394a81c
+      internalID: 665867812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_4
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 98
+        width: 28
+        height: 95
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50526315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd2982e391e322b4697c1b56b7c9466b
+      internalID: 892110271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_5
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 115
+        width: 28
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ee31c737b4e7b46ba5ed5dca2311c8
+      internalID: 1669106113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-lumen-spear_6
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 120
+        width: 28
+        height: 73
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3561644}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f46a6f202022c624cad1e495c1b5962c
+      internalID: -1560346703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_0
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 145
+        width: 34
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5882353, y: 0.14583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51991a9a3e5e1b34780dc653e78f2662
+      internalID: 1842294551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_1
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 149
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.37777779, y: 0.11363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc391d24040ebd46945992dd6cd7ba3
+      internalID: 765009210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_2
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 113
+        width: 48
+        height: 80
+      alignment: 9
+      pivot: {x: 0.29166666, y: 0.4125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ce41cb115c102444983315b61e35f5b
+      internalID: -1662217015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 13
+        width: 45
+        height: 84
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 833bbf38b29eca94cbe200d5cef484f1
+      internalID: 857042947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_4
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 15
+        width: 47
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5106383, y: 0.40243903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d725608b531fb49499df8722f7a27589
+      internalID: 1467931870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_5
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 43
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.12962963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53401aa1d58919c46876236b9eb1f64e
+      internalID: -579051941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana_6
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 42
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.21818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a65fc34edf27ae940b9658c5c9ee1651
+      internalID: 1132282075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 49
+        width: 34
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5882353, y: 0.14583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87273fa310d32ea44adb4abee7cb0ff1
+      internalID: -2138347501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_1
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 53
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.37777779, y: 0.11363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90393e5547e1d9749bd0ab450b9b383a
+      internalID: 1126071188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_2
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 4
+        width: 48
+        height: 93
+      alignment: 9
+      pivot: {x: 0.29166666, y: 0.49462366}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3bd923e79ebd134ebf325c212ac8157
+      internalID: -1985431223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_3
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 0
+        width: 45
+        height: 97
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.4742268}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0567584cc4b583643b35168c83884909
+      internalID: -465211349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_4
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 2
+        width: 47
+        height: 95
+      alignment: 9
+      pivot: {x: 0.5106383, y: 0.48421052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07ab7dee0f13553468f65d38cea8c996
+      internalID: -1181836318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_5
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 43
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.12962963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0fec90f96e0d74b944a82be4657dc3
+      internalID: -1271648946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: down-moonless-katana-drawn_6
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 42
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.21818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923974e05eded2d42b8957424da3576f
+      internalID: 2107833806
       vertices: []
       indices: 
       edges: []
@@ -1994,6 +4458,34 @@ TextureImporter:
       dead_4: -655341733
       dead_5: 93086786
       dead_6: -62238762
+      down-cinder-fists_0: -1842150174
+      down-cinder-fists_1: 275416444
+      down-cinder-fists_2: 240295761
+      down-cinder-fists_3: 78159031
+      down-cinder-fists_4: -1376669382
+      down-cinder-fists_5: 287907171
+      down-cinder-fists_6: 1648628047
+      down-lumen-spear_0: -1432307216
+      down-lumen-spear_1: -1387221601
+      down-lumen-spear_2: -359640773
+      down-lumen-spear_3: 665867812
+      down-lumen-spear_4: 892110271
+      down-lumen-spear_5: 1669106113
+      down-lumen-spear_6: -1560346703
+      down-moonless-katana-drawn_0: -2138347501
+      down-moonless-katana-drawn_1: 1126071188
+      down-moonless-katana-drawn_2: -1985431223
+      down-moonless-katana-drawn_3: -465211349
+      down-moonless-katana-drawn_4: -1181836318
+      down-moonless-katana-drawn_5: -1271648946
+      down-moonless-katana-drawn_6: 2107833806
+      down-moonless-katana_0: 1842294551
+      down-moonless-katana_1: 765009210
+      down-moonless-katana_2: -1662217015
+      down-moonless-katana_3: 857042947
+      down-moonless-katana_4: 1467931870
+      down-moonless-katana_5: -579051941
+      down-moonless-katana_6: 1132282075
       down_0: -1580284289
       down_1: 731275711
       down_2: -851705808
@@ -2036,6 +4528,62 @@ TextureImporter:
       run_5: -1100495090
       run_6: 968965624
       run_7: 302069649
+      strike-cinder-fists_0: 329406896
+      strike-cinder-fists_1: 1871936721
+      strike-cinder-fists_2: 543357349
+      strike-cinder-fists_3: 1801040815
+      strike-cinder-fists_4: -1493554551
+      strike-cinder-fists_5: -1705000385
+      strike-cinder-fists_6: 1403235305
+      strike-lumen-spear_0: 1262235657
+      strike-lumen-spear_1: 1436856880
+      strike-lumen-spear_2: 1457701156
+      strike-lumen-spear_3: 77781108
+      strike-lumen-spear_4: -361178791
+      strike-lumen-spear_5: 170848013
+      strike-lumen-spear_6: -2049247663
+      strike-moonless-katana-drawn_0: -1200067135
+      strike-moonless-katana-drawn_1: 1574738885
+      strike-moonless-katana-drawn_2: -1021412021
+      strike-moonless-katana-drawn_3: -123024193
+      strike-moonless-katana-drawn_4: -1517492800
+      strike-moonless-katana-drawn_5: 1327970337
+      strike-moonless-katana-drawn_6: -1573216375
+      strike-moonless-katana_0: 738302485
+      strike-moonless-katana_1: -381301556
+      strike-moonless-katana_2: 1026812799
+      strike-moonless-katana_3: 483644440
+      strike-moonless-katana_4: -1084553764
+      strike-moonless-katana_5: 503755529
+      strike-moonless-katana_6: 951683501
+      strike2-cinder-fists_0: -697994859
+      strike2-cinder-fists_1: -908645163
+      strike2-cinder-fists_2: -444321399
+      strike2-cinder-fists_3: 188833431
+      strike2-cinder-fists_4: -2084155557
+      strike2-cinder-fists_5: 580537108
+      strike2-cinder-fists_6: 813175176
+      strike2-lumen-spear_0: -2099601188
+      strike2-lumen-spear_1: 447317400
+      strike2-lumen-spear_2: -1082666736
+      strike2-lumen-spear_3: -2002266395
+      strike2-lumen-spear_4: -758153335
+      strike2-lumen-spear_5: 1307997593
+      strike2-lumen-spear_6: 581857343
+      strike2-moonless-katana-drawn_0: 507052158
+      strike2-moonless-katana-drawn_1: -1609145782
+      strike2-moonless-katana-drawn_2: -835453874
+      strike2-moonless-katana-drawn_3: 475169664
+      strike2-moonless-katana-drawn_4: -840582747
+      strike2-moonless-katana-drawn_5: 1247849408
+      strike2-moonless-katana-drawn_6: -1695981098
+      strike2-moonless-katana_0: 348270554
+      strike2-moonless-katana_1: 361576900
+      strike2-moonless-katana_2: -870619759
+      strike2-moonless-katana_3: 680470361
+      strike2-moonless-katana_4: 810908401
+      strike2-moonless-katana_5: 1582400680
+      strike2-moonless-katana_6: 2054971723
       strike2_0: -2041019484
       strike2_1: 1331612591
       strike2_2: 1127561712
@@ -2050,6 +4598,34 @@ TextureImporter:
       strike_4: -1199982676
       strike_5: -39870029
       strike_6: -1264988943
+      up-cinder-fists_0: 642794481
+      up-cinder-fists_1: -18266066
+      up-cinder-fists_2: 2014616372
+      up-cinder-fists_3: 2038354823
+      up-cinder-fists_4: -1482266636
+      up-cinder-fists_5: 443547857
+      up-cinder-fists_6: 1491098481
+      up-lumen-spear_0: 1113894391
+      up-lumen-spear_1: -636203701
+      up-lumen-spear_2: -1365285306
+      up-lumen-spear_3: -1406767983
+      up-lumen-spear_4: 1931458914
+      up-lumen-spear_5: -1024685245
+      up-lumen-spear_6: 34143903
+      up-moonless-katana-drawn_0: -314128281
+      up-moonless-katana-drawn_1: 1775218322
+      up-moonless-katana-drawn_2: 1481109257
+      up-moonless-katana-drawn_3: 1050343318
+      up-moonless-katana-drawn_4: -1951301972
+      up-moonless-katana-drawn_5: 1292140531
+      up-moonless-katana-drawn_6: 1930845089
+      up-moonless-katana_0: -856096026
+      up-moonless-katana_1: 2048414516
+      up-moonless-katana_2: 323691432
+      up-moonless-katana_3: 978289213
+      up-moonless-katana_4: -1783161870
+      up-moonless-katana_5: -2065625859
+      up-moonless-katana_6: 596767447
       up_0: 1378685811
       up_1: -502370313
       up_2: 764270307

@@ -3101,9 +3101,53 @@ def arc(kind, cx, cy, R, a0, a1, th, low):                 # full: smear() itsel
         s[:] = '.'
         for a, b, off, wide, c in ((.22, .33, .3, 1.1, 'e'), (.40, .56, .8, 1.2, 'i'), (.62, .80, 1.4, 1.6, 'i'), (.70, .84, 5.2, 1.1, 'e'), (.86, .99, 2.6, 1.3, 'i')): s[(u > a) & (u < b) & (r > R + .5 - off - wide) & (r < R + .5 - off)] = c
     s[int(low) + OY + 1:] = '.'; return s
+# ---------- one blow for every weapon. The picture has to end where the blow ends: reach and width are those of Assets/Data/Weapons, and PlayerCombat stretches its boxes by the same numbers
+# hand and tip of the blade in every picture that shows a blow, in dots from his foot point
+BLADE = {'strike': {2: (17, -14, 38, -9), 3: (20, -9, 37, 0), 4: (18, -5, 35, 0), 5: (16, -4, 33, 1), 6: (10, -7, 27, 0)},
+         'strike2': {2: (15, -25, 23, -41), 3: (6.5, -31, 4, -50), 4: (-6.5, -29, -20, -42), 5: (-9, -21, -25, -29), 6: (8, -12, 25, -19)},
+         'up': {2: (-5, -33, -13, -50), 3: (-9, -29, -23, -42), 4: (-9, -23.5, -30, -30), 5: (-12, -17.5, -30, -17.5), 6: (4, -9, 20, 0)},
+         'down': {2: (2, -9, 0, 7), 3: (-4, -10, -17, 3), 4: (-7, -11, -24, -3), 5: (-8, -14, -25, -9), 6: (-9, -17, -26, -21)}}
+MIDDLE = -16                                             # the height of the middle of his body: the boxes are stretched from there
+def bare(p, n, i):                                       # the same picture with an empty hand
+    x0, y0, x1, y1 = BLADE[n][i]; L = np.hypot(x1 - x0, y1 - y0)
+    def out(b, x, y):
+        b = b.copy(); yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]] + .5; xx, yy = xx + int(x) - x0, yy + int(y) - y0; u, v = (xx * (x1 - x0) + yy * (y1 - y0)) / L, (xx * (y1 - y0) - yy * (x1 - x0)) / L
+        b[(u > 1.5) & (u < L + 4) & (abs(v) < 2.6) & np.isin(b, list('kiwWeI'))] = '.'; return b
+    q = dict(p, body=out(p['body'], *p['at']))
+    if 'over' in p: q['over'] = (out(p['over'][0], *p['over'][1:]), *p['over'][1:])
+    return q
+def shaft(hand, way, back, ahead):                       # a black spear, its edge lit from above, the head pale. It lies behind him
+    g = np.full((H, W), '.', '<U1'); (x, y), (a, b) = hand, way; L = np.hypot(a, b); a, b = a / L, b / L
+    for t in np.arange(-back, ahead, .4):
+        head = t > ahead - 9; wide = min(2.4, .2 + (ahead - t) * .45) if head else .8
+        for o in np.arange(-wide, wide + .1, .4):
+            j, i = int(np.floor(y + b * t + a * o + OY)), int(np.floor(x + a * t - b * o + OX))
+            if 0 <= j < H and 0 <= i < W: g[j, i] = ('i' if o < 0 else 'w') if head else ('k' if g[j, i] == '.' else g[j, i])
+        j, i = int(np.floor(y + b * t - .9 * abs(a) + OY)), int(np.floor(x + a * t - .9 * abs(b) + OX))
+        if not head and 0 <= j < H and 0 <= i < W: g[j, i] = 'i'
+    return g
+def armed(m, hot=0):
+    def pose(n, i, ms, **k): p = bare(m[n][i], n, i) if k.pop('empty', 1) else dict(m[n][i]); p.pop('arc', None); p.update(ms=ms, **k); return p
+    out = {}
+    T = {2: 70, 3: 35, 4: 35, 5: 110, 6: 60}; TIP = {'s': (7.5, -16, 33, -62, 48), 'u': (0, -20, 32, -148, -42), 'd': (3, -19, 32, 35, 145)}      # the wind round the head of a thrust
+    for n in BLADE:
+        up = n in ('up', 'down')
+        # fists: his hand is empty, and what is seen of the blow stays close to it
+        order = {'strike': (2, 2, 3, 5, 6), 'strike2': (3, 3, 4, 5, 6)}.get(n, (2, 2, 3, 5, 6)); src = 'strike' if n == 'strike2' else n
+        out[n + '-cinder-fists'] = m[n][:2] + [pose(src, o, T[k], **({'arc': m[n if k < 5 else src][k]['arc']} if k < 5 else {}), stretch=(.9, .6) if up else (.6, .9)) for k, o in zip(T, order)]
+        # spear: no cut but a thrust. The arm stays out, the shaft slides back into the hand
+        hand, way = {'strike': ((17, -14), (1, .04)), 'strike2': ((17, -14), (1, .04)), 'up': ((-5, -33), (.12, -1)), 'down': ((2, -9), (-.05, 1))}[n]; src = 'strike' if n == 'strike2' else n
+        out[n + '-lumen-spear'] = m[n][:2] + [pose(src, 2, T[k], **({'arc': [m[src][k]['arc'][0], *TIP[n[0]], *m[src][k]['arc'][-2:]]} if k < 5 else {}), stretch=(.55, 1.6) if up else (1.6, .55), under=(hand, way, 14 + d, a - d)) for k, d, a in zip(T, (0, 1, 4, 9, 14), (44 if n[0] == 's' else 36,) * 5)]
+        for word, r in (('', 1.15), ('-drawn', 1.15 * 1.35)):
+            out[n + '-moonless-katana' + word] = m[n][:2] + [dict(q, stretch=(.8, r) if up else (r, .8)) for q in m[n][2:]]
+    return out
 def draw(p, hot=0):
-    if 'arc' in p and hot: q = p['arc']; p = dict(p, arc=[*q[:3], float(q[3]) * 1.22, *q[4:]])      # near death his blow reaches a quarter further, and that has to be seen
+    if 'arc' in p and hot and 'stretch' not in p: q = p['arc']; p = dict(p, arc=[*q[:3], float(q[3]) * 1.22, *q[4:]])      # near death his blow reaches a quarter further, and that has to be seen
     g = arc(*p['arc']) if 'arc' in p else np.full((H, W), '.', '<U1')
+    if 'arc' in p and 'stretch' in p:
+        a, b = (v * (1.22 if hot else 1) for v in p['stretch']); jj, ii = np.mgrid[0:H, 0:W] + .5; jj, ii = np.floor((jj - OY - MIDDLE) / b + MIDDLE + OY).astype(int), np.floor((ii - OX) / a + OX).astype(int); ok = (jj >= 0) & (jj < H) & (ii >= 0) & (ii < W)
+        z = np.full((H, W), '.', '<U1'); z[ok] = g[jj[ok], ii[ok]]; g = z; g[int(float(p['arc'][-1])) + OY + 1:] = '.'
+    if 'under' in p: z = shaft(*p['under']); g[z != '.'] = z[z != '.']
     if 'skull' in p: k, sx, sy = p['skull'][0], *map(int, p['skull'][1:]); t, cx, cy = SK[k[-1]]
     if 'flame' in p:
         f, fx, fy = FL[hot][p['flame'][0], int(p['flame'][1])]
@@ -3122,7 +3166,7 @@ def draw(p, hot=0):
     if 'over' in p: lay(g, *p['over'])
     return g
 def cut(g): ys, xs = np.nonzero(g != '.'); return g[ys.min():ys.max() + 1, xs.min():xs.max() + 1], int(xs.min() - OX), int(ys.min() - OY)
-def moves(hot=0): return {n: [(draw(p, hot), p['ms']) for p in v] for n, v in read().items()}
+def moves(hot=0): m = read(); return {n: [(draw(p, hot), p['ms']) for p in v] for n, v in {**m, **armed(m)}.items()}
 
 # ---------- into the game: a sheet and its list. items is what ArtSheetImporter reads; dx, dy (upper left corner from the foot point) and ms are as in pack.py; times are the lines of Times.txt
 def sheet(name, mv, BW=1024):

@@ -35,3 +35,8 @@ and the last part is fought at the bottom of a well of wax, near the dark, face 
 1. Grey: one candle, one pair, soft floor. If lighting and blowing out is no fun after ten minutes, the toy is thrown away.
 2. Numbers to find: how fast it melts (start 1 u/s), how fast he sinks (start .5 s until it shows, 1.6 s until he is stuck).
 3. Must differ from the other lifts we have: scales in the town (weight), boat and tide (water), vertebrae (time). Here it is *his own choice when to stop*.
+
+## Played in grey (2026-12-27, test player only)
+- One candle: struck, sinks, he gets over it. Works.
+- The pair at 2 units a second: he can only step up when the burning one is below 14, and by then the other is nearly out of reach: about 1.5 s. He missed it and stood in front of a pillar. At 1.2 units a second he got on, rode up to 20 and reached the shelf. Speed is now 1.2.
+- Missed it all the same? Striking the tall one turns the wax round again, so nobody is shut in. Not tried by script.

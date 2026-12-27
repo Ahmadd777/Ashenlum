@@ -299,7 +299,7 @@ public class PlayerCombat : MonoBehaviour {
 
         float aim = attackType == AttackType.Up ? 90f : attackType == AttackType.Down ? -90f : 0f;
         // In dots the arc is part of his picture.
-        if (dots != null) dots.Swing(aim);
+        if (dots != null) dots.Swing(aim, weapon != null ? weapon.Id : null, drawing);
         else {
             SpawnSlash(attackType);
             view.Swing(aim, drawing);

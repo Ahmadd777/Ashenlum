@@ -433,7 +433,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Candle
   tall: 15
   least: 2
-  melts: 2
+  melts: 1.2
   other: {fileID: 844482537}
   flame: {fileID: 885180131}
   flames:
@@ -1529,7 +1529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Candle
   tall: 2
   least: 2
-  melts: 2
+  melts: 1.2
   other: {fileID: 230833053}
   flame: {fileID: 792988855}
   flames:
@@ -5163,7 +5163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Candle
   tall: 15
   least: 2
-  melts: 2
+  melts: 1.2
   other: {fileID: 0}
   flame: {fileID: 951929412}
   flames:
@@ -6432,7 +6432,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Candle
   tall: 15
   least: 2
-  melts: 2
+  melts: 1.2
   other: {fileID: 0}
   flame: {fileID: 2004906040}
   flames:

@@ -3,7 +3,7 @@ using UnityEngine;
 // A candle as thick as a pillar. His blow lights it, the next one puts it out. Lit it gets lower; what runs off makes the other one higher.
 [RequireComponent(typeof(Rigidbody2D))]
 public class Candle : MonoBehaviour, ICarries {
-    [SerializeField] private float tall = 15f, least = 2f, melts = 2f;
+    [SerializeField] private float tall = 15f, least = 2f, melts = 1.2f;
     [Tooltip("Gets what runs off. Empty: it is lost")] [SerializeField] private Candle other;
     [SerializeField] private SpriteRenderer flame;
     [SerializeField] private Sprite[] flames;

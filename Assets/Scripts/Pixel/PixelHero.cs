@@ -49,13 +49,19 @@ public class PixelHero : MonoBehaviour {
         return hero;
     }
 
-    // Aim: 0 ahead, 90 up, -90 down, as for the weapons.
-    public void Swing(float aim) {
+    // Aim: 0 ahead, 90 up, -90 down, as for the weapons. Every weapon has its own picture of the blow, as long as it
+    // really reaches. One without a picture is swung like the sword.
+    public void Swing(float aim, string weapon = null, bool drawn = false) {
         blow = aim > 45f ? "up" : aim < -45f ? "down" : "strike";
         if (blow == "strike") {
             back = !back && Time.time - lastCut < NextCut && whole.ContainsKey("strike2");
             lastCut = Time.time;
             if (back) blow = "strike2";
+        }
+        if (weapon != null) {
+            string own = blow + "-" + weapon;
+            if (drawn && whole.ContainsKey(own + "-drawn")) blow = own + "-drawn";
+            else if (whole.ContainsKey(own)) blow = own;
         }
         now = "";
     }

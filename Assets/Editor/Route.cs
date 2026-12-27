@@ -98,6 +98,7 @@ public static class Route {
                 case "stills": stills = w[1]; Directory.CreateDirectory(stills); Begin(); break;
                 case "watch": watching = true; notes = new StringBuilder(); GameManager.Instance.StartCoroutine(Watch(w[1])); break;
                 case "cut": End(); break;
+                case "arm": GameManager.Instance.activeRun.equippedWeapon = w.Length > 1 ? UnityEditor.AssetDatabase.LoadAssetAtPath<Weapon>("Assets/Data/Weapons/" + w[1].Replace("_", " ") + ".asset") : null; break;
                 case "run": yield return To(Number(w[1])); break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
                 case "fly": yield return Fly(Number(w[1])); break;

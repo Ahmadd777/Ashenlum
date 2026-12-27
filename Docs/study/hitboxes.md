@@ -17,6 +17,9 @@ Tools: `Tools/watch/boxes.py`, `hero_boxes.py`, `box_sheets.py` draw the real bo
 
 ## Measured afterwards (test player only, no person yet)
 - Weigher 43.5 s and 42.2 s (before: one run, 90.9 s): his head hangs in front of the old box. Life 84 -> 125, not played again yet. First Gardener 93 s, he has 63 left. Waker: he lost with the Waker at 6 life.
-- Not tried: the down strike (it reaches half a unit less than before, 1.9 instead of 2.4 below his middle), Matriarch, Lamp Eater, Librarian, Other Self, street and sky creatures.
-- The spear and the fists still show the sword's arc: their reach is right, their picture is not.
+- Not tried: street and sky creatures.
+- Every weapon has its own picture of the blow since then (`armed` in `small_hero.py`): same reach and width as in `Assets/Data/Weapons`. Change a weapon there and the picture has to be made again. Still the sword: standing, running and jumping with the spear or the fists.
 - A new creature: `py -3 flesh.py look` in `Tools/art/pixel`, look at `Temp/flesh_<n>.png`.
+- Down strike, 15 s each on one spitter in the glass house, by script: new shape 7 and 10 hops, old box 6; longest chain 3 every time. The shorter reach costs nothing there. Low and moving creatures not tried.
+- Weigher with 125 life: 63.6 s, he has 84 left (one run). Matriarch (145 life): won in 112 s, he has 23 left.
+- Lamp Eater won in 70 s, 40 life left (before 95 s, 24). Other Self won in 65 s, 1 life left (before 97 s, 33): shorter and harder, all blows that hit him were drawn blades. Librarian 88 s, 52 left (before 117 s, 16). One run each: luck is in all of these.
