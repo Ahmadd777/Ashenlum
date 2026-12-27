@@ -22,6 +22,22 @@ public class TurningBone : MonoBehaviour, ICarries {
         age = begins * takes;
     }
 
+    // Before it wakes and after it lies down again: bones one over the other, to stand on. While it gets up they are gone behind the neck.
+    public void Lie(bool stands) {
+        enabled = false;
+        Front = stands;
+        Velocity = Vector2.zero;
+        rb.position = new Vector2(middle, level);
+        ground.enabled = stands;
+        Paint();
+    }
+
+    private void Paint() {
+        picture.sortingOrder = Front ? 2 : -12;
+        picture.color = Front ? Color.white : new Color(0.5f, 0.38f, 0.46f);
+        picture.transform.localPosition = Vector3.zero;
+    }
+
     private void FixedUpdate() {
         age += Time.fixedDeltaTime;
         // The first half of a round is in front, from one side to the other. Steady, so that he can judge the jump; behind the neck it hurries home.
@@ -34,8 +50,7 @@ public class TurningBone : MonoBehaviour, ICarries {
         if (Mathf.Abs(Velocity.x) > 30f) Velocity = Vector2.zero;
         rb.MovePosition(to);
         ground.enabled = Front;
-        picture.sortingOrder = Front ? 2 : -12;
-        picture.color = Front ? Color.white : new Color(0.5f, 0.38f, 0.46f);
+        Paint();
         bool leaves = Front && (Shown - part) * takes < warns;
         picture.transform.localPosition = new Vector3(leaves ? Mathf.Sin(Time.time * 60f) * 0.06f : 0f, 0f, 0f);
     }

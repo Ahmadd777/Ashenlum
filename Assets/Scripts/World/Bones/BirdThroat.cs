@@ -31,6 +31,8 @@ public class BirdThroat : MonoBehaviour {
         fire.enabled = false;
     }
 
+    public void Sleep() { fire.enabled = false; enabled = false; }
+
     private void OnDisable() { if (legs != null) legs.Gust = 0f; }
 
     private void Update() {

@@ -59,6 +59,8 @@ public class BirdWing : MonoBehaviour {
             Warns = true;
             struck = false;
             until = Time.time + warns;
+            // The heads of the feathers go first.
+            wing.localScale = new Vector3(side, 1f, 1f);
             Show(Level);
             SoundManager.Play(SoundId.MatriarchGust);
         } else if (Warns) {
@@ -123,6 +125,9 @@ public class BirdWing : MonoBehaviour {
         body.linearVelocity = new Vector2(body.linearVelocity.x, 24f);
         Debug.Log("[CREST] the floor burned him");
     }
+
+    // It was beaten before: nothing of it is left but the bones.
+    public void Sleep() { opened = true; if (hot != null) hot.enabled = false; Show(-1); enabled = false; }
 
     private bool opened;
     private void Open() {

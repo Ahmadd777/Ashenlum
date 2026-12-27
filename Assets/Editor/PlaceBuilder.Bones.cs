@@ -9,7 +9,7 @@ public static partial class PlaceBuilder {
 
     [MenuItem("Ashenlum/Places/The bird of bones")]
     public static void Bones() {
-        Own["Bones"] = _ => Cage();
+        Own["Bones"] = _ => { Cage(); Bird(); };
         Build("Bones");
     }
 

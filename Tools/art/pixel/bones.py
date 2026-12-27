@@ -7,7 +7,7 @@ import worlds as w
 from worlds import Pic, noise
 from bone_look import bone, vertebra, NEAR, MID, FAR
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); OUT = os.path.join(ROOT, 'Assets', 'Sprites', 'Pixel', 'Places', 'Bones'); os.makedirs(OUT, exist_ok=True)
-D = 16; C = 60; WIDE, HIGH = 104, 140; art = {}                                   # C: where the cage begins. It is 44 wide
+D = 16; C = 60; WIDE, HIGH, SKY = 104, 228, 140; art = {}                                   # C: where the cage begins. It is 44 wide
 book = dict(box=[0, 0, WIDE, HIGH], start=[8., 8.9], back=[], drift=[dict(colour='f8922e', count=26, x=.1, y=.9, size=1)], pieces=[], solids=[], bridges=[], lifts=[], rooms=[], doors=[], things=[], seeds=[], throats=[], ins=[], streams=[], tied=[])
 def piece(name, W, H, fn):
     w.size(int(W), int(H)); p = Pic(); fn(p); a = np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')]); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im
@@ -21,7 +21,7 @@ def night(p):
     p.put(w.xx >= 0, '94303a'); [p.put(g + (n - .5) * .16 > a, c) for a, c in ((.02, '742238'), (.09, '5a1936'), (.2, '461334'), (.36, '360f30'), (.56, '2a0e2c'), (.78, '1e0a26'))]
     for x, y in np.random.default_rng(5).integers(0, (w.W, 1500), (170, 2)): p.put((w.xx == x) & (w.yy == y), 'c98a9a')
 # One sky, cut in two only because it is too wide for one picture: the left part hangs over the passage.
-piece('night', (WIDE + 52) * D, HIGH * D, night); whole = art['night']
+piece('night', (WIDE + 52) * D, SKY * D, night); whole = art['night']
 for name, l, r in (('night_left', 0, 52 * D), ('night', 52 * D, whole.width)): art[name] = whole.crop((l, 0, r, whole.height)); art[name].save(f'{OUT}/{name}.png'); put(name, l / D - 52, 0, -30)
 def skull(p):
     from bone_look import spline
@@ -110,17 +110,20 @@ hit(C + 17, False); go(9, 19, 36, 26, 13, 3); way += ['climb 103']; go(9, 21); h
 broad(0, 9, 60, 'wing_a'); broad(15, 61, 60, 'wing_b'); lay(12, 19, 65); lay(24, 31, 69); lay(38, 44, 74); stand('wing end', [(0, 60), (0, 92)])
 def feather(p, L, seed): bone(p, [(8, 4), (12, L * .4), (30, L * .75), (62, L - 6)], [6, 5, 3.4, .8], MID, seed, crack=False)
 for i in range(9): L = 150 + 18 * (i % 4); piece(f'feather_{i % 4}', 70, L, lambda p: feather(p, L, i)); put(f'feather_{i % 4}', 2 + i * 6.4, 58 - L / D, -2)
-for y in np.arange(0, 140, SEG / D):
+for y in np.arange(0, 111, SEG / D):
     for x in (C, C + 44): put('front', x - 44 / D / 2, y, 45)
 def wall(x, spans): [stand(f'side {x} {a:.0f}', [(x, a), (x, b)]) for a, b in spans]
-wall(C + 1, [(15, 60), (67, 140)]); wall(C + 43, [(0, 114), (121, 140)])
+wall(C + 1, [(15, 60), (67, 116)]); wall(C + 43, [(0, 116)])
 book['bones'] = dict(knots=knots, ribs=ribs, fire=[float(C), 3.], width=44.)
 # No deep under the wing: it reaches 40 down, right into the air over the tail.
 wall(0, [(23.5, 140)])
 book['deeps'] = [dict(name='', at=[25, -8, 35, 1], view=[0, 0, 0, 0])]; book['deep'] = [-4, -40, WIDE + 4, -30]; book['edge'] = [-48, 0, WIDE, HIGH]
-book['doors'] = [dict(name='The brow', id='Ascent_2', to='Finish', target='Finish_1', at=[C + 36., 114.9], offset=[7.4, 1.5], size=[.8, 6.])]
+book['doors'] = [dict(name='The brow', id='Ascent_2', to='Finish', target='Finish_1', at=[C + 39., 212.9], offset=[4.6, 1.5], size=[.8, 6.])]
 book['throats'] = [dict(picture='Glass_Bones', at=[-22., 12.], above=11.5, way=[-1, 0], id='Ascent_1', to='Glass', target='Right_2', enter=[8., 8.1], reach=0.)]
 book['rooms'] = [dict(name='The evening', at=[-52, 0, 0, 54], view=[-48, .5, C, 23.5]), dict(name='The Tail', at=[0, 0, C, 54], view=[-48, .5, C, 54]), dict(name='The Rib Cage', at=[C, 0, C + 44, HIGH], view=[C, 0, C + 44, HIGH]), dict(name='The Left Wing', at=[0, 54, C, 92], view=[0, 54, C, 92])]
+# The last phoenix stands on the brow (bird.py)
+bird = json.load(open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Bird.json'))); book['pieces'] += bird['pieces']; book['solids'] += bird['solids']; book['rings'] = bird['rings']
+for q in bird['pieces']: art[q['file']] = Image.open(f"{OUT}/{q['file']}.png")
 import props; props.add(piece)
 book['things'] = [dict(kind='rest', id='bones_tail', what='', x=48., y=8.), dict(kind='rest', id='bones_brow', what='', x=C + 14., y=114.), dict(kind='money', id='bones_money_0', what='', x=4., y=60.), dict(kind='money', id='bones_money_1', what='', x=41., y=74.)]
 # In the wing, never in the race: the fire is enough there

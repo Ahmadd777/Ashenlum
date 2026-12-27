@@ -124,8 +124,8 @@ public static class Route {
                 case "weed": yield return Garden(Number(w[1])); break;
                 // A try-out room without an entrance never tells the game that he has arrived.
                 case "free": GameManager.Instance.activeRun.isTransitioningScenes = false; break;
-                case "wing": yield return Winged(Number(w[1]), "The wing", 56f, 0f); break;
-                case "crest": yield return Winged(Number(w[1]), "The crest", 78f, 5f); break;
+                case "wing": yield return Winged(Number(w[1]), "The wing", 164f, 0f); break;
+                case "crest": yield return Winged(Number(w[1]), "The crest", 196f, 5f); break;
                 case "throat": yield return Swallowed(Number(w[1])); break;
                 case "neck": yield return Necked(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
@@ -244,7 +244,7 @@ public static class Route {
     // on the side away from the drain, and strikes until she turns on him. He reads all of it 0.22 s late.
     // Up the neck of the standing bird: from one turning vertebra to the next, and he puts out every joint he rides past.
     private static IEnumerator Necked(float most) {
-        const float Left = 6.5f, Right = 37.5f;
+        const float Left = 66.5f, Right = 97.5f;
         TurningBone[] bones = Object.FindObjectsByType<TurningBone>(FindObjectsSortMode.None);
         System.Array.Sort(bones, (a, b) => a.transform.position.y.CompareTo(b.transform.position.y));
         float began = Time.time, best = 0f, ready = 0f, blow = 0f;
@@ -273,7 +273,7 @@ public static class Route {
             float want = me;
             if (stands) {
                 Transform joint = on >= 0 ? Unlit(bones[on]) : null;
-                want = on >= 0 ? bones[on].transform.position.x : 9f;
+                want = on >= 0 ? bones[on].transform.position.x : 69f;
                 if (joint != null) {
                     float gap = joint.position.x - me;
                     want = Mathf.Abs(gap) > 0.5f ? joint.position.x : me - 1.5f;
@@ -325,12 +325,12 @@ public static class Route {
             int to = it.Stuck && crest ? 2 : crest ? goal + 1 : goal;
             if (it.Stuck && on == to || it.Stuck && !crest) want = At(it.Joint, me);
             else {
-                float near = me < 22f ? 14f : 30f;
-                if (on == to) want = to == 0 ? 22f + Mathf.Sign(me - 22f) * 2f : to == 2 ? 22f : near;
+                float near = me < 82f ? 74f : 90f;
+                if (on == to) want = to == 0 ? 82f + Mathf.Sign(me - 82f) * 2f : to == 2 ? 82f : near;
                 else if (on < to) {
-                    want = on == 1 ? 22f : near;
+                    want = on == 1 ? 82f : near;
                     if (stands && (on > 0 || Mathf.Abs(me - near) < 2f)) jump = true;
-                } else want = on == 2 ? near : 22f + Mathf.Sign(me - 22f) * 1f;
+                } else want = on == 2 ? near : 82f + Mathf.Sign(me - 82f) * 1f;
             }
             if (!stands && hero.linearVelocity.y < 0f) jump = false;
             way = Mathf.Abs(want - me) < 0.35f ? 0f : Mathf.Sign(want - me);
@@ -350,7 +350,7 @@ public static class Route {
             strike = false;
             if (it.Now == BirdThroat.Does.Coughs) want = At(it.Joint, me);
             else if (it.Now == BirdThroat.Does.Burns || saw > 0.3f) want = it.Safe;
-            else want = 22f;
+            else want = 82f;
             way = Mathf.Abs(want - me) < 0.35f ? 0f : Mathf.Sign(want - me);
             yield return null;
         }
@@ -360,7 +360,7 @@ public static class Route {
 
     private static Transform Unlit(TurningBone b) {
         Marrow m = b.GetComponentInChildren<Marrow>();
-        return m != null && m.GetComponentInChildren<SpriteRenderer>().sprite.name != "knot_dead" ? m.transform : null;
+        return m != null && !m.Woken ? m.transform : null;
     }
 
     private static IEnumerator Eaten(float most) {
