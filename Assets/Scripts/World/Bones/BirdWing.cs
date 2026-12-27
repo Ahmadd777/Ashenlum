@@ -127,7 +127,8 @@ public class BirdWing : MonoBehaviour {
     }
 
     // It was beaten before: nothing of it is left but the bones.
-    public void Sleep() { opened = true; if (hot != null) hot.enabled = false; Show(-1); enabled = false; }
+    public void Clear() => joint.gameObject.SetActive(false);
+    public void Sleep() { Clear(); opened = true; if (hot != null) hot.enabled = false; Show(-1); enabled = false; }
 
     private bool opened;
     private void Open() {

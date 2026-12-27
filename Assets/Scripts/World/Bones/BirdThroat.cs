@@ -31,7 +31,7 @@ public class BirdThroat : MonoBehaviour {
         fire.enabled = false;
     }
 
-    public void Sleep() { fire.enabled = false; enabled = false; }
+    public void Sleep() { joint.gameObject.SetActive(false); fire.enabled = false; enabled = false; }
 
     private void OnDisable() { if (legs != null) legs.Gust = 0f; }
 

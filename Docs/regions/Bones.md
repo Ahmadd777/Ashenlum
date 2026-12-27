@@ -97,3 +97,8 @@ Nobody strikes a body here. When the fourth joint is out it lies down again, slo
 - No joint was ever put out in one go with all four AND full life: neck and wing are one film, throat and crest another. First full try died in the crest.
 - The test player sees the gap after .25 s and never doubts. A person will take longer: do not make it harder before a person has played it.
 - Still to do: drawings, the standing up at the start, life back / where he wakes after death (last joint), boss bar with four marks, the end with the first new feather, sound, music, the way from the brow.
+
+### How it is joined (2026-12-27)
+- No scene of its own: `bird.py` draws it into Places/Bones (`bird_*`), `bones.py` takes in its pieces and solids 108 above and 60 to the right. Run `bird.py` first, then `bones.py`, then the menu "The bird of bones" and "Who lives in the bones".
+- `LastPhoenix.cs` leads it: he comes near the middle of the brow, the ground shakes 2.2 s, the bones go behind the neck, the bar with four marks appears. The hearth is off while it is awake.
+- The end: the fire goes home, the one eye shuts, the first new feather grows out of the skull. The floors go, one bone stands in the place of each, so that he can climb up and fall down past them. The way to Finish is a ledge at the beak (`Ascent_2`, y 212).

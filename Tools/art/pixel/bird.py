@@ -85,7 +85,7 @@ piece('jaw_open', 5 * D, 5 * D, lambda p: jaw(p, False)); piece('jaw_closed', 5 
 # A jump from one to the next takes a second, so each comes a second (.16 of a round) after the one below: the neck is a song he climbs to.
 # ==== THE END: the eye goes to sleep and the first new feather grows ====
 def asleep(p, k):
-    X, Y = w.xx - 56, w.yy - 52; e = np.hypot(X / 1.18, Y); low = (-14, 12, 60)[k] + 7 * np.cos(X / 34.); m = (e < 46) & (Y < low); p.put(m, MID[3]); p.put(m & (noise(16, 2, 3) > .55), MID[2]); p.put(m & (Y > low - 3), MID[0]); p.put(m & (Y > low - 6) & (Y <= low - 3), MID[5])
+    X, Y = w.xx - 56, w.yy - 52; e = np.hypot(X / 1.18, Y); low = (-14, 12, 60)[k] + 7 * np.cos(X / 34.); m = (e < 46) & (Y < low); p.put(m, MID[3]); p.put(m & (Y < -26 + 5 * np.cos(X / 20.)), MID[4]); p.put(m & (Y > 20 + 6 * np.cos(X / 24.)), MID[2]); [p.put(m & (np.abs(Y - v - 9 * np.cos(X / 30.)) < 1), MID[2]) for v in (-28, -16, -4)]; p.put(m & (Y > low - 3), MID[0]); p.put(m & (Y > low - 6) & (Y <= low - 3), MID[5])
     if k == 2: p.put((e < 46) & (np.abs(Y - 14 - 9 * np.cos(X / 30.)) < 2), MID[0])
 for k in range(3): piece(f'asleep_{k}', 112, 104, lambda p: asleep(p, k))
 def young(p):

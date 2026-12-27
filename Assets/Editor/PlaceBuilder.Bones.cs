@@ -32,7 +32,9 @@ public static partial class PlaceBuilder {
             Through(e);
             e.enabled = false;
             // Folded up it lies along the wall.
-            g.transform.localEulerAngles = new Vector3(0f, 0f, right ? -84f : 84f);
+            // Folded up the highest one would stick out over the brow, so it hangs down.
+            float up = y + 11f > 114f ? -84f : 84f;
+            g.transform.localEulerAngles = new Vector3(0f, 0f, right ? -up : up);
             ribs[i] = g.transform;
         }
 

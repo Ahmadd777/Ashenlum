@@ -24,6 +24,7 @@ public class LastPhoenix : MonoBehaviour {
     private Rigidbody2D body;
     private CheckPoint[] hearths;
     private bool begun;
+    private float away;
 
     private IEnumerator Start() {
         after.SetActive(false);
@@ -33,7 +34,6 @@ public class LastPhoenix : MonoBehaviour {
         yield return null;
         if (Run != null && Run.defeatedBosses.Contains(bossId)) {
             begun = Over = true;
-            wing.Sleep(); throat.Sleep(); crest.Sleep();
             foreach (Marrow k in knots) if (k != null) k.gameObject.SetActive(false);
             eyelid.sprite = asleep[asleep.Length - 1];
             eyelid.enabled = young.enabled = true;
@@ -50,8 +50,11 @@ public class LastPhoenix : MonoBehaviour {
             if (p == null) return;
             body = p.GetComponent<Rigidbody2D>();
         }
-        if (body.position.y < brow.y || CheckPoint.Resting) return;
-        if (Mathf.Abs(body.position.x - brow.x) < near || body.position.y > brow.y + 4f) StartCoroutine(Fight());
+        bool close = body.position.y > brow.y && (Mathf.Abs(body.position.x - brow.x) < near || body.position.y > brow.y + 4f);
+        // Waking at the hearth must not wake the bird: first he has to have stood away from it for a moment.
+        if (GameManager.Instance.IsLoading || CheckPoint.Resting || UIState.Busy) { away = 0f; return; }
+        if (!close) away += Time.deltaTime;
+        else if (away > 0.5f) StartCoroutine(Fight());
     }
 
     // Four parts, and the neck counts knot by knot.
@@ -95,6 +98,7 @@ public class LastPhoenix : MonoBehaviour {
         PixelFrame.HoldStill(look);
         Shake(2.4f, 0.8f);
         eyelid.enabled = true;
+        crest.Clear();
         for (int i = 0; i < asleep.Length; i++) {
             eyelid.sprite = asleep[i];
             // The fire goes home, into it.
@@ -120,6 +124,8 @@ public class LastPhoenix : MonoBehaviour {
     }
 
     private void Free() {
+        // Asleep they would otherwise put their floors back.
+        wing.Sleep(); throat.Sleep(); crest.Sleep();
         foreach (TurningBone n in neck) n.Lie(true);
         foreach (GameObject f in floors) f.SetActive(false);
         after.SetActive(true);
