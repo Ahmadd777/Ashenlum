@@ -88,7 +88,7 @@ public static class SwiftPlayer {
         if (ground && me.y > 60f) { done = true; Say($"UP THE ROAD in {Time.time - began:0.0} s, {falls - had} falls"); return o; }
         if (ground) { next = me.y > 31.5f ? 5 : 0; second = false; }
         // On a new patch: let go of the button first, or the next jump is never pressed.
-        if (wall) for (int i = next; i < Holds.Length; i++) if (Holds[i][0] == (right ? 1f : -1f) && me.y > Holds[i][1] - 0.2f && me.y < Holds[i][2] + 0.6f) { next = i + 1; second = false; gap = press = 0f; break; }
+        if (wall) for (int i = next; i < Holds.Length; i++) if (Holds[i][0] == (right ? 1f : -1f) && me.y > Holds[i][1] - 0.2f && me.y < Holds[i][2] + 0.6f) { next = i + 1; second = false; press = 0f; gap = 0.04f; break; }
         float[] p = Holds[Mathf.Min(next, Holds.Length - 1)], here = wall && next > 0 ? Holds[next - 1] : null;
         last = $"going for {next}";
         o.move.x = wall ? (right ? 1f : -1f) : Way(p, me.x);
@@ -134,7 +134,7 @@ public static class SwiftPlayer {
         float aim = end ? (me.y < 88.9f ? 27.6f : b.x) : over < 1.45f && !(vy < 0f && over > 1.2f) ? b.x + side * (ground ? 2.2f : 1.6f) : b.x;
         o.move.x = Mathf.Abs(aim - me.x) < 0.2f ? 0f : Mathf.Sign(aim - me.x);
         if (gap <= 0f && ground && Mathf.Abs(aim - me.x) < 0.5f) { press = 0.45f; gap = 0.5f; }
-        if (gap <= 0f && !ground && vy < 5f && apex < b.y + (end ? 0.4f : 1.4f)) { press = end ? 0.4f : 0.1f; gap = 0.5f; }
+        if (gap <= 0f && !ground && vy < 5f && apex < b.y + (end ? 0.4f : 1.4f) && !(end && me.x > 29.5f && me.y > 88.8f)) { press = end ? 0.4f : 0.1f; gap = 0.5f; }
         o.jump = press > 0f;
         if (end || ground) return o;
         if (over > 0.8f) o.move.y = -1f;
