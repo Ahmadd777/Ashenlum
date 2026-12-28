@@ -34,3 +34,14 @@ A real swift stays in the air for months and hardly ever lands. **He has never t
 
 ## Order of work
 Boss first in an empty room (one screen, quick to judge), then stretch 1 of the road, then the rest, then the place in the sky.
+
+## Played (28 December, test player only, no person yet)
+
+- Stretch 1: he reaches the ledge in the middle after 4 falls, and 52.9 of 60 once. The way is possible; the top of it has not been reached yet.
+- Stretch 2 (balls): balls 4.1 apart, first one at 65.3. Up in under a minute with 2 falls. At 4.3 to 4.6 apart one bounce was half a unit short.
+- The Swift: 33 tries, none won. Best: 10 of 150 left. Nearly every death is the comb. Every comb and net leaves a safe place (`Safe`).
+- Try a test player LIVE: a RunCommand script that sets `PlayerInput.Autoplay` needs no reload (one minute instead of 25). Hold down BEFORE striking down: in the same frame it is a blow to the side.
+- 28 December, 11:00: the Swift was beaten for the first time, by the live test player who stands in the gap (`Safe`), keeps to the ground and saves the second jump for the line that comes while he is in the air. The player was swapped in the middle of that fight; a clean win on film is still wanted.
+- 28 December, 11:40: clean win, one player from start to finish, second try, 54 s. What changed: he keeps low, saves the second jump, and DASHES out of the air (3.6 units). In the last part whoever hangs high after two jumps has no way out.
+- Stretch 1 climbed whole: 33 s, 12 falls (6 of them at the first patch after the middle ledge). The players that won are in `Assets/Editor/SwiftPlayer.cs`; routes `fight 170`-style: `swift s`, `balls s`, `road s`.
+- **Never let a picture made at run time share a material with others.** The dark, the feathers and the lines did, and Unity drew them with one picture: black warning lines, a feather over the whole screen (60 frames in one fight, none after). `Gloom` and `SwiftLine` have their own.

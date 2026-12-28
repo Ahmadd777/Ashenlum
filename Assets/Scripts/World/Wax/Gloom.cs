@@ -14,6 +14,7 @@ public class Gloom : MonoBehaviour {
     private Texture2D cloth;
     private Color32[] dots;
     private SpriteRenderer picture;
+    private Material own;
     private Camera eye;
     private PlayerHealth he;
 
@@ -26,9 +27,17 @@ public class Gloom : MonoBehaviour {
         picture.enabled = false;
     }
 
-    public void Wear(Material plain) => picture.sharedMaterial = plain;
+    // A material of its own. Sharing one, Unity drew the dark and the things next to it in one go with one picture: warning lines went black, and a feather filled the screen.
+    public void Wear(Material plain) {
+        if (own != null) Destroy(own);
+        own = new Material(plain);
+        picture.sharedMaterial = own;
+    }
 
-    private void OnDestroy() { if (cloth != null) Destroy(cloth); }
+    private void OnDestroy() {
+        if (cloth != null) Destroy(cloth);
+        if (own != null) Destroy(own);
+    }
 
     private void LateUpdate() {
         picture.enabled = Deep > 0.01f;

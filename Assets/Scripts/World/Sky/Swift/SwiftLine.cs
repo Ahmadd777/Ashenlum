@@ -4,6 +4,8 @@ using UnityEngine;
 public class SwiftLine : MonoBehaviour {
     private const float Wide = 0.55f;
     private static Sprite dot;
+    // Only for lines, for the same reason as in Gloom.
+    private static Material own;
     private SpriteRenderer look, rim;
     private Vector2 a, b;
     private float born, tell, cutAt = -1f;
@@ -21,6 +23,7 @@ public class SwiftLine : MonoBehaviour {
             t.Apply();
             dot = Sprite.Create(t, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
         }
+        if (own == null) own = new Material(plain);
         var l = new GameObject("Line").AddComponent<SwiftLine>();
         l.a = from;
         l.b = to;
@@ -28,14 +31,14 @@ public class SwiftLine : MonoBehaviour {
         l.born = Time.time;
         l.look = l.gameObject.AddComponent<SpriteRenderer>();
         l.look.sprite = dot;
-        l.look.sharedMaterial = plain;
+        l.look.sharedMaterial = own;
         // Above the dark of the last part: a warning nobody can see is no warning.
         l.look.sortingOrder = 61;
         // A dark edge on both sides: one half of the sky here is nearly white.
         l.rim = new GameObject("Rim").AddComponent<SpriteRenderer>();
         l.rim.transform.SetParent(l.transform, false);
         l.rim.sprite = dot;
-        l.rim.sharedMaterial = plain;
+        l.rim.sharedMaterial = own;
         l.rim.sortingOrder = 60;
         l.rim.color = new Color(0.1f, 0.02f, 0.08f, 0.85f);
         l.transform.position = (from + to) * 0.5f;

@@ -84,14 +84,14 @@ def plume(p):                                            # his own: black, a hot
     for i in range(20): t = i / 19.; h = 3.6 * np.sin(np.pi * min(1, t * .88 + .14)); p.put((np.abs(w.xx - 2 - i) < .6) & (np.abs(w.yy - 6 + t * 2) < h), '1c1626')
     p.line([(1, 6), (21, 4)], 'ffd08a', 1)
 piece('feather', 24, 12, plume)
-# STRETCH TWO. Balls of thorn that go to and fro. Struck from above they throw him up; touched they end it. Each is 4 to 4.6 higher than the last.
+# STRETCH TWO. Balls of thorn that go to and fro. Struck from above they throw him up; touched they end it. Each is 4.1 higher than the last: one bounce just clears the next, a second jump throws him into the one after (played 2026-12-28: 2 falls, before that 44).
 def ball(p):
     g = np.random.default_rng(9); c = 18.
     for i in range(22): a = i / 22. * 2 * np.pi; r = 13 + g.integers(0, 4); q = (c + np.cos(a) * r, c + np.sin(a) * r); b = [(c + np.cos(a + d) * 9, c + np.sin(a + d) * 9) for d in (-.17, .17)]; p.poly([b[0], q, b[1]], '14101e'); p.put(np.hypot(w.xx - q[0], w.yy - q[1]) < 1.9, 'e02c34')
     r = np.hypot(w.xx - c, w.yy - c); p.put(r < 10, '14101e'); p.put((r < 7.6) & (w.xx + w.yy < 2 * c - 3), '3a3458'); p.put((r < 3), 'ff8a3c'); p.put(r < 1.6, 'fff0c8')
 piece('ball', 36, 36, ball)
 def blade(x0, x1, y, round_, ahead): r = 36 / D / 2; book['thorns'].append(dict(file='ball', at=[x0 - r, y - r], box=[x0 - .62, y - .62, x0 + .62, y + .62], to=[float(x1), float(y)], round=round_, ahead=ahead, pogo=True))
-blade(28, 28, 66.5, 0., 0.); blade(26, 31, 70.9, 2.6, 0.); blade(31, 25, 75.2, 2.3, .15); blade(25.5, 30.5, 79.6, 1.9, .4); blade(30, 26, 84., 1.6, .1)
+blade(28, 28, 65.3, 0., 0.); blade(26, 31, 69.4, 2.6, 0.); blade(31, 25, 73.5, 2.3, .15); blade(25.5, 30.5, 77.6, 1.9, .4); blade(30, 26, 81.7, 1.6, .1)
 # the last ledge and the way out onto the stone: a slit in the roof on the left
 piece('ledge_top', 5 * D, 16, ledge); put('ledge_top', SR - 5, END - 1, 1); book['solids'].append(dict(name='last', line=[SR - 5., END, float(SR), END], through=True, closed=False)); book['perches'].append(dict(x=SR - 2.5, y=END, wide=4., first=False, top=True))
 book['road'] = [0., END + 1.]
