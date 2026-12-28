@@ -4,7 +4,7 @@ using UnityEngine;
 
 // The top of the needle (Tools/art/pixel/swift.py, Docs/regions/Swift.md). A try-out: nothing in the game leads here yet.
 public static partial class PlaceBuilder {
-    [Serializable] private class SwiftBook { public float[] swift, road, wind, wind2, ruin; public Thorn[] thorns; public Ledge[] perches; }
+    [Serializable] private class SwiftBook { public float[] swift, road, wind, wind2, ruin, rope; public Thorn[] thorns; public Ledge[] perches; }
     [Serializable] private class Thorn { public string file; public float[] at, box, to; public float round, ahead; public bool pogo; }
     [Serializable] private class Ledge { public float x, y, wide; public bool first, top; }
 
@@ -47,6 +47,8 @@ public static partial class PlaceBuilder {
             bricks[i] = brick;
         }
         MireAssets.Set(fall.gameObject.AddComponent<SwiftRuin>(), "from", b.ruin[0], "to", b.ruin[1], "heap", heap, "bricks", bricks);
+        Transform down = RegionKit.Root.Find("Down");
+        MireAssets.Set(down.gameObject.AddComponent<OnlyAfter>(), "bossId", "Swift", "way", down.GetComponent<Collider2D>(), "picture", Picture(down, "rope", b.rope[0], b.rope[1], 3));
         foreach (Thorn t in b.thorns) {
             Vector2 mid = new((t.box[0] + t.box[2]) * 0.5f, (t.box[1] + t.box[3]) * 0.5f), size = new(t.box[2] - t.box[0], t.box[3] - t.box[1]);
             var g = new GameObject(t.file) { layer = LayerMask.NameToLayer(t.pogo ? "Breakable" : "Spike") };

@@ -230,11 +230,25 @@ piece('tome_tops', 52 * D, 6 * D, tomes.tops); hang('tome_tops', -10, 97.5, 0)
 piece('shelf_chain', 26, 46 * D, lambda p: link(p, (13, -8), (13, 46 * D + 8), ('2c2434', '8f8494'), 1.4)); hang('shelf_chain', 41.5, 116, -5, (13, 0)); hang('shelf_chain', -4.6, 116, -5, (13, 0))
 stand('floor of the books', [(-12, 76), (39.6, 76), (39.6, 70.8), (42.4, 70.8), (42.4, 69.2), (-12, 69.2)], False, True)
 for l_, W_, t_, *_ in tomes.TOMES: stand(f'book {l_}', [(16 + l_, 80 + t_), (16 + l_ + W_, 80 + t_), (16 + l_ + W_, 83.7), (16 + l_, 83.7)], False, True)
-book['doors'] = []
+# ==== THE NEEDLE ====   (Docs/regions/Swift.md) over the highest stone, on nobody's way: a tower that goes up out of the picture, one red feather, one sign
+island('needle_stone', 202, 222, 90., 7, 14, 0., win=((-90, 44), (90, 44)), door=()); wind(8, (199.3, 67.), (199.3, 94.), 2.6, 16., count=14)
+def needle(p):
+    x, y = w.xx, w.yy; r = np.random.default_rng(21); half = 40 + 16 * (y / w.H) ** 2.2; c = w.W / 2; row = np.floor(y / 11.).astype(int); off = (row % 2) * 12; tone = r.random((60, 20))[np.clip(row, 0, 59), ((x + off) // 24).astype(int) % 20]; m = np.abs(x - c) < half + 2 * np.sin(y / 9.)
+    p.put(m, '3d3b58'); p.put(m & (tone > .6), '4c4a68'); p.put(m & (tone < .2), '302d48'); p.put(m & ((y % 11 < 1) | ((x + off) % 24 < 1)), '221f36'); p.put(m & (x > c + half * .45), '2c2a44'); p.put(m & (x > c + half * .8), '221f36'); p.put(m & (x < c - half + 4), '7674a0')
+    h = w.H; d = np.hypot((x - c) / 22., np.minimum(0, y - h + 40) / 24.) < 1; p.put(d, '8e8cae'); d = np.hypot((x - c) / 17., np.minimum(0, y - h + 40) / 19.) < 1; p.put(d, '0d0b16'); p.put(d & (y > h - 14), '3a1626'); p.put(d & (y > h - 5), '7a1c2c')
+    for yy in range(30, h - 90, 46):                          # thorns out of the wall, more the higher it goes
+        for s_ in (-1, 1): e = c + s_ * (40 + 16 * (yy / h) ** 2.2); p.poly([(e - s_ * 3, yy - 5), (e + s_ * 14, yy + 3), (e - s_ * 3, yy + 6)], '14101e'); p.put(np.hypot(x - e - s_ * 13, y - yy - 3) < 2.2, 'e02c34')
+    for i in range(34): t = i / 33.; k = 6. * np.sin(np.pi * min(1, t * .9 + .08)); p.put((np.abs(y - (h - 122) - i) < .6) & (np.abs(x - c - 5 * np.sin(t * 2.4)) < k), 'd62430'); p.put((np.abs(y - (h - 122) - i) < .6) & (np.abs(x - c - 5 * np.sin(t * 2.4)) < .8), '5a1020')
+piece('needle', 136, 26 * D, needle); hang('needle', 215.5, 90., -2, (68, 26 * D))
+def sign(p):
+    f = w.font('DotsSmall.ttf', 16); g = [w.words(t, f) for t in ('NOBODY', 'LANDS HERE.')]; p.put((np.abs(w.xx - w.W / 2) < 3) & (w.yy > 40), '4a3a34'); b = (w.yy > 1) & (w.yy < 42) & (w.xx > 1) & (w.xx < w.W - 2); p.put(b, '6a5444'); p.put(b & (w.yy < 4), '9a8064'); b = (w.yy > 4) & (w.yy < 39) & (w.xx > 4) & (w.xx < w.W - 5); p.put(b, '1c1622')
+    for q, y0 in zip(g, (8, 24)): m = np.zeros((w.H, w.W), bool); x0 = (w.W - q.shape[1]) // 2; m[y0:y0 + q.shape[0], x0:x0 + q.shape[1]] = q; p.put(m, 'f0dcc0')
+piece('needle_sign', 104, 70, sign); hang('needle_sign', 209.6, 90., -1, (52, 70))
+book['doors'] = [dict(name='The needle', id='Spires_4', to='Swift', target='Swift_1', at=[212., 90.9], offset=[3.5, .4], size=[.8, 2.4])]
 book['rooms'] = [dict(name='The Tied Sky', at=[-52, 0, 236, 116], view=[-52, 0, 236, 116])]; book['edge'] = [-52, 0, 236, 116]
 import props; props.add(piece)
-book['things'] = [dict(kind='rest', id='spires_checkpoint', what='The Tied Sky', x=66., y=F), dict(kind='rest', id='spires_high_checkpoint', what='Under the Nest', x=134., y=76.), dict(kind='prize', id='sky_wings', what='coreAbility|Assets/Data/Abilities/Glide - Core.asset', x=89.6, y=14.), dict(kind='prize', id='spires_vault_health', what='good|Assets/Data/Talismen/MaxHealth+25.asset', x=103., y=51.9)]
-for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 198.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 30.5, 49.7), ('Kite', 182., 38.), ('Kite', 104., 52.2), ('Egg Nest', 221., 40.6), ('Kite', 206., 66.))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
+book['things'] = [dict(kind='rest', id='spires_checkpoint', what='The Tied Sky', x=66., y=F), dict(kind='rest', id='spires_high_checkpoint', what='Under the Nest', x=134., y=76.), dict(kind='rest', id='spires_needle_checkpoint', what='Nobody Lands Here', x=204.6, y=90.), dict(kind='prize', id='sky_wings', what='coreAbility|Assets/Data/Abilities/Glide - Core.asset', x=89.6, y=14.), dict(kind='prize', id='spires_vault_health', what='good|Assets/Data/Talismen/MaxHealth+25.asset', x=103., y=51.9)]
+for i, (what, x, y) in enumerate((('Kite', 134.5, 17.), ('Chain Walker', 172., 38.), ('Egg Nest', 115., 52.6), ('Kite', 215., 40.), ('Egg Nest', 214.5, 66.), ('Chain Walker', 211., 66.), ('Kite', 30.5, 49.7), ('Kite', 182., 38.), ('Kite', 104., 52.2), ('Egg Nest', 221., 40.6), ('Kite', 206., 66.))): book['things'].append(dict(kind='foe', id=f'sky_foe_{i}', what='Enemies/Sky/' + what, x=x, y=y))
 for i, (x, y) in enumerate(((139., 16.8), (182., 38.), (118., 51.4), (218., 39.6), (198., 66.), (63., 76.), (24.6, 92.), (30., 49.8))): book['things'].append(dict(kind='money', id=f'sky_money_{i}', what='', x=x, y=y))
 
 if __name__ == '__main__':

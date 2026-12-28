@@ -7,13 +7,16 @@ public class RedFeather : MonoBehaviour {
     private const string Boss = "Swift";
     // R red, L light edge, D dark quill. The quill sits at the right end, behind his neck.
     private static readonly string[] Drawn = {
-        "LL..............",
-        ".LRRL...........",
-        "..RRRRRL........",
-        ".LRDDRRRRRL.....",
-        "...RRRDDDRRRRD..",
-        ".....RRRRRDDDDDD",
-        "........RR......",
+        "........................",
+        "LL......................",
+        "RRLLLLLLLL..............",
+        ".RRRRRRRRRLLLL..........",
+        "..RRRDDDDRRRRRLLL.......",
+        "....RRRRRDDDDDRRRLRR....",
+        "......RRRRRRRRDDDDDR....",
+        ".........RRR..RRRRRDDDDD",
+        ".............RRRRRRR....",
+        "........................",
     };
 
     private static Dictionary<string, Vector2> places;
@@ -44,7 +47,7 @@ public class RedFeather : MonoBehaviour {
         own = new GameObject("Red feather").AddComponent<SpriteRenderer>();
         own.transform.SetParent(body.transform, false);
         // Turned about the quill. A picture made while playing needs a material of its own.
-        own.sprite = Sprite.Create(dots, new Rect(0, 0, wide, high), new Vector2(1f, 0.21f), PixelWorld.DotsPerUnit);
+        own.sprite = Sprite.Create(dots, new Rect(0, 0, wide, high), new Vector2(1f, 0.2f), PixelWorld.DotsPerUnit);
         own.sharedMaterial = plain = new Material(PixelWorld.Plain);
         own.sortingLayerID = body.sortingLayerID;
         own.sortingOrder = body.sortingOrder;

@@ -123,6 +123,12 @@ book['road'] = [0., END + 1.]
 for n, q in (('left', [(SL, TOP), (SL, FOOT), (SR, FOOT), (SR, TOP)]), ('stone l', [(L, HIGH), (L, TOP), (SL, TOP)]), ('stone r', [(SR, TOP), (R, TOP), (R, HIGH)]), ('lid', [(SL, TOP), (SR, TOP)])):
     book['solids'].append(dict(name=n, line=[float(v) for a in q for v in a], through=n == 'lid', closed=False))
 book['swift'] = [float(L), float(R), float(TOP)]
+# In from the sky and out again. The arch is on the left: whoever runs to the first wall does not run out. The rope is only there once he has landed.
+def arch(p): d = np.hypot((w.xx - 14) / 13., np.minimum(0, w.yy - 15) / 14.) < 1; p.put(d, '8e8cae'); q = np.hypot((w.xx - 14) / 10., np.minimum(0, w.yy - 15) / 11.) < 1; p.put(q, '0f0d1a'); p.put(q & (w.yy > 40), '241c34')
+def rope(p):
+    x = 12 + 2 * np.sin(w.yy / 14.); p.put(np.abs(w.xx - x) < 1.6, 'c8b48a'); p.put((np.abs(w.xx - x) < 1.6) & (w.yy % 5 < 2), '7a6448'); p.poly([(13, 6), (30, 11), (13, 18)], 'd62430'); p.poly([(13, 14), (24, 14), (13, 18)], '8a1626')
+piece('arch', 28, 52, arch); put('arch', SL - .3, FOOT, 1); piece('rope', 32, 72, rope); book['rope'] = [R - 1.8, float(TOP)]
+book['doors'] = [dict(name='Out', id='Swift_1', to='Sky', target='Spires_4', at=[25., FOOT + .9], offset=[-2.8, .3], size=[.4, 2.4]), dict(name='Down', id='Swift_2', to='Sky', target='Spires_4', at=[R - 4., TOP + .9], offset=[3., 1.], size=[.6, 4.])]
 json.dump(book, open((O or f'{ROOT}/Tools/art/pixel') + '/place_Swift.json', 'w'))
 o = Image.new('RGBA', (WIDE * D, HIGH * D), (55, 68, 122, 255))
 for q in sorted(book['pieces'] + [dict(file=t['file'], at=t['at'], order=2) for t in book['thorns']], key=lambda q: q['order']): im = art[q['file']]; o.alpha_composite(im, (max(0, int(q['at'][0] * D)), max(0, HIGH * D - int(q['at'][1] * D) - im.height)))
