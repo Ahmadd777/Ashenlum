@@ -30,6 +30,9 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     public float Normalized => Mathf.Clamp01((float)hp / maxHp);
     public System.Action OnDied;
 
+    // For a fight that starts over without the place being loaded again.
+    public void Refill() { hp = maxHp; safeUntil = 0f; }
+
     private void Awake() {
         hp = maxHp;
         if (sprite != null) mat = sprite.material;

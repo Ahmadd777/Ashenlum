@@ -13,7 +13,7 @@ public class WaxKing : RegionBoss {
     [SerializeField] private LastGift gift;
     [SerializeField] private float strides = 10f, hurries = 13f, flees = 14f, charges = 32f;
     [SerializeField] private float apart = 2.4f, volley = 0.62f;
-    [Tooltip("How long he rests between two moves, in each part")] [SerializeField] private float[] rests = { 0.25f, 0.14f, 0.05f };
+    [Tooltip("How long he rests between two moves, in each part")] [SerializeField] private float[] rests = { 0.42f, 0.24f, 0.1f };
 
     private static readonly string[] Coats = { "a", "b", "c" };
     // The bit of life he keeps: he is not killed, he is taken from or given to.
@@ -179,7 +179,7 @@ public class WaxKing : RegionBoss {
         int times = phase + 1;
         for (int n = 0; n < times; n++) {
             Face();
-            float tell = Windup(n == 0 ? 0.42f : 0.16f);
+            float tell = Windup(n == 0 ? 0.46f : 0.26f);
             Squash(1.2f, 0.82f);
             clips.Play("throwtell", tell);
             if (n == 0) SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
@@ -191,7 +191,8 @@ public class WaxKing : RegionBoss {
             marker.enabled = false;
             SoundManager.PlayFrom(SoundId.BossSlam, transform.position);
             Shake(0.2f, 1.8f);
-            yield return Hit(phase == 1 ? sweepBig : sweepSmall, 0.08f);
+            // The shadow says where he comes down, so nothing beyond the shadow may hurt.
+            yield return Hit(sweepSmall, 0.06f);
         }
         float x = Inside(transform.position.x + facing * 8f);
         if (Mathf.Abs(x - transform.position.x) < 6f) x = Inside(transform.position.x - facing * 8f);

@@ -58,7 +58,9 @@ public class SwiftRoad : MonoBehaviour {
         GameManager.Instance.SaveNow();
     }
 
-    public void Fall() {
+    public void Fall() => Fall(perch);
+
+    public void Fall(Vector2 back) {
         if (rb == null || Time.time - last < 0.15f) return;
         last = Time.time;
         Vector2 at = rb.position;
@@ -70,7 +72,7 @@ public class SwiftRoad : MonoBehaviour {
         Lay(at);
         SoundManager.PlayFrom(SoundId.LampOut, at);
         if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.08f);
-        hero.Arrive(perch, Vector2.zero, Vector2.zero, true, (0, 1f));
+        hero.Arrive(back, Vector2.zero, Vector2.zero, true, (0, 1f));
         hero.Fresh();
     }
 

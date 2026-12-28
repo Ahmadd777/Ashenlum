@@ -120,6 +120,21 @@ public abstract class RegionBoss : MonoBehaviour {
         fight = StartCoroutine(Fight());
     }
 
+    // Everything as before the fight.
+    protected void Anew() {
+        StopAllCoroutines();
+        fight = act = null;
+        staggerFor = 0f;
+        phase = 1;
+        last = null;
+        bag.Clear();
+        Doing = "";
+        BossBar.Hide();
+        health.Refill();
+        Still();
+        clips.Play("idle");
+    }
+
     private IEnumerator Fight() {
         yield return Enter();
         contact.gameObject.SetActive(true);

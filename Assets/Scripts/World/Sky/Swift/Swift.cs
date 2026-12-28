@@ -21,7 +21,12 @@ public class Swift : RegionBoss {
     private PlayerHealth his;
     private Collider2D body;
     private Gloom gloom;
-    private bool risen;
+    private bool risen, lost;
+    private Vector2 home;
+    private RegionEncounter room;
+
+    // What the ones who try it will count.
+    public static int Tries => tries;
 
     public bool Open => hurtbox.enabled;
     // For the test player: where it is safe, if there is such a place just now.
@@ -39,6 +44,7 @@ public class Swift : RegionBoss {
     protected override void Awake() {
         base.Awake();
         health.Holds = 0.5f;
+        home = transform.position;
         gloom = new GameObject("Gloom").AddComponent<Gloom>();
         gloom.Wear(plain);
         gloom.Other = transform;
@@ -98,13 +104,31 @@ public class Swift : RegionBoss {
         if (!risen && health.Normalized <= 0.505f) yield return Rises();
     }
 
+    // No black picture, no walk back: the line stands white for a breath, and he is at the edge of the stone again.
+    private IEnumerator Lost() {
+        SoundManager.Play(SoundId.HitTaken);
+        if (TimeManager.Instance != null) TimeManager.Instance.HitStop(0.3f);
+        Shake(0.25f, 2.4f);
+        yield return new WaitForSeconds(0.12f);
+        if (SwiftRoad.Here != null) SwiftRoad.Here.Fall(new Vector2(Left + 3.4f, Floor + 0.86f));
+        Clear();
+        visual.gameObject.SetActive(true);
+        gloom.Deep = 0f;
+        risen = lost = false;
+        health.Holds = 0.5f;
+        transform.position = home;
+        if (room == null) foreach (RegionEncounter e in FindObjectsByType<RegionEncounter>(FindObjectsSortMode.None)) room = e;
+        Anew();
+        if (room != null) room.Again();
+    }
+
     // LINES
 
     private bool Hurts(SwiftLine l) => his != null && body != null && his.CurrentHP > 0 && l.Meets(body.bounds);
 
     private void Strike(SwiftLine l) {
         l.Strike();
-        if (Hurts(l)) his.TakeDamage(50, transform.position);
+        if (!lost && Hurts(l)) { lost = true; StartCoroutine(Lost()); }
     }
 
     private IEnumerator Fly(Vector2 to) {
@@ -178,7 +202,7 @@ public class Swift : RegionBoss {
             // Every line comes down somewhere on the stone near him, so that standing still is never the answer.
             float down = Mathf.Lerp(him - 11f, him + 11f, (i + Random.value) / n), lean = Random.Range(-13f, 13f);
             if (i == 0) down = him;
-            Vector2 a = new(down - lean, Floor + 20f), b = new(down + lean * 0.12f, Floor - 2.4f);
+            Vector2 a = new(down - lean, Floor + 20f), b = new(down + lean * 0.12f, Floor);
             if (SwiftLine.Off(safe, a, b) < 1.7f || SwiftLine.Off(safe + Vector2.up * 1.4f, a, b) < 1.5f) { if (i == 0 && Mathf.Abs(lean) < 1f) i++; continue; }
             SwiftLine l = SwiftLine.Draw(a, b, tell, plain);
             lines.Add(l);

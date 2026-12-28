@@ -4,7 +4,7 @@ import os, sys, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 import numpy as np; from PIL import Image
 import worlds as w; from worlds import Pic
 from street_foes import ROOT
-D, WIDE, HIGH, TOP, L, R = 16, 56, 92, 70, 8, 48; O = os.environ.get('SWIFT_OUT'); OUT = O or f'{ROOT}/Assets/Sprites/Pixel/Places/Swift'; os.makedirs(OUT, exist_ok=True); art = {}
+D, WIDE, HIGH, TOP, L, R = 16, 56, 120, 98, 8, 48; O = os.environ.get('SWIFT_OUT'); OUT = O or f'{ROOT}/Assets/Sprites/Pixel/Places/Swift'; os.makedirs(OUT, exist_ok=True); art = {}
 book = dict(box=[0, 0, WIDE, HIGH], start=[25., 6.9], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[dict(name='Nobody Lands Here', at=[0, 0, WIDE, HIGH], view=[0, 0, WIDE, HIGH])], thorns=[], perches=[], road=[0., 0.], doors=[], things=[], seeds=[], throats=[], ins=[], streams=[], tied=[])
 def piece(name, W, H, fn):
     w.size(int(W), int(H)); p = Pic(); fn(p); a = np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')]); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im
@@ -45,7 +45,7 @@ piece('horn', 44, 20 * D, horn); put('horn', L - 2.4, TOP - .3, 2); put('horn', 
 # THE ROAD. A shaft in the needle, 12 wide. free: where the wall can be held (side, low, high); everything else on the walls is thorn.
 SL, SR, FOOT = 22, 34, 6
 free = [(1, 9, 14), (-1, 14, 18.5), (1, 19.5, 23.5), (-1, 25, 29), None, (1, 37, 41), (-1, 42.5, 46), (1, 48, 51), (-1, 53.5, 56.5)]
-rests = [(24, 30, 32.)]                                  # a perch in the middle of the way: left, right, height
+rests = [(24, 30, 32.), (29, 34, 60.)]                                  # a perch in the middle of the way: left, right, height
 def wall(side):
     def draw(p):
         g = np.random.default_rng(4 + side); y, x = w.yy, w.xx; face = w.W - 1 - x if side < 0 else x; row = np.floor(y / 15.).astype(int); off = (row % 2) * 17
@@ -69,7 +69,7 @@ def thorns(n, side):                                     # black, with a red poi
 def thorn(side, lo, hi):
     n = f'thorn_{len(book["thorns"])}'; piece(n, 20, (hi - lo) * D, thorns(len(book['thorns']) + 1, side)); x = SL if side < 0 else SR - 20 / D
     book['thorns'].append(dict(file=n, at=[x, float(lo)], box=[(SL if side < 0 else SR - .75), lo + .15, (SL + .75 if side < 0 else SR), hi - .15], to=[], round=0., ahead=0., pogo=False))
-END = 60.
+END = 88.
 for side in (-1, 1):
     y = 10. if side < 0 else FOOT + 1.
     for f in sorted([f for f in free if f and f[0] == side], key=lambda f: f[1]):
@@ -79,16 +79,25 @@ for side in (-1, 1):
 def ledge(p): m = w.yy < 14 - 5 * np.abs(np.sin(w.xx * .21)) * (w.yy > 6); p.put(m, '4c4a68'); p.put(m & (w.yy < 4), 'cfcbdc'); p.put(m & (w.yy == 4), '302d48')
 for i, (a, b, y) in enumerate(rests): piece(f'ledge_{i}', (b - a) * D, 16, ledge); put(f'ledge_{i}', a, y - 1, 1); book['solids'].append(dict(name=f'rest {i}', line=[float(a), float(y), float(b), float(y)], through=True, closed=False)); book['perches'].append(dict(x=(a + b) / 2., y=float(y), wide=float(b - a), first=False, top=False))
 book['perches'].insert(0, dict(x=25., y=float(FOOT), wide=4., first=True, top=False))
-def plume(p):                                            # his own: black with one hot edge
-    for i in range(12): t = i / 11.; h = 2.4 * np.sin(np.pi * min(1, t * .9 + .12)); p.put((np.abs(w.xx - 1 - i) < .6) & (np.abs(w.yy - 3 + t * 1.2) < h), '14101e')
-    p.line([(1, 3), (12, 2)], 'ff8a3c', 1)
-piece('feather', 14, 7, plume)
+def plume(p):                                            # his own: black, a hot edge, big enough to be counted from the ground
+    for i in range(20): t = i / 19.; h = 3.6 * np.sin(np.pi * min(1, t * .88 + .14)); p.put((np.abs(w.xx - 2 - i) < .6) & (np.abs(w.yy - 6 + t * 2) < h + 1), 'ff8a3c')
+    for i in range(20): t = i / 19.; h = 3.6 * np.sin(np.pi * min(1, t * .88 + .14)); p.put((np.abs(w.xx - 2 - i) < .6) & (np.abs(w.yy - 6 + t * 2) < h), '1c1626')
+    p.line([(1, 6), (21, 4)], 'ffd08a', 1)
+piece('feather', 24, 12, plume)
+# STRETCH TWO. Balls of thorn that go to and fro. Struck from above they throw him up; touched they end it. Each is 4 to 4.6 higher than the last.
+def ball(p):
+    g = np.random.default_rng(9); c = 18.
+    for i in range(22): a = i / 22. * 2 * np.pi; r = 13 + g.integers(0, 4); q = (c + np.cos(a) * r, c + np.sin(a) * r); b = [(c + np.cos(a + d) * 9, c + np.sin(a + d) * 9) for d in (-.17, .17)]; p.poly([b[0], q, b[1]], '14101e'); p.put(np.hypot(w.xx - q[0], w.yy - q[1]) < 1.9, 'e02c34')
+    r = np.hypot(w.xx - c, w.yy - c); p.put(r < 10, '14101e'); p.put((r < 7.6) & (w.xx + w.yy < 2 * c - 3), '3a3458'); p.put((r < 3), 'ff8a3c'); p.put(r < 1.6, 'fff0c8')
+piece('ball', 36, 36, ball)
+def blade(x0, x1, y, round_, ahead): r = 36 / D / 2; book['thorns'].append(dict(file='ball', at=[x0 - r, y - r], box=[x0 - .62, y - .62, x0 + .62, y + .62], to=[float(x1), float(y)], round=round_, ahead=ahead, pogo=True))
+blade(28, 28, 66.5, 0., 0.); blade(26, 31, 70.9, 2.6, 0.); blade(31, 25, 75.2, 2.3, .15); blade(25.5, 30.5, 79.6, 1.9, .4); blade(30, 26, 84., 1.6, .1)
 # the last ledge and the way out onto the stone: a slit in the roof on the left
 piece('ledge_top', 5 * D, 16, ledge); put('ledge_top', SR - 5, END - 1, 1); book['solids'].append(dict(name='last', line=[SR - 5., END, float(SR), END], through=True, closed=False)); book['perches'].append(dict(x=SR - 2.5, y=END, wide=4., first=False, top=True))
 book['road'] = [0., END + 1.]
 for n, q in (('left', [(SL, TOP), (SL, FOOT), (SR, FOOT), (SR, TOP)]), ('stone l', [(L, HIGH), (L, TOP), (SL, TOP)]), ('stone r', [(SR, TOP), (R, TOP), (R, HIGH)]), ('lid', [(SL, TOP), (SR, TOP)])):
     book['solids'].append(dict(name=n, line=[float(v) for a in q for v in a], through=n == 'lid', closed=False))
-book['things'] = [dict(kind='rest', id='swift_perch', what='Nobody Lands Here', x=12., y=float(TOP))]; book['swift'] = [float(L), float(R), float(TOP)]
+book['swift'] = [float(L), float(R), float(TOP)]
 json.dump(book, open((O or f'{ROOT}/Tools/art/pixel') + '/place_Swift.json', 'w'))
 o = Image.new('RGBA', (WIDE * D, HIGH * D), (55, 68, 122, 255))
 for q in sorted(book['pieces'] + [dict(file=t['file'], at=t['at'], order=2) for t in book['thorns']], key=lambda q: q['order']): im = art[q['file']]; o.alpha_composite(im, (max(0, int(q['at'][0] * D)), max(0, HIGH * D - int(q['at'][1] * D) - im.height)))

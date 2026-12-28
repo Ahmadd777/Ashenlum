@@ -56,6 +56,13 @@ public class RegionEncounter : MonoBehaviour {
         boss.Begin();
     }
 
+    // He lost, and stands in front of it again.
+    public void Again() {
+        started = false;
+        SetGates(false);
+        MusicDirector.FightOver();
+    }
+
     private void Won() {
         MusicDirector.FightOver();
         if (stillPicture) PixelFrame.LetGo();

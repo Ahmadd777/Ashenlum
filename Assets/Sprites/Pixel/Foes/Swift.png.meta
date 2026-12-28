@@ -85,7 +85,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -96,12 +96,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -120,10 +120,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,375 +148,375 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Swift_0
+      name: idle_0
       rect:
         serializedVersion: 2
-        x: 29
-        y: 219
-        width: 50
-        height: 46
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 184
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 05698b9a34fcd4920800000000000000
-      internalID: 2976262818278970960
+      spriteID: 7f94c8e87be5ec142a6a343095754c9b
+      internalID: -1050388209
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_1
+      name: idle_1
       rect:
         serializedVersion: 2
-        x: 135
-        y: 219
-        width: 56
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 112
+        y: 184
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 365e9ad6d3875c650800000000000000
-      internalID: 6252535862901990755
+      spriteID: f4ad34e8e325cfa41ba21242bc59bbf0
+      internalID: -1893776317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_2
+      name: idle_2
       rect:
         serializedVersion: 2
-        x: 253
-        y: 201
-        width: 50
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 224
+        y: 184
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5bc98cc141f25c7a0800000000000000
-      internalID: -6357623535534826315
+      spriteID: 5d3bbc4d268d7804099fec1f03bca4b6
+      internalID: -1892748949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_3
+      name: idle_3
       rect:
         serializedVersion: 2
-        x: 359
-        y: 219
-        width: 56
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 336
+        y: 184
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3629044b6333f2a0800000000000000
-      internalID: -6704958884428569028
+      spriteID: c65b14b0df05a2b4ab1f137b3fdfd783
+      internalID: 970560824
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_4
+      name: tell_0
       rect:
         serializedVersion: 2
-        x: 462
-        y: 217
-        width: 65
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 184
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e69345a20cde8720800000000000000
-      internalID: 2850457518092818148
+      spriteID: 59e2e8461537beb4cb2a5d90ca9b08fd
+      internalID: -396788640
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_5
+      name: tell_1
       rect:
         serializedVersion: 2
-        x: 575
-        y: 216
-        width: 63
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 560
+        y: 184
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d08cd96e5e4df040800000000000000
-      internalID: 4682985354945134808
+      spriteID: e33faf5a47a540c478c3b242af1f70f9
+      internalID: 404013491
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_6
+      name: line_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 128
-        width: 69
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 92
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3e7fd12c798969830800000000000000
-      internalID: 4077614290194790371
+      spriteID: f55f95002869e714399e94068618495a
+      internalID: 1060042334
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_7
+      name: line_1
       rect:
         serializedVersion: 2
-        x: 121
-        y: 127
-        width: 70
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 112
+        y: 92
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec62dfd334e3b67b0800000000000000
-      internalID: -5230018083736967474
+      spriteID: 02adf94cfaebffe4ca2931329b362ad4
+      internalID: -2085187814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_8
+      name: turn_0
       rect:
         serializedVersion: 2
-        x: 252
-        y: 110
-        width: 46
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 224
+        y: 92
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0ed2f5f0f73559cd0800000000000000
-      internalID: -2552041808651670048
+      spriteID: 2d3cfc867706afe4f86ab4ec274ee683
+      internalID: 1343992780
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_9
+      name: turn_1
       rect:
         serializedVersion: 2
-        x: 358
-        y: 108
-        width: 50
-        height: 70
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 336
+        y: 92
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 541fcf855980e2d00800000000000000
-      internalID: 949706008957874501
+      spriteID: f24f3b84ffae92c43b74ff9e29d10ac1
+      internalID: -1574297023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_10
+      name: cry_0
       rect:
         serializedVersion: 2
-        x: 475
-        y: 115
-        width: 51
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 92
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d679fa183caef21f0800000000000000
-      internalID: -1067376461248227475
+      spriteID: 8f6c4a2417752f84993277b3930b4af6
+      internalID: 1946654053
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_11
+      name: cry_1
       rect:
         serializedVersion: 2
-        x: 586
-        y: 114
-        width: 51
-        height: 68
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 560
+        y: 92
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6416700cbc7bbfe60800000000000000
-      internalID: 7997187649054400838
+      spriteID: a7e9565f9570ac34ea0f6f915eb49949
+      internalID: 979137064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_12
+      name: stagger_0
       rect:
         serializedVersion: 2
-        x: 30
-        y: 28
-        width: 55
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9682fb92563648630800000000000000
-      internalID: 3928374061117155433
+      spriteID: 06dcc5c669257a641b41e0a68e1b9343
+      internalID: 308187755
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_13
+      name: stagger_1
       rect:
         serializedVersion: 2
-        x: 144
-        y: 26
-        width: 56
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 112
+        y: 0
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1e547e6d759ea8960800000000000000
-      internalID: 7605147484245411297
+      spriteID: 4723860b6a1c8cb4f897af0c6c718195
+      internalID: -463958377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_14
+      name: dead_0
       rect:
         serializedVersion: 2
-        x: 251
-        y: 26
-        width: 51
-        height: 58
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 224
+        y: 0
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5414bcd8efe1ef1f0800000000000000
-      internalID: -1009335187834977979
+      spriteID: 22af073465ba4d24ba50e05341661320
+      internalID: 995220479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_15
+      name: dead_1
       rect:
         serializedVersion: 2
-        x: 358
-        y: 35
-        width: 57
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 336
+        y: 0
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df871d7a14a0a2e40800000000000000
-      internalID: 5632325561084901629
+      spriteID: 2f7c6012a91a99647ab4a269c62110c4
+      internalID: -549278425
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swift_16
+      name: dead_2
       rect:
         serializedVersion: 2
-        x: 470
-        y: 35
-        width: 57
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 0
+        width: 112
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7b46f781c03b97ae0800000000000000
-      internalID: -1551011732120443721
+      spriteID: 3cf0b9ff89a75d64190478ea154c5cfb
+      internalID: 971486251
       vertices: []
       indices: 
       edges: []
@@ -525,7 +525,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d5de221fef17c62429482f6344d9280d
     internalID: 0
     vertices: []
     indices: 
@@ -535,23 +535,23 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Swift_0: 2976262818278970960
-      Swift_1: 6252535862901990755
-      Swift_10: -1067376461248227475
-      Swift_11: 7997187649054400838
-      Swift_12: 3928374061117155433
-      Swift_13: 7605147484245411297
-      Swift_14: -1009335187834977979
-      Swift_15: 5632325561084901629
-      Swift_16: -1551011732120443721
-      Swift_2: -6357623535534826315
-      Swift_3: -6704958884428569028
-      Swift_4: 2850457518092818148
-      Swift_5: 4682985354945134808
-      Swift_6: 4077614290194790371
-      Swift_7: -5230018083736967474
-      Swift_8: -2552041808651670048
-      Swift_9: 949706008957874501
+      cry_0: 1946654053
+      cry_1: 979137064
+      dead_0: 995220479
+      dead_1: -549278425
+      dead_2: 971486251
+      idle_0: -1050388209
+      idle_1: -1893776317
+      idle_2: -1892748949
+      idle_3: 970560824
+      line_0: 1060042334
+      line_1: -2085187814
+      stagger_0: 308187755
+      stagger_1: -463958377
+      tell_0: -396788640
+      tell_1: 404013491
+      turn_0: 1343992780
+      turn_1: -1574297023
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

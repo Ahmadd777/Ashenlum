@@ -88,3 +88,6 @@ MonoBehaviour:
   - id: wax_stairs
     displayName: 
     scene: Wax
+  - id: swift_perch
+    displayName: Nobody Lands Here
+    scene: Swift

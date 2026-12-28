@@ -74,7 +74,8 @@ public class KingWatch : MonoBehaviour {
     private void TickHunter(StabilityState stability, PlayerHealth health) {
         if (Hunting) return;
 
-        lowClock = stability == StabilityState.Low ? lowClock + Time.deltaTime : 0f;
+        // On the needle everybody is at one point of life all the time, and that is hard enough.
+        lowClock = stability == StabilityState.Low && SwiftRoad.Here == null ? lowClock + Time.deltaTime : 0f;
         if (lowClock < HunterAfter) return;
 
         lowClock = 0f;

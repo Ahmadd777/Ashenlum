@@ -4,7 +4,7 @@ using UnityEngine;
 public class SwiftLine : MonoBehaviour {
     private const float Wide = 0.55f;
     private static Sprite dot;
-    private SpriteRenderer look;
+    private SpriteRenderer look, rim;
     private Vector2 a, b;
     private float born, tell, cutAt = -1f;
 
@@ -29,7 +29,15 @@ public class SwiftLine : MonoBehaviour {
         l.look = l.gameObject.AddComponent<SpriteRenderer>();
         l.look.sprite = dot;
         l.look.sharedMaterial = plain;
-        l.look.sortingOrder = 46;
+        // Above the dark of the last part: a warning nobody can see is no warning.
+        l.look.sortingOrder = 61;
+        // A dark edge on both sides: one half of the sky here is nearly white.
+        l.rim = new GameObject("Rim").AddComponent<SpriteRenderer>();
+        l.rim.transform.SetParent(l.transform, false);
+        l.rim.sprite = dot;
+        l.rim.sharedMaterial = plain;
+        l.rim.sortingOrder = 60;
+        l.rim.color = new Color(0.1f, 0.02f, 0.08f, 0.85f);
         l.transform.position = (from + to) * 0.5f;
         l.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(to.y - from.y, to.x - from.x) * Mathf.Rad2Deg);
         l.Update();
@@ -59,13 +67,18 @@ public class SwiftLine : MonoBehaviour {
         float long_ = Vector2.Distance(a, b);
         if (!Cut) {
             float k = Mathf.Clamp01((Time.time - born) / tell);
-            transform.localScale = new Vector3(long_, 0.07f, 1f);
-            look.color = k > 0.7f ? Color.white : new Color(1f, 0.25f, 0.28f, 0.45f + 0.55f * k);
+            // The last third is broad: that is the moment to be gone.
+            float wide = k > 0.66f ? 0.19f : 0.125f;
+            transform.localScale = new Vector3(long_, wide, 1f);
+            rim.transform.localScale = new Vector3(1f, (wide + 0.13f) / wide, 1f);
+            look.color = k > 0.66f ? new Color(1f, 0.16f, 0.2f) : new Color(0.93f, 0.2f, 0.26f, 0.6f + 0.4f * k);
             return;
         }
         float t = (Time.time - cutAt) / 0.16f;
         if (t >= 1f) { Destroy(gameObject); return; }
         transform.localScale = new Vector3(long_, Mathf.Lerp(Wide * 1.6f, 0.07f, t), 1f);
+        rim.transform.localScale = new Vector3(1f, 1.35f, 1f);
         look.color = new Color(1f, 1f, 1f, 1f - t * t);
+        rim.color = new Color(0.86f, 0.1f, 0.16f, 0.9f * (1f - t * t));
     }
 }
