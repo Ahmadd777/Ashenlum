@@ -127,6 +127,8 @@ public static class SwiftPlayer {
         bool ground = mv.LastOnGroundTime > 0f && Mathf.Abs(v.y) < 1f, right = me.x > 33.4f, wall = !ground && (right || me.x < 22.6f);
         if (ground && me.y > climbed) { Up("UP THE ROAD"); return o; }
         if (ground) { next = !tower && me.y > 31.5f ? 5 : 0; second = false; }
+        // From the back of the ledge he comes to the wall too low: a run-up first.
+        if (tower && ground && me.x < 26.2f) { o.move.x = 1f; return o; }
         // On a new patch: let go of the button first, or the next jump is never pressed.
         if (wall) for (int i = next; i < holds.Length; i++) if (holds[i][0] == (right ? 1f : -1f) && me.y > holds[i][1] - 0.2f && me.y < holds[i][2] + 0.6f) { next = i + 1; second = false; press = 0f; gap = 0.04f; break; }
         float[] p = holds[Mathf.Min(next, holds.Length - 1)], here = wall && next > 0 ? holds[next - 1] : null;

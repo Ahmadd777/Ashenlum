@@ -47,6 +47,7 @@ public class PixelHero : MonoBehaviour {
         hero.whole = PixelSheet.Load("Hero");
         hero.burning = PixelSheet.Load("HeroHot");
         PixelShadow.Under(state.gameObject, body);
+        RedFeather.On(body);
         return hero;
     }
 

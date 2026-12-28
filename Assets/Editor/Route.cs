@@ -14,7 +14,7 @@ using UnityEngine.SceneManagement;
 //   duel 90 (fights the Weigher that long, or until one of them is down) | run 34 | leap 66 | hop 0.4 | hold 1 0.5 | strike 3 | land | cross Town
 // What happened stands in <route>.log, a line for every step, and DONE at the end.
 public static class Route {
-    private const int Wide = 1280, High = 720, Rate = 30, StillEvery = 8;
+    private const int Wide = 1280, High = 720, Rate = 30, Steps = 60, StillEvery = 8;
 
     private static float way;
     private static bool jump, strike, use, watching;
@@ -917,9 +917,10 @@ public static class Route {
     }
 
     private static void Begin() {
-        if (Time.captureFramerate == Rate) return;
+        if (Time.captureFramerate == Steps) return;
         frame = 0;
-        Time.captureFramerate = Rate;
+        // The game runs at 60 as for a player, the film takes every second picture: at 30 the test player misjudged the same jump for ever.
+        Time.captureFramerate = Steps;
         GameManager.Instance.StartCoroutine(Shoot());
     }
 
@@ -952,9 +953,13 @@ public static class Route {
     private static IEnumerator Shoot() {
         var small = new Texture2D(Wide, High, TextureFormat.RGBA32, false);
         var to = new Color32[Wide * High];
-        while (Time.captureFramerate == Rate) {
+        bool skip = false;
+        while (Time.captureFramerate == Steps) {
             yield return new WaitForEndOfFrame();
-            if (Time.captureFramerate != Rate) break;
+            if (Time.captureFramerate != Steps) break;
+            if (heard != null) Hear();
+            skip = !skip;
+            if (skip) continue;
             bool still = stills != null && frame % StillEvery == 0;
             if (film != null || still) {
                 Texture2D t = ScreenCapture.CaptureScreenshotAsTexture();
@@ -967,7 +972,6 @@ public static class Route {
                 small.SetPixels32(to);
                 small.Apply();
                 film?.AddFrame(small);
-                if (heard != null) Hear();
                 if (still) File.WriteAllBytes($"{stills}/{frame / StillEvery:000}.png", small.EncodeToPNG());
             }
             frame++;
