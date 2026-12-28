@@ -91,3 +91,6 @@ MonoBehaviour:
   - id: swift_perch
     displayName: Nobody Lands Here
     scene: Swift
+  - id: spires_needle_checkpoint
+    displayName: Nobody Lands Here
+    scene: Sky
