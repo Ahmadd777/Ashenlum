@@ -4,8 +4,7 @@ using UnityEngine;
 // Her young flew away one after the other, so she nailed the sky down. She does not come down to him: this fight is won in the air.
 // In the nest she only passes through it:
 //   Swoop    she leaves the picture, the air along the floor begins to run, and she comes through with her claws open. He jumps over her.
-//   Gale     from one end she blows him to the other, with stones in the wind.
-//   Kites    her young come down on red threads. One that sticks in the floor can be struck loose, and that hurts her more than any blade.
+//   Pounce   over him and down on him, three times. She throws nothing any more (2026-12-28).
 // Then the storm takes both of them up over the clouds, and there is no floor any more, only her young, and none of them carries him for long:
 //   Pass     the same swoop, at the height he stands at. Then she hangs beside another kite than his, and he has to get there.
 //   Rise     the air under him runs upwards, and she comes up through it. Whatever kite was there is gone.
@@ -30,7 +29,7 @@ public class Matriarch : RegionBoss {
     [SerializeField] private StepKite stepPrefab;
     [Tooltip("The air under him, before she comes up")] [SerializeField] private WindStream under;
     [Tooltip("The middle of the picture down in the nest, and up there")] [SerializeField] private Vector2 low, high;
-    [SerializeField] private float passSpeed = 30f, riseSpeed = 34f, hangs = 2.1f, lift = 26f;
+    [SerializeField] private float passSpeed = 40f, riseSpeed = 44f, hangs = 1.6f, lift = 26f;
     [SerializeField] private int falls = 10;
 
     // Where the young hang, seen from the middle of the picture. Every way between two of them is one jump.
@@ -38,14 +37,13 @@ public class Matriarch : RegionBoss {
     private static readonly Vector2[] four = { new(-13f, -1.4f), new(-4.5f, -4.8f), new(4.5f, -1.4f), new(13f, -4.8f) };
 
     [Header("Moves")]
-    [SerializeField] private float swoopSpeed = 33f;
+    [SerializeField] private float swoopSpeed = 42f;
     [SerializeField] private float outside = 7f, push = 7.5f, blows = 3.6f, freed = 7f;
 
     private PlayerMovement legs;
     private bool swings, thrown;
     private float swing;
     private Vector2 at;
-    private Coroutine rain;
     private Rigidbody2D him;
     private PlayerHealth his;
     private Vector2 look;
@@ -59,7 +57,7 @@ public class Matriarch : RegionBoss {
     protected override float Margin => 3.5f;
     protected override int Part => health.Normalized <= 0.4f ? 3 : health.Normalized <= 0.78f ? 2 : 1;
     protected override float[] Marks => new[] { 0.78f, 0.4f };
-    protected override string[] Moves(int phase) => phase == 1 ? new[] { "Swoop", "Gale", "Kites" } : phase == 2 ? new[] { "Pass", "Rise", "Pull" } : new[] { "Pass", "Rise", "Pull", "Young" };
+    protected override string[] Moves(int phase) => phase == 1 ? new[] { "Swoop", "Pounce" } : phase == 2 ? new[] { "Pass", "Rise", "Pull" } : new[] { "Pass", "Rise", "Pull", "Young" };
     protected override string Opener(int phase) => phase == 3 ? "Young" : "Pass";
 
     protected override void Quiet() {
@@ -92,7 +90,7 @@ public class Matriarch : RegionBoss {
 
     protected override IEnumerator Do(string move) {
         Knows();
-        yield return move == "Swoop" ? Swoop() : move == "Gale" ? Gale() : move == "Kites" ? Kites() : move == "Pass" ? Pass() : move == "Rise" ? Rise() : move == "Pull" ? Pull() : Young();
+        yield return move == "Swoop" ? Swoop() : move == "Pounce" ? Pounce() : move == "Pass" ? Pass() : move == "Rise" ? Rise() : move == "Pull" ? Pull() : Young();
     }
 
     private void Knows() {
@@ -114,9 +112,9 @@ public class Matriarch : RegionBoss {
 
     private IEnumerator Up() {
         Face();
-        clips.Play("crouch", Windup(0.6f));
+        clips.Play("crouch", Windup(0.36f));
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
-        yield return new WaitForSeconds(Windup(0.6f));
+        yield return new WaitForSeconds(Windup(0.36f));
         clips.Play("fly");
         SoundManager.Play(SoundId.Gust);
     }
@@ -136,8 +134,8 @@ public class Matriarch : RegionBoss {
         yield return Up();
         int side = transform.position.x > Middle ? 1 : -1;
         Face(side);
-        yield return Fly(new Vector2(side > 0 ? Right + outside : Left - outside, Floor + 9f), 0.75f);
-        for (int i = 0, n = phase == 3 ? 2 : 1; i < n; i++) {
+        yield return Fly(new Vector2(side > 0 ? Right + outside : Left - outside, Floor + 9f), 0.42f);
+        for (int i = 0, n = 2; i < n; i++) {
             int way = -side;
             // First the air runs, then she comes.
             WindStream warn = warns[way > 0 ? 0 : 1];
@@ -146,7 +144,7 @@ public class Matriarch : RegionBoss {
             Face(way);
             clips.Play("swoop");
             transform.position = new Vector3(side > 0 ? Right + outside : Left - outside, Floor, 0f);
-            yield return new WaitForSeconds(Windup(0.85f));
+            yield return new WaitForSeconds(Windup(i == 0 ? 0.55f : 0.36f));
             claws.gameObject.SetActive(true);
             float end = side > 0 ? Left - outside : Right + outside;
             // The last time she stays, at the far end.
@@ -154,6 +152,7 @@ public class Matriarch : RegionBoss {
             float stop = side > 0 ? Left + 5f : Right - 5f;
             while ((end - transform.position.x) * way > 0f && !(stays && (stop - transform.position.x) * way < 0f)) {
                 transform.position += Vector3.right * (way * swoopSpeed * Time.deltaTime);
+                Trail();
                 yield return null;
             }
             claws.gameObject.SetActive(false);
@@ -164,7 +163,7 @@ public class Matriarch : RegionBoss {
         SoundManager.Play(SoundId.WardenSlam);
         Shake(0.2f, 1.4f);
         // Her claws have to let go of the floor first.
-        yield return new WaitForSeconds(0.9f);
+        yield return new WaitForSeconds(0.6f);
         clips.Play("idle");
     }
 
@@ -197,7 +196,6 @@ public class Matriarch : RegionBoss {
             // One of them goes, the others spread out, and now they swing.
             StepKite.All[StepKite.All.Count - 1].Leave();
             StepKite.All.RemoveAt(StepKite.All.Count - 1);
-            rain ??= StartCoroutine(Rain());
             yield return new WaitForSeconds(1f);
             yield break;
         }
@@ -281,10 +279,10 @@ public class Matriarch : RegionBoss {
     }
 
     private IEnumerator Pass() {
-        for (int i = 0, n = phase == 3 ? 2 : 1; i < n; i++) {
+        for (int i = 0, n = phase; i < n; i++) {
             int way = i == 0 ? transform.position.x > look.x ? -1 : 1 : -facing;
             clips.Play("fly");
-            if (i == 0) yield return Fly(new Vector2(look.x - way * 27f, look.y + 2f), 0.7f);
+            if (i == 0) yield return Fly(new Vector2(look.x - way * 27f, look.y + 2f), 0.45f);
             Face(way);
             // As high as the kite under him, however high he is jumping.
             StepKite carrier = His();
@@ -295,26 +293,27 @@ public class Matriarch : RegionBoss {
             SoundManager.Play(SoundId.MatriarchDive);
             clips.Play("swoop");
             transform.position = new Vector3(look.x - way * 27f, y - 1.2f, 0f);
-            yield return new WaitForSeconds(Windup(0.9f));
+            yield return new WaitForSeconds(Windup(i == 0 ? 0.65f : 0.45f));
             claws.gameObject.SetActive(true);
             while ((look.x + way * 27f - transform.position.x) * way > 0f) {
                 transform.position += Vector3.right * (way * passSpeed * Time.deltaTime);
+                Trail();
                 yield return null;
             }
             claws.gameObject.SetActive(false);
             warn.gameObject.SetActive(false);
         }
-        yield return Hang(0.7f, Windup(hangs));
+        yield return Hang(0.4f, Windup(hangs));
     }
 
     private IEnumerator Rise() {
         clips.Play("fly");
-        yield return Fly(new Vector2(transform.position.x, look.y - 19f), 0.7f);
+        yield return Fly(new Vector2(transform.position.x, look.y - 19f), 0.45f);
         under.gameObject.SetActive(true);
         SoundManager.Play(SoundId.MatriarchDive);
-        float x = player.position.x, tell = Windup(1f);
+        float x = player.position.x, tell = Windup(0.8f);
         for (float t = 0f; t < tell; t += Time.deltaTime) {
-            if (t < tell - 0.42f) x = Mathf.Clamp(player.position.x, look.x - 16f, look.x + 16f);
+            if (t < tell - 0.36f) x = Mathf.Clamp(player.position.x, look.x - 16f, look.x + 16f);
             under.transform.position = new Vector3(x, look.y - 13f, 0f);
             yield return null;
         }
@@ -325,25 +324,26 @@ public class Matriarch : RegionBoss {
         claws.gameObject.SetActive(true);
         while (transform.position.y < look.y + 4f) {
             transform.position += Vector3.up * (riseSpeed * Time.deltaTime);
+            Trail();
             foreach (StepKite k in StepKite.All)
                 if (k.Up && Mathf.Abs(k.transform.position.x - x) < 3.4f && Mathf.Abs(k.transform.position.y - transform.position.y - 2f) < 1.5f) k.Lose(new Vector2(k.transform.position.x > x ? 4f : -4f, 16f));
             yield return null;
         }
         claws.gameObject.SetActive(false);
         under.gameObject.SetActive(false);
-        yield return Hang(0.6f, Windup(hangs));
+        yield return Hang(0.4f, Windup(hangs));
     }
 
     private IEnumerator Pull() {
         clips.Play("fly");
         float side = player.position.x > look.x ? -1f : 1f;
-        yield return Fly(new Vector2(look.x + side * 11f, look.y + 1f), 0.7f);
+        yield return Fly(new Vector2(look.x + side * 11f, look.y + 1f), 0.45f);
         Face();
         hook.gameObject.SetActive(true);
         foreach (Transform l in links) l.gameObject.SetActive(true);
         swings = true;
         swing = 0f;
-        float tell = Windup(1f);
+        float tell = Windup(0.75f);
         clips.Play("aim", tell);
         SoundManager.PlayFrom(SoundId.WardenHeat, transform.position);
         StepKite prey = His();
@@ -375,7 +375,7 @@ public class Matriarch : RegionBoss {
         thrown = false;
         hook.gameObject.SetActive(false);
         foreach (Transform l in links) l.gameObject.SetActive(false);
-        yield return Hang(0.6f, Windup(hangs));
+        yield return Hang(0.4f, Windup(hangs));
     }
 
     // Threads come down on all of them but one. The one without a thread is his.
@@ -391,12 +391,13 @@ public class Matriarch : RegionBoss {
             Instantiate(kitePrefab, Vector3.zero, Quaternion.identity).Fall(k.Home.x, k.Home.y, k.Home.x > look.x ? 1 : -1, 1.15f, this);
             yield return new WaitForSeconds(0.12f);
         }
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1.5f);
         health.Holds = 0f;
-        yield return Hang(0.6f, Windup(hangs));
+        yield return Hang(0.4f, Windup(hangs));
     }
 
-    private void LateUpdate() {
+    protected override void LateUpdate() {
+        base.LateUpdate();
         // Up there she cannot stand.
         if (Aloft && clips.Now == "idle") clips.Play("fly");
         if (!swings && !thrown) return;
@@ -418,71 +419,44 @@ public class Matriarch : RegionBoss {
         }
     }
 
-    private IEnumerator Gale() {
+    // Over him, down on him, and up again: three times, and the last time her claws stay in the floor for a moment.
+    private IEnumerator Pounce() {
         yield return Up();
-        bool left = player.position.x > Middle;
-        yield return Land(left ? Left + 4f : Right - 4f, 0.8f);
-        Face(left ? 1 : -1);
-        clips.Play("crouch", Windup(0.8f));
-        SoundManager.Play(SoundId.MatriarchCry);
-        yield return new WaitForSeconds(Windup(0.8f));
-        clips.Play("beat");
-        WindStream gale = gales[left ? 0 : 1];
-        gale.gameObject.SetActive(true);
-        float next = 0.5f, beats = 0f;
-        bool high = Random.value < 0.5f;
-        for (float t = 0f; t < blows; t += Time.deltaTime) {
-            legs.Gust = facing * push * Mathf.Clamp01(t / 0.3f);
-            if ((beats -= Time.deltaTime) < 0f) { beats = 0.45f; SoundManager.Play(SoundId.MatriarchGust); Shake(0.12f, 0.6f); }
-            if ((next -= Time.deltaTime) < 0f) {
-                next = phase == 1 ? 0.85f : 0.68f;
-                // One to jump over, one to stay under.
-                Instantiate(stonePrefab, new Vector3(left ? Left - 3f : Right + 3f, Floor + (high ? 3.7f : 0.7f), 0f), Quaternion.identity).Fly(new Vector2(facing * 15f, 0f));
-                high = !high;
+        for (int i = 0; i < 3; i++) {
+            yield return Fly(new Vector2(Inside(player.position.x), Floor + 8.5f), i == 0 ? 0.42f : 0.3f);
+            float x = transform.position.x, hold = i == 0 ? 0.34f : 0.2f;
+            for (float t = 0f; t < hold; t += Time.deltaTime) {
+                x = Mathf.MoveTowards(x, Inside(player.position.x), 12f * Time.deltaTime);
+                transform.position = new Vector3(x, Floor + 8.5f, 0f);
+                Mark(x, 0.4f + 0.6f * t / hold);
+                yield return null;
             }
-            yield return null;
+            Face();
+            clips.Play("swoop");
+            Squash(0.84f, 1.2f);
+            SoundManager.Play(SoundId.MatriarchDive);
+            claws.gameObject.SetActive(true);
+            while (transform.position.y > Floor + 0.05f) {
+                transform.position = new Vector3(x, Mathf.MoveTowards(transform.position.y, Floor, 46f * Time.deltaTime), 0f);
+                Trail();
+                yield return null;
+            }
+            claws.gameObject.SetActive(false);
+            marker.enabled = false;
+            clips.Play("land", 0.3f);
+            Squash(1.28f, 0.76f);
+            SoundManager.Play(SoundId.WardenSlam);
+            Shake(0.2f, 1.6f);
+            yield return new WaitForSeconds(i == 2 ? 0.65f : 0.14f);
+            clips.Play("fly");
         }
-        legs.Gust = 0f;
-        gale.gameObject.SetActive(false);
-        // Out of breath.
-        clips.Play("land", 1f);
-        yield return new WaitForSeconds(1f);
         clips.Play("idle");
-    }
-
-    private IEnumerator Kites() {
-        yield return Up();
-        yield return Fly(new Vector2(Middle, Floor + 8.5f), 0.7f);
-        SoundManager.Play(SoundId.MatriarchCry);
-        for (int wave = 0, waves = phase == 3 ? 2 : 1; wave < waves; wave++) {
-            int n = 3 + phase;
-            float apart = 5.2f, him = Mathf.Clamp(player.position.x, Left + 2f, Right - 2f);
-            for (int i = 0; i < n; i++) {
-                // The first on him, the next to both sides, further and further out.
-                float x = him + (i + 1) / 2 * apart * (i % 2 == 0 ? 1f : -1f);
-                if (x < Left + 1f || x > Right - 1f) continue;
-                Instantiate(kitePrefab, Vector3.zero, Quaternion.identity).Fall(x, Floor, x > Middle ? 1 : -1, 0.9f, this);
-                yield return new WaitForSeconds(0.2f);
-            }
-            yield return new WaitForSeconds(1.2f);
-        }
-        yield return Land(player.position.x > Middle ? Left + 6f : Right - 6f, 0.8f);
-        yield return new WaitForSeconds(0.4f);
     }
 
     // One of them is loose.
     public void Lost(Vector2 where) {
         if (!Fighting || health.IsDead) return;
         health.TakeDamage(Mathf.RoundToInt(freed), where);
-    }
-
-    // What the nest passes on its way up falls past it.
-    private IEnumerator Rain() {
-        while (true) {
-            yield return new WaitForSeconds(Random.Range(3.4f, 4.6f));
-            float x = Mathf.Clamp(player.position.x + Random.Range(-4f, 4f), look.x - 18f, look.x + 18f);
-            Instantiate(stonePrefab, new Vector3(x, look.y + 13f, 0f), Quaternion.identity).Drop(look.y - 10.5f, 1f);
-        }
     }
 
     protected override void Cleared() {

@@ -41,6 +41,7 @@ book['candles'] = [36., 6, 15., -1., 2., 1.2, 0,   63., 6, 15., 2., 2., 1.2, 0, 
                    131., 36, 6., -1, 1., .8, 1,   136., 36, 11., -1, 1., .8, 1,   141., 36, 16., -1, 1., .8, 1,   146., 36, 21., -1, 1., .8, 1,   151., 36, 26., -1, 1., .8, 1]
 book['folk'] = ['Snuffer', 'Candle Bearer', 'Snuffer']; book['folk_at'] = [51., 6., 84., 18., 99., 6.]
 book['stairs'] = [126., 36., 6.]                         # who crosses this line lights them all
+book['things'] = [dict(kind='rest', id='wax_stairs', what='', x=123.6, y=36.)]
 book['pool'] = [float(POOL[0]), float(POOL[1]), 6.]
 json.dump(book, open((os.environ.get('WAX_OUT') or f'{ROOT}/Tools/art/pixel') + '/place_Wax.json', 'w'), indent=0); print(len(art), 'pictures')
 

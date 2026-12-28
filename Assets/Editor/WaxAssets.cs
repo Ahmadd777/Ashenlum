@@ -78,18 +78,23 @@ public static class WaxAssets {
         hurt.transform.SetParent(visual, false);
         BoxCollider2D box = M.Box(hurt, new Vector2(0f, 2f), new Vector2(2.4f, 4f), true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 190);
-        EnemyHitbox contact = M.Hitbox(visual, "Contact", go.layer, new Vector2(0f, 1.4f), new Vector2(1.8f, 2.4f), 10);
+        M.Set(health, "sprite", sr, "maxHp", 260);
+        EnemyHitbox contact = M.Hitbox(visual, "Contact", go.layer, new Vector2(0f, 1.4f), new Vector2(1.8f, 2.4f), 8);
         SpriteRenderer marker = M.Renderer(new GameObject("Shadow"), null, 4, AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"));
         marker.transform.SetParent(go.transform, false);
         var glow = M.Light(go.transform, "Glow", new Vector2(0.6f, 2f), 5f, 0.8f);
         glow.color = new Color(1f, 0.75f, 0.4f);
         LumenDropper lumens = M.Dropper(go.transform, 120, 150);
+        var asks = new GameObject("Give") { layer = LayerMask.NameToLayer("Default") };
+        asks.transform.SetParent(go.transform, false);
+        M.Box(asks, new Vector2(0f, 1f), new Vector2(5f, 3f), true);
+        WorldBuilder.Prompt(asks.transform, new Vector2(0f, 3.4f));
+        var gift = asks.AddComponent<LastGift>();
         WaxKing boss = go.AddComponent<WaxKing>();
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
-            "title", "The King of Light", "cry", (int)SoundId.MatriarchCry, "phase2At", 0.63f, "phase3At", 0.25f, "flame", flame, "crownFlame", Thrown(), "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"),
-            "sweepBig", M.Hitbox(visual, "Sleeve", Blow, new Vector2(3f, 1.3f), new Vector2(3.8f, 2.6f), 18),
-            "sweepSmall", M.Hitbox(visual, "Half a sleeve", Blow, new Vector2(2.1f, 1f), new Vector2(2.8f, 2f), 14));
+            "title", "The King of Light", "cry", (int)SoundId.MatriarchCry, "phase2At", 0.63f, "phase3At", 0.25f, "flame", flame, "crownFlame", Thrown(), "gift", gift, "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"),
+            "sweepBig", M.Hitbox(visual, "Sleeve", Blow, new Vector2(3f, 1.3f), new Vector2(3.8f, 2.6f), 14),
+            "sweepSmall", M.Hitbox(visual, "Half a sleeve", Blow, new Vector2(2.1f, 1f), new Vector2(2.8f, 2f), 12));
         Save(go);
     }
 

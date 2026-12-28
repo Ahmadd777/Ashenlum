@@ -734,10 +734,10 @@ MonoBehaviour:
   cry: 114
   phase2At: 0.68
   phase3At: 0.34
-  beat:
-  - 0.7
-  - 0.5
-  - 0.35
+  pause:
+  - 0.28
+  - 0.2
+  - 0.12
   windupScale:
   - 1
   - 0.9
@@ -759,18 +759,18 @@ MonoBehaviour:
   lasts: 020000000200000003000000
   dry: 45
   stranded: 1.5
-  hunts: 1.7
-  huntSpeed: 11
-  stillTime: 0.8
-  againAfter: 0.9
-  floats: 0.35
+  hunts: 0.95
+  huntSpeed: 17
+  stillTime: 0.52
+  againAfter: 0.4
+  floats: 0.5
   fillTime: 0.95
   flight: 1.05
   pull: 30
   apart: 4.6
-  backTime: 1
-  skimSpeed: 28
-  dazed: 0.6
+  backTime: 0.6
+  skimSpeed: 38
+  dazed: 0.35
   drains: []
   crawl:
   - 3.4
@@ -782,13 +782,13 @@ MonoBehaviour:
   flung: 6
   letsGo: 3
   bears: 0.55
-  walk: 9
-  aimTime: 0.8
-  secondAim: 0.5
+  walk: 13
+  aimTime: 0.5
+  secondAim: 0.28
   after: 0.45
-  crouchTime: 0.85
+  crouchTime: 0.48
   leap: 7
-  leapTime: 0.8
+  leapTime: 0.56
 --- !u!1 &5587257278517120025
 GameObject:
   m_ObjectHideFlags: 0

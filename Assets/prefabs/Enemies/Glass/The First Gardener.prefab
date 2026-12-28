@@ -696,10 +696,10 @@ MonoBehaviour:
   cry: 92
   phase2At: 0.68
   phase3At: 0.34
-  beat:
-  - 0.7
-  - 0.5
-  - 0.35
+  pause:
+  - 0.28
+  - 0.2
+  - 0.12
   windupScale:
   - 1
   - 0.9
@@ -722,27 +722,25 @@ MonoBehaviour:
   temper: 3
   throws: 12
   nearest: 8
-  walk: 6.5
+  walk: 11
   hurry:
-  - 1
-  - 1.2
-  - 1.65
+  - 0.7
+  - 0.85
+  - 1.05
   comesFor: 1.5
   cutsFrom: 8.5
-  noticeTime: 0.45
-  tellTime: 0.9
-  lungeSpeed: 34
-  lungeFor: 7
-  shutFor: 0.12
-  liftTime: 0.75
-  secondTell: 0.5
-  aimTime: 0.8
+  noticeTime: 0.28
+  tellTime: 0.52
+  plantTell: 0.8
+  lungeSpeed: 40
+  lungeFor: 6
+  shutFor: 0.05
+  liftTime: 0.5
+  secondTell: 0.24
+  aimTime: 0.46
   leap: 4.6
-  leapTime: 0.62
+  leapTime: 0.5
   over: 3.4
-  shakeTime: 0.85
-  sowsFrom: 8
-  sowsEvery: 10
 --- !u!1 &7221232723757154399
 GameObject:
   m_ObjectHideFlags: 0

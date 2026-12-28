@@ -6,7 +6,7 @@ using UnityEngine;
 // It never lies about and waits. Struck while it stands ready it turns the blade aside and answers at once. It is open for the half second after its own
 // blows, from behind, and when both strike in the same moment: then the blades meet and it is thrown back.
 //   CUT    it runs up, one stroke, and a second one the other way
-//   DASH   low, straight through him; later it sends a wave back from where it stops
+//   DASH   low, straight through him and back through him, once more in every part
 //   DIVE   over his head and down, through the ice: that is how it gets to the other side
 // While it is on the other side it walks foot against foot with him, and then:
 //   UNDER  it knocks, the ice cracks where he stands, and it comes up through it
@@ -23,7 +23,7 @@ public class OtherSelf : RegionBoss {
 
     [Header("Moves")]
     [SerializeField] private float runs = 15f;
-    [SerializeField] private float dashes = 25f, dives = 36f, high = 8.5f, warns = 0.85f, gapes = 4.5f, follows = 1.5f, bare = 0.55f, meets = 0.3f, reels = 0.9f, answers = 0.34f, caught = 1.8f, knockEvery = 0.62f;
+    [SerializeField] private float dashes = 25f, dives = 36f, high = 8.5f, warns = 0.85f, gapes = 4.5f, follows = 1.5f, bare = 0.55f, meets = 0.3f, reels = 0.9f, answers = 0.46f, caught = 1.8f, knockEvery = 0.62f;
 
     private bool below, given, turned;
     private float strikesAt = -9f;
@@ -101,7 +101,7 @@ public class OtherSelf : RegionBoss {
 
     // Between two moves it circles him. It does not sleep.
     protected override IEnumerator Rest() {
-        float time = phase == 1 ? 0.55f : phase == 2 ? 0.4f : 0.3f;
+        float time = phase == 1 ? 0.2f : phase == 2 ? 0.12f : 0.06f;
         for (float t = 0f; t < time && !turned; t += Time.deltaTime) { if (!Apart) Face(); yield return null; }
     }
 
@@ -154,6 +154,7 @@ public class OtherSelf : RegionBoss {
         float from = transform.position.x;
         for (float t = 0f; t < time; t += Time.deltaTime) {
             float k = t / time;
+            Trail();
             Go(from + way * (1f - (1f - k) * (1f - k)), Floor);
             yield return null;
         }
@@ -173,90 +174,79 @@ public class OtherSelf : RegionBoss {
         yield return Spent(bare);
     }
 
+    // Two blades, three, four: only the first is announced, the rest follow as fast as his own.
     private IEnumerator Cut() {
         yield return Near(4.6f, 1.1f);
         if (turned) { yield return Answer(); yield break; }
-        Face();
-        clips.Play("tell", Windup(0.62f));
-        strikesAt = Time.time + Windup(0.62f);
-        SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
-        yield return new WaitForSeconds(Windup(0.62f));
-        turned = false;
-        clips.Play("cut", 0.3f);
-        SoundManager.PlayFrom(SoundId.MirrorSlash, transform.position);
-        StartCoroutine(Hit(blade, 0.14f));
-        yield return Slides(facing * 4.2f, 0.2f);
-        yield return new WaitForSeconds(0.12f);
-        if (!Apart) {
+        for (int n = 0; n <= phase; n++) {
+            if (Apart) break;
             Face();
-            clips.Play("tell2", Windup(0.5f));
-            strikesAt = Time.time + Windup(0.5f);
-            yield return new WaitForSeconds(Windup(0.5f));
-            clips.Play("cut2", 0.3f);
+            float tell = Windup(n == 0 ? 0.44f : n == phase ? 0.3f : 0.2f);
+            clips.Play(n % 2 == 0 ? "tell" : "tell2", tell);
+            strikesAt = Time.time + tell;
+            if (n == 0) SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
+            yield return new WaitForSeconds(tell);
+            if (n == 0) turned = false;
+            clips.Play(n % 2 == 0 ? "cut" : "cut2", 0.2f);
             SoundManager.PlayFrom(SoundId.MirrorSlash, transform.position);
-            StartCoroutine(Hit(back, 0.14f));
-            yield return Slides(facing * 3.4f, 0.2f);
-            yield return new WaitForSeconds(0.1f);
+            StartCoroutine(Hit(n % 2 == 0 ? blade : back, 0.12f));
+            yield return Slides(facing * (n == phase ? 5f : 3.6f), 0.16f);
         }
         yield return Spent(bare);
     }
 
+    // Through him, and back through him. Once more for every part of the fight.
     private IEnumerator Dash() {
         // It needs room for that.
         if (Gap < 5f) {
             Face();
             float away = Mathf.Abs(transform.position.x - Left) > Mathf.Abs(Right - transform.position.x) ? -1f : 1f;
             clips.Play("leap", 0.2f);
-            yield return Arc(new Vector2(Inside(transform.position.x + away * 8f), Floor), 2.6f, 0.42f);
+            yield return Arc(new Vector2(Inside(transform.position.x + away * 8f), Floor), 2.6f, 0.3f);
         }
-        Face();
-        clips.Play("low", Windup(0.72f));
-        SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
-        yield return new WaitForSeconds(Windup(0.72f));
-        clips.Play("dash");
-        SoundManager.PlayFrom(SoundId.MirrorDash, transform.position);
-        body.gameObject.SetActive(true);
-        float to = Inside(player.position.x + facing * 6f);
-        while (Mathf.Abs(to - transform.position.x) > 0.3f) {
-            Go(Mathf.MoveTowards(transform.position.x, to, dashes * Time.deltaTime), Floor);
-            yield return null;
-        }
-        body.gameObject.SetActive(false);
-        clips.Play("brake", 0.2f);
-        yield return new WaitForSeconds(0.2f);
-        if (phase > 1 && !Apart) {
-            // The wave comes back from where it stopped.
+        for (int n = 0; n < phase && !Apart; n++) {
             Face();
-            clips.Play("tell2", Windup(0.42f));
-            yield return new WaitForSeconds(Windup(0.42f));
-            clips.Play("cut2", 0.28f);
-            SoundManager.PlayFrom(SoundId.MirrorSlam, transform.position);
-            Wave(transform.position.x + facing * 1.4f, facing);
-            yield return new WaitForSeconds(0.28f);
+            float tell = Windup(n == 0 ? 0.48f : 0.34f);
+            clips.Play("low", tell);
+            if (n == 0) SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
+            yield return new WaitForSeconds(tell);
+            clips.Play("dash");
+            SoundManager.PlayFrom(SoundId.MirrorDash, transform.position);
+            body.gameObject.SetActive(true);
+            float to = Inside(player.position.x + facing * 6f);
+            while (Mathf.Abs(to - transform.position.x) > 0.3f) {
+                Go(Mathf.MoveTowards(transform.position.x, to, dashes * Time.deltaTime), Floor);
+                Trail();
+                yield return null;
+            }
+            body.gameObject.SetActive(false);
+            clips.Play("brake", 0.1f);
+            yield return new WaitForSeconds(0.1f);
         }
         yield return Spent(bare);
     }
 
     private IEnumerator Dive() {
         Face();
-        clips.Play("low", 0.3f);
-        yield return new WaitForSeconds(0.3f);
+        clips.Play("low", 0.2f);
+        yield return new WaitForSeconds(0.2f);
         clips.Play("leap", 0.3f);
         SoundManager.PlayFrom(SoundId.Jump, transform.position);
         Vector2 from = transform.position;
-        for (float t = 0f; t < 0.42f; t += Time.deltaTime) {
-            float k = t / 0.42f;
+        for (float t = 0f; t < 0.3f; t += Time.deltaTime) {
+            float k = t / 0.3f;
+            Trail();
             Go(Mathf.Lerp(from.x, Over(player.position.x), k * k * (3f - 2f * k)), Floor + high * (1f - (1f - k) * (1f - k)));
             yield return null;
         }
         // It hangs over him and lets him see where it will come down.
         float x = Over(player.position.x);
         ComesAt = x;
-        clips.Play("hang", Windup(0.5f));
+        clips.Play("hang", Windup(0.36f));
         SoundManager.PlayFrom(SoundId.EnemyDive, transform.position);
-        for (float t = 0f; t < Windup(0.5f); t += Time.deltaTime) {
+        for (float t = 0f; t < Windup(0.36f); t += Time.deltaTime) {
             Go(Mathf.MoveTowards(transform.position.x, x, 14f * Time.deltaTime), Floor + high);
-            Mark(x, 0.4f + 0.6f * t / Windup(0.5f));
+            Mark(x, 0.4f + 0.6f * t / Windup(0.36f));
             yield return null;
         }
         marker.enabled = false;
@@ -264,16 +254,15 @@ public class OtherSelf : RegionBoss {
         heel.gameObject.SetActive(true);
         while (transform.position.y > Floor + 0.1f) {
             Go(x, Mathf.MoveTowards(transform.position.y, Floor, dives * Time.deltaTime));
+            Trail();
             yield return null;
         }
         heel.gameObject.SetActive(false);
         ComesAt = float.NaN;
         Shake(0.25f, 1.8f);
         SoundManager.PlayFrom(SoundId.MirrorSlam, transform.position);
-        Wave(x + 1.2f, 1);
-        Wave(x - 1.2f, -1);
         bool open = ThinIce.Here != null && (ThinIce.Here.Break(x, 0.02f, gapes) || ThinIce.Here.Open(x));
-        if (!open) { clips.Play("land", 0.2f); yield return new WaitForSeconds(0.2f); yield return Spent(bare); yield break; }
+        if (!open) { clips.Play("land", 0.12f); yield return new WaitForSeconds(0.12f); yield return Answer(); yield break; }
 
         // Through. It comes out on the other side like he would.
         yield return null;
@@ -298,8 +287,6 @@ public class OtherSelf : RegionBoss {
         }
         return x;
     }
-
-    private void Wave(float x, int way) => Instantiate(wave, new Vector3(x, Floor, 0f), Quaternion.identity).Run(way);
 
     private void Surprised() {
         clips.Play("stagger", 0.4f);

@@ -177,3 +177,28 @@ What building them taught:
 
 Rules for the code: no boss may use the words "stuck" and "strike it back" except the Weigher. `RegionBoss` must not decide the parts, the start and the end for all of them.
 Before a boss is built, its row is read aloud against all others. If he does the same thing in two rows, one of them is wrong.
+
+## What was wrong with all of ours together (Ahmad, 2026-12-27) and the rule since then
+He said: all the same, all of them throw something, all of them far too slow, nothing flows. Looked up in the code, he was right: eight of nine threw things, and nearly every move was stand still, 0.6-1.0 s of warning, ONE blow, 0.5-0.9 s of rest, then 0.35-0.7 s of nothing.
+Different ideas do not make fights feel different when the rhythm is the same.
+- **Nobody throws, except the Librarian** (pens and pages are what she is) and the Lamp Eater at whoever hides under a roof.
+- **Blows come in strings.** First warning about half a second, the next ones 0.2-0.3 s, always in the same order: that is what he learns. One more blow in every part. The opening belongs to the end of the string.
+- **They come to him:** run, leap, dash, turn round and come back. Speed 10-15 on foot, 26-45 in a rush (he runs 13-16).
+- **Between two moves 0.05-0.3 s.** (`RegionBoss.pause`)
+- Weight and flow from code: `Squash`, `Trail`, `Chase`, `Rush`, `Leap` in `RegionBoss`.
+- A boss with one single move in a part used to do it once and then stand still for good (`Next()`); repaired.
+
+### First night of the fast bosses (2026-12-28, test player only, no person yet; he never heals)
+| Boss | before | now |
+|---|---|---|
+| Weigher | won 64 s, 84 life left | won 43 s, 24 left |
+| King | won 84 s, 90 left | kneels after 35 s, 12 left -> 260 life instead of 190, softer blows |
+| Other self | won 65 s, 1 left | lost at 41 s, it 90 of 150 -> answers a blow after .46 s instead of .34, second dash .34 instead of .26 |
+| Waker | lost | lost at 80 s, he 4 of 230 |
+| Gardener | won 93 s, 63 left | lost at 61 s, she 19 of 180 |
+| Lamp Eater | won 70 s, 40 left | lost at 64 s, she 57 of 170 |
+| Matriarch | won 112 s, 23 left | won 62 s, 2 left |
+| Librarian | won 88 s, 52 left | won 92 s, 16 left |
+
+Films: `Temp/film/versus.py` puts the old fight above and the new one below at the same moment: the quickest way to see whether anything really changed.
+A boss that ends in the last blow on both sides is what we want; one that is over in under 45 s is not a boss yet.

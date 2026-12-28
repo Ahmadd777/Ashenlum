@@ -5,7 +5,7 @@ using UnityEngine;
 // HIS BLADE IS NOT WHAT HURTS HER (Docs/study/bosses.md, 4). Struck, a red seed falls out of her apron, flies past him and takes root. If it is left to bloom, everything she ever cut
 // tears at her. So she leaves whatever she is doing and goes for it, and he has to keep her off it: a few blows in a row and she turns on him, for one attack. That is the time the plant needs.
 //   Low     shears along the ground, long. Jump it. What he grew in front of it is cut as well, so he does not stand before his own plant.
-//   High    she rises and cuts upwards. Stay on the ground, or step aside if he is over her.
+//   High    after him through the air with the shears up, and she comes down where he stood. Again and again: keep moving.
 //   Twice   low, round, and low again (part 3).
 //   Sow     from far away she throws bindweed round his plant. While that stands it does not grow: now he is the one who weeds (from part 2).
 // In part 3 two seeds fall at once, to both sides, and she runs. Every bloom stays and carries him: at the end the room is the garden she never allowed.
@@ -28,30 +28,27 @@ public class FirstGardener : RegionBoss {
     [SerializeField] private float throws = 12f, nearest = 8f;
 
     [Header("Round")]
-    [SerializeField] private float walk = 6.5f;
-    [Tooltip("How much faster she goes for a plant, per part")] [SerializeField] private float[] hurry = { 1f, 1.2f, 1.65f };
+    [SerializeField] private float walk = 11f;
+    [Tooltip("How much faster she goes for a plant, per part")] [SerializeField] private float[] hurry = { 0.7f, 0.85f, 1.05f };
     [SerializeField] private float comesFor = 1.5f;
     [SerializeField] private float cutsFrom = 8.5f;
-    [SerializeField] private float noticeTime = 0.45f;
+    [SerializeField] private float noticeTime = 0.28f;
 
     [Header("Low")]
-    [SerializeField] private float tellTime = 0.9f;
-    [SerializeField] private float lungeSpeed = 34f, lungeFor = 7f, shutFor = 0.12f;
-    [SerializeField] private float liftTime = 0.75f;
-    [SerializeField] private float secondTell = 0.5f;
+    [SerializeField] private float tellTime = 0.52f;
+    [Tooltip("When it is meant for a plant: he has to be able to save it")] [SerializeField] private float plantTell = 0.8f;
+    [SerializeField] private float lungeSpeed = 40f, lungeFor = 6f, shutFor = 0.05f;
+    [SerializeField] private float liftTime = 0.5f;
+    [SerializeField] private float secondTell = 0.24f;
 
     [Header("High")]
-    [SerializeField] private float aimTime = 0.8f;
-    [SerializeField] private float leap = 4.6f, leapTime = 0.62f;
+    [SerializeField] private float aimTime = 0.46f;
+    [SerializeField] private float leap = 4.6f, leapTime = 0.5f;
     [Tooltip("So far over her ground counts as over her")] [SerializeField] private float over = 3.4f;
-
-    [Header("Sow")]
-    [SerializeField] private float shakeTime = 0.85f;
-    [SerializeField] private float sowsFrom = 8f, sowsEvery = 10f;
 
     private SeedPod[] pods;
     private Sprout seen, bloomed;
-    private float air, sowAt;
+    private float air;
     private bool seated = true, named, tending, tearing;
     private int anger, sinceSeed = 1, blooms, owed, drawn;
 
@@ -91,7 +88,8 @@ public class FirstGardener : RegionBoss {
         contact.enabled = clips.Now == "walk" && !tending;
     }
 
-    private void LateUpdate() {
+    protected override void LateUpdate() {
+        base.LateUpdate();
         float ground = Mathf.Round(Floor * PixelWorld.DotsPerUnit) / PixelWorld.DotsPerUnit;
         transform.position = new Vector3(transform.position.x, ground + air, 0f);
     }
@@ -127,7 +125,7 @@ public class FirstGardener : RegionBoss {
     }
 
     protected override IEnumerator Rest() {
-        yield return new WaitForSeconds(Sprout.Nearest(transform.position.x) != null ? 0.08f : phase == 1 ? 0.6f : 0.4f);
+        yield return new WaitForSeconds(Sprout.Nearest(transform.position.x) != null ? 0.05f : phase == 1 ? 0.22f : 0.12f);
         // One that opened while she was still held by the last.
         if (owed > 0) Stagger(1f);
     }
@@ -140,7 +138,7 @@ public class FirstGardener : RegionBoss {
         if (Over) move = "High";
         if (plant == null) yield return Come(move == "High" ? 3f : cutsFrom);
         if (move == "High") yield return High();
-        else yield return Low(tellTime, move == "Twice");
+        else yield return Low(tellTime, phase);
     }
 
     private IEnumerator Come(float near) {
@@ -194,11 +192,6 @@ public class FirstGardener : RegionBoss {
             SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
             for (float t = 0f; t < noticeTime && anger < Patience; t += Time.deltaTime) yield return null;
         }
-        if (phase > 1 && Mathf.Abs(plant.X - transform.position.x) > sowsFrom && Time.time > sowAt && !plant.Choked) {
-            sowAt = Time.time + sowsEvery;
-            yield return Sow(plant);
-            yield break;
-        }
         clips.Play("walk");
         while (plant != null && plant.Grows && Mathf.Abs(plant.X - transform.position.x) > 5.2f) {
             if (named && anger >= Patience) yield break;
@@ -214,7 +207,7 @@ public class FirstGardener : RegionBoss {
             transform.position = new Vector3(x, transform.position.y, 0f);
             yield return null;
         }
-        yield return Low(tellTime * 0.95f, false, plant);
+        yield return Low(plantTell, 0, plant);
     }
 
     // The bloom opened. Everything she ever cut comes for her.
@@ -275,7 +268,7 @@ public class FirstGardener : RegionBoss {
 
     // HER SHEARS
 
-    private IEnumerator Low(float tell, bool again, Sprout plant = null) {
+    private IEnumerator Low(float tell, int more, Sprout plant = null) {
         if (plant == null) Face();
         else Face(plant.X >= transform.position.x ? 1 : -1);
         SoundManager.Play(SoundId.EnemyTell);
@@ -293,63 +286,49 @@ public class FirstGardener : RegionBoss {
         for (float t = 0f; t < 0.2f || !Mathf.Approximately(x, end); t += Time.deltaTime) {
             x = Mathf.MoveTowards(x, end, lungeSpeed * Time.deltaTime);
             transform.position = new Vector3(x, transform.position.y, 0f);
+            Trail();
             Sprout.Mow(start + facing * 1.5f, x + facing * 7.6f);
             yield return null;
         }
         yield return new WaitForSeconds(shutFor);
         low.gameObject.SetActive(false);
         SoundManager.Play(SoundId.Clang);
-        clips.Play("lift", liftTime);
-        if (again) {
-            yield return new WaitForSeconds(0.22f);
-            yield return Low(secondTell, false);
-        } else yield return new WaitForSeconds(liftTime);
-    }
-
-    private IEnumerator High() {
-        SoundManager.Play(SoundId.BruteTell);
-        clips.Play("aim", Windup(aimTime));
-        for (float t = 0f; t < Windup(aimTime); t += Time.deltaTime) {
-            // She shuffles after him until the glint. Then the place is decided.
-            if (t < Windup(aimTime) * 0.6f && Gap > 0.8f) {
-                Face();
-                transform.position = new Vector3(Inside(transform.position.x + facing * walk * 0.8f * Time.deltaTime), transform.position.y, 0f);
-            }
-            yield return null;
-        }
-        clips.Play("reach", 0.14f);
-        SoundManager.Play(SoundId.MirrorSlash);
-        high.gameObject.SetActive(true);
-        for (float t = 0f; t < leapTime; t += Time.deltaTime) {
-            float k = t / leapTime * 2f - 1f;
-            air = leap * (1f - k * k);
-            if (k > 0f) high.gameObject.SetActive(false);
-            yield return null;
-        }
-        air = 0f;
-        high.gameObject.SetActive(false);
-        SoundManager.Play(SoundId.BossSlam);
-        Shake(0.2f, 1.6f);
+        // Again and again, one more in every part, and each time she has turned to where he is now.
+        if (more > 0) { yield return Low(secondTell, more - 1); yield break; }
         clips.Play("lift", liftTime);
         yield return new WaitForSeconds(liftTime);
     }
 
-    // One on each side of his plant, and one where he stands.
-    private IEnumerator Sow(Sprout plant) {
-        SoundManager.Play(SoundId.BruteTell);
-        clips.Play("shake", Windup(shakeTime));
-        for (float t = 0f; t < Windup(shakeTime); t += Time.deltaTime) yield return null;
-        clips.Play("sow");
-        float at = plant != null ? plant.X : player.position.x;
-        Vector2 from = transform.position + new Vector3(hand.x * facing, hand.y, 0f);
-        float[] to = { at - 1.5f, at + 1.5f, player.position.x };
-        for (int i = 0; i < to.Length; i++) {
-            if (i == 2 && Mathf.Abs(to[i] - at) < 3f) break;
-            Instantiate(weedPrefab).Launch(from, Mathf.Clamp(to[i], Left + 0.8f, Right - 0.8f), 1f + 0.12f * i);
-            SoundManager.PlayFrom(SoundId.EnemyShot, from);
-            yield return new WaitForSeconds(0.09f);
+    // After him through the air, twice, three times, the shears up. Where he stood when she left the ground is where she comes down.
+    private IEnumerator High() {
+        for (int n = 0; n <= phase; n++) {
+            float aim = Windup(n == 0 ? aimTime : secondTell);
+            Face();
+            if (n == 0) SoundManager.Play(SoundId.BruteTell);
+            clips.Play("aim", aim);
+            Squash(1.15f, 0.85f);
+            yield return new WaitForSeconds(aim);
+            clips.Play("reach", 0.14f);
+            Squash(0.85f, 1.18f);
+            SoundManager.Play(SoundId.MirrorSlash);
+            high.gameObject.SetActive(true);
+            float from = transform.position.x, to = Inside(player.position.x);
+            for (float t = 0f; t < leapTime; t += Time.deltaTime) {
+                float k = t / leapTime * 2f - 1f;
+                air = leap * (1f - k * k);
+                transform.position = new Vector3(Mathf.Lerp(from, to, t / leapTime), transform.position.y, 0f);
+                Trail();
+                yield return null;
+            }
+            air = 0f;
+            high.gameObject.SetActive(false);
+            Squash(1.25f, 0.78f);
+            SoundManager.Play(SoundId.BossSlam);
+            Shake(0.2f, 1.6f);
+            yield return Hit(low, 0.08f);
         }
-        yield return new WaitForSeconds(0.7f);
+        clips.Play("lift", liftTime);
+        yield return new WaitForSeconds(liftTime);
     }
 
     protected override void Cleared() {

@@ -45,7 +45,8 @@ public class MirrorKnight : RegionBoss {
     }
 
     // The reflection wears whatever the knight wears, turned round.
-    private void LateUpdate() {
+    protected override void LateUpdate() {
+        base.LateUpdate();
         if (other.enabled) other.sprite = sprite.sprite;
     }
 

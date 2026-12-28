@@ -35,7 +35,7 @@ public abstract class RegionBoss : MonoBehaviour {
     [SerializeField] private float phase3At = 0.34f;
 
     [Header("Rhythm, per phase")]
-    [SerializeField] private float[] beat = { 0.7f, 0.5f, 0.35f };
+    [Tooltip("Between two moves. The real opening belongs to the end of a string of blows, not to every single one")] [SerializeField] private float[] pause = { 0.28f, 0.2f, 0.12f };
     [SerializeField] private float[] windupScale = { 1f, 0.9f, 0.82f };
 
     private readonly List<string> bag = new();
@@ -78,7 +78,7 @@ public abstract class RegionBoss : MonoBehaviour {
         Cry(0.8f);
         yield return new WaitForSeconds(1.2f);
     }
-    protected virtual IEnumerator Rest() { yield return new WaitForSeconds(beat[phase - 1]); }
+    protected virtual IEnumerator Rest() { yield return new WaitForSeconds(pause[phase - 1]); }
     protected void Named() => BossBar.Show(title, () => health == null || health.IsDead ? 0f : health.Normalized, Marks);
 
     // What it may do in this phase, and the one that opens it.
@@ -100,6 +100,12 @@ public abstract class RegionBoss : MonoBehaviour {
 
     // The opening after a move is the player's. Its body must not hurt whoever comes in to use it.
     protected virtual void Update() => contact.enabled = clips.Now != "spent" && clips.Now != "tired" && clips.Now != "stagger";
+
+    protected virtual void LateUpdate() {
+        if (squash == Vector2.one) return;
+        squash = Vector2.MoveTowards(squash, Vector2.one, 1.8f * Time.deltaTime);
+        visual.localScale = new Vector3(facing * squash.x, squash.y, 1f);
+    }
 
     protected virtual void OnDestroy() {
         if (health != null) health.OnDied -= Die;
@@ -155,7 +161,8 @@ public abstract class RegionBoss : MonoBehaviour {
         if (bag.Count == 0) bag.AddRange(Moves(phase));
         List<string> choices = bag.FindAll(m => m != last);
         if (choices.Count == 0) choices = new List<string>(System.Array.FindAll(Moves(phase), m => m != last));
-        return choices[Random.Range(0, choices.Count)];
+        // Who has only one move left does it again, or he would stand there for good.
+        return choices.Count == 0 ? last : choices[Random.Range(0, choices.Count)];
     }
 
     // Knocks it off its feet for a while. Moves call this, or the world does.
@@ -264,6 +271,63 @@ public abstract class RegionBoss : MonoBehaviour {
             yield return null;
         }
         Go(to.x, to.y);
+    }
+
+    // SPEED (asked for on 2026-12-28: every fight was stand, warn, one blow, rest). A boss runs at him, leaps at him and strings its blows together.
+    // Only the first blow of a string is announced at length; those after it come in the same order every time, and that is what he learns.
+    private Vector2 squash = Vector2.one;
+    private float nextImage;
+
+    protected void Squash(float wide, float high) => squash = new Vector2(wide, high);
+
+    protected void Trail() {
+        if (Time.time < nextImage) return;
+        nextImage = Time.time + 0.035f;
+        Afterimage.Of(sprite, new Color(1f, 1f, 1f, 0.45f));
+    }
+
+    // After him until he is within reach. It leans into the run and out of it, and turns when he has got past.
+    protected IEnumerator Chase(string clip, float reach, float speed, float most) {
+        clips.Play(clip);
+        float v = 0f;
+        for (float t = 0f; t < most && Gap > reach; t += Time.deltaTime) {
+            Face();
+            v = Mathf.MoveTowards(v, facing * speed, speed * 7f * Time.deltaTime);
+            Go(transform.position.x + v * Time.deltaTime, Floor);
+            yield return null;
+        }
+        Face();
+    }
+
+    // Along the floor in one go, with the box on that hurts.
+    protected IEnumerator Rush(float to, float speed, EnemyHitbox box, System.Action<float> passes = null) {
+        to = Inside(to);
+        Squash(1.25f, 0.85f);
+        if (box != null) box.gameObject.SetActive(true);
+        float x = transform.position.x, v = speed * 0.4f;
+        for (float t = 0f; t < 0.12f || !Mathf.Approximately(x, to); t += Time.deltaTime) {
+            v = Mathf.MoveTowards(v, speed, speed * 9f * Time.deltaTime);
+            x = Mathf.MoveTowards(x, to, v * Time.deltaTime);
+            Go(x, Floor);
+            Trail();
+            passes?.Invoke(x);
+            yield return null;
+        }
+        if (box != null) box.gameObject.SetActive(false);
+    }
+
+    protected IEnumerator Leap(float to, float high, float time) {
+        float from = transform.position.x;
+        to = Inside(to);
+        Squash(0.82f, 1.2f);
+        for (float t = 0f; t < time; t += Time.deltaTime) {
+            float k = t / time;
+            Go(Mathf.Lerp(from, to, k), Floor + high * 4f * k * (1f - k));
+            Trail();
+            yield return null;
+        }
+        Go(to, Floor);
+        Squash(1.28f, 0.76f);
     }
 
     protected IEnumerator Hit(EnemyHitbox box, float time) {

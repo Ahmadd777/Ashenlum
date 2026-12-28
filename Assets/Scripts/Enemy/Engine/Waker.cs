@@ -5,17 +5,14 @@ using UnityEngine;
 // He is IRON: a blade rings off him. What can hurt him hangs over the hall and falls on the beat, and he does not know it, because he goes to where the hero is and to
 // nothing else. So he has to be led: stand under a hammer, be gone when he comes down, and it takes a layer of iron off him. For the one bar it needs to rise again he lies
 // there and burns openly. Then he tears himself free, crows, the beat gets faster and one hammer more wakes up. After the third there is no iron left, only rods and fire.
-//   Peck    he comes as near as his beak reaches, leans back for two blows and hacks on the third. Never stuck: he is up again on the next blow.
-//   Leap    down for one, up for one, on to where the hero stood when he left the floor. From the second part on two fires run from where he lands.
-//   Coals   one on every blow, and they burn where they fall. A blow puts one out.
+//   Peck    he comes as near as his beak reaches, leans back for one blow and hacks from the next on, twice to every blow. Never stuck.
+//   Leap    down for one, up for one, on to where the hero stood when he left the floor. Two, three, four of them, one on every blow.
+//   Run     over the whole loft after him, under all the hammers, and round again on the blow. He spits nothing any more (2026-12-28).
 // Whoever burns himself (below a third of his life) has a blade hot enough to bite iron, for half.
 public class Waker : RegionBoss {
     [Header("His")]
     [SerializeField] private EnemyHitbox beak;
     [SerializeField] private EnemyHitbox feet;
-    [SerializeField] private Ember emberPrefab;
-    [SerializeField] private FloorFire firePrefab;
-    [SerializeField] private Vector2 mouth = new(4.2f, 5.6f);
     [Tooltip("What flies off him")] [SerializeField] private Sprite[] plates;
     [Tooltip("The tin chick that goes under the first hammer, and what is left of it")] [SerializeField] private Sprite[] chick, broken;
 
@@ -30,8 +27,9 @@ public class Waker : RegionBoss {
     [Tooltip("How high the hammer comes to rest on his back, and how far beside it he can be and still be hit")] [SerializeField] private float back = 3f, wide = 3f;
 
     [Header("Moves")]
-    [SerializeField] private float walk = 6f;
-    [SerializeField] private float peckReach = 4.6f, leap = 7f, pull = 30f, apart = 4.2f;
+    [SerializeField] private float walk = 11f;
+    [SerializeField] private float runs = 21f;
+    [SerializeField] private float peckReach = 4.6f, leap = 7f;
 
     // On a second try the chick has already been under it.
     private static bool met;
@@ -46,7 +44,7 @@ public class Waker : RegionBoss {
     protected override float Windup(float seconds) => seconds;
     protected override int Part => iron == layers ? 1 : iron > 0 ? 2 : 3;
     protected override float[] Marks => new float[0];
-    protected override string[] Moves(int phase) => phase == 1 ? new[] { "Peck", "Leap" } : phase == 2 ? new[] { "Peck", "Leap", "Coals" } : new[] { "Peck", "Leap", "Coals", "Leap" };
+    protected override string[] Moves(int phase) => phase == 1 ? new[] { "Peck", "Leap" } : phase == 2 ? new[] { "Peck", "Leap", "Run" } : new[] { "Peck", "Leap", "Run", "Leap" };
 
     protected override void Awake() {
         base.Awake();
@@ -153,11 +151,11 @@ public class Waker : RegionBoss {
 
     protected override IEnumerator Turns() { yield break; }
     // On the blow. Everything he does begins there.
-    protected override IEnumerator Rest() { yield return Beat.Wait(1); }
+    protected override IEnumerator Rest() { if (phase < 3) yield return Beat.Wait(1); }
 
     protected override IEnumerator Do(string move) {
         if (crows < layers - iron) move = "Crow";
-        yield return move == "Crow" ? Crow() : move == "Peck" ? Peck() : move == "Leap" ? Leap() : Coals();
+        yield return move == "Crow" ? Crow() : move == "Peck" ? Peck() : move == "Leap" ? Leap() : Runs();
         // One hammer can't hold him down for good: he has had his turn first.
         firm = false;
     }
@@ -197,81 +195,81 @@ public class Waker : RegionBoss {
         for (float t = 0f; t < 1f; t += Time.deltaTime / time) {
             float k = t * 2f - 1f;
             transform.position = new Vector3(Mathf.Lerp(from, to, t), Floor + high * (1f - k * k), 0f);
+            Trail();
             yield return null;
         }
         transform.position = new Vector3(to, Floor, 0f);
+        Squash(1.25f, 0.78f);
         clips.Play("land", 0.4f);
         SoundManager.Play(SoundId.BossSlam);
         Shake(0.3f, 2.4f);
     }
 
     private IEnumerator Peck() {
-        yield return Come(peckReach, 2f);
-        yield return Beat.Wait(1);
+        yield return Come(peckReach, 1.4f);
         Face();
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
-        clips.Play("aim", Beat.Seconds * 1.6f);
-        for (int to = Beat.Count + 2; Beat.Count < to;) {
-            if (Beat.Count < to - 1) Face();
+        clips.Play("aim", Beat.Seconds * 0.9f);
+        // Never less than most of a blow, or whoever is late on the beat gets no warning.
+        for (int to = Beat.Count + (Beat.Until < Beat.Seconds * 0.7f ? 2 : 1); Beat.Count < to;) {
+            Face();
             yield return null;
         }
-        // Without his iron he goes on hacking, one on every blow, and comes along with it.
-        for (int i = 0, n = phase == 3 ? 3 : 1; i < n; i++) {
+        for (int i = 0, n = phase + 1; i < n; i++) {
             if (i > 0) {
-                clips.Play("lift", Beat.Seconds * 0.5f);
+                clips.Play("lift", Beat.Seconds * 0.4f);
                 float from = transform.position.x;
-                for (int to = Beat.Count + 1; Beat.Count < to;) {
-                    X(Mathf.MoveTowards(transform.position.x, from + facing * 3f, 7f * Time.deltaTime));
+                for (float t = 0f; t < Beat.Seconds * 0.5f - 0.1f; t += Time.deltaTime) {
+                    X(Mathf.MoveTowards(transform.position.x, from + facing * 3f, 14f * Time.deltaTime));
                     yield return null;
                 }
             }
-            clips.Play("peck", 0.12f);
+            clips.Play("peck", 0.1f);
+            Squash(1.14f, 0.9f);
             SoundManager.Play(SoundId.WardenSlam);
             Shake(0.2f, 1.8f);
-            yield return Hit(beak, 0.16f);
+            yield return Hit(beak, 0.1f);
         }
-        yield return new WaitForSeconds(Beat.Until * 0.6f);
         clips.Play("lift", 0.3f);
-        yield return Beat.Wait(phase == 3 ? 2 : 1);
+        yield return Beat.Wait(1);
         clips.Play("idle");
     }
 
     private IEnumerator Leap() {
-        for (int i = 0, n = phase == 3 ? 2 : 1; i < n; i++) {
-            yield return Beat.Wait(1);
-            Face();
-            SoundManager.PlayFrom(SoundId.BruteTell, transform.position);
-            clips.Play("crouch", Beat.Seconds * 0.7f);
-            yield return Beat.Wait(1);
-            yield return Jump(player.position.x, Beat.Seconds * 0.98f, leap);
-            if (phase > 1)
-                for (int s = -1; s <= 1; s += 2) Instantiate(firePrefab, new Vector3(transform.position.x + s * 2f, Floor, 0f), Quaternion.identity).Run(s, s < 0 ? Left + 0.6f : Right - 0.6f);
-            yield return Hit(feet, 0.14f);
-        }
-        yield return Beat.Wait(2);
-    }
-
-    private void Spit(float x, float time) {
-        Vector2 at = (Vector2)transform.position + new Vector2(mouth.x * facing, mouth.y);
-        x = Mathf.Clamp(x, Left + 1f, Right - 1f);
-        Instantiate(emberPrefab, at, Quaternion.identity).Launch(new Vector2((x - at.x) / time, (Floor + 0.4f - at.y) / time + 0.5f * pull * time), pull, Floor);
-        SoundManager.PlayFrom(SoundId.LampSpit, at);
-    }
-
-    private IEnumerator Coals() {
-        yield return Beat.Wait(1);
         Face();
-        clips.Play("gulp", Beat.Seconds * 0.8f);
-        SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
-        yield return Beat.Wait(1);
+        SoundManager.PlayFrom(SoundId.BruteTell, transform.position);
+        clips.Play("crouch", Beat.Seconds * 0.7f);
+        Squash(1.15f, 0.85f);
+        yield return Beat.Wait(Beat.Until < Beat.Seconds * 0.5f ? 2 : 1);
         for (int i = 0, n = phase + 1; i < n; i++) {
+            yield return Jump(player.position.x, Beat.Seconds * 0.8f, leap);
+            yield return Hit(feet, 0.1f);
+            if (i < n - 1) yield return Beat.Wait(1);
+        }
+        yield return Beat.Wait(1);
+    }
+
+    // From wall to wall. The hammers do not wait for him, and he does not think of them: lure him.
+    private IEnumerator Runs() {
+        for (int i = 0, n = phase; i < n; i++) {
             Face();
-            clips.Play("spit", Beat.Seconds * 0.7f);
-            // The first at him, the next to both sides of him.
-            Spit(player.position.x + (i + 1) / 2 * apart * (i % 2 == 0 ? 1f : -1f), Beat.Seconds * 1.4f);
-            yield return Beat.Wait(1);
+            clips.Play("crouch", 0.3f);
+            if (i == 0) SoundManager.PlayFrom(SoundId.BruteTell, transform.position);
+            yield return Beat.Wait(i == 0 && Beat.Until < 0.45f ? 2 : 1);
+            clips.Play("step");
+            Squash(1.2f, 0.86f);
+            float to = Inside(facing > 0 ? Right : Left), v = 0f;
+            while (Mathf.Abs(to - transform.position.x) > 0.2f) {
+                v = Mathf.MoveTowards(v, runs, runs * 5f * Time.deltaTime);
+                X(Mathf.MoveTowards(transform.position.x, to, v * Time.deltaTime));
+                Trail();
+                yield return null;
+            }
+            Shake(0.25f, 2f);
+            SoundManager.PlayFrom(SoundId.Clang, transform.position);
         }
         clips.Play("idle");
+        yield return Beat.Wait(1);
     }
 
     private IEnumerator Crow() {
@@ -294,8 +292,6 @@ public class Waker : RegionBoss {
     }
 
     protected override void Cleared() {
-        foreach (Ember e in FindObjectsByType<Ember>(FindObjectsSortMode.None)) Destroy(e.gameObject);
-        foreach (FloorFire f in FindObjectsByType<FloorFire>(FindObjectsSortMode.None)) Destroy(f.gameObject);
         foreach (Hammer h in hammers) h.Wake(false);
     }
 

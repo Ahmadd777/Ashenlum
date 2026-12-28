@@ -180,6 +180,13 @@ public class PlayerMovement : MonoBehaviour {
         LastSafeGround = at;
     }
 
+    // As if he had just landed: whatever he was in the middle of is over, and he has everything again.
+    public void Fresh() {
+        if (state.IsDashing) EndDashEarly();
+        dashesLeft = MaxDashes;
+        jumpNumber = 0;
+    }
+
     // dashesLeft defaults to 0, so without this you spawn with none. Also covers respawn.
     private void OnEnable() {
         dashesLeft = MaxDashes;

@@ -129,6 +129,8 @@ public static class Route {
                 case "crest": yield return Winged(Number(w[1]), "The crest", 196f, 5f); break;
                 case "throat": yield return Swallowed(Number(w[1])); break;
                 case "neck": yield return Necked(Number(w[1])); break;
+                case "swift": yield return Swifted(Number(w[1]), w.Length > 2 ? (int)Number(w[2]) : 1); break;
+                case "road": yield return Roaded(Number(w[1])); break;
                 case "king": yield return Crowned(Number(w[1])); break;
                 case "duel": yield return Duel(Number(w[1])); break;
                 case "lack": GameManager.Instance.activeRun.SetAbilityUnlocked((AbilityType)System.Enum.Parse(typeof(AbilityType), w[1]), false); break;
@@ -224,7 +226,7 @@ public static class Route {
             float to = me;
             if (now == "shadow") { int away = 1 - scales.SideOf(shadow.transform.position.x); to = scales.Centre(away) + (away == 0 ? 3.5f : -3.5f); }
             else if (now == "stuck" || now == "free" || now == "lift" || now == "stagger") to = her - Mathf.Sign(apart) * 1.9f;
-            else if (now == "take" || now == "throw") to = scales.Centre(mine) + (me > scales.Centre(mine) ? -4f : 4f);
+            else if (now == "rise" || now == "fall") to = scales.Centre(mine) + (me > scales.Centre(mine) ? -5f : 5f);
             else to = her - Mathf.Sign(apart) * 6f;
             way = Mathf.Abs(to - me) < 0.35f ? 0f : Mathf.Sign(to - me);
             bool gap = scales.SideOf(to) != mine && Mathf.Abs(me - scales.Centre(mine)) > 4.6f;
@@ -551,6 +553,7 @@ public static class Route {
             else if (down || bare && open) want = x - side * 3f;
             else if (now is "aim" or "peck") want = me - side * (near < 8f ? 4f : 0f);
             else if (!bare && mine != null) want = now == "crouch" ? mine.transform.position.x : mine.transform.position.x - side * 4.4f;
+            if (saw == "step" && near < 7.5f && Mathf.Sign(side) == Mathf.Sign(me - x) * -1f) leaps = true;
             foreach (FloorFire f in Object.FindObjectsByType<FloorFire>(FindObjectsSortMode.None)) if (Mathf.Abs(f.transform.position.x - me) < 3.8f) leaps = true;
             foreach (Ember e in Object.FindObjectsByType<Ember>(FindObjectsSortMode.None)) {
                 float d = e.transform.position.x - me;
@@ -683,6 +686,92 @@ public static class Route {
         Note(it == null || it.Health.IsDead ? $"IT KNEELS after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}, through {through}" : $"NOT WON: it {it.Health.CurrentHP}, he {health.CurrentHP}, {Time.time - began:0} s, hits {hits}, through {through}");
     }
 
+    // Against the Swift, with one point of life. He sees a line a fifth of a second after it stands, runs out of it or jumps over it, and goes to where it ends.
+    private static IEnumerator Swifted(float most, int tries) {
+        for (int go = 1; go <= tries; go++) {
+            Swift it = null;
+            float began = Time.time;
+            while (it == null || !it.Fighting) { it = Object.FindFirstObjectByType<Swift>(); way = 1f; if (Time.time - began > 14f) { way = 0f; Note("nobody to fight"); yield break; } yield return null; }
+            began = Time.time;
+            float said = 0f, blow = 0f, held = 0f;
+            int part = 0, hits = 0, its = it.Health.CurrentHP;
+            while (it != null && !it.Health.IsDead && hero != null && health.CurrentHP > 0 && Time.time - began < most) {
+                Vector2 me = hero.position;
+                float x = it.transform.position.x, want = x - Mathf.Sign(x - me.x) * 2f;
+                bool low = false, danger = false;
+                float soon = 9f;
+                SwiftLine[] all = Object.FindObjectsByType<SwiftLine>(FindObjectsSortMode.None);
+                float best = 99f, free = me.x;
+                foreach (SwiftLine l in all) {
+                    if (l.Cut || l.Age < 0.2f) continue;
+                    Vector2 d = l.B - l.A;
+                    bool flat = Mathf.Abs(d.y) < Mathf.Abs(d.x) * 0.35f;
+                    if (SwiftLine.Off(me, l.A, l.B) < 1.7f || SwiftLine.Off(me + Vector2.up * 1.2f, l.A, l.B) < 1.4f) { danger = true; soon = Mathf.Min(soon, l.Due); low |= flat; }
+                }
+                if (danger) {
+                    for (float at = it.LeftEnd + 0.8f; at < it.RightEnd - 0.8f; at += 0.3f) {
+                        bool ok = true;
+                        foreach (SwiftLine l in all) if (!l.Cut && (SwiftLine.Off(new Vector2(at, me.y), l.A, l.B) < 1.4f || SwiftLine.Off(new Vector2(at, me.y + 0.7f), l.A, l.B) < 1.3f)) { ok = false; break; }
+                        if (ok && Mathf.Abs(at - me.x) < best) { best = Mathf.Abs(at - me.x); free = at; }
+                    }
+                    want = free;
+                }
+                else if (all.Length > 0 && !it.Open) want = me.x;
+                want = Mathf.Clamp(want, it.LeftEnd + 0.8f, it.RightEnd - 0.8f);
+                way = Mathf.Abs(want - me.x) < 0.25f ? 0f : Mathf.Sign(want - me.x);
+                if (low && soon < 0.24f && movement.LastOnGroundTime > 0f) held = 0.22f;
+                held -= Time.deltaTime;
+                jump = held > 0f;
+                strike = false;
+                blow -= Time.deltaTime;
+                if (it.Open && Mathf.Abs(x - me.x) < 2.8f && Mathf.Abs(it.transform.position.y - me.y) < 2.4f && blow <= 0f) { strike = true; blow = 0.36f; way = Mathf.Sign(x - me.x) * 0.2f; }
+                if (it.Health.CurrentHP < its) { hits++; its = it.Health.CurrentHP; }
+                if (it.Phase != part) { part = it.Phase; Note($"PART {part} at {Time.time - began:0.0} s, it {its}, hits {hits}"); }
+                if (Time.time - said > 5f) { said = Time.time; Note($"{Time.time - began:0} s, it {its} part {it.Phase} {it.Doing} at {x:0.0},{it.transform.position.y:0.0} he {me.x:0.0},{me.y:0.0} lines {all.Length} hits {hits}"); }
+                yield return null;
+            }
+            way = 0f;
+            jump = strike = false;
+            bool won = it == null || it.Health.IsDead;
+            Note($"TRY {go}: {(won ? "THE SWIFT LANDS" : "he is cut")} after {Time.time - began:0.0} s, it {(it == null ? 0 : it.Health.CurrentHP)}, hits {hits}, {(it == null ? "" : it.Doing)}");
+            if (won) yield break;
+            // He wakes, and walks in again.
+            began = Time.time;
+            while (Time.time - began < 12f && (health == null || health.CurrentHP <= 0)) yield return null;
+            yield return new WaitForSeconds(1f);
+        }
+    }
+
+    // Up the Swift's Road: from one pale patch to the next, always the lowest one he has not reached yet.
+    private static IEnumerator Roaded(float most) {
+        float began = Time.time, press = 0f, wait = 0f, highest = 0f, said = 0f;
+        int falls = SwiftRoad.Here != null ? SwiftRoad.Here.Falls : 0, had = falls;
+        // Side, low, high of every patch; side 0 is a ledge to stand on.
+        float[][] holds = { new[] { 1f, 9f, 14f }, new[] { -1f, 14f, 18.5f }, new[] { 1f, 19.5f, 23.5f }, new[] { -1f, 25f, 29f }, new[] { 0f, 32f, 33.4f, 27f }, new[] { 1f, 37f, 41f }, new[] { -1f, 42.5f, 46f }, new[] { 1f, 48f, 51f }, new[] { -1f, 53.5f, 56.5f }, new[] { 0f, 60f, 61.4f, 31.5f } };
+        while (Time.time - began < most && hero != null) {
+            Vector2 me = hero.position;
+            highest = Mathf.Max(highest, me.y);
+            int next = System.Array.FindIndex(holds, h => me.y < h[1] + 0.9f);
+            if (me.y > 60.5f && movement.LastOnGroundTime > 0f) { way = 0f; jump = false; Note($"UP THE ROAD in {Time.time - began:0.0} s, {SwiftRoad.Here.Falls - had} falls, clock {SwiftRoad.Here.Best:0.0}"); yield break; }
+            if (next < 0) next = holds.Length - 1;
+            float[] to = holds[next];
+            float x = to[0] == 0f ? to[3] : to[0] > 0f ? 34f : 22f;
+            bool wall = me.x < 22.6f || me.x > 33.4f, ground = movement.LastOnGroundTime > 0f, slow = hero.linearVelocity.y < 1f;
+            way = Mathf.Abs(x - me.x) < 0.3f ? 0f : Mathf.Sign(x - me.x);
+            wait -= Time.deltaTime;
+            press -= Time.deltaTime;
+            // On something: off it at once. In the air: the second jump at the top of the first.
+            if (wait <= 0f && (ground || wall && slow || slow && me.y < to[1] + 1.2f)) { press = 0.3f; wait = 0.42f; }
+            jump = press > 0f;
+            if (SwiftRoad.Here.Falls != falls) { falls = SwiftRoad.Here.Falls; Note($"falls {falls - had} at height {me.y:0.0}, going for {to[1]:0}, highest {highest:0.0}"); way = 0f; jump = false; press = 0f; wait = 0.3f; }
+            if (Time.time - said > 4f) { said = Time.time; Note($"{Time.time - began:0} s at {me.x:0.0},{me.y:0.0} for {to[1]:0}"); }
+            yield return null;
+        }
+        way = 0f;
+        jump = false;
+        Note($"NOT UP: highest {highest:0.0}, {SwiftRoad.Here.Falls - had} falls");
+    }
+
     // The King in his coat of wax. He keeps out of the sleeve, walks with the gap, puts out the thrown flame, and hunts the old bird.
     private static IEnumerator Crowned(float most) {
         WaxKing it = null;
@@ -698,10 +787,12 @@ public static class Route {
             if (clips.Now != saw) { saw = clips.Now; since = 0f; }
             since += Time.deltaTime;
             if (since > 0.2f) now = saw;
+            if (it.Kneels) { way = 0f; jump = strike = false; Note($"HE KNEELS after {Time.time - began:0} s, he has {health.CurrentHP}, hits {hits}"); yield break; }
             if (it.Phase != part) { part = it.Phase; Note($"PART {part} at {Time.time - began:0.0} s, floor {it.transform.position.y:0.0}, he has {health.CurrentHP}"); }
             float reach = it.Phase == 3 ? 1.6f : 2.3f, want = x - side * reach;
             Transform aim = it.transform;
             if (now is "sweeptell") want = me - side * 6f;
+            if (now is "throwtell" || now is "throw" && it.Phase < 3) want = me - side * 7f < 163f || me - side * 7f > 197f ? x + side * 6f : me - side * 7f;
             var lies = Object.FindFirstObjectByType<CrownFlame>();
             if (lies != null && lies.Lies && !lies.Out) { aim = lies.transform; want = aim.position.x - Mathf.Sign(aim.position.x - me) * 1.9f; }
             BoneFlame[] fire = Object.FindObjectsByType<BoneFlame>(FindObjectsSortMode.None);

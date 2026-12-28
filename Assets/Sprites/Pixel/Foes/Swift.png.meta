@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 7ab8fb4dc88f1d24e8bbd16187120cf7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2976262818278970960
+    second: Swift_0
+  - first:
+      213: 6252535862901990755
+    second: Swift_1
+  - first:
+      213: -6357623535534826315
+    second: Swift_2
+  - first:
+      213: -6704958884428569028
+    second: Swift_3
+  - first:
+      213: 2850457518092818148
+    second: Swift_4
+  - first:
+      213: 4682985354945134808
+    second: Swift_5
+  - first:
+      213: 4077614290194790371
+    second: Swift_6
+  - first:
+      213: -5230018083736967474
+    second: Swift_7
+  - first:
+      213: -2552041808651670048
+    second: Swift_8
+  - first:
+      213: 949706008957874501
+    second: Swift_9
+  - first:
+      213: -1067376461248227475
+    second: Swift_10
+  - first:
+      213: 7997187649054400838
+    second: Swift_11
+  - first:
+      213: 3928374061117155433
+    second: Swift_12
+  - first:
+      213: 7605147484245411297
+    second: Swift_13
+  - first:
+      213: -1009335187834977979
+    second: Swift_14
+  - first:
+      213: 5632325561084901629
+    second: Swift_15
+  - first:
+      213: -1551011732120443721
+    second: Swift_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Swift_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 219
+        width: 50
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05698b9a34fcd4920800000000000000
+      internalID: 2976262818278970960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 219
+        width: 56
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365e9ad6d3875c650800000000000000
+      internalID: 6252535862901990755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_2
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 201
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc98cc141f25c7a0800000000000000
+      internalID: -6357623535534826315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_3
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 219
+        width: 56
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3629044b6333f2a0800000000000000
+      internalID: -6704958884428569028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_4
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 217
+        width: 65
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e69345a20cde8720800000000000000
+      internalID: 2850457518092818148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_5
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 216
+        width: 63
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d08cd96e5e4df040800000000000000
+      internalID: 4682985354945134808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_6
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 128
+        width: 69
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7fd12c798969830800000000000000
+      internalID: 4077614290194790371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_7
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 127
+        width: 70
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec62dfd334e3b67b0800000000000000
+      internalID: -5230018083736967474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_8
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 110
+        width: 46
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed2f5f0f73559cd0800000000000000
+      internalID: -2552041808651670048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_9
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 108
+        width: 50
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541fcf855980e2d00800000000000000
+      internalID: 949706008957874501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_10
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 115
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d679fa183caef21f0800000000000000
+      internalID: -1067376461248227475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_11
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 114
+        width: 51
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6416700cbc7bbfe60800000000000000
+      internalID: 7997187649054400838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_12
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 28
+        width: 55
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9682fb92563648630800000000000000
+      internalID: 3928374061117155433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 26
+        width: 56
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e547e6d759ea8960800000000000000
+      internalID: 7605147484245411297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_14
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 26
+        width: 51
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5414bcd8efe1ef1f0800000000000000
+      internalID: -1009335187834977979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_15
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 35
+        width: 57
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df871d7a14a0a2e40800000000000000
+      internalID: 5632325561084901629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swift_16
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 35
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b46f781c03b97ae0800000000000000
+      internalID: -1551011732120443721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Swift_0: 2976262818278970960
+      Swift_1: 6252535862901990755
+      Swift_10: -1067376461248227475
+      Swift_11: 7997187649054400838
+      Swift_12: 3928374061117155433
+      Swift_13: 7605147484245411297
+      Swift_14: -1009335187834977979
+      Swift_15: 5632325561084901629
+      Swift_16: -1551011732120443721
+      Swift_2: -6357623535534826315
+      Swift_3: -6704958884428569028
+      Swift_4: 2850457518092818148
+      Swift_5: 4682985354945134808
+      Swift_6: 4077614290194790371
+      Swift_7: -5230018083736967474
+      Swift_8: -2552041808651670048
+      Swift_9: 949706008957874501
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

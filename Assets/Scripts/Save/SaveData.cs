@@ -99,4 +99,10 @@ public class RunSave {
     // Older saves have no such field; JsonUtility leaves it at 0, which is right for them.
     [Header("Timer")]
     public double runTime;
+
+    // The Swift's Road: how often he fell, where, and his best time. Missing in older saves, and then nobody has been there.
+    [Header("The Swift's Road")]
+    public int swiftFalls;
+    public float swiftBest;
+    public List<Vector2> swiftFeathers = new();
 }

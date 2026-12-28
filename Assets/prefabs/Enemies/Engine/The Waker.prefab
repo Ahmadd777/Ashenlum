@@ -436,19 +436,16 @@ MonoBehaviour:
   cry: 122
   phase2At: 0.68
   phase3At: 0.34
-  beat:
-  - 0.7
-  - 0.5
-  - 0.35
+  pause:
+  - 0.28
+  - 0.2
+  - 0.12
   windupScale:
   - 1
   - 0.9
   - 0.82
   beak: {fileID: 8670433766074489827}
   feet: {fileID: 7268447911939562667}
-  emberPrefab: {fileID: 1629510654434984370, guid: 1267ec4c9bc1f4d449d23dcaaae8d606, type: 3}
-  firePrefab: {fileID: 6262167621877702710, guid: 78aee8ae50b8e6442b391c1fdae25f46, type: 3}
-  mouth: {x: 4.2, y: 5.6}
   plates:
   - {fileID: 588480561, guid: 7944a7580d2ea6a459fabd06ee0d34a3, type: 3}
   - {fileID: 332602013, guid: 7944a7580d2ea6a459fabd06ee0d34a3, type: 3}
@@ -473,11 +470,10 @@ MonoBehaviour:
   liesBare: 1.8
   back: 3
   wide: 3
-  walk: 6
+  walk: 11
+  runs: 21
   peckReach: 4.6
   leap: 7
-  pull: 30
-  apart: 4.2
 --- !u!1 &6313708566932463818
 GameObject:
   m_ObjectHideFlags: 0

@@ -87,7 +87,7 @@ public static class TownAssets {
         LumenDropper lumens = M.Dropper(go.transform, 40, 55);
         Weigher boss = go.AddComponent<Weigher>();
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
-            "title", "The Weigher", "cry", (int)SoundId.BirdScream, "ironPrefab", weight,
+            "title", "The Weigher", "cry", (int)SoundId.BirdScream,
             "landing", M.Hitbox(go.transform, "Landing", blow, new Vector2(0f, 1.2f), new Vector2(5f, 2.4f), 20),
             "scoop", M.Hitbox(visual, "Scoop", blow, new Vector2(3.2f, 0.9f), new Vector2(4.4f, 1.6f), 16));
         var so = new SerializedObject(boss);

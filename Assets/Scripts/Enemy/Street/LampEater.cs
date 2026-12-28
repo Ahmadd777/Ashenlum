@@ -28,16 +28,16 @@ public class LampEater : RegionBoss {
     [Tooltip("So long she lies there when the water has just left her")] [SerializeField] private float stranded = 1.5f;
 
     [Header("Burst")]
-    [SerializeField] private float hunts = 1.7f;
-    [SerializeField] private float huntSpeed = 11f, stillTime = 0.8f, againAfter = 0.9f, floats = 0.35f;
+    [SerializeField] private float hunts = 0.95f;
+    [SerializeField] private float huntSpeed = 17f, stillTime = 0.52f, againAfter = 0.4f, floats = 0.5f;
 
     [Header("Spit")]
     [SerializeField] private float fillTime = 0.95f;
     [SerializeField] private float flight = 1.05f, pull = 30f, apart = 4.6f;
 
     [Header("Skim")]
-    [SerializeField] private float backTime = 1f;
-    [SerializeField] private float skimSpeed = 28f, dazed = 0.6f;
+    [SerializeField] private float backTime = 0.6f;
+    [SerializeField] private float skimSpeed = 38f, dazed = 0.35f;
 
     [Header("Dry")]
     [Tooltip("The wheels at both walls")] [SerializeField] private Transform[] drains;
@@ -47,9 +47,9 @@ public class LampEater : RegionBoss {
     [SerializeField] private float turnTime = 1.7f, flung = 6f;
     [Tooltip("So many blows until she lets go of it")] [SerializeField] private int letsGo = 3;
     [Tooltip("In her way for so long, and she pecks")] [SerializeField] private float bears = 0.55f;
-    [SerializeField] private float walk = 9f;
-    [SerializeField] private float aimTime = 0.8f, secondAim = 0.5f, after = 0.45f;
-    [SerializeField] private float crouchTime = 0.85f, leap = 7f, leapTime = 0.8f;
+    [SerializeField] private float walk = 13f;
+    [SerializeField] private float aimTime = 0.5f, secondAim = 0.28f, after = 0.45f;
+    [SerializeField] private float crouchTime = 0.48f, leap = 7f, leapTime = 0.56f;
 
     private const float Deepest = 5f, Hidden = 3.2f, Legs = 1.45f;
     private float depth = Deepest, goal = Deepest, air, dive = 9f;
@@ -70,7 +70,7 @@ public class LampEater : RegionBoss {
     protected override float Margin => 3.5f;
 
     protected override string[] Moves(int phase) => Wet
-        ? phase == 1 ? new[] { "Burst", "Spit", "Skim" } : new[] { "Burst", "Spit", "Skim", "Burst" }
+        ? phase == 1 ? new[] { "Burst", "Skim" } : new[] { "Burst", "Skim", "Burst", "Skim" }
         : new[] { "Drag", "Drag on" };
     protected override string Opener(int phase) => "Skim";
 
@@ -146,7 +146,7 @@ public class LampEater : RegionBoss {
         while (!Wet) yield return null;
     }
 
-    protected override IEnumerator Rest() { yield return new WaitForSeconds(Wet ? 0.45f : 0.1f); }
+    protected override IEnumerator Rest() { yield return new WaitForSeconds(Wet ? 0.12f : 0.05f); }
 
     protected override void Update() {
         if (!begun && Fighting) {
@@ -170,7 +170,8 @@ public class LampEater : RegionBoss {
         contact.enabled = now == "skim" || now == "air";
     }
 
-    private void LateUpdate() {
+    protected override void LateUpdate() {
+        base.LateUpdate();
         bool was = depth < Hidden;
         depth = Mathf.MoveTowards(depth, goal, dive * Time.deltaTime);
         if (was != depth < Hidden && Wet) { Splash.At(transform.position.x, Tide.Level, 1.6f); SoundManager.PlayFrom(SoundId.Splash, transform.position); }
@@ -198,13 +199,14 @@ public class LampEater : RegionBoss {
     protected override IEnumerator Do(string move) {
         if (Wet) {
             if (++lasted > lasts[phase - 1]) bell.Down();
-            // Nobody comes up through a roof.
+            // Nobody comes up through a roof. Lamps are thrown at nobody but the one who hides under it.
             bool roofed = Mathf.Abs(player.position.x - Middle) > Right - Middle - eaves && player.position.y > Tide.Level + 1.5f;
             if (move == "Peck" || roofed && move != "Spit") move = "Spit";
             if (move == "Leap") move = "Burst";
-            if (move == "Burst") yield return Burst(phase);
+            if (move == "Burst") yield return Burst(phase + 1);
             else if (move == "Spit") yield return Spit();
-            else yield return Skim();
+            // There and back: he has to get over her twice.
+            else for (int i = 0; i < Mathf.Min(phase, 2); i++) yield return Skim();
         } else yield return Drag();
     }
 
@@ -310,7 +312,7 @@ public class LampEater : RegionBoss {
             SoundManager.PlayFrom(SoundId.BruteTell, transform.position);
             dive = 3.2f;
             goal = Hidden + 0.2f;
-            float wait = Windup(i == 0 ? stillTime : stillTime * 0.85f);
+            float wait = Windup(i == 0 ? stillTime : stillTime * 0.75f);
             for (float t = 0f; t < wait; t += Time.deltaTime) {
                 X(x + 0.0625f * Mathf.Round(Mathf.Sin(t * 70f)));
                 yield return null;
@@ -322,9 +324,9 @@ public class LampEater : RegionBoss {
             dive = 46f;
             goal = 1.4f;
             jaws.gameObject.SetActive(true);
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.24f);
             jaws.gameObject.SetActive(false);
-            yield return new WaitForSeconds(0.4f);
+            yield return new WaitForSeconds(0.2f);
             dive = 9f;
         }
         Face();
@@ -334,7 +336,7 @@ public class LampEater : RegionBoss {
     }
 
     private IEnumerator Spit() {
-        yield return Swim(player.position.x > Middle ? Left + eaves + 2.4f : Right - eaves - 2.4f, 24f);
+        yield return Swim(player.position.x > Middle ? Left + eaves + 2.4f : Right - eaves - 2.4f, 34f);
         Face();
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
         yield return Surface("fill", Windup(fillTime));
@@ -354,7 +356,7 @@ public class LampEater : RegionBoss {
 
     private IEnumerator Skim() {
         bool left = player.position.x > Middle;
-        yield return Swim(left ? Left + 3.6f : Right - 3.6f, 24f);
+        yield return Swim(left ? Left + 3.6f : Right - 3.6f, 34f);
         Face(left ? 1 : -1);
         SoundManager.Play(SoundId.BruteTell);
         yield return Surface("back", Windup(backTime));
@@ -366,6 +368,7 @@ public class LampEater : RegionBoss {
         while (!Mathf.Approximately(x, end)) {
             x = Mathf.MoveTowards(x, end, skimSpeed * Time.deltaTime);
             X(x);
+            Trail();
             if ((foam -= Time.deltaTime) < 0f) { foam = 0.09f; Splash.At(x - facing * 1.5f, Tide.Level, 0.8f); }
             yield return null;
         }
@@ -376,7 +379,6 @@ public class LampEater : RegionBoss {
         Shake(0.35f, 2.6f);
         float wall = left ? Right - 1.4f : Left + 1.4f;
         Splash.At(wall, Tide.Level, 1.6f);
-        if (phase > 1) Instantiate(wavePrefab, new Vector3(wall, Tide.Level, 0f), Quaternion.identity).Run(left ? Left + 1f : Right - 1f);
         for (float t = 0f; t < dazed; t += Time.deltaTime) yield return null;
         clips.Play("swim");
         goal = Deepest;

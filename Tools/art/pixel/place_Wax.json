@@ -257,7 +257,15 @@
 }
 ],
 "doors": [],
-"things": [],
+"things": [
+{
+"kind": "rest",
+"id": "wax_stairs",
+"what": "",
+"x": 123.6,
+"y": 36.0
+}
+],
 "seeds": [],
 "throats": [],
 "ins": [],

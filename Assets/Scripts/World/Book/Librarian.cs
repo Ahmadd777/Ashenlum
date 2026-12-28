@@ -25,7 +25,7 @@ public class Librarian : RegionBoss {
     [SerializeField] private Sentence line;
     [SerializeField] private RedWord red, second;
     [SerializeField] private DeadWord stop;
-    [SerializeField] private float blackPace = 0.06f, redPace = 0.24f, letterTime = 1f;
+    [SerializeField] private float blackPace = 0.045f, redPace = 0.17f, letterTime = 1f;
     [SerializeField] private int deadly = 35, spoils = 8;
     [Tooltip("What a letter of the last word takes: less, because she is quick with it")] [SerializeField] private int thin = 6;
 
@@ -36,8 +36,8 @@ public class Librarian : RegionBoss {
     [SerializeField] private SpriteRenderer glint, stroke, thorns, margin;
     [SerializeField] private Sprite[] grows;
     [SerializeField] private BoxCollider2D pricks, marginPricks;
-    [SerializeField] private float rainEvery = 0.42f, thornsHalf = 6f, blows = 5.5f, quillSpeed = 18f;
-    [Tooltip("How long a word stands before she pecks at whoever hides, in each part")] [SerializeField] private float[] patience = { 9f, 6f, 6f };
+    [SerializeField] private float rainEvery = 0.34f, thornsHalf = 6f, blows = 5.5f, quillSpeed = 23f;
+    [Tooltip("How long a word stands before she pecks at whoever hides, in each part")] [SerializeField] private float[] patience = { 5f, 3.8f, 3f };
 
     // What a test player may know, because it is there to be seen.
     public Sentence Line => line;
@@ -105,7 +105,8 @@ public class Librarian : RegionBoss {
         if (clips.Now == "blink") clips.Play("idle");
     }
 
-    private void LateUpdate() {
+    protected override void LateUpdate() {
+        base.LateUpdate();
         // The dark in her eye goes where he goes. That is how he knows it is about him.
         int i = System.Array.IndexOf(poses, look.sprite);
         pupil.enabled = i >= 0 && player != null && !health.IsDead && look.color.a > 0.9f && clips.Now != "bow" && !(clips.Now == "blink");
@@ -170,7 +171,7 @@ public class Librarian : RegionBoss {
         yield return null;
     }
 
-    protected override IEnumerator Rest() { yield return new WaitForSeconds(phase == 1 ? 0.5f : 0.35f); }
+    protected override IEnumerator Rest() { yield return new WaitForSeconds(phase == 1 ? 0.15f : 0.05f); }
 
     protected override IEnumerator Do(string move) {
         move = text[Mathf.Min(done, text.Length - 1)];
@@ -386,7 +387,7 @@ public class Librarian : RegionBoss {
         SoundManager.Play(SoundId.LibrarianCry);
         yield return new WaitForSeconds(0.25f);
         yield return Leans(new Vector2(-3f, 15f), 0.4f);
-        float x = Mathf.Clamp(player.position.x, Left + 1.5f, Right - 1.5f), warn = Windup(0.75f);
+        float x = Mathf.Clamp(player.position.x, Left + 1.5f, Right - 1.5f), warn = Windup(0.55f);
         Pecks = x;
         for (float t = 0f; t < warn; t += Time.deltaTime) {
             Mark(x, Mathf.Repeat(t, 0.2f) < 0.13f ? 0.9f : 0.5f);

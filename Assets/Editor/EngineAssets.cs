@@ -133,7 +133,7 @@ public static class EngineAssets {
         LumenDropper lumens = M.Dropper(go.transform, 80, 100);
         Waker boss = go.AddComponent<Waker>();
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
-            "title", "The Waker", "cry", (int)SoundId.WakerCry, "emberPrefab", Load<Ember>("Ember"), "firePrefab", Load<FloorFire>("Floor Fire"),
+            "title", "The Waker", "cry", (int)SoundId.WakerCry,
             // From his breast to where the beak goes into the floor; and where he comes down.
             "beak", M.Hitbox(visual, "Beak", Blow, new Vector2(3.8f, 1.6f), new Vector2(3.6f, 3.2f), 16),
             "feet", M.Hitbox(visual, "Feet", Blow, new Vector2(0f, 0.7f), new Vector2(4.4f, 1.4f), 16));

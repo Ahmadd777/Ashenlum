@@ -439,10 +439,10 @@ MonoBehaviour:
   cry: 48
   phase2At: 0.68
   phase3At: 0.34
-  beat:
-  - 0.7
-  - 0.5
-  - 0.35
+  pause:
+  - 0.28
+  - 0.2
+  - 0.12
   windupScale:
   - 1
   - 0.9
@@ -450,24 +450,23 @@ MonoBehaviour:
   scales: {fileID: 0}
   landing: {fileID: 322483492603732202}
   scoop: {fileID: 3845565942706114617}
-  ironPrefab: {fileID: 8074487921892702860, guid: 1a543825577c5084e93bae7fddd25ef0, type: 3}
-  belt: {x: 1, y: 2.6}
   weight: 4
   asleep: 1.7
-  squatTime: 0.75
-  riseSpeed: 34
+  squatTime: 0.45
+  riseSpeed: 52
   above: 22
-  shadowTime: 0.9
-  fallTime: 0.26
-  stuckTime: 2.6
-  betweenDrops: 0.45
-  drawTime: 0.8
-  scoopSpeed: 25
-  scoopRest: 0.9
-  takeTime: 0.85
-  flight: 0.85
+  shadowTime: 0.62
+  fallTime: 0.17
+  stuckTime: 1.8
+  betweenDrops: 0.12
+  drawTime: 0.46
+  scoopSpeed: 36
+  scoopRest: 0.55
+  hopTime: 0.48
+  hopHigh: 6
+  againTime: 0.24
+  peckStep: 2.4
   ironHurts: 9
-  mostIrons: 4
   lastSway: 1.1
 --- !u!1 &4193119477855277748
 GameObject:

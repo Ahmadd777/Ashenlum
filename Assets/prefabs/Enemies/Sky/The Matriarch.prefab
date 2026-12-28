@@ -5332,10 +5332,10 @@ MonoBehaviour:
   cry: 92
   phase2At: 0.68
   phase3At: 0.34
-  beat:
-  - 0.7
-  - 0.5
-  - 0.35
+  pause:
+  - 0.28
+  - 0.2
+  - 0.12
   windupScale:
   - 1
   - 0.9
@@ -5413,12 +5413,12 @@ MonoBehaviour:
   under: {fileID: 0}
   low: {x: 0, y: 0}
   high: {x: 0, y: 0}
-  passSpeed: 30
-  riseSpeed: 34
-  hangs: 2.1
+  passSpeed: 40
+  riseSpeed: 44
+  hangs: 1.6
   lift: 26
   falls: 10
-  swoopSpeed: 33
+  swoopSpeed: 42
   outside: 7
   push: 7.5
   blows: 3.6

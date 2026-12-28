@@ -85,3 +85,6 @@ MonoBehaviour:
   - id: bones_brow
     displayName: 
     scene: Bones
+  - id: wax_stairs
+    displayName: 
+    scene: Wax

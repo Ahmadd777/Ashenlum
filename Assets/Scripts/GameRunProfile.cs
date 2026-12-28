@@ -15,6 +15,9 @@ public class GameRunProfile {
     // In-game time for this run, in seconds. Stops for loading and the pause menu
     // (GameManager.TickRunTimer), so speedruns are fair on any machine.
     public double runTime;
+    public int swiftFalls;
+    public float swiftBest;
+    public List<Vector2> swiftFeathers = new();
 
     // Set by New Game only and never saved, so a loaded run never shows the start hints.
     [System.NonSerialized] public bool freshRun;
@@ -244,11 +247,14 @@ public class GameRunProfile {
             droppedLumens        = droppedLumens,
             dropScene            = dropScene,
             dropPosition         = dropPosition,
-            runTime              = runTime
+            runTime              = runTime,
+            swiftFalls           = swiftFalls,
+            swiftBest            = swiftBest
         };
 
         save.openedCheckpoints.AddRange(openedCheckpoints);
         save.seenEvents.AddRange(seenEvents);
+        save.swiftFeathers.AddRange(swiftFeathers);
         save.defeatedBosses.AddRange(defeatedBosses);
         save.brokenWalls.AddRange(brokenWalls);
         save.permanentRemoved.AddRange(permanentRemoved);
@@ -318,6 +324,9 @@ public class GameRunProfile {
         // The spot where he fell is gone with the place, so what lay there is his again.
         if (Heir(dropScene) != dropScene) { lumens += droppedLumens; droppedLumens = 0; dropScene = ""; }
         runTime              = save.runTime;
+        swiftFalls           = save.swiftFalls;
+        swiftBest            = save.swiftBest;
+        swiftFeathers        = save.swiftFeathers != null ? new List<Vector2>(save.swiftFeathers) : new List<Vector2>();
 
         openedCheckpoints = new HashSet<string>(save.openedCheckpoints);
         seenEvents        = new HashSet<string>(save.seenEvents);
