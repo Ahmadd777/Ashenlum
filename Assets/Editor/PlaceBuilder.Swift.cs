@@ -4,7 +4,7 @@ using UnityEngine;
 
 // The top of the needle (Tools/art/pixel/swift.py, Docs/regions/Swift.md). A try-out: nothing in the game leads here yet.
 public static partial class PlaceBuilder {
-    [Serializable] private class SwiftBook { public float[] swift, road; public Thorn[] thorns; public Ledge[] perches; }
+    [Serializable] private class SwiftBook { public float[] swift, road, wind; public Thorn[] thorns; public Ledge[] perches; }
     [Serializable] private class Thorn { public string file; public float[] at, box, to; public float round, ahead; public bool pogo; }
     [Serializable] private class Ledge { public float x, y, wide; public bool first, top; }
 
@@ -34,6 +34,7 @@ public static partial class PlaceBuilder {
         var b = JsonUtility.FromJson<SwiftBook>(System.IO.File.ReadAllText(Notes + "Swift.json"));
         Transform all = RegionKit.Child(RegionKit.Root, "The Swift's Road");
         MireAssets.Set(all.gameObject.AddComponent<SwiftRoad>(), "feather", Held("feather", new Vector2(0.5f, 0.5f)), "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"), "from", b.road[0], "to", b.road[1]);
+        MireAssets.Set(RegionKit.Child(all, "The wind").gameObject.AddComponent<SwiftWind>(), "from", b.wind[0], "to", b.wind[1], "left", b.wind[2], "right", b.wind[3], "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"));
         foreach (Thorn t in b.thorns) {
             Vector2 mid = new((t.box[0] + t.box[2]) * 0.5f, (t.box[1] + t.box[3]) * 0.5f), size = new(t.box[2] - t.box[0], t.box[3] - t.box[1]);
             var g = new GameObject(t.file) { layer = LayerMask.NameToLayer(t.pogo ? "Breakable" : "Spike") };
@@ -54,7 +55,7 @@ public static partial class PlaceBuilder {
             if (!l.top) continue;
             var words = new GameObject("Time and falls").AddComponent<TMPro.TextMeshPro>();
             words.transform.SetParent(g, false);
-            words.transform.localPosition = new Vector3(-3.5f, 5.2f, 0f);
+            words.transform.localPosition = new Vector3(28f - l.x, 5.2f, 0f);
             words.rectTransform.sizeDelta = new Vector2(12f, 6f);
             words.alignment = TMPro.TextAlignmentOptions.Center;
             words.fontSize = 12f;

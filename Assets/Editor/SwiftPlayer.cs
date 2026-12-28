@@ -28,7 +28,7 @@ public static class SwiftPlayer {
         foreach (SwiftThorn t in UnityEngine.Object.FindObjectsByType<SwiftThorn>(FindObjectsSortMode.None)) if (t.GetComponent<PogoTarget>() != null) balls.Add(t);
         balls.Sort((p, q) => p.transform.position.y.CompareTo(q.transform.position.y));
         Func<PlayerInput.Scripted> before = PlayerInput.Autoplay;
-        PlayerInput.Autoplay = what == "road" ? Climb : what == "balls" ? Bounce : Fight;
+        PlayerInput.Autoplay = what == "road" ? Climb : what == "balls" ? Bounce : what == "wind" ? Ride : Fight;
         while (!done && Time.time - began < most && mv != null && SwiftRoad.Here != null) yield return null;
         PlayerInput.Autoplay = before;
         if (!done) Say($"NOT DONE ({what}) after {most:0} s, {falls - had} falls, {last}");
@@ -141,6 +141,58 @@ public static class SwiftPlayer {
         if (vy < 0f && over > 0.9f && over < 2.4f && Mathf.Abs(b.x - me.x) < 0.85f && blow <= 0f) blow = 0.4f;
         o.attack = blow > 0.3f;
         if (blow > 0f && vy > 10f && over > 0.5f) { next++; blow = press = 0f; gap = 0.12f; }
+        return o;
+    }
+
+    // THE WIND: he stands against it on his slab, and leaps when the wind he will have on the way sets him down on the next one.
+    private static readonly float[][] Slabs = { new[] { 0f, 24.2f, 26.8f, 93f }, new[] { 0f, 29.4f, 31.8f, 98.2f }, new[] { 0f, 24.2f, 26.6f, 103.4f }, new[] { 0f, 29.6f, 31.8f, 108.6f }, new[] { 0f, 24.2f, 26.4f, 113.8f }, new[] { 0f, 29.6f, 31.8f, 119f }, new[] { 0f, 22.8f, 27f, 124f } };
+
+    private static float Lands(float[] p, Vector2 me, Vector2 v, float turn, float two) {
+        float mid = (p[1] + p[2]) * 0.5f, top = p[3] + 0.83f;
+        bool used = two < 0f;
+        for (float t = 0f; t < 1.6f; t += 0.02f) {
+            if (!used && t >= two) { used = true; v.y = v.y * 0.2f + 25.8f; }
+            float g = v.y > 0f ? 50f : 67f, was = me.y, way = t < turn || Mathf.Abs(mid - me.x) < 0.3f ? 0f : Mathf.Sign(mid - me.x);
+            if (Mathf.Abs(v.y) < 4f) g *= 0.6f;
+            v.x = Mathf.MoveTowards(v.x, way * 13.8f + SwiftWind.Here.At(Time.time + t), 1.9f);
+            v.y = Mathf.Max(-20f, v.y - (g + 1.1f * v.y) * 0.02f);
+            me += v * 0.02f;
+            if (me.x > 32.8f || me.x < 23.2f) return 15f;
+            if (was >= top && me.y < top && v.y < 0f) return me.x > p[1] && me.x < p[2] ? Mathf.Abs(me.x - mid) : 10f + Mathf.Abs(me.x - mid);
+        }
+        return 30f;
+    }
+
+    private static PlayerInput.Scripted Ride() {
+        var o = new PlayerInput.Scripted();
+        if (done || mv == null || SwiftRoad.Here == null || SwiftWind.Here == null) return o;
+        Vector2 me = mv.rb.position, v = mv.rb.linearVelocity;
+        press -= Time.deltaTime;
+        gap -= Time.deltaTime;
+        Fell();
+        high = Mathf.Max(high, me.y);
+        bool ground = mv.LastOnGroundTime > 0f && Mathf.Abs(v.y) < 1f;
+        if (ground && me.y > 124f) { done = true; Say($"THROUGH THE WIND in {Time.time - began:0.0} s, {falls - had} falls"); return o; }
+        if (ground && Time.time - left > 0.2f) { next = Array.FindIndex(Slabs, q => q[3] > me.y); second = false; }
+        float[] p = Slabs[Mathf.Clamp(next, 0, Slabs.Length - 1)];
+        last = $"slab {next}, wind {SwiftWind.Here.At(Time.time):0}";
+        float best = 99f, turn = 0f, two = -1f;
+        Vector2 from = ground ? new Vector2(v.x, 32f) : v;
+        for (float a = 0f; a < 0.45f; a += 0.1f) {
+            float m = Lands(p, me, from, a, -1f);
+            if (m < best - 0.05f) { best = m; turn = a; two = -1f; }
+            for (float s = ground ? 0.12f : 0f; !second && s < 0.75f; s += 0.04f) { m = Lands(p, me, from, a, s) + 0.1f; if (m < best - 0.05f) { best = m; turn = a; two = s; } }
+        }
+        if (ground && Time.time - left > 0.2f) {
+            float stand = next == 0 ? 31f : (Slabs[next - 1][1] + Slabs[next - 1][2]) * 0.5f;
+            o.move.x = Mathf.Abs(stand - me.x) < 0.12f ? -Mathf.Sign(SwiftWind.Here.At(Time.time)) * Mathf.Abs(SwiftWind.Here.At(Time.time)) / 13.8f : Mathf.Sign(stand - me.x);
+            if (gap <= 0f && press <= 0f && best < 0.7f) { press = 0.42f; gap = 0.2f; left = Time.time; }
+        } else {
+            float mid = (p[1] + p[2]) * 0.5f;
+            o.move.x = turn > 0.01f || Mathf.Abs(mid - me.x) < 0.3f ? 0f : Mathf.Sign(mid - me.x);
+            if (!ground && Time.time - left > 0.1f && two >= 0f && two < 0.02f) { if (press > 0f) press = 0f; else { press = 0.42f; second = true; } }
+        }
+        o.jump = press > 0f;
         return o;
     }
 

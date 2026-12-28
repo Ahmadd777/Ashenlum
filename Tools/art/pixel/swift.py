@@ -4,7 +4,7 @@ import os, sys, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 import numpy as np; from PIL import Image
 import worlds as w; from worlds import Pic
 from street_foes import ROOT
-D, WIDE, HIGH, TOP, L, R = 16, 56, 120, 98, 8, 48; O = os.environ.get('SWIFT_OUT'); OUT = O or f'{ROOT}/Assets/Sprites/Pixel/Places/Swift'; os.makedirs(OUT, exist_ok=True); art = {}
+D, WIDE, HIGH, TOP, L, R = 16, 56, 156, 134, 8, 48; O = os.environ.get('SWIFT_OUT'); OUT = O or f'{ROOT}/Assets/Sprites/Pixel/Places/Swift'; os.makedirs(OUT, exist_ok=True); art = {}
 book = dict(box=[0, 0, WIDE, HIGH], start=[25., 6.9], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[dict(name='Nobody Lands Here', at=[0, 0, WIDE, HIGH], view=[0, 0, WIDE, HIGH])], thorns=[], perches=[], road=[0., 0.], doors=[], things=[], seeds=[], throats=[], ins=[], streams=[], tied=[])
 def piece(name, W, H, fn):
     w.size(int(W), int(H)); p = Pic(); fn(p); a = np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')]); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im
@@ -69,7 +69,7 @@ def thorns(n, side):                                     # black, with a red poi
 def thorn(side, lo, hi):
     n = f'thorn_{len(book["thorns"])}'; piece(n, 20, (hi - lo) * D, thorns(len(book['thorns']) + 1, side)); x = SL if side < 0 else SR - 20 / D
     book['thorns'].append(dict(file=n, at=[x, float(lo)], box=[(SL if side < 0 else SR - .75), lo + .15, (SL + .75 if side < 0 else SR), hi - .15], to=[], round=0., ahead=0., pogo=False))
-END = 88.
+BALLS, END = 88., 124.
 for side in (-1, 1):
     y = 10. if side < 0 else FOOT + 1.
     for f in sorted([f for f in free if f and f[0] == side], key=lambda f: f[1]):
@@ -93,7 +93,15 @@ piece('ball', 36, 36, ball)
 def blade(x0, x1, y, round_, ahead): r = 36 / D / 2; book['thorns'].append(dict(file='ball', at=[x0 - r, y - r], box=[x0 - .62, y - .62, x0 + .62, y + .62], to=[float(x1), float(y)], round=round_, ahead=ahead, pogo=True))
 blade(28, 28, 65.3, 0., 0.); blade(26, 31, 69.4, 2.6, 0.); blade(31, 25, 73.5, 2.3, .15); blade(25.5, 30.5, 77.6, 1.9, .4); blade(30, 26, 81.7, 1.6, .1)
 # the last ledge and the way out onto the stone: a slit in the roof on the left
-piece('ledge_top', 5 * D, 16, ledge); put('ledge_top', SR - 5, END - 1, 1); book['solids'].append(dict(name='last', line=[SR - 5., END, float(SR), END], through=True, closed=False)); book['perches'].append(dict(x=SR - 2.5, y=END, wide=4., first=False, top=True))
+piece('ledge_top', 5 * D, 16, ledge)
+def shelf(n, a, b, y): put('ledge_top', a, y - 1, 1) if n != 'slab' else None; book['solids'].append(dict(name=n, line=[float(a), float(y), float(b), float(y)], through=True, closed=False))
+shelf('balls end', SR - 5, SR, BALLS); book['perches'].append(dict(x=SR - 2.5, y=BALLS, wide=4., first=False, top=False))
+# STRETCH THREE. The wind turns (SwiftWind). Slabs just wide enough to stand on, left and right by turns, and nowhere to rest: with the wind he flies over, against it he hangs in the air and falls.
+def slab(p): m = w.yy < 9 - 3 * np.abs(np.sin(w.xx * .3)); p.put(m, '4c4a68'); p.put(m & (w.yy < 3), 'ffe6c0'); p.put(m & (w.yy == 3), '302d48')
+slabs = [(24.2, 26.8, 93.), (29.4, 31.8, 98.2), (24.2, 26.6, 103.4), (29.6, 31.8, 108.6), (24.2, 26.4, 113.8), (29.6, 31.8, 119.)]
+for i, (a, b, y) in enumerate(slabs): piece(f'slab_{i}', round((b - a) * D), 12, slab); put(f'slab_{i}', a, y - .75, 1); shelf('slab', a, b, y)
+book['wind'] = [BALLS + 1.5, END + .4, SL + .75, SR - .75]
+shelf('last', SL, SL + 5, END); book['perches'].append(dict(x=SL + 2.5, y=END, wide=4., first=False, top=True))
 book['road'] = [0., END + 1.]
 for n, q in (('left', [(SL, TOP), (SL, FOOT), (SR, FOOT), (SR, TOP)]), ('stone l', [(L, HIGH), (L, TOP), (SL, TOP)]), ('stone r', [(SR, TOP), (R, TOP), (R, HIGH)]), ('lid', [(SL, TOP), (SR, TOP)])):
     book['solids'].append(dict(name=n, line=[float(v) for a in q for v in a], through=n == 'lid', closed=False))
