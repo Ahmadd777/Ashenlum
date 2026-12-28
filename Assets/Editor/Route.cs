@@ -131,6 +131,7 @@ public static class Route {
                 case "throat": yield return Swallowed(Number(w[1])); break;
                 case "neck": yield return Necked(Number(w[1])); break;
                 case "swift": yield return SwiftPlayer.Play("fight", Number(w[1]), log); break;
+                case "tower": yield return SwiftPlayer.Play("tower", Number(w[1]), log); break;
                 case "wind": yield return SwiftPlayer.Play("wind", Number(w[1]), log); break;
                 case "balls": yield return SwiftPlayer.Play("balls", Number(w[1]), log); break;
                 case "road": yield return SwiftPlayer.Play("road", Number(w[1]), log); break;

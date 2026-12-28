@@ -24,14 +24,53 @@ public static class SwiftPlayer {
         falls = had = SwiftRoad.Here.Falls;
         began = tryAt = Time.time;
         it = UnityEngine.Object.FindFirstObjectByType<Swift>();
-        balls.Clear();
-        foreach (SwiftThorn t in UnityEngine.Object.FindObjectsByType<SwiftThorn>(FindObjectsSortMode.None)) if (t.GetComponent<PogoTarget>() != null) balls.Add(t);
-        balls.Sort((p, q) => p.transform.position.y.CompareTo(q.transform.position.y));
+        tower = what == "tower";
+        holds = Holds;
+        slabs = Slabs;
+        climbed = 60f;
+        ridden = 124f;
+        Hang(60f, 88f);
+        if (tower) Stage(0);
         Func<PlayerInput.Scripted> before = PlayerInput.Autoplay;
-        PlayerInput.Autoplay = what == "road" ? Climb : what == "balls" ? Bounce : what == "wind" ? Ride : Fight;
+        PlayerInput.Autoplay = what == "tower" ? Tower : what == "road" ? Climb : what == "balls" ? Bounce : what == "wind" ? Ride : Fight;
         while (!done && Time.time - began < most && mv != null && SwiftRoad.Here != null) yield return null;
         PlayerInput.Autoplay = before;
         if (!done) Say($"NOT DONE ({what}) after {most:0} s, {falls - had} falls, {last}");
+    }
+
+    // THE TOWER: the three ways one after the other, with what has broken behind him. Whoever falls begins at the first again.
+    private static bool tower;
+    private static int stage;
+    private static float climbed, bounced, below, ridden;
+    private static float[][] holds, slabs;
+
+    private static void Hang(float lo, float hi) {
+        below = lo;
+        bounced = hi;
+        balls.Clear();
+        foreach (SwiftThorn t in UnityEngine.Object.FindObjectsByType<SwiftThorn>(FindObjectsSortMode.None)) if (t.GetComponent<PogoTarget>() != null && t.transform.position.y > lo && t.transform.position.y < hi) balls.Add(t);
+        balls.Sort((p, q) => p.transform.position.y.CompareTo(q.transform.position.y));
+    }
+
+    private static void Stage(int i) {
+        stage = i;
+        next = 0;
+        second = false;
+        press = blow = 0f;
+        gap = 0.2f;
+        if (i == 0) { holds = new[] { new[] { 1f, 129f, 133f }, new[] { -1f, 134.5f, 138f }, new[] { 0f, 29f, 34f, 141.5f } }; climbed = 141.5f; }
+        if (i == 1) Hang(141.5f, 157.2f);
+        if (i == 2) { slabs = new[] { new[] { 0f, 24.2f, 26.8f, 162.2f }, new[] { 0f, 29.4f, 31.8f, 167.2f }, new[] { 0f, 22.8f, 27f, 172f } }; ridden = 172f; }
+    }
+
+    private static PlayerInput.Scripted Tower() {
+        if (stage > 0 && mv != null && mv.LastOnGroundTime > 0f && mv.rb.position.y < 126f) Stage(0);
+        return stage == 0 ? Climb() : stage == 1 ? Bounce() : Ride();
+    }
+
+    private static void Up(string what) {
+        Say($"{what} in {Time.time - began:0.0} s, {falls - had} falls");
+        if (tower && stage < 2) Stage(stage + 1); else done = true;
     }
 
     private static void Say(string what) => File.AppendAllText(log, what + "\n");
@@ -43,6 +82,7 @@ public static class SwiftPlayer {
         gap = 0.35f;
         next = 0;
         second = false;
+        if (tower) Stage(0);
         return true;
     }
 
@@ -85,11 +125,11 @@ public static class SwiftPlayer {
         Fell();
         high = Mathf.Max(high, me.y);
         bool ground = mv.LastOnGroundTime > 0f && Mathf.Abs(v.y) < 1f, right = me.x > 33.4f, wall = !ground && (right || me.x < 22.6f);
-        if (ground && me.y > 60f) { done = true; Say($"UP THE ROAD in {Time.time - began:0.0} s, {falls - had} falls"); return o; }
-        if (ground) { next = me.y > 31.5f ? 5 : 0; second = false; }
+        if (ground && me.y > climbed) { Up("UP THE ROAD"); return o; }
+        if (ground) { next = !tower && me.y > 31.5f ? 5 : 0; second = false; }
         // On a new patch: let go of the button first, or the next jump is never pressed.
-        if (wall) for (int i = next; i < Holds.Length; i++) if (Holds[i][0] == (right ? 1f : -1f) && me.y > Holds[i][1] - 0.2f && me.y < Holds[i][2] + 0.6f) { next = i + 1; second = false; press = 0f; gap = 0.04f; break; }
-        float[] p = Holds[Mathf.Min(next, Holds.Length - 1)], here = wall && next > 0 ? Holds[next - 1] : null;
+        if (wall) for (int i = next; i < holds.Length; i++) if (holds[i][0] == (right ? 1f : -1f) && me.y > holds[i][1] - 0.2f && me.y < holds[i][2] + 0.6f) { next = i + 1; second = false; press = 0f; gap = 0.04f; break; }
+        float[] p = holds[Mathf.Min(next, holds.Length - 1)], here = wall && next > 0 ? holds[next - 1] : null;
         last = $"going for {next}";
         o.move.x = wall ? (right ? 1f : -1f) : Way(p, me.x);
         if (gap <= 0f && ground) { press = 0.42f; gap = 0.5f; left = Time.time; }
@@ -124,17 +164,17 @@ public static class SwiftPlayer {
         blow -= Time.deltaTime;
         Fell();
         high = Mathf.Max(high, me.y);
-        if (ground && me.y > 87f) { done = true; Say($"UP THE BALLS in {Time.time - began:0.0} s, {falls - had} falls"); return o; }
-        if (ground && me.y < 62f) next = 0;
+        if (ground && me.y > bounced - 1f) { Up("UP THE BALLS"); return o; }
+        if (ground && me.y < below + 2f) next = 0;
         last = $"at ball {next}";
         bool end = next >= balls.Count;
-        Vector2 b = end ? new Vector2(31.5f, 88.8f) : (Vector2)balls[next].transform.position;
+        Vector2 b = end ? new Vector2(31.5f, bounced + 0.8f) : (Vector2)balls[next].transform.position;
         float over = me.y - b.y, side = me.x >= b.x ? 1f : -1f, apex = me.y + (vy > 0f ? vy * vy / 110f : 0f);
         if (b.x + side * 1.6f > 32.6f || b.x + side * 1.6f < 23.4f) side = -side;
-        float aim = end ? (me.y < 88.9f ? 27.6f : b.x) : over < 1.45f && !(vy < 0f && over > 1.2f) ? b.x + side * (ground ? 2.2f : 1.6f) : b.x;
+        float aim = end ? (me.y < bounced + 0.9f ? 27.6f : b.x) : over < 1.45f && !(vy < 0f && over > 1.2f) ? b.x + side * (ground ? 2.2f : 1.6f) : b.x;
         o.move.x = Mathf.Abs(aim - me.x) < 0.2f ? 0f : Mathf.Sign(aim - me.x);
         if (gap <= 0f && ground && Mathf.Abs(aim - me.x) < 0.5f) { press = 0.45f; gap = 0.5f; }
-        if (gap <= 0f && !ground && vy < 5f && apex < b.y + (end ? 0.4f : 1.4f) && !(end && me.x > 29.5f && me.y > 88.8f)) { press = end ? 0.4f : 0.1f; gap = 0.5f; }
+        if (gap <= 0f && !ground && vy < 5f && apex < b.y + (end ? 0.4f : 1.4f) && !(end && me.x > 29.5f && me.y > bounced + 0.8f)) { press = end ? 0.4f : 0.1f; gap = 0.5f; }
         o.jump = press > 0f;
         if (end || ground) return o;
         if (over > 0.8f) o.move.y = -1f;
@@ -172,9 +212,9 @@ public static class SwiftPlayer {
         Fell();
         high = Mathf.Max(high, me.y);
         bool ground = mv.LastOnGroundTime > 0f && Mathf.Abs(v.y) < 1f;
-        if (ground && me.y > 124f) { done = true; Say($"THROUGH THE WIND in {Time.time - began:0.0} s, {falls - had} falls"); return o; }
-        if (ground && Time.time - left > 0.2f) { next = Array.FindIndex(Slabs, q => q[3] > me.y); second = false; }
-        float[] p = Slabs[Mathf.Clamp(next, 0, Slabs.Length - 1)];
+        if (ground && me.y > ridden) { Up("THROUGH THE WIND"); return o; }
+        if (ground && Time.time - left > 0.2f) { next = Array.FindIndex(slabs, q => q[3] > me.y); second = false; }
+        float[] p = slabs[Mathf.Clamp(next, 0, slabs.Length - 1)];
         last = $"slab {next}, wind {SwiftWind.Here.At(Time.time):0}";
         float best = 99f, turn = 0f, two = -1f;
         Vector2 from = ground ? new Vector2(v.x, 32f) : v;
@@ -184,7 +224,7 @@ public static class SwiftPlayer {
             for (float s = ground ? 0.12f : 0f; !second && s < 0.75f; s += 0.04f) { m = Lands(p, me, from, a, s) + 0.1f; if (m < best - 0.05f) { best = m; turn = a; two = s; } }
         }
         if (ground && Time.time - left > 0.2f) {
-            float stand = next == 0 ? 31f : (Slabs[next - 1][1] + Slabs[next - 1][2]) * 0.5f;
+            float stand = next == 0 ? 31f : (slabs[next - 1][1] + slabs[next - 1][2]) * 0.5f;
             o.move.x = Mathf.Abs(stand - me.x) < 0.12f ? -Mathf.Sign(SwiftWind.Here.At(Time.time)) * Mathf.Abs(SwiftWind.Here.At(Time.time)) / 13.8f : Mathf.Sign(stand - me.x);
             if (gap <= 0f && press <= 0f && best < 0.7f) { press = 0.42f; gap = 0.2f; left = Time.time; }
         } else {

@@ -4,7 +4,7 @@ using UnityEngine;
 
 // The top of the needle (Tools/art/pixel/swift.py, Docs/regions/Swift.md). A try-out: nothing in the game leads here yet.
 public static partial class PlaceBuilder {
-    [Serializable] private class SwiftBook { public float[] swift, road, wind; public Thorn[] thorns; public Ledge[] perches; }
+    [Serializable] private class SwiftBook { public float[] swift, road, wind, wind2, ruin; public Thorn[] thorns; public Ledge[] perches; }
     [Serializable] private class Thorn { public string file; public float[] at, box, to; public float round, ahead; public bool pogo; }
     [Serializable] private class Ledge { public float x, y, wide; public bool first, top; }
 
@@ -24,8 +24,8 @@ public static partial class PlaceBuilder {
         r.position = new Vector3(b.swift[1], b.swift[2], 0f);
         MireAssets.Set(he, "leftEdge", l, "rightEdge", r);
         Transform room = RegionKit.Child(RegionKit.Root, "Encounter The Swift");
-        room.position = new Vector3(b.swift[0] + 11f, b.swift[2] + 7f, 0f);
-        MireAssets.Box(room.gameObject, Vector2.zero, new Vector2(2f, 14f), true);
+        room.position = new Vector3(b.swift[0] + 18f, b.swift[2] + 7f, 0f);
+        MireAssets.Box(room.gameObject, Vector2.zero, new Vector2(18f, 13f), true);
         MireAssets.Set(room.gameObject.AddComponent<RegionEncounter>(), "bossId", "Swift", "boss", he, "music", "BossKing");
     }
 
@@ -34,7 +34,19 @@ public static partial class PlaceBuilder {
         var b = JsonUtility.FromJson<SwiftBook>(System.IO.File.ReadAllText(Notes + "Swift.json"));
         Transform all = RegionKit.Child(RegionKit.Root, "The Swift's Road");
         MireAssets.Set(all.gameObject.AddComponent<SwiftRoad>(), "feather", Held("feather", new Vector2(0.5f, 0.5f)), "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"), "from", b.road[0], "to", b.road[1]);
-        MireAssets.Set(RegionKit.Child(all, "The wind").gameObject.AddComponent<SwiftWind>(), "from", b.wind[0], "to", b.wind[1], "left", b.wind[2], "right", b.wind[3], "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"));
+        foreach (float[] wind in new[] { b.wind, b.wind2 })
+            MireAssets.Set(RegionKit.Child(all, "The wind " + wind[0]).gameObject.AddComponent<SwiftWind>(), "from", wind[0], "to", wind[1], "left", wind[2], "right", wind[3], "threads", Mathf.RoundToInt(wind[1] - wind[0]), "plain", AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat"));
+        Transform fall = RegionKit.Child(all, "The tower falls");
+        SpriteRenderer heap = Picture(fall, "heap", 22f, b.ruin[0] - 40f, 6);
+        heap.sprite = Held("heap", new Vector2(0.5f, 1f - 8f / 416f));
+        heap.transform.position = new Vector3(28f, b.ruin[0] - 10f, 0f);
+        var bricks = new UnityEngine.Object[14];
+        for (int i = 0; i < bricks.Length; i++) {
+            SpriteRenderer brick = Picture(fall, "brick", 28f, b.ruin[0], 0);
+            brick.sprite = Held("brick", new Vector2(0.5f, 0.5f));
+            bricks[i] = brick;
+        }
+        MireAssets.Set(fall.gameObject.AddComponent<SwiftRuin>(), "from", b.ruin[0], "to", b.ruin[1], "heap", heap, "bricks", bricks);
         foreach (Thorn t in b.thorns) {
             Vector2 mid = new((t.box[0] + t.box[2]) * 0.5f, (t.box[1] + t.box[3]) * 0.5f), size = new(t.box[2] - t.box[0], t.box[3] - t.box[1]);
             var g = new GameObject(t.file) { layer = LayerMask.NameToLayer(t.pogo ? "Breakable" : "Spike") };

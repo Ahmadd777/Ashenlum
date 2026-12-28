@@ -4,7 +4,7 @@ import os, sys, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 import numpy as np; from PIL import Image
 import worlds as w; from worlds import Pic
 from street_foes import ROOT
-D, WIDE, HIGH, TOP, L, R = 16, 56, 156, 134, 8, 48; O = os.environ.get('SWIFT_OUT'); OUT = O or f'{ROOT}/Assets/Sprites/Pixel/Places/Swift'; os.makedirs(OUT, exist_ok=True); art = {}
+D, WIDE, HIGH, TOP, L, R = 16, 56, 204, 182, 8, 48; O = os.environ.get('SWIFT_OUT'); OUT = O or f'{ROOT}/Assets/Sprites/Pixel/Places/Swift'; os.makedirs(OUT, exist_ok=True); art = {}
 book = dict(box=[0, 0, WIDE, HIGH], start=[25., 6.9], back=[], drift=[], pieces=[], solids=[], bridges=[], lifts=[], rooms=[dict(name='Nobody Lands Here', at=[0, 0, WIDE, HIGH], view=[0, 0, WIDE, HIGH])], thorns=[], perches=[], road=[0., 0.], doors=[], things=[], seeds=[], throats=[], ins=[], streams=[], tied=[])
 def piece(name, W, H, fn):
     w.size(int(W), int(H)); p = Pic(); fn(p); a = np.dstack([p.a, np.where(p.m, 255, 0).astype('u1')]); a[a[..., 3] == 0] = 0; im = Image.fromarray(a, 'RGBA'); im.save(f'{OUT}/{name}.png'); art[name] = im
@@ -40,11 +40,13 @@ def stone(p):
     for i in range(16): cx = g.integers(20, w.W - 20); p.line([(cx, 9), (cx + g.integers(-5, 6), 15 + g.integers(0, 12))], '302d48', 1)
 def horn(p):                                             # what is left of the wall: two broken horns that keep him on the stone
     x, y = w.xx, w.yy; m = np.abs(x - w.W / 2) < 9 + y * .035 + 2 * np.sin(y / 11.); m &= y > 12 + 9 * np.abs(np.sin(x * .5)); p.put(m, '4c4a68'); p.put(m & (x < w.W / 2 - 4), '7674a0'); p.put(m & (x > w.W / 2 + 5), '363350'); p.put(m & (y % 26 < 1), '302d48')
-piece('stone', (R - L + 4) * D, 8 * D, stone); put('stone', L - 2, TOP - 8, 1)
+def holed(p):                                            # the way out: a hole in the stone right over the shaft, with a dark rim
+    stone(p); a, b = (22 - L + 2) * D, (34 - L + 2) * D; x = w.xx; p.put(p.m & (x >= a - 5) & (x < b + 5), '302d48'); p.put(p.m & (x == a - 5), '8e8cae'); p.m &= ~((x >= a) & (x < b))
+piece('stone', (R - L + 4) * D, 8 * D, holed); put('stone', L - 2, TOP - 8, 1)
 piece('horn', 44, 20 * D, horn); put('horn', L - 2.4, TOP - .3, 2); put('horn', R - .35, TOP - .3, 2)
 # THE ROAD. A shaft in the needle, 12 wide. free: where the wall can be held (side, low, high); everything else on the walls is thorn.
 SL, SR, FOOT = 22, 34, 6
-free = [(1, 9, 14), (-1, 14, 18.5), (1, 19.5, 23.5), (-1, 25, 29), None, (1, 37, 41), (-1, 42.5, 46), (1, 48, 51), (-1, 53.5, 56.5)]
+free = [(1, 9, 14), (-1, 14, 18.5), (1, 19.5, 23.5), (-1, 25, 29), None, (1, 37, 41), (-1, 42.5, 46), (1, 48, 51), (-1, 53.5, 56.5), (1, 129, 133), (-1, 134.5, 138)]
 rests = [(24, 30, 32.), (29, 34, 60.)]                                  # a perch in the middle of the way: left, right, height
 def wall(side):
     def draw(p):
@@ -69,7 +71,7 @@ def thorns(n, side):                                     # black, with a red poi
 def thorn(side, lo, hi):
     n = f'thorn_{len(book["thorns"])}'; piece(n, 20, (hi - lo) * D, thorns(len(book['thorns']) + 1, side)); x = SL if side < 0 else SR - 20 / D
     book['thorns'].append(dict(file=n, at=[x, float(lo)], box=[(SL if side < 0 else SR - .75), lo + .15, (SL + .75 if side < 0 else SR), hi - .15], to=[], round=0., ahead=0., pogo=False))
-BALLS, END = 88., 124.
+BALLS, WIND, END = 88., 124., 172.
 for side in (-1, 1):
     y = 10. if side < 0 else FOOT + 1.
     for f in sorted([f for f in free if f and f[0] == side], key=lambda f: f[1]):
@@ -100,7 +102,22 @@ shelf('balls end', SR - 5, SR, BALLS); book['perches'].append(dict(x=SR - 2.5, y
 def slab(p): m = w.yy < 9 - 3 * np.abs(np.sin(w.xx * .3)); p.put(m, '4c4a68'); p.put(m & (w.yy < 3), 'ffe6c0'); p.put(m & (w.yy == 3), '302d48')
 slabs = [(24.2, 26.8, 93.), (29.4, 31.8, 98.2), (24.2, 26.6, 103.4), (29.6, 31.8, 108.6), (24.2, 26.4, 113.8), (29.6, 31.8, 119.)]
 for i, (a, b, y) in enumerate(slabs): piece(f'slab_{i}', round((b - a) * D), 12, slab); put(f'slab_{i}', a, y - .75, 1); shelf('slab', a, b, y)
-book['wind'] = [BALLS + 1.5, END + .4, SL + .75, SR - .75]
+book['wind'] = [BALLS + 1.5, WIND + .4, SL + .75, SR - .75]
+shelf('wind end', SL, SL + 5, WIND); book['perches'].append(dict(x=SL + 2.5, y=WIND, wide=4., first=False, top=False))
+# STRETCH FOUR. All of it, once, and the tower falls behind him (SwiftRuin): two walls, two balls, two slabs in the wind. The ledges between are no perches: whoever falls starts at 124 again.
+shelf('walls end', SR - 5, SR, 141.5); blade(28, 28, 146.8, 0., 0.); blade(26, 31, 150.9, 2.4, 0.); shelf('balls end 2', SR - 5, SR, 157.2)
+for i, (a, b, y) in enumerate([(24.2, 26.8, 162.2), (29.4, 31.8, 167.2)]): piece(f'slab_{i + 6}', round((b - a) * D), 12, slab); put(f'slab_{i + 6}', a, y - .75, 1); shelf('slab', a, b, y)
+book['wind2'] = [158.7, END + .4, SL + .75, SR - .75]; book['ruin'] = [WIND, END]
+def heap(p):                                             # what has broken: blocks on end, black below, a hot red line where they grind
+    g = np.random.default_rng(12); p.put(w.yy > 40, '1c1a2e')
+    for r in range(4):
+        for i in range(11):
+            cx, cy, s, t = i * 19 + g.integers(-6, 7), 14 + r * 13 + g.integers(-5, 6), g.integers(9, 14), g.random() * 1.6; c, n = np.cos(t), np.sin(t)
+            q = [(cx + (u * c - v * n) * s, cy + (u * n + v * c) * s * .8) for u, v in ((-1, -.7), (1, -.7), (1, .7), (-1, .7))]; p.poly(q, ('56547a', '464466', '34324e', '232138')[r]); p.line([q[0], q[1]], 'e02c34' if r == 0 else '6a6890', 2 if r == 0 else 1)
+piece('heap', 12 * D, 26 * D, heap)
+def brick(p): p.put((w.xx > 0) & (w.xx < 13) & (w.yy > 0) & (w.yy < 8), '34324e'); p.put((w.xx > 0) & (w.xx < 13) & (w.yy == 1), '6a6890')
+piece('brick', 14, 9, brick)
+piece('lid', 12 * D, 16, ledge); put('lid', SL, TOP - 1, 1)
 shelf('last', SL, SL + 5, END); book['perches'].append(dict(x=SL + 2.5, y=END, wide=4., first=False, top=True))
 book['road'] = [0., END + 1.]
 for n, q in (('left', [(SL, TOP), (SL, FOOT), (SR, FOOT), (SR, TOP)]), ('stone l', [(L, HIGH), (L, TOP), (SL, TOP)]), ('stone r', [(SR, TOP), (R, TOP), (R, HIGH)]), ('lid', [(SL, TOP), (SR, TOP)])):
