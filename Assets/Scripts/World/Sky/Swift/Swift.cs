@@ -32,6 +32,7 @@ public class Swift : RegionBoss {
     // For the test player: where it is safe, if there is such a place just now.
     public float Safe { get; private set; } = float.NaN;
     public Vector2 Ends { get; private set; }
+    public float Ground => Floor;
     public float LeftEnd => Left;
     public float RightEnd => Right;
 

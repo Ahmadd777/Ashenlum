@@ -100,7 +100,7 @@ public static class Route {
                 case "cut": End(); break;
                 case "arm": GameManager.Instance.activeRun.equippedWeapon = w.Length > 1 ? UnityEditor.AssetDatabase.LoadAssetAtPath<Weapon>("Assets/Data/Weapons/" + w[1].Replace("_", " ") + ".asset") : null; break;
                 case "run": yield return To(Number(w[1])); break;
-                case "toking": yield return To(Object.FindFirstObjectByType<WaxKing>().transform.position.x + Number(w[1])); break;
+                case "toking": { Transform k = Object.FindFirstObjectByType<WaxKing>().transform; yield return To(k.position.x + Number(w[1])); yield return new WaitForSeconds(0.2f); way = Mathf.Sign(k.position.x - hero.position.x); yield return new WaitForSeconds(0.05f); way = 0f; } break;
                 case "leap": way = Mathf.Sign(Number(w[1]) - hero.position.x); jump = true; yield return To(Number(w[1])); jump = false; yield return Land(); break;
                 case "fly": yield return Fly(Number(w[1])); break;
                 case "soar": yield return Soar(w[1], Number(w[2]), Number(w[3]), w.Length > 4 ? Number(w[4]) : float.NaN); break;
@@ -696,34 +696,35 @@ public static class Route {
             float began = Time.time;
             while (it == null || !it.Fighting) { it = Object.FindFirstObjectByType<Swift>(); way = 1f; if (Time.time - began > 14f) { way = 0f; Note("nobody to fight"); yield break; } yield return null; }
             began = Time.time;
-            float said = 0f, blow = 0f, held = 0f;
+            float said = 0f, blow = 0f, held = 0f, kept = 0f, keptAt = -9f;
             int part = 0, hits = 0, its = it.Health.CurrentHP;
             while (it != null && !it.Health.IsDead && hero != null && it.Fighting && Time.time - began < most) {
                 Vector2 me = hero.position;
                 float x = it.transform.position.x, want = x - Mathf.Sign(x - me.x) * 2f;
-                bool low = false, danger = false;
-                float soon = 9f;
                 SwiftLine[] all = Object.FindObjectsByType<SwiftLine>(FindObjectsSortMode.None);
-                float best = 99f, free = me.x;
-                foreach (SwiftLine l in all) {
-                    if (l.Cut || l.Age < 0.2f) continue;
-                    Vector2 d = l.B - l.A;
-                    bool flat = Mathf.Abs(d.y) < Mathf.Abs(d.x) * 0.35f;
-                    if (SwiftLine.Off(me, l.A, l.B) < 1.7f || SwiftLine.Off(me + Vector2.up * 1.2f, l.A, l.B) < 1.4f) { danger = true; soon = Mathf.Min(soon, l.Due); low |= flat; }
-                }
-                if (danger) {
-                    for (float at = it.LeftEnd + 0.8f; at < it.RightEnd - 0.8f; at += 0.3f) {
-                        bool ok = true;
-                        foreach (SwiftLine l in all) if (!l.Cut && (SwiftLine.Off(new Vector2(at, me.y), l.A, l.B) < 1.4f || SwiftLine.Off(new Vector2(at, me.y + 0.7f), l.A, l.B) < 1.3f)) { ok = false; break; }
-                        if (ok && Mathf.Abs(at - me.x) < best) { best = Mathf.Abs(at - me.x); free = at; }
-                    }
-                    want = free;
-                }
-                else if (all.Length > 0 && !it.Open) want = me.x;
+                if (all.Length > 0 && !it.Open) want = me.x;
                 want = Mathf.Clamp(want, it.LeftEnd + 0.8f, it.RightEnd - 0.8f);
-                way = Mathf.Abs(want - me.x) < 0.25f ? 0f : Mathf.Sign(want - me.x);
-                if (low && soon < 0.24f && movement.LastOnGroundTime > 0f) held = 0.22f;
                 held -= Time.deltaTime;
+                bool ground = movement.LastOnGroundTime > 0f && hero.linearVelocity.y < 1f, up = false;
+                // Every step he could take now, and where it has him when each line comes down. The clearest one, and of those the nearest to where he wants to be.
+                float top = -99f, go2 = 0f, still = 9f;
+                for (int n = 0; n < 3; n++) for (int k = 0, d = n == 0 ? 0 : n == 1 ? -1 : 1; k < (d == 0 ? 1 : 14); k++) for (int h = 0; h < (ground ? 2 : 1); h++) {
+                    float walk = d == 0 ? 0f : 0.04f + k * 0.06f, clear = 1.6f, x1 = 0f;
+                    foreach (SwiftLine l in all) {
+                        if (l.Cut || l.Age < 0.18f) continue;
+                        Vector2 at = Ahead(me, hero.linearVelocity, d, walk, h == 1, held > 0f, Mathf.Max(0f, l.Due), it.LeftEnd + 0.4f, it.RightEnd - 0.4f, it.Ground);
+                        clear = Mathf.Min(clear, SwiftLine.Off(at - Vector2.up * 0.45f, l.A, l.B), SwiftLine.Off(at + Vector2.up * 0.5f, l.A, l.B));
+                    }
+                    x1 = Mathf.Clamp(me.x + d * walk * 15f, it.LeftEnd + 0.4f, it.RightEnd - 0.4f);
+                    if (d == 0 && h == 0) still = clear;
+                    float worth = clear * 10f - Mathf.Abs(x1 - want) * 0.1f - h * 1.5f;
+                    // Whoever changes his mind between two gaps is cut on the line between them.
+                    if (d != 0 && d == kept && still < 1.1f && Time.time - keptAt < 0.35f) worth += 2.5f;
+                    if (worth > top) { top = worth; go2 = d; up = h == 1; }
+                }
+                way = go2;
+                if (go2 != 0f && (go2 == kept || Time.time - keptAt > 0.35f)) { kept = go2; keptAt = Time.time; }
+                if (up) held = 0.24f;
                 jump = held > 0f;
                 strike = false;
                 blow -= Time.deltaTime;
@@ -744,18 +745,46 @@ public static class Route {
         }
     }
 
+    private static Vector2 Ahead(Vector2 at, Vector2 speed, int way, float walk, bool leaps, bool rising, float time, float left, float right, float ground) {
+        const float Step = 0.02f;
+        float vx = speed.x, vy = leaps ? 32f : speed.y;
+        for (float t = 0f; t < time; t += Step) {
+            float aim = t < walk ? way * 16f : 0f;
+            vx = Mathf.MoveTowards(vx, aim, 130f * Step);
+            vy = Mathf.Max(-20f, vy - 71f * Step);
+            at += new Vector2(vx, vy) * Step;
+            at.x = Mathf.Clamp(at.x, left, right);
+            if (at.y < ground + 0.83f) { at.y = ground + 0.83f; vy = 0f; }
+        }
+        return at;
+    }
+
+    // Where a jump has him after that time: gravity and drag of the hero himself.
+    private static float Comes(float y, float vy, float time) {
+        for (float t = 0f; t < time; t += 0.01f) {
+            float g = Mathf.Abs(vy) < 4f ? 30f : vy > 0f ? 50f + 1.1f * vy : 67f + 1.1f * vy;
+            vy = Mathf.Max(-20f, vy - g * 0.01f);
+            y += vy * 0.01f;
+        }
+        return y;
+    }
+
     // Up the Swift's Road: from one pale patch to the next, always the lowest one he has not reached yet.
     private static IEnumerator Roaded(float most) {
         float began = Time.time, press = 0f, wait = 0f, highest = 0f, said = 0f;
         int falls = SwiftRoad.Here != null ? SwiftRoad.Here.Falls : 0, had = falls;
         // Side, low, high of every patch; side 0 is a ledge to stand on.
-        float[][] holds = { new[] { 1f, 9f, 14f }, new[] { -1f, 14f, 18.5f }, new[] { 1f, 19.5f, 23.5f }, new[] { -1f, 25f, 29f }, new[] { 0f, 32f, 33.4f, 27f }, new[] { 1f, 37f, 41f }, new[] { -1f, 42.5f, 46f }, new[] { 1f, 48f, 51f }, new[] { -1f, 53.5f, 56.5f }, new[] { 0f, 60f, 61.4f, 31.5f } };
-        while (Time.time - began < most && hero != null) {
+        float[][] holds = { new[] { 1f, 9f, 14f }, new[] { -1f, 14f, 18.5f }, new[] { 1f, 19.5f, 23.5f }, new[] { -1f, 25f, 29f }, new[] { 0f, 31.6f, 33.4f, 27f }, new[] { 1f, 37f, 41f }, new[] { -1f, 42.5f, 46f }, new[] { 1f, 48f, 51f }, new[] { -1f, 53.5f, 56.5f }, new[] { 0f, 60f, 61.4f, 31.5f } };
+        int next = 0;
+        bool anew = true;
+        while (Time.time - began < most && hero != null && SwiftRoad.Here != null) {
             Vector2 me = hero.position;
             highest = Mathf.Max(highest, me.y);
-            int next = System.Array.FindIndex(holds, h => me.y < h[1] + 0.9f);
             if (me.y > 60.4f && movement.LastOnGroundTime > 0f) { way = 0f; jump = false; Note($"UP THE ROAD in {Time.time - began:0.0} s, {SwiftRoad.Here.Falls - had} falls, clock {SwiftRoad.Here.Best:0.0}"); yield break; }
-            if (next < 0) next = holds.Length - 1;
+            // A patch is behind him when he has held on to it, not when he is higher than it.
+            bool on = movement.LastOnGroundTime > 0f;
+            if (anew || on) { next = System.Array.FindIndex(holds, h => me.y < h[1] + 0.9f); if (next < 0) next = holds.Length - 1; anew = false; }
+            else if (holds[next][0] != 0f && next < holds.Length - 1 && (holds[next][0] > 0f ? me.x > 33.3f : me.x < 22.7f) && me.y > holds[next][1] + 0.3f && me.y < holds[next][2] + 0.5f) next++;
             float[] to = holds[next];
             float x = to[0] == 0f ? to[3] : to[0] > 0f ? 34f : 22f;
             bool wall = me.x < 22.6f || me.x > 33.4f, ground = movement.LastOnGroundTime > 0f;
@@ -763,19 +792,19 @@ public static class Route {
             wait -= Time.deltaTime;
             press -= Time.deltaTime;
             // On something: off it at once. In the air: the second jump at the top of the first.
-            float vy = hero.linearVelocity.y, t = Mathf.Max(0f, Mathf.Abs(x - me.x) - 0.6f) / 15f, comes = me.y + vy * t - 29f * t * t;
+            float vy = hero.linearVelocity.y, t = Mathf.Max(0f, Mathf.Abs(x - me.x) - 0.4f) / 14f, comes = Comes(me.y, vy, t), more = Comes(me.y, vy * 0.2f + 25.8f, t);
             // In the air he works out how high he will be over there: too low, and he takes the second jump; too high, and he lets go for a moment.
-            bool under = !ground && !wall && vy < 6f && comes < to[1] + 0.9f;
-            if (wait <= 0f && (ground || wall && vy < 14f || under)) { press = 0.26f; wait = 0.32f; }
+            bool under = !ground && !wall && vy < 6f && comes < to[1] + 1.1f && (to[0] == 0f || more < to[2] - 0.5f || t < 0.2f);
+            if (wait <= 0f && (ground || wall && vy < 14f || under)) { press = 0.38f; wait = 0.42f; }
             if (to[0] != 0f && !ground && !wall && comes > to[2] - 0.7f && Mathf.Abs(x - me.x) < 6f) way = 0f;
             jump = press > 0f;
-            if (SwiftRoad.Here.Falls != falls) { falls = SwiftRoad.Here.Falls; Note($"falls {falls - had} at height {me.y:0.0}, going for {to[1]:0}, highest {highest:0.0}"); way = 0f; jump = false; press = 0f; wait = 0.3f; }
+            if (SwiftRoad.Here.Falls != falls) { falls = SwiftRoad.Here.Falls; Note($"falls {falls - had} at height {me.y:0.0}, going for {to[1]:0}, highest {highest:0.0}"); way = 0f; jump = false; press = 0f; wait = 0.3f; anew = true; }
             if (Time.time - said > 4f) { said = Time.time; Note($"{Time.time - began:0} s at {me.x:0.0},{me.y:0.0} for {to[1]:0}"); }
             yield return null;
         }
         way = 0f;
         jump = false;
-        Note($"NOT UP: highest {highest:0.0}, {SwiftRoad.Here.Falls - had} falls");
+        Note($"NOT UP: highest {highest:0.0}, {falls - had} falls");
     }
 
     // Stretch two: from ball to ball. He keeps above the next one, strikes down when it is close enough, and lets the blow carry him.
@@ -787,7 +816,7 @@ public static class Route {
         all.Sort((p, q) => p.transform.position.y.CompareTo(q.transform.position.y));
         int next = 0;
         float end = all[all.Count - 1].transform.position.y + 3.5f;
-        while (Time.time - began < most && hero != null) {
+        while (Time.time - began < most && hero != null && SwiftRoad.Here != null) {
             Vector2 me = hero.position;
             highest = Mathf.Max(highest, me.y);
             bool ground = movement.LastOnGroundTime > 0f;
@@ -796,12 +825,17 @@ public static class Route {
             if (ground) next = 0;
             float vy = hero.linearVelocity.y;
             Vector2 to = next < all.Count ? (Vector2)all[next].transform.position : new Vector2(32f, end + 1f);
-            way = Mathf.Abs(to.x - me.x) < 0.25f ? 0f : Mathf.Sign(to.x - me.x);
+            // Under a ball there is only its thorns: he goes up beside it, and over it when his feet are higher than it.
+            float beside = me.x >= to.x ? 1f : -1f;
+            if (to.x + beside * 2.4f > 32.6f || to.x + beside * 2.4f < 23.4f) beside = -beside;
+            float aim = next < all.Count && me.y < to.y + 1.45f && !(vy < 0f && me.y > to.y + 1.1f) ? to.x + beside * 2.3f : to.x;
+            way = Mathf.Abs(aim - me.x) < 0.25f ? 0f : Mathf.Sign(aim - me.x);
             wait -= Time.deltaTime;
             press -= Time.deltaTime;
             blow -= Time.deltaTime;
-            bool under = !ground && vy < 5f && me.y < to.y + 1.6f;
-            if (wait <= 0f && (ground && Mathf.Abs(to.x - me.x) < 6f || under)) { press = 0.3f; wait = 0.35f; }
+            // The second jump only when the first does not carry him over it, and never up into the one after.
+            bool under = !ground && vy < 5f && me.y + (vy > 0f ? vy * vy / 110f : 0f) < to.y + 1.15f;
+            if (wait <= 0f && (ground && Mathf.Abs(aim - me.x) < 0.6f || under)) { press = 0.42f; wait = 0.46f; }
             jump = press > 0f;
             strike = false;
             rise = 0f;
@@ -815,7 +849,7 @@ public static class Route {
         }
         way = rise = 0f;
         jump = strike = false;
-        Note($"NOT UP THE BALLS: highest {highest:0.0}, {SwiftRoad.Here.Falls - had} falls");
+        Note($"NOT UP THE BALLS: highest {highest:0.0}, {falls - had} falls");
     }
 
     // The King in his coat of wax. He keeps out of the sleeve, walks with the gap, puts out the thrown flame, and hunts the old bird.
