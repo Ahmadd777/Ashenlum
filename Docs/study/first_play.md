@@ -43,3 +43,19 @@ f. The spider-thing looks like a lamp, not an enemy; or goes.
 g. A full life bar looks full.
 h. Corpses fall.
 i. The last hole looks like a way on: light from below, a sign.
+
+## Decided, 2026-12-31 (how each is built)
+- Ground: `EmberBuilder.Build` lines 23-41. Drop `Carve(94,-24,99,-7)` (the hole). From the bough (y 5) two steps down he can see: ledges about
+  (91-96, y 1) and (97-101, y -2), then floor. The cave below is then entered only by The Climb (x -22, left of the start), on purpose, after the
+  bird has opened its roots; the giant (Harpy, x 74) stays down there, with a prize at the end instead of coins only.
+- Order after a ground change: EmberBuilder.Build -> PixelGeo.Write("Emberfall") -> `py -3 world.py Emberfall` (and ledges/places if needed)
+  -> PixelFoes.Build, PixelHud.Build, PixelThings.Import, PixelWorldBuilder.Build("Emberfall") -> ThroatBuilder.FromEmberfall.
+  NOT yet run in this order since the pixel change: keep a copy of Emberfall.unity first and compare what is in the scene before and after.
+- Keys: `ControlsHint` replaced by lessons, one at a time, each standing where it is needed and staying until DONE:
+  move (spawn) / jump, hold for higher (before the step at x 19) / strike (before the first bird) / heal, hold F (first time he is hurt and safe).
+  Same key caps ("Key <name>" children), pad labels kept.
+- Giving: first hearth price 0 ("Rest" at once). HungryLamp "ember_road" and its roots at x 85.5 go. Only the sleeping bird asks:
+  "Give 20 life", the part of the bar that will go blinks while he stands there, and the bird gives something back.
+- First bird (x 42) awake and coming at him, so that he sees a warning and a blow.
+- `Corpse.Leave`: something bigger than 3.5 units turned by 84-168 degrees is held by its box; seen hanging at 88,-23. Use lying pictures or settle the box.
+- HudBar: full = bright bone, not grey-tan. The last hole: light from below and a sign.
