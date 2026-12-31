@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 // Costs health and a few seconds, not the run. An instant kill here would mean an enemy's
@@ -28,6 +27,7 @@ public class Spike : MonoBehaviour {
     [SerializeField] private float shakeFrequency = 2f;
 
     private bool ejecting;
+    private PlayerMovement thrown;
 
     private void OnTriggerEnter2D(Collider2D collision) => Bite(collision);
 
@@ -35,7 +35,6 @@ public class Spike : MonoBehaviour {
     // asked again, and the player walks around inside the spikes unharmed.
     private void OnTriggerStay2D(Collider2D collision) => Bite(collision);
 
-    // A frozen game still runs triggers, so without this the coroutine restarts every frame.
     private void OnDisable() {
         if (!ejecting) return;
 
@@ -63,25 +62,31 @@ public class Spike : MonoBehaviour {
         PlayerMovement movement = collision.GetComponentInParent<PlayerMovement>();
         if (movement == null || movement.rb == null) return;
 
-        StartCoroutine(Eject(movement));
+        Eject(movement);
     }
 
-    private IEnumerator Eject(PlayerMovement movement) {
+    private void Eject(PlayerMovement movement) {
+        // A frozen game still runs triggers, so without this it would begin again every frame.
         ejecting = true;
+        thrown = movement;
 
         movement.rb.linearVelocity = Vector2.zero;
-        movement.rb.position = SafeSpot(movement.LastSafeGround);
+        // Both: while the game stands still nothing carries the picture after the body, and he was seen hanging in the deep.
+        Vector2 spot = SafeSpot(movement.LastSafeGround);
+        movement.rb.position = spot;
+        movement.transform.position = new Vector3(spot.x, spot.y, movement.transform.position.z);
 
         if (CameraShakeManager.Instance != null)
             CameraShakeManager.Instance.Shake(shakeDuration, shakeAmplitude, shakeFrequency);
 
-        TimeManager.Freeze(this);
-        yield return new WaitForSecondsRealtime(freezeTime);
-        TimeManager.Release(this);
+        TimeManager.Hold(this, freezeTime);
+    }
+
+    private void Update() {
+        if (!ejecting || TimeManager.Holds(this)) return;
 
         // Gravity would otherwise carry over whatever built up during the freeze.
-        movement.rb.linearVelocity = Vector2.zero;
-
+        if (thrown != null) thrown.rb.linearVelocity = Vector2.zero;
         ejecting = false;
     }
 

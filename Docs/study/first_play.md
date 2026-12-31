@@ -58,3 +58,12 @@ It changes the scene that is there. `EmberBuilder.Build` must NOT be run again, 
 
 Lesson for every later room: play it from New Game with keys and pictures, standing still in front of each creature once. A creature that does
 nothing to somebody who stands still has never been seen by a new player.
+
+## Cold test, 2026-12-31: a test player who knew nothing (a program, not a person), 32 turns from New Game
+- Reached the town without dying. Understood: walk right, fire = where I come back, cracks = badly hurt, waking the bird removed the roots.
+- Not understood: the coins, the small icon under the bar, why he is here at all. Three turns lost at the roots before waking the bird.
+- THE GAME FROZE in the town after a fall. `Time.timeScale` stayed 0, held by `Spike` ("The deep"). 46 falls with random keys: no freeze.
+  Pausing the game in the middle of the stop: 1 of 6 froze. A coroutine begun inside a physics step did not come back after a pause.
+  Now every short stop (hit, fall, dash) is counted in `TimeManager.Update` by real time: `TimeManager.Hold(owner, seconds)`.
+  Rule: never `StartCoroutine` + `Freeze` from a trigger or collision. Use `Hold`.
+- TOWN, for its own turn: the net that ends at x 119 leads into nothing; he walked off three times because the screen shows no other way.

@@ -558,15 +558,7 @@ public class PlayerMovement : MonoBehaviour {
         rb.gravityScale = scale;
     }
 
-    private void Sleep(float duration) {
-        StartCoroutine(nameof(PerformSleep), duration);
-    }
-
-    private IEnumerator PerformSleep(float duration) {
-        TimeManager.Freeze(this);
-        yield return new WaitForSecondsRealtime(duration);
-        TimeManager.Release(this);
-    }
+    private void Sleep(float duration) => TimeManager.Hold(this, duration);
 
     private void OnDisable() {
         TimeManager.Release(this);
