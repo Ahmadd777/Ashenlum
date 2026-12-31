@@ -78,7 +78,7 @@ public class HealthBar : MonoBehaviour {
         if (playerHealth == null) return;
 
         float percent = (float)playerHealth.CurrentHP / playerHealth.MaxHP;
-        healthSlider.value = percent;
+        healthSlider.value = Offered(percent);
         easeHealthSlider.value = Mathf.Lerp(easeHealthSlider.value, percent, lerpSpeed * Time.deltaTime);
 
         // Left pivot: the extra width from max HP upgrades extends rightward on its own.
@@ -86,6 +86,18 @@ public class HealthBar : MonoBehaviour {
         barTransform.sizeDelta = new Vector2(width, barTransform.sizeDelta.y);
 
         UpdateStabilityVisuals();
+    }
+
+    // Something in reach wants a piece of his life: that piece blinks for as long as he stands there.
+    private static int asked;
+    private static int askedFrame = -9;
+    public static void Ask(int life) { asked = life; askedFrame = Time.frameCount; }
+
+    private float Offered(float percent) {
+        if (Time.frameCount - askedFrame > 1) return percent;
+        easeHealthSlider.value = Mathf.Max(easeHealthSlider.value, percent);
+        bool gone = Mathf.Repeat(Time.unscaledTime, 0.7f) < 0.35f;
+        return gone ? Mathf.Max(0f, percent - (float)asked / playerHealth.MaxHP) : percent;
     }
 
     private void UpdateStabilityVisuals() {

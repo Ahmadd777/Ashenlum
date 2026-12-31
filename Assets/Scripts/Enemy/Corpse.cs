@@ -61,7 +61,7 @@ public class Corpse : MonoBehaviour {
         look.sortingLayerID = was.sortingLayerID;
         look.sortingOrder = was.sortingOrder - 1;
         // Something small rolls onto its back, legs up. Something big falls on its side.
-        fallTo = -side * (size.y < 3.5f ? 168f : 84f);
+        fallTo = -side * (size.y < 1.9f ? 168f : 84f);
 
         // Drawn lying dead: it only drops, and nothing has to turn.
         if (dead == null) return;

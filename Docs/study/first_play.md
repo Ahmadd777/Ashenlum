@@ -44,18 +44,17 @@ g. A full life bar looks full.
 h. Corpses fall.
 i. The last hole looks like a way on: light from below, a sign.
 
-## Decided, 2026-12-31 (how each is built)
-- Ground: `EmberBuilder.Build` lines 23-41. Drop `Carve(94,-24,99,-7)` (the hole). From the bough (y 5) two steps down he can see: ledges about
-  (91-96, y 1) and (97-101, y -2), then floor. The cave below is then entered only by The Climb (x -22, left of the start), on purpose, after the
-  bird has opened its roots; the giant (Harpy, x 74) stays down there, with a prize at the end instead of coins only.
-- Order after a ground change: EmberBuilder.Build -> PixelGeo.Write("Emberfall") -> `py -3 world.py Emberfall` (and ledges/places if needed)
-  -> PixelFoes.Build, PixelHud.Build, PixelThings.Import, PixelWorldBuilder.Build("Emberfall") -> ThroatBuilder.FromEmberfall.
-  NOT yet run in this order since the pixel change: keep a copy of Emberfall.unity first and compare what is in the scene before and after.
-- Keys: `ControlsHint` replaced by lessons, one at a time, each standing where it is needed and staying until DONE:
-  move (spawn) / jump, hold for higher (before the step at x 19) / strike (before the first bird) / heal, hold F (first time he is hurt and safe).
-  Same key caps ("Key <name>" children), pad labels kept.
-- Giving: first hearth price 0 ("Rest" at once). HungryLamp "ember_road" and its roots at x 85.5 go. Only the sleeping bird asks:
-  "Give 20 life", the part of the bar that will go blinks while he stands there, and the bird gives something back.
-- First bird (x 42) awake and coming at him, so that he sees a warning and a blow.
-- `Corpse.Leave`: something bigger than 3.5 units turned by 84-168 degrees is held by its box; seen hanging at 88,-23. Use lying pictures or settle the box.
-- HudBar: full = bright bone, not grey-tan. The last hole: light from below and a sign.
+## Built, 2026-12-31 (and what the second play from New Game showed)
+How: `Assets/Editor/FirstArea.cs`. Menu 1 Shape -> `py -3 Tools/art/pixel/world.py Emberfall ground` from the project folder -> menu 2 Paint.
+It changes the scene that is there. `EmberBuilder.Build` must NOT be run again, it brings back the old painted scene.
+- The hole at x 94 is closed, two steps lead down. The way into the cave beside the start is closed too (the cave can come back later as an earned secret).
+- `Lessons.cs`: walk, jump, strike, heal, and the word over the last hole. One at a time, each until it is done.
+- First fire free, one press, no menu while there is nowhere to go and nothing to put on. Only the sleeping bird asks for life, says how much, and pays in coins.
+- First bird sees him at 14 units and its ground reaches to x 26 (it ended at x 36, so it walked past him).
+- NO ENEMY IS A WALL ANY MORE (`EnemyHealth.Awake`). 29 of our creatures were solid: he bumped into them, landed on them, was shoved. That is
+  what "the hit boxes feel strange" was. Nobody measured it because every test looked at blows, not at bodies.
+- The second bird stood where the thorns throw him out: two blows (35 life) before he could stand up. It stands 6 units further on now.
+- World letters lost dots (a full stop, parts of an e): text has to lie on the 1/16 grid, `DotLetters.Settle`.
+
+Lesson for every later room: play it from New Game with keys and pictures, standing still in front of each creature once. A creature that does
+nothing to somebody who stands still has never been seen by a new player.

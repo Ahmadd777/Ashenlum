@@ -17,7 +17,7 @@ public static class Hands {
     private const string Folder = "Temp/hands";
     private const int Wide = 1280, High = 720, SmallWide = 426, SmallHigh = 240;
 
-    private static readonly HashSet<string> known = new() { "a", "d", "w", "s", "space", "shift", "mouse1", "e", "m", "tab", "esc", "wait" };
+    private static readonly HashSet<string> known = new() { "a", "d", "w", "s", "space", "shift", "mouse1", "f", "e", "m", "tab", "esc", "wait" };
     private static int step;
     private static bool moving;
 
@@ -61,7 +61,7 @@ public static class Hands {
         var now = new HashSet<string>();
         PlayerInput.Autoplay = () => new PlayerInput.Scripted {
             move = new Vector2((now.Contains("d") ? 1f : 0f) - (now.Contains("a") ? 1f : 0f), (now.Contains("w") ? 1f : 0f) - (now.Contains("s") ? 1f : 0f)),
-            jump = now.Contains("space"), dash = now.Contains("shift"), attack = now.Contains("mouse1"),
+            jump = now.Contains("space"), dash = now.Contains("shift"), attack = now.Contains("mouse1"), heal = now.Contains("f"),
         };
 
         var sheet = new Texture2D(Wide, High + SmallHigh, TextureFormat.RGB24, false);

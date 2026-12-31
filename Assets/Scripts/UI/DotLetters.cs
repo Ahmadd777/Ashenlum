@@ -45,6 +45,15 @@ public static class DotLetters {
     // So many dots between two letters more than usual.
     public static void Apart(TMP_Text t, int dots) => t.characterSpacing = dots * Dot(t) / t.fontSize * 100f;
 
+    // Words in the world are moved onto the dots of the picture. Half a dot beside them and whole rows of a letter are lost, a full stop first.
+    public static void Settle(TMP_Text t) {
+        t.ForceMeshUpdate();
+        if (t.textInfo.characterCount == 0) return;
+        TMP_CharacterInfo first = t.textInfo.characterInfo[0];
+        Vector3 at = t.transform.TransformPoint(new Vector3(first.origin, first.baseLine, 0f));
+        t.transform.position += new Vector3(Mathf.Round(at.x * 16f) / 16f - at.x, Mathf.Round(at.y * 16f) / 16f - at.y, 0f);
+    }
+
     public static bool Is(TMP_Text t) {
         for (int i = 0; i < Cuts.Length; i++) if (t.font == Font(i)) return Mathf.Abs(t.fontSize - Cuts[i].em * Dot(t)) < 0.01f && !t.enableAutoSizing;
         return false;

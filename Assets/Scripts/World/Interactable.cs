@@ -25,6 +25,7 @@ public abstract class Interactable : MonoBehaviour {
             if (available) prompt.Show(PromptVerb);
             else           prompt.Hide();
         }
+        if (available && LifePrice > 0) HealthBar.Ask(LifePrice);
 
         if (available && input.InteractPressed) {
             SoundManager.Play(SoundId.Interact);
@@ -34,6 +35,8 @@ public abstract class Interactable : MonoBehaviour {
 
     protected virtual bool CanInteract => true;
     protected virtual string PromptVerb => "Interact";
+    // What it takes from his life. The bar shows the piece before he pays it.
+    protected virtual int LifePrice => 0;
 
     protected bool PlayerInRange => inRange;
 

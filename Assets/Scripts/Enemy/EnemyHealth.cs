@@ -50,6 +50,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
         mat = sprite.material = new Material(sprite.material);
         persistentObject = GetComponent<PersistentObject>();
         Flesh.Attach(gameObject, sprite);
+        // A creature hurts, it is not a wall: he used to land on their backs and be shoved by them. The hit boxes only ask, so they still find him.
+        int hero = LayerMask.GetMask("Player"), ground = LayerMask.NameToLayer("Ground");
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>(true))
+            if (!c.isTrigger && c.gameObject.layer != ground) c.excludeLayers |= hero;
         // Nameless ones would all share one grave: the first to die would take the rest with it.
         if (persistentObject != null && string.IsNullOrEmpty(persistentObject.Id)) persistentObject = null;
 

@@ -22,6 +22,11 @@ public class HungryLamp : Interactable {
     [SerializeField] private float litRadius = 10f;
     [SerializeField] private float lightTime = 0.6f;
 
+    [Header("What it gives back")]
+    [SerializeField] private GameObject gift;
+    [SerializeField] private int gifts;
+    [SerializeField] private Vector2 giftFrom = new Vector2(0f, 2.5f);
+
     private bool lit;
 
     public static bool IsLit(string id) => GameManager.Instance != null && GameManager.Instance.HasSeenEvent(id);
@@ -33,7 +38,8 @@ public class HungryLamp : Interactable {
     }
 
     protected override bool CanInteract => !lit;
-    protected override string PromptVerb => $"{verb} ({price})";
+    protected override string PromptVerb => $"{verb} (costs {price} life)";
+    protected override int LifePrice => price;
 
     protected override void Interact() {
         PlayerHealth health = Player.GetComponentInParent<PlayerHealth>();
@@ -45,6 +51,7 @@ public class HungryLamp : Interactable {
         SoundManager.Play(SoundId.LampFeed);
         StartCoroutine(Kindle());
         Fed?.Invoke(lampId);
+        if (gift != null) StartCoroutine(GiveBack());
     }
 
     private IEnumerator Kindle() {
@@ -55,6 +62,16 @@ public class HungryLamp : Interactable {
             yield return null;
         }
         Show(1f);
+    }
+
+    // One after the other, so it reads as thanks and not as something that broke.
+    private IEnumerator GiveBack() {
+        yield return new WaitForSeconds(lightTime);
+        for (int i = 0; i < gifts; i++) {
+            Vector2 beside = giftFrom + UnityEngine.Random.insideUnitCircle * 0.8f;
+            Instantiate(gift, transform.position + (Vector3)beside, Quaternion.identity);
+            yield return new WaitForSeconds(0.06f);
+        }
     }
 
     private void Show(float k, float flare = 1f) {

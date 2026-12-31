@@ -58,7 +58,8 @@ public class CheckPoint : Interactable {
 
     protected override bool CanInteract => !resting && !discovering;
 
-    protected override string PromptVerb => Discovered ? "Rest" : $"Give light ({price})";
+    protected override string PromptVerb => Discovered || price <= 0 ? "Rest" : $"Light the fire (costs {price} life)";
+    protected override int LifePrice => Discovered ? 0 : price;
 
     // Start, not Awake: GameManager is up by then, so the saved state can be read.
     private void Start() {
@@ -121,11 +122,14 @@ public class CheckPoint : Interactable {
             GameManager.Instance.MarkDirty();
 
             PlayerHealth giver = Player != null ? Player.GetComponentInParent<PlayerHealth>() : null;
-            if (giver != null) giver.Drain(price);
+            if (giver != null && price > 0) giver.Drain(price);
             SoundManager.Play(SoundId.LampFeed);
 
             // First visit only lights it. Resting is the second press.
             Apply(false);
+            if (price > 0) return;
+            // Nothing was asked, so nothing has to be pressed twice.
+            BeginRest();
             return;
         }
 

@@ -9,6 +9,9 @@ public class InteractPrompt : MonoBehaviour {
 
     private void Awake() {
         WorldWords.LiftOverInk(gameObject);
+        // A line to be read, not a name: the plain letters.
+        label.fontStyle = FontStyles.Normal;
+        DotLetters.Cut(label, 0);
         visual.SetActive(false);
     }
 
@@ -17,6 +20,7 @@ public class InteractPrompt : MonoBehaviour {
         if (visual.activeSelf && label.text == words) return;
         label.text = words;
         if (!visual.activeSelf) visual.SetActive(true);
+        DotLetters.Settle(label);
     }
 
     public void Hide() {

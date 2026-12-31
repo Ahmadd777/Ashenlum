@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,7 +46,19 @@ public class RestPointUI : MonoBehaviour {
         if (leaveButton != null)    leaveButton.onClick.AddListener(Close);
         if (returnButton != null)   returnButton.onClick.AddListener(ShowMain);
 
+        Name(teleportButton, "Travel");
+        Name(loadoutButton, "Equipment");
+        Name(leaveButton, "Leave");
+
         if (panel != null) panel.SetActive(false);
+    }
+
+    private static void Name(Button button, string words) {
+        TMP_Text label = button != null ? button.GetComponentInChildren<TMP_Text>(true) : null;
+        if (label == null) return;
+        label.text = words;
+        label.fontStyle = FontStyles.Normal;
+        DotLetters.Cut(label, 0);
     }
 
     private void OnDestroy() {
@@ -70,6 +83,14 @@ public class RestPointUI : MonoBehaviour {
     public void Open(CheckPoint checkpoint) {
         if (IsOpen) return;
 
+        // Nowhere to go and nothing to put on: at the first fire a menu would only be in the way.
+        GameRunProfile run = GameManager.Instance.activeRun;
+        bool travel = directory != null && directory.Discovered(run.openedCheckpoints).Count > 1;
+        bool gear = run.ownedWeapons.Count + run.ownedTalismans.Count > 0;
+        if (!travel && !gear) return;
+        if (teleportButton != null) teleportButton.gameObject.SetActive(travel);
+        if (loadoutButton != null) loadoutButton.gameObject.SetActive(gear);
+
         current = checkpoint;
 
         if (panel != null) panel.SetActive(true);
@@ -86,7 +107,11 @@ public class RestPointUI : MonoBehaviour {
 
         ClearEntries();
 
-        if (teleportButton != null) teleportButton.Select();
+        foreach (Button first in new[] { teleportButton, loadoutButton, leaveButton }) {
+            if (first == null || !first.gameObject.activeSelf) continue;
+            first.Select();
+            break;
+        }
     }
 
     private void ShowTravel() {

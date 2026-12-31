@@ -28,7 +28,7 @@ public class PlayerInput : MonoBehaviour {
     // same code path a real key takes. Null (always, outside a test) means the real devices.
     public struct Scripted {
         public Vector2 move;
-        public bool jump, dash, attack, use;
+        public bool jump, dash, attack, use, heal;
     }
     public static System.Func<Scripted> Autoplay;
     private Scripted lastScripted;
@@ -44,6 +44,7 @@ public class PlayerInput : MonoBehaviour {
         AttackPressed = s.attack && !lastScripted.attack;
         LookUpHeld = s.move.y > 0f;
         LookDownHeld = s.move.y < 0f;
+        HealAbilityHeld = s.heal;
         lastScripted = s;
     }
 #endif

@@ -41,7 +41,7 @@ public static class PixelHud {
         foreach (string old in new[] { "HealthBarSide_R", "HealthBarSide_L", "HealthBarBot", "HealthBarTop" }) health.Find(old).gameObject.SetActive(false);
         Tint(health, "Easein Healthbar/Back", "1f1c22");
         Tint(health, "Easein Healthbar/Fill", "7a2f26");
-        Tint(health, "Healthbar/Fill", "a89c86");
+        Tint(health, "Healthbar/Fill", "f2e6c8");
 
         var icon = (Image)so.FindProperty("stabilityIcon").objectReferenceValue;
         Put(icon, art["face_0"], new Vector2(-13f, 2f));
@@ -49,7 +49,7 @@ public static class PixelHud {
         so.FindProperty("midIcon").objectReferenceValue = art["face_1"];
         so.FindProperty("lowIcon").objectReferenceValue = art["face_2"];
         // The nearer to death, the hotter: the bar burns with him.
-        so.FindProperty("highColor").colorValue = Hex("a89c86");
+        so.FindProperty("highColor").colorValue = Hex("f2e6c8");
         so.FindProperty("midColor").colorValue = Hex("d0883c");
         so.FindProperty("lowColor").colorValue = Hex("ff7a1c");
         so.FindProperty("widthPerHP").floatValue = 88f * Dot / 100f;
