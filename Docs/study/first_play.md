@@ -22,3 +22,24 @@ What a new player meets, in order. Pictures: Temp/hands.
     So: first death about 2 minutes in, from the first gap, with 45 life already taken by the two "give light" things.
 Next to look at: what death looks like, then the upper way (x 101-180: spikes, Pegion x 122, HungryLamp "sleeper" x 147, shaft to the town x 180).
 How to go on: play mode, `Hands.Do("d 1, space 0.4, mouse1, e, wait 1")`, pictures in Temp/hands; his saves are KEPT (run saves.sh back after Stop).
+16. Death itself is good: about 3 seconds, full life, back at the fire. It does not say what was lost (all coins went to 0).
+17. I FELL INTO THE SAME PIT A SECOND TIME, only by walking right: from the bough (y 5) he drops 10 units blind onto a 4 unit ledge (x 90-94)
+    and his own speed carries him over its edge. The room does this, not the player. (After this I was put by hand at x 102.)
+18. x 102-132 is GOOD: one step, spikes one can read, two platforms, one bird on the ground, one in the air. But one can drop past both birds
+    without a fight, so nobody has to learn to hit before the big things ask it.
+19. The sleeping black bird (x 147): third "give 20" in one area, still not said what is given. Beautiful, and the gate behind it is the same roots.
+20. The area ends in a black hole in the floor (x 173-180) one MUST jump into. The first hole (x 94-101) punished exactly that. They look alike.
+21. Waking the big bird changes its colour and the roots go. No sound of thanks, no word, no gift: the 20 life buys nothing one can feel.
+
+NOT looked at: real keys in the exe (feel of walking and hitting by hand), the shaft and the town, the main menu, sound.
+
+## What the first area has to be (order of work)
+a. One key at a time, at the place where it is needed, staying until he has done it: move, jump (the first step), strike (a pot in the way), E, heal after the first wound, down-strike only where used.
+b. The hole at x 94: closed. The bough leads down by two steps he can see. The cave below stays, but one goes in on purpose, and its short way out is next to the hole.
+c. The giant does not stand where one falls. It is met later, on the level, with full life.
+d. The first bird is awake, walks at him and warns; it cannot be passed.
+e. Giving light: say LIFE, show the piece of the bar that goes, and what comes back. First hearth free. One gift in this area, not three: the sleeping bird.
+f. The spider-thing looks like a lamp, not an enemy; or goes.
+g. A full life bar looks full.
+h. Corpses fall.
+i. The last hole looks like a way on: light from below, a sign.
