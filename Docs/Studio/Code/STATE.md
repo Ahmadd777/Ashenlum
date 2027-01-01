@@ -16,4 +16,5 @@ Seen, not changed (for design):
 Not checked: whether the heal words leave after 7 s, the spark of a blow straight down on the stuck bird, smoothness and real speed (the bench runs at fixed .02 s steps).
 
 Rules: after `town.py` run `py -3 Docs/Studio/Code/step2/town_after.py` once, then `PlaceBuilder.Town()` and bake the map. Never run `step2/apply.py` again.
-Next, after سلمى's replay: 1. part 1 of 04_hook.md by itself. 2. its sounds and sparks. 3. Bundle B (`Code/hero`) with fresh files from Docs/Studio/Animation/hero. 4. light rings, life bar, cinders.
+Prepared outside Assets, compiled, not played: `hook1.py` (part 1 of 04_hook.md and the closed ledge), `BUILD.md` (a fresh exe beside his).
+Next, after سلمى's replay: 1. `hook1.py` by itself. 2. its sounds and sparks. 3. Bundle B (`Code/hero`) with fresh files from Docs/Studio/Animation/hero. 4. light rings, life bar, cinders.
