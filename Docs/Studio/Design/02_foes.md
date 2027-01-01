@@ -4,18 +4,18 @@ Marks: **[R]** read in a file, **[C]** computed, **[G]** judgement. I played not
 
 ## a. What is wrong now
 
-**His blows [R]:** 2 / 3 / 5 at life >66 % / 34-66 % / <=33 %, one per .40 / .36 / .33 s ("whole / cracked / burning" below). Safe 1 s after a hit: of a fast string one blow lands, rarely two. Heal: hold 1 s, +20, every 10 s, free.
+**His blows [R]:** 2 / 3 / 5 at life >66 % / 34-66 % / <=33 %, one per .40 / .36 / .33 s ("whole / cracked / burning" below). **New rule (round 1): on ground birds only the beak hurts. The body throws him back 2 units and costs nothing.** Safe 1 s after a hit: of a fast string one blow lands, rarely two. Heal: hold 1 s, +20, every 10 s, free.
 
 | # | Fault | Evidence |
 |---|---|---|
 | 1 | Scavenger and kiwi are one enemy in two coats | [R] both `hp 6, attackWindup .85, attackDuration .22, attackCooldown 1.9, damage 20, body 15`; only `speed 2.6/2.5`, `playerCheckRange 9/8`, `lungeForce 5/13` differ |
 | 2 | A masher never meets the attack | [C] 6 life are gone after .80 s, the first beak is live at .91 |
 | 3 | A runner neither | [R] they follow at 2.5-3.5, he runs 15 |
-| 4 | Ground birds do not know where their deck ends | [R] kiwi x89 patrols 81.3-92.3 on a deck 84.5-92.5. [C] falls after about 7 s. Not seen |
+| 4 | Ground birds do not know where their deck ends | [R] kiwi x89 patrols 81.3-92.3 on a deck 84.5-92.5. [C] falls after about 7 s. **Wrong in play: round 1, 143 s alone, stayed 84.4-90.9, 1 of 1** |
 | 5 | Three foes in 8 units on the market; weaver x48 stabs the first bridge; two weavers ask the same on one bridge | [R/C] |
 | 6 | Pigeon is first met over a scavenger, beside thorns | [R] x121 / x123 |
 | 7 | The bird takes 20: 80 % left, still the weakest blow | [R] |
-| 8 | A body hurts 15 with no warning | [R] `BodyHit` |
+| 8 | A body hurts 15 with no warning | [R] `BodyHit`. **Round 1: this is what hit عمر at x 37 and again at x 121, while running** [logged: 15 lost, the beak takes 20] |
 | 9 | Weigher: she always falls on HIS pan; the other pan must be reached in the last .79 s while it hangs 6-9 up, and nothing says so | [R/C] `Drop` picks the side after she has left |
 | 10 | After a throw he is in the air about 1.5 s, she is stuck 1.8: at most 1 blow | [C] |
 | 11 | `Playtest.Boss` heals him under 40 life | [R] proves nothing about winning |
@@ -47,10 +47,10 @@ Kiwi: starts 9 away: .75 + .45 s before it reaches him; 1.5 high; a jump is abov
 
 | # | Foe, place | Zone | First seen | He learns | Why here |
 |---|---|---|---|---|---|
-| E1 | Scavenger, Emberfall x42 y5 | 26-56 | from x21 (21 away), facing left, head low to the floor; notices at 14 | step back 1.2-2, answer | alone, flat, low hall |
+| E1 | Scavenger, Emberfall x42 y5 | 26-56 | from x21 (21 away), facing left, head low to the floor; notices at 14. **It warns from 9 away, not 4.5** (only this one) | step back 1.2-2, answer | alone, flat, low hall. **Runner [C]:** the warning starts 9 away, he is thrown back by the body at .6, the beak comes at .91 and reaches him: he has seen the whole warning. Who stops, sees it strike the air and has 1.17 s |
 | - | Hearth x63 | | | | no foe within 13 |
 | E2 | **Pigeon** x80 y13, hearth hall | 76-84 | from the hearth (17), circling in the tall light | strike up | was x121: now alone. NEEDS هالة: `Up + strike`, first time it hangs over him (she has 16 words spare) |
-| E3 | Scavenger x123 y-6 | 116-133 | from the thorn steps, walking away, then it turns | E1 with thorns 5 behind his back | its partner overhead is gone |
+| E3 | Scavenger **x126** y-6 | **118-133** | from the thorn steps, walking away, then it turns | E1 with thorns 7 behind his back | its partner overhead is gone |
 | E4 | Sleeping bird x147 | | | takes 40, leaves >=25: cracked | |
 | E5 | **Scavenger** x171 y-6, behind the roots | 166-175 | through the cold roots already, 6-8 away, its back to him; turns when they burn | the bird that took two openings dies in **one**. Then `Less life. Harder blows.` | D1. At 25 left he is burning: 2 blows; one stab leaves 5: still alive |
 | - | Town: net, first deck, first bridge, market | | | people | D5: nobody |
@@ -146,6 +146,7 @@ Life 180, fall 24, sweep 20. [C] per 7.2 s a cracked man takes 11, a burning one
 | # | Step | Test | Pass |
 |---|---|---|---|
 | 1 | 1 | leave town and Emberfall alone 60 s, log every foe | nobody off its ground |
+| 1b | 2 | new player runs at E1 without stopping, 5 times | 5 of 5 thrown back by the body for 0; hit by the beak only after the whole warning; afterwards he can say what hit him |
 | 2 | 2 | stand still 15 s before each foe | each warns and hits; all within 5 s |
 | 3 | 2 | masher, whole, on E1 | loses 20 or more; scavenger dies at 1.6 s +-.2 |
 | 4 | 2 | right answer x10: whole, cracked | 2 openings, 1 opening; no damage in 9 of 10 |
@@ -166,14 +167,16 @@ Afterwards the owner plays. Nothing replaces that.
 
 **Step 1: nobody leaves his zone.**
 - `BasicEnemyAI`: patrol, chase and lunge stop at the ends of `CombatZone`; patrol points outside it count as its ends.
-- Until step 5, in town: kiwi x89 zone 85.5-91.5; scavenger x112 zone 103-115.5; market three 59-74.
+- Until step 3, in town: kiwi x89 zone 85.5-91.5; scavenger x112 zone 103-115.5. **The three on the market and the weaver at x48.2 are deleted now** (01 c, step 1).
 
 **Step 2: Emberfall.**
 
 | What | Old -> new |
 |---|---|
-| Scavenger prefab | `hp 6->9`, `knockbackStrength 6->2`, `playerStopCheckRange 2.82->4.5`, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->8` |
-| Scavenger x123 | zone 114->116 |
+| Scavenger prefab | `hp 6->9`, `knockbackStrength 6->2`, `playerStopCheckRange 2.82->4.5`, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->`**`0 with push`** |
+| `EnemyHitbox`, new switch `push` | on touch only `ApplyHitRecoil` (2 units in .2 s) and a dull knock. **Not** through `TakeDamage(0)`: that would make him safe for 1 s and the beak would miss. At most once in .5 s |
+| `ember_kiwi_1` only | `playerStopCheckRange` 9 |
+| Scavenger x123 | to **x126**, zone 114-133 -> **118-133**, patrol 124-131 |
 | Scavenger new | `ember_kiwi_4`, x171, zone 166-175 |
 | Pigeon prefab | `hp 4->2`, `chaseSpeed 3.5->9`, `recoverSpeed 4->8`, `recoverDuration 2->1`, blow `20->12`, `BodyHit 15->6` |
 | Pigeon x121 | to (80, 13), patrol -4..+4 |
@@ -185,7 +188,7 @@ Who else uses these prefabs [R, scene files]: scavenger only Emberfall and Town 
 
 | What | Old -> new |
 |---|---|
-| Kiwi prefab | `attackWindup .85->.75`, `attackDuration .22->.6`, `lungeForce 13->16`, `attackCooldown 1.9->2.4`, blows `20->16`, `BodyHit 15->8`, `playerStopCheckRange 3->9`, `playerCheckRange 8->13`, `knockbackStrength 6->2` |
+| Kiwi prefab | `attackWindup .85->.75`, `attackDuration .22->.6`, `lungeForce 13->16`, `attackCooldown 1.9->2.4`, blows `20->16`, `BodyHit 15->`**`0 with push`**, `playerStopCheckRange 3->9`, `playerCheckRange 8->13`, `knockbackStrength 6->2` |
 | Weaver (`TownAssets.cs` and prefab) | `hp 14->12`; T3 `tied 12->.5`; T1 `tied 12->3` |
 | Pigeon code | ignores who is above it; ceiling for the chase |
 | `things` in town.py | as section c |

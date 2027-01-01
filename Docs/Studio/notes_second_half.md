@@ -171,5 +171,106 @@ Adriaan de Jongh (maker of Hidden Folks), GDC talk, 2017.
 7. **Test setting and tester change the result** [396-650]: short event tests shaped a game whose later part nobody played.
    Check: does at least one test last 30 minutes or more, with someone who does not play this genre?
 
-Older notes: confirms players_2.md B. **Contradicts** lesson 8 of production.md only in part: both say watch, but he says no surveys at all [1177], while video 6 uses surveys.
+Older notes: confirms players_2.md B and production.md A.8 (watch, count, do not ask what they want). His "no surveys at all" [1177] differs from video 6, which uses them.
+
+## 8. Marketing is NOT Why Most Indie Games Fail (`LCzhyUsDHPE`, 8:58)
+Eastshade Studios (maker of Eastshade), 2024.
+- **Heard:** all words, 0 to 533 s (automatic captions).
+- **Seen:** 72 pictures every 7.5 s over the whole length: mostly sales-data pages and stock pictures.
+
+1. **The usual failure is a product that does not catch at first glance, not weak advertising** [32-64, 261-295].
+   Check: shown one screenshot among five metroidvanias for 3 s, does a stranger pick ours to learn more about?
+2. **Know the middle and the failures of the genre, not only the famous few** [95-159].
+   Check: is there a list of at least 10 metroidvanias with sales estimates, including ones that did badly?
+3. **Pick a target income, then study the games that earn it** [197-228]: trailer, pictures, menus, speed, length, reviews; buy and play them.
+   Check: is our target written, with 3 named games at that level that we have played or studied?
+4. **Match them in every part, not only play** [228, 496]: one part that looks like a student's colours the rest.
+   Check: put each of art, animation, menus, sound, trailer, speed beside the best of the 3: which ones lose? Name them.
+5. **Games that went viral while looking plain are not a plan** [295-360].
+   Check: does our plan depend on going viral? It must be no.
+
+Older notes: agrees with production.md B.1 and B.4. Its warning about viral outliers limits what those games can teach.
+
+## 9. Making Successful Indie Games Is Simple (But Not Easy) (`xej_wsBB5tY`, 12:08)
+Jonas Tyroller (a maker of Islanders, Will You Snail, Thronefall), about 2024.
+- **Heard:** only partly. YouTube's sole caption track is marked German although the speech is English, so the words come out badly broken. All 12 minutes of it were read; the lessons below rest on it only where the slides say the same.
+- **Seen:** 60 pictures every 12 s and 26 every 6 s, over the whole length. The slides are clear to read.
+
+1. **Four things to hold at once** [184, slide]: fun keeps players, appeal brings them, scope lets you finish, price pays.
+   Check: can we state for each of the four where we stand today?
+2. **Do more with less; quality must grow faster than cost** [292-304]. The slide at [256] adds: fail early, and do not let upkeep costs keep rising.
+   Check: for each planned thing, is its worth to the player written beside its cost in days?
+3. **A strong fantasy, strong presentation, easy to understand from a picture** [352-424].
+   Check: does a stranger say what our game is about from one screenshot?
+4. **A two-sentence pitch made early** [388, slide]: name, genre, what you dream of being, what you do, and what is only here. It then filters ideas.
+   Check: is ours written, and does it name "closer to death, stronger"?
+5. **Fun is challenge matched to skill, with quick clear feedback and a sense of control** [436-448]; challenge one main skill [460-484].
+   Check: does any room ask for two hard skills at once (puzzle and timing)?
+6. **Prototype several options, play and look apart** [584-602].
+   Check: before a big feature, did we try at least two versions?
+7. **Be better, or be different; being different has two risks: too little or too much** [650-690].
+   Check: can we say in one line what we do better and what we do differently than Hollow Knight?
+
+Older notes: confirms production.md B.3 (two pieces before building more).
+
+## 10. Making Games That Stand Out and Survive (`DTvBgmNL-p0`, 61:55)
+Nick Popovich (Monomi Park, director of Slime Rancher), GDC 2019.
+- **Heard:** all words, 2 to 3706 s (automatic captions).
+- **Seen:** 80 pictures every 46 s over the whole length. His moving examples were seen only as single stills.
+
+1. **Can the game sell itself in a 5-6 second clip?** [349-446]: the loop, or the one thing that must be seen.
+   Check: make a 6 s silent clip of our low-health surge; does a stranger say "nearly dead makes him stronger"?
+2. **Know what the viewer should feel, and show that** [547-644].
+   Check: for each clip or store picture, is the one feeling written down?
+3. **Simple idea, rich execution; show familiar things so the new one can be read** [786-837, 1079-1127].
+   Check: can the hook be said in under 10 words without our own invented names?
+4. **A key that saves the last few seconds as a clip** [3226] made sharing and their own marketing cheap.
+   Check: can we grab the last 6 s of play with one key in the editor?
+5. **Friction kills** [1948-1998], including not remembering where one left off.
+   Check: after loading an old save, does the screen or map show where to go next?
+6. **Give a "home": calm play that still pays** [2046-2094]; between hard tries it releases pressure [2532-2629].
+   Check: after a boss death, is there something calm and worthwhile to do within 60 s of walking?
+7. **Aim at a number of sales and plan for it** [2969-3075].
+   Check: is a sales target written?
+8. Long-term updates keep sales alive [1461-1558]. He says himself it is the costliest part; for a one-off story game it is doubtful.
+   Check: none for now.
+
+Older notes: agrees with production.md A.16-17 (moving pictures spread far better than stills).
+
+## The 15 most useful lessons, fun first
+
+| # | Lesson | Yes/no check | From |
+|---|---|---|---|
+| 1 | Every press and hit answers in several ways at once | Attack, hit, kill, dash, land, hurt: 3 answers each? | 1 [84] |
+| 2 | No action or enemy change is silent | Script lists any without a sound: list empty? | 1 [466] |
+| 3 | Low health should push him to fight, and fighting should be how he climbs back | Can health return without hitting? (should be no, or on purpose) | 2a [176] |
+| 4 | Bold play must pay more than safe play, measurably | Is a low-health kill faster or richer than a full-health one? | 2b [513] |
+| 5 | Do not hand out invincibility on a button for free | Does every invincible moment have a cost or condition? | 2b [240, 775] |
+| 6 | Few attacks, enemies that each ask a different thing | Do no two enemies share the same answer? | 2a [147] |
+| 7 | Death must be the player's own fault in his eyes | Can the tester say what he would change? | 3 [325] |
+| 8 | No long walk back, no unfair surprise, no refarming | Respawn to boss under 20 s (our number)? | 3 [396] |
+| 9 | One small story per room, with more than one way through | One sentence per room; two routes? | 4 [153, 264] |
+| 10 | Impossible must look impossible | Any spot tried 3 times in vain left open? | 4 [526] |
+| 11 | Show a rule harmlessly before asking for it | Seen safely before required? | 4 [1413] |
+| 12 | Every dead end pays something he wants; every lock has a sight to remember | Any empty or dull dead end? Any plain lock? | 5 [565, 405] |
+| 13 | Answer a stuck player through the world, not with an arrow | Did the wrong action get a reaction first? | 7 [203-348] |
+| 14 | Testers say that something is wrong, not what; we must see the cause | Each complaint has an observed cause beside it? | 7 [985], 6 [1654] |
+| 15 | The hook must be readable in a 6 s silent clip | Does a stranger name it? | 10 [349] |
+
+## Where the speakers disagree
+- **Polish and feel:** video 1 says juice always helps; older motion.md rule 25 says movement must be good without it.
+- **Hollow Knight's combat:** 2a praises it; 2b says the invincible dash flattens it later on.
+- **Guidance:** video 5 says many players get lost without hints; video 7 says explain nothing and let them find it (inside a test).
+- **Surveys:** video 6 uses them (after free remarks); video 7 says never.
+- **Test builds:** video 6 tests on a fixed rhythm even with broken builds; video 7 fixes tiny annoyances between testers.
+- **Test focus:** video 6 starts from written goals; video 7 warns that only testing goals hides big old problems.
+- **Difficulty options:** video 3 wants them; video 4 keeps a hard game and helps through level design (this talk, not a claim about the released game).
+- **Better or different:** video 8 says match the genre's best on every level; video 9 offers "different" as a second road; video 10 says say something new.
+
+## What could not be seen or heard
+- No sound was listened to. All "heard" means words read, mostly from automatic captions.
+- Video 9: its only caption track is marked German over English speech and is badly broken. Its lessons lean on the slides.
+- Pictures are single stills 6 to 47 s apart: no motion, no timing, no hit feel was seen. Video 1's projector is washed out.
+- Nothing was watched in full, and no before/after was played with sound (the sheets for video 1 stand in).
+- Comments, linked slides and linked games were not opened.
 

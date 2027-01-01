@@ -19,7 +19,7 @@ public static partial class PlaceBuilder {
     [Serializable] private class Lift { public string name; public float[] wheel, knot; public float gap, high, low; }
     [Serializable] private class Room { public string name; public float[] at, view; }
     [Serializable] private class Door { public string name, id, to, target; public float[] at, offset, size; }
-    [Serializable] private class Thing { public string kind, id, what; public float x, y; }
+    [Serializable] private class Thing { public string kind, id, what; public float x, y; public float[] zone; public bool free; }
     [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach, dark; }
     [Serializable] private class Arena { public float left, right, level, top, gate_top; public float[] boss, trigger, gates; }
     [Serializable] private class In { public string name, id, to, target, verb, remembers, picture; public float[] at; }
@@ -125,10 +125,11 @@ public static partial class PlaceBuilder {
                     foreach (Vector2 d in (book.doors ?? new Door[0]).Select(d => new Vector2(d.at[0], d.at[1])).Concat((book.ins ?? new In[0]).Select(i => new Vector2(i.at[0], i.at[1]))))
                         if (Mathf.Abs(d.x - t.x) < 20f && Mathf.Abs(d.y - t.y) < 6f) Debug.LogError($"[PLACE] {t.what} at {t.x}, {t.y} waits right at the door {d}");
                     if (!File.Exists($"Assets/prefabs/{t.what}.prefab")) { Debug.LogWarning("[PLACE] nobody has made a " + t.what); break; }
-                    RegionKit.Enemy(t.what, t.id, t.x, t.y); break;
+                    RegionKit.Zone(RegionKit.Enemy(t.what, t.id, t.x, t.y), t.zone); break;
                 case "money": Money(t.id, t.x, t.y); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
-                case "rest": RegionKit.Rest(t.id, t.x, t.y); rests.Add((t.id, t.what)); break;
+                case "rest": RegionKit.Rest(t.id, t.x, t.y, t.free); rests.Add((t.id, t.what)); break;
+                case "return": RegionKit.Return(t.id, t.x, t.y, t.zone); break;
                 case "smith": Forge(t.x, t.y); break;
                 default: Debug.LogError("[PLACE] nobody knows a " + t.kind); break;
             }

@@ -1,0 +1,111 @@
+{
+ "about": "SpriteClips of the Weaver: slots of equal length",
+ "clips": {
+  "hang": {
+   "loop": true,
+   "frameTime": 0.16,
+   "frames": [
+    "sway_0",
+    "sway_1",
+    "sway_2",
+    "sway_3",
+    "sway_4",
+    "sway_5",
+    "sway_6",
+    "sway_7"
+   ]
+  },
+  "mend": {
+   "loop": true,
+   "frameTime": 0.11,
+   "frames": [
+    "mend_0",
+    "mend_0",
+    "mend_0",
+    "mend_1",
+    "mend_2",
+    "mend_2",
+    "mend_1",
+    "mend_0",
+    "sway_0",
+    "sway_1",
+    "sway_2",
+    "sway_3",
+    "sway_4"
+   ]
+  },
+  "tell": {
+   "loop": false,
+   "frameTime": 0.05,
+   "frames": [
+    "shiver_0",
+    "shiver_1",
+    "shiver_2",
+    "shiver_3",
+    "shiver_4",
+    "shiver_5",
+    "shiver_6",
+    "shiver_7",
+    "shiver_8",
+    "shiver_9",
+    "shiver_10",
+    "shiver_11",
+    "shiver_12",
+    "shiver_13",
+    "shiver_14",
+    "shiver_13"
+   ]
+  },
+  "dive": {
+   "loop": false,
+   "frameTime": 0.03,
+   "frames": [
+    "fall_0",
+    "fall_1",
+    "fall_2",
+    "fall_3"
+   ]
+  },
+  "stuck": {
+   "loop": false,
+   "frameTime": 0.0893,
+   "frames": [
+    "flail_0",
+    "flail_1",
+    "flail_2",
+    "flail_3",
+    "flail_4",
+    "flail_5",
+    "flail_6",
+    "flail_7",
+    "flail_8",
+    "flail_9",
+    "flail_10",
+    "flail_11",
+    "sway_7",
+    "sway_0"
+   ]
+  },
+  "climb": {
+   "loop": true,
+   "frameTime": 0.07,
+   "frames": [
+    "haul_0",
+    "haul_1",
+    "haul_2",
+    "haul_3",
+    "haul_4",
+    "haul_5"
+   ]
+  },
+  "hurt": {
+   "loop": false,
+   "frameTime": 0.06,
+   "frames": [
+    "hurt_0",
+    "hurt_1",
+    "hurt_2"
+   ]
+  }
+ }
+}

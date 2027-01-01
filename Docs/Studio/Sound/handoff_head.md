@@ -1,0 +1,74 @@
+# Sound: what to put in, and where (round two)
+
+From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
+
+**Files:** `Effects/Name_1.wav` ... (<<F>> files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
+
+## New ids (<<N>>), add at the END of `SoundId`, in this order
+<<NEW>>
+
+Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
+
+## `Assets/Editor/AudioBuilder.cs`: what must change
+Today it gives .6 (4.4 dB less) to every warning, to `HitFleshLast` and to everything of the Weigher, lets only every second footstep through (a step comes every .18 s, the gap is .3), and bends warnings by 5 %, which makes them up to 40 ms too long or short.
+
+**Lines 13-15**, the numbers in `gaps`. `Footstep`, `Jump`, `Land`, `Pickup`, `WallSlide` change, the others are new; `KingWarn`, `KingBeam`, `WardenFloor`, `Steam`, `MotherReed` stay as they are:
+```csharp
+<<GAPS>>
+```
+**Line 18**, `hands`: leave it. **Line 42**, the volume, becomes
+```csharp
+e.FindPropertyRelative("volume").floatValue = hands.Contains(takes.Key) || takes.Key.StartsWith("Hit") || takes.Key.StartsWith("Weigher") || takes.Key.Contains("Tell") ? 1f : takes.Key.StartsWith("Voice") ? 0.8f : 0.6f;
+```
+`Contains("Tell")` also lifts the old warnings (EnemyTell, BruteTell ...) by 4.4 dB. That is wanted: they were quieter than the blows that cover them. `HitTaken` is lifted too.
+
+**Line 43**, the pitch, becomes
+```csharp
+e.FindPropertyRelative("pitchVariance").floatValue = Pitch(takes.Key);
+```
+and under `Files(...)`:
+```csharp
+    // A warning is as long as its wind-up, and pitch changes length. Scenes and single notes do not vary at all.
+    private static readonly string[] exact = { "Tell", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "TuneNote", "WeigherEnd", "WeigherTurn", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
+    private static float Pitch(string q) => exact.Any(q.Contains) ? 0.02f : still.Any(q.StartsWith) ? 0f : q.StartsWith("Voice") ? 0.03f : 0.05f;
+```
+What it does, in my mock mixes (share of a wind-up in which the warning stands out, worst case of each): under today's volumes kiwi 25 %, pigeon 71, carrion bird 50, weaver 71, her sweep 55, her pecks 44. With these lines: 50, 82, 61, 71, 73, 56.
+
+## The mixer: three steps in the Editor
+I could not open the mixer (it is not in my copy) nor Unity's manual from here, so names of fields are from memory. The numbers I worked out on two mock scenes (30 s of walking and four fights; 34 s of the Weigher with her music).
+
+**1. Head room and a safety net.** As it stands the sum goes to 1.7-1.9 times full scale in a fight (the old sounds: 1.8), and that is clipping.
+- Window > Audio > Audio Mixer, click the group `Master`. `MasterVolume` belongs to the settings menu, so do not touch that fader. Add > **Compressor**, as the last effect.
+- On the groups `SFX` and `Music` the faders belong to the menu as well. So the 3 dB less go in front of the compressor: Make-up gain of the Compressor at 0, and a new group `All` between Master and its two children (drag `SFX` and `Music` onto it), fader at **-3 dB**.
+- Compressor: Threshold **-10 dB**, Attack **10 ms** (the edge of a blow gets through), Release **100 ms**, Make up gain **0**.
+- Worked out with 4:1: highest peak .91 (walk) and .93 (Weigher), nothing over full scale; it pulls more than 3 dB for 1.4 % and 6.2 % of the time. Without the compressor -4 dB alone still leaves 1.09 and 1.17.
+
+**2. His blows step back while a warning runs (5 dB).** Two ways, take the first:
+- *In code, exact:* new group `Hands` under `SFX`. In `SoundManager.PlayInternal`, what starts with Attack, Swing, Hit, Kill, Clang, Dash, Jump, Land, DoubleJump, DrawCut goes to `Hands`. Right-click the fader's `Volume` > Expose, call it `HandsVolume`. When a warning is played: `HandsVolume` to **-5 dB in 20 ms**, hold for the length of its clip up to its wind-up, back to 0 **in 150 ms**. Only that one clock, a second warning makes it longer.
+- *Only in the mixer:* new group `Warnings`, on it Add > **Send** to a **Duck Volume** on `Hands`. Threshold -35 dB, Ratio 300 %, Attack 10 ms, Release 150 ms, and turn the threshold until the meter shows about 5 dB. Less exact, and not worked out.
+- Worked out: worst cases go from 50 to 75 % (kiwi under two blows), 61 to 72 (carrion bird), 71 to 88 (weaver), 56 to 78 (her pecks). **Against the Weigher take 8 dB:** at 5 dB her sweep stays at 73 % under one of his blows, at 8 dB it is 91 % and her pecks 89; 10 dB brings nothing more.
+
+**3. Music steps back.** For the sleeping bird 9 dB from 0.0 to 2.2 s, in .4 s, back in 2 s. At the end of the Weigher the music stops with the first iron. For his death -12 dB in .3 s. Expose `MusicVolume` is the menu's; use `MusicDirector`'s own `Level`.
+
+## Needed in the code
+1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. Stability Low: `...Last`. Mid: the usual one **and `HitUnder` in the same frame**. `Heavy` on the chain's finisher, dive and draw cut.
+2. **Each bird its own sounds.** `BasicEnemyAttack`, `FlyingEnemyAttack` and `EnemyHealth` need SoundId fields (step, alert, tell, attack, hurt, death) that fall back to today's ids.
+3. **The Weigher.** In `Weigher.cs` swap the ids at lines 101 (Squat, or SquatShort if not `first`), 110 (Leave), 133 (Fall), 147 (Land), 163 (Draw, or DrawShort), 168 (Sweep), 187 (HopTell), 197 (Leave), 210 (HopLand), 221 (PeckTell), 226 (Peck), 245 (Iron), 262 (IronOff). New calls: Shadow after `Show(false)`, Stuck and Free, Turn, End, PanRise, PanCreak, Hurt.
+   **Later parts are faster** (sweep .45 and .41 instead of .50). Give `SoundManager.Play` a second argument `speed = 1f` that multiplies `s.pitch`, and call the warnings with `length of the sound / wind-up`: 1.11 in part 2, 1.22 in part 3. They get shorter and higher together, which is what a harder part should sound like. For the irons: `IronOff` with 1, 1.04, 1.08, 1.12, each lighter than the last. Without this the warnings run up to 90 ms into the blow.
+4. **Sounds that must be stoppable:** `BurstCharge`, `WeigherShadow`, `WeigherStuck`. `Play` returns nothing today.
+5. **Syllables.** One every third letter is one every 0.1 s, and a syllable is 0.1-0.2 s. Set `lettersToSyllable` to 4 or 5, or leave it to the gaps, which drop every second one.
+6. **Ground.** FootstepStone and FootstepWood need to know what he stands on.
+
+## Music and air (`Music/`, mp3, 48 kHz, 160 kbit, each file is its loop + 4 s of ringing), unchanged since round one
+| File | Loop | Put it |
+| --- | --- | --- |
+| Ashfall.mp3 | 80 s (72 a minute, 24 bars) | replaces the same file; Ember fits under it as before |
+| BossWeigher.mp3 | **75.6 s** (100 a minute, seven beats to the bar, 18 bars) | new: `loops["BossWeigher"] = 75.6f`, and `music = "BossWeigher"` on the Weigher's RegionEncounter |
+| AirAshfall.mp3 | 56 s | replaces the same file |
+| AirTown.mp3 | 56 s | new: `places["Town"]` air, instead of AirSpires |
+
+## The table
+<<TABLE>>
+
+## Not made
+The bells of the Bell Line and the one that answers (step 7). Full Weight: the rope that tears, the shadow over the whole pan (step 8). LampFeed, LampOut, Shot, RailRide, Ability, Paper, WeaponPull, VoiceKing, VoiceMirror, EnemyTell/Lunge/Dive and every other boss keep the old sounds.

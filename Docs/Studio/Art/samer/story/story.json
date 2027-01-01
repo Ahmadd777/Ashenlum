@@ -1,0 +1,487 @@
+{
+ "units": "16 dots = 1 unit",
+ "at": "lower left corner of the picture",
+ "pieces": [
+  {
+   "file": "king_light_0",
+   "scene": "Emberfall",
+   "at": [
+    75.15,
+    13.2188
+   ],
+   "size": [
+    2,
+    5.5
+   ],
+   "order": -59,
+   "follow": [
+    0.8,
+    0.959
+   ],
+   "anchor": [
+    64,
+    12.75
+   ],
+   "frames": [
+    "king_light_0",
+    "king_light_1",
+    "king_light_2"
+   ],
+   "seconds": 0.45,
+   "centre": [
+    76.15,
+    17.75
+   ]
+  },
+  {
+   "file": "king_light_0",
+   "scene": "Town",
+   "at": [
+    94.64,
+    42.2687
+   ],
+   "size": [
+    2,
+    5.5
+   ],
+   "order": -57,
+   "follow": [
+    0.881,
+    0.77
+   ],
+   "anchor": [
+    79.6,
+    39.8
+   ],
+   "frames": [
+    "king_light_0",
+    "king_light_1",
+    "king_light_2"
+   ],
+   "seconds": 0.45,
+   "centre": [
+    95.64,
+    46.8
+   ]
+  },
+  {
+   "file": "lamp_lit",
+   "scene": "Town",
+   "at": [
+    49.0,
+    15.3125
+   ],
+   "size": [
+    1,
+    2.125
+   ],
+   "order": -2,
+   "off": "lamp_dark",
+   "name": "L0",
+   "light": [
+    49.5,
+    16
+   ]
+  },
+  {
+   "file": "rope",
+   "scene": "Town",
+   "at": [
+    49.4375,
+    17.4375
+   ],
+   "size": [
+    0.125,
+    12
+   ],
+   "order": -5,
+   "tiled": true
+  },
+  {
+   "file": "lamp_lit",
+   "scene": "Town",
+   "at": [
+    75.0,
+    17.3125
+   ],
+   "size": [
+    1,
+    2.125
+   ],
+   "order": -2,
+   "off": "lamp_dark",
+   "name": "L1",
+   "light": [
+    75.5,
+    18
+   ]
+  },
+  {
+   "file": "rope",
+   "scene": "Town",
+   "at": [
+    75.4375,
+    19.4375
+   ],
+   "size": [
+    0.125,
+    12
+   ],
+   "order": -5,
+   "tiled": true
+  },
+  {
+   "file": "lamp_lit",
+   "scene": "Town",
+   "at": [
+    84.3,
+    36.3125
+   ],
+   "size": [
+    1,
+    2.125
+   ],
+   "order": -2,
+   "off": "lamp_dark",
+   "name": "L2",
+   "light": [
+    84.8,
+    37
+   ]
+  },
+  {
+   "file": "rope",
+   "scene": "Town",
+   "at": [
+    84.7375,
+    38.4375
+   ],
+   "size": [
+    0.125,
+    12
+   ],
+   "order": -5,
+   "tiled": true
+  },
+  {
+   "file": "lamp_lit",
+   "scene": "Town",
+   "at": [
+    109.2,
+    38.8125
+   ],
+   "size": [
+    1,
+    2.125
+   ],
+   "order": -2,
+   "off": "lamp_dark",
+   "name": "L3",
+   "light": [
+    109.7,
+    39.5
+   ]
+  },
+  {
+   "file": "rope",
+   "scene": "Town",
+   "at": [
+    109.6375,
+    40.9375
+   ],
+   "size": [
+    0.125,
+    12
+   ],
+   "order": -5,
+   "tiled": true
+  },
+  {
+   "file": "lamp_lit",
+   "scene": "Town",
+   "at": [
+    112.5,
+    55.8125
+   ],
+   "size": [
+    1,
+    2.125
+   ],
+   "order": -2,
+   "off": "lamp_dark",
+   "name": "L4",
+   "light": [
+    113,
+    56.5
+   ]
+  },
+  {
+   "file": "win_boy",
+   "scene": "Town",
+   "at": [
+    31.5,
+    12.875
+   ],
+   "size": [
+    3,
+    1.875
+   ],
+   "order": -3,
+   "when": "start",
+   "centre": [
+    33,
+    13.5
+   ],
+   "light": 3
+  },
+  {
+   "file": "win_baker",
+   "scene": "Town",
+   "at": [
+    61.0,
+    14.375
+   ],
+   "size": [
+    3,
+    2.0625
+   ],
+   "order": -3,
+   "when": "10 sparks",
+   "centre": [
+    62.5,
+    15.1875
+   ],
+   "light": 3
+  },
+  {
+   "file": "win_rope_man",
+   "scene": "Town",
+   "at": [
+    69.125,
+    14.375
+   ],
+   "size": [
+    3,
+    1.9375
+   ],
+   "order": -3,
+   "when": "after the Weigher",
+   "centre": [
+    70.625,
+    15.0625
+   ],
+   "light": 3
+  },
+  {
+   "file": "win_house_8",
+   "scene": "Town",
+   "at": [
+    6.5,
+    19.375
+   ],
+   "size": [
+    3,
+    2.125
+   ],
+   "order": -3,
+   "when": "birds_3",
+   "centre": [
+    8,
+    20.25
+   ],
+   "light": 3
+  },
+  {
+   "file": "win_torn",
+   "scene": "Town",
+   "at": [
+    34.5,
+    32.875
+   ],
+   "size": [
+    3,
+    2.0625
+   ],
+   "order": -3,
+   "when": "after the Bell Line, over wax_gone",
+   "centre": [
+    36,
+    33.6875
+   ],
+   "light": 3
+  },
+  {
+   "file": "counter",
+   "scene": "Town",
+   "at": [
+    110.4,
+    61
+   ],
+   "size": [
+    2.875,
+    2.625
+   ],
+   "order": -5
+  },
+  {
+   "file": "nails",
+   "scene": "Town",
+   "at": [
+    117.375,
+    62.6
+   ],
+   "size": [
+    2.25,
+    4.125
+   ],
+   "order": -5
+  },
+  {
+   "file": "stones",
+   "scene": "Town",
+   "at": [
+    120.4,
+    61
+   ],
+   "size": [
+    2.375,
+    1.5
+   ],
+   "order": -5
+  },
+  {
+   "file": "coats",
+   "scene": "Town",
+   "at": [
+    123.8,
+    62.1
+   ],
+   "size": [
+    3.125,
+    2.75
+   ],
+   "order": -5
+  },
+  {
+   "file": "stool",
+   "scene": "Town",
+   "at": [
+    183.875,
+    61
+   ],
+   "size": [
+    1.25,
+    1.125
+   ],
+   "order": -5
+  },
+  {
+   "file": "nails_close",
+   "scene": "Town",
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    6,
+    10
+   ],
+   "order": 0,
+   "show": false,
+   "use": "only for a near picture; too big for the 39 dots between two windows"
+  },
+  {
+   "file": "bridge_end_left",
+   "scene": "Town",
+   "at": [
+    70.1,
+    33.4375
+   ],
+   "size": [
+    1.625,
+    2.5
+   ],
+   "order": 4
+  },
+  {
+   "file": "bridge_end_right",
+   "scene": "Town",
+   "at": [
+    71.275,
+    33.4375
+   ],
+   "size": [
+    1.625,
+    2.5
+   ],
+   "order": 4
+  },
+  {
+   "file": "grain",
+   "scene": "Town",
+   "at": [
+    96.9,
+    34
+   ],
+   "size": [
+    4.5,
+    0.4375
+   ],
+   "order": -3
+  },
+  {
+   "file": "wax_shut",
+   "scene": "Town",
+   "at": [
+    34.625,
+    32.2625
+   ],
+   "size": [
+    2.75,
+    2.625
+   ],
+   "order": -3,
+   "melts": [
+    "wax_melt_1",
+    "wax_melt_2",
+    "wax_melt_3",
+    "wax_gone"
+   ],
+   "seconds": 0.25,
+   "centre": [
+    36,
+    33.7
+   ]
+  },
+  {
+   "file": "her_shadow_follow",
+   "scene": "Town",
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    5,
+    0.5
+   ],
+   "order": 4,
+   "show": false,
+   "use": "in place of her_shadow, same middle"
+  },
+  {
+   "file": "her_shadow_still",
+   "scene": "Town",
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    5,
+    0.5
+   ],
+   "order": 4,
+   "show": false,
+   "use": "in place of her_shadow, same middle"
+  }
+ ]
+}

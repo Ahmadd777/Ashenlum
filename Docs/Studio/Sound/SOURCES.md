@@ -1,0 +1,364 @@
+# Where every sound comes from
+
+Written by `papers.py` from what the scripts really opened (`used.json`). Nothing else from outside is in these files; everything not listed is made by our own code (weight under 120 Hz, fire, the folds of a throat, moving air, the room).
+
+| Library | Repository | Licence, as read in the repository |
+| --- | --- | --- |
+| VCSL, Versilian Community Sample Library | https://github.com/sgossner/vcsl | `LICENSE`: Creative Commons CC0 1.0 Universal. `README.md`: "This collection is under a Creative Commons 0 license ... no royalties, no credit, no special terms." |
+| VSCO 2 Community Edition | https://github.com/sgossner/vsco-2-ce | `LICENSE`: CC0 1.0 Universal. |
+
+**To know:** the older `Readme.txt` of VSCO 2 CE (2016) allows "ANY purpose" and *asks* for credit to Versilian Studios / Sam Gossner and/or Ivy Audio / Simon Dalzell, and asks that the samples are not sold by themselves. CC0 does not oblige us. I suggest one line in the credits all the same: "Orchestral and percussion recordings: Versilian Studios (Sam Gossner), Ivy Audio (Simon Dalzell), CC0". We sell a game, not the samples.
+
+342 recordings.
+
+## VCSL (CC0)
+
+| File | Used in |
+| --- | --- |
+| `Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav` | AirAshfall |
+| `Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus2_Main.wav` | VoiceDealer, VoiceSmith, VoiceSoft |
+| `Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus3_Main.wav` | VoiceDealer, VoiceSmith, VoiceSoft |
+| `Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus8_Main.wav` | VoiceDealer, VoiceSmith, VoiceSoft |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v1_rr1_Mid.wav` | BirdGive, BirdSparks, Clang, FlameFall, HitStone, Ignite, Lance, WeaverAlert, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v2_rr1_Mid.wav` | BirdGive, BirdSparks, HitStone, HitStoneHeavy, HitStoneLast, Ignite, Lance, WeaverAttack, WeaverDeath, WeaverStick, WeaverSway |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v3_rr1_Mid.wav` | BirdGive, BirdSparks, Clang, FlameFall, HitStoneHeavy, HitStoneLast, Ignite, Lance, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v1_rr1_Mid.wav` | BirdGive, Break, FlameFall, HitStoneHeavy, Ignite, Lance, WeaverDeath, WeaverHurt, WeaverStick, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v2_rr1_Mid.wav` | BirdGive, BirdSparks, Break, FlameFall, HitStone, Ignite, Lance, WeaverAttack, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v3_rr1_Mid.wav` | BirdGive, BirdSparks, Clang, HitStoneLast, Ignite, Lance, WeaverStick, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v1_rr1_Mid.wav` | BirdSparks, Break, FlameFall, Ignite, Lance, WeaverDeath, WeaverHurt, WeaverStick, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v2_rr1_Mid.wav` | BirdSparks, FlameFall, Ignite, Lance, WeaverAlert, WeaverAttack, WeaverDeath, WeaverStick, WeaverTell |
+| `Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v3_rr1_Mid.wav` | BirdGive, BirdSparks, FlameFall, HitStone, HitStoneLast, Ignite, Lance, WeaverAlert, WeaverAttack, WeaverHurt, WeaverStick, WeaverSway, WeaverTell |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Bowed_rr2_Mid.wav` | DrawCut, SwingKatana |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v1_rr1_Mid.wav` | AirTown, BossWeigher, ClangWall, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v2_rr1_Mid.wav` | BossWeigher, WeigherHopLand, WeigherHopTell, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v3_rr1_Mid.wav` | BossWeigher, IronOff, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherTurn |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Susp_v1_rr1_Mid.wav` | Clang |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Susp_v3_rr1_Mid.wav` | Clang |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Bowed_rr1_Mid.wav` | SwingKatana |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer1_v1_rr1_Mid.wav` | BossWeigher, Clang, IronOff, WeigherHopLand, WeigherHopTell, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer1_v2_rr1_Mid.wav` | BossWeigher, Clang, IronOff, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer3_v1_rr1_Mid.wav` | BossWeigher, Clang, ClangWall, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer3_v2_rr1_Mid.wav` | BossWeigher, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherLand, WeigherLeave, WeigherTurn |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer3_v3_rr1_Mid.wav` | BossWeigher, ClangWall, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep |
+| `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Susp_v1_rr1_Mid.wav` | Clang, GateShut |
+| `Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v1_rr1_Mid.wav` | HabitStone, WeaverAlert, WeaverAttack, WeaverDeath, WeaverHurt, WeaverSway, WeigherDrawShort |
+| `Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v1_rr2_Mid.wav` | HabitStone, KiwiStep, WeaverAlert, WeaverAttack, WeaverDeath, WeaverHurt, WeaverSway, WeaverTell, WeigherDraw, WeigherDrawShort |
+| `Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v2_rr1_Mid.wav` | KiwiStep, WeaverStick, WeaverTell, WeigherDraw, WeigherDrawShort |
+| `Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v2_rr2_Mid.wav` | KiwiStep, WeaverAlert, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherDraw |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr1.wav` | Burst, Dash, DiveLand, DrawCut, HitBoneHeavy, HitBoneLast, HitFleshHeavy, HitFleshLast, HitStoneHeavy, HitStoneLast, HitTaken, HitWood, HitWoodLast, Kill, LandHard, WeigherHopLand, WeigherIron, WeigherLand, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr2.wav` | Burst, DrawCut, FootstepWood, HitBoneHeavy, HitBoneLast, HitFleshLast, HitStoneLast, HitWoodHeavy, HitWoodLast, Kill, LandHard, ScavengerAttack, WeigherFree, WeigherLand, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr1.wav` | Dash, DiveLand, FootstepWood, HitBone, HitDealt, HitFleshHeavy, HitStoneHeavy, HitTaken, HitWoodLast, Kill, LandHard, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr2.wav` | Break, Dash, FootstepWood, HitBone, HitBoneLast, HitDealt, HitTaken, HitWood, HitWoodHeavy, ScavengerAttack, WeigherFree, WeigherHopLand, WeigherLand, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit1_mp_rr1.wav` | Break, Dash, DiveLand, FootstepWood, GateShut, HitBone, HitBoneHeavy, HitFleshHeavy, HitStoneHeavy, HitStoneLast, HitTaken, HitWood, HitWoodHeavy, LandHard, WeigherIron, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit1_mp_rr2.wav` | DrawCut, FootstepWood, HitBone, HitBoneHeavy, HitBoneLast, HitDealt, HitFleshLast, HitTaken, HitWoodHeavy, HitWoodLast, ScavengerAttack, WeigherHopLand, WeigherLand, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit2_f_rr1.wav` | Footstep, Kill, RunStop, ScavengerAlert, ScavengerDeath, ScavengerTell, VoiceBird, WeaverHurt, WeigherStuck |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit2_f_rr2.wav` | KiwiHurt, Land, ScavengerAlert, ScavengerTell, VoiceBird, WeaverHurt, WeigherStuck |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit2_mp_rr1.wav` | Footstep, Jump, KiwiHurt, RunStop, ScavengerDeath, ScavengerHurt, ScavengerTell, VoiceBird |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit2_mp_rr2.wav` | Footstep, Kill, KiwiHurt, PegionDeath, ScavengerAlert, ScavengerAttack, ScavengerDeath, ScavengerHurt, ScavengerTell, VoiceBird, WeaverHurt, WeigherStuck |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit2_pp_rr1.wav` | Footstep, Jump, Kill, Land, PegionDeath, RunStop, ScavengerAlert, ScavengerAttack, ScavengerHurt, ScavengerTell, TextClose, VoiceBird, WeigherStuck |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit2_pp_rr2.wav` | Footstep, Jump, Kill, Land, RunStop, ScavengerAlert, ScavengerAttack, ScavengerTell, TextClose, WeigherStuck |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr1.wav` | FootstepWood, HitWoodLast, KiwiAttack, KiwiStep, KiwiTell, TextOpen, UIClick, WeaverDeath, WeaverStick, WeigherLeave |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr2.wav` | FootstepWood, HabitLoaf, HitWood, Interact, IronOff, KiwiAttack, KiwiDeath, KiwiStep, KiwiTell, PanRise, UIClick, WeaverDeath, WeaverStick, WeigherHopLand, WeigherLeave |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr1.wav` | ColdRoots, FootstepWood, HabitLoaf, HitWoodHeavy, HitWoodLast, IronOff, KiwiDeath, KiwiTell, WeigherHopLand, WeigherLand, WeigherLeave, WeigherTurn |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr2.wav` | Break, Buy, ColdRoots, FootstepWood, HabitLoaf, HitWood, HitWoodHeavy, HitWoodLast, KiwiAttack, KiwiStep, KiwiTell, UIClick, WeigherLand, WeigherTurn |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit3_p_rr1.wav` | Break, ColdRoots, HitWoodHeavy, HitWoodLast, Interact, IronOff, KiwiAttack, KiwiDeath, KiwiStep, KiwiTell, PanRise, TextOpen, WeigherHopLand |
+| `Idiophones/Struck Idiophones/Cajon/Cajon_hit3_p_rr2.wav` | AirAshfall, Break, Buy, FootstepWood, HabitLoaf, HitWood, HitWoodHeavy, HitWoodLast, Interact, IronOff, KiwiAttack, KiwiDeath, KiwiStep, KiwiTell, UIBack, UIClick, WeaverDeath, WeaverStick, WeigherLand |
+| `Idiophones/Struck Idiophones/Claps/Clap_rr1.wav` | HitDealt, HitFleshHeavy, WeigherIron |
+| `Idiophones/Struck Idiophones/Claps/Clap_rr2.wav` | HitFleshHeavy, HitFleshLast, HitTaken, Kill, WeigherIron |
+| `Idiophones/Struck Idiophones/Claps/Clap_rr3.wav` | HitDealt, HitFleshHeavy, HitTaken, Kill, WeigherIron |
+| `Idiophones/Struck Idiophones/Claps/Clap_rr4.wav` | HitDealt, HitFleshHeavy, HitFleshLast, Kill |
+| `Idiophones/Struck Idiophones/Claps/Clap_rr5.wav` | HitDealt, HitFleshHeavy, HitFleshLast, HitTaken, Kill |
+| `Idiophones/Struck Idiophones/Claps/Clap_rr6.wav` | HitDealt, HitFleshHeavy, HitFleshLast, HitTaken, Kill, WeigherIron |
+| `Idiophones/Struck Idiophones/Claves/Claves1_Hit_v1_rr1_Mid.wav` | BirdSparks, HitBone, HitBoneHeavy, HitBoneLast, Kill, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverTell, WeigherFree, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Claves/Claves1_Hit_v2_rr1_Mid.wav` | BirdSparks, HitBoneHeavy, HitBoneLast, WeaverAttack, WeaverDeath, WeaverStick, WeaverTell, WeigherPeck |
+| `Idiophones/Struck Idiophones/Claves/Claves1_Hit_v3_rr1_Mid.wav` | BirdSparks, HitBoneHeavy, HitBoneLast, Kill, WeaverAlert, WeaverDeath, WeaverStick, WeaverSway, WeaverTell, WeigherFree, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Claves/Claves2_Hit_v1_rr1_Mid.wav` | BirdSparks, HitBoneHeavy, HitBoneLast, Kill, WeaverAlert, WeaverAttack, WeaverDeath, WeaverStick, WeaverSway, WeaverTell, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Claves/Claves2_Hit_v2_rr1_Mid.wav` | BirdSparks, HitBoneHeavy, WeaverAttack, WeaverDeath, WeaverHurt, WeaverStick, WeaverTell, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Claves/Claves2_Hit_v3_rr1_Mid.wav` | BirdSparks, HitBone, HitBoneLast, Kill, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherFree, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Guiro/Guiro_Hit_rr1_Mid.wav` | Footstep, HabitAsh, HitBone, HitBoneHeavy, HitBoneLast, Kill, Land, RootsBurn, WeigherFree, WeigherLand |
+| `Idiophones/Struck Idiophones/Guiro/Guiro_Hit_rr2_Mid.wav` | Footstep, HabitAsh, HitBone, HitBoneHeavy, HitBoneLast, Kill, Land, RootsBurn, WeigherFree, WeigherLand |
+| `Idiophones/Struck Idiophones/Guiro/Guiro_Med_rr1_Mid.wav` | AirAshfall, AirTown, BossWeigher, Break, GateShut, HabitRope, HabitStone, HitWoodHeavy, HitWoodLast, IronOff, PanCreak, WeaverAlert, WeaverAttack, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherDraw, WeigherDrawShort, WeigherEnd, WeigherHurt, WeigherLand, WeigherLeave, WeigherPart, WeigherSquat, WeigherSquatShort, WeigherStuck, WeigherSweep |
+| `Idiophones/Struck Idiophones/Guiro/Guiro_Slow_rr2_Mid.wav` | Ashfall, BossWeigher, Break, HabitRope, HabitStone, HitWoodHeavy, HitWoodLast, PanCreak, PanRise, WeaverAlert, WeaverAttack, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherDraw, WeigherDrawShort, WeigherFree, WeigherHopLand, WeigherLand, WeigherLeave, WeigherPeck, WeigherSquat, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short.wav` | HitDealt, HitFleshHeavy, HitFleshLast, HitWood, IronOff, PanCreak, PanRise, WeigherEnd, WeigherLeave, WeigherPart, WeigherPeck, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short2.wav` | Attack, FootstepWood, HitDealt, HitFleshHeavy, HitFleshLast, HitWood, Kill, PanRise, SwingSpear, WeigherFree, WeigherHopLand, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPeck, WeigherSquatShort, WeigherStuck, WeigherTurn |
+| `Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short3.wav` | Attack, ColdRoots, FootstepWood, HitDealt, HitFleshHeavy, HitFleshLast, IronOff, Kill, PanCreak, PanRise, SwingSpear, WeigherFree, WeigherHurt, WeigherSquat, WeigherSquatShort, WeigherStuck, WeigherSweep |
+| `Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short4.wav` | ColdRoots, FootstepWood, HitFleshHeavy, HitWood, IronOff, Kill, SwingSpear, WeigherHopLand, WeigherPeck, WeigherSquat, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short5.wav` | Attack, FootstepWood, HitDealt, HitFleshHeavy, HitWood, IronOff, Kill, PanCreak, SwingSpear, WeigherHurt, WeigherLand, WeigherLeave, WeigherPeck, WeigherStuck, WeigherSweep |
+| `Idiophones/Struck Idiophones/Guiro/Legacy/guiro_superlong.wav` | AirAshfall, AirTown, Ashfall, Break, HabitRope, HabitStone, HitWoodHeavy, IronOff, PanRise, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeigherDraw, WeigherDrawShort, WeigherFree, WeigherHurt, WeigherLand, WeigherPart, WeigherPeck, WeigherSquat, WeigherSquatShort, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Idiophones/Struck Idiophones/Ratchet/Ratchet1_Crank_rr1_Mid.wav` | PanRise |
+| `Idiophones/Struck Idiophones/Ratchet/Ratchet1_Crank_rr3_Mid.wav` | PanRise |
+| `Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr2_Mid.wav` | Footstep, Jump, KiwiAttack, KiwiStep, LandHard, ScavengerStep |
+| `Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr3_Mid.wav` | Attack, BirdFeathers, Footstep, Jump, KiwiAttack, KiwiStep, Land, LandHard, ScavengerStep |
+| `Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1U_rr1_Mid.wav` | Attack, Footstep, KiwiAttack, KiwiStep, Land, ScavengerStep |
+| `Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1U_rr4_Mid.wav` | Footstep, KiwiAttack, Land, LandHard, ScavengerStep |
+| `Idiophones/Struck Idiophones/Slapstick/slapstick_quiet_rr1.wav` | HitBone, HitBoneHeavy, HitBoneLast, HitFleshLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, WeaverAttack, WeaverDeath, WeigherLand, WeigherPart |
+| `Idiophones/Struck Idiophones/Slapstick/slapstick_quiet_rr2.wav` | HitBoneHeavy, HitDealt, HitFleshLast, HitWoodLast, WeaverStick, WeigherFree, WeigherLand |
+| `Idiophones/Struck Idiophones/Slapstick/slapstick_rr1.wav` | Break, DrawCut, HitBone, HitBoneHeavy, HitBoneLast, HitDealt, HitTaken, HitWood, HitWoodLast, Kill, WeaverAttack, WeaverDeath, WeigherFree, WeigherLand |
+| `Idiophones/Struck Idiophones/Slapstick/slapstick_rr2.wav` | HitBone, HitBoneLast, HitDealt, HitFleshLast, HitTaken, HitWood, HitWoodHeavy, HitWoodLast, WeaverDeath, WeaverStick, WeigherPart |
+| `Idiophones/Struck Idiophones/Slapstick/slapstick_rr3.wav` | Break, DrawCut, HitBoneHeavy, HitBoneLast, HitFleshLast, HitTaken, HitWoodHeavy, HitWoodLast, Kill, WeigherLand |
+| `Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v1_rr1_Sum.wav` | ColdRoots, FootstepWood, HitWood, HitWoodHeavy, HitWoodLast |
+| `Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v2_rr1_Sum.wav` | AirTown, Break, ColdRoots, FootstepWood, HitWood, HitWoodHeavy, HitWoodLast |
+| `Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v3_rr1_Sum.wav` | ColdRoots, FootstepWood, HitWood, HitWoodHeavy, HitWoodLast |
+| `Idiophones/Struck Idiophones/Vibraslap/Legacy/vibraslap_rr1.wav` | HitBone, HitBoneHeavy, KiwiAlert, KiwiAttack, KiwiHurt, KiwiTell |
+| `Idiophones/Struck Idiophones/Vibraslap/Legacy/vibraslap_rr2.wav` | HitBone, KiwiAlert, KiwiAttack, KiwiDeath, KiwiHurt |
+| `Idiophones/Struck Idiophones/Vibraslap/Legacy/vibraslap_rr3.wav` | HitBone, HitBoneHeavy, HitBoneLast, KiwiDeath, KiwiHurt, KiwiTell |
+| `Idiophones/Struck Idiophones/Vibraslap/Legacy/vibraslap_rr4.wav` | HitBoneHeavy, KiwiAlert, KiwiAttack, KiwiDeath, KiwiTell |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click2_mp.wav` | FootstepStone, HitBoneHeavy, HitStoneHeavy, HitStoneLast, Kill, ScavengerAttack, ScavengerHurt, ScavengerStep, ScavengerTell, WeigherFree, WeigherPeckTell, WindowLight |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click3_vl1.wav` | FootstepStone, HitBone, HitBoneHeavy, HitBoneLast, HitStone, HitStoneHeavy, ScavengerAlert, ScavengerStep, ScavengerTell, WeigherPeckTell, WindowLight |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click3_vl2.wav` | Break, FootstepStone, HitBone, HitBoneHeavy, HitBoneLast, HitStone, Kill, ScavengerAlert, ScavengerStep, ScavengerTell, VoiceBird, WeigherFree, WeigherPeck, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr1.wav` | Break, HitBoneHeavy, HitBoneLast, HitStoneLast, Kill, ScavengerAlert, ScavengerDeath, ScavengerTell, UIClick, VoiceBird, WeigherFree, WeigherPeck |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr2.wav` | HitBoneLast, HitStoneHeavy, Kill, ScavengerAlert, ScavengerStep, ScavengerTell, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_ff.wav` | FootstepStone, HitBone, HitBoneLast, ScavengerTell, UIClick, VoiceBird, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav` | FootstepStone, HitBoneHeavy, HitBoneLast, HitStone, ScavengerAlert, ScavengerAttack, ScavengerStep, ScavengerTell, UIClick, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr1.wav` | HitBoneLast, ScavengerAlert, ScavengerAttack, ScavengerTell, UIClick, WeigherPeckTell |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr2.wav` | FootstepStone, HitBone, HitBoneHeavy, HitBoneLast, HitStoneLast, ScavengerAttack, ScavengerStep, VoiceBird, WeigherPeck, WindowLight |
+| `Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr3.wav` | Break, HitBoneHeavy, HitBoneLast, HitStone, ScavengerDeath, ScavengerHurt, ScavengerStep, ScavengerTell, VoiceBird, WeigherPeckTell |
+| `Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_1_Mid.wav` | AirAshfall, AirTown, Attack, BirdFeathers, Buy, ClothTurn, Dash, DiveFall, DoubleJump, DrawCut, FlareDash, Footstep, HabitLoaf, HabitRope, HabitWring, Heal, HitBoneLast, HitFleshLast, HitWoodLast, Ignite, Interact, Jump, Kill, KiwiTell, Lance, Land, LandHard, PanRise, PegionAlert, PegionAttack, PegionDeath, PegionHurt, PegionTell, PegionWing, Pickup, RootsBurn, RunStop, ScavengerAttack, ScavengerHurt, ScavengerStep, SwingFist, SwingKatana, SwingSpear, TextClose, TextNext, TextOpen, WeaverAttack, WeaverDeath, WeaverHurt, WeigherEnd, WeigherFall, WeigherFree, WeigherHopTell, WeigherLeave, WeigherPeck, WeigherShadow, WeigherSweep |
+| `Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_2_Mid.wav` | AirAshfall, AirTown, Attack, BirdFeathers, Burst, BurstCharge, ClothTurn, Dash, DiveFall, DoubleJump, DrawCut, FlameFall, FlareDash, Footstep, HabitAsh, HabitLoaf, HabitWring, Heal, HitBoneLast, HitStoneLast, HitWoodLast, Ignite, Interact, Jump, Kill, KiwiTell, Land, LandHard, PanRise, PegionAlert, PegionAttack, PegionDeath, PegionHurt, PegionTell, PegionWing, Pickup, Rest, RunStop, ScavengerAttack, ScavengerDeath, ScavengerHurt, ScavengerStep, SwingFist, SwingKatana, SwingSpear, TextClose, TextNext, TextOpen, WallSlide, WeaverAttack, WeaverDeath, WeaverHurt, WeigherEnd, WeigherFall, WeigherFree, WeigherHopTell, WeigherLeave, WeigherPeck, WeigherShadow, WeigherSweep, WindowLight |
+| `Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_3_Mid.wav` | AirAshfall, AirTown, Arrive, Attack, BirdFeathers, Burst, Buy, ClothTurn, Dash, DiveFall, DoubleJump, DrawCut, FlameCatch, FlareDash, Footstep, HabitAsh, HabitLoaf, HabitRope, HitBoneLast, HitFleshLast, HitStoneLast, HitWoodLast, Jump, Kill, KiwiTell, Lance, Land, LandHard, PanRise, PegionAlert, PegionAttack, PegionDeath, PegionHurt, PegionTell, PegionWing, Pickup, RunStop, ScavengerAttack, ScavengerStep, SwingFist, SwingKatana, SwingSpear, TextClose, TextOpen, UIBack, WallSlide, WeaverAttack, WeaverDeath, WeigherEnd, WeigherFall, WeigherHopTell, WeigherLeave, WeigherPeck, WeigherShadow, WeigherSweep, WindowLight |
+| `Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_f.wav` | Arrive, BossWeigher, Death, DiveLand, HitBoneLast, HitFleshHeavy, HitFleshLast, HitStoneLast, HitWoodLast, Kill, WeigherLand |
+| `Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_ff.wav` | Ashfall, BossWeigher, Burst, HitDealt, HitFleshHeavy, HitFleshLast, HitStoneLast |
+| `Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_mf1.wav` | BossWeigher, Burst, DiveLand, HitDealt, HitFleshHeavy, HitFleshLast, HitWoodLast, Kill, WeigherLand |
+| `Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_mf2.wav` | AirAshfall, Ashfall, BossWeigher, DiveLand, GateShut, HitBoneLast, HitDealt, HitFleshLast, HitStoneLast, HitWoodLast |
+| `Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_roll_fast_pp.wav` | AirAshfall |
+| `Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_roll_pp.wav` | AirAshfall |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_f_rr1.wav` | Ashfall, BossWeigher, HitDealt, HitFleshHeavy, Kill |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_f_rr2.wav` | AirAshfall, Ashfall, BossWeigher, FlameCatch, HitDealt, HitFleshHeavy, HitFleshLast, HitUnder, Kill |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_ff_rr1.wav` | Arrive, BossWeigher, HitDealt, Kill |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_fff_rr1.wav` | Ashfall, BossWeigher, HitDealt, HitFleshHeavy, HitUnder, Kill |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_fff_rr2.wav` | BossWeigher, Death, HitDealt, HitFleshHeavy, HitFleshLast, HitUnder, Kill |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_muted_ff_rr1.wav` | Burst, DiveLand, DrawCut, FlareDash, HitBoneHeavy, HitBoneLast, HitDealt, HitFleshHeavy, HitFleshLast, HitStoneHeavy, HitStoneLast, Kill, LandHard, WeigherIron |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_muted_fff_rr1.wav` | Burst, DiveLand, HitBoneHeavy, HitBoneLast, HitFleshHeavy, HitFleshLast, HitStoneHeavy, HitTaken, Kill, LandHard |
+| `Membranophones/Struck Membranophones/Bass Drum 3 - Legacy/bdrum_muted_fff_rr2.wav` | FlareDash, HitBoneHeavy, HitBoneLast, HitDealt, HitFleshLast, Kill, LandHard, WeigherIron |
+
+## VSCO 2 CE (CC0)
+
+| File | Used in |
+| --- | --- |
+| `Brass/F Horn/sus/MOHorn_sus_A#1_v1_1.wav` | Ashfall |
+| `Brass/F Horn/sus/MOHorn_sus_A#1_v2_1.wav` | BossWeigher |
+| `Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav` | BossWeigher |
+| `Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav` | BossWeigher |
+| `Brass/F Horn/sus/MOHorn_sus_D2_v1_1.wav` | Ashfall |
+| `Brass/F Horn/sus/MOHorn_sus_D2_v3_1.wav` | BossWeigher |
+| `Brass/F Horn/sus/MOHorn_sus_F2_v1_1.wav` | Ashfall |
+| `Brass/F Horn/sus/MOHorn_sus_F2_v2_1.wav` | BossWeigher |
+| `Brass/F Horn/sus/MOHorn_sus_G1_v1_1.wav` | Ashfall |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A#1_v1_1.wav` | PegionDeath, ScavengerAlert, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A#1_v1_2.wav` | PegionAlert, PegionDeath, ScavengerStep |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A#1_v2_1.wav` | HitFleshHeavy, Kill, PegionDeath, PegionHurt, PegionTell, ScavengerStep |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A#2_v1_1.wav` | PegionTell, ScavengerAttack, ScavengerHurt |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A#2_v2_1.wav` | HitDealt, ScavengerAlert, ScavengerHurt |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A1_v1_1.wav` | ScavengerDeath, ScavengerHurt |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A1_v2_1.wav` | HitFleshLast, PegionHurt, ScavengerHurt |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A2_v1_1.wav` | HitDealt, HitFleshHeavy, ScavengerAlert, ScavengerHurt, ScavengerStep, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_A2_v2_1.wav` | ScavengerDeath |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_C2_v1_1.wav` | PegionAlert |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_C2_v2_1.wav` | Kill, ScavengerAttack, ScavengerDeath |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_C3_v2_1.wav` | HitFleshLast |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_D#2_v1_1.wav` | HitDealt, HitFleshLast, ScavengerAttack, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_D#2_v2_1.wav` | PegionAttack, ScavengerAttack, ScavengerHurt |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_D2_v1_1.wav` | HitFleshLast, PegionAttack, ScavengerAlert |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_D2_v2_1.wav` | HitFleshHeavy, PegionAlert, ScavengerAttack |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_D3_v2_1.wav` | PegionAttack, ScavengerStep |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_F1_v1_1.wav` | HitDealt, Kill |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_F1_v2_1.wav` | PegionHurt, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_F2_v1_1.wav` | HitFleshHeavy, ScavengerAttack, ScavengerDeath, ScavengerHurt, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_F2_v2_1.wav` | HitDealt, Kill, PegionAlert, PegionAttack, ScavengerAttack, ScavengerStep |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_G1_v1_1.wav` | HitFleshHeavy, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_G1_v2_1.wav` | PegionHurt, PegionTell, ScavengerTell |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_G2_v1_1.wav` | PegionTell, ScavengerDeath, ScavengerStep |
+| `Brass/OldTrombone/Buzz/Trombone_Buzz_G2_v2_1.wav` | PegionAlert |
+| `Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v2_1.wav` | BossWeigher |
+| `Brass/Tenor Trombone/sus/tenortbn_sus_C3_v2_1.wav` | BossWeigher |
+| `Brass/Tenor Trombone/sus/tenortbn_sus_D2_v2_1.wav` | BossWeigher |
+| `Brass/Tenor Trombone/sus/tenortbn_sus_F2_v2_1.wav` | BossWeigher |
+| `Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav` | BossWeigher |
+| `Brass/Tuba/sus/Tuba3_sus_A#0_v1_rr1_Mid.wav` | BossWeigher |
+| `Brass/Tuba/sus/Tuba3_sus_A#0_v2_rr1_Mid.wav` | BossWeigher |
+| `Brass/Tuba/sus/Tuba3_sus_A#1_v2_rr1_Mid.wav` | BossWeigher |
+| `Brass/Tuba/sus/Tuba3_sus_D#1_v1_rr1_Mid.wav` | BossWeigher |
+| `Brass/Tuba/sus/Tuba3_sus_D#1_v2_rr1_Mid.wav` | BossWeigher |
+| `Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav` | BossWeigher |
+| `Miscellania Raw/Misc 1/ambience1.wav` | AirAshfall, AirTown |
+| `Miscellania Raw/Misc 1/brick_scrape.wav` | AirAshfall, Break, Burst, ClangWall, Death, DiveLand, FootstepStone, GateShut, HabitStone, HitStone, HitStoneHeavy, HitStoneLast, HitTaken, LandHard, RunStop, WallSlide, WeigherDraw, WeigherDrawShort |
+| `Miscellania Raw/Misc 1/brick_scrape2.wav` | AirAshfall, Break, Burst, ClangWall, Death, DiveLand, FootstepStone, GateShut, HabitStone, HitStone, HitStoneHeavy, HitStoneLast, HitTaken, LandHard, RunStop, WallSlide, WeigherDraw, WeigherDrawShort |
+| `Miscellania Raw/Misc 1/bubbles.wav` | HabitWring, ScavengerAttack, ScavengerHurt, ScavengerStep |
+| `Miscellania Raw/Misc 1/bubbles2.wav` | HabitWring, ScavengerAlert, ScavengerAttack, ScavengerDeath, ScavengerHurt, ScavengerStep, ScavengerTell |
+| `Miscellania Raw/Misc 1/bubbles4.wav` | HabitWring, ScavengerAttack, ScavengerDeath, ScavengerHurt, ScavengerStep, ScavengerTell |
+| `Miscellania Raw/Misc 1/chain_grind.wav` | WeigherShadow |
+| `Miscellania Raw/Misc 1/chaingrindLoop.wav` | AirTown, GateShut, WeigherShadow |
+| `Miscellania Raw/Misc 1/metal_hit1.wav` | BirdSparks, ClangWall, Pickup, WeaverDeath, WeaverStick, WeaverTell, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherLand, WeigherStuck, WeigherSweep |
+| `Miscellania Raw/Misc 1/metal_hit10.wav` | BirdSparks, BossWeigher, Pickup, WeaverDeath, WeaverHurt, WeaverStick, WeaverTell, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherLand, WeigherLeave, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit11.wav` | BirdSparks, BossWeigher, Buy, Clang, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit13.wav` | BirdSparks, BossWeigher, Buy, Clang, IronOff, Pickup, WeaverAlert, WeaverHurt, WeaverStick, WeaverTell, WeigherHopTell, WeigherHurt, WeigherLand, WeigherLeave, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit14.wav` | BirdSparks, BossWeigher, Buy, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherHopTell, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit2.wav` | BirdSparks, Buy, HitBone, IronOff, Pickup, WeaverAttack, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherHopTell, WeigherLand, WeigherPart, WeigherSweep |
+| `Miscellania Raw/Misc 1/metal_hit3.wav` | BirdSparks, BossWeigher, Clang, ClangWall, HitBone, WeaverAttack, WeaverStick, WeaverTell, WeigherHopTell, WeigherHurt, WeigherLand, WeigherLeave, WeigherPart, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit4.wav` | AirTown, BirdSparks, BossWeigher, Buy, ClangWall, HitBone, IronOff, Pickup, WeaverAlert, WeaverAttack, WeaverDeath, WeaverStick, WeaverTell, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit5.wav` | BossWeigher, Buy, Clang, ClangWall, HitBone, WeaverAlert, WeaverDeath, WeaverHurt, WeaverStick, WeaverSway, WeaverTell, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep |
+| `Miscellania Raw/Misc 1/metal_hit6.wav` | BossWeigher, Buy, GateShut, HitBoneHeavy, HitBoneLast, IronOff, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit7.wav` | BossWeigher, Buy, Clang, HitBoneHeavy, HitBoneLast, IronOff, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit8.wav` | AirTown, BossWeigher, Buy, HitBoneHeavy, HitBoneLast, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Miscellania Raw/Misc 1/metal_hit9.wav` | BossWeigher, Buy, Clang, HitBoneHeavy, IronOff, WeigherHopLand, WeigherHopTell, WeigherHurt, WeigherIron, WeigherLand, WeigherLeave, WeigherPart, WeigherStuck, WeigherSweep, WeigherTurn |
+| `Percussion/Timpani/Rolls/Timpani1_Roll_v5_rr1_Sum.wav` | BossWeigher |
+| `Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav` | BossWeigher |
+| `Percussion/Timpani/Timpani3_Hit_v4_rr1_Sum.wav` | BossWeigher |
+| `Percussion/Tumba-HitN_v1_rr1_Sum.wav` | DrawCut, HitDealt, HitFleshHeavy, HitFleshLast, Kill |
+| `Percussion/Tumba-HitN_v1_rr2_Sum.wav` | HitFleshHeavy, HitUnder |
+| `Percussion/Tumba-HitN_v2_rr1_Sum.wav` | HitFleshHeavy, HitFleshLast |
+| `Percussion/Tumba-HitN_v2_rr2_Sum.wav` | HitUnder, Kill |
+| `Percussion/Tumba-HitN_v3_rr1_Sum.wav` | HitDealt, HitFleshHeavy, HitFleshLast, Kill |
+| `Percussion/Tumba-HitN_v3_rr2_Sum.wav` | DrawCut, HitDealt, HitUnder, Kill |
+| `Percussion/Tumba-Tap1_v1_rr1_Sum.wav` | Footstep, FootstepStone |
+| `Percussion/Tumba-Tap1_v1_rr2_Sum.wav` | Footstep, FootstepStone |
+| `Percussion/gongscrape_mf.wav` | WeaverAttack |
+| `Percussion/gongscrape_pp.wav` | WeaverAttack |
+| `Strings/Cello Section/spic/spic_A2_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_A2_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_B1_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_B1_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_C1_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_C1_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_D2_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_D2_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_E1_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_E1_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_F2_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_F2_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_G1_v2_RR1.wav` | BossWeigher |
+| `Strings/Cello Section/spic/spic_G1_v2_RR2.wav` | BossWeigher |
+| `Strings/Cello Section/susvib/susvib_B1_v1_1.wav` | Ashfall |
+| `Strings/Cello Section/susvib/susvib_E1_v1_1.wav` | Ashfall |
+| `Strings/Cello Section/susvib/susvib_F2_v1_1.wav` | Ashfall |
+| `Strings/Cello Section/susvib/susvib_G1_v1_1.wav` | Ashfall, Rest, TuneNote |
+| `Strings/Cello Section/trem/trem_E1_v1_1.wav` | Arrive |
+| `Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr2.wav` | WeaverDeath, WeigherPart |
+| `Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr2.wav` | WeaverAlert |
+| `Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav` | WeaverTell |
+| `Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr2.wav` | WeaverAlert |
+| `Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr2.wav` | WeaverAlert |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_A1_v1_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_A1_v1_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_C1_v3_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_C1_v3_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v3_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v3_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v3_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v3_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#1_v1_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#1_v1_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#1_v1_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#1_v1_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr2.wav` | BossWeigher |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_A#0_v1_rr1.wav` | Arrive, Ashfall, Rest, TuneNote |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_A#0_v3_rr1.wav` | BossWeigher |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C#2_v1_rr1.wav` | WeaverHurt, WeaverTell |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C#2_v3_rr1.wav` | Death, WeaverDeath, WeaverHurt, WeaverTell, WeigherEnd |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_D1_v1_rr1.wav` | AirTown, BossWeigher |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E0_v1_rr1.wav` | Ashfall, VoiceOld, VoiceWeigher |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E0_v3_rr1.wav` | Death, VoiceWeigher, WeigherHurt, WeigherShadow, WeigherTurn |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E2_v1_rr1.wav` | WeaverDeath, WeaverHurt, WeaverTell |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E2_v3_rr1.wav` | Death, WeaverDeath |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_F#0_v1_rr1.wav` | BurstCharge, VoiceOld, VoiceWeigher, WeigherIron, WeigherPart, WeigherSquat, WeigherSquatShort |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_F#0_v3_rr1.wav` | VoiceOld, VoiceWeigher, WeigherFall, WeigherHurt, WeigherPeckTell, WeigherStuck |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_G0_v1_rr1.wav` | FlameCatch, Heal, VoiceWeigher, WeigherEnd |
+| `Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_G0_v3_rr1.wav` | BossWeigher, VoiceOld, VoiceWeigher |
+| `Strings/Solo Contrabass/Trem/BKCtbss_Trem_G0_v2_rr1.wav` | BossWeigher |
+| `Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav` | BossWeigher |
+| `Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav` | BossWeigher |
+| `Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav` | Ashfall |
+| `Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav` | BossWeigher |
+| `Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav` | Ashfall, Rest |
+| `Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav` | BossWeigher |
+| `Strings/Viola Section/trem/Violas_trem_F3_v1_rr1.wav` | BossWeigher |
+| `Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav` | BossWeigher |
+| `Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav` | BossWeigher |
+| `Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav` | BossWeigher |
+| `Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav` | BossWeigher |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_f_1.wav` | BossWeigher, Break, FlareDash, HitFleshLast, HitStone, HitStoneLast, HitTaken, HitWoodHeavy, IronOff, Rest, ScavengerAttack, WeaverStick, WeigherLeave |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_f_2.wav` | DiveLand, HitBone, HitBoneHeavy, HitDealt, HitStoneHeavy, WeaverDeath, WeaverStick, WeigherTurn |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_f_4.wav` | BossWeigher, Dash, HitBoneHeavy, HitFleshHeavy, HitFleshLast, HitStoneLast, HitWoodHeavy, HitWoodLast, LandHard, WeaverDeath |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ff_1.wav` | BossWeigher, Break, ClangWall, GateShut, HitStoneLast, HitUnder, IronOff, KiwiAttack, Land, PegionAttack, WeigherLeave |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ff_2.wav` | Ashfall, BossWeigher, Break, HitBoneLast, HitFleshLast, Kill, KiwiDeath, Lance, PegionDeath, WeigherEnd |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_mp_1.wav` | BossWeigher, FlareDash, HitBoneHeavy, HitBoneLast, HitDealt, HitFleshLast, HitStoneLast, HitTaken, Kill, PegionAttack, ScavengerDeath, WeigherHopLand, WeigherLand, WeigherLeave, WeigherPart |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_mp_2.wav` | BossWeigher, Break, HitDealt, HitFleshLast, HitStone, Kill, KiwiAttack, WeigherSweep |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_mp_3.wav` | BossWeigher, Break, DiveLand, FlareDash, HitBoneLast, HitFleshHeavy, HitFleshLast, HitStoneLast, HitUnder, RootsBurn, ScavengerAttack, WeigherHopLand |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_mp_4.wav` | AirAshfall, BossWeigher, HitBone, HitFleshHeavy, Ignite, Kill, WeaverStick, WeigherLeave, WeigherPeck, WeigherSquat |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_p_1.wav` | BirdGive, DoubleJump, FootstepStone, HabitStone, KiwiDeath, PegionDeath, PegionHurt, PegionTell, PegionWing, ScavengerDeath, TextOpen, UIBack |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_pp_1.wav` | DoubleJump, Footstep, Interact, PegionAlert, PegionAttack, PegionDeath, PegionHurt, PegionTell, PegionWing, Pickup, RunStop, SwingFist, TextNext, UIClick, WindowLight |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_pp_2.wav` | DoubleJump, Footstep, FootstepStone, HabitStone, Heal, PegionAttack, PegionDeath, PegionWing, ScavengerStep, SwingFist, TextNext |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_pp_3.wav` | Footstep, HabitLoaf, KiwiStep, PegionAttack, PegionDeath, PegionHurt, PegionTell, PegionWing, Pickup, ScavengerDeath |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_pp_4.wav` | DiveFall, DoubleJump, Footstep, KiwiDeath, KiwiStep, PegionDeath, PegionHurt, PegionTell, Pickup, TextClose, TextOpen, UIClick, WindowLight |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ppp_1.wav` | Footstep, FootstepStone, HabitStone, Interact, KiwiStep, PegionAlert, PegionHurt, PegionTell, RunStop, ScavengerStep, SwingFist |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ppp_2.wav` | Footstep, FootstepStone, HabitLoaf, KiwiStep, PegionDeath, PegionHurt, PegionTell, SwingFist, TextClose, TextOpen, WindowLight |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_f_1.wav` | Ashfall, BossWeigher, ClangWall, DrawCut, HitBoneLast, HitFleshHeavy, HitStone, HitStoneLast, HitUnder, PegionAttack, ScavengerDeath, WeigherEnd, WeigherSquat, WeigherSweep |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_1.wav` | Ashfall, BossWeigher, Clang, HitBone, HitFleshHeavy, HitFleshLast, HitStone, HitStoneLast, HitWoodHeavy, HitWoodLast, Kill, KiwiAttack, KiwiDeath, LandHard, WeigherLand, WeigherLeave, WeigherPeck |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_2.wav` | BossWeigher, ClangWall, HitBone, HitStoneHeavy, HitStoneLast, HitUnder, Kill, Lance, PegionAttack, RootsBurn, WeaverAttack, WeigherLand, WeigherPeck, WeigherSquat |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_mf_1.wav` | BossWeigher, Burst, Dash, HitBoneHeavy, HitBoneLast, HitTaken, HitWoodLast, IronOff, WeigherLeave |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_pp_1.wav` | DiveFall, FlameFall, FootstepStone, HabitStone, KiwiDeath, TextNext, WindowLight |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_f_1.wav` | BossWeigher, Break, Clang, HitDealt, HitStone, Kill, Lance, Land, WeaverAttack, WeigherEnd, WeigherIron |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_f_2.wav` | AirTown, BossWeigher, Break, Clang, ClangWall, DrawCut, HitBoneHeavy, HitStoneHeavy, Kill, KiwiDeath, PegionDeath, WeigherIron, WeigherLeave, WeigherTurn |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_fff_1.wav` | BossWeigher, ClangWall, Dash, HitBoneLast, HitDealt, Kill, Land, LandHard, ScavengerAttack, ScavengerDeath, WeigherHopLand, WeigherLand |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_mf_1.wav` | BossWeigher, HitDealt, HitStoneLast, IronOff, Lance, Land, LandHard, ScavengerAttack, WeaverStick, WeigherSweep |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_mf_2.wav` | BossWeigher, Death, HitBoneLast, HitDealt, HitFleshHeavy, HitFleshLast, HitStoneHeavy, HitTaken, Ignite, KiwiAttack, WeigherPart, WeigherPeck |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_mp_1.wav` | BossWeigher, Break, Burst, DrawCut, HitBone, HitFleshHeavy, HitStoneHeavy, HitStoneLast, HitWoodHeavy, Kill, PegionDeath, WeaverAttack, WeaverDeath, WeigherIron, WeigherLeave |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_p_1.wav` | Buy, ColdRoots, Footstep, Interact, PegionAlert, PegionDeath, PegionTell, Pickup, TextNext |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_pp_1.wav` | ColdRoots, FootstepStone, KiwiStep, PegionDeath, PegionTell, Pickup, RunStop, ScavengerStep |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_ppp_1.wav` | DoubleJump, PegionDeath, PegionHurt, PegionTell, PegionWing, ScavengerStep, SwingFist, UIClick |
+| `VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_ppp_2.wav` | Buy, ColdRoots, Footstep, FootstepStone, HabitLoaf, Heal, PegionAttack, PegionHurt, PegionTell, PegionWing, Pickup, ScavengerDeath, TextClose, UIBack, UIClick |
+| `VSCO 1 Percussion/varMetal/Gong/gong_hit_mp_hard.wav` | AirTown |
+| `VSCO 1 Percussion/varMetal/Gong/gong_hit_p.wav` | BossWeigher |
+| `VSCO 1 Percussion/varMetal/Gong/gong_hit_p_2.wav` | Arrive, Ashfall, BossWeigher, Death |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_1.wav` | HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerAlert, ScavengerTell, WeaverStick, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_2.wav` | Break, Buy, HitBoneHeavy, HitBoneLast, HitWoodHeavy, HitWoodLast, RootsBurn, WeaverDeath, WeigherPeck |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_3.wav` | Buy, ColdRoots, HitBoneHeavy, HitWood, HitWoodHeavy, HitWoodLast, Kill, ScavengerDeath, ScavengerTell, WeaverDeath, WeigherDraw, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_4.wav` | Break, Buy, FootstepStone, HabitStone, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerAttack, ScavengerDeath, WeigherPeck |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_mp_1.wav` | Break, FootstepStone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerAttack, ScavengerDeath, ScavengerTell, WeaverDeath, WeigherFree, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_mp_2.wav` | Break, Buy, HitBoneHeavy, HitBoneLast, HitStoneLast, HitWood, HitWoodLast, RootsBurn, ScavengerAlert, VoiceBird, WeaverDeath, WeigherFree, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_mp_3.wav` | Break, HitBoneHeavy, HitBoneLast, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerDeath, ScavengerHurt, ScavengerTell, WeaverStick, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ppp_1.wav` | FootstepWood |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ppp_2.wav` | FootstepWood |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ppp_3.wav` | SwingSpear |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum0_ppp_4.wav` | FootstepWood |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_1.wav` | HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerDeath, ScavengerTell, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_2.wav` | Break, HabitStone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, Kill, RootsBurn, ScavengerAlert, ScavengerDeath, ScavengerTell, WeaverStick |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_3.wav` | FootstepStone, HitBone, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, WeaverDeath, WeigherDraw, WeigherLand, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_4.wav` | Break, FootstepWood, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerDeath, ScavengerTell, VoiceBird, WeaverDeath, WeaverStick, WeigherDraw, WeigherLand, WeigherPeck |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_mp_1.wav` | Break, HitBone, HitBoneHeavy, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerDeath, ScavengerTell, VoiceBird, WeaverDeath |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_mp_2.wav` | Break, HabitStone, HitBoneHeavy, HitBoneLast, HitStone, HitStoneHeavy, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerAlert, ScavengerDeath, ScavengerTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_mp_3.wav` | Break, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerAttack, ScavengerDeath, VoiceBird, WeaverStick, WeigherDraw, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_mp_4.wav` | Break, Buy, HabitStone, HitBoneHeavy, HitBoneLast, HitStoneHeavy, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerDeath, ScavengerTell, WeaverDeath |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ppp_1.wav` | TextNext |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ppp_2.wav` | FootstepWood, TextNext |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ppp_3.wav` | TextNext |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum1_ppp_4.wav` | SwingSpear |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_1.wav` | Break, Buy, FootstepWood, HitBoneHeavy, HitStoneHeavy, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerDeath, ScavengerHurt, WeaverStick, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_2.wav` | Break, HitBoneHeavy, HitBoneLast, HitStoneLast, HitWoodLast, Kill, RootsBurn, ScavengerTell, VoiceBird, WeaverStick, WeigherLand |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_3.wav` | Break, FootstepWood, HitBoneHeavy, HitBoneLast, HitStone, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerTell, WeaverStick, WeigherPeck |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_4.wav` | Break, FootstepStone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerTell, WeaverStick, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_mp_1.wav` | Break, FootstepWood, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerTell, VoiceBird, WeaverDeath, WeaverStick |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_mp_2.wav` | Break, Buy, HabitStone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerAlert, ScavengerTell, VoiceBird, WeaverStick |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_mp_3.wav` | Break, ColdRoots, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, WeaverDeath, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_mp_4.wav` | Break, FootstepStone, HitBone, HitBoneHeavy, HitBoneLast, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerHurt, WeaverStick, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ppp_1.wav` | FootstepWood, SwingSpear |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ppp_2.wav` | FootstepWood, SwingSpear |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ppp_3.wav` | FootstepWood, TextNext |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum2_ppp_4.wav` | FootstepWood |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_1.wav` | Break, FootstepStone, HitBone, HitBoneHeavy, HitBoneLast, HitStone, HitStoneHeavy, HitWood, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, VoiceBird, WeaverDeath |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_2.wav` | Buy, ColdRoots, FootstepWood, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerHurt, ScavengerTell, VoiceBird, WeaverStick, WeigherPeck |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_3.wav` | Break, FootstepWood, HabitStone, HitBoneHeavy, HitBoneLast, HitStoneLast, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerAttack, ScavengerDeath, VoiceBird |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_4.wav` | Break, FootstepStone, HitBoneHeavy, HitBoneLast, HitStone, HitWood, HitWoodHeavy, HitWoodLast, Kill, ScavengerDeath, ScavengerTell, WeaverDeath, WeaverStick, WeigherPeckTell |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_mp_1.wav` | Break, FootstepWood, HitBoneLast, HitWoodHeavy, HitWoodLast, Kill, ScavengerDeath, ScavengerTell, WeaverStick |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_mp_2.wav` | Break, Buy, HitBoneHeavy, HitBoneLast, HitStoneLast, HitWood, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerDeath, ScavengerTell, WeaverDeath, WeaverStick |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_mp_3.wav` | Break, Buy, ColdRoots, HabitStone, HitBoneHeavy, HitBoneLast, HitWoodHeavy, HitWoodLast, Kill, RootsBurn, ScavengerDeath, ScavengerTell, WeaverDeath, WeaverStick |
+| `VSCO 1 Percussion/varWood/log_drum/slitdrum3_mp_4.wav` | Break, FootstepWood, HitBoneLast, HitStoneHeavy, HitWoodHeavy, HitWoodLast, RootsBurn, ScavengerTell, VoiceBird, WeaverStick, WeigherFree, WeigherLand, WeigherPeckTell |
+| `Woodwinds/Bassoon/sus/PSBassoon_A#1_v1_1.wav` | VoiceBird |
+| `Woodwinds/Bassoon/sus/PSBassoon_A#1_v2_1.wav` | VoiceBird |
+| `Woodwinds/Bassoon/sus/PSBassoon_A1_v1_1.wav` | VoiceBird |
+| `Woodwinds/Bassoon/sus/PSBassoon_C#1_v2_1.wav` | Heal, VoiceBird |
+| `Woodwinds/Bassoon/sus/PSBassoon_C2_v1_1.wav` | VoiceBird |
+| `Woodwinds/Bassoon/sus/PSBassoon_F1_v1_1.wav` | Heal, VoiceBird |

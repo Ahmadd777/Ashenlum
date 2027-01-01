@@ -1,0 +1,43 @@
+# The passes
+
+Share of energy in % under 120 Hz / 120-500 / 500-1k / 1-2.5k / over 2.5k. `att`: ms to 80 % of the peak. `-10`: s until 10 dB down for good. `spk`: loudness through a laptop's 180 Hz high-pass. Tool: `compare.py`. Pictures: `Pictures/pass1..3.png`. `pass1.py` to `pass3.py` are kept as a record; `sfx.py` is what counts.
+
+**Target** (STUDY 13): Souls blows 60-90 % at 30-90 Hz and 0.5-2 s to -10 dB. We also have to work on a laptop, so I aimed at 50-65 % under 120 and 25-35 % at 120-500, not at 90.
+
+| | old | pass 1 | pass 2 | pass 3 | in sfx.py |
+| --- | --- | --- | --- | --- | --- |
+| HitDealt | 66/17/14/3/0, att 2.8, -10 .32, spk -13.8 | 94/5/1/0/0, spk -19.6 | 71/18/6/4/1, att 5.4, -10 .28 | 54/25/12/8/2, att 5.7, -10 .18 | 51/36/7/5/1, att 2.0, -10 .18, spk -16.1 |
+| Footstep | 77/21/1/1/0, spk -40.8 at loud -35 | 88/2/0/9/1 | 30/36/20/13/0 | 14/46/22/17/1 | 23/43/18/15/1, att 0.7, spk -35.2 at loud -34 |
+| Attack | 0/37/52/11/0, att 83 | 1/62/32/5/0, att 78 | 1/60/34/5/0, att 63 | 1/60/33/6/0, att 52 | 0/49/40/11/0, att 40 |
+| VoiceSoft | 0/70/21/8/0 | 18/75/6/1/0 | 26/65/7/2/0 | 7/44/22/24/3 | 10/65/16/8/1 |
+
+**What was wrong, pass by pass**
+1. First recordings in. HitDealt: the made sub ate everything, 94 % below 120. Footstep: a thump and a hiss with a hole from 150 to 1500 Hz, two sounds and not one foot. Voice: too long an echo.
+2. HitDealt: claps slowed to less than half are wet flesh, a box drum gives the 150-500, all pressed together so it is one thing. Footstep: a notched gourd and a shaker at a fifth of their speed fill the hole, and the foot has a heel and then toes. Voice: closer, but the mouth was shut too much (9 % over 500 Hz).
+3. HitDealt: less made sub, a big hand drum for the body, slowed lips as breath knocked out. Voice now too bright (24 % at 1-2.5k).
+4. Wide. Recordings cut so that their hardest moment stands at the start, and the first 4 ms raised: all blows now under or at 5 ms. HitDealt quieter to leave room for heavy and last. The blows of a dying hero were all the same noise of fire; fire cut by half, the material raised, so bone, wood and stone differ again. Pigeon: was one clean gliding note (strange in the old way); slowed lips and overtones put in. Kiwi: 45 % was under 120 Hz and lost on a laptop, now 17 %. Clang: a note at 300 Hz rang over a second, damped.
+5. A longer tail for HitDealt was tried (more sub, open drum): -10 dB stayed at 0.19 s and the laptop loudness fell by 1.1 dB. Taken back. The long tail belongs to Heavy (.32), Kill (.33) and Last (.45).
+6. Warnings after the first mock scene: the kiwi's second warning was heard for 40 % of its length under two blows. More bristles and bill clicks at 1-2.5 kHz, where our blows are thin, and 2-3 dB up: 60 %.
+
+Why the old voices beeped: the pictures (`Pictures/voices.png`) show one band ringing for half a second with no voice note under it. A throat has its own low note, overtones, and a mouth that closes. The new ones have those.
+
+# Round two
+
+| | round one | round two |
+| --- | --- | --- |
+| HitDealt | 51/36/7/5/1, att 2.0, **-10 .18**, loud -13.8, spk -16.1 | 26/63/6/3/1, att 0.7, **-10 .35**, loud -13.4, spk -15.2 |
+| HitFleshHeavy, Kill, HitFleshLast: -10 | .32, .33, .45 | .53, .45, .70 |
+| Footstep every .18 s: how far it falls between two steps | 23 dB (the old one 24) | 33 dB |
+| Same bird recognised from its other kinds of sounds: carrion bird, weaver | 54 %, 42 % | 96 %, 77 % (all four: 75 to 92 %) |
+| Nearest sound is the same bird | 100 % of 106 | 98 % of 98 (two weaver sounds strayed) |
+| Nearest warning is the same warning, 9 kinds, 43 takes | - | 43 of 43 |
+
+7. HitDealt. Just adding open drums did not help: they die by themselves in .2 s, and louder ones came after the edge and pushed the attack to 15-50 ms. What worked: skins between 120 and 420 Hz with their own dying taken out and a new one put in, held back 35 ms, the first 4 ms raised more, a smaller darker room. Price: the share under 120 Hz fell from 51 to 26 %. Heavy, Last and Kill got the same tail, or the light blow would have outlasted the heavy one.
+8. Carrion bird: water and slowed lips through one neck of fixed length, in every sound it makes. First at 13-30 pulses a second: the same speed as the pigeon's purr (25). Halved to 7-16. Weaver: dry thread (1-3 kHz) and a steel tick without a ring, in every sound.
+9. Warnings of carrion bird and kiwi were loudest too early (.58 s of .85 and .75). Steeper: .69 and .66.
+10. Weigher. Her squat was 64 % under 120 Hz and gone on a laptop (spk -21.8): her string an octave up, more wicker: 5 %, spk -20.0. Her sweep was 84 % at 1-2.5 kHz, thin for a bill that long: 53 %, with stone under it.
+11. Steps: heel and toes were 65 ms apart, at .18 s a step that is eleven even taps a second. Now 30-45 ms, half the room.
+12. Buy was 73 % one low thump (now 23), ColdRoots lost on a laptop (still weak: spk -27.4).
+13. A mistake of mine: I took what covers the sweep's warning in the mock fight for the tail of her own pain. Taken out one by one (`safety.py`): it is his blow.
+
+Pictures: `Pictures/weigher.png`, `signatures.png`, `world.png`. New tools: `cadence.py` (steps in a row), `apart.py` (are the warnings different things), `safety.py` (the compressor), `bank.py` (the loudness plan everything is mixed through), `make.py` (renders all, about 7 s).

@@ -44,7 +44,8 @@ public class PauseManager : MonoBehaviour {
             if (GameInput.PausePressed || GameInput.CancelPressed)
                 Resume();
         }
-        else if (GameInput.PausePressed) {
+        // Not while he dies: quitting then let the waking up load the game behind the menu, where nothing is saved any more.
+        else if (GameInput.PausePressed && !(FindFirstObjectByType<PlayerHealth>() is PlayerHealth hero && hero.CurrentHP <= 0)) {
             Pause();
         }
     }

@@ -31,7 +31,8 @@ public class CheckpointDirectory : ScriptableObject {
         if (entries == null || openedIds == null) return found;
 
         foreach (Entry entry in entries)
-            if (entry != null && openedIds.Contains(entry.id)) found.Add(entry);
+            // Old saves know fires in places that are gone. Travelling there ended in the dark.
+            if (entry != null && openedIds.Contains(entry.id) && GameRunProfile.Heir(entry.scene) == entry.scene) found.Add(entry);
 
         return found;
     }

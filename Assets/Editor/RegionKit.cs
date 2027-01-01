@@ -275,10 +275,33 @@ public static class RegionKit {
         return go;
     }
 
-    public static void Rest(string id, float x, float floor) {
+    public static void Rest(string id, float x, float floor, bool free = false) {
         GameObject go = Prefab("Assets/prefabs/CheckpointRelated/Checkpoint.prefab", id);
         go.transform.position = new Vector3(x, floor + 4.25f, 0f);
         MireAssets.Set(go.GetComponent<CheckPoint>(), "checkpointEntranceId", id);
+        if (free) MireAssets.Set(go.GetComponent<CheckPoint>(), "price", 0);
+    }
+
+    // How far a creature goes, and where it notices him.
+    public static void Zone(GameObject creature, float[] ends) {
+        if (ends == null || ends.Length != 2) return;
+        CombatZone zone = creature.GetComponentInChildren<CombatZone>(true);
+        float from = ends[0], to = ends[1];
+        zone.pointA.position = new Vector3(from, zone.pointA.position.y, 0f);
+        zone.pointB.position = new Vector3(to, zone.pointB.position.y, 0f);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(zone.pointA);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(zone.pointB);
+    }
+
+    // Where he wakes if he dies before he has found a fire here. Standing anywhere between the ends is enough.
+    public static void Return(string id, float x, float floor, float[] ends) {
+        Transform t = Child(Root, "Return " + id);
+        t.position = new Vector3(x, floor + 1f, 0f);
+        var box = t.gameObject.AddComponent<BoxCollider2D>();
+        box.isTrigger = true;
+        box.offset = new Vector2((ends[0] + ends[1]) * 0.5f - x, 0.5f);
+        box.size = new Vector2(ends[1] - ends[0], 3f);
+        MireAssets.Set(t.gameObject.AddComponent<ReturnPoint>(), "pointId", id);
     }
 
     public static void Prize(string id, float x, float floor, string field, string asset) {

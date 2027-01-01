@@ -66,6 +66,8 @@ public class FlyingEnemyAttack : MonoBehaviour, IRespawnReset {
         enemyAnimation.TriggerPrepare();
         SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
         yield return new WaitForSeconds(windupTime);
+        // Struck out of its warning: no dive, and no biting box left on without one.
+        if (state.CurrentState != EnemyState.EnemyStateType.Attack) { state.IsAttacking = false; yield break; }
 
         enemyAnimation.TriggerAttack();
         SoundManager.PlayFrom(SoundId.EnemyDive, transform.position);
@@ -74,6 +76,11 @@ public class FlyingEnemyAttack : MonoBehaviour, IRespawnReset {
         float diveTimer = 0f;
 
         while (diveTimer < diveDuration) {
+            if (state.CurrentState != EnemyState.EnemyStateType.Attack) {
+                attackCollider.enabled = false;
+                state.IsAttacking = false;
+                yield break;
+            }
             diveTimer += Time.deltaTime;
             rb.linearVelocity = new Vector2(0f, -diveSpeed);
 

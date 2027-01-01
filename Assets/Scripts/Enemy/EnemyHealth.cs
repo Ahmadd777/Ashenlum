@@ -148,7 +148,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
 
             if (knockbackTimer <= 0) {
                 state.IsKnocked = false;
-                state.CurrentState = EnemyState.EnemyStateType.Patrol;
+                state.CurrentState = state.IsAttacking ? EnemyState.EnemyStateType.Attack : EnemyState.EnemyStateType.Patrol;
                 rb.linearVelocity = new Vector2(0f, 0f);
             }
         }

@@ -392,6 +392,15 @@
 "follow": 0.0
 },
 {
+"file": "hook",
+"at": [
+75.9875,
+34.5
+],
+"order": 3,
+"follow": 0.0
+},
+{
 "file": "near_dark",
 "at": [
 26.5,
@@ -653,10 +662,10 @@
 "follow": 0.0
 },
 {
-"file": "hang_720",
+"file": "hang_742",
 "at": [
-76.5375,
-19.2
+80.4375,
+17.8
 ],
 "order": -9,
 "follow": 0.0
@@ -666,6 +675,15 @@
 "at": [
 82.3375,
 41.2
+],
+"order": -9,
+"follow": 0.0
+},
+{
+"file": "hang_467",
+"at": [
+76.2375,
+35.0
 ],
 "order": -9,
 "follow": 0.0
@@ -1347,8 +1365,8 @@
 "high": 34.0,
 "low": 15.0,
 "knot": [
-76.6,
-19.2
+80.5,
+17.8
 ]
 }
 ],
@@ -1365,6 +1383,17 @@
 ],
 "doors": [],
 "things": [
+{
+"kind": "return",
+"id": "town_market",
+"what": "",
+"x": 64.5,
+"y": 14.5,
+"zone": [
+58.5,
+74.5
+]
+},
 {
 "kind": "rest",
 "id": "town_hall",
@@ -1384,42 +1413,30 @@
 "id": "town_checkpoint",
 "what": "The Hanging Town",
 "x": 62.6,
-"y": 36.0
-},
-{
-"kind": "foe",
-"id": "town_kiwi_1",
-"what": "Enemies/Kiwi/Kiwi",
-"x": 70.0,
-"y": 15.7
-},
-{
-"kind": "foe",
-"id": "town_scav_1",
-"what": "Enemies/Scavenger/Scavenger",
-"x": 62.0,
-"y": 15.7
+"y": 36.0,
+"free": true
 },
 {
 "kind": "foe",
 "id": "town_kiwi_2",
 "what": "Enemies/Kiwi/Kiwi",
 "x": 89.0,
-"y": 35.2
+"y": 35.2,
+"zone": [
+85.5,
+91.5
+]
 },
 {
 "kind": "foe",
 "id": "town_scav_2",
 "what": "Enemies/Scavenger/Scavenger",
 "x": 112.0,
-"y": 37.7
-},
-{
-"kind": "foe",
-"id": "town_weaver_1",
-"what": "Enemies/Town/Weaver",
-"x": 48.2,
-"y": 23.0
+"y": 37.7,
+"zone": [
+103,
+115.5
+]
 },
 {
 "kind": "foe",
@@ -1441,13 +1458,6 @@
 "what": "Enemies/Town/Weaver",
 "x": 96.0,
 "y": 44.0
-},
-{
-"kind": "foe",
-"id": "town_scav_3",
-"what": "Enemies/Scavenger/Scavenger",
-"x": 66.0,
-"y": 15.7
 },
 {
 "kind": "money",
@@ -1550,6 +1560,6 @@
 -20,
 -9,
 214,
-3.5
+1.0
 ]
 }

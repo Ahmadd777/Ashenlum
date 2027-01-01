@@ -50,6 +50,12 @@ public class BasicEnemyAI : MonoBehaviour {
             return;
         }
 
+        // A blow once begun is finished in its own picture. Stepping back used to turn the warning into a walk, and the bite still came.
+        if (state.IsAttacking) {
+            state.CurrentState = EnemyState.EnemyStateType.Attack;
+            return;
+        }
+
         if (currentTarget != null && !IsInsideCombatArea(currentTarget.position.x)) {
             currentTarget = null;
             loseTargetTimer = 0f;
@@ -119,6 +125,8 @@ public class BasicEnemyAI : MonoBehaviour {
             }
         }
 
+        StayInZone();
+
         // flip 
         if (!state.IsAttacking) {
             bool facingRight = state.IsFacingRight;
@@ -146,6 +154,23 @@ public class BasicEnemyAI : MonoBehaviour {
         }
     }
 
+    // Nobody leaves his place: no walk, no chase and no lunge carries him over its end, or he drops off his deck.
+    private void StayInZone() {
+        if (combatZone == null) return;
+        float v = rb.linearVelocity.x;
+        if (v != 0f && !IsInsideCombatArea(transform.position.x + v * Time.fixedDeltaTime) && Mathf.Sign(v) == Mathf.Sign(transform.position.x - Middle))
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+    }
+
+    private float Middle => (combatZone.pointA.position.x + combatZone.pointB.position.x) * 0.5f;
+
+    // A point to walk to that lies outside his place counts as its end.
+    private float Within(float x) {
+        if (combatZone == null) return x;
+        float a = combatZone.pointA.position.x, b = combatZone.pointB.position.x;
+        return Mathf.Clamp(x, Mathf.Min(a, b), Mathf.Max(a, b));
+    }
+
     private void ChasePlayer() {
         if (currentTarget == null)
             return;
@@ -171,7 +196,7 @@ public class BasicEnemyAI : MonoBehaviour {
             return;
 
         float deltaX =
-            patrolTarget.position.x - transform.position.x;
+            Within(patrolTarget.position.x) - transform.position.x;
 
         if (Mathf.Abs(deltaX) < arriveDistance) {
             patrolTarget =

@@ -13,6 +13,7 @@ public class Lessons : MonoBehaviour {
         public string words;
         public float from, to;   // where along the way it is shown
         public Vector2 at;
+        public string after;     // not said before this has happened
         public Vector2 done;     // passed once he stands right of x and above y
     }
 
@@ -21,7 +22,7 @@ public class Lessons : MonoBehaviour {
         new() { id = "lesson_walk", keys = "A D", words = "Walk", from = -30f, to = 30f, at = new Vector2(1f, 5.5f), done = new Vector2(6f, -99f) },
         new() { id = "lesson_jump", keys = "Space", words = "Jump - hold it to go higher", from = 6f, to = 26f, at = new Vector2(14f, 7.5f), done = new Vector2(19f, 4.6f) },
         new() { id = "lesson_strike", keys = "LMB", words = "Strike", from = 24f, to = 56f, at = new Vector2(34f, 11f), done = new Vector2(48f, -99f) },
-        new() { id = "lesson_down", keys = "", words = "The hanging town lies below. Jump in.", from = 160f, to = 186f, at = new Vector2(177f, 0f), done = new Vector2(999f, 0f) },
+        new() { id = "lesson_down", after = "ember_bird", keys = "", words = "The hanging town lies below. Jump in.", from = 160f, to = 186f, at = new Vector2(177f, 0f), done = new Vector2(999f, 0f) },
     };
 
     [Header("When he is hurt and nobody is near")]
@@ -136,6 +137,7 @@ public class Lessons : MonoBehaviour {
             if (me.y > 20f) return "";
             if (me.x >= l.done.x && me.y >= l.done.y) { Learn(l.id); continue; }
             if (me.x < l.from || me.x > l.to) continue;
+            if (!string.IsNullOrEmpty(l.after) && !Learned(l.after)) continue;
             spot = l.at;
             line = l.words;
             keyLine = l.keys;

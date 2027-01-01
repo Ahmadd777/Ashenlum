@@ -39,6 +39,11 @@ public class FlyingEnemyAI : MonoBehaviour {
     private float recoverTimer;
     private Vector2 recoverTarget;
 
+    // Chosen each picture, flown each physics step: moved from Update it was slower the faster the screen.
+    private bool flying;
+    private Vector2 flyTo;
+    private float flySpeed;
+
     private void Awake() {
         state = GetComponent<EnemyState>();
         rb = GetComponent<Rigidbody2D>();
@@ -49,7 +54,12 @@ public class FlyingEnemyAI : MonoBehaviour {
         state.CurrentState = EnemyState.EnemyStateType.Patrol;
     }
 
+    private void FixedUpdate() {
+        if (flying) rb.MovePosition(Vector2.MoveTowards(rb.position, flyTo, flySpeed * Time.fixedDeltaTime));
+    }
+
     private void Update() {
+        flying = false;
         if (state.CurrentState == EnemyState.EnemyStateType.Hit) {
             state.IsAttacking = false;
             if (!state.IsKnocked)
@@ -186,8 +196,9 @@ public class FlyingEnemyAI : MonoBehaviour {
     // HELPERS
 
     private void MoveToward(Vector2 target, float speed) {
-        Vector2 newPos = Vector2.MoveTowards(transform.position, target, speed * Time.deltaTime);
-        rb.MovePosition(newPos);
+        flying = true;
+        flyTo = target;
+        flySpeed = speed;
     }
 
     private void UpdateFacing() {

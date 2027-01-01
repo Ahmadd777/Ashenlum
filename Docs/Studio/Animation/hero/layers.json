@@ -1,0 +1,363 @@
+{
+ "about": "hip[i]: whole dots (x right, y DOWN, he looks right) by which the upper body of a blow is moved when it stands on legs_<name>_<i>. Divide by 16 for units; x changes its sign with flipX, and y up in Unity is minus this y. The arc is in the picture of the blow.",
+ "dotsPerUnit": 16,
+ "strideDots": 80,
+ "runPictures": 16,
+ "hitPicture": 0,
+ "upper": [
+  "strike",
+  "strike_run",
+  "strike2",
+  "strike2_run",
+  "strike3",
+  "strike3_run",
+  "up",
+  "up_run",
+  "down"
+ ],
+ "legs": {
+  "legs_run": {
+   "hip": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "legs_idle": {
+   "hip": [
+    [
+     -2,
+     0
+    ]
+   ]
+  },
+  "legs_air": {
+   "hip": [
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ]
+   ]
+  },
+  "legs_run_start": {
+   "hip": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "legs_run_stop": {
+   "hip": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "legs_land_soft": {
+   "hip": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "legs_lunge": {
+   "hip": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -2,
+     0
+    ]
+   ]
+  },
+  "legs_lunge3": {
+   "hip": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -2,
+     0
+    ]
+   ]
+  }
+ },
+ "airLowerEnd": [
+  27,
+  20,
+  13.5,
+  8,
+  3.5,
+  -0.5,
+  -5,
+  -10,
+  -15.5,
+  -99
+ ],
+ "legsUnderStandingBlow": {
+  "strike": "legs_lunge",
+  "strike2": "legs_lunge",
+  "strike3": "legs_lunge3",
+  "up": "legs_lunge",
+  "down": "legs_air"
+ },
+ "startIntoRun": {
+  "tail": 4,
+  "runPictureAfter": 2
+ },
+ "turnIntoRun": {
+  "tail": 4,
+  "runPictureAfter": 4
+ },
+ "dashIntoRun": {
+  "tail": 0,
+  "runPictureAfter": 15
+ }
+}

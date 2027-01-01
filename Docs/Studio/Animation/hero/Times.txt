@@ -1,0 +1,292 @@
+HeroDust dust_start 30 35 40 45 50 55
+HeroDust dust_stop 30 35 40 45 50 55
+HeroDust dust_turn 30 35 40 45 50 55
+HeroDust dust_takeoff 30 35 40 45 50 55
+HeroDust dust_land 30 35 40 45 50 55
+HeroDust dust_land_hard 35 40 45 50 60 70
+HeroDust dust_dash 30 35 40 45 50 55
+HeroDust dust_step 35 40 45 50
+Hero idle 90 90 90 90 90 90 90 90 90 90 90 90
+Hero run 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+Hero run_start 25 25 25 25 23 23 23 23
+Hero run_stop 25 30 30 35 35 40 45 50
+Hero turn 20 20 20 20 23 23 23 23 23
+Hero turn_stand 28 28
+Hero air 60 60 60 60 60 60 60 60 60 60
+Hero fall 60 60 60 60
+Hero takeoff 25 30
+Hero land_soft 25 25 30 30 30 30
+Hero land_hard 25 25 30 35 40 35 35 35 35 45
+Hero dash_in 22
+Hero dash 24 24 24
+Hero dash_run 22 22 22
+Hero dash_air 25 25 25
+Hero strike 35 35 35 35 45 50 35 35 35 40
+Hero strike_run 35 35 35 35 45 50 35 35 35 40
+Hero strike2 35 35 35 35 45 50 35 35 35 40
+Hero strike2_run 35 35 35 35 45 50 35 35 35 40
+Hero strike3 35 35 35 35 60 60 70 50 45 45 50
+Hero strike3_run 35 35 35 35 60 60 70 50 45 45 50
+Hero up 35 35 35 35 45 50 35 35 35 40
+Hero up_run 35 35 35 35 45 50 35 35 35 40
+Hero down 35 35 35 35 45 50 35 35 35 40
+Hero idle_look 90 90 90 260 50 420 50 90 90
+Hero hurt 35 40 40 40 40 40 40 40 40
+Hero wall 70 70 70 70
+Hero wall_jump 25 30 35
+Hero glide_open 30 30
+Hero glide 70 70 70 70 70 70
+Hero kneel 40 50 60 70 70 70 60 60 60 60 60
+Hero dead 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+Hero idle-cinder-fists 90 90 90 90 90 90 90 90 90 90 90 90
+Hero run-cinder-fists 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+Hero run_start-cinder-fists 25 25 25 25 23 23 23 23
+Hero run_stop-cinder-fists 25 30 30 35 35 40 45 50
+Hero turn-cinder-fists 20 20 20 20 23 23 23 23 23
+Hero turn_stand-cinder-fists 28 28
+Hero air-cinder-fists 60 60 60 60 60 60 60 60 60 60
+Hero fall-cinder-fists 60 60 60 60
+Hero takeoff-cinder-fists 25 30
+Hero land_soft-cinder-fists 25 25 30 30 30 30
+Hero land_hard-cinder-fists 25 25 30 35 40 35 35 35 35 45
+Hero dash_in-cinder-fists 22
+Hero dash-cinder-fists 24 24 24
+Hero dash_run-cinder-fists 22 22 22
+Hero dash_air-cinder-fists 25 25 25
+Hero strike-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero strike_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero strike2-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero strike2_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero strike3-cinder-fists 35 35 35 35 60 60 70 50 45 45 50
+Hero strike3_run-cinder-fists 35 35 35 35 60 60 70 50 45 45 50
+Hero up-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero up_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero down-cinder-fists 35 35 35 35 45 50 35 35 35 40
+Hero idle_look-cinder-fists 90 90 90 260 50 420 50 90 90
+Hero hurt-cinder-fists 35 40 40 40 40 40 40 40 40
+Hero wall-cinder-fists 70 70 70 70
+Hero wall_jump-cinder-fists 25 30 35
+Hero glide_open-cinder-fists 30 30
+Hero glide-cinder-fists 70 70 70 70 70 70
+Hero kneel-cinder-fists 40 50 60 70 70 70 60 60 60 60 60
+Hero dead-cinder-fists 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+Hero idle-lumen-spear 90 90 90 90 90 90 90 90 90 90 90 90
+Hero run-lumen-spear 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+Hero run_start-lumen-spear 25 25 25 25 23 23 23 23
+Hero run_stop-lumen-spear 25 30 30 35 35 40 45 50
+Hero turn-lumen-spear 20 20 20 20 23 23 23 23 23
+Hero turn_stand-lumen-spear 28 28
+Hero air-lumen-spear 60 60 60 60 60 60 60 60 60 60
+Hero fall-lumen-spear 60 60 60 60
+Hero takeoff-lumen-spear 25 30
+Hero land_soft-lumen-spear 25 25 30 30 30 30
+Hero land_hard-lumen-spear 25 25 30 35 40 35 35 35 35 45
+Hero dash_in-lumen-spear 22
+Hero dash-lumen-spear 24 24 24
+Hero dash_run-lumen-spear 22 22 22
+Hero dash_air-lumen-spear 25 25 25
+Hero strike-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero strike_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero strike2-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero strike2_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero strike3-lumen-spear 35 35 35 35 60 60 70 50 45 45 50
+Hero strike3_run-lumen-spear 35 35 35 35 60 60 70 50 45 45 50
+Hero up-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero up_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero down-lumen-spear 35 35 35 35 45 50 35 35 35 40
+Hero idle_look-lumen-spear 90 90 90 260 50 420 50 90 90
+Hero hurt-lumen-spear 35 40 40 40 40 40 40 40 40
+Hero wall-lumen-spear 70 70 70 70
+Hero wall_jump-lumen-spear 25 30 35
+Hero glide_open-lumen-spear 30 30
+Hero glide-lumen-spear 70 70 70 70 70 70
+Hero kneel-lumen-spear 40 50 60 70 70 70 60 60 60 60 60
+Hero dead-lumen-spear 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+Hero idle-moonless-katana 90 90 90 90 90 90 90 90 90 90 90 90
+Hero run-moonless-katana 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+Hero run_start-moonless-katana 25 25 25 25 23 23 23 23
+Hero run_stop-moonless-katana 25 30 30 35 35 40 45 50
+Hero turn-moonless-katana 20 20 20 20 23 23 23 23 23
+Hero turn_stand-moonless-katana 28 28
+Hero air-moonless-katana 60 60 60 60 60 60 60 60 60 60
+Hero fall-moonless-katana 60 60 60 60
+Hero takeoff-moonless-katana 25 30
+Hero land_soft-moonless-katana 25 25 30 30 30 30
+Hero land_hard-moonless-katana 25 25 30 35 40 35 35 35 35 45
+Hero dash_in-moonless-katana 22
+Hero dash-moonless-katana 24 24 24
+Hero dash_run-moonless-katana 22 22 22
+Hero dash_air-moonless-katana 25 25 25
+Hero strike-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero strike-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+Hero strike_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero strike_run-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+Hero strike2-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero strike2-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+Hero strike2_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero strike2_run-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+Hero strike3-moonless-katana 35 35 35 35 60 60 70 50 45 45 50
+Hero strike3-moonless-katana-drawn 35 35 35 35 60 60 70 50 45 45 50
+Hero strike3_run-moonless-katana 35 35 35 35 60 60 70 50 45 45 50
+Hero strike3_run-moonless-katana-drawn 35 35 35 35 60 60 70 50 45 45 50
+Hero up-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero up_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero down-moonless-katana 35 35 35 35 45 50 35 35 35 40
+Hero idle_look-moonless-katana 90 90 90 260 50 420 50 90 90
+Hero hurt-moonless-katana 35 40 40 40 40 40 40 40 40
+Hero wall-moonless-katana 70 70 70 70
+Hero wall_jump-moonless-katana 25 30 35
+Hero glide_open-moonless-katana 30 30
+Hero glide-moonless-katana 70 70 70 70 70 70
+Hero kneel-moonless-katana 40 50 60 70 70 70 60 60 60 60 60
+Hero dead-moonless-katana 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+Hero legs_run 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50
+Hero legs_idle 50
+Hero legs_air 50 50 50 50 50 50 50 50 50 50
+Hero legs_run_start 50 50 50 50 50 50 50 50
+Hero legs_run_stop 50 50 50 50 50 50 50 50
+Hero legs_land_soft 50 50 50 50 50 50
+Hero legs_lunge 50 50 50 50 50 50 50 50 50 50
+Hero legs_lunge3 50 50 50 50 50 50 50 50 50 50 50
+HeroHot idle 90 90 90 90 90 90 90 90 90 90 90 90
+HeroHot run 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroHot run_start 25 25 25 25 23 23 23 23
+HeroHot run_stop 25 30 30 35 35 40 45 50
+HeroHot turn 20 20 20 20 23 23 23 23 23
+HeroHot turn_stand 28 28
+HeroHot air 60 60 60 60 60 60 60 60 60 60
+HeroHot fall 60 60 60 60
+HeroHot takeoff 25 30
+HeroHot land_soft 25 25 30 30 30 30
+HeroHot land_hard 25 25 30 35 40 35 35 35 35 45
+HeroHot dash_in 22
+HeroHot dash 24 24 24
+HeroHot dash_run 22 22 22
+HeroHot dash_air 25 25 25
+HeroHot strike 35 35 35 35 45 50 35 35 35 40
+HeroHot strike_run 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2_run 35 35 35 35 45 50 35 35 35 40
+HeroHot strike3 35 35 35 35 60 60 70 50 45 45 50
+HeroHot strike3_run 35 35 35 35 60 60 70 50 45 45 50
+HeroHot up 35 35 35 35 45 50 35 35 35 40
+HeroHot up_run 35 35 35 35 45 50 35 35 35 40
+HeroHot down 35 35 35 35 45 50 35 35 35 40
+HeroHot idle_look 90 90 90 260 50 420 50 90 90
+HeroHot hurt 35 40 40 40 40 40 40 40 40
+HeroHot wall 70 70 70 70
+HeroHot wall_jump 25 30 35
+HeroHot glide_open 30 30
+HeroHot glide 70 70 70 70 70 70
+HeroHot kneel 40 50 60 70 70 70 60 60 60 60 60
+HeroHot dead 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroHot idle-cinder-fists 90 90 90 90 90 90 90 90 90 90 90 90
+HeroHot run-cinder-fists 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroHot run_start-cinder-fists 25 25 25 25 23 23 23 23
+HeroHot run_stop-cinder-fists 25 30 30 35 35 40 45 50
+HeroHot turn-cinder-fists 20 20 20 20 23 23 23 23 23
+HeroHot turn_stand-cinder-fists 28 28
+HeroHot air-cinder-fists 60 60 60 60 60 60 60 60 60 60
+HeroHot fall-cinder-fists 60 60 60 60
+HeroHot takeoff-cinder-fists 25 30
+HeroHot land_soft-cinder-fists 25 25 30 30 30 30
+HeroHot land_hard-cinder-fists 25 25 30 35 40 35 35 35 35 45
+HeroHot dash_in-cinder-fists 22
+HeroHot dash-cinder-fists 24 24 24
+HeroHot dash_run-cinder-fists 22 22 22
+HeroHot dash_air-cinder-fists 25 25 25
+HeroHot strike-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot strike_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot strike3-cinder-fists 35 35 35 35 60 60 70 50 45 45 50
+HeroHot strike3_run-cinder-fists 35 35 35 35 60 60 70 50 45 45 50
+HeroHot up-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot up_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot down-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroHot idle_look-cinder-fists 90 90 90 260 50 420 50 90 90
+HeroHot hurt-cinder-fists 35 40 40 40 40 40 40 40 40
+HeroHot wall-cinder-fists 70 70 70 70
+HeroHot wall_jump-cinder-fists 25 30 35
+HeroHot glide_open-cinder-fists 30 30
+HeroHot glide-cinder-fists 70 70 70 70 70 70
+HeroHot kneel-cinder-fists 40 50 60 70 70 70 60 60 60 60 60
+HeroHot dead-cinder-fists 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroHot idle-lumen-spear 90 90 90 90 90 90 90 90 90 90 90 90
+HeroHot run-lumen-spear 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroHot run_start-lumen-spear 25 25 25 25 23 23 23 23
+HeroHot run_stop-lumen-spear 25 30 30 35 35 40 45 50
+HeroHot turn-lumen-spear 20 20 20 20 23 23 23 23 23
+HeroHot turn_stand-lumen-spear 28 28
+HeroHot air-lumen-spear 60 60 60 60 60 60 60 60 60 60
+HeroHot fall-lumen-spear 60 60 60 60
+HeroHot takeoff-lumen-spear 25 30
+HeroHot land_soft-lumen-spear 25 25 30 30 30 30
+HeroHot land_hard-lumen-spear 25 25 30 35 40 35 35 35 35 45
+HeroHot dash_in-lumen-spear 22
+HeroHot dash-lumen-spear 24 24 24
+HeroHot dash_run-lumen-spear 22 22 22
+HeroHot dash_air-lumen-spear 25 25 25
+HeroHot strike-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot strike_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot strike3-lumen-spear 35 35 35 35 60 60 70 50 45 45 50
+HeroHot strike3_run-lumen-spear 35 35 35 35 60 60 70 50 45 45 50
+HeroHot up-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot up_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot down-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroHot idle_look-lumen-spear 90 90 90 260 50 420 50 90 90
+HeroHot hurt-lumen-spear 35 40 40 40 40 40 40 40 40
+HeroHot wall-lumen-spear 70 70 70 70
+HeroHot wall_jump-lumen-spear 25 30 35
+HeroHot glide_open-lumen-spear 30 30
+HeroHot glide-lumen-spear 70 70 70 70 70 70
+HeroHot kneel-lumen-spear 40 50 60 70 70 70 60 60 60 60 60
+HeroHot dead-lumen-spear 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroHot idle-moonless-katana 90 90 90 90 90 90 90 90 90 90 90 90
+HeroHot run-moonless-katana 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroHot run_start-moonless-katana 25 25 25 25 23 23 23 23
+HeroHot run_stop-moonless-katana 25 30 30 35 35 40 45 50
+HeroHot turn-moonless-katana 20 20 20 20 23 23 23 23 23
+HeroHot turn_stand-moonless-katana 28 28
+HeroHot air-moonless-katana 60 60 60 60 60 60 60 60 60 60
+HeroHot fall-moonless-katana 60 60 60 60
+HeroHot takeoff-moonless-katana 25 30
+HeroHot land_soft-moonless-katana 25 25 30 30 30 30
+HeroHot land_hard-moonless-katana 25 25 30 35 40 35 35 35 35 45
+HeroHot dash_in-moonless-katana 22
+HeroHot dash-moonless-katana 24 24 24
+HeroHot dash_run-moonless-katana 22 22 22
+HeroHot dash_air-moonless-katana 25 25 25
+HeroHot strike-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot strike-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroHot strike_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot strike_run-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot strike2_run-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroHot strike3-moonless-katana 35 35 35 35 60 60 70 50 45 45 50
+HeroHot strike3-moonless-katana-drawn 35 35 35 35 60 60 70 50 45 45 50
+HeroHot strike3_run-moonless-katana 35 35 35 35 60 60 70 50 45 45 50
+HeroHot strike3_run-moonless-katana-drawn 35 35 35 35 60 60 70 50 45 45 50
+HeroHot up-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot up_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot down-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroHot idle_look-moonless-katana 90 90 90 260 50 420 50 90 90
+HeroHot hurt-moonless-katana 35 40 40 40 40 40 40 40 40
+HeroHot wall-moonless-katana 70 70 70 70
+HeroHot wall_jump-moonless-katana 25 30 35
+HeroHot glide_open-moonless-katana 30 30
+HeroHot glide-moonless-katana 70 70 70 70 70 70
+HeroHot kneel-moonless-katana 40 50 60 70 70 70 60 60 60 60 60
+HeroHot dead-moonless-katana 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroHot legs_run 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50
+HeroHot legs_idle 50
+HeroHot legs_air 50 50 50 50 50 50 50 50 50 50
+HeroHot legs_run_start 50 50 50 50 50 50 50 50
+HeroHot legs_run_stop 50 50 50 50 50 50 50 50
+HeroHot legs_land_soft 50 50 50 50 50 50
+HeroHot legs_lunge 50 50 50 50 50 50 50 50 50 50
+HeroHot legs_lunge3 50 50 50 50 50 50 50 50 50 50 50

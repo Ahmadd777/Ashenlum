@@ -708,7 +708,7 @@ MonoBehaviour:
   knockbackStrength: 6
   knockbackTime: 0.2
   hitFlashTime: 0.1
-  iFrameTime: 0.3
+  iFrameTime: 0.1
 --- !u!114 &6813185668088363309
 MonoBehaviour:
   m_ObjectHideFlags: 0

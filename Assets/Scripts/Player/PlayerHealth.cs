@@ -97,7 +97,7 @@ public class PlayerHealth : MonoBehaviour {
         if (run != null) {
             maxHp = baseMaxHp + run.bonusMaxHp;
 
-            if (run.currentHp < 0) run.currentHp = maxHp;
+            if (run.currentHp <= 0) run.currentHp = maxHp;
             hp = Mathf.Clamp(run.currentHp, 0, maxHp);
 
             // Through SyncProfile: writing the fields by hand left the save holding an old maxHp.
@@ -265,7 +265,9 @@ public class PlayerHealth : MonoBehaviour {
 
         if (rb != null) {
             rb.linearVelocity = Vector2.zero;
-            rb.AddForce(new Vector2(dir.x * hitRecoilX, hitRecoilY), ForceMode2D.Impulse);
+            // Creatures are not walls, so he can stand inside one: always thrown clear to a side, never only hopped on the spot.
+            float side = (dir.x >= 0f ? 1f : -1f) * Mathf.Max(Mathf.Abs(dir.x), 0.75f);
+            rb.AddForce(new Vector2(side * hitRecoilX, hitRecoilY), ForceMode2D.Impulse);
             GetComponent<PlayerMovement>()?.Stagger(staggerTime);
         }
     }

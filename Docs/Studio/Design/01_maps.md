@@ -14,8 +14,8 @@ Jump + Dash: about 25 in my rebuild, about 20 in the rules. Open. Nothing here n
 
 | # | Where | What | Evidence |
 |---|---|---|---|
-| 1 | Town, net 34-76, y 7.5 | Its middle hangs inside "The deep" (top y 3.5): feet at 2.3 standing, 1.5 after a fall. Standing at x 44-66 should cost 10 life and put him back on the same net. Fits the freeze "held by The deep", does not prove it | R, C |
-| 2 | Town, net 85-121, y 9 | Same after a hard fall (3.0). Right end leads to nothing; walked off three times | C, `first_play.md` |
+| 1 | Town, net 34-76, y 7.5 | Its middle hangs inside "The deep" (top y 3.5): feet at 2.3 standing, 1.5 after a fall. Standing at x 44-66 costs 10 life and puts him back on the same net. **Proven in round 1: 3 of 3 spots, one of them to death** | R, C, **run in Unity** |
+| 2 | Town, net 85-121, y 9 | Right end leads to nothing; walked off three times. (That a hard fall costs life here was wrong: 0 lost, 2 of 2 in round 1) | `first_play.md` |
 | 3 | Market, first bridge | Three foes where people belong; weaver x48.2 stabs onto the first bridge | R |
 | 4 | Lift knot (76.6, 19.2) | Can be cut from the deck. The basket leaves without him, back after about 11 s | R, C |
 | 5 | Bridge end (76.3, 35) | No post, no rope: looks broken | R, S |
@@ -33,11 +33,26 @@ Ground at x 164-175 checked: flat, y -6, roof y 10 [R `Temp/geo`]. The shaft is 
 | E-a | **A rim before the shaft.** Hall is not made longer: shaft and passage picture are fixed at x 180 | `FirstArea.Shape`: `Fill(map, rock, 174, -6, 175, -5)`: 2 wide, top at y -4. Then `world.py Emberfall ground`, then Paint | Nothing is pushed in, no bird walks in, and the hole now looks like a well, not like the old trap | Bird and player fight 60 s, neither falls |
 | E-b | Scavenger E5 | x 171, y -6; **zone and patrol 166-173** (not 175: the rim). Seen over 8 units from the roots x 163 | زيد, D1 | seen before the roots burn |
 | E-c | Pigeon E2 | (80, 13), patrol 76-84. Notices at 9; fire x 63 is 13 away, Old Bird x 66 is 10 away | roof at 25 | nobody is attacked at the fire |
-| E-d | Scavenger E3 | x 123, zone 116-133 | زيد | |
+| E-d | Scavenger E3 | **x 126, zone 118-133, patrol 124-131** (was 123, 116-133) | who jumps the thorns lands at x 118: then 8 units of room, not 3-5 | nobody is struck within 1 s of landing |
+| E-i | **Thorns** (round 1) | see "The thorns" below | he met them falling, they lay under the picture | test 15 |
 | E-e | Town shows itself early, pictures only | `washing` from (165.8, 8); `bell` at (172.5, 10); rope x 182 from y 10 to -24 with a `tray` at (182, -12); order -5 | One room early | asked before the jump, he says "houses / things that hang" |
 | E-f | Warm light from below | lights at (179.5, -14) and (179.5, -26), radius 12, f2b85a | hole = way on | jumps within 5 s |
 | E-g | Old Bird | (66, 5), right of the fire (its picture covers about 60-66) | هالة | |
 | E-h | King's light | see "The King's light" below | | |
+
+**The thorns, made new (round 1).** What happened [logged]: he ran off the step at x 100 (feet -2) at about 13/s and came down at x 104.8. The thorns begin at 104. The bank is 4 wide, a runner needs 5. They also lie 3 under the bank, so they enter the picture only while he falls.
+
+| In `FirstArea.Shape` | Exactly |
+|---|---|
+| bank longer | `Fill(map, rock, 104, -9, 106, -7)` |
+| thorns narrower and higher | `Fill(map, rock, 107, -9, 110, -8)`: their floor is at y -7, was -9 |
+| **a stone lip before them** | `Fill(map, rock, 106, -6, 106, -6)`: 1 wide, top at y -5 |
+| old pit | delete "Pit Spikes 104" with its picture; new one `Spikes(107, 111, -7, 104.5, 112.5, -6)`, still 15 |
+| "Platform 105-109 at -3" | delete: it would hang 1 above the lip and close the way. Nothing stood on it; the coins at (121, -1) are 5 up from the floor behind, as before |
+| then | `world.py Emberfall ground`, Paint |
+
+Now: a runner lands at 104.8 on rock and the lip at 106 stops him, with the thorns in front of him, 1 lower. From the step at x 96-100 they are 5 under his feet and in the picture (7.4). Then one jump of 5 units; he can do 15. Nothing else is near: E3 is 20 away. First seen safe, then needed.
+Not solved: from the top (x 91, feet 5) he still cannot see what is below. Running off there is safe: he comes down at x 99.5 on the step [logged twice].
 
 Not changed: the long flat floors. The hearth hall is one painted picture over x 24-94.5. The pigeon now stands in the emptiest part of it.
 
@@ -124,6 +139,8 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 | Lift `knot=[76.6,19.2]` and its ROPES entry | `[80.5,17.8]`: only reachable from inside the basket |
 | bridge end (76.3, 35) | `post(76.3,35)`, `ROPES.append((76.3,35))` |
 | town fire 25 life | 0 |
+| **the three on the market (round 1: dead there)**: town_kiwi_1 (70), town_scav_1 (62), town_scav_3 (66); and town_weaver_1 (48.2, 23), which stabs the first bridge | **delete now**, not in step 3. Without this, steps 1 and 2 make the market worse: he arrives with less life than عمر did, and the scavenger has 9 |
+| a death in the town puts him back in Emberfall until he has rested at (62, 36), and the first weaver stands before that fire | **return point `town_market`** at (64.5, 14.5), no picture, no word, no healing. Standing anywhere on the deck x 58.5-74.5 sets it, **only if the saved scene is not `Town`**, so it never takes the place of a real fire. `SetCheckpoint` does the saving; `FinishCheckpointTeleport` looks only for `CheckPoint`, it must find this too. Not on the travel list |
 
 **Step 3, town ground (build and play without line, people, windows, foes)**
 
@@ -253,11 +270,14 @@ Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle
 | 11 | "Point at the King's light" at hearth, upper fire, last hall | 4 of 5 each |
 | 12 | New players at the top of the lift | 3 of 5 go to the fire before the trays. If not: gate at x 82 |
 | 13 | Bell Line, good player | first finish after 15-80 falls; back in control < 0.5 s |
+| 15 | Emberfall: run right from the hearth without stopping, 5 times; then a new player | 5 of 5 stand before the lip unhurt; the new player says "thorns" before he jumps, 0 life lost |
+| 16 | Arrive in the town with 25 life, stand 60 s on the market; then die at the first weaver | 0 life lost; wakes on the market; back at her in < 20 s |
 | 14 | Walk, jump, fall below the line without striking | never put on a perch |
 
 ## (g) Not verified
 - Nothing built or played. Turning loss, strike height and swinging are estimates on top of my rebuild.
-- a1 is computed, not seen.
+- a1 is proven (round 1). A fall into that net from above is still untested: the fall landed on the bridge at y 13.
+- The new thorns and the lip: computed from one logged run (landing 104.8) and the map file, not built. Whether the lip stops him or he slides up it is for test 15.
 - T3: زيد wanted a net within 10 below. The high net is 23 below; the tray at (121.5, 40.5) right under her catches most falls [G].
 - T1 from the lift: whether a warning that fires behind a runner teaches anything.
 - The last tray jump brushes the hall floor with his head (reach 6.6, needs 3.4): works, feels like a bump.

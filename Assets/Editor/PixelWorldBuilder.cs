@@ -19,6 +19,9 @@ public static class PixelWorldBuilder {
     [Serializable] private class Square { public string name; public float[] at; }
     [Serializable] internal class Sheet { public string name, set; public float follow; public int w, h; }
     [Serializable] private class Place { public string name; public float[] at; public int order; }
+    [Serializable] private class Piece { public string file; public float[] at, size; public bool flip, tiled; }
+    [Serializable] private class Support { public Piece[] pieces; }
+    [Serializable] private class Supports { public Support[] supports; }
     [Serializable] private class Places { public Place[] places; }
     [Serializable] internal class Drift { public string colour; public float count, x, y, size; }
     [Serializable] private class Book { public Square[] squares; public Sheet[] back; public string[] under; public float[] box; public int[] dark; public Drift[] drift; }
@@ -148,6 +151,20 @@ public static class PixelWorldBuilder {
         if (File.Exists(list0)) {
             Transform places = Group("Places");
             foreach (Place p in JsonUtility.FromJson<Places>(File.ReadAllText(list0)).places) Picture(places, p.name, Art + name + "/" + p.name + ".png", new Vector2(p.at[0], p.at[1]), p.order);
+        }
+        // What holds the platforms up: no stone hangs in the air by itself. Only pictures.
+        string held = "Tools/art/pixel/supports_" + name + ".json";
+        if (File.Exists(held)) {
+            Transform holders = Group("Supports");
+            foreach (Support s in JsonUtility.FromJson<Supports>(File.ReadAllText(held)).supports)
+                foreach (Piece p in s.pieces) {
+                    // A turned picture turns round its left edge.
+                    SpriteRenderer r = Picture(holders, p.file, Art + name + "/" + p.file + ".png", new Vector2(p.at[0] + (p.flip ? p.size[0] : 0f), p.at[1]), -11);
+                    r.flipX = p.flip;
+                    if (!p.tiled) continue;
+                    r.drawMode = SpriteDrawMode.Tiled;
+                    r.size = new Vector2(p.size[0], p.size[1]);
+                }
         }
         // What lies deeper than any picture is one dark colour, a bit bigger than the region, behind the ground and before the air.
         // It is left out where there is a picture: those pictures are partly clear.

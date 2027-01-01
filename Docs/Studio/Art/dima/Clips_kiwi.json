@@ -1,0 +1,146 @@
+{
+ "items": [
+  {
+   "sheet": "Kiwi",
+   "clip": "Kiwi/Walk/Walk",
+   "loop": true,
+   "end": 100,
+   "frames": [
+    "walk_0",
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "walk_4",
+    "walk_5"
+   ],
+   "at": [
+    0,
+    17,
+    33,
+    50,
+    67,
+    83
+   ]
+  },
+  {
+   "sheet": "Kiwi",
+   "clip": "Kiwi/Walk/Chase",
+   "loop": true,
+   "end": 60,
+   "frames": [
+    "walk_0",
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "walk_4",
+    "walk_5"
+   ],
+   "at": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ]
+  },
+  {
+   "sheet": "Kiwi",
+   "clip": "Kiwi/PrepareAttack/Prepare",
+   "loop": false,
+   "end": 75,
+   "frames": [
+    "warn_0",
+    "warn_1",
+    "warn_2",
+    "warn_1",
+    "warn_2",
+    "stab_0"
+   ],
+   "at": [
+    0,
+    12,
+    26,
+    40,
+    50,
+    67
+   ]
+  },
+  {
+   "sheet": "Kiwi",
+   "clip": "Kiwi/Attack/attack",
+   "loop": false,
+   "end": 60,
+   "frames": [
+    "run_0",
+    "run_1",
+    "run_2",
+    "run_3",
+    "run_0",
+    "run_1",
+    "run_2",
+    "run_3",
+    "run_0",
+    "run_1",
+    "run_2",
+    "run_3"
+   ],
+   "at": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ]
+  },
+  {
+   "sheet": "Kiwi",
+   "clip": "Kiwi/Skid",
+   "loop": false,
+   "end": 99,
+   "frames": [
+    "skid_0",
+    "skid_1",
+    "stab_2",
+    "peck_0",
+    "peck_1",
+    "peck_0"
+   ],
+   "at": [
+    0,
+    16,
+    38,
+    52,
+    66,
+    82
+   ]
+  },
+  {
+   "sheet": "Kiwi",
+   "clip": "Kiwi/Peck",
+   "loop": true,
+   "end": 150,
+   "frames": [
+    "peck_0",
+    "peck_1",
+    "peck_0",
+    "peck_1",
+    "walk_0"
+   ],
+   "at": [
+    0,
+    18,
+    34,
+    52,
+    110
+   ]
+  }
+ ]
+}

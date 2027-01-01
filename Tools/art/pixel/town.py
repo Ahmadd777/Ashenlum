@@ -154,7 +154,7 @@ piece('near_dark', 112, 226, dark)
 # ==== WHERE EVERYTHING HANGS ====
 safety((4, 11.5), (32, 11.5), 3.2); post(4, 11.5); post(32, 11.5)
 a0, a1 = house('house_clay', 36.5, 13); b0, b1 = house('market', 66.5, 14.5); bridge((a1, 13), (b0, 14.5), 3.)
-book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=34., low=15., knot=[76.6, 19.2]))
+book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=34., low=15., knot=[80.5, 17.8]))
 c0, c1 = house('house_wicker', 88.5, 34); d0, d1 = house('house_lit', 62., 36.); bridge((d1, 36), (c0 - 8.2, 35), 1.6, .8); bridge((c0 - 3.6, 34.6), (c0, 34), .3, .2) if False else None
 e0, e1 = house('house_torn', 36., 33); bridge((e1, 33), (d0, 36), 3.); f0, f1 = house('house_clay', 113., 36.5); bridge((c1, 34), (f0, 36.5), 2.8)
 for x, y in ((121.5, 40.5), (116., 45.5), (122., 50.5), (115.5, 55.5), (100.2, 57.)): step(x, y)
@@ -162,7 +162,7 @@ safety((34, 7.5), (76, 7.5), 3.); safety((85, 9), (121, 9), 3.); step(80.5, 9.);
 step(45.5, 20.); step(50.5, 25.); step(46.3, 29.8); step(26.5, 38); step(22.3, 27.)
 for x, y, o in ((46, 41, -6), (98, 48, -6), (18.5, 22, -6)): hang('washing', x, y, o, (0, 3))
 for x, y in ((54, 52), (55.8, 55), (76, 54), (98.5, 30), (28.5, 24)): hang('bell', x, y, -5, (12, 0)); ROPES.append((x, y))
-[ROPES.append((x, y)) for x, y in ((80.5, 45.), (76.6, 19.2), (82.4, 41.2))]
+[ROPES.append((x, y)) for x, y in ((80.5, 45.), (80.5, 17.8), (82.4, 41.2), (76.3, 35))]; post(76.3, 35)
 for x, y in ((30, 60), (72, 57), (110, 34)): hang('near_dark', x, y, 50, (56, 0), -.16)
 # ==== THE SCALES ====   two pans of wicker, a net under them, a basket at either end to climb back
 def pan(p):
@@ -193,8 +193,8 @@ def wayrope(p): r = [(8 + 1.2 * np.sin(y / 19.), y) for y in range(0, w.H, 2)]; 
 piece('way_rope', 17, 232, wayrope); hang('way_rope', 33.9, 13.4, -1, (8, 0))
 book['ins'] = [dict(name='The rope', id='Town_2', to='Street', target='Mire_2', verb='Climb down', at=[35., 13.], remembers='town_rope', picture='way_rope')]
 book['edge'] = [-4, 0, 244, 78]; book['throats'] = [dict(picture='Emberfall_Town', at=[16.5, 98.], above=36., way=[0, 1], id='Town_0', to='', target='', enter=[16.5, 60.], reach=30.), dict(picture='Town_Glass', at=[218., 65.], above=14., way=[1, 0], id='Town_1', to='Glass', target='Glass_0', enter=[188., 63.1], reach=0.)]
-book['deep'] = [-20, -9, 214, 3.5]
-book['things'] = [dict(kind='rest', id='town_hall', what='The Weighing Hall', x=107.2, y=61.), dict(kind='prize', id='town_secret', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=100.2, y=57.), dict(kind='rest', id='town_checkpoint', what='The Hanging Town', x=62.6, y=36.), dict(kind='foe', id='town_kiwi_1', what='Enemies/Kiwi/Kiwi', x=70., y=15.7), dict(kind='foe', id='town_scav_1', what='Enemies/Scavenger/Scavenger', x=62., y=15.7), dict(kind='foe', id='town_kiwi_2', what='Enemies/Kiwi/Kiwi', x=89., y=35.2), dict(kind='foe', id='town_scav_2', what='Enemies/Scavenger/Scavenger', x=112., y=37.7), dict(kind='foe', id='town_weaver_1', what='Enemies/Town/Weaver', x=48.2, y=23.), dict(kind='foe', id='town_weaver_2', what='Enemies/Town/Weaver', x=52.5, y=44.), dict(kind='foe', id='town_weaver_3', what='Enemies/Town/Weaver', x=104., y=44.), dict(kind='foe', id='town_weaver_4', what='Enemies/Town/Weaver', x=96., y=44.), dict(kind='foe', id='town_scav_3', what='Enemies/Scavenger/Scavenger', x=66., y=15.7), dict(kind='money', id='town_money_1', what='', x=35., y=33.), dict(kind='money', id='town_money_2', what='', x=26.5, y=38.)]
+book['deep'] = [-20, -9, 214, 1.]
+book['things'] = [dict(kind='return', id='town_market', what='', x=64.5, y=14.5, zone=[58.5, 74.5]), dict(kind='rest', id='town_hall', what='The Weighing Hall', x=107.2, y=61.), dict(kind='prize', id='town_secret', what='strength|Assets/Data/Strengths/StrengthUpgrade.asset', x=100.2, y=57.), dict(kind='rest', id='town_checkpoint', what='The Hanging Town', x=62.6, y=36., free=True), dict(kind='foe', id='town_kiwi_2', what='Enemies/Kiwi/Kiwi', x=89., y=35.2, zone=[85.5, 91.5]), dict(kind='foe', id='town_scav_2', what='Enemies/Scavenger/Scavenger', x=112., y=37.7, zone=[103, 115.5]), dict(kind='foe', id='town_weaver_2', what='Enemies/Town/Weaver', x=52.5, y=44.), dict(kind='foe', id='town_weaver_3', what='Enemies/Town/Weaver', x=104., y=44.), dict(kind='foe', id='town_weaver_4', what='Enemies/Town/Weaver', x=96., y=44.), dict(kind='money', id='town_money_1', what='', x=35., y=33.), dict(kind='money', id='town_money_2', what='', x=26.5, y=38.)]
 json.dump(book, open(os.path.join(ROOT, 'Tools', 'art', 'pixel', 'place_Town.json'), 'w'), indent=0)
 
 # ---- a look at all of it, with the lines he can stand on

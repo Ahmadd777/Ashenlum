@@ -16,7 +16,7 @@ public class InteractPrompt : MonoBehaviour {
     }
 
     public void Show(string verb) {
-        string words = $"{keyName} - {verb}";
+        string words = $"{(GameInput.UsingGamepad && keyName == "E" ? "RB" : keyName)} - {verb}";
         if (visual.activeSelf && label.text == words) return;
         label.text = words;
         if (!visual.activeSelf) visual.SetActive(true);

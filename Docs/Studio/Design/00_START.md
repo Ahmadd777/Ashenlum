@@ -15,8 +15,8 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 
 | Step | What | Where it is written |
 |---|---|---|
-| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (test it first); nobody leaves his zone; lift knot only from inside the basket; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
-| 2 | **Emberfall:** four opening lines, Old Bird, the light, pigeon alone, bird takes 40, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
+| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (proven); **no foe on the market, and a return point there** (round 1); nobody leaves his zone; lift knot only from inside the basket; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
+| 2 | **Emberfall:** five opening lines, Old Bird, the light, pigeon alone, **first bird warns from 9 away, thorns made new, E3 to x 126**, bird takes 40, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
 | 3 | **Town ground.** `town_step3.txt` replaces the block "WHERE EVERYTHING HANGS" in `town.py`; it has run through the real painter and gives the lower picture of `town_before_after.png` | 01 c step 3 |
 | 4 | People, windows, lamps, hall | 01 c step 4, 03 e, h |
 | 5 | Foes of the town, wax door | 01 c, 02 g step 5 |
@@ -30,6 +30,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 | Thing | Holds |
 |---|---|
 | Foe places in the town | 01: weaver (71.5, 44) `tied 5.25`, `width 5`; kiwi (99, 34) zone 86-100.5; weaver (122, 57) `tied .8`; kiwi (42, 32) zone 41-54; pigeon (47, 40) patrol 45-49, leash x 44-54, y 31-42. What 02 says about other places is out |
+| Body of a ground bird | pushes, costs 0. Only the beak hurts |
 | Scavenger behind the roots | x 171, zone **166-173**, because of the rim |
 | Strength +1 behind the wax door | way B: a saved field `bonusDamage` (in `GameRunProfile` and `RunSave`), added in `StrengthBonus`. Nothing else in the game moves |
 | Boy after the Weigher | (180, 61), not x 175 |
@@ -38,8 +39,9 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 | How she begins | her back to him, `Next.`; then she turns, his pan rises, `Not heavy enough. You must leave.` Later tries: no words, start after 1 s |
 | Her irons | wherever she ends, when he leaves the scales and comes back they lie on the right pan |
 | Full Weight | no board: one toast with time, tries, life left. Torn to the three new things in 02 e |
+| King's light, hall nails, Rope Man's window | نور's numbers hold (`Docs/Studio/Art/HANDOFF.md`, second half): light at Emberfall (76.15, 17.75), town (95.64, 46.8), with the follow values written there; nails 36 x 66 dots; window deck +.54. Not moved further from the edge: test 11 decides |
 | Which King | the small frightened one (scene `Wax`). `Finish` keeps its place until `Wax` has a door: a later job, not in these steps |
-| The daughter | asked of Ahmad on 2027-01-01. Until he answers, the neutral words hold |
+| The daughter | **yes, decided by Ahmad on 2027-01-01.** Words in 03 d and e: opening line 3, Old Bird's second box |
 
 ## Checked by كريم himself
 Picture is 40 x 22.5 (`PixelFrame.cs`), the town's deep box, the wary King's clock, strength counted as level x own asset (`PlayerCombat.cs:124`). `check_town.py` was run again: 0 failures. Steps 3 and 7 were drawn with the real painter.
@@ -50,3 +52,10 @@ Nobody in this department watched a video for these pages. What rests on other g
 
 | Date | Found | Changed |
 |---|---|---|
+| 01-01, round 1 (عمر, a program, 1 run) | Net 34-76 takes 10 again and again, 3 of 3. Net 85-121: 0, 2 of 2 | Step 1 stays as written (`deep` top 1.0); our guess about the second net was wrong and is out |
+| | Kiwi x 87 did not leave its deck, 1 of 1 | Our guess was wrong. Zones stay, they cost nothing |
+| | Market x 60-73: three birds, dead, fire an area back | The design had the market empty, but only from step 3. **Moved to step 1**, and a silent return point on the market, new (01 c step 1). Checklist 16, 17 |
+| | Thorns x 102: walked into them unseen | **The design had missed this.** Longer bank, stone lip, thorns higher and narrower, next bird further off (01 b). Checklist 15 |
+| | First bird x 37: struck while running, not noticed | **The design had halved it, not solved it.** Body pushes for 0, warning from 9 away, `Strike` stands over the bird (02 b, c, g). Checklist 1, 2. يزن: the knock of the body and the blow of the beak must sound different |
+| | Roots x 163: "Jump in" while shut | Words only after `hook_seen` (03 b). Checklist 19 |
+| | Does not know why he goes on, what the sparks are, what the bird gave him | Already answered in step 2 (Old Bird; bird and E5) and step 4 (Baker). Nothing changed: ask again after step 2. Checklist 4, 14 |

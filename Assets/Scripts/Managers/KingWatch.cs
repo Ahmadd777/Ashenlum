@@ -66,6 +66,12 @@ public class KingWatch : MonoBehaviour {
             lowClock = 0f;
         }
 
+        // He hears of the bird only when the first of his own has fallen. Before that his words mean nothing to anybody.
+        if (GameManager.Instance.activeRun == null || !GameManager.Instance.activeRun.defeatedBosses.Contains("Weigher")) {
+            ResetMood();
+            return;
+        }
+
         StabilityState stability = health.CurrentStabilityState;
         TickHunter(stability, health);
         TickWariness(stability);

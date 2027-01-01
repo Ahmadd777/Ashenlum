@@ -96,6 +96,11 @@ public class Throat : MonoBehaviour {
             next.allowSceneActivation = false;
             nextScene = sceneToLoad;
         }
+        // Another place still waits from a passage he turned back in. It would have been let in here instead of this one.
+        if (nextScene != sceneToLoad) {
+            if (depth >= 0f) { gone = true; GameManager.Instance.GoToScene(sceneToLoad, targetId); }
+            return;
+        }
         if (depth < 0f) return;
         // A jump or a dash would break off in the middle. The picture is the same on both sides for a long way, so there is time to wait for his feet.
         if (Mathf.Abs(way.x) > 0.5f && depth < Patience && !movement.Walks) return;

@@ -21,3 +21,45 @@ Seen only in mock-ups built from the real screens, NOT in Unity. Nothing in Asse
 ## Look at it in the game
 Hero in front of the torn house and the lit house; the Scavenger in the dark arcade; the first screen after the fall. Send نور real screens of these.
 Still weak: bridges, nets and the great branch of the town keep the old colours; the Scavenger's hanging arm is small and blurs in the bite.
+
+# Second delivery: people and story pieces, 2027-01-01
+Seen only in mock-ups and on two real screenshots. For كريم's steps 2, 4, 5 and 6. Step 2 needs only OldBird and the King's light.
+
+## FIRST: four backgrounds changed again
+`samer/Emberfall/back_open_1.png`, `back_open_2.png`, `samer/Town/back_1.png`, `back_2.png`. Import them again: a tree and towers stood before the King's light. Same names and sizes.
+
+## The King's light (`samer/story/king_light_0..2.png`, .45 s each). These places win over 01_maps.md
+| | Emberfall | Town |
+|---|---|---|
+| Centre | 76.15, 17.75 | 95.64, 46.8 |
+| Follow | .8 / .959 | .881 / .770 |
+| Anchor | 64 / 12.75 | 79.6 / 39.8 |
+| Order | -59, just before `back_open_1` | -57 |
+
+It needs `back_open_1` to follow at .8. Near the right edge of the picture at the top of the lift (x 577 of 640) and at the upper fire (607).
+
+## People (`dima/people/`, png + json each)
+OldBird (frozen, rise_0, rise_1, up, warm), Boy (sit, sit_tie, tall, coat, coat_hop), Baker, RopeMan, Washer (two each). px, py = 13 dots above the sole line. The sitting Boy's line is the deck; his legs hang below it, so he is drawn in front of the deck. RopeMan's rope falls 13 dots ahead of him. `warm` faces right: flip her toward the fire.
+
+## The rest (`samer/story/story.json` has file, place, size, scene, order)
+- Hall: counter, nails (36x66; `nails_close` is a big one for later), stones, coats, stool. Take away the carved birds at 118.5 and 124.7.
+- Rope Man's window: deck +.54, not +.39.
+- Wax door: .25 s a picture, `wax_gone` stays. Lamps, lit windows, broken bridge ends, grain, her shadow in two strengths.
+
+# Third delivery: the town in one palette, and Kiwi, 2027-01-01
+Seen only in mock-ups, not in Unity. The owner left the town's colour to us: dusk, warm below, mauve above. This is the final palette.
+
+## Town: take the WHOLE folder `samer/Town/` again (82 pictures)
+- It replaces everything from the first two deliveries, the sky and far houses too. Sizes are unchanged; 9 `hang_*` lengths are new, for كريم's step 3.
+- **If `town.py` is run (step 3), it paints old pictures over these. Copy `samer/Town/` in again afterwards.** For other rope lengths take the colours of our `hang_*`.
+- `samer/Town/throats/Emberfall_Town.png` and `Town_Glass.png` go to `Places/Throats/`, or the old bark shows at both ends.
+- The hall wall is inside `branch_1` and `branch_2`; the carved birds at 118.5 and 124.7 are already gone.
+- `money_*` is unchanged.
+
+## Emberfall: `samer/Emberfall/thorns.png`
+One picture for the new pit of 01_maps.md b (x 107-111, floor -7). Taller, uneven, pale tips: the new player walked into the old ones unseen.
+
+## Kiwi (`dima/Kiwi.png`, `.json`, `Clips_kiwi.json`)
+- Cell 58x38, px 22, py 26. The 12 old names in the old order, then run_0..3, skid_0..1, peck_0..1. Reach 28 / 7 / 6 as before.
+- New clips to wire: run inside the attack, `Kiwi/Skid`, `Kiwi/Peck`. Times in `Clips_kiwi.json`. Hit shape again with `flesh.py`.
+- `small_foes.py` would draw the old one again: do not run it for Kiwi.

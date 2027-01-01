@@ -1,0 +1,91 @@
+# Hero movement, passes (Tala)
+Every pass: render the sheet, look at it enlarged, write what is wrong, change, look again.
+
+## Run
+1. Rig with two-bone legs and four linked strands. **Wrong:** cloak half as long as the old one and crumpled, lit edge wriggles like a worm, shins too long and too bright, blade broken into dashes. **Changed:** longer strands, colours by sheet instead of by strand, trousers reach over the knee, blade drawn with exactly one dot for each step on its long side.
+2. **Wrong:** sheets pinch together. **Changed:** pushed them apart inside the simulation. Worse: the cloth rolled up into a ball, because the push fought the shoulders.
+3. **Changed:** every strand is a chain of its own; how far the sheets lie apart is added afterwards, across the flow. Now it reads as cloth: rim, folds, torn hem. **Wrong:** it whips over his head.
+4. Turning the wave down did not help. The cause was the hip: it moved by whole dots within one step of the simulation, which cracked the cloak like a whip. **Changed:** the simulation gets the smooth hip, only the drawing is set to whole dots; cloth has inner friction. Now as good as the old pictures one by one.
+
+## Run + running strike + turn
+5. Starting, stopping, turning added (keyframes, the cloak carried over from the run). **Wrong:** blade goes through the floor, cloak flies over his head when he starts, disappears while he turns, stands as a thin pillar at rest; he does not lean back when he brakes. **Changed:** the point is lifted until it touches the floor; cloak hangs wider at rest; the turn bends the real run-cloak round him (length shortens, sign changes) and the simulation goes on from there; heel in front, chest back.
+6. Blow as a layer over the running legs: right at once, the legs keep their stride. **Wrong:** the standing blow throws the cloak over his head like a hood; my first inner friction glued the cloth to the shoulder. **Changed:** how high a point may fly depends on the air from below (flat in a run, over the head only in a fall).
+7. **Wrong:** the sheets cross and tangle after the turn; the arc is ahead of the blade, because the picture was taken from the middle of its time. **Changed:** the sheets take their direction (not their place) from each other; pose from the first moment of a picture, cloak from its middle; the leading end of the arc is where the blade is. Black lump behind his neck in the blow: elbow of the far arm turned forward.
+8. **Wrong:** when he brakes the cloak falls together in the first picture, since a fast shoulder pushes the links into each other. **Changed:** the cloth is carried along with the shoulder (all of it at the neck, half at the hem). Now it hangs in the air for 100 ms and sinks. Same change made rise, top and fall flow into each other.
+9. Put into motion beside the old one (preview.py, same keys, same speeds). **Wrong:** after the turn the cloak sinks for 100 ms although he is at full speed: the wave running through the cloth was out of step with the run. The turn did not fire at all: one physics step eats most of his speed, so the speed of the picture before has to be asked. **Changed:** both.
+10. Old and new side by side, still by still: **the old run cloak was better**, larger, more of the middle blue, two sheets with air between them. **Changed:** strands 3-4 dots longer, the whole upper sheet in the middle blue, a deep slit between upper and lower sheet.
+11. **Wrong:** turn, last five pictures: cloak crumples. Measured the strands: 15 dots long instead of 26. The links were pressed together by the turning and then shot apart. **Changed:** pulled to full length before the simulation takes over. Now it opens behind him picture by picture.
+12. **Wrong:** in the last pictures of the running blow the blade went through his head. **Changed:** three pictures over the shoulder (up, over, behind), then the run takes over. Third blow sank two dots into the floor because its legs had another hip: same hip now, wider stance.
+13. Cloak flares further in standing blows. Filled black: every move is told apart; **wrong:** one dot of air between skull and shoulders in run and air. **Changed:** skull one dot lower.
+14. Near death, contact strip: the flame jumps between large and small while he kneels (the "small" flames are a fire going out, not a loop). **Changed:** one fixed flame. Cloak no longer cut flat at floor height while he is in the air. Hip of the blow set to the middle of the run's bob: the arc moves at most one dot up or down on the run and never sideways.
+15. Start: the first two pictures still stood upright for 50 ms, which reads as slow. **Changed:** he is thrown forward from the very first picture. Dead and kneeling with fists and spear dropped or held the wrong weapon: fixed.
+
+## Numbers of the last pass: `python3 check.py`
+```
+standing soles, dots that do not stay: [('near', 0, 0), ('near', 1, 0), ('near', 2, 0), ('near', 3, 3), ('near', 4, 0), ('far', 8, 0), ('far', 9, 0), ('far', 10, 0), ('far', 11, 3), ('far', 12, 0)]
+change from picture to picture (share of his dots), new / old
+  idle [0.33, 0.11, 0.16, 0.3, 0.13, 0.3, 0.35, 0.27, 0.09, 0.3, 0.11, 0.29] / [0.35, 0.31, 0.04, 0.38, 0.31, 0.12]
+  run [0.22, 0.37, 0.61, 0.61, 0.29, 0.4, 0.53, 0.57, 0.23, 0.37, 0.61, 0.62, 0.3, 0.42, 0.55, 0.57] / [0.74, 0.66, 0.69, 0.68, 0.64, 0.72, 0.69, 0.71]
+  run_start [0.91, 0.64, 0.71, 0.41, 0.61, 0.6, 0.36]
+  run_stop [0.86, 0.62, 0.38, 0.72, 0.73, 0.66, 0.57]
+  turn [0.77, 0.92, 0.85, 0.69, 0.62, 0.44, 0.33, 0.29]
+  air [0.77, 0.71, 0.67, 0.52, 0.54, 0.48, 0.71, 0.63, 0.58]
+  land_soft [0.82, 0.68, 0.87, 0.73]
+  land_hard [0.84, 0.61, 0.24, 0.78, 0.74, 0.78, 0.75]
+  hurt [0.75, 0.57, 0.81, 0.77, 0.93]
+  kneel [0.48, 0.52, 0.18, 0.1, 0.09, 0.07, 0.44, 0.12, 0.64, 0.15]
+  idle_look [0.06, 0.33, 0.09, 0.28, 0.31, 0.37, 0.29, 0.09]
+  fall [0.1, 0.11, 0.09]
+  dash [0.15, 0.67]
+  seam run_start -> run 2 0.49
+  seam turn -> run 4 0.76
+  seam dash_run -> run 15 0.44
+  seam run_stop -> idle 0 0.72
+  seam land_soft -> idle 0 0.65
+  seam takeoff -> air 0 0.81
+  seam air -> fall 0 0.37
+  seam dash_air -> air 5 0.7
+  seam wall_jump -> air 1 0.89
+  seam idle -> idle 0 0.29
+  seam idle -> run_start 0 0.94
+  seam run -> run_stop 0 0.77
+  seam run -> turn 0 0.95
+loose dots of cloth or limb: {}
+  reach strike old (-10, -46, 39, -11) new (-10, -46, 39, -11) with blade old (-10, -46, 39, -3) new (-10, -46, 39, -9)
+  reach strike2 old (18, -42, 39, 0) new (18, -42, 39, 0) with blade old (2, -42, 39, 0) new (2, -42, 39, 0)
+  reach up old (-12, -49, 31, -16) new (-12, -49, 31, -16) with blade old (-13, -50, 31, -5) new (-13, -50, 31, -14)
+  reach down old (-3, -30, 34, 9) new (-3, -30, 34, 9) with blade old (-3, -32, 34, 9) new (-3, -30, 34, 9)
+  reach strike3 (-17, -46, 39, -10)
+   cinder-fists strike old (-5, -43, 23, -3) new (-5, -43, 23, -12)
+   cinder-fists strike2 old (4, -39, 23, -2) new (2, -39, 23, -2)
+   cinder-fists up old (-11, -36, 28, -5) new (-11, -36, 28, -14)
+   cinder-fists down old (-3, -32, 30, -1) new (-3, -24, 30, -1)
+   lumen-spear strike old (1, -30, 63, -3) new (2, -30, 63, -8)
+   lumen-spear strike2 old (1, -30, 63, -3) new (2, -30, 63, -8)
+   lumen-spear up old (-14, -69, 12, -5) new (-14, -69, 12, -14)
+   lumen-spear down old (-13, -32, 14, 25) new (-13, -24, 14, 27)
+   moonless-katana strike old (-12, -40, 45, -3) new (-12, -40, 45, -8)
+   moonless-katana strike2 old (2, -41, 45, -3) new (2, -43, 45, -3)
+   moonless-katana up old (-13, -54, 25, -5) new (-14, -54, 25, -14)
+   moonless-katana down old (-2, -32, 27, 13) new (-2, -30, 27, 13)
+   moonless-katana-drawn strike old (-16, -40, 61, -3) new (-16, -40, 61, -7)
+   moonless-katana-drawn strike2 old (2, -41, 61, -3) new (2, -46, 61, -3)
+```
+
+# Round two (after Yazan's comparison)
+16. Idle: his hand-drawn bodies instead of the rig, 12 pictures: a slow wave only in the back hem, skull one picture after the chest, flame on its own time. Same mass as before at once.
+17. Cloak of the rig at rest: the four strands now move round a shape traced from that drawing (`FALL`), with a fold and a longer lit rim. Standing blows, landings, kneel, death all got their mass back.
+18. Dash: old pictures 1 and 2 held, old 3 as first picture out. First try: the cloak out of the dash was a loose sausage with a wave in it; shorter and no flutter.
+19. Hurt: first the cloak blew ahead of him and he stood there bare, with a shred under the floor. Half the wind, and the cloak keeps its shape. 9 pictures, ends in idle.
+20. Up blow: pushed sideways, so the hem swings out and back. Blade comes round to the front at the end (before it jumped there).
+21. Spear: head no longer flips, it goes from the thrust to upright (standing) or forward (run, air). Two pictures were missed by the first fix (no blade point there) and threw the spear flat; fixed. Hurt: foot of the spear stays on the floor.
+22. Katana: two pale dots on the grip. Rest of the sword beside his thigh in the hand-drawn idle removed (spear and katana).
+23. Preview: second script with wall, glide, hurt, kneel, death, up, down and four weapons. Loose-dot check over 1120 + 1120 pictures: none.
+
+Enemies
+24. First sheets: turn had the beak lying on its own back, invisible: head raised. Death and bite smear left the cell or the floor: cut and lowered.
+25. Weaver: her wings were full out from the first picture of the warning. Now they open by degrees, close for a blink, and are thrown out in the last .15 s.
+26. Pigeon warning changed a third or more of its outline every picture: trembling made smaller (now about a quarter).
+27. Filmed beside the old ones on the same paths; weaver hung too high for the picture, lowered.
+Numbers: old pictures identical in all three sheets, no loose dots. Outline change while the warning is held: Scavenger .08-.13, Weaver .16-.25, Pegion .19-.28; accent .27-.37 / .35-.49 / .28-.35. The pigeon's accent is the weakest.
+28. Preview showed that my rule (vy < -17) gave the heavy landing after EVERY jump, 335 ms on his hand: slow. Now only after half a second at full fall speed; a jump ends in `land_soft` (170 ms).

@@ -4,7 +4,7 @@ from dots import *
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Town')
 
 def back0():                                             # the light goes down into the gulf; over it the dark, under it the dark
-    s = Dots(640, 480, '7b4c56 8b5659 9b635c ac7260 be8567 d09b70 deb27c ebca92'.split(), 0)
+    s = Dots(640, 480, '744654 86505a 9a5854 b2624a be6740 cf7b3a e09641 f2b95e'.split(), 0)
     def band(y, c, lumps, up=True):                      # one calm edge with a few long swells
         e = np.full(s.w, float(y)); x = np.arange(s.w)
         for cx, w, h in lumps: d = np.minimum(np.abs(x - cx), s.w - np.abs(x - cx)); e += h * np.sqrt(np.clip(1 - (d / w) ** 2, 0, 1))
@@ -12,7 +12,7 @@ def back0():                                             # the light goes down i
     band(58, 1, ((70, 120, 22), (300, 150, 34), (540, 110, 18))); band(112, 2, ((20, 110, 20), (230, 120, 16), (430, 150, 34))); band(166, 3, ((120, 150, 26), (380, 110, 12), (590, 120, 24)))
     band(214, 4, ((60, 120, 10), (300, 170, 24), (520, 100, 12))); band(252, 5, ((150, 170, 16), (470, 160, 20))); band(284, 6, ((40, 130, 8), (330, 190, 14)))
     for q in ((372, 322, 330, 13), (420, 310, 210, 7), (300, 328, 180, 6), (470, 331, 150, 5), (350, 300, 120, 5)): [s.put((s.yy == q[1] + j) & (np.abs(s.xx - q[0]) < q[2] / 2 * np.sqrt(max(0, 1 - ((j / q[3]) if j < 0 else j / (q[3] * .5)) ** 2))), 7) for j in range(-q[3], q[3] // 2 + 1)]
-    for y, c, l in ((344, 5, ((100, 160, -12), (420, 170, -8), (620, 90, -6))), (372, 4, ((240, 180, -14), (560, 130, -10))), (404, 3, ((60, 150, -12), (380, 170, -16))), (438, 2, ((200, 150, -14), (520, 160, -18)))): band(y, c, l)
+    for y, c, l in ((344, 5, ((100, 160, -12), (420, 170, -8), (620, 90, -6))), (372, 4, ((240, 180, -14), (560, 130, -10))), (404, 3, ((60, 150, -12), (380, 170, -16))), (430, 2, ((200, 150, -14), (520, 160, -18))), (462, 1, ((90, 140, -10), (400, 180, -12)))): band(y, c, l)
     def shelf(x, y, l, h, c):
         for i in range(h): k = (i / h) ** 1.6; s.put((s.yy == y - i) & (np.minimum(np.abs(s.xx - x), s.w - np.abs(s.xx - x)) < l / 2 * (1 - .8 * k)), c)
     for q in ((470, 300, 220, 6, 5), (200, 312, 160, 5, 5), (560, 268, 190, 6, 4), (90, 276, 170, 6, 4), (330, 240, 150, 5, 3), (330, 332, 110, 4, 5)): shelf(*q)
@@ -34,7 +34,7 @@ def tower(s, x, y0, y1, w, seed, c, l, d, win, p=.62, tail=True, lean=0., lamp=.
         prev = cur * .92; y += h; n += 1
     if tail:
         for u, k in ((-.3, .5), (-.05, 1.), (.2, .6)): s.poly([(x + (u - .14) * prev, y - 1), (x + u * prev + 1, y + k * max(8, w * .6)), (x + (u + .16) * prev, y - 1)], d if u > 0 else c)
-FAR = '7e4f55 88575a 976560 6f444e f2c680 905e5d 9c6b5f a97762 b98669 8b5d58'.split()                  # deep body light | line | a lit window | the pale ones behind
+FAR = '774850 845056 965c58 67404c f6c26c 8e564f 9c5f50 ae6a4c c27a48 8a5150'.split()                  # deep body light | line | a lit window | the pale ones behind
 def back1():
     s = Dots(1216, 520, FAR)
     # the under side of the great branch, and the quarter that hangs on it: nobody has counted the rooms
@@ -49,8 +49,8 @@ def back1():
         for i, x in enumerate([a + 7, a + 15] + list(range(a + 34, b - 10, 31))): w_, l = ((8, 27), (5, 13), (4, 17), (9, 21), (5, 10))[(i + a) % 5]; s.poly([(x, y + 1), (x + w_, y + 1), (x + w_ - 1, y + l - 3), (x + w_ / 2, y + l), (x + 1, y + l - 4)], 3)
     for a, b, g in (((150, 180), (206, 190), 8), ((376, 150), (452, 60), 26), ((206, 300), (262, 310), 7)): q = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + g * 4 * t * (1 - t)) for t in np.linspace(0, 1, 20)]; s.line(q, 3, 2)
     # THE BELL. It cracked, and it has not been rung since. People moved in
-    bx, by, tl = 800, 176, .16; R = lambda *q: [(bx + a * np.cos(tl) - b * np.sin(tl), by + a * np.sin(tl) + b * np.cos(tl)) for a, b in q]
-    for a, x, k in (((-22, -62), 742, 4), ((20, -64), 838, 4)): q = along([(x, -6), R(a)[0]], 9.); [s.put(s.S([u, v], k + 2 if i % 2 else k), 1 if i % 2 else 0) for i, (u, v) in enumerate(zip(q, q[1:]))]
+    bx, by, tl = 1086, 176, .16; R = lambda *q: [(bx + a * np.cos(tl) - b * np.sin(tl), by + a * np.sin(tl) + b * np.cos(tl)) for a, b in q]
+    for a, x, k in (((-22, -62), 1028, 4), ((20, -64), 1124, 4)): q = along([(x, -6), R(a)[0]], 9.); [s.put(s.S([u, v], k + 2 if i % 2 else k), 1 if i % 2 else 0) for i, (u, v) in enumerate(zip(q, q[1:]))]
     L = [(-30, -66), (-44, -52), (-58, -10), (-70, 60), (-88, 118), (-112, 150)]; out = sp(R(*L), 10) + sp(R((-112, 150), (-60, 162), (0, 166), (60, 162), (112, 148)), 10) + sp(R((112, 148), (88, 116), (70, 58), (58, -10), (44, -52), (30, -66)), 10); m = s.poly(out, 1)
     s.put(m & s.M(R((14, -80), (22, -10), (30, 60), (40, 120), (48, 180), (150, 180), (100, -80))), 0); s.put(m & s.M(R((-26, -80), (-40, -10), (-48, 60), (-64, 120), (-84, 170), (-98, 170), (-76, 110), (-60, 50), (-50, -10), (-38, -80))), 2)
     for v, w in ((-36, 2), (-30, 1), (84, 3), (92, 1), (126, 2)): s.line(sp(R((-120, v - 8), (-50, v + 4), (0, v + 7), (50, v + 4), (120, v - 8)), 8), 3, w, m)
@@ -60,10 +60,10 @@ def back1():
     for a, l, w, sd in ((-84, 120, 20, 20), (-52, 62, 14, 21), (-24, 150, 18, 22), (92, 86, 16, 23), (112, 40, 10, 25)): x, y = R((a, 148 + 6 * (1 - abs(a) / 112)))[0]; n = int(l * .35); s.line([(x, y), (x, y + n)], 0); tower(s, int(x), int(y + n), int(y + l), w, sd, 1, 2, 0, 4)
     x, y = R((-4, 150))[0]; s.stroke([(x, y), (x - 2, y + 26)], 4, 0); s.oval(x - 2, y + 34, 11, 13, 0)
     # the quarter that was given up: two thin strings of rooms, far off
-    for x, y1, w, sd, n in ((1010, 210, 20, 31, 60), (1036, 300, 26, 32, 40), (1068, 180, 16, 33, 90), (1120, 130, 14, 35, 70)): s.line([(x, -4), (x, n)], 1, 2); tower(s, x, n, y1, w, sd, 5, 2, 1, 4, .4)
+    for x, y1, w, sd, n in ((566, 196, 20, 31, 60), (596, 288, 26, 32, 40), (628, 168, 16, 33, 90), (664, 118, 12, 35, 60)): s.line([(x, -4), (x, n)], 1, 2); tower(s, x, n, y1, w, sd, 5, 2, 1, 4, .4)
     s.swap(bank(s, 268, 2, 10, 60, 220, 16), {0: 6, 1: 7, 2: 8, 3: 9, 5: 8}); s.clean(4); s.save(f'{OUT}/back_1.png')
 # the middle sheet: 0 deep 1 body 2 light 3 line 4 a lit window | 5 6 7 the same before the glow | 8 cloth
-MID = '714650 7c5057 91625d 593540 eebb74 805456 8c5f5b 9f705f 5f3a44'.split()
+MID = '6a404c 764852 8e5a58 55323e f2b860 7c4c4e 8a5650 a2684f 5b3642'.split()
 def weave(s, m, x, y0, y1, w, d, step=6):                # rows of plaiting that bulge
     for i, y in enumerate(np.arange(y0, y1, step)): s.line(sp([(x - w, y - 2), (x - w * .5, y + 1), (x, y + 2), (x + w * .5, y + 1), (x + w, y - 2)], 6), d, 1, m & (((s.xx + i * 7) // 9) % 3 > 0))
 def flask(s, x, y, w, h, f=1, lit=0, sh=1):              # the weaver bird's nest: a bag, and a tube to crawl in by, looking down
@@ -91,18 +91,20 @@ def back2():
     limb_([(70, -10), (96, 60), (170, 104), (262, 116), (340, 96)], (40, 30, 22, 14, 3)); limb_([(200, 108), (236, 150), (292, 166)], (13, 8, 2)); limb_([(120, 78), (92, 120), (60, 136)], (13, 8, 2))
     for x, y0, y1 in ((150, 100, 190), (214, 118, 236), (282, 166, 214), (74, 132, 196), (322, 100, 330)): s.line([(x, y0), (x, y1)], 3, 2)
     tower(s, 246, 124, 330, 40, 51, 1, 2, 0, 4, .4, True, 0., .985); basket(s, 150, 186, 64, 84); flask(s, 74, 192, 46, 84, 1, 1); basket(s, 214, 300, 56, 72, True); s.line([(214, 232), (214, 304)], 3, 2); crate(s, 296, 218, 44, 54, .08); flask(s, 322, 326, 36, 66, -1)
-    cloth(s, 128, 262, 16, 74, 1); cloth(s, 176, 246, 9, 46, 2); rope(s, (74, 240), (150, 232), 16); q = rope(s, (322, 340), (676, 262), 46); [bird(s, int(q[i][0]), int(q[i][1]) - 1, f) for i, f in ((11, 1), (13, 1), (14, -1), (29, 1))]
-    # 2: low down, two that were cut loose, and the rope that was cut
-    s.line([(600, -10), (600, 206)], 3, 2); [s.line([(600 + a, 206), (600 + b, 222 + k)], 3) for a, b, k in ((0, -5, 3), (1, 1, 8), (0, 6, 0))]; s.line([(676, -10), (676, 330)], 3, 3); crate(s, 672, 328, 74, 76, -.16, 1); cloth(s, 648, 396, 12, 50, 4); s.line([(676, 400), (690, 440)], 3); flask(s, 694, 436, 44, 76, 1); rope(s, (676, 262), (1000, 236), 44)
+    cloth(s, 128, 262, 16, 74, 1); cloth(s, 176, 246, 9, 46, 2); rope(s, (74, 240), (150, 232), 16); q = rope(s, (322, 340), (440, 300), 30); [bird(s, int(q[i][0]), int(q[i][1]) - 1, f) for i, f in ((11, 1), (16, 1), (20, -1), (29, 1))]
+    # 2: two that were cut loose, and the rope that was cut. Right of it nothing hangs: there the King's light stands in the sky
+    K = 116; s.line([(600 + K + 60, -10), (600 + K + 60, 206)], 3, 2); [s.line([(660 + K + a, 206), (660 + K + b, 222 + k)], 3) for a, b, k in ((0, -5, 3), (1, 1, 8), (0, 6, 0))]; s.line([(676 + K + 40, -10), (676 + K + 40, 330)], 3, 3); K += 40
+    crate(s, 672 + K, 328, 74, 76, -.16, 1); cloth(s, 648 + K, 396, 12, 50, 4); s.line([(676 + K, 400), (690 + K, 440)], 3); flask(s, 694 + K, 436, 44, 76, 1); rope(s, (676 + K, 262), (1352, 252), 118)
     # 3: the big one. Houses on a deck that is itself hung
-    limb_([(1330, -10), (1290, 66), (1190, 92), (1080, 84), (990, 112), (930, 100)], (44, 34, 26, 20, 12, 3)); limb_([(1150, 92), (1120, 130), (1066, 140)], (12, 7, 2)); limb_([(1250, 84), (1268, 130), (1306, 150)], (13, 8, 2))
-    for x in (1000, 1240): s.line([(x, 92), (x, 352)], 3, 3)
-    s.line([(1120, 100), (1000, 346)], 3); s.line([(1120, 100), (1240, 346)], 3); s.put((s.xx >= 976) & (s.xx < 1266) & (s.yy >= 350) & (s.yy < 360), 1); s.put((s.xx >= 976) & (s.xx < 1266) & (s.yy >= 350) & (s.yy < 352), 2); s.put((s.xx >= 980) & (s.xx < 1262) & (s.yy >= 357) & (s.yy < 360), 3); [s.put((s.xx >= x) & (s.xx < x + 1) & (s.yy >= 352) & (s.yy < 357), 3) for x in range(984, 1260, 13)]
-    tower(s, 1096, 136, 352, 60, 52, 1, 2, 0, 4, .4, False, 0., .985); tower(s, 1168, 196, 352, 46, 53, 1, 2, 0, 4, .4, False, 0., .985); s.line([(1168, 92), (1168, 200)], 3, 2); basket(s, 1034, 262, 70, 90); crate(s, 1216, 292, 48, 60); s.line([(1034, 100), (1034, 266)], 3, 2)
-    for x, w, l, sd in ((1012, 16, 84, 5), (1058, 9, 46, 6), (1210, 20, 104, 8)): cloth(s, x, 360, w, l, sd)
-    tower(s, 1090, 360, 470, 30, 54, 1, 2, 0, 4, .4, True, 0., .985); flask(s, 1168, 360, 42, 80, -1, 1); [bird(s, x, 349, f) for x, f in ((990, 1), (1252, -1), (1258, -1))]
+    J = 560; M = lambda q: [(x - J, y) for x, y in q]
+    limb_(M([(1330, -10), (1290, 66), (1190, 92), (1080, 84), (990, 112), (950, 104)]), (44, 34, 26, 20, 12, 3)); limb_(M([(1150, 92), (1120, 130), (1066, 140)]), (12, 7, 2))
+    for x in (1000, 1240): s.line([(x - J, 92), (x - J, 352)], 3, 3)
+    x0, x1 = 976 - J, 1266 - J; s.line(M([(1120, 100), (1000, 346)]), 3); s.line(M([(1120, 100), (1240, 346)]), 3); s.put((s.xx >= x0) & (s.xx < x1) & (s.yy >= 350) & (s.yy < 360), 1); s.put((s.xx >= x0) & (s.xx < x1) & (s.yy >= 350) & (s.yy < 352), 2); s.put((s.xx >= x0 + 4) & (s.xx < x1 - 4) & (s.yy >= 357) & (s.yy < 360), 3); [s.put((s.xx >= x) & (s.xx < x + 1) & (s.yy >= 352) & (s.yy < 357), 3) for x in range(x0 + 8, x1 - 6, 13)]
+    tower(s, 1096 - J, 136, 352, 60, 52, 1, 2, 0, 4, .4, False, 0., .985); tower(s, 1168 - J, 196, 352, 46, 53, 1, 2, 0, 4, .4, False, 0., .985); s.line(M([(1168, 92), (1168, 200)]), 3, 2); basket(s, 1034 - J, 262, 70, 90); crate(s, 1216 - J, 292, 48, 60); s.line(M([(1034, 100), (1034, 266)]), 3, 2)
+    for x, w, l, sd in ((1012, 16, 84, 5), (1058, 9, 46, 6), (1210, 20, 104, 8)): cloth(s, x - J, 360, w, l, sd)
+    tower(s, 1090 - J, 360, 470, 30, 54, 1, 2, 0, 4, .4, True, 0., .985); flask(s, 1168 - J, 360, 42, 80, -1, 1); [bird(s, x - J, 349, f) for x, f in ((990, 1), (1252, -1), (1258, -1))]; rope(s, (x1, 300), (676 + K, 262), 26)
     # 4: one alone, high up
-    s.line([(1470, -10), (1470, 128)], 3, 2); basket(s, 1470, 122, 76, 96, False, 1); s.line([(1444, 206), (1438, 244)], 3); s.line([(1500, 204), (1500, 262)], 3); flask(s, 1500, 258, 30, 54, 1); cloth(s, 1456, 216, 13, 60, 9); rope(s, (1306, 152), (1444, 190), 30)
+    s.line([(1438, -10), (1438, 128)], 3, 2); basket(s, 1438, 122, 76, 96); s.line([(1412, 206), (1406, 244)], 3); s.line([(1468, 204), (1468, 262)], 3); flask(s, 1468, 258, 30, 54, 1); cloth(s, 1424, 216, 13, 60, 9)
     s.swap(bank(s, 300, 4, 10, 80, 260, 16), {0: 5, 1: 6, 2: 7}); s.clean(5); s.save(f'{OUT}/back_2.png')
 # THE HOUSES he can stand on. Measures, rope ends, decks, doors and roof lines are those of Tools/art/pixel/town.py, dot for dot
 HOUSE = '1b0f16 43282b 74503f 8c6348 a87d57 c69a66 dcae6c 87434a a85a58 c9b896 f0a848 ffdc8c 7c4b42 99594a b56d55 d09570'.split()

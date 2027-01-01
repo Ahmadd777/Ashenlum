@@ -55,6 +55,9 @@ public class PlayerMovement : MonoBehaviour {
 
     //Jump
     private int jumpNumber;
+    // For a moment after the feet leave, the ground box still touches the floor. That is not a landing: it gave a second full jump and let go of the key too late.
+    private const float LeavesGround = 0.1f;
+    private float airborneUntil;
     public int JumpNumber => jumpNumber;
 
     //Wall Jump
@@ -280,6 +283,7 @@ public class PlayerMovement : MonoBehaviour {
             // On his way up through a rope bridge he is not standing on it.
             ride = under != null ? under.GetComponentInParent<ICarries>() : null;
             if (under != null && under.usedByEffector && rb.linearVelocity.y > Mathf.Max(0f, climb, ride != null ? ride.Velocity.y : 0f, rode) + Thrown) { under = null; ride = null; }
+            if (Time.time < airborneUntil) { under = null; ride = null; }
             standing = under != null;
             if (under != null) {
                 LastOnGroundTime = physicsData.coyoteTime;
@@ -672,6 +676,7 @@ public class PlayerMovement : MonoBehaviour {
         //Ensures we can't call Jump multiple times from one press
         LastPressedJumpTime = 0;
         LastOnGroundTime = 0;
+        airborneUntil = Time.time + LeavesGround;
 
         float force = physicsData.jumpForce;
 
@@ -862,7 +867,9 @@ public class PlayerMovement : MonoBehaviour {
 
     private bool CanJump() {
         int allowedJumps = GameManager.Instance.activeRun.isDoubleJumpUnlocked ? physicsData.jumpAmount : 1;
-        return (LastOnGroundTime > 0 || jumpNumber < allowedJumps) && !state.IsBusy;
+        return (LastOnGroundTime > 0 || jumpNumber < allowedJumps)
+            // Not IsBusy: a blow must not swallow the jump pressed with it.
+            && !state.IsDashing && !state.IsUsingAbility && state.CurrentState != PlayerStateType.Dead;
     }
 
     private bool CanWallJump() {

@@ -360,6 +360,8 @@ public class GameManager : MonoBehaviour {
                     break;
                 }
             }
+            foreach (ReturnPoint point in FindObjectsByType<ReturnPoint>(FindObjectsSortMode.None))
+                if (point.PointId == activeRun.checkpointEntranceId) player.transform.position = point.transform.position;
         }
 
         yield return SceneFader.Instance.FadeIn(0.4f);

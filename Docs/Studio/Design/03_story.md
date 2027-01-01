@@ -32,15 +32,15 @@ Times are guesses. Top speed is 13.8 units a second [read], so the stops decide.
 | 0:16 | (1, 30) -> ground | A flame falls into a dead bird. It stands up | "That is me" | none | he stands -> control |
 | 0:20 | x 1 | Flat ground | Walk | `A` `D` `Walk` (LS) | as now -> x 6 |
 | 0:25 | x 14-19 | A step | Jump, hold | `Space` `Jump - hold it to go higher` (A) | as now -> on the step |
-| 0:35 | x 42 | Scavenger, **9 life: five blows, two of its openings** | Strike, wait for the beak | `LMB` `Strike` (X) | as now -> 3 swings or past it |
+| 0:35 | x 42 | Scavenger, **9 life: five blows, two of its openings** | Strike, wait for the beak | `LMB` `Strike` (X) | **now at (40, 9.5), over the bird, not at (34, 11) behind him** -> 3 swings or past it |
 | 0:50 | there | White sparks fly to him, the counter shows | The beaten leave sparks | none | |
 | 0:55 | where he is hurt | **The icon under the bar appears for the first time**: from his chest to its place, blinking with the line | Heal, and what that icon is | `F` `Hold to heal` (LB) | below 80%, nobody near -> held 0.6 s |
 | 1:20 | hearth x 63 | Cold bowl, the **Old Bird** grey with frost | Fire = rest | `E - Light the fire` (RB) | in reach -> pressed. Free |
-| 1:25 | same picture | The frost runs off her. **She lifts her head to one orange light, far, high right** (D4) | **The goal** | `The King took our fire.` / `Bring it back, or we all freeze.` | fire catches, or he passes x 70 without it -> 2 presses. Raises `told_goal` |
+| 1:25 | same picture | The frost runs off her. **She lifts her head to one orange light, far, high right** (D4) | **The goal** | `The King took our fire.` / `Bring it back, or your daughter freezes.` | fire catches, or he passes x 70 without it -> 2 presses. Raises `told_goal` |
 | 1:45 | x 80 | Pigeon hangs over his head, wings up | Strike up | `W` + `LMB` `Strike up` (LS up + X) | **only while it hangs over him (0.8 s), time does not stop; comes back each time it hangs** -> it dies, or 3 upward blows. Gone for good at x 86 |
 | 2:00 | x 87-133 | Thorns, then a scavenger with the thorns behind him | Practice | none | |
 | 2:40 | x 140-175 | Sleeping bird, roots, E5 | **Less life, harder blows** | (c) | |
-| 3:40 | x 173-182 | Washing, a bell, a tray, warm light from below | Down is the way, people are there | `The hanging town lies below. Jump in.` | as now -> he falls |
+| 3:40 | x 173-182 | Washing, a bell, a tray, warm light from below | Down is the way, people are there | `The hanging town lies below. Jump in.` | **only after `hook_seen`** (E5 dead, or he is past x 175); never while the roots are shut or E5 lives -> he falls |
 | 3:55 | arrival net | Card. A lit window, **the Boy in front of it** | Someone lives here | `The Hanging Town` / `Nobody here has touched the ground in years` | as now |
 | 4:00 | bell (22.5, 14) over the net | A bell in reach | Bells answer from above | see "The bell" below | |
 | 4:10 | (34.5, 13) | The **Boy**, stones on his legs | Weight decides who stays | 2 boxes | E -> 2 presses |
@@ -58,7 +58,7 @@ Times are guesses. Top speed is 13.8 units a second [read], so the stops decide.
 - On the net: **nothing**, until he strikes the bell from the side. It rings and swings; then `S` + `LMB` `Jump, strike down` (LS down + X), until he has bounced once or left the net. Raises `bell_learned` (new).
 - Who never touched it gets the same words once at perch 0 (41, 42), where he needs them.
 
-**Names and small words:** the coins are **sparks** everywhere (talisman texts still say "lumens"). First death only: `Your sparks lie where you fell.` The word "light" means fire only, never "not heavy".
+**Names and small words:** the coins are **sparks** everywhere (talisman texts still say "lumens"). No line at the first death (the daughter took its words). The word "light" means fire only, never "not heavy".
 No word about the wax door (D8).
 
 **Windows** (D3): Boy's, Washer's and the three in the hall burn from the start. Baker's: 10 sparks. Rope Man's (market right): after the Weigher. Torn house: after the Bell Line. House 8: `birds_3`. All others stay dark for good: sixty became four.
@@ -84,19 +84,18 @@ It takes **40, and never leaves him under 25**. From full life: 60%, blow 3 inst
 - What the 40 bought: harder blows, a burning way, sparks for a window two minutes later.
 
 ## (d) The opening
-Four lines on black before the fall, in the way `LastWords.cs` already writes. A key skips one line, held it skips all. About 14 s.
+Five lines on black before the fall, in the way `LastWords.cs` already writes. A key skips one line, held it skips all. About 17 s.
 
 1. `THE KING TOOK THE FIRE.`
 2. `THE COLD CAME. YOU FROZE TO DEATH.`
-3. `ONE SPARK FELL INTO YOU.`
-4. `GET UP.`
+3. `YOU HELD YOUR DAUGHTER. SHE LIVES.`
+4. `ONE SPARK FELL INTO YOU.`
+5. `GET UP.`
 
-During the fall only the flame is shown; his body already lies at x 1. Flame in, one second of nothing, he stands. (Today he falls in whole, which contradicts line 3.) If this is late, the four lines go in alone.
+During the fall only the flame is shown; his body already lies at x 1. Flame in, one second of nothing, he stands. (Today he falls in whole, which contradicts line 4.) If this is late, the five lines go in alone.
 A cutscene of five stills in our own pixels can later lie behind the same words.
 
-**If the owner says yes to the daughter:**
-- Opening, between lines 2 and 3: `YOU HELD YOUR DAUGHTER. SHE IS STILL ALIVE.`
-- Old Bird, second box: `Bring it back, or your daughter freezes too.`
+**Decided by the owner, 2027-01-01: he climbs for his daughter.** Line 3 and the Old Bird's second box carry it. Nobody else names her before the Weigher is beaten; where she is and how it ends is not written yet.
 
 ## (e) The people
 **What happened** (D11): no fire, no bread. The town asked the bread-weigher to choose who could stay. Who was not heavy enough went down a rope into the fog. Sixty became four. She never stopped.
@@ -115,7 +114,7 @@ A cutscene of five stills in our own pixels can later lie behind the same words.
 
 | Asset | speakerName | voice | sentences | State, flag |
 |---|---|---|---|---|
-| OldBird_1 | Old Bird | VoiceOld | The King took our fire. \| Bring it back, or we all freeze. | first. Raises `told_goal` (new) |
+| OldBird_1 | Old Bird | VoiceOld | The King took our fire. \| Bring it back, or your daughter freezes. | first. Raises `told_goal` (new) |
 | OldBird_2 | Old Bird | VoiceOld | I am warm now. Go. The town is below. | `told_goal` |
 | OldBird_3 | Old Bird | VoiceOld | More birds pass here now. They fly up. | `birds_3` (new) |
 | Boy_1 | Boy | VoiceBird | The Weigher puts us all on her scale. \| Not heavy enough? You must leave. I carry stones. | first |
@@ -153,14 +152,14 @@ If he never steps onto the left pan in the first 3 s, moment 2 waits until his p
 
 **The Bell Line at its end: a sign, no power.** All its bells ring once from first to last, the torn house lights up gold. Two seconds of nothing. Then **one bell answers from far down in the fog.** No words. Somebody is down there and heard it; the street below really is full of bells [read]. The board shows time, falls, best; without a fall `NOT ONE FALL`.
 
-**Close to others** [own]: Dark Souls (a tired one by a fire gives the goal): she says two lines, never mocks, the word "bonfire" is never used. Hollow Knight (an emptied town that fills): ours hangs, is orange, and shares a guilt. Ori (stolen light, big bird): the daughter would bring us closer. Ours, as far as I know: stones to be heavy enough, a boss who weighs herself last, sparks that light windows, giving life to hit harder.
+**Close to others** [own]: Dark Souls (a tired one by a fire gives the goal): she says two lines, never mocks, the word "bonfire" is never used. Hollow Knight (an emptied town that fills): ours hangs, is orange, and shares a guilt. Ori (stolen light, big bird): the daughter brings us a little closer: keep her out of every picture with the big bird. Ours, as far as I know: stones to be heavy enough, a boss who weighs herself last, sparks that light windows, giving life to hit harder.
 
 ## (g) Word budget
 Counted from the words above; key caps, life bar and map label not counted. **Ceiling 200.**
 
 | Part | Words |
 |---|---|
-| Opening | 19 |
+| Opening | 25 |
 | Lessons in Emberfall, with the word at the hole | 20 |
 | The bell | 3 |
 | Prompts (fire 3, bird 6, lamp 5, rest 1) | 15 |
@@ -171,10 +170,10 @@ Counted from the words above; key caps, life bar and map label not counted. **Ce
 | Weigher | 10 |
 | Dash card and key | 5 |
 | Boy in the last hall | 15 |
-| **Everything, first visit** | **194** |
-| The least (no talk in the market or at the fire, no lamp, no bell, no rest) | 105 |
+| **Everything, first visit** | **200** |
+| The least (no talk in the market or at the fire, no lamp, no bell, no rest) | 111 |
 
-The first death adds 6: exactly 200. The daughter's two lines add 9, so then the word at the bell and the first-death line must go. Optional later: hard fight prompt 6.
+The daughter adds 6 (both lines were shortened for it), so the first-death line is gone and the word at the bell stays. **The budget is full:** a new word needs an old one to go, also the hard fight prompt (6).
 
 ## (h) What needs new code, by the steps of D13
 "None" = words or values in parts that exist.
@@ -184,7 +183,7 @@ The first death adds 6: exactly 200. The daughter's two lines add 9, so then the
 | 1 | `E - ...` prompts show RB with a pad | `InteractPrompt`: the switch `Lessons` has |
 | 1 | King lines silent until the Weigher is beaten | `KingWatch`: one test of `defeatedBosses` |
 | 1 | `E - Rest` free in the town | none for the price (0); the builder must set it |
-| 2 | Opening, four lines | small: a screen like `LastWords` before the first control |
+| 2 | Opening, five lines | small: a screen like `LastWords` before the first control |
 | 2 | Only the flame falls | small component |
 | 2 | Walk, Jump, Strike, hole words | none |
 | 2 | `Strike up` | `Lessons`: a lesson bound to a hanging pigeon; needs the pad label for `W` |
@@ -195,7 +194,6 @@ The first death adds 6: exactly 200. The daughter's two lines add 9, so then the
 | 2 | `Wake the bird (takes 40 life)` | `HungryLamp`: what it must leave, and the new words |
 | 2 | Roots burn by a blow; `Less life. Harder blows.` | small, both |
 | 3 | `Jump, strike down` | `Lessons`: begins with a struck bell |
-| 3 | `Your sparks lie where you fell.` | one line after the first return, needs a flag |
 | 4 | Boy_1, Baker_1, RopeMan_1, Washer_1 | none: `Dialogue`. The place list needs the kind "person" |
 | 4 | Baker_2, RopeMan_2, Washer_2 | none: `afterBossId` = `Weigher` |
 | 4 | RopeMan_3, Washer_3 | none: `giftId` = `birds_3`, no gift |

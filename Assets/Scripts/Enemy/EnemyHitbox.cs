@@ -53,7 +53,9 @@ public class EnemyHitbox : MonoBehaviour {
 
     // Away from whoever struck. Thorns that a creature laid far from itself throw him out of the thorns, not towards wherever it happens to be.
     private Vector2 From() {
-        Vector2 whose = transform.root.position, here = bodyCollider.bounds.center;
+        // The body that moves, not the prefab's root: many birds walk as a child while the root stays where they were born.
+        Rigidbody2D body = bodyCollider.attachedRigidbody;
+        Vector2 whose = body != null ? body.position : (Vector2)transform.root.position, here = bodyCollider.bounds.center;
         return (whose - here).sqrMagnitude > Far * Far ? here : whose;
     }
 
