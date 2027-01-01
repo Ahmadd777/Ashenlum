@@ -151,10 +151,18 @@ swap('PixelWorldBuilder.cs',
                 if (e.size != null && e.size.Length == 2) { r.drawMode = SpriteDrawMode.Tiled; r.size = new Vector2(e.size[0], e.size[1]); }
                 if (e.follow != null && e.follow.Length == 2) MireAssets.Set(r.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(e.follow[0], e.follow[1]), "anchor", new Vector2(e.anchor[0], e.anchor[1]));
                 if (e.frames == null || e.frames.Length < 2) continue;
-                MireAssets.Set(r.gameObject.AddComponent<Flicker>(), "target", r, "each", e.seconds, "frames", e.frames.Select(f => (Object)AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + "/" + f + ".png")).ToArray());
+                MireAssets.Set(r.gameObject.AddComponent<FarLight>(), "target", r, "each", e.seconds, "frames", e.frames.Select(f => (Object)AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + "/" + f + ".png")).ToArray());
             }
         }
         // What lies deeper than any picture is one dark colour,'''))
+swap('PlaceBuilder.cs',
+ ('private class Piece { public string file; public float[] at; public int order; public float follow; }', 'private class Piece { public string file; public float[] at, far, anchor; public int order; public float follow, seconds; public string[] frames; }'),
+ ('"anchor", new Vector2(p.at[0], p.at[1]));\n', '''"anchor", new Vector2(p.at[0], p.at[1]));
+            // Far away it goes along differently sideways and upwards, and is measured from one place where he sees it.
+            if (p.far != null && p.far.Length == 2) MireAssets.Set(r.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(p.far[0], p.far[1]), "anchor", new Vector2(p.anchor[0], p.anchor[1]));
+            if (p.frames != null && p.frames.Length > 1)
+                MireAssets.Set(r.gameObject.AddComponent<FarLight>(), "target", r, "each", p.seconds, "frames", p.frames.Select(f => (Object)Load(f)).ToArray());
+'''))
 swap('FirstArea.cs',
  ('    [MenuItem("Ashenlum/First area/2 Paint")]\n', open(HERE + '/StepTwo.txt', encoding='utf-8').read() + '\n    [MenuItem("Ashenlum/First area/2 Paint")]\n'))
 
@@ -165,7 +173,8 @@ copies += [(A + 'Emberfall/thorns.png', W + 'thorns.png')] + [(A + f'story/king_
 copies += [(A + f'Town/{f}.png', W + f'town_{f}.png') for f in ('washing', 'bell', 'tray', 'rope')]
 for f in glob.glob(A + 'Town/*.png'):
     to = 'Assets/Sprites/Pixel/Places/Town/' + os.path.basename(f)
-    if os.path.exists(to): copies.append((f, to))               # the nine new rope lengths come with step 3
+    copies.append((f, to))
+copies += [(A + f'story/king_light_{i}.png', f'Assets/Sprites/Pixel/Places/Town/king_light_{i}.png') for i in range(3)]
 for f in glob.glob(A + 'Town/throats/*.png'): copies.append((f, 'Assets/Sprites/Pixel/Places/Throats/' + os.path.basename(f)))
 P = 'Assets/Sprites/Pixel/People/'
 copies += [(N + f'people/{n}.png', P + n + '.png') for n in ('OldBird', 'SleepingBird')]
@@ -197,7 +206,25 @@ notes['Tools/art/pixel/extras_Emberfall.json'] = dict(pieces=[
  dict(file='town_washing', at=[165.8125, 8 - 49 / 16], order=-5), dict(file='town_bell', at=[171.75, 10 - 94 / 16], order=-5),
  dict(file='town_rope', at=[181.9375, -24.], size=[2 / 16, 34.], order=-6), dict(file='town_tray', at=[180.375, -12 - 20 / 16], order=-5)])
 
-new = [f for f in glob.glob(HERE + '/*.cs')]; home = {'TimedClips.cs': 'Assets/Scripts/VFX/', 'Flicker.cs': 'Assets/Scripts/VFX/', 'OldBird.cs': 'Assets/Scripts/World/', 'SleepingBird.cs': 'Assets/Scripts/World/', 'HookTold.cs': 'Assets/Scripts/World/', 'FirstWords.cs': 'Assets/Scripts/UI/'}
+# The town: ropes that reach what they hang from, a higher roof on the lit house, and the King's light far away.
+# Running town.py again writes the old list: then this has to be done again too.
+p = 'Tools/art/pixel/place_Town.json'; town = json.load(open(p)); rope = json.load(open(A + 'Town/ropes.json', encoding='utf-8')); rest = town['pieces']; n = len(rest)
+if not any(x['file'] == 'king_light_0' for x in rest):
+    for new in rope['ropes'] + rope['near']:
+        if new.get('was'):
+            old = [x for x in rest if x['file'] == new['was'] and max(abs(x['at'][0] - new['at'][0]), abs(x['at'][1] - new['at'][1])) < .05]
+            if len(old) != 1: bad += 1; print('!! rope', new, len(old)); continue
+            rest.remove(old[0])
+    left = [x['file'] for x in rest if x['file'].startswith(('hang_', 'near_dark'))]
+    if left: bad += 1; print('!! ropes nobody replaces', left)
+    rest += [{k: x[k] for k in ('file', 'at', 'order') } | dict(follow=x.get('follow', 0.)) for x in rope['ropes'] + rope['near']]
+    gone = [x for x in rest if x['file'] == 'washing' and x['at'][0] == 18.5]; bad += len(gone) != 1; rest.remove(gone[0])
+    rest.append(dict(file='king_light_0', at=[94.64, 42.2687], order=-57, follow=0., far=[.881, .77], anchor=[79.6, 39.8], frames=[f'king_light_{i}' for i in range(3)], seconds=.45))
+    # Its higher roof is a picture only: from there he would reach the second bell and skip half of the Bell Line (كريم).
+    m = len(town['solids']); town['solids'] = [s for s in town['solids'] if s['name'] != rope['roof']['name']]; bad += m - len(town['solids']) != 1
+    notes[p] = town; print('town:', n, 'pictures, then', len(rest))
+
+new = [f for f in glob.glob(HERE + '/*.cs')]; home = {'TimedClips.cs': 'Assets/Scripts/VFX/', 'FarLight.cs': 'Assets/Scripts/VFX/', 'OldBird.cs': 'Assets/Scripts/World/', 'SleepingBird.cs': 'Assets/Scripts/World/', 'HookTold.cs': 'Assets/Scripts/World/', 'FirstWords.cs': 'Assets/Scripts/UI/'}
 for f in new:
     d = home[os.path.basename(f)]
     if not os.path.isdir(d): bad += 1; print('!! no folder', d)

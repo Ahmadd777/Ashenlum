@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // A few pictures one after the other, for ever: a small light far away.
-public class Flicker : MonoBehaviour {
+public class FarLight : MonoBehaviour {
     [SerializeField] private SpriteRenderer target;
     [SerializeField] private Sprite[] frames;
     [SerializeField] private float each = 0.45f;
