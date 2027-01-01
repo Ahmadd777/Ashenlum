@@ -19,3 +19,6 @@ using UnityEngine; using UnityEditor; using System.IO; internal class CommandScr
 ## Playing with the bench (the way that works, 2027-01-02)
 1. `bash Tools/watch/saves.sh keep`, once. 2. RunCommand: open MainMenu, `Playtest.Begin()`; wait 35 s. 3. RunCommand: `AudioListener.volume = .03f; FirstWords.Silent = true; Rig.Go("wait 1; new; ready; at 66 5.9; talk; shot here; say here");` 4. `cp Tools/watch/rig.sh Temp/` if it is gone (closing Unity empties Temp), then `bash Temp/rig.sh 100 300` waits for the end and prints the log. Pictures: `Temp/rig/<name>.png`. 5. Stop: `PlayerInput.Autoplay = null; isPaused = false; isPlaying = false`. 6. After 20 s `bash Tools/watch/saves.sh back`.
 Orders stand at the top of `Assets/Editor/Rig.cs`. `at x y` puts him there without asking whether there is rock or a net below: look at a picture before you call a loss of life a fault. `talk` turns all pages. Time there is not real time: never judge speed or smoothness with it.
+
+## Cold player in real time (round 3)
+One resident command after `Playtest.Begin()`: starts a new game, photographs the opening words into `round3/<name>/words_N.png`, pauses when he may move, logs the path, and lets `space` / `mouse1` of the hands turn a page (`e` does not reach an open conversation: tell the player). Set `who`.

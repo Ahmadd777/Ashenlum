@@ -1,0 +1,7 @@
+heal hint: Emberfall 55.0,5.9 life 60
+before death: Town 64.0,15.3 life 50
+woke after 2.9 s: Town 36.0,14.0 life 100
+settled: Town 36.0,13.8 life 100
+menu; continue returns True
+loaded: Town 16.5,8.7 life 100 slot 2 bird fed True
+done

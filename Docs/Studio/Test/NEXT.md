@@ -15,3 +15,9 @@ Known to fail in the version of round 2, do not report again: the first two.
 - Same two questions, compare with bundle A's answers.
 - Time to kill: the bird at x 42 at full life against the bird at x 171 while burning; expected 4.0 s and 1.7 s.
 - Hit pauses: short ones against .07 / .12.
+
+# Short round 4 (after the sleeping bird is repaired)
+Holds: bird looks and sounds alive, roots point back to it, start point after death checked, heavier blows near death, the bird leaves him with 30 life, newest pictures.
+- One new newcomer, full key list, no word about the bird or the roots. **Pass: wakes the bird by himself and reaches the town.** Then a new exe is built for the user.
+- Afterwards ask: what did the bird do to you, when do you hit hardest, why does he climb. Before: "I don't know. Nothing showed me" (round 3).
+- Look for anything the new pictures or the heavier blows broke. Death, menu, continue: where does he start?

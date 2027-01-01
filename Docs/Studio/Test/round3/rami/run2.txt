@@ -1,0 +1,31 @@
+run 1 start life 100 birds 4
+  3.8 Emberfall x37.5 life 100->80 nearest [Region] ember_kiwi_1 1.4
+  5.3 Emberfall x37.3 life 80->60 nearest [Region] ember_kiwi_1 1.4
+  5.7 killed [Region] ember_kiwi_1
+  9.8 killed [Region] ember_pigeon_1
+  15.4 Emberfall x124.3 life 60->40 nearest [Region] ember_kiwi_2 1.4
+  15.7 killed [Region] ember_kiwi_2
+  17.6 Emberfall x146.8 life 40->25 nearest [Region] ember_kiwi_4 24.2
+  19.8 killed [Region] ember_kiwi_4
+run 1 AT MARKET Town 62.1,15.3 life 25 lost 75 time 31.1
+run 2 start life 100 birds 4
+  3.8 Emberfall x36.0 life 100->80 nearest [Region] ember_kiwi_1 1.4
+  5.4 Emberfall x35.7 life 80->60 nearest [Region] ember_kiwi_1 1.6
+  5.7 killed [Region] ember_kiwi_1
+  9.8 killed [Region] ember_pigeon_1
+  15.2 Emberfall x124.4 life 60->40 nearest [Region] ember_kiwi_2 1.3
+  15.8 killed [Region] ember_kiwi_2
+  17.7 Emberfall x146.7 life 40->25 nearest [Region] ember_kiwi_4 24.1
+  19.8 killed [Region] ember_kiwi_4
+run 2 AT MARKET Town 62.0,15.3 life 25 lost 75 time 31.1
+run 3 start life 100 birds 4
+  3.8 Emberfall x36.0 life 100->80 nearest [Region] ember_kiwi_1 1.2
+  5.4 Emberfall x35.6 life 80->60 nearest [Region] ember_kiwi_1 1.4
+  5.7 killed [Region] ember_kiwi_1
+  9.8 killed [Region] ember_pigeon_1
+  15.3 Emberfall x124.2 life 60->40 nearest [Region] ember_kiwi_2 1.4
+  15.8 killed [Region] ember_kiwi_2
+  17.7 Emberfall x146.9 life 40->25 nearest [Region] ember_kiwi_4 23.9
+  19.8 killed [Region] ember_kiwi_4
+run 3 TIMEOUT Town 61.3,20.1 life 25 lost 75 time 120.0
+ALL DONE

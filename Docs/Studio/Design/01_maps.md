@@ -31,6 +31,7 @@ Ground at x 164-175 checked: flat, y -6, roof y 10 [R `Temp/geo`]. The shaft is 
 | # | What | Exactly | Why | It worked if |
 |---|---|---|---|---|
 | E-a | **A rim before the shaft.** Hall is not made longer: shaft and passage picture are fixed at x 180 | `FirstArea.Shape`: `Fill(map, rock, 174, -6, 175, -5)`: 2 wide, top at y -4. Then `world.py Emberfall ground`, then Paint | Nothing is pushed in, no bird walks in, and the hole now looks like a well, not like the old trap | Bird and player fight 60 s, neither falls |
+| E-a2 | **The hall ends at the shaft.** The ledge behind it is closed | `FirstArea.StepTwo`, after the rim: `Fill(map, rock, 184, -6, 188, 9)`. Then `world.py Emberfall ground`, Paint, bake the map | Holding right through the whole jump carried him over the hole to an empty ledge (x 184-189). Now he meets rock and slides into the well. Not rewarded: whoever only holds right would find it, and it would stand between the bird and the fall | 10 jumps with right held, from x 170 to 175.9: 10 falls, all land on the first net |
 | E-b | Scavenger E5 | x 171, y -6; **zone and patrol 166-173** (not 175: the rim). Seen over 8 units from the roots x 163 | زيد, D1 | seen before the roots burn |
 | E-c | Pigeon E2 | (80, 13), patrol 76-84. Notices at 9; fire x 63 is 13 away, Old Bird x 66 is 10 away | roof at 25 | nobody is attacked at the fire |
 | E-d | Scavenger E3 | **x 126, zone 118-133, patrol 124-131** (was 123, 116-133) | who jumps the thorns lands at x 118: then 8 units of room, not 3-5 | nobody is struck within 1 s of landing |
@@ -44,7 +45,7 @@ Ground at x 164-175 checked: flat, y -6, roof y 10 [R `Temp/geo`]. The shaft is 
 
 | Who | What |
 |---|---|
-| سامر, `throat.py` `abbey_town` | d = units under the middle. Roots stay readable down to **d -17** (today they are as good as black from about -26), their under sides with a thin warm rim, warmer the deeper. From **d 10** (today 16.6) the warm light of the town on the wood, first a few dots, then rings; at d 11-16 one rope and the edge of a tray. Between -17 and 10 nothing but night, as now |
+| سامر, `throat.py` `abbey_town` | d = units under the middle. Roots stay readable down to **d -17** (today they are as good as black from about -26), their under sides with a thin warm rim, warmer the deeper. From **d 10** (today 16.6) the warm light of the town on the wood, first a few dots, then rings; at d 11-16 one rope and the edge of a tray. ~~Between -17 and 10 nothing but night~~ **Out:** نور drew it from the roots to the town in three stretches (stone, brick with windows and lamps, the town's wood); no black is wanted any more |
 | آدم, `ThroatBuilder.FromEmberfall` | `dark` 12.5 -> **24**, as the lit passages have it: the town is loaded earlier, so nothing waits in the dark. Falling 24 units takes 1.2 s |
 | Result [C] | black for about 4.5 units, **.25 s** |
 
@@ -290,7 +291,7 @@ Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle
 | 8 | Stand on each perch and bell path for 30 s, foes awake | no foe within 4 |
 | 9 | Hold right from fire to lift through T1 | her warning is seen whole; no damage |
 | 10 | Wax door at 67 %, 66 %; then leave three ways | shut, melts, always out |
-| 11 | "Point at the King's light" at hearth, upper fire, last hall | 4 of 5 each |
+| 11 | "Point at the King's light" at hearth, upper fire, last hall. It is now a far pale tower with a small light, quieter than before | 4 of 5 each. If not: first the **light** stronger (not the tower), then one slow flare of it while the Old Bird speaks of it |
 | 12 | New players at the top of the lift | 3 of 5 go to the fire before the trays. If not: gate at x 82 |
 | 13 | Bell Line, good player | first finish after 15-80 falls; back in control < 0.5 s |
 | 15 | Emberfall: run right from the hearth without stopping, 5 times; then a new player | 5 of 5 stand before the lip unhurt; the new player says "thorns" before he jumps, 0 life lost |

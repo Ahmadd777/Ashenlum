@@ -71,3 +71,5 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | Waking the bird nearly dead, then the fall: best moment of both players | **Keep.** Nothing may be put between the bird, the one bird behind the roots and the jump |
 | | Dull: arches to the fire, town without foes | Open. Ask again when the Old Bird and the people of the town are in |
 | | Nobody noticed that less life hits harder | **The design had trusted a sentence, and led a whole man to the one tier that shows nothing.** New page `04_hook.md`. Checklist 3, 4 |
+| 01-01, آدم's bench | Right held through the whole jump: over the shaft, to an empty ledge x 184-189 | **Closed** (01 b, E-a2). Nothing may stand between the bird and the fall |
+| 01-01, نور on real screens | The King's light looked like a lamp post close by. The passage to the town had night in its middle | New far tower, same place and follow values; the passage is drawn all the way (01 b "The fall", test 11) |
