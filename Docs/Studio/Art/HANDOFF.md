@@ -63,3 +63,33 @@ One picture for the new pit of 01_maps.md b (x 107-111, floor -7). Taller, uneve
 - Cell 58x38, px 22, py 26. The 12 old names in the old order, then run_0..3, skid_0..1, peck_0..1. Reach 28 / 7 / 6 as before.
 - New clips to wire: run inside the attack, `Kiwi/Skid`, `Kiwi/Peck`. Times in `Clips_kiwi.json`. Hit shape again with `flesh.py`.
 - `small_foes.py` would draw the old one again: do not run it for Kiwi.
+
+# Fourth delivery: main menu, shop, merchant, icons, 2027-01-01
+Seen only in mock-ups, not in Unity.
+
+## Main menu (`samer/menu/`)
+- `Temp-MenuBG.png` (1920x1080) replaces `Assets/Sprites/Background/Temp-MenuBG.png`. The save slots and options panel use the same picture.
+- Optional movement: `layers/` + `layers.json` (680x380, laid at -20,-10; hero 4 pictures of .14 s, light 3 of .45 s).
+
+## Shop (`samer/shop/`, 7 files)
+- Same names and sizes, replace in `Assets/Sprites/Pixel/World/Shop/`. Transparency is NOT the same: the haze is gone, the amber panes are solid, wall edges moved a few dots. The floor is unchanged.
+- If old smooth pictures of `Sprites/World/Shop` still show in the scene, switch them off.
+
+## Merchant (`dima/people/traveller_0..2.png`)
+- Replace `Assets/Sprites/Pixel/Things/One/traveller_0..2.png`. Same 64x100 cell, but he is now 50 dots high: lower the talk prompt above him if it floats.
+- His lowest row is one dot lower than the old one: check that he stands on the floor line.
+- `traveller` in `Tools/art/pixel/singles.py` would draw the old one again.
+
+## Icons (`dima/icons/`, same folders as `Assets/Sprites/Icons/`)
+- `Items.png` (same cell order), 10 single pictures, and `Health/Icon_Health_Shell.png` for the save slots.
+- 32x32 dots enlarged 8 times. Set Filter Mode to Point and compression to None, or they blur.
+- The coin is now a pale spark, not a flame. Sparks that fly to the hero should take its colours.
+- The slots of the inventory may be too close together for the new frames.
+
+## Look at it in the game
+Menu, save slots, shop with the merchant, inventory. Send نور real screens of these four.
+
+## Added to the third delivery, later the same day
+- `dima/Kiwi.png`: only `skid_0` and `skid_1` changed (legs braced ahead). If `flesh.py` makes their hit shape, cut it at column 42 of the cell: what lies beyond is flying dirt, not the bird.
+- `samer/Town/`: `house_wicker`, `house_torn`, `house_lit`, `house_clay`, `market`, `door_post`. Lighter behind the hero, whose cloak was lost there. Same names, sizes and transparency. Import these six again if the town is already in.
+- **Kiwi: the sheet for the game is the one in `Docs/Studio/Animation` (يزن), not `dima/Kiwi.png`.** It holds ديما's pictures and تالا's new movements. Ours over it would lose them.

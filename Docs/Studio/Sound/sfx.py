@@ -180,25 +180,43 @@ def snout(sec, pts, f0, wet_=.9, size=1.15, loudn=1.):
     """Air forced through a wet nose, with a grunt under it."""
     x = band(noise(sec), 180, 5000, 1) * (.5 + wet_ * lazy(sec, 75, -.5, 1)); f = slide(sec, f0); b, g = glottis(f, .05, .3, .6, .35); x = x * (.5 + g) + b * .8
     w = slide(sec, pts); y = .7 * moving(x, 330 / size, 120) + 1.1 * moving(x, w / size, 240) + .5 * moving(x, w * 2.1 / size, 420) + .2 * moving(x, 2700, 600); y = band(y, 130, None, 2); return y / (np.abs(y).max() + 1e-9) * loudn
-def bristle(sec, rate=40, a=.1, b=1.): return chunk('rattle', sec, .5, 350, 4200) * lazy(sec, rate, .1, 1) * np.linspace(a, b, n(sec))
+def bristle(sec, rate=40, a=.1, b=1.): h = chunk('rattle', sec, .5, 350, 4200) * lazy(sec, rate, .1, 1); return (.35 * h + .9 * grain(sec, 170, 170)) * np.linspace(a, b, n(sec))   # a little hair, mostly the seed that runs out of it: its mark in every sound
 @sound(-31, 6, .14, 1.2, 4800)
 def KiwiStep():   # a round weight on two short legs, and every hair of it moves
-    k = R(.88, 1.12); return mix((die(blow('boxlow', 1.25 * k, .25), .06), .9, 0), (die(blow('hidesoft', 1.25 * k, .2), .04), .5, 0), (die(rec('shake', .25, .12, 0, 180, 2200), .04), .4, 0), (chunk('cabasa', .09, .33, 500, 4200) * hit(.09, .02, .03), .28, .015))
+    k = R(.88, 1.12); return mix((die(blow('boxlow', 1.25 * k, .25), .06), .9, 0), (die(blow('hidesoft', 1.25 * k, .2), .04), .5, 0), (die(rec('shake', .25, .12, 0, 180, 2200), .04), .4, 0), (grain(.14, 110, 30), .3, .015))
 @sound(-23, 3, .2, 1.5, 4800)
-def KiwiAlert():  # two sniffs: it has him
-    k = R(.92, 1.1); return mix((snout(.13, [(0, 700 * k), (.13, 1150 * k)], [(0, 88), (.13, 96)]) * swell(.13, .03, .05), .8, 0), (snout(.2, [(0, 750 * k), (.2, 1350 * k)], [(0, 92), (.2, 110)]) * swell(.2, .03, .07), 1, .2), (bristle(.25, 50, .2, 1) * swell(.25, .05, .1), .25, .26))
-def _kiwi(s):     # the snout fills, the hair stands up, a foot tears the ground
-    k = R(.94, 1.08); foot = lambda: mix((die(chunk('sand', .12, .35, 200, 2400), .04), .7, 0), (die(blow('boxlow', 1.2, .2), .05), .9, 0)); return mix((snout(s, [(0, 480 * k), (s, 1250 * k)], [(0, 84 * k), (s, 150 * k)], 1.) * grow(s, .2, 1.7), 1.1, 0), (bristle(s, 60, .35, 1.) * grow(s, .5, 1.), .8, 0), *[(foot(), .5 + .3 * q, s * q) for q in (.1, .38, .64, .86)])
-@sound(-17, 4, .1, 1.3, 5000)
-def KiwiTell(): return _kiwi(.75)
-@sound(-17, 4, .16, 1.3, 5200)
-def KiwiAttack(): # let go: a grunt and the whole ball of it
-    k = R(.9, 1.1); return mix((die(blow('hide', .9 * k, .3), .08), .7, 0), (snout(.36, [(0, 1150 * k), (.36, 480)], [(0, 128 * k), (.36, 66)], .7) * swell(.36, .008, .26), 1, 0), *[(mix((die(blow('boxlow', 1.15 * k, .2), .05), 1, 0), (die(rec('shake', .25, .1, 0, 200, 2200), .03), .5, 0)), .55 - .1 * i, .07 + .085 * i) for i in range(4)], (bristle(.4, 70, 1, .2), .3, 0))
+def KiwiAlert():  # Notice, .50 s: seeds fall out of the open bill, the head flies up (.08) on one sniff, and a longer one once it looks at him (.23)
+    k = R(.92, 1.1); return mix((grain(.1, 120, 60), .3, 0), (snout(.13, [(0, 700 * k), (.13, 1150 * k)], [(0, 88), (.13, 96)]) * swell(.13, .03, .05), .8, .04), (snout(.22, [(0, 750 * k), (.22, 1350 * k)], [(0, 92), (.22, 110)]) * swell(.22, .03, .07), 1, .23), (bristle(.3, 50, .3, 1) * swell(.3, .05, .1), .5, .16))
+def grain(sec, a=60, b=60, k=1.): # what it ate runs out of it again: single dry seeds on wood, never a beat in them. a, b: seeds a second at the start and at the end
+    N_ = int((a + b) / 2 * sec); u = np.sort(kit.rng.uniform(0, 1, N_)); at = sec * (u if a == b else (np.sqrt(a * a + (b * b - a * a) * u) - a) / (b - a)); y = np.zeros(n(sec + .05))
+    for q in at: x = die(chunk(('cabasa', 'shake')[int(kit.rng.integers(2))], .018, R(.3, .6) * k, 380, 2300), R(.002, .005)) * R(.15, 1) ** 1.5; m = n(q) - 1; y[m:m + len(x)] += x[:len(y) - m]
+    return fit(y, n(sec)) / (np.abs(y).max() + 1e-9)
+@sound(-17, 4, .07, 1.1, 5000)
+def KiwiTell():    # .75 s. The bill snaps up, one breath is drawn in through a wet nose without a stop, seeds run out faster and faster, one foot finds its hold
+    s = .75; k = R(.96, 1.06); foot = lambda: mix((die(chunk('brick', .1, .5, 200, 2200), .035), .7, 0), (die(blow('boxlow', 1.2, .2), .05), .8, 0))
+    x = snout(s, [(0, 560 * k), (s, 1700 * k)], [(0, 96 * k), (s, 190 * k)], .35); return mix((x * grow(s, .34, 1.5, .012), 1.1, 0), (mix((die(blow('slit', .95 * k, .12), .025), 1, 0), (grain(.12, 260, 60), .7, .01)), .45, 0), (air(s, [(0, 520 * k), (s, 1500 * k)], .5) * grow(s, .2, 1.7, .012), .7, 0), (grain(s, 110, 280) * grow(s, .6, 1., .012), .9, 0), (foot(), .45, .12), (foot(), .6, .50))
+@sound(-18, 4, .1, 1.2, 5200)
+def KiwiAttack():  # the breath let go, in the first moment of the run. Its feet are KiwiRun
+    k = R(.92, 1.1); return mix((die(blow('hide', .9 * k, .3), .08), .7, 0), (snout(.3, [(0, 1250 * k), (.3, 480)], [(0, 150 * k), (.3, 70)], .6) * swell(.3, .008, .24), 1, 0), (air(.35, [(0, 260), (.05, 760 * k), (.35, 200)], .8) * swell(.35, .012, .3), .6, 0), (grain(.35, 240, 120), .7, 0))
+@sound(-17, 4, .07, .9, 5200)
+def KiwiRun():     # .66 s, as long as the code runs: a foot on planks every .1 s (run_0 and run_2 in the sheet), seven of them, near leg and far leg; seeds all the way
+    s = .66; k = R(.94, 1.06); foot = lambda a: mix((die(blow('boxlow', 1.45 * a, .16), .03), .7, 0), (die(blow('log', .66 * a, .14), .03), .6, 0), (die(blow('slit', .72 * a, .1), .02), .5, .002), (die(blow('hidesoft', 1.2 * a, .14), .03), .6, 0), (die(chunk('brick', .05, .7, 400, 3200), .012), .35, .006))
+    return mix(*[(foot(k * (1., 1.13)[i % 2] * R(.98, 1.02)), (1., .78)[i % 2], .1 * i) for i in range(7)], (grain(s, 170, 170), .8, 0), (air(s, [(0, 300), (s, 420)], .8) * swell(s, .05, .1), .3, 0))[:n(s + .05)]
+@sound(-19, 4, .12, 1.2, 5000)
+def KiwiSkid():    # it stops dead. Both feet strike at .03 and stand; the planks take the weight and groan until the body has swung furthest (.35), splinters, a fistful of seed thrown ahead. Ends at .58, when it lets go
+    k = R(.93, 1.08); two = mix((die(blow('boxlow', 1. * k, .25), .06), 1, 0), (die(blow('log', .6 * k, .2), .05), .6, .002), (die(blow('slit', .7 * k, .12), .03), .5, .012), (die(blow('hidesoft', 1. * k, .2), .05), .6, .012))
+    return mix((die(chunk('brick', .05, .6, 300, 2600), .03), .35, 0), (two, 1.2, .03), (chunk('brick', .14, .45 * k, 200, 2600) * hit(.14, .004, .05), .9, .03), (rope(.5, [(0, 70), (.32, 22), (.5, 10)], .36 * k, 170, 2000) * swell(.5, .02, .25), .6, .05), (debris(.3, 9, 'slit', 250, 2600, .3, (.6, 1.3)), .35, .04), (grain(.55, 280, 12), .8, .03), (snout(.2, [(0, 760 * k), (.2, 420)], [(0, 110), (.2, 70)], .6) * swell(.2, .03, .15), .3, .22))
+@sound(-31, 4, .08, .9, 4600)
+def KiwiTurn():    # .24 s: the body comes round, one foot down at .13, the other at .21
+    k = R(.92, 1.1); foot = lambda a: mix((die(blow('boxlow', 1.4 * a, .16), .035), .8, 0), (die(blow('hidesoft', 1.3 * a, .14), .03), .6, 0), (die(blow('slit', .8 * a, .08), .014), .3, 0)); return mix((cloth(.16, 260, 2000, 60, .3), .7, 0), (grain(.22, 120, 60), .5, 0), (foot(k), .8, .13), (foot(1.12 * k), 1., .21))
+@sound(-31, 6, .08, .9, 4400)
+def KiwiPeck():    # the bill on a plank, two or three seeds roll
+    k = R(.9, 1.12); return mix((die(blow('slit', .85 * k, .1), .018), 1, 0), (die(blow('box', 1.3 * k, .1), .025), .5, 0), (grain(.16, 24, 10), .4, .03))
 @sound(-19, 4, .16, 1.4, 5200)
-def KiwiHurt(): k = R(.9, 1.12); s = R(.2, .27); return mix((snout(s, [(0, 1000 * k), (.05, 1500 * k), (s, 700)], [(0, 150 * k), (.05, 215 * k), (s, 120)], .5) * swell(s, .005, s * .7), 1, 0), (die(blow('box', 1.1 * k, .15), .05), .4, 0), (bristle(.2, 80, 1, .1), .35, .01))
+def KiwiHurt(): k = R(.9, 1.12); s = R(.2, .27); return mix((snout(s, [(0, 1000 * k), (.05, 1500 * k), (s, 700)], [(0, 150 * k), (.05, 215 * k), (s, 120)], .5) * swell(s, .005, s * .7), 1, 0), (die(blow('box', 1.1 * k, .15), .05), .4, 0), (bristle(.26, 80, 1, .1), .7, .005))
 @sound(-17, 3, .24, 1.8, 4800)
-def KiwiDeath(): # the air goes out, it rolls over, the hair lies down
-    k = R(.92, 1.06); s = 1.; return mix((snout(s, [(0, 1300 * k), (.15, 900), (s, 330)], [(0, 190 * k), (.15, 120), (s, 42)], 1.) * swell(s, .006, .9), 1, 0), (die(blow('boxlow', .85, .4), .12), .9, .42), (die(blow('hide', .8, .4), .12), .6, .42), (die(blow('boxlow', 1., .3), .08), .5, .62), (die(blow('hidesoft', 1., .3), .08), .5, .76), (bristle(.8, 30, 1, .0), .4, .4))
+def KiwiDeath(): # Dead, .82 s: the breath goes, the knees fold (.22), the body is down (.29), the bill lies on the planks (.35 and .42), and the last seed runs out of it
+    k = R(.92, 1.06); s = .5; return mix((snout(s, [(0, 1300 * k), (.12, 900), (s, 330)], [(0, 190 * k), (.12, 120), (s, 46)], 1.) * swell(s, .006, .42), 1, 0), (die(blow('hidesoft', 1., .2), .05), .5, .22), (die(blow('boxlow', .85, .4), .12), .9, .29), (die(blow('hide', .8, .4), .12), .7, .29), (die(blow('slit', .85 * k, .12), .025), .5, .35), (die(blow('slit', .75 * k, .12), .03), .7, .42), (die(blow('box', 1.2, .15), .04), .4, .42), (grain(.85, 190, 3), 1., .02))
 
 def rope(sec, rate, pitch=.3, lo=120, hi=2400): # a cord under load: it sticks and slips
     y = creak(sec, rate, (190, 430, 900), .5); y = y / (np.abs(y).max() + 1e-9); q = fit(rec('guirolong', pitch, sec, .1, lo, hi, start=None), n(sec)); return .7 * y + .6 * q

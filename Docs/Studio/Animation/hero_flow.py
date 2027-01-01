@@ -190,9 +190,9 @@ def blows(M, C):
 # ---------- everything else
 def rest_of(M, C):
     # standing for long: once in a while the head snaps round like a crow's, holds, and snaps back
-    idle = M['idle'].poses; n = [90] * 3 + [260, 50, 420, 50, 90, 90]; kd = ['L', 'L', 'U', 'U', 'F', '-L', 'F', 'L', 'L']
+    idle = M['idle'].poses; n = [90] * 3 + [260, 50, 420, 50, 90, 90]; kd = ['L', 'L', 'U', 'U', 'f', '-L', 'f', 'L', 'L']      # f: the front with slanted sockets, only here (Nour)
     def snap(ms):
-        i = int(np.searchsorted(np.cumsum(n), ms, 'right')); i = min(i, 8); p = K(STAND); k = kd[i]; p['kind'] = k; p['head'] = p['head'] + {'U': (-.5, -1), '-L': (-3, 0), 'F': (1, 0), 'L': (0, 0)}[k]; return p
+        i = int(np.searchsorted(np.cumsum(n), ms, 'right')); i = min(i, 8); p = K(STAND); k = kd[i]; p['kind'] = k; p['head'] = p['head'] + {'U': (-.5, -1), '-L': (-3, 0), 'f': (1, 0), 'L': (0, 0)}[k]; return p
     M['idle_look'] = film(snap, n, copy.deepcopy(C['idle']), vel=lambda t: (52 + 16 * np.sin(t / 1.08 * 2 * np.pi), 0), flut=3, freq=1 / 1.08, fl=90)
     # hurt: thrown back off his feet, the cloak flies past him, then he catches himself
     a = K(hip=(0, -12.5), neck=(-6, -8), head=(-6, -11), kind='B', near=(9, -3, -45), far=(5, -5, -50), hn=(6.5, -8.5), hf=(-10, -9), blade=-62., flame='past', air=1, keep=1, long=19.); b = K(a, hip=(-1, -11), neck=(-7, -6.5), blade=-28., hn=(7, -6.5), hf=(-11, -4)); c = K(hip=(-2, -7), neck=(1, -7), head=(-4, -7), kind='D', near=(6, .5, 0), far=(-6, .5, 45), hn=(-6, 1), hf=(8, -2), blade=170., behind=1, flame='lean')

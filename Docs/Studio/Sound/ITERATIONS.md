@@ -41,3 +41,25 @@ Why the old voices beeped: the pictures (`Pictures/voices.png`) show one band ri
 13. A mistake of mine: I took what covers the sweep's warning in the mock fight for the tail of her own pain. Taken out one by one (`safety.py`): it is his blow.
 
 Pictures: `Pictures/weigher.png`, `signatures.png`, `world.png`. New tools: `cadence.py` (steps in a row), `apart.py` (are the warnings different things), `safety.py` (the compressor), `bank.py` (the loudness plan everything is mixed through), `make.py` (renders all, about 7 s).
+
+# Round three
+
+| | before | now |
+| --- | --- | --- |
+| Kiwi's warning under two of his blows, heard for (scene of four fights / its own scene with town music) | 50 % / 56 % | 62 % / 88 % |
+| Likeness of kiwi's and carrion bird's warnings (1 = the same) | .86 | .75 |
+| Carrion bird, pigeon, kiwi, weaver known from their other kinds of sounds | 96, 100, 96, 77 % | 96, 100, **58**, **69** % |
+| Sleeping bird, sound left in the silence from 1.4 s | -35.8 dB, louder than the wind (-37) | -51 dB |
+
+14. Kiwi. The carrion bird's neck had been slowed to 7-16 pulses a second in round two, and the kiwi's snort shook at about 10: two warnings with one beat. The kiwi now draws one breath without a stop, rising, and dry seed runs out of it (ديما drew it cut open and sewn up, always losing grain). The seed is in every sound it makes instead of the bristles. First too bright: it took the weaver's place (62 %), moved down to 0.4-2.3 kHz: 69.
+15. Its warning began so softly that under a blow nothing stood out for .35 s. Now the bill snaps up with a clack at 0.
+16. Run: one sound of six feet instead of six calls, so the beat cannot drift. Its old attack had four feet of its own at .085 s: taken out.
+17. Habits made again: shorter, smaller rooms, a lower lid, six takes. The Boy's stone had a hop in it that his pictures do not have at that moment: out.
+18. Sleeping bird against the table in 03_story i: three things did not match. The tail of the feathers ran into the silence; the crackle did not cross (now left to right, 3 dB, still slight); the sparks clumped (now even, each a little higher). The rest was left as it was. Its preview had no music, so nobody could hear it step back: it has now.
+
+Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own clips, the Old Bird, the kiwi).
+
+# Round four: the pictures lead
+19. Old Bird. My clock was three times too slow for her 2.3 s. FrostRun 2.0 -> .72 s (.17 to .89), the note there within .4 s and 9 dB down 1.35 s after its start. First the fire covered the frost (2 dB over it): fire 2 dB down and quick to settle, frost 3 dB up: 6-21 dB over it. Her voice lies 31 dB over the note, fire and music in its loud moments.
+20. Kiwi. Seven feet in .66 s. Skid: the pictures stand still, so the long scrape is out: two feet strike, the planks groan while the body swings. Death: the body was .13 s late, now down at .29 with dead_4. The pecks were on the wrong picture (bill up). New: KiwiTurn.
+21. Films with sound (`film.py`): every event on the first frame of its picture, found again in the finished file by correlation.

@@ -89,3 +89,26 @@ Enemies
 27. Filmed beside the old ones on the same paths; weaver hung too high for the picture, lowered.
 Numbers: old pictures identical in all three sheets, no loose dots. Outline change while the warning is held: Scavenger .08-.13, Weaver .16-.25, Pegion .19-.28; accent .27-.37 / .35-.49 / .28-.35. The pigeon's accent is the weakest.
 28. Preview showed that my rule (vy < -17) gave the heavy landing after EVERY jump, 335 ms on his hand: slow. Now only after half a second at full fall speed; a jump ends in `land_soft` (170 ms).
+
+## Round 3: idle_look, the five people, the Weigher
+29. `idle_look` front skull: own skull `f`. Inner upper corner of both sockets gone, left side of the beak in bone shadow. Old against new at 8 times: the elephant is a crow. `turn` and `turn_stand` keep `F`. Diff: 8 pictures in Hero, 8 in HeroHot (idle_look_4 and _6, four weapons), nothing else.
+30. People: ديما's five functions copied with more strings to pull. Proof before moving anything: strings at rest give her 16 pictures dot for dot (the Washer's drip was one dot off, mended).
+31. Old Bird, ash: first claw was a dark leg before a dark leg, and the ash moved by two dots. Not readable. Now the raised leg is pale with open toes, goes out far, and drags a heap up to her.
+32. Old Bird, thaw: the warm edge of the melting frost was too thin (.07 to .12); the last frost went in one picture, now it melts while she turns to the fire. Open beak was a fat beak: thinner lower half, wider gap.
+33. Head turns (Boy, Baker, Rope Man): the picture in the middle was as thin as a pin. Never narrower than .7 now.
+34. Boy with coat: his feet hung so low that he hardly left the boards. Feet drawn up.
+35. Baker: the crust of the loaf crawled while it moved. It moves by whole dots now.
+36. Rope Man: the big lean left the cell on the left. He sits deeper and pulls from the hips instead, rope up by 5 dots.
+37. Washer: drops fell through the wood of the tub, now they end in a ring on the water; twisted coat came out in front of the rim, now behind it.
+38. Waiting for the next rest took up to 9.8 s when he came near. Rests are now told apart (`out_`, `hold_`, `water_`), the way to them is hurried, and the habit goes on where it stopped.
+39. Weigher: her own body code with the head set on anew. Third aim picture for the pan before her.
+
+
+## Round 4: the two birds, the Kiwi
+40. Old Bird, thaw again: no gift, no sparks. Frost off, a look over her shoulder up to the King's light, held 1 s, then to him. The look was small in the whole hall: film has her enlarged in a corner.
+41. New `told_talk`, `told_wait`: between the thaw and the warm claws she had no picture to speak in.
+42. Sleeping bird: breath in the sleep tried in thought and left out, stone is stronger. First: crest floated off the neck, colour came as a straight flag. Crest tied to the nape, colour front slanted and ragged.
+43. Kiwi, walk_1 and walk_4: far foot behind and clear. Skid: legs apart, feet planted, body swings over them.
+44. Kiwi, run: four pictures between hers (6.4 dots each instead of 12.8); clip loops, because the code runs .66 s and hers ended at .60.
+45. Kiwi, new: turn, notice, hurt, dead. First versions had toes under the floor and the glint out of the cell; both mended.
+Numbers, Kiwi: run into skid changes .36 of the outline (before .50); heel on the ground at 9.0, 8.1, 8.8, 10.9 (rolls off) over 19 dots of way; skid feet on the same dots from .03 to .58. End of the warning into the run still .63.

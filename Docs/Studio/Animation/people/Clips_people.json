@@ -1,0 +1,2420 @@
+{
+"about": "frames and time go together: time[i] is how long frames[i] stands, in ms. loop true: round and round. events: ms from the start of the clip, sound is the name in Sound/. stopAt: from `ms` to `until` (one picture) the habit may break off into the clip named in `then`. He comes near in between: run on to the next one, but no picture longer than 45 ms (he hurries to put it down). After listen: wait (loop, same beginning of the name); while a line is being written: talk (loop); when he leaves: resume, then the habit goes on from the ms where it broke off. _back: the hero stands behind him and the sheet cannot be flipped.",
+"clips": [
+{
+"sheet": "OldBird",
+"clip": "OldBird/habit",
+"loop": true,
+"ms": 15490,
+"frames": [
+"frozen",
+"habit_0",
+"habit_1",
+"habit_2",
+"habit_3",
+"habit_4",
+"habit_5",
+"habit_6",
+"habit_7",
+"habit_8",
+"habit_9",
+"habit_10",
+"habit_11",
+"habit_12",
+"habit_13",
+"habit_14",
+"habit_15",
+"habit_16",
+"habit_17",
+"habit_18",
+"habit_19",
+"habit_20",
+"habit_21",
+"habit_22",
+"habit_23",
+"habit_24",
+"habit_25",
+"habit_26",
+"habit_16",
+"habit_27",
+"habit_28",
+"habit_29",
+"habit_30",
+"habit_31",
+"habit_32",
+"habit_33",
+"habit_34",
+"habit_35",
+"habit_36",
+"habit_37",
+"habit_38",
+"habit_39",
+"habit_2",
+"habit_40",
+"habit_41",
+"habit_42",
+"habit_43",
+"habit_44",
+"frozen"
+],
+"time": [
+1500,
+110,
+110,
+530,
+90,
+210,
+80,
+210,
+60,
+80,
+80,
+80,
+80,
+240,
+90,
+240,
+70,
+70,
+130,
+130,
+1830,
+820,
+140,
+140,
+140,
+2740,
+110,
+110,
+410,
+90,
+210,
+80,
+210,
+60,
+80,
+80,
+80,
+80,
+240,
+90,
+240,
+70,
+330,
+110,
+1210,
+150,
+150,
+150,
+1150
+],
+"events": [
+{
+"ms": 2900,
+"picture": "habit_8",
+"sound": "HabitAsh",
+"note": "the claw goes through the ash"
+},
+{
+"ms": 11280,
+"picture": "habit_32",
+"sound": "HabitAsh",
+"note": "the claw goes through the ash"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1500,
+"then": "listen"
+},
+{
+"ms": 14340,
+"until": 15490,
+"then": "listen"
+}
+],
+"rest": "frozen"
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"listen_0",
+"listen_1",
+"listen_2",
+"listen_3"
+],
+"time": [
+80,
+80,
+80,
+90
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/resume",
+"loop": false,
+"ms": 360,
+"frames": [
+"listen_2",
+"listen_1",
+"listen_0",
+"frozen"
+],
+"time": [
+90,
+90,
+90,
+90
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/wait",
+"loop": true,
+"ms": 7680,
+"frames": [
+"listen_3",
+"wait_0",
+"listen_3",
+"listen_2",
+"listen_3",
+"listen_2",
+"listen_3",
+"listen_2",
+"wait_0",
+"listen_3"
+],
+"time": [
+1900,
+920,
+1100,
+90,
+2300,
+90,
+140,
+80,
+860,
+200
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/talk",
+"loop": true,
+"ms": 820,
+"frames": [
+"talk_0",
+"talk_1",
+"listen_3",
+"talk_2",
+"talk_3",
+"talk_4",
+"listen_3"
+],
+"time": [
+90,
+80,
+120,
+90,
+150,
+80,
+210
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/thaw",
+"loop": false,
+"ms": 2300,
+"frames": [
+"frozen",
+"thaw_0",
+"thaw_1",
+"thaw_2",
+"thaw_3",
+"thaw_4",
+"thaw_5",
+"thaw_6",
+"thaw_7",
+"thaw_8",
+"thaw_9",
+"thaw_10",
+"thaw_11",
+"thaw_12",
+"thaw_13",
+"thaw_14",
+"thaw_15",
+"thaw_14",
+"thaw_16",
+"thaw_17",
+"thaw_18"
+],
+"time": [
+110,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+60,
+160,
+600,
+80,
+180,
+60,
+60,
+270
+],
+"events": [
+{
+"ms": 0,
+"picture": "frozen",
+"sound": "Ignite",
+"note": "the hearth catches"
+},
+{
+"ms": 170,
+"picture": "thaw_1",
+"sound": "BirdFeathers",
+"note": "the frost runs off; short, .6 s is enough"
+},
+{
+"ms": 890,
+"picture": "thaw_13",
+"sound": "",
+"note": "she has found the light. No sound: the wind, or one note of the tune of the fire"
+},
+{
+"ms": 2100,
+"picture": "thaw_18",
+"sound": "",
+"note": "the words may appear from here"
+}
+],
+"start": "frozen",
+"end": "told_wait",
+"note": "0 is the moment the fire catches. From the look at the light on she is turned away from him; do not flip her"
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/told_talk",
+"loop": true,
+"ms": 820,
+"frames": [
+"told_talk_0",
+"told_talk_1",
+"thaw_18",
+"told_talk_2",
+"told_talk_3",
+"told_talk_4",
+"thaw_18"
+],
+"time": [
+90,
+80,
+120,
+90,
+150,
+80,
+210
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/told_wait",
+"loop": true,
+"ms": 5710,
+"frames": [
+"thaw_18",
+"told_wait_0",
+"thaw_18",
+"told_wait_1",
+"thaw_18"
+],
+"time": [
+1700,
+920,
+1100,
+90,
+1900
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/to_warm",
+"loop": false,
+"ms": 830,
+"frames": [
+"to_warm_0",
+"to_warm_1",
+"to_warm_2",
+"to_warm_3",
+"to_warm_4",
+"to_warm_5",
+"warm"
+],
+"time": [
+90,
+90,
+90,
+90,
+90,
+90,
+290
+],
+"events": [],
+"start": "told_wait",
+"end": "warm"
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_habit",
+"loop": true,
+"ms": 11690,
+"frames": [
+"warm",
+"warm_habit_0",
+"warm",
+"warm_habit_1",
+"warm_habit_2",
+"warm_habit_3",
+"warm_habit_4",
+"warm_habit_5",
+"warm_habit_4",
+"warm_habit_5",
+"warm_habit_4",
+"warm_habit_6",
+"warm_habit_7",
+"warm_habit_8",
+"warm_habit_9",
+"warm_habit_10",
+"warm_habit_11",
+"warm_habit_12",
+"warm_habit_13",
+"warm"
+],
+"time": [
+1900,
+1000,
+1400,
+100,
+100,
+100,
+110,
+110,
+110,
+110,
+110,
+110,
+110,
+2610,
+160,
+1460,
+800,
+130,
+130,
+1030
+],
+"events": [
+{
+"ms": 4600,
+"picture": "warm_habit_4",
+"sound": "HabitWarm",
+"note": "optional, very soft: dry palms. No file yet"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1900,
+"then": "warm_listen"
+},
+{
+"ms": 2900,
+"until": 4300,
+"then": "warm_listen"
+},
+{
+"ms": 5370,
+"until": 7980,
+"then": "warm_listen"
+},
+{
+"ms": 10660,
+"until": 11690,
+"then": "warm_listen"
+}
+],
+"rest": "warm"
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"warm_listen_0",
+"warm_listen_1",
+"warm_listen_2",
+"warm_listen_3"
+],
+"time": [
+80,
+80,
+80,
+90
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_resume",
+"loop": false,
+"ms": 360,
+"frames": [
+"warm_listen_2",
+"warm_listen_1",
+"warm_listen_0",
+"warm"
+],
+"time": [
+90,
+90,
+90,
+90
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_wait",
+"loop": true,
+"ms": 7680,
+"frames": [
+"warm_listen_3",
+"warm_wait_0",
+"warm_listen_3",
+"warm_listen_2",
+"warm_listen_3",
+"warm_listen_2",
+"warm_listen_3",
+"warm_listen_2",
+"warm_wait_0",
+"warm_listen_3"
+],
+"time": [
+1900,
+920,
+1100,
+90,
+2300,
+90,
+140,
+80,
+860,
+200
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_talk",
+"loop": true,
+"ms": 820,
+"frames": [
+"warm_talk_0",
+"warm_talk_1",
+"warm_listen_3",
+"warm_talk_2",
+"warm_talk_3",
+"warm_talk_4",
+"warm_listen_3"
+],
+"time": [
+90,
+80,
+120,
+90,
+150,
+80,
+210
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_listen_back",
+"loop": false,
+"ms": 330,
+"frames": [
+"warm_listen_back_0",
+"warm_listen_back_1",
+"warm_listen_back_2",
+"warm_listen_back_3"
+],
+"time": [
+80,
+80,
+80,
+90
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_resume_back",
+"loop": false,
+"ms": 360,
+"frames": [
+"warm_listen_back_2",
+"warm_listen_back_1",
+"warm_listen_back_0",
+"warm"
+],
+"time": [
+90,
+90,
+90,
+90
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_wait_back",
+"loop": true,
+"ms": 7680,
+"frames": [
+"warm_listen_back_3",
+"warm_wait_back_0",
+"warm_listen_back_3",
+"warm_listen_back_2",
+"warm_listen_back_3",
+"warm_listen_back_2",
+"warm_listen_back_3",
+"warm_listen_back_2",
+"warm_wait_back_0",
+"warm_listen_back_3"
+],
+"time": [
+1900,
+920,
+1100,
+90,
+2300,
+90,
+140,
+80,
+860,
+200
+],
+"events": []
+},
+{
+"sheet": "OldBird",
+"clip": "OldBird/warm_talk_back",
+"loop": true,
+"ms": 820,
+"frames": [
+"warm_talk_back_0",
+"warm_talk_back_1",
+"warm_listen_back_3",
+"warm_talk_back_2",
+"warm_talk_back_3",
+"warm_talk_back_4",
+"warm_listen_back_3"
+],
+"time": [
+90,
+80,
+120,
+90,
+150,
+80,
+210
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/habit",
+"loop": true,
+"ms": 13540,
+"frames": [
+"sit",
+"habit_0",
+"habit_1",
+"habit_2",
+"sit_tie",
+"habit_3",
+"habit_4",
+"habit_5",
+"habit_6",
+"habit_7",
+"habit_8",
+"habit_9",
+"habit_10",
+"habit_11",
+"sit",
+"habit_12",
+"habit_13",
+"habit_14",
+"habit_15",
+"habit_16",
+"habit_17",
+"habit_18",
+"habit_19",
+"habit_20",
+"habit_21",
+"habit_22",
+"habit_23",
+"habit_24",
+"habit_25",
+"sit",
+"habit_0",
+"habit_1",
+"habit_2",
+"sit_tie",
+"habit_3",
+"habit_4",
+"habit_5",
+"habit_26",
+"habit_27",
+"habit_28",
+"sit"
+],
+"time": [
+1300,
+80,
+80,
+80,
+340,
+60,
+260,
+210,
+50,
+390,
+90,
+90,
+90,
+90,
+1990,
+70,
+70,
+290,
+40,
+150,
+60,
+60,
+90,
+90,
+110,
+110,
+900,
+100,
+100,
+3200,
+90,
+90,
+90,
+510,
+60,
+480,
+80,
+100,
+100,
+100,
+1200
+],
+"events": [
+{
+"ms": 1880,
+"picture": "habit_3",
+"sound": "HabitStone",
+"note": "he draws the knot tight, the stone knocks"
+},
+{
+"ms": 5820,
+"picture": "habit_17",
+"sound": "",
+"note": "the stones catch him: a soft clack is enough, HabitStone at half volume"
+},
+{
+"ms": 11420,
+"picture": "habit_3",
+"sound": "HabitStone",
+"note": ""
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1300,
+"then": "listen"
+},
+{
+"ms": 3210,
+"until": 5200,
+"then": "listen"
+},
+{
+"ms": 7440,
+"until": 10640,
+"then": "listen"
+},
+{
+"ms": 12340,
+"until": 13540,
+"then": "listen"
+}
+],
+"rest": "sit"
+},
+{
+"sheet": "Boy",
+"clip": "Boy/listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"listen_0",
+"listen_1",
+"listen_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/resume",
+"loop": false,
+"ms": 420,
+"frames": [
+"listen_1",
+"listen_0",
+"sit"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/wait",
+"loop": true,
+"ms": 8010,
+"frames": [
+"listen_2",
+"wait_0",
+"listen_2",
+"wait_1",
+"listen_2",
+"wait_1",
+"listen_2",
+"wait_1",
+"listen_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/talk",
+"loop": true,
+"ms": 820,
+"frames": [
+"talk_0",
+"talk_1",
+"listen_2",
+"talk_2",
+"listen_2",
+"talk_3",
+"listen_2"
+],
+"time": [
+90,
+80,
+110,
+80,
+170,
+90,
+200
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/listen_back",
+"loop": false,
+"ms": 330,
+"frames": [
+"listen_back_0",
+"listen_back_1",
+"listen_back_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/resume_back",
+"loop": false,
+"ms": 420,
+"frames": [
+"listen_back_1",
+"listen_back_0",
+"sit"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/wait_back",
+"loop": true,
+"ms": 8010,
+"frames": [
+"listen_back_2",
+"wait_back_0",
+"listen_back_2",
+"wait_back_1",
+"listen_back_2",
+"wait_back_1",
+"listen_back_2",
+"wait_back_1",
+"listen_back_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/talk_back",
+"loop": true,
+"ms": 820,
+"frames": [
+"talk_back_0",
+"talk_back_1",
+"listen_back_2",
+"talk_back_2",
+"listen_back_2",
+"talk_back_3",
+"listen_back_2"
+],
+"time": [
+90,
+80,
+110,
+80,
+170,
+90,
+200
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/tall_habit",
+"loop": true,
+"ms": 9000,
+"frames": [
+"tall",
+"tall_habit_0",
+"tall_habit_1",
+"tall_habit_0",
+"tall",
+"tall_habit_2",
+"tall_habit_3",
+"tall_habit_4",
+"tall_habit_5",
+"tall_habit_6",
+"tall_habit_7",
+"tall_habit_8",
+"tall_habit_9",
+"tall_habit_10",
+"tall_habit_11",
+"tall_habit_12",
+"tall_habit_13",
+"tall",
+"tall_habit_2",
+"tall_habit_3",
+"tall_habit_14",
+"tall_habit_15",
+"tall_habit_16",
+"tall_habit_17",
+"tall_habit_18",
+"tall_habit_19",
+"tall_habit_10",
+"tall_habit_11",
+"tall_habit_12",
+"tall_habit_13",
+"tall",
+"tall_habit_20",
+"tall_habit_21",
+"tall_habit_20",
+"tall"
+],
+"time": [
+1700,
+90,
+510,
+70,
+270,
+70,
+180,
+40,
+50,
+50,
+50,
+40,
+40,
+40,
+60,
+80,
+80,
+580,
+70,
+180,
+40,
+50,
+50,
+50,
+40,
+40,
+40,
+60,
+80,
+80,
+380,
+80,
+1180,
+90,
+2490
+],
+"events": [
+{
+"ms": 2890,
+"picture": "tall_habit_4",
+"sound": "BoyHop",
+"note": "optional: cloth and a small breath. No file yet"
+},
+{
+"ms": 3200,
+"picture": "tall_habit_11",
+"sound": "FootstepWood",
+"note": "he lands, light"
+},
+{
+"ms": 4250,
+"picture": "tall_habit_14",
+"sound": "BoyHop",
+"note": "optional: cloth and a small breath. No file yet"
+},
+{
+"ms": 4560,
+"picture": "tall_habit_11",
+"sound": "FootstepWood",
+"note": "he lands, light"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1700,
+"then": "tall_listen"
+},
+{
+"ms": 4000,
+"until": 4070,
+"then": "tall_listen"
+},
+{
+"ms": 6510,
+"until": 9000,
+"then": "tall_listen"
+}
+],
+"rest": "tall"
+},
+{
+"sheet": "Boy",
+"clip": "Boy/tall_listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"tall_listen_0",
+"tall_listen_1",
+"tall_listen_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/tall_resume",
+"loop": false,
+"ms": 420,
+"frames": [
+"tall_listen_1",
+"tall_listen_0",
+"tall"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/tall_wait",
+"loop": true,
+"ms": 8010,
+"frames": [
+"tall_listen_2",
+"tall_wait_0",
+"tall_listen_2",
+"tall_wait_1",
+"tall_listen_2",
+"tall_wait_1",
+"tall_listen_2",
+"tall_wait_1",
+"tall_listen_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/tall_talk",
+"loop": true,
+"ms": 810,
+"frames": [
+"tall_talk_0",
+"tall_talk_1",
+"tall_listen_2",
+"tall_talk_2",
+"tall_listen_2",
+"tall_talk_3",
+"tall_listen_2"
+],
+"time": [
+90,
+80,
+110,
+80,
+170,
+90,
+190
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/coat_habit",
+"loop": true,
+"ms": 10070,
+"frames": [
+"coat",
+"coat_habit_0",
+"coat_habit_1",
+"coat_habit_0",
+"coat",
+"coat_habit_2",
+"coat_habit_3",
+"coat_habit_4",
+"coat_habit_5",
+"coat_habit_6",
+"coat_habit_7",
+"coat_habit_8",
+"coat_habit_9",
+"coat_habit_10",
+"coat_habit_11",
+"coat_habit_12",
+"coat_habit_13",
+"coat",
+"coat_habit_2",
+"coat_habit_3",
+"coat_habit_14",
+"coat_habit_15",
+"coat_habit_16",
+"coat_habit_17",
+"coat_habit_18",
+"coat_habit_19",
+"coat_habit_20",
+"coat_habit_21",
+"coat_habit_22",
+"coat_habit_23",
+"coat_habit_11",
+"coat_habit_12",
+"coat_habit_13",
+"coat",
+"coat_habit_24",
+"coat_habit_25",
+"coat_habit_24",
+"coat"
+],
+"time": [
+1700,
+90,
+510,
+70,
+270,
+70,
+180,
+40,
+50,
+50,
+50,
+40,
+40,
+40,
+60,
+80,
+80,
+580,
+70,
+180,
+40,
+50,
+50,
+290,
+90,
+650,
+90,
+40,
+40,
+40,
+60,
+80,
+80,
+380,
+80,
+1180,
+90,
+2490
+],
+"events": [
+{
+"ms": 2890,
+"picture": "coat_habit_4",
+"sound": "BoyHop",
+"note": "optional: cloth and a small breath. No file yet"
+},
+{
+"ms": 3200,
+"picture": "coat_habit_11",
+"sound": "FootstepWood",
+"note": "he lands, light"
+},
+{
+"ms": 4250,
+"picture": "coat_habit_14",
+"sound": "BoyHop",
+"note": "optional: cloth and a small breath. No file yet"
+},
+{
+"ms": 5630,
+"picture": "coat_habit_11",
+"sound": "FootstepWood",
+"note": "he lands, light"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1700,
+"then": "coat_listen"
+},
+{
+"ms": 4000,
+"until": 4070,
+"then": "coat_listen"
+},
+{
+"ms": 7580,
+"until": 10070,
+"then": "coat_listen"
+}
+],
+"rest": "coat"
+},
+{
+"sheet": "Boy",
+"clip": "Boy/coat_listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"coat_listen_0",
+"coat_listen_1",
+"coat_listen_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/coat_resume",
+"loop": false,
+"ms": 420,
+"frames": [
+"coat_listen_1",
+"coat_listen_0",
+"coat"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/coat_wait",
+"loop": true,
+"ms": 8010,
+"frames": [
+"coat_listen_2",
+"coat_wait_0",
+"coat_listen_2",
+"coat_wait_1",
+"coat_listen_2",
+"coat_wait_1",
+"coat_listen_2",
+"coat_wait_1",
+"coat_listen_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Boy",
+"clip": "Boy/coat_talk",
+"loop": true,
+"ms": 810,
+"frames": [
+"coat_talk_0",
+"coat_talk_1",
+"coat_listen_2",
+"coat_talk_2",
+"coat_listen_2",
+"coat_talk_3",
+"coat_listen_2"
+],
+"time": [
+90,
+80,
+110,
+80,
+170,
+90,
+190
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/habit",
+"loop": true,
+"ms": 14120,
+"frames": [
+"habit_0",
+"habit_1",
+"habit_2",
+"habit_3",
+"habit_4",
+"habit_5",
+"habit_6",
+"habit_7",
+"habit_8",
+"habit_9",
+"habit_10",
+"habit_9",
+"habit_11",
+"habit_12",
+"habit_13",
+"habit_14",
+"habit_15",
+"habit_14",
+"habit_16",
+"habit_12",
+"habit_17",
+"habit_18",
+"habit_19",
+"habit_18",
+"habit_20",
+"habit_21",
+"habit_22",
+"habit_23",
+"habit_24",
+"habit_25",
+"habit_26",
+"habit_27",
+"habit_28",
+"habit_0",
+"habit_29",
+"habit_0"
+],
+"time": [
+1500,
+90,
+610,
+80,
+80,
+60,
+60,
+60,
+60,
+60,
+90,
+420,
+90,
+790,
+50,
+960,
+90,
+620,
+50,
+320,
+90,
+1590,
+90,
+500,
+120,
+120,
+940,
+100,
+100,
+100,
+400,
+110,
+110,
+110,
+550,
+2950
+],
+"events": [
+{
+"ms": 2660,
+"picture": "habit_10",
+"sound": "HabitLoaf",
+"note": "the loaf is set down"
+},
+{
+"ms": 9990,
+"picture": "habit_26",
+"sound": "",
+"note": "she takes it back: no sound, or cloth"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1500,
+"then": "listen"
+},
+{
+"ms": 3260,
+"until": 4050,
+"then": "out_listen"
+},
+{
+"ms": 6140,
+"until": 6230,
+"then": "out_listen"
+},
+{
+"ms": 11170,
+"until": 14120,
+"then": "listen"
+}
+],
+"rest": "loaf_in"
+},
+{
+"sheet": "Baker",
+"clip": "Baker/listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"listen_0",
+"listen_1",
+"listen_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/resume",
+"loop": false,
+"ms": 420,
+"frames": [
+"listen_1",
+"listen_0",
+"habit_0"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/wait",
+"loop": true,
+"ms": 8010,
+"frames": [
+"listen_2",
+"wait_0",
+"listen_2",
+"wait_1",
+"listen_2",
+"wait_1",
+"listen_2",
+"wait_1",
+"listen_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/talk",
+"loop": true,
+"ms": 910,
+"frames": [
+"talk_0",
+"talk_1",
+"listen_2",
+"talk_2",
+"listen_2",
+"talk_3",
+"listen_2"
+],
+"time": [
+100,
+90,
+120,
+90,
+190,
+90,
+230
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/listen_back",
+"loop": false,
+"ms": 330,
+"frames": [
+"listen_back_0",
+"listen_back_1",
+"listen_back_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/resume_back",
+"loop": false,
+"ms": 420,
+"frames": [
+"listen_back_1",
+"listen_back_0",
+"habit_0"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/wait_back",
+"loop": true,
+"ms": 8010,
+"frames": [
+"listen_back_2",
+"wait_back_0",
+"listen_back_2",
+"wait_back_1",
+"listen_back_2",
+"wait_back_1",
+"listen_back_2",
+"wait_back_1",
+"listen_back_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/talk_back",
+"loop": true,
+"ms": 910,
+"frames": [
+"talk_back_0",
+"talk_back_1",
+"listen_back_2",
+"talk_back_2",
+"listen_back_2",
+"talk_back_3",
+"listen_back_2"
+],
+"time": [
+100,
+90,
+120,
+90,
+190,
+90,
+230
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"out_listen_0",
+"out_listen_1",
+"out_listen_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_resume",
+"loop": false,
+"ms": 420,
+"frames": [
+"out_listen_1",
+"out_listen_0",
+"habit_12"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_wait",
+"loop": true,
+"ms": 8010,
+"frames": [
+"out_listen_2",
+"out_wait_0",
+"out_listen_2",
+"out_wait_1",
+"out_listen_2",
+"out_wait_1",
+"out_listen_2",
+"out_wait_1",
+"out_listen_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_talk",
+"loop": true,
+"ms": 910,
+"frames": [
+"out_talk_0",
+"out_talk_1",
+"out_listen_2",
+"out_talk_2",
+"out_listen_2",
+"out_talk_3",
+"out_listen_2"
+],
+"time": [
+100,
+90,
+120,
+90,
+190,
+90,
+230
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_listen_back",
+"loop": false,
+"ms": 330,
+"frames": [
+"out_listen_back_0",
+"out_listen_back_1",
+"out_listen_back_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_resume_back",
+"loop": false,
+"ms": 420,
+"frames": [
+"out_listen_back_1",
+"out_listen_back_0",
+"habit_12"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_wait_back",
+"loop": true,
+"ms": 8010,
+"frames": [
+"out_listen_back_2",
+"out_wait_back_0",
+"out_listen_back_2",
+"out_wait_back_1",
+"out_listen_back_2",
+"out_wait_back_1",
+"out_listen_back_2",
+"out_wait_back_1",
+"out_listen_back_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "Baker",
+"clip": "Baker/out_talk_back",
+"loop": true,
+"ms": 910,
+"frames": [
+"out_talk_back_0",
+"out_talk_back_1",
+"out_listen_back_2",
+"out_talk_back_2",
+"out_listen_back_2",
+"out_talk_back_3",
+"out_listen_back_2"
+],
+"time": [
+100,
+90,
+120,
+90,
+190,
+90,
+230
+],
+"events": []
+},
+{
+"sheet": "RopeMan",
+"clip": "RopeMan/habit",
+"loop": true,
+"ms": 13110,
+"frames": [
+"hold",
+"habit_0",
+"habit_1",
+"habit_2",
+"habit_3",
+"habit_4",
+"habit_5",
+"habit_6",
+"habit_7",
+"habit_8",
+"habit_9",
+"habit_10",
+"habit_11",
+"habit_12",
+"habit_13",
+"habit_12",
+"habit_13",
+"habit_12",
+"habit_13",
+"habit_14",
+"habit_15",
+"habit_16",
+"habit_17",
+"habit_18",
+"habit_19",
+"habit_20",
+"habit_21",
+"habit_22",
+"habit_23",
+"habit_24",
+"habit_25",
+"habit_26",
+"habit_27",
+"habit_28",
+"habit_29",
+"habit_30",
+"habit_31",
+"habit_32",
+"habit_33",
+"hold"
+],
+"time": [
+1700,
+110,
+110,
+730,
+80,
+230,
+60,
+60,
+80,
+80,
+80,
+80,
+80,
+90,
+110,
+90,
+110,
+90,
+110,
+100,
+360,
+110,
+110,
+2010,
+110,
+410,
+90,
+90,
+90,
+90,
+90,
+90,
+90,
+90,
+110,
+1210,
+120,
+120,
+120,
+3420
+],
+"events": [
+{
+"ms": 2960,
+"picture": "habit_5",
+"sound": "HabitRope",
+"note": "the pull: fibres under load"
+},
+{
+"ms": 7290,
+"picture": "habit_21",
+"sound": "",
+"note": "the rope runs back: HabitRope very soft, or nothing"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 1700,
+"then": "listen"
+},
+{
+"ms": 9690,
+"until": 13110,
+"then": "listen"
+}
+],
+"rest": "hold"
+},
+{
+"sheet": "RopeMan",
+"clip": "RopeMan/listen",
+"loop": false,
+"ms": 330,
+"frames": [
+"listen_0",
+"listen_1",
+"listen_2"
+],
+"time": [
+70,
+70,
+190
+],
+"events": []
+},
+{
+"sheet": "RopeMan",
+"clip": "RopeMan/resume",
+"loop": false,
+"ms": 420,
+"frames": [
+"listen_1",
+"listen_0",
+"hold"
+],
+"time": [
+90,
+90,
+240
+],
+"events": []
+},
+{
+"sheet": "RopeMan",
+"clip": "RopeMan/wait",
+"loop": true,
+"ms": 8010,
+"frames": [
+"listen_2",
+"wait_0",
+"listen_2",
+"wait_1",
+"listen_2",
+"wait_1",
+"listen_2",
+"wait_1",
+"listen_2"
+],
+"time": [
+2100,
+820,
+1340,
+90,
+2520,
+90,
+130,
+80,
+840
+],
+"events": []
+},
+{
+"sheet": "RopeMan",
+"clip": "RopeMan/talk",
+"loop": true,
+"ms": 940,
+"frames": [
+"talk_0",
+"talk_1",
+"listen_2",
+"talk_2",
+"listen_2",
+"talk_3",
+"listen_2"
+],
+"time": [
+100,
+90,
+130,
+90,
+200,
+100,
+230
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/habit",
+"loop": true,
+"ms": 14730,
+"frames": [
+"wring",
+"habit_0",
+"habit_1",
+"habit_2",
+"habit_3",
+"wring",
+"habit_0",
+"habit_1",
+"habit_2",
+"habit_3",
+"wring",
+"habit_4",
+"habit_5",
+"habit_6",
+"habit_7",
+"habit_8",
+"habit_9",
+"habit_10",
+"habit_11",
+"hold",
+"habit_12",
+"habit_13",
+"habit_14",
+"habit_15",
+"habit_16",
+"habit_17",
+"habit_18",
+"habit_19",
+"habit_20",
+"habit_21",
+"habit_22",
+"habit_23",
+"habit_24",
+"habit_25",
+"habit_26",
+"habit_27",
+"habit_26",
+"habit_28",
+"habit_29",
+"habit_27",
+"habit_30",
+"habit_31",
+"habit_32",
+"habit_33",
+"wring",
+"habit_34",
+"wring"
+],
+"time": [
+900,
+70,
+250,
+260,
+90,
+90,
+70,
+250,
+420,
+90,
+390,
+80,
+80,
+80,
+70,
+80,
+80,
+100,
+100,
+1610,
+110,
+1410,
+110,
+810,
+130,
+130,
+1130,
+80,
+80,
+80,
+80,
+80,
+80,
+90,
+220,
+220,
+220,
+510,
+230,
+990,
+90,
+80,
+90,
+90,
+210,
+120,
+2100
+],
+"events": [
+{
+"ms": 900,
+"picture": "habit_0",
+"sound": "HabitWring",
+"note": "water runs out of the coat"
+},
+{
+"ms": 1660,
+"picture": "habit_0",
+"sound": "HabitWring",
+"note": "water runs out of the coat"
+},
+{
+"ms": 9470,
+"picture": "habit_25",
+"sound": "HabitWater",
+"note": "optional: a small splash. No file yet"
+}
+],
+"stopAt": [
+{
+"ms": 0,
+"until": 900,
+"then": "listen"
+},
+{
+"ms": 3550,
+"until": 5160,
+"then": "hold_listen"
+},
+{
+"ms": 11950,
+"until": 12040,
+"then": "water_listen"
+}
+],
+"rest": "wring"
+},
+{
+"sheet": "Washer",
+"clip": "Washer/listen",
+"loop": false,
+"ms": 300,
+"frames": [
+"listen_0",
+"listen_1"
+],
+"time": [
+90,
+210
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/resume",
+"loop": false,
+"ms": 370,
+"frames": [
+"listen_0",
+"wring"
+],
+"time": [
+110,
+260
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/wait",
+"loop": true,
+"ms": 5100,
+"frames": [
+"listen_1",
+"wait_0",
+"listen_1"
+],
+"time": [
+2100,
+820,
+2180
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/talk",
+"loop": true,
+"ms": 1010,
+"frames": [
+"talk_0",
+"listen_1",
+"talk_1",
+"listen_1",
+"talk_2",
+"listen_1"
+],
+"time": [
+110,
+240,
+100,
+210,
+110,
+240
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/hold_listen",
+"loop": false,
+"ms": 300,
+"frames": [
+"hold_listen_0",
+"hold_listen_1"
+],
+"time": [
+90,
+210
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/hold_resume",
+"loop": false,
+"ms": 370,
+"frames": [
+"hold_listen_0",
+"hold"
+],
+"time": [
+110,
+260
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/hold_wait",
+"loop": true,
+"ms": 5100,
+"frames": [
+"hold_listen_1",
+"hold_wait_0",
+"hold_listen_1"
+],
+"time": [
+2100,
+820,
+2180
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/hold_talk",
+"loop": true,
+"ms": 900,
+"frames": [
+"hold_talk_0",
+"hold_talk_1",
+"hold_listen_1",
+"hold_talk_2",
+"hold_listen_1"
+],
+"time": [
+110,
+100,
+140,
+100,
+450
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/water_listen",
+"loop": false,
+"ms": 300,
+"frames": [
+"water_listen_0",
+"water_listen_1"
+],
+"time": [
+90,
+210
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/water_resume",
+"loop": false,
+"ms": 370,
+"frames": [
+"water_listen_0",
+"water_resume_0"
+],
+"time": [
+110,
+260
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/water_wait",
+"loop": true,
+"ms": 5100,
+"frames": [
+"water_listen_1",
+"water_wait_0",
+"water_listen_1"
+],
+"time": [
+2100,
+820,
+2180
+],
+"events": []
+},
+{
+"sheet": "Washer",
+"clip": "Washer/water_talk",
+"loop": true,
+"ms": 690,
+"frames": [
+"water_talk_0",
+"water_listen_1",
+"water_talk_1",
+"water_listen_1"
+],
+"time": [
+110,
+240,
+100,
+240
+],
+"events": []
+}
+]
+}

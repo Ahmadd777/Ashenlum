@@ -9,16 +9,16 @@ def ColdRoots():  # dull wood, no ring, and a scratch that leaves nothing
 def sparks(sec, count, lo=.6, hi=1.5, width=.02): return mix(*[(die(blow('anvil', R(lo, hi), .05, lo=700), R(.004, .009)), R(.2, 1), kit.rng.uniform(0, sec)) for _ in range(count)])
 @sound(-22, 1, .2, 1.6, 4800)
 def BirdGive():   # 0.0-0.6: he breathes out, and small fire walks across
-    s = .62; return mix((breath(s, .08, .5, 'ho', 1.1, .3), 1, 0), (kit.fire(s, .8, 16) * swell(s, .15, .25), .8, 0), (sparks(.55, 22), .35, .05), (die(blow('hidesoft', .7, .4), .1), .4, 0))
-@sound(-21, 1, .3, 2.2, 4600)
+    s = .62; walk = mix((kit.fire(s, .8, 16) * swell(s, .15, .25), .8, 0), (sparks(.55, 22), .35, .05)); p = np.linspace(-.85, .85, len(walk)); return lay((breath(s, .08, .5, 'ho', 1.1, .3), .7, 0), (np.stack([walk * np.sqrt(1 - p), walk * np.sqrt(1 + p)], 1), 1, 0), (die(blow('hidesoft', .7, .4), .1), .4, 0))   # from the left, where he comes from, to the right
+@sound(-21, 1, .12, .9, 4600)
 def BirdFeathers():# 0.6-1.4: dry leaves from the wing to the neck, and one very deep breath in
-    s = .82; leaves = mix(*[(cloth(.13, 500 + 90 * i, 3600, 90, .2), .35 + .09 * i, .1 * i + R(0, .02)) for i in range(7)]); return mix((leaves, 1, 0), (chunk('shake', .7, .3, 500, 3200) * lazy(.7, 30, .0, 1) * swell(.7, .4, .25), .5, 0), (air(s, [(0, 170), (s, 460)], .6) * grow(s, .08, 1.7, .12), 1.1, 0), (say(s, [(0, 52), (s, 66)], [(0, 'u'), (s, 'o')], 1.7, 1., .5, .05, .3) * grow(s, .1, 1.5, .12), .5, 0))
+    s = .74; leaves = mix(*[(cloth(.13, 500 + 90 * i, 3600, 90, .2), .35 + .09 * i, .085 * i + R(0, .02)) for i in range(7)]); return mix((leaves, 1, 0), (chunk('shake', .7, .3, 500, 3200) * lazy(.7, 30, .0, 1) * swell(.7, .4, .25), .5, 0), (air(s, [(0, 170), (s, 460)], .6) * grow(s, .08, 1.7, .12), 1.1, 0), (say(s, [(0, 52), (s, 66)], [(0, 'u'), (s, 'o')], 1.7, 1., .5, .05, .3) * grow(s, .1, 1.5, .12), .5, 0))
 @sound(-15, 1, .3, 2.2, 2800)
 def FlameCatch(): # 2.2: his flame jumps to its bigger size. One low soft thump, warmer than any blow: no edge, a big skin and a mouthful of fire
     s = 1.5; return mix((blow('skinopen', .62, 1.4) * np.minimum(1, t(1.4) / .035), 1.1, 0), (sub(58, 1.2, .3, 1.3) * np.minimum(1, t(1.2) / .03), .5, 0), (air(.7, [(0, 130), (.1, 480), (.7, 150)], 1.) * swell(.7, .05, .6), 1., 0), (band(kit.fire(s, 1.2, 10), 90, 1600, 1) * swell(s, .05, 1.35), .9, .01), (rec('bassbow', 1., s, .3, 50, 700, 4) * swell(s, .15, 1.2), .25, .02))
 @sound(-26, 1, .22, 1.7, 6500)
 def BirdSparks(): # 3.0-4.0: twenty, light as glass, each higher than the last
-    q = np.sort(R(0, .95, 20)) * .55 + np.linspace(0, .95, 20) * .45; out = []
+    q = .045 * np.arange(20) + R(-.004, .004, 20); out = []
     for i, a in enumerate(q): k = .55 * 2.4 ** (i / 19) * R(.94, 1.06); out.append((mix((die(blow('tin', 1.5 * k, .12, lo=500), .022), 1, 0), (die(blow('anvil', .75 * k, .12, lo=800), .016), .6, 0), (die(blow('clave', .8 * k, .05), .006), .4, 0)), R(.55, 1) * (1 - .3 * i / 19), a))
     return mix(*out, (kit.fire(1., .4, 8) * swell(1., .1, .8), .2, 0))
 @sound(-16, 2, .24, 1.8, 5200, snap=1.)
@@ -37,17 +37,37 @@ def FlameFall():  # the opening: a small light comes down through the cold. 1.6 
 def WindowLight():# a lamp goes on behind somebody's window
     k = R(.9, 1.1); return mix((die(blow('hidesoft', 1. * k, .3), .07), .6, 0), (kit.fire(.6, .9, 5) * swell(.6, .04, .5), 1, 0), (air(.35, [(0, 200), (.08, 520 * k), (.35, 190)], .9) * swell(.35, .04, .28), .6, 0), (die(blow('block', .5 * k, .08), .015), .2, 0))
 
-# ═══ what each of the people does all day ═══ very quiet; stops when he is near
-@sound(-34, 4, .14, 1.2, 3600)
-def HabitAsh(): s = R(.3, .45); return mix((chunk('sand', s, R(.3, .42), 200, 2600) * swell(s, s * .4, s * .5), 1, 0), (rec('guirohit', R(.3, .45), .1, 0, 200, 1800), .35, s * .4))                       # the Old Bird: one claw through cold ash
-@sound(-32, 4, .16, 1.3, 4200)
-def HabitStone(): k = R(.9, 1.1); return mix((dry(.16, (40, 70), .7) * swell(.16, .08, .05), .6, 0), (die(blow('brick', .9 * k, .12, lo=250), .03), .7, .18), (die(blow('slit', .9 * k, .1), .02), .7, .18), (die(blow('hidesoft', 1.3 * k, .2), .05), .7, .34), (die(blow('slit', 1. * k, .1), .018), .35, .37))  # the Boy: a knot pulled, stones touch, a hop that does not leave the ground
-@sound(-33, 4, .14, 1.2, 3600)
-def HabitLoaf(): k = R(.9, 1.1); return mix((die(blow('boxlow', 1.1 * k, .2), .05), 1, 0), (die(blow('hidesoft', 1.1 * k, .2), .05), .7, 0), (cloth(.25, 220, 1700, 40, .3), .4, .05))                       # the Baker: the loaf on the counter
-@sound(-32, 4, .24, 1.9, 3800)
-def HabitRope(): s = R(.5, .7); return mix((rope(s, [(0, 9), (s * .6, 26), (s, 12)], R(.24, .3), 110, 1700) * swell(s, s * .5, s * .35), 1, 0), (chunk('sand', s, .35, 300, 2000) * swell(s, s * .4, s * .3), .2, 0))  # the Rope Man: a hand's width
-@sound(-32, 4, .2, 1.5, 4400)
-def HabitWring(): s = R(.45, .6); w = chunk('bubble', s, .8, 250, 3000); return mix((cloth(s, 250, 2000, 40, .5), .8, 0), (w * swell(s, s * .5, s * .3), .6, .05), (sum(fit(np.pad(die(blow('bubble', R(1., 1.5), .06), .015), (n(a), 0)), n(.9)) * R(.4, .8) for a in (s, s + .07, s + .19)), .6, 0))  # the Washer: cloth twisted, water back into the water
+# ═══ what each of the people does all day ═══ Clips_people.json says when. He may stand there for minutes: short, six takes, all of it under 2 kHz and far under a voice
+@sound(-34, 6, .1, 1., 2600, 1800)
+def HabitAsh(): s = R(.26, .36); return mix((chunk('sand', s, R(.24, .34), 160, 1500) * lazy(s, 30, .3, 1) * swell(s, s * .35, s * .55), 1, 0), (die(rec('guirohit', R(.28, .38), .1, 0, 180, 1400), .03), .35, s * R(.3, .5)), (die(blow('hidesoft', R(1.3, 1.6), .12), .03), .25, .01))   # the Old Bird: one claw through cold ash
+@sound(-34, 6, .12, 1.1, 2400, 1600)
+def HabitWarm(): return mix(*[(chunk('sand', .17, R(.22, .3), 170, 1300) * swell(.17, .07, .09), R(.6, 1), .22 * i) for i in range(3)], (cloth(.5, 200, 1200, 30, .3), .3, 0))                        # the Old Bird by the fire: dry palms, three times, as warm_habit_4 and _5 do
+@sound(-32, 6, .12, 1.1, 3000, 2000)
+def HabitStone(): k = R(.88, 1.12); d = R(.1, .13); return mix((rope(.13, [(0, 40), (.13, 75)], .4, 200, 1800) * swell(.13, .07, .04), .5, 0), (die(blow('brick', .7 * k, .12, lo=180, hi=2400), .028), .7, d), (die(blow('slit', .75 * k, .1), .02), .7, d), (die(blow('hidesoft', 1.3 * k, .15), .035), .5, d), (die(blow('slit', .84 * k * R(.94, 1.06), .1), .014), R(.15, .35), d + R(.04, .07)))  # the Boy: the knot drawn tight, and stone on stone
+@sound(-35, 6, .1, 1., 2800, 1800)
+def BoyHop(): k = R(.92, 1.1); return mix((cloth(.2, 230, 1500, 50, .25), .9, 0), (breath(.22, .05, .15, 'hu', .8, .15), .55, .01), (die(blow('hidesoft', 1.5 * k, .12), .03), .5, 0))                       # the Boy without stones: cloth and a small breath. He lands .31 s later: FootstepWood
+@sound(-33, 6, .12, 1.1, 2800, 1800)
+def HabitLoaf(): k = R(.88, 1.12); return mix((die(blow('boxlow', 1.35 * k, .2), .04), .7, 0), (die(blow('hidesoft', 1.25 * k, .2), .05), 1, 0), (die(blow('log', .8 * k, .14), .025), .5, .004), (cloth(.2, 200, 1400, 40, .3), .4, .03))                       # the Baker: a loaf on the tray
+@sound(-32, 6, .18, 1.5, 2800, 1700)
+def HabitRope(): s = R(.4, .55); return mix((rope(s, [(0, 9), (s * .6, R(22, 30)), (s, 12)], R(.22, .29), 110, 1500) * swell(s, s * .5, s * .35), 1, 0), (chunk('sand', s, .3, 250, 1500) * swell(s, s * .4, s * .3), .2, 0))  # the Rope Man: a hand's width
+def drop_(k=1.): m = .05; f = slide(m, [(0, 420 * k), (m, 820 * k)]); return mix((np.sin(2 * np.pi * np.cumsum(f) / SR) * hit(m, .003, .009), .2, 0), (die(blow('bubble', R(.8, 1.2), .07), .016), 1, 0))   # a drop: real water, and the small hollow it leaves
+@sound(-33, 6, .14, 1.2, 3000, 2000)
+def HabitWring(): s = R(.3, .4); return mix((cloth(s, 220, 1500, 40, .5), .8, 0), (chunk('bubble', s, R(.6, .8), 200, 2200) * swell(s, s * .4, s * .4), .8, .04), *[(drop_(R(.8, 1.25)), R(.25, .6), s + a) for a in np.sort(R(-.06, .2, 3))])  # the Washer: cloth twisted, water runs out
+@sound(-32, 6, .14, 1.2, 3000, 2000)
+def HabitWater(): s = .34; return mix((die(blow('hidesoft', R(1.2, 1.5), .15), .04), .6, 0), (chunk('bubble', s, R(.5, .7), 180, 2200) * hit(s, .02, .1), 1, 0), (cloth(.2, 220, 1400, 45, .2), .5, 0), *[(drop_(R(.75, 1.1)), R(.2, .5), a) for a in np.sort(R(.1, .36, 3))])  # the Washer: the coat goes back into the water
+
+# ═══ the Old Bird, x 66 ═══ not the sleeping one. He lights her cold hearth: it catches, the frost runs off her, she lifts her head to one light, and only then she speaks
+# Her clip `thaw`, 2.3 s: fire at 0, frost .17-.89, from .89 she looks at the light, words from 2.1
+@sound(-21, 1, .24, 1.6, 3600)
+def HearthCatch(): # a bowl that has been cold for years: a dull cough, dry twigs, and it stands within .3 s
+    s = 2.3; return mix((die(blow('hide', .66, .5), .12), .8, 0), (air(1.1, [(0, 140), (.12, 640), (1.1, 170)], 1.1) * swell(1.1, .09, .95), 1.1, 0), (die(blow('skinopen', .6, 1.2) * np.minimum(1, t(1.2) / .04), .35), .6, .04), (debris(.6, 9, 'slit', 300, 3000, .4, (.7, 1.5), .02), .4, .06), (kit.fire(s, 1.4, 30) * swell(s, .15, 1.9) * np.interp(t(s), [0, .12, .3, s], [1, 1, .4, .35]), 1., .01))
+@sound(-19, 1, .1, .9, 5600)
+def FrostRun():    # .72 s, from the first picture in which the frost lets go to the last: thin ice off feathers, many cracks and then few, and it turns to drops
+    s = .72; y = mix(*[(die(chunk('brick', .03, R(1., 1.7), 1100, 4600), R(.003, .007)), R(.15, 1) ** 1.5 * (1 - .5 * a / s), a) for a in s * .95 * R(0, 1, 46) ** 1.5], *[(die(blow('clave', R(.5, .8), .05, lo=500), R(.005, .009)), R(.1, .4), a) for a in s * .7 * R(0, 1, 6)])
+    return mix((y, 1.3, 0), *[(drop_(R(.6, 1.15)), R(.2, .5), a) for a in np.sort(s * (.35 + .6 * R(0, 1, 6)))], (cloth(.6, 400, 2600, 50, .4), .5, .05))
+@sound(-31, 1, .4, 3.8, 3000, 2000)
+def GoalNote():    # THE GOAL, one held note: an A, violins without weight, a viola an octave under. There within .4 s, and from 1.2 s on it steps back, because she begins to speak. Kept for the far light and for nothing else
+    y = lay((score.play('violin', 69, 3.6, 0, .35, 2.2), 1, 0), (score.play('viola', 57, 3.4, 0, .5, 2.2), .55, .02), (score.play('cello', 45, 3., 0, .8, 2.2), .18, .05)); return y * np.interp(np.arange(len(y)) / SR, [0, .9, 1.35, 6], [1, 1, .36, .3])[:, None]
 
 # ═══ hands and menus ═══
 @sound(-29, 3, .12, 1.1, 3800)

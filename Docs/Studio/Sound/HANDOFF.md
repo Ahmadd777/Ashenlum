@@ -1,11 +1,13 @@
-# Sound: what to put in, and where (round two)
+# Sound: what to put in, and where (round four). For آدم
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
-**Files:** `Effects/Name_1.wav` ... (498 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
+**Files:** `Effects/Name_1.wav` ... (547 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
 
-## New ids (84), add at the END of `SoundId`, in this order
-FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring
+## New ids (94), add at the END of `SoundId`, in this order
+FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn
+
+**New since round two: the last ten**, from `HabitWarm` on; `KiwiTurn`, the very last, in round four. Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -27,8 +29,8 @@ private static readonly Dictionary<string, float> gaps = new() {
     { "PegionWing", 0.12f }, { "PegionTell", 0.1f }, { "PegionAttack", 0.1f }, { "PegionHurt", 0.1f }, { "PegionDeath", 0.1f }, { "KiwiStep", 0.1f },
     { "KiwiTell", 0.1f }, { "KiwiAttack", 0.1f }, { "KiwiHurt", 0.1f }, { "KiwiDeath", 0.1f }, { "WeaverTell", 0.1f }, { "WeaverAttack", 0.1f },
     { "WeaverStick", 0.1f }, { "WeaverHurt", 0.1f }, { "WeaverDeath", 0.1f }, { "TextOpen", 0.1f }, { "TextNext", 0.08f }, { "TextClose", 0.1f },
-    { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f },
-    { "MotherReed", 0.08f },
+    { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "KingWarn", 0.12f },
+    { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
 };
 ```
 **Line 18**, `hands`: leave it. **Line 42**, the volume, becomes
@@ -44,10 +46,12 @@ e.FindPropertyRelative("pitchVariance").floatValue = Pitch(takes.Key);
 and under `Files(...)`:
 ```csharp
     // A warning is as long as its wind-up, and pitch changes length. Scenes and single notes do not vary at all.
-    private static readonly string[] exact = { "Tell", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "TuneNote", "WeigherEnd", "WeigherTurn", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
+    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
     private static float Pitch(string q) => exact.Any(q.Contains) ? 0.02f : still.Any(q.StartsWith) ? 0f : q.StartsWith("Voice") ? 0.03f : 0.05f;
 ```
-What it does, in my mock mixes (share of a wind-up in which the warning stands out, worst case of each): under today's volumes kiwi 25 %, pigeon 71, carrion bird 50, weaver 71, her sweep 55, her pecks 44. With these lines: 50, 82, 61, 71, 73, 56.
+New in round three: `"KiwiRun"` in `exact`, three names in `still`, `KiwiRun`, `KiwiSkid` and `KiwiTurn` in `gaps`. The habits stay at .6.
+
+What it does, in my mock mixes (share of a wind-up in which the warning stands out, worst case of each): under today's volumes kiwi 44 %, pigeon 76, carrion bird 50, weaver 71, her sweep 55, her pecks 44. With these lines: 62, 82, 61, 71, 73, 56.
 
 ## The mixer: three steps in the Editor
 I could not open the mixer (it is not in my copy) nor Unity's manual from here, so names of fields are from memory. The numbers I worked out on two mock scenes (30 s of walking and four fights; 34 s of the Weigher with her music).
@@ -56,14 +60,32 @@ I could not open the mixer (it is not in my copy) nor Unity's manual from here, 
 - Window > Audio > Audio Mixer, click the group `Master`. `MasterVolume` belongs to the settings menu, so do not touch that fader. Add > **Compressor**, as the last effect.
 - On the groups `SFX` and `Music` the faders belong to the menu as well. So the 3 dB less go in front of the compressor: Make-up gain of the Compressor at 0, and a new group `All` between Master and its two children (drag `SFX` and `Music` onto it), fader at **-3 dB**.
 - Compressor: Threshold **-10 dB**, Attack **10 ms** (the edge of a blow gets through), Release **100 ms**, Make up gain **0**.
-- Worked out with 4:1: highest peak .91 (walk) and .93 (Weigher), nothing over full scale; it pulls more than 3 dB for 1.4 % and 6.2 % of the time. Without the compressor -4 dB alone still leaves 1.09 and 1.17.
+- Worked out with 4:1: highest peak .95 (walk) and .93 (Weigher), nothing over full scale; it pulls more than 3 dB for 1.8 % and 6.2 % of the time. Without the compressor -4 dB alone still leaves 1.09 and 1.17.
 
 **2. His blows step back while a warning runs (5 dB).** Two ways, take the first:
 - *In code, exact:* new group `Hands` under `SFX`. In `SoundManager.PlayInternal`, what starts with Attack, Swing, Hit, Kill, Clang, Dash, Jump, Land, DoubleJump, DrawCut goes to `Hands`. Right-click the fader's `Volume` > Expose, call it `HandsVolume`. When a warning is played: `HandsVolume` to **-5 dB in 20 ms**, hold for the length of its clip up to its wind-up, back to 0 **in 150 ms**. Only that one clock, a second warning makes it longer.
 - *Only in the mixer:* new group `Warnings`, on it Add > **Send** to a **Duck Volume** on `Hands`. Threshold -35 dB, Ratio 300 %, Attack 10 ms, Release 150 ms, and turn the threshold until the meter shows about 5 dB. Less exact, and not worked out.
-- Worked out: worst cases go from 50 to 75 % (kiwi under two blows), 61 to 72 (carrion bird), 71 to 88 (weaver), 56 to 78 (her pecks). **Against the Weigher take 8 dB:** at 5 dB her sweep stays at 73 % under one of his blows, at 8 dB it is 91 % and her pecks 89; 10 dB brings nothing more.
+- Worked out: worst cases go from 62 to 81 % (kiwi under two blows), 61 to 72 (carrion bird), 71 to 88 (weaver), 56 to 78 (her pecks). **Against the Weigher take 8 dB:** at 5 dB her sweep stays at 73 % under one of his blows, at 8 dB it is 91 % and her pecks 89; 10 dB brings nothing more.
 
 **3. Music steps back.** For the sleeping bird 9 dB from 0.0 to 2.2 s, in .4 s, back in 2 s. At the end of the Weigher the music stops with the first iron. For his death -12 dB in .3 s. Expose `MusicVolume` is the menu's; use `MusicDirector`'s own `Level`.
+
+## The two birds are two
+| | The **Old Bird**, x 66, a person | The **sleeping bird**, x 147, `HungryLamp` |
+| --- | --- | --- |
+| 0.0 | `HearthCatch`, instead of LampFeed and of Ignite. Music 9 dB down | `BirdGive`. Music 9 dB down |
+| then | 0.17 `FrostRun` (0.72 s, as long as the frost runs) | 0.6 `BirdFeathers`, over before 1.4. **1.4-2.2 nothing** |
+| then | 0.89 `GoalNote`, the first picture in which she looks at the far light | 2.2 `FlameCatch`, music comes back. 3.0 `BirdSparks` |
+| then | from 2.1 the words, `VoiceOld`. The note has stepped back by itself and goes on very softly. Music comes back over 2 s | roots `RootsBurn`, three blows with `HitUnder`, the words `TuneNote` |
+
+Times are those of تالا's final clips (`OldBird/thaw`, `SleepingBird/wake`), 0 is their first picture.
+
+`CheckPoint.Interact` plays LampFeed and, when the fire is free, goes straight to `BeginRest`, which plays `Rest`: for this first lighting leave `Rest` out, or it lies over the frost and the note. `GoalNote` belongs to the goal of the game and to nothing else: play it again only where he is shown that light (the Boy's "See that light?", the end). It rings 7.5 s with its tail and fits over Ashfall and the air of the town (the first is in A, the floor of the second is a D).
+
+## The kiwi
+Warning .75 s, then `KiwiAttack` **and** `KiwiRun` in the first frame of the run. The code runs .66 s: `KiwiRun` is seven feet, one every .1 s (run_0 and run_2); if it runs into something earlier, stop the source. `KiwiSkid` in the frame in which the speed becomes 0. `KiwiStep` is for Walk and Chase only. `KiwiAlert` with Notice, `KiwiTurn` with Turn, `KiwiHurt` with Hurt, `KiwiDeath` with Dead, each on the first picture. The bill is on the floor in `peck_0`, not in `peck_1`.
+
+## The people
+Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.
 
 ## Needed in the code
 1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. Stability Low: `...Last`. Mid: the usual one **and `HitUnder` in the same frame**. `Heavy` on the chain's finisher, dive and draw cut.
@@ -130,12 +152,12 @@ I could not open the mixer (it is not in my copy) nor Unity's manual from here, 
 | PegionAttack* | PegionAttack_1..4 | 1.35 | instead of EnemyDive | 0.6 | 0.05 | 0.1 |
 | PegionHurt* | PegionHurt_1..4 | 1.20 | as above | 0.6 | 0.05 | 0.1 |
 | PegionDeath* | PegionDeath_1..3 | 1.97 | as above | 0.6 | 0.05 | 0.1 |
-| KiwiStep* | KiwiStep_1..6 | 0.66 | each foot | 0.6 | 0.05 | 0.1 |
-| KiwiAlert* | KiwiAlert_1..3 | 1.32 | first frame of Chase | 0.6 | 0.05 | 1.0 |
-| KiwiTell* | KiwiTell_1..4 | 1.46 | instead of EnemyTell, wind-up 0.75 s | 1.0 | 0.02 | 0.1 |
-| KiwiAttack* | KiwiAttack_1..4 | 1.04 | instead of EnemyLunge | 0.6 | 0.05 | 0.1 |
-| KiwiHurt* | KiwiHurt_1..4 | 0.99 | as above | 0.6 | 0.05 | 0.1 |
-| KiwiDeath* | KiwiDeath_1..3 | 1.75 | as above | 0.6 | 0.05 | 0.1 |
+| KiwiStep* | KiwiStep_1..6 | 0.66 | `Kiwi/Walk` at 0 and .50 s, `Chase` at 0 and .30 (walk_0, walk_3) | 0.6 | 0.05 | 0.1 |
+| KiwiAlert* | KiwiAlert_1..3 | 1.42 | `Kiwi/Notice`, first frame | 0.6 | 0.05 | 1.0 |
+| KiwiTell* | KiwiTell_1..4 | 1.35 | instead of EnemyTell, wind-up 0.75 s | 1.0 | 0.02 | 0.1 |
+| KiwiAttack* | KiwiAttack_1..4 | 0.93 | first frame of the run, instead of EnemyLunge | 0.6 | 0.05 | 0.1 |
+| KiwiHurt* | KiwiHurt_1..4 | 1.01 | `Kiwi/Hurt`, first frame | 0.6 | 0.05 | 0.1 |
+| KiwiDeath* | KiwiDeath_1..3 | 1.67 | `Kiwi/Dead`, first frame: the body is down at .29 | 0.6 | 0.05 | 0.1 |
 | WeaverSway* | WeaverSway_1..4 | 1.73 | now and then while she hangs (every 4-9 s, not regular) | 0.6 | 0.05 | 2.0 |
 | WeaverAlert* | WeaverAlert_1..3 | 1.56 | when he first comes into her 2.6 + 2 units, before she may strike | 0.6 | 0.05 | 3.0 |
 | WeaverTell* | WeaverTell_1..4 | 1.53 | WeaverAI.Stitch instead of BirdScream (a boss's cry, longer than her wind-up). 0.80 s | 1.0 | 0.02 | 0.1 |
@@ -175,21 +197,21 @@ I could not open the mixer (it is not in my copy) nor Unity's manual from here, 
 | WeigherEnd* | WeigherEnd_1..1 | 4.55 | Ending(), clips.Play("light") | 1.0 | 0.0 | 0.05 |
 | PanCreak* | PanCreak_1..4 | 2.32 | Scales, when `at` changes direction and nothing else happens; always in part 3 (Sway) | 0.6 | 0.05 | 1.4 |
 | PanRise* | PanRise_1..3 | 1.70 | Scales.Slam, he is on the pan that goes up | 0.6 | 0.05 | 0.3 |
-| VoiceWeigher* | VoiceWeigher_1..8 | 1.03 | her three lines over her head, one syllable every 0.2 s | 0.8 | 0.03 | 0.16 |
+| VoiceWeigher* | VoiceWeigher_1..8 | 1.05 | her three lines over her head, one syllable every 0.2 s | 0.8 | 0.03 | 0.16 |
 | ColdRoots* | ColdRoots_1..4 | 0.56 | his blow on the roots while the bird sleeps | 0.6 | 0.05 | 0.05 |
-| BirdGive* | BirdGive_1..1 | 1.52 | 0.0 s of the scene. Music steps back 9 dB from here to 2.2 | 0.6 | 0.0 | 0.05 |
-| BirdFeathers* | BirdFeathers_1..1 | 2.26 | 0.6 s. From 1.4 to 2.2 play NOTHING | 0.6 | 0.0 | 0.05 |
+| BirdGive* | BirdGive_1..1 | 1.57 | 0.0 s of the scene. Music steps back 9 dB from here to 2.2 | 0.6 | 0.0 | 0.05 |
+| BirdFeathers* | BirdFeathers_1..1 | 1.23 | 0.6 s. From 1.4 to 2.2 play NOTHING | 0.6 | 0.0 | 0.05 |
 | FlameCatch* | FlameCatch_1..1 | 2.27 | 2.2 s, his flame jumps | 0.6 | 0.0 | 0.05 |
-| BirdSparks* | BirdSparks_1..1 | 1.86 | 3.0 s | 0.6 | 0.0 | 0.05 |
+| BirdSparks* | BirdSparks_1..1 | 1.73 | 3.0 s | 0.6 | 0.0 | 0.05 |
 | RootsBurn* | RootsBurn_1..2 | 1.77 | the blow that burns them, instead of Break (VineGate) | 0.6 | 0.05 | 0.05 |
 | TuneNote* | TuneNote_1..1 | 5.39 | when the words "Less life. Harder blows." appear | 0.6 | 0.0 | 0.05 |
 | FlameFall* | FlameFall_1..1 | 3.21 | the opening: the flame is seen. Made for a fall of 1.5 s, then a second of nothing | 0.6 | 0.0 | 0.05 |
 | WindowLight* | WindowLight_1..4 | 1.38 | a window or a town lamp goes on | 0.6 | 0.05 | 0.05 |
-| HabitAsh* | HabitAsh_1..4 | 1.08 | Old Bird, each turn of the ash (only on screen, stops when he is near) | 0.6 | 0.05 | 0.05 |
-| HabitStone* | HabitStone_1..4 | 1.05 | Boy, each round of his habit | 0.6 | 0.05 | 0.05 |
-| HabitLoaf* | HabitLoaf_1..4 | 0.72 | Baker, the loaf is set down | 0.6 | 0.05 | 0.05 |
-| HabitRope* | HabitRope_1..4 | 1.65 | Rope Man, each pull | 0.6 | 0.05 | 0.05 |
-| HabitWring* | HabitWring_1..4 | 1.37 | Washer, each wringing | 0.6 | 0.05 | 0.05 |
+| HabitAsh* | HabitAsh_1..6 | 0.83 | `OldBird/habit` 2900 and 11280 ms | 0.6 | 0.05 | 0.05 |
+| HabitStone* | HabitStone_1..6 | 0.72 | `Boy/habit` 1880 and 11420 ms; 5820 at half loudness | 0.6 | 0.05 | 0.05 |
+| HabitLoaf* | HabitLoaf_1..6 | 0.70 | `Baker/habit` 2660 ms | 0.6 | 0.05 | 0.05 |
+| HabitRope* | HabitRope_1..6 | 1.38 | `RopeMan/habit` 2960 ms; 7290 at half loudness | 0.6 | 0.05 | 0.05 |
+| HabitWring* | HabitWring_1..6 | 1.10 | `Washer/habit` 900 and 1660 ms | 0.6 | 0.05 | 0.05 |
 | Interact | Interact_1..3 | 0.68 | as now | 0.6 | 0.05 | 0.15 |
 | Pickup | Pickup_1..6 | 1.14 | as now | 0.6 | 0.05 | 0.03 |
 | UIClick | UIClick_1..4 | 0.32 | as now | 0.6 | 0.05 | 0.0 |
@@ -207,6 +229,16 @@ I could not open the mixer (it is not in my copy) nor Unity's manual from here, 
 | DiveFall | DiveFall_1..2 | 1.17 | as now | 0.6 | 0.05 | 0.05 |
 | DiveLand | DiveLand_1..3 | 1.64 | as now | 0.6 | 0.05 | 0.05 |
 | FlareDash | FlareDash_1..3 | 1.56 | as now | 0.6 | 0.05 | 0.05 |
+| HabitWarm* | HabitWarm_1..6 | 1.26 | Old Bird by the fire, `OldBird/warm_habit` 4600 ms | 0.6 | 0.05 | 0.05 |
+| BoyHop* | BoyHop_1..6 | 0.77 | Boy without stones, `tall_habit` and `coat_habit`, 2890 and 4250 ms | 0.6 | 0.05 | 0.05 |
+| HabitWater* | HabitWater_1..6 | 0.91 | Washer, `Washer/habit` 9470 ms | 0.6 | 0.05 | 0.05 |
+| HearthCatch* | HearthCatch_1..1 | 2.39 | `OldBird/thaw` 0 ms, instead of LampFeed (CheckPoint.Interact) and of Ignite | 0.6 | 0.0 | 0.05 |
+| FrostRun* | FrostRun_1..1 | 1.01 | `OldBird/thaw` 170 ms, 0.72 s, until she looks up at 890 | 0.6 | 0.0 | 0.05 |
+| GoalNote* | GoalNote_1..1 | 7.55 | `OldBird/thaw` 890 ms, first picture in which she looks at the far light. It steps back by itself after 1.2 s, she may speak over it. Later wherever he is shown that light, nowhere else | 0.6 | 0.0 | 0.05 |
+| KiwiRun* | KiwiRun_1..4 | 1.03 | first frame of the run, with KiwiAttack. 0.66 s, seven feet; stop it if the run is cut short | 0.6 | 0.02 | 0.3 |
+| KiwiSkid* | KiwiSkid_1..4 | 1.01 | `Kiwi/Skid`, first frame (the speed becomes 0) | 0.6 | 0.05 | 0.3 |
+| KiwiPeck* | KiwiPeck_1..6 | 0.45 | `Kiwi/Peck` at 0, .34 and 1.10 s, `Kiwi/Skid` at .72 s: every `peck_0`, the bill is on the floor in it | 0.6 | 0.05 | 0.05 |
+| KiwiTurn* | KiwiTurn_1..4 | 0.63 | `Kiwi/Turn`, first frame (flipX) | 0.6 | 0.05 | 0.2 |
 
 ## Not made
 The bells of the Bell Line and the one that answers (step 7). Full Weight: the rope that tears, the shadow over the whole pan (step 8). LampFeed, LampOut, Shot, RailRide, Ability, Paper, WeaponPull, VoiceKing, VoiceMirror, EnemyTell/Lunge/Dive and every other boss keep the old sounds.

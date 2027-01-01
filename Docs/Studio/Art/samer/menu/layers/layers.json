@@ -1,0 +1,132 @@
+{
+ "picture": [
+  640,
+  360
+ ],
+ "scale": 3,
+ "layer": [
+  680,
+  380
+ ],
+ "at": [
+  -20,
+  -10
+ ],
+ "note": "dots, y down from the upper left corner. move: how many dots the layer goes for each dot of the nearest one. Never more than 20 sideways, 10 up or down",
+ "layers": [
+  {
+   "name": "sky",
+   "files": [
+    "sky.png"
+   ],
+   "order": 0,
+   "move": 0,
+   "seconds": 0,
+   "note": "stands"
+  },
+  {
+   "name": "far",
+   "files": [
+    "far.png"
+   ],
+   "order": 10,
+   "move": 0.15,
+   "seconds": 0,
+   "note": ""
+  },
+  {
+   "name": "king_light",
+   "files": [
+    "king_light_0.png",
+    "king_light_1.png",
+    "king_light_2.png"
+   ],
+   "order": 20,
+   "move": 0.2,
+   "seconds": 0.45,
+   "note": "3 pictures, .45 s each. The middle of the fire is at (530, 88) of the 640x360 picture"
+  },
+  {
+   "name": "mid",
+   "files": [
+    "mid.png"
+   ],
+   "order": 30,
+   "move": 0.5,
+   "seconds": 0,
+   "note": ""
+  },
+  {
+   "name": "near",
+   "files": [
+    "near.png"
+   ],
+   "order": 40,
+   "move": 1,
+   "seconds": 0,
+   "note": ""
+  },
+  {
+   "name": "hero",
+   "files": [
+    "hero_0.png",
+    "hero_1.png",
+    "hero_2.png",
+    "hero_3.png"
+   ],
+   "order": 50,
+   "move": 1,
+   "seconds": 0.14,
+   "note": "4 pictures, .14 s each. His feet are at (122, 214)"
+  }
+ ],
+ "ash": [
+  {
+   "file": "ash_0.png",
+   "size": [
+    320,
+    180
+   ],
+   "tiled": true,
+   "order": 15,
+   "fall_dots_per_second": 5,
+   "drift_dots_per_second": -2
+  },
+  {
+   "file": "ash_1.png",
+   "size": [
+    320,
+    180
+   ],
+   "tiled": true,
+   "order": 35,
+   "fall_dots_per_second": 10,
+   "drift_dots_per_second": -5
+  },
+  {
+   "file": "ash_2.png",
+   "size": [
+    320,
+    180
+   ],
+   "tiled": true,
+   "order": 55,
+   "fall_dots_per_second": 18,
+   "drift_dots_per_second": -9
+  }
+ ],
+ "calm": {
+  "title": [
+   200,
+   50,
+   440,
+   100
+  ],
+  "buttons": [
+   260,
+   145,
+   380,
+   312
+  ]
+ }
+}

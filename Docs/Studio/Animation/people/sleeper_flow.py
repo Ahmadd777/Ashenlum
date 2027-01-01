@@ -1,0 +1,90 @@
+# The great bird that lay down and was never woken (x 147), and how it wakes. Its first picture is the one in the game, dot for dot; the same shapes as `sleeper` in Tools/art/pixel/things.py, with strings to pull.
+#   python3 sleeper_flow.py        -> people/SleepingBird.png, .json, Clips_sleeper.json, the checks
+#   python3 sleeper_flow.py look   -> /tmp/t/sb.png
+import sys, os, json; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../../..')); sys.path.insert(0, f'{ROOT}/Tools/art/pixel')
+import numpy as np; from PIL import Image; from scipy import ndimage as nd
+real = os.makedirs; os.makedirs = lambda *a, **k: None; import puppet as P; os.makedirs = real
+W, H0, TOP = 105, 65, 17; H = H0 + TOP; N = P.N; S = P.S; SRC = Image.open(f'{HERE}/src/EmberfallScenery.png').convert('RGBA'); OLD = np.array(SRC.crop((50, SRC.height - 31 - 65, 155, SRC.height - 31)))
+C = lambda s: np.array([[int(q[i:i + 2], 16) for i in (0, 2, 4)] for q in s.split()], 'u1')
+WARM = dict(wing=C('241a20 40262a 6e3b30 a15f3c cf9452 f0cb84'), body=C('241a20 3a2a2e 634a44 957458 c8a77c ecd8ae'), neck=C('2a2026 4c3a3c 83695c b59a7c dcc6a0 f8ecd0'), crest=C('4a1c1c 7a2a20 b04426 dc6c2c f39c40 ffd070'), bone=C('2a1c1a 5a3a22 92602c c98a3a eeb852 ffe49a'))
+EDGE = C('f0903c ffc860 fff0b8'); EYE, PUP = C('ffb83c')[0], C('1a1418')[0]
+SLEEP = [(76, 50), (88, 47), (95, 38), (93, 26), (84, 19), (74, 19), (66, 24)]; BREATH = [(76, 49), (88, 45), (96, 35), (93, 22.6), (84, 15.6), (74, 16), (66, 21)]
+MID = [(76, 49), (88, 44), (92, 32), (88, 19), (79, 9), (70, 5), (62, 7)]; UP = [(76, 49), (86, 43), (88, 31), (83, 20), (76, 10), (72, .5), (67, -7)]; EAST = [(76, 49), (86, 43), (88, 31), (84, 20), (78, 10), (76, .5), (79, -7)]
+def bird(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=0., glow=0., gape=0.):       # ang: turns the head (beak up is plus); d: -1 looks the other way; wing: lifts off the floor; col: how far the colour has run, 0..1; glow: how bright its edge
+    D = P.Dots(W, H); y = lambda p: (p[0], p[1] + TOP); tag = {}
+    def part(k, f): a = D.n; f(); [tag.__setitem__(i, k) for i in range(a + 1, D.n + 1)]
+    up = lambda p, k=1.: (p[0], p[1] + TOP - breath * k)
+    part('floor', lambda: D.flat([y(q) for q in ((0, 62), (20, 56), (60, 54), (96, 58), (104, 65), (0, 65))], 'ash', 3, amb=.02, add=-.2))
+    part('body', lambda: D.bone(up((38, 50), .4), up((66, 46), .6), 13 + breath * .3, 17 + breath * .5, 'ash', amb=.12))
+    L = lambda p, k: (p[0] - wing * .25 * k, p[1] + TOP - breath * (1. if p[1] < 50 else .3) - wing * k)
+    part('wing', lambda: D.flat([L(*q) for q in (((70, 34), .2), ((52, 31), .5), ((30, 38), .8), ((8, 55), 1), ((2, 62), 1), ((22, 58), .7), ((44, 60), .4), ((66, 58), .1), ((76, 48), 0))], 'ash', 8, amb=.14))
+    [D.crease([L((66 - i * 9, 36 + i * 3), .4), L((56 - i * 11, 46 + i * 2.6), .5), L((34 - i * 9, 57 + i), .7)], .8, -.28) for i in range(4)]; [D.crease([L((60 - i * 8, 33 + i * 3.4), .5), L((48 - i * 9, 40 + i * 3.6), .6)], .7, .16) for i in range(4)]
+    n = [y(q) for q in neck]; hx, hy = n[-1]; a = np.deg2rad(ang); co, si = np.cos(a), np.sin(a)
+    t = lambda p: (hx + d * (co * (p[0] - 66) - si * (p[1] - 24)), hy + si * (p[0] - 66) + co * (p[1] - 24))      # the head as it lies on its back, hung on the end of the neck
+    part('neck', lambda: D.tube(n, [6.4 - i * .5 for i in range(7)], 'ash', amb=.14)); part('head', lambda: D.bone(t((66, 24)), t((61, 26)), 5, 4, 'ash', amb=.16))
+    if gape: part('bone', lambda: D.flat([t(q) for q in ((61, 29), (52, 34 + gape * 4), (50, 37 + gape * 5), (57, 34 + gape * 2), (62, 31))], 'bone', 1.2, amb=-.1, add=-.25))
+    part('bone', lambda: D.flat([t(q) for q in ((60, 24), (50, 30), (46, 35), (54, 33), (62, 30))], 'bone', 1.6, amb=.1, add=-.1))
+    eye == 'shut' and D.crease([t((61, 25)), t((65, 26))], .6, -.6)
+    (ux, uy), (vx, vy) = n[4], n[5]; l = np.hypot(vx - ux, vy - uy); ux, uy = (vx - ux) / l, (vy - uy) / l; nx, ny = -uy * d, ux * d; m_ = lambda p: (vx - (p[0] - 74) * ux - (p[1] - 19) * nx, vy - (p[0] - 74) * uy - (p[1] - 19) * ny)      # the crest sits on the nape and goes where the neck goes
+    part('crest', lambda: [D.flat([m_((70 + i * 3 + e[0], 16 + e[1])) for e in ((0, 0), (3 + crest * (2 - i), -8 + i * 2 - crest * 3), (5, 0))], 'ash', 1, amb=.1) for i in range(3)])
+    c = D.done(); im = np.zeros((H, W, 4), 'u1'); on = c >= 0; im[on, 3] = 255; key, sh = c // N, c % N; ash = P.KEYS.index('ash'); cold = {**{i: COLD[i] for i in range(N)}}
+    for i in range(N): im[on & (key == ash) & (sh == i), :3] = COLD[i]; im[on & (key != ash) & (sh == i), :3] = P.TABLE[P.KEYS.index('bone'), i]
+    if col > 0:
+        part_ = D.part.reshape(H, S, W, S).transpose(0, 2, 1, 3).reshape(H, W, S * S); own = np.zeros((H, W), 'i4')
+        for Y, X in zip(*np.nonzero(on)): b = np.bincount(part_[Y, X]); b[0] = 0; own[Y, X] = b.argmax()
+        yy, xx = np.mgrid[0:H, 0:W]; rag = np.array([0, 3, 1, 4, 2, 5, 1, 3, 0, 4, 2])[((yy + TOP) // 3 + xx // 9) % 11] * .011; way = np.full((H, W), 9.)
+        q = np.array(n); seg = np.argmin(np.stack([np.hypot(xx - u, yy - v) for u, v in [n[i] * np.array(1 - k) + n[i + 1] * np.array(k) if 0 else (n[i][0] * (1 - k) + n[i + 1][0] * k, n[i][1] * (1 - k) + n[i + 1][1] * k) for i in range(6) for k in (0, .25, .5, .75)]]), 0) / 23.
+        for i, k in tag.items():
+            m = own == i; way[m] = {'floor': 9., 'wing': 0, 'body': 0, 'neck': 0, 'head': .93, 'bone': .97, 'crest': .9}[k]
+            if k in ('wing', 'body'): way[m] = np.clip((xx[m] - (yy[m] - TOP - 48) * .7) / 80., 0, 1) * .55
+            if k == 'neck': way[m] = .5 + seg[m] * .42
+            if k != 'floor':
+                w = m & (way + rag < col * 1.05); im[w, :3] = WARM['neck' if k == 'head' else k][sh[w]]
+                e = m & ~w & (way + rag < col * 1.05 + .03 * (glow > 0)) | w & (way + rag > col * 1.05 - .03 * glow) & (col < 1); im[e, :3] = EDGE[np.clip(sh[e] // 2, 0, 2)]
+    if eye != 'shut':
+        ex, ey = t((62.4, 24.6)); X, Y = int(round(ex)), int(round(ey)); im[Y - 1:Y + 2, X - 1:X + 2, :3] = PUP; im[Y - 1:Y + 1, X - 1 if d > 0 else X:X + 1 if d > 0 else X + 2, :3] = EYE if eye == 'open' else C('fff0b8')[0]; im[Y, X, :3] = PUP if eye == 'open' else EYE
+    return im
+COLD = C('1a171d 2e2a30 48424a 6a6262 938981 bfb5a3')
+def L(a, b, t): return [L(x, y, t) for x, y in zip(a, b)] if isinstance(a, (list, tuple)) else a + (b - a) * t if isinstance(a, (int, float)) and isinstance(b, (int, float)) else (a if t < .5 else b)
+E = dict(go=lambda t: t * t * (3 - 2 * t), out=lambda t: 1 - (1 - t) ** 2, in_=lambda t: t * t)
+class Film:
+    def __init__(s, **p): s.p, s.fr, s.ev = dict(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=0., glow=0., gape=0.), [], []; s.p.update(p)
+    def t(s): return sum(m for _, m in s.fr)
+    def hold(s, ms, **k): s.p.update(k); s.fr.append((dict(s.p), ms)); return s
+    def to(s, n, ms, ease='go', **k): a = dict(s.p); b = {**a, **k}; [s.fr.append(({q: L(a[q], b[q], E[ease](i / n)) if i < n else b[q] for q in b}, ms)) for i in range(1, n + 1)]; s.p = b; return s
+    def on(s, sound, note=''): s.ev.append(dict(ms=s.t(), frame=len(s.fr), sound=sound, note=note)); return s
+def scene():
+    # asleep it is stone: not one dot moves. So its first breath is the event
+    a = Film(col=0.).on('BirdGive', 'a breath out, sparks cross from him to the bird; the music steps back 9 dB until 2.2').hold(420).hold(90, col=.02, glow=1.).hold(90, col=.06).on('BirdFeathers', 'feathers like dry leaves, then one very deep breath in')
+    a.to(8, 60, 'go', neck=BREATH, breath=2.4, col=.62, glow=1.).to(5, 64, 'go', neck=L(SLEEP, BREATH, .35), breath=.8, col=1.).on('', 'from here to 2.2 nothing but the wind')
+    a.hold(150, glow=0.).hold(90, eye='open').to(3, 60, 'in_', neck=L(BREATH, MID, .55), ang=14., crest=.3, breath=1.).to(4, 60, 'out', neck=UP, ang=-6., crest=.6, breath=1.2); a.hold(0) if 0 else a.to(1, 80, ang=-16., breath=.6)        # up, and down to him
+    a.hold(2200 - a.t(), crest=.2).on('FlameCatch', 'his flame jumps to its bigger size, his blade turns orange').hold(90, eye='lit', ang=-10., crest=1.).hold(100, crest=.8).hold(120, crest=.4).to(2, 130, eye='open', ang=-16., crest=.2, breath=0.).hold(3000 - a.t() - 180).hold(90, eye='shut').hold(90, wing=-1., breath=1.).on('BirdSparks', 'twenty sparks jump out from under the wing')
+    for w, b in ((7., 1.6), (2., 1.), (8., 1.6), (3., 1.), (6., 1.2), (1.5, .6), (3.5, .6)): a.hold(70, wing=w, breath=b, crest=1. if w > 5 else .6, eye='open' if w < 7 else 'shut')
+    a.to(3, 80, 'out', wing=0., breath=0., crest=.2, eye='open'); a.hold(4000 - a.t())
+    b = Film(neck=UP, ang=-16., crest=.2, eye='open', col=1.)
+    def breathe(f, n0, hold, k=1.): f.to(4, 150, 'go', breath=1.6 * k, neck=[(x, y - 1.2 * k * i / 6) for i, (x, y) in enumerate(n0)]).hold(260).to(5, 170, 'go', breath=0., neck=n0).hold(hold)
+    breathe(b, UP, 900); b.hold(90, eye='shut').hold(500, eye='open'); breathe(b, UP, 500, .8)
+    b.on('', 'it looks to the roots, x 164: that is where he must go').to(2, 70, ang=4., neck=L(UP, EAST, .4), crest=.5).hold(70, d=-1, neck=L(UP, EAST, .7)).to(2, 70, neck=EAST, ang=-12.).hold(700); breathe(b, EAST, 500, .8); b.hold(90, eye='shut').hold(600, eye='open').to(2, 70, ang=4., neck=L(EAST, UP, .4)).hold(70, d=1, neck=L(EAST, UP, .7)).to(2, 70, neck=UP, ang=-16., crest=.2).hold(1300).hold(80, eye='shut').hold(110, eye='open').hold(80, eye='shut').hold(900, eye='open')
+    return dict(sleep=(Film().hold(1000), True), wake=(a, False), awake=(b, True))
+def put_out(save=True):
+    first = bird()[TOP:]; old = OLD.copy(); old[old[..., 3] == 0] = 0; first[first[..., 3] == 0] = 0; print('my shapes at rest against the picture in the game, dots that differ:', int((first != old).any(2).sum()))
+    full = np.zeros((H, W, 4), 'u1'); full[TOP:] = old; names, pics, seen, book = ['sleeper'], [full], {full.tobytes(): 'sleeper'}, []
+    for cl, (f, loop) in scene().items():
+        fr, k = [], 0
+        for p, ms in f.fr:
+            if ms <= 0: continue
+            a = bird(**p); a[a[..., 3] == 0] = 0; b = a.tobytes()
+            if b not in seen: seen[b] = f'{cl}_{k}'; names.append(f'{cl}_{k}'); pics.append(a); k += 1
+            fr.append([seen[b], int(round(ms))])
+        l = []; [l.append(q[:]) if not l or l[-1][0] != q[0] else l[-1].__setitem__(1, l[-1][1] + q[1]) for q in fr]
+        book.append(dict(sheet='SleepingBird', clip='SleepingBird/' + cl, loop=loop, ms=sum(q[1] for q in l), frames=[q[0] for q in l], time=[q[1] for q in l], events=[dict(ms=e['ms'], sound=e['sound'], note=e['note']) for e in f.ev]))
+    cols = 8; o = np.zeros((-(-len(names) // cols) * H, cols * W, 4), 'u1')
+    for i, a in enumerate(pics): o[i // cols * H:i // cols * H + H, i % cols * W:i % cols * W + W] = a
+    Image.fromarray(o).save(f'{HERE}/SleepingBird.png', optimize=True); json.dump(dict(cw=W, ch=H, cols=cols, pivot=[.5, 0], about='pivot: middle of the lower edge, as the old sprite `sleeper`. The cell is 17 dots higher, for the neck', names=names), open(f'{HERE}/SleepingBird.json', 'w')); json.dump(dict(clips=book), open(f'{HERE}/Clips_sleeper.json', 'w'), indent=0)
+    loose, rim = {}, []
+    for n, a in zip(names, pics):
+        z = np.bincount(nd.label(a[..., 3] > 0, np.ones((3, 3)))[0].ravel())[1:]; (z < 6).any() and loose.update({n: z[z < 6].tolist()}); (a[0, :, 3].any() or a[TOP:-3, -1, 3].any()) and rim.append(n)
+    print(len(names), 'pictures', (W, H), '| loose dots:', loose, '| touch the top or right rim:', rim, '| floor rows the same everywhere:', len({pics[i][-3:, 84:, 3].tobytes() for i in range(len(pics))}) == 1); [print(' ', c['clip'], c['ms'], 'ms', len(c['frames']), 'steps', [(e['ms'], e['sound']) for e in c['events']]) for c in book]; return names, pics
+if __name__ == '__main__':
+    n, p = put_out()
+    if 'look' in sys.argv: k = 3; c = 6; o = Image.new('RGB', (c * W, H * -(-len(p) // c)), (118, 128, 120)); [o.paste(Image.fromarray(a), (i % c * W, i // c * H), Image.fromarray(a)) for i, a in enumerate(p)]; o.resize((o.width * k, o.height * k), 0).save('/tmp/t/sb.png'); print(o.size)

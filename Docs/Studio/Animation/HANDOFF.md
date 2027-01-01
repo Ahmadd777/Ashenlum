@@ -115,7 +115,7 @@ The weapon decides its cooldown, so fast weapons cut the blow early; picture 0 a
 Round two: `idle`, `dash` and the first picture of `dash_run` are the hand-drawn ones of `small_hero.py`; `run_stop`, `land_soft`, `land_hard`, `hurt` end in exactly `idle_0`. Every standing blow ends with the blade in front.
 
 # Enemies: Scavenger, Pegion, Weaver
-Everything in `foes/`. Made by `foes/foes_flow.py` (10 s), checked by `foes/check_foes.py`, filmed by `foes/preview_foes.py`. NOT tried in Unity. Kiwi: not touched.
+Everything in `foes/`. Made by `foes/foes_flow.py` (10 s), checked by `foes/check_foes.py`, filmed by `foes/preview_foes.py`. NOT tried in Unity. Kiwi: own section below.
 
 - `foes/<Name>/<Name>.png` -> `Assets/Sprites/Pixel/Foes/`, `.json` -> `Tools/art/pixel/sheets/foes/`. Cell, foot point and all older pictures are the same dots in the same places (Scavenger and Pegion: Dima's, so her cells); new pictures follow. Run Dima's `scavenger.py` / `pegion.py` or `town_foes.py` and the new ones are gone.
 - `foes/Clips_foes.json`: entries for `sheets/foes/Clips.json`, hundredths of a second. Walk, Chase, Prepare, Bite, Fly, Attack **replace** those with the same clip name (also those of `Clips_walk.json`).
@@ -138,3 +138,90 @@ Accent in the warning: Scavenger draws in at .66 and throws wings and beak open 
 **Weaver** plays through `SpriteClips`, whose slots are all equally long: `foes/Clips_weaver.json` has the frame list (a picture that stays stands in it twice), frame time and loop for `hang, tell, dive, stuck, climb`, and the new `mend` and `hurt`. `mend`: the thread in her beak is in the picture; play it while nobody is within 15. `hurt` is .18 s; only while she hangs or is stuck.
 
 Distances walked: one round of Walk and of Chase is 24 dots = 1.5 units as before (1.5 u/s and 2.6 u/s). Other speed: end = 150 / speed.
+
+## Kiwi (round 4). Programmer: آدم
+`foes/Kiwi/Kiwi.png, .json`, `foes/Clips_kiwi.json` (hundredths), made by `foes/kiwi_flow.py`, filmed by `foes/preview_kiwi.py` (`kiwi.mp4`: today's, ديما's, this one, on one path). NOT tried in Unity.
+- Built on ديما's new Kiwi: cell 58 x 38, px 22, py 26, her 20 names in her order, then 31 new ones. Four of hers are redrawn: `walk_1`, `walk_4`, `skid_0`, `skid_1`; the other 16 are the same dots. Running her `kiwi.py` or the old `small_foes.py` over it undoes this. The cell is smaller than the one in the game today (84 x 44): the hit shape has to be made again from the new pictures.
+- `PrepareAttack/Prepare` .75 = `attackWindup .75`. Beak up and glinting from .21 to the last picture; head goes down to aim at .68.
+- `Attack/attack` is now a **loop** of .20 (it was a single run): the code runs for `pictureLead .06 + attackDuration .6` = .66 s, so a clip of .60 would stand still at 16 u/s for the last .06. One round is 51.2 dots = 3.2 units. Another speed: end = 320 / speed.
+- `Skid`: start it in the frame in which the speed is set to 0. Both feet stand still in the pictures from .03 to .58 and the body swings over them, so it fits the dead stop of today's code. Do not let him slide along under it.
+- `Walk` 100 and `Chase` 60: 24 dots = 1.5 units a round.
+- New, need empty .anim files and states first (or `Build()` stops with a null): `Skid, Peck, Turn, Notice, Hurt, Dead`. `Peck`: loop while it stands and has seen nobody. `Notice` (.50) once when it sees him, starts from the beak on the floor. `Turn` (.24): in the frame of flipX, drawn in the NEW direction; never delays a warning. `Hurt` (.26): not during Prepare and attack, there only flash. `Dead` (.82): last picture stays.
+
+## The five people and the Weigher (round 3; both birds corrected in round 4). Programmer: آدم. Sound: باسل
+
+Files: `people/<Name>.png, .json` (OldBird, Boy, Baker, RopeMan, Washer), `people/Clips_people.json`, `foes/WeigherMore/WeigherMore.png, .json`. NOT tried in Unity; `people/preview_people.py` runs the rules below (`people.mp4`, `thaw.mp4`, `sleeper.mp4`).
+ديما's pictures stand first in each sheet, same names, cell and foot point (px, py = 13 dots over the sole line). Only the number of columns is new: 12. The sitting Boy is still drawn in front of the deck.
+
+**Clips_people.json.** `frames[i]` stands `time[i]` ms (not hundredths, unlike Clips.json). The times are very uneven on purpose: a player that gives every picture the same time kills the pauses. `loop`, `events` (ms from the start, sound), `stopAt`.
+
+**One person, one small machine**
+1. Nobody near: `habit`, loop.
+2. He comes near (the preview uses 5.2 units): if the ms lie inside a `stopAt` (`ms` to `until`), keep the ms and play the clip in `then`. If not, run on to the next one with no picture longer than 45 ms. Longest wait: bird 2.1 s, Rope Man 1.7 s, all others under 1 s. Ask for him a little early for these two.
+3. `listen` once, then `wait`, loop. While letters are being written: `talk`, loop (head only). Same beginning of the name all the way: `out_listen`, `out_wait`, `out_talk`, `out_resume`.
+4. He leaves: `resume` once, then `habit` **from the ms kept in 2**, not from 0.
+
+| Who | State, beginning of the clip name | Notes |
+|---|---|---|
+| OldBird | cold: none (`habit`, `listen` ...); then `thaw`, `told_`, `to_warm`; after that: `warm_` | sheet looks right; flip her toward the fire. `warm_..._back`: he stands behind her |
+| Boy | stones: none; `tall_` (after the Weigher), `coat_` (`birds_3`) | sitting he cannot be flipped. He comes from the left: use `listen_back`, `wait_back`, `talk_back`, `resume_back` |
+| Baker | none: loaf on her breast; `out_`: loaf set out | `_back` exists for both |
+| RopeMan | none | his listening is already turned back, away from the edge. Never flip him |
+| Washer | none, `hold_`, `water_`, by what her hands do | her face is never seen. Never flip her |
+
+**OldBird `thaw`** (round 4; the 4.0 s version of round 3 is gone, those seconds belong to the sleeping bird below). Row 1:20 and 1:25 of 03_story.md: he lights the cold bowl at x 63, she stands at x 66. He loses no life, his flame stays small, nothing crosses to her.
+- ms 0 = the picture in which the hearth catches. Frost off, head round and up to the King's light by 890, held about 1 s, turned to him at 2100: the words may appear. Clip 2300.
+- Order: `thaw`, then `told_talk` (loop, while letters are written) / `told_wait` (loop, line stands), then `to_warm` (830) when the last line is closed, then `warm_habit`. `to_warm` starts from `told_wait`; do not go to it straight from `thaw`.
+- She has to be flipped toward the fire (left): the look goes back over her shoulder, up and to the RIGHT. If she is not flipped it goes left, away from the light.
+- Camera: with the camera at x 64 the light is free; at x 70 a tree stands before it.
+
+**SleepingBird** (x 147): `people/SleepingBird.png, .json`, `people/Clips_sleeper.json` (ms), made by `people/sleeper_flow.py`; `sleeper.mp4`.
+- Replaces sprite `sleeper` of EmberfallScenery. Cell 105 x 82, pivot in the middle of the lower edge as before; 17 rows higher than the old sprite (room for the neck), so same place, same size. First picture = the old one, dot for dot.
+- `sleep` (one picture: it does not breathe, so that its first breath is an event), `wake` 4000 once, `awake` loop 12180, for good. After a load with the bird already woken: start with `awake`.
+- ms 0 of `wake` = the picture in which he kneels. Sparks that cross (0-600) and the twenty that jump out (3000) are NOT in the sheet: effects. His bigger flame at 2200 is HeroHot.
+- At 5410 of `awake` it looks to the roots (x 164).
+- To check in the scene: the raised head is about 77 dots over its floor; in my preview the ledge above lies at about 62. Draw the bird before the ledge, or move it. Its exact place is not checked.
+
+**Sound events, for باسل** (ms inside the clip; the rest is silence)
+
+| Clip | ms | Sound |
+|---|---|---|
+| OldBird/habit | 2900 | `HabitAsh`: the claw goes through the ash |
+| OldBird/habit | 11280 | `HabitAsh`: the claw goes through the ash |
+| OldBird/thaw | 0 | `Ignite`: the hearth catches |
+| OldBird/thaw | 170 | `BirdFeathers`: the frost runs off; short, .6 s is enough |
+| OldBird/thaw | 890 | -: she has found the light: the wind, or one note of the tune of the fire |
+| OldBird/thaw | 2100 | -: the words may appear from here |
+| SleepingBird/wake | 0 | `BirdGive`: a breath out, sparks cross from him to the bird; the music steps back 9 dB until 2.2 |
+| SleepingBird/wake | 600 | `BirdFeathers`: feathers like dry leaves, then one very deep breath in |
+| SleepingBird/wake | 1400 | -: from here to 2.2 nothing but the wind |
+| SleepingBird/wake | 2200 | `FlameCatch`: his flame jumps to its bigger size |
+| SleepingBird/wake | 3000 | `BirdSparks`: twenty sparks jump out from under the wing |
+| OldBird/warm_habit | 4600 | `HabitWarm` (does not exist): optional, very soft: dry palms |
+| Boy/habit | 1880 | `HabitStone`: he draws the knot tight, the stone knocks |
+| Boy/habit | 5820 | -: the stones catch him: a soft clack is enough, HabitStone at half volume |
+| Boy/habit | 11420 | `HabitStone` |
+| Boy/tall_habit | 2890 | `BoyHop` (does not exist): optional: cloth and a small breath |
+| Boy/tall_habit | 3200 | `FootstepWood`: he lands, light |
+| Boy/tall_habit | 4250 | `BoyHop` (does not exist): optional: cloth and a small breath |
+| Boy/tall_habit | 4560 | `FootstepWood`: he lands, light |
+| Boy/coat_habit | 2890 | `BoyHop` (does not exist): optional: cloth and a small breath |
+| Boy/coat_habit | 3200 | `FootstepWood`: he lands, light |
+| Boy/coat_habit | 4250 | `BoyHop` (does not exist): optional: cloth and a small breath |
+| Boy/coat_habit | 5630 | `FootstepWood`: he lands, light |
+| Baker/habit | 2660 | `HabitLoaf`: the loaf is set down |
+| Baker/habit | 9990 | -: she takes it back: no sound, or cloth |
+| RopeMan/habit | 2960 | `HabitRope`: the pull: fibres under load |
+| RopeMan/habit | 7290 | -: the rope runs back: HabitRope very soft, or nothing |
+| Washer/habit | 900 | `HabitWring`: water runs out of the coat |
+| Washer/habit | 1660 | `HabitWring`: water runs out of the coat |
+| Washer/habit | 9470 | `HabitWater` (does not exist): optional: a small splash |
+
+When the habit is hurried (rule 2) leave its sounds out. `talk` carries no event: the voice runs on its own clock.
+
+**Weigher** (`WeigherMore`: cw 176, ch 144, px 76, py 132, as her own sheet). Same `flipX` as when she FACES him; in `back_` the body is already drawn turned away.
+- `Next.`: her `idle_0` with flipX the other way (back to him), `back_0` 80 ms, `back_1` held to 1.5 s, `back_0` 80 ms, `idle_0` facing him. Later tries: the same inside .8 s.
+- The Fall, inside the .50 s of the squat: pan **behind** her: `aim_0` 70 ms, `aim_1` 250 ms, then `squat_1` 90, `squat_2` 90. Pan **before** her: `aim_ahead` 320 ms, then `squat_1`, `squat_2`. `aim_ahead` was not ordered: without it only one of the two pans would be told by the head.
+- Only the head tells the pan here; hit boxes (`flesh.py`) were not made for these five.
+
+**Hero:** `idle_look` pictures 4 and 6 have a new front skull (نور). Same names, sizes and times; only Hero.png and HeroHot.png are to be copied again.

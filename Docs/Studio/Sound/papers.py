@@ -56,12 +56,12 @@ PegionTell*|instead of EnemyTell, wind-up 0.80 s
 PegionAttack*|instead of EnemyDive
 PegionHurt*|as above
 PegionDeath*|as above
-KiwiStep*|each foot
-KiwiAlert*|first frame of Chase
+KiwiStep*|`Kiwi/Walk` at 0 and .50 s, `Chase` at 0 and .30 (walk_0, walk_3)
+KiwiAlert*|`Kiwi/Notice`, first frame
 KiwiTell*|instead of EnemyTell, wind-up 0.75 s
-KiwiAttack*|instead of EnemyLunge
-KiwiHurt*|as above
-KiwiDeath*|as above
+KiwiAttack*|first frame of the run, instead of EnemyLunge
+KiwiHurt*|`Kiwi/Hurt`, first frame
+KiwiDeath*|`Kiwi/Dead`, first frame: the body is down at .29
 WeaverSway*|now and then while she hangs (every 4-9 s, not regular)
 WeaverAlert*|when he first comes into her 2.6 + 2 units, before she may strike
 WeaverTell*|WeaverAI.Stitch instead of BirdScream (a boss's cry, longer than her wind-up). 0.80 s
@@ -111,11 +111,11 @@ RootsBurn*|the blow that burns them, instead of Break (VineGate)
 TuneNote*|when the words "Less life. Harder blows." appear
 FlameFall*|the opening: the flame is seen. Made for a fall of 1.5 s, then a second of nothing
 WindowLight*|a window or a town lamp goes on
-HabitAsh*|Old Bird, each turn of the ash (only on screen, stops when he is near)
-HabitStone*|Boy, each round of his habit
-HabitLoaf*|Baker, the loaf is set down
-HabitRope*|Rope Man, each pull
-HabitWring*|Washer, each wringing
+HabitAsh*|`OldBird/habit` 2900 and 11280 ms
+HabitStone*|`Boy/habit` 1880 and 11420 ms; 5820 at half loudness
+HabitLoaf*|`Baker/habit` 2660 ms
+HabitRope*|`RopeMan/habit` 2960 ms; 7290 at half loudness
+HabitWring*|`Washer/habit` 900 and 1660 ms
 Interact|as now
 Pickup|as now
 UIClick|as now
@@ -132,7 +132,17 @@ BurstCharge|as now, 1.0 s, as `burstChargeTime`. If he lets go early it has to b
 Burst|as now
 DiveFall|as now
 DiveLand|as now
-FlareDash|as now'''
+FlareDash|as now
+HabitWarm*|Old Bird by the fire, `OldBird/warm_habit` 4600 ms
+BoyHop*|Boy without stones, `tall_habit` and `coat_habit`, 2890 and 4250 ms
+HabitWater*|Washer, `Washer/habit` 9470 ms
+HearthCatch*|`OldBird/thaw` 0 ms, instead of LampFeed (CheckPoint.Interact) and of Ignite
+FrostRun*|`OldBird/thaw` 170 ms, 0.72 s, until she looks up at 890
+GoalNote*|`OldBird/thaw` 890 ms, first picture in which she looks at the far light. It steps back by itself after 1.2 s, she may speak over it. Later wherever he is shown that light, nowhere else
+KiwiRun*|first frame of the run, with KiwiAttack. 0.66 s, seven feet; stop it if the run is cut short
+KiwiSkid*|`Kiwi/Skid`, first frame (the speed becomes 0)
+KiwiPeck*|`Kiwi/Peck` at 0, .34 and 1.10 s, `Kiwi/Skid` at .72 s: every `peck_0`, the bill is on the floor in it
+KiwiTurn*|`Kiwi/Turn`, first frame (flipX)'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

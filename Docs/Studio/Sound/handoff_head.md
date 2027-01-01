@@ -1,4 +1,4 @@
-# Sound: what to put in, and where (round two)
+# Sound: what to put in, and where (round four). For آدم
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
@@ -6,6 +6,8 @@ From Basil. **All of it was measured and looked at as pictures. Nobody has heard
 
 ## New ids (<<N>>), add at the END of `SoundId`, in this order
 <<NEW>>
+
+**New since round two: the last ten**, from `HabitWarm` on; `KiwiTurn`, the very last, in round four. Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -29,10 +31,12 @@ e.FindPropertyRelative("pitchVariance").floatValue = Pitch(takes.Key);
 and under `Files(...)`:
 ```csharp
     // A warning is as long as its wind-up, and pitch changes length. Scenes and single notes do not vary at all.
-    private static readonly string[] exact = { "Tell", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "TuneNote", "WeigherEnd", "WeigherTurn", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
+    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
     private static float Pitch(string q) => exact.Any(q.Contains) ? 0.02f : still.Any(q.StartsWith) ? 0f : q.StartsWith("Voice") ? 0.03f : 0.05f;
 ```
-What it does, in my mock mixes (share of a wind-up in which the warning stands out, worst case of each): under today's volumes kiwi 25 %, pigeon 71, carrion bird 50, weaver 71, her sweep 55, her pecks 44. With these lines: 50, 82, 61, 71, 73, 56.
+New in round three: `"KiwiRun"` in `exact`, three names in `still`, `KiwiRun`, `KiwiSkid` and `KiwiTurn` in `gaps`. The habits stay at .6.
+
+What it does, in my mock mixes (share of a wind-up in which the warning stands out, worst case of each): under today's volumes kiwi 44 %, pigeon 76, carrion bird 50, weaver 71, her sweep 55, her pecks 44. With these lines: 62, 82, 61, 71, 73, 56.
 
 ## The mixer: three steps in the Editor
 I could not open the mixer (it is not in my copy) nor Unity's manual from here, so names of fields are from memory. The numbers I worked out on two mock scenes (30 s of walking and four fights; 34 s of the Weigher with her music).
@@ -41,14 +45,32 @@ I could not open the mixer (it is not in my copy) nor Unity's manual from here, 
 - Window > Audio > Audio Mixer, click the group `Master`. `MasterVolume` belongs to the settings menu, so do not touch that fader. Add > **Compressor**, as the last effect.
 - On the groups `SFX` and `Music` the faders belong to the menu as well. So the 3 dB less go in front of the compressor: Make-up gain of the Compressor at 0, and a new group `All` between Master and its two children (drag `SFX` and `Music` onto it), fader at **-3 dB**.
 - Compressor: Threshold **-10 dB**, Attack **10 ms** (the edge of a blow gets through), Release **100 ms**, Make up gain **0**.
-- Worked out with 4:1: highest peak .91 (walk) and .93 (Weigher), nothing over full scale; it pulls more than 3 dB for 1.4 % and 6.2 % of the time. Without the compressor -4 dB alone still leaves 1.09 and 1.17.
+- Worked out with 4:1: highest peak .95 (walk) and .93 (Weigher), nothing over full scale; it pulls more than 3 dB for 1.8 % and 6.2 % of the time. Without the compressor -4 dB alone still leaves 1.09 and 1.17.
 
 **2. His blows step back while a warning runs (5 dB).** Two ways, take the first:
 - *In code, exact:* new group `Hands` under `SFX`. In `SoundManager.PlayInternal`, what starts with Attack, Swing, Hit, Kill, Clang, Dash, Jump, Land, DoubleJump, DrawCut goes to `Hands`. Right-click the fader's `Volume` > Expose, call it `HandsVolume`. When a warning is played: `HandsVolume` to **-5 dB in 20 ms**, hold for the length of its clip up to its wind-up, back to 0 **in 150 ms**. Only that one clock, a second warning makes it longer.
 - *Only in the mixer:* new group `Warnings`, on it Add > **Send** to a **Duck Volume** on `Hands`. Threshold -35 dB, Ratio 300 %, Attack 10 ms, Release 150 ms, and turn the threshold until the meter shows about 5 dB. Less exact, and not worked out.
-- Worked out: worst cases go from 50 to 75 % (kiwi under two blows), 61 to 72 (carrion bird), 71 to 88 (weaver), 56 to 78 (her pecks). **Against the Weigher take 8 dB:** at 5 dB her sweep stays at 73 % under one of his blows, at 8 dB it is 91 % and her pecks 89; 10 dB brings nothing more.
+- Worked out: worst cases go from 62 to 81 % (kiwi under two blows), 61 to 72 (carrion bird), 71 to 88 (weaver), 56 to 78 (her pecks). **Against the Weigher take 8 dB:** at 5 dB her sweep stays at 73 % under one of his blows, at 8 dB it is 91 % and her pecks 89; 10 dB brings nothing more.
 
 **3. Music steps back.** For the sleeping bird 9 dB from 0.0 to 2.2 s, in .4 s, back in 2 s. At the end of the Weigher the music stops with the first iron. For his death -12 dB in .3 s. Expose `MusicVolume` is the menu's; use `MusicDirector`'s own `Level`.
+
+## The two birds are two
+| | The **Old Bird**, x 66, a person | The **sleeping bird**, x 147, `HungryLamp` |
+| --- | --- | --- |
+| 0.0 | `HearthCatch`, instead of LampFeed and of Ignite. Music 9 dB down | `BirdGive`. Music 9 dB down |
+| then | 0.17 `FrostRun` (0.72 s, as long as the frost runs) | 0.6 `BirdFeathers`, over before 1.4. **1.4-2.2 nothing** |
+| then | 0.89 `GoalNote`, the first picture in which she looks at the far light | 2.2 `FlameCatch`, music comes back. 3.0 `BirdSparks` |
+| then | from 2.1 the words, `VoiceOld`. The note has stepped back by itself and goes on very softly. Music comes back over 2 s | roots `RootsBurn`, three blows with `HitUnder`, the words `TuneNote` |
+
+Times are those of تالا's final clips (`OldBird/thaw`, `SleepingBird/wake`), 0 is their first picture.
+
+`CheckPoint.Interact` plays LampFeed and, when the fire is free, goes straight to `BeginRest`, which plays `Rest`: for this first lighting leave `Rest` out, or it lies over the frost and the note. `GoalNote` belongs to the goal of the game and to nothing else: play it again only where he is shown that light (the Boy's "See that light?", the end). It rings 7.5 s with its tail and fits over Ashfall and the air of the town (the first is in A, the floor of the second is a D).
+
+## The kiwi
+Warning .75 s, then `KiwiAttack` **and** `KiwiRun` in the first frame of the run. The code runs .66 s: `KiwiRun` is seven feet, one every .1 s (run_0 and run_2); if it runs into something earlier, stop the source. `KiwiSkid` in the frame in which the speed becomes 0. `KiwiStep` is for Walk and Chase only. `KiwiAlert` with Notice, `KiwiTurn` with Turn, `KiwiHurt` with Hurt, `KiwiDeath` with Dead, each on the first picture. The bill is on the floor in `peck_0`, not in `peck_1`.
+
+## The people
+Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.
 
 ## Needed in the code
 1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. Stability Low: `...Last`. Mid: the usual one **and `HitUnder` in the same frame**. `Heavy` on the chain's finisher, dive and draw cut.

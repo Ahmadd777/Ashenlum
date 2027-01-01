@@ -27,6 +27,18 @@ sbkkwwkks
 ...bww...
 ...sww...
 ....sw...
+'''), 1, 2)); SK.setdefault('f', (grid('''
+..wwwwww.
+.Wwwwwwww
+bwwwwwwww
+bwkwwwwkw
+bwkkwwkkw
+sbkywwkys
+.sbswwbs.
+..sswws..
+...sww...
+...sww...
+....sw...
 '''), 1, 2)); SK.setdefault('Q', (grid('''
 .Wwwww...
 bwwwwwww.
@@ -167,7 +179,7 @@ def draw(P, x, hot=0, wear='sword', parts=False):
     if P.get('wings') is not None: lay(U, P['wings'], -OX, -OY)
     leg(L, hip + V(.6, 0), *P['far'], False); leg(L, hip + V(-.4, 0), *P['near'], True)
     t = (neck - hip) / np.hypot(*(neck - hip)); b = V(t[1], -t[0]); sh = neck - t * 2.2
-    k, hx, hy = P['head']; t0, cx, cy = SK[k[-1]]; sx, sy = int(np.floor(neck[0] + hx)), int(np.floor(neck[1] + hy)) + (k[-1] in 'LFQ' and hy <= -7.9)      # the skull sits on the shoulders, no air between
+    k, hx, hy = P['head']; t0, cx, cy = SK[k[-1]]; sx, sy = int(np.floor(neck[0] + hx)), int(np.floor(neck[1] + hy)) + (k[-1] in 'LFQf' and hy <= -7.9)      # the skull sits on the shoulders, no air between
     fl = P['flame']; f, fx, fy = FL[hot][fl[0], fl[1]]
     if k[0] == '-': lay(U, f[:, ::-1], sx + t0.shape[1] - cx - fx - f.shape[1], sy + cy + fy)
     else: lay(U, f, sx + cx + fx, sy + cy + fy)
