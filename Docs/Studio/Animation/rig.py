@@ -6,7 +6,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'Tools', 'art', 'pixel'))
 import small_hero as H
-from small_hero import W, OX, OY, SK, CORE, FL, lay, arc, shaft
+from small_hero import W, OX, OY, SK, CORE, FL, lay, arc
 from small import grid, rgba
 from scipy import ndimage as nd
 HH = H.H; YY, XX = np.mgrid[0:HH, 0:W] + .5; XX = XX - OX; YY = YY - OY
@@ -89,11 +89,47 @@ def arm(g, sh, ha, near, side=-1):
     g[limb(sh, e, 1.7, 1.45) | limb(e, ha, 1.45, 1.1)] = 'd' if near else 'k'
     if near: n = V(-.3, -.8); g[limb(sh + n, e + n, .8, .7) & (g == 'd')] = c
     hand(g, ha) if near else lay(g, grid('hh\nHh'), int(np.floor(ha[0])) - 1, int(np.floor(ha[1])) - 1); return ha
-def sword(g, ha, ang, L=20):                               # lit edge above, black under it, the point bright. ang: degrees, or the point itself
+# ---------- how near death he is: 0 whole, 1 burning, 2 cracked. Nothing here adds or takes away a dot of cloth, limb, blade or arc: only colours change, so the outline stays what the hit boxes were made for
+SHAFT0 = H.shaft; COLD = False                                                # True while his fire goes out: the steel is pale again
+def between_flames(k, q=.8):                               # the flame between the small one and the great one: the great one drawn smaller, each colour as a surface inside the other, its root where theirs is
+    f, fx, fy = FL[1][k]; h, w = f.shape; hh, ww = int(np.ceil(h * q)) + 2, int(np.ceil(w * q)) + 2; x0, y0 = int(np.floor(fx * q)), int(np.floor(fy * q)); g = np.full((hh, ww), '.', '<U1')
+    yy, xx = np.mgrid[0:hh, 0:ww] + .5; at = [(yy + y0) / q - fy - .5, (xx + x0) / q - fx - .5]; lab, n = nd.label(f != '.', np.ones((3, 3))); z = np.bincount(lab.ravel()); z[0] = 0; big = z[lab] == z.max()
+    for s, c, lim in (('royW', 'r', .42), ('oyW', 'o', .5), ('yW', 'y', .5), ('W', 'W', .62)): g[nd.map_coordinates(nd.gaussian_filter((np.isin(f, list(s)) & big).astype(float), .5), at, order=1, cval=0) > lim] = c
+    for j, i in zip(*np.nonzero(~big & (f != '.'))):        # the sparks above it
+        a, b = int((j + fy + .5) * q - y0), int((i + fx + .5) * q - x0)
+        if 0 <= a < hh and 0 <= b < ww and (i + j) % 2 == 0: g[a, b] = f[j, i]
+    return g, x0, y0
+FL = (*FL, {k: between_flames(k) for k in FL[1]})
+def lit(hot): return int(hot == 1)
+BONE = dict(L=((5, 1), (6, 2), (6, 3), (7, 4)), U=((7, 1), (6, 2), (6, 3)), D=((4, 1), (5, 2), (6, 3), (6, 4)), O=((6, 1), (6, 2), (7, 3)), B=((7, 2), (6, 3), (6, 4)), F=((4, 1), (5, 2), (4, 3)), f=((4, 1), (5, 2), (4, 3)), Q=((4, 1), (5, 2), (6, 3)))
+def crack(g, pts, on, cs):                                  # a line of light, only where what is cracked can be seen
+    P = []
+    for a, b in zip(pts, pts[1:]): a, b = np.floor(a), np.floor(b); m = int(max(1, *abs(b - a))); P += [tuple(np.floor(a + (b - a) * i / m + .5).astype(int)) for i in range(m)]
+    P.append(tuple(np.floor(pts[-1]).astype(int))); n = len(P)
+    for i, (x, y) in enumerate(P):
+        j, k = y + OY, x + OX
+        if 0 <= j < HH and 0 <= k < W and g[j, k] in on: g[j, k] = cs[0] if i in (0, n - 1) else cs[2] if abs(i - n // 2) < 2 else cs[1]
+def skullcrack(g, k, sx, sy, hot):
+    w = SK[k[-1]][0].shape[1]; crack(g, [(sx + (w - 1 - x if k[0] == '-' else x), sy + y) for x, y in BONE[k[-1]]], 'wWb', 'orr')
+def bodycrack(g, c, t, b, hang, hot):                       # out of the chest up and down, and one down the cloak; hang: its line
+    cs = 'roo' if hot == 2 else 'ooy'
+    for L in (((0, 3), (1, 4), (.6, 5), (1.6, 6)), ((0, -3), (-1, -4), (-.4, -5), (-1.2, -6))): crack(g, [c + b * u + t * v for u, v in L], 'kdmlHs', cs)
+    if hang is not None and len(hang):
+        d = hang[-1] - hang[0]; d = d / max(1e-6, np.hypot(*d)); n = V(d[1], -d[0]); q = hang[np.linspace(0, len(hang) - 1, 5).astype(int)]; crack(g, [p + n * o for p, o in zip(q, (0, 1.2, -.9, .9, -.3))], 'kdmlHs', cs)
+def shaft(hand, way, back, ahead, hot=0):                   # burning: the head of the spear is gold, and the wood glows as far as a hand below it
+    g = SHAFT0(hand, way, back, ahead)
+    if not hot or COLD: return g
+    d = V(*way) / np.hypot(*way); t = (XX - hand[0]) * d[0] + (YY - hand[1]) * d[1]; head = t > ahead - 9.3; on = np.isin(g, list('iw'))
+    if hot == 1: g[on & head] = 'y'; g[on & head & (t > ahead - 2.2)] = 'W'; g[(g == 'i') & (t > ahead - 20)] = 'o'; g[(g == 'k') & head] = 'o'
+    else: g[on & head & (t > ahead - 4)] = 'y'
+    return g
+def sword(g, ha, ang, L=20, hot=0):                               # lit edge above, black under it, the point bright. ang: degrees, or the point itself
     if np.ndim(ang): b = np.asarray(ang, float) + .5; d = (b - ha) / np.hypot(*(b - ha)); a = ha + d * 1.6
     else: d = rot((1, 0), ang); a, b = ha + d * 1.6, ha + d * L
     o = V(0, 1) if abs(d[0]) >= abs(d[1]) * .8 else V(1, 0)
-    line(g, a + o, b - d + o, 'k'); line(g, a, b, 'i'); g[int(np.floor(b[1])) + OY, int(np.floor(b[0])) + OX] = 'W'; return g
+    hot = 0 if COLD else hot; line(g, a + o, b - d + o, 'o' if hot == 1 else 'k'); line(g, a, b, 'y' if hot == 1 else 'i')
+    if hot == 2: line(g, b - d * 5, b, 'y')
+    g[int(np.floor(b[1])) + OY, int(np.floor(b[0])) + OX] = 'W'; return g
 
 # ---------- the cloak. Four strands hang from the shoulders, from his back (0) to his side (3), six points each, and hold on to each other. Seen from him: the air comes at him with the speed he has
 # Each strand is a chain of its own, so nothing can tangle; how far the sheets lie apart is added afterwards, across the way the cloth flows.
@@ -172,10 +208,10 @@ def draw(P, x, hot=0, wear='sword', parts=False):
         up = (neck - hip) / np.hypot(*(neck - hip)); lean = np.degrees(np.arctan2(up[0], -up[1])); g0 = P['blade'] if P['blade'] is not None else 160; an = np.clip(154 + lean * .5 + (g0 - 160) * .06, 148, 186); katana = (hip + V(4.5, -2), an); P['hn'] = katana[0] + V(.5, 0); P['behind'] = 0
     spear = wear == 'spear' and P.get('blade') is not None and P.get('tip') is None
     if spear:
-        g0 = P['blade']; an = -86.5 if g0 == 90 and P.get('long', 20) < 12 else np.interp(g0, [26, 168, 210], [-86.5, -12, 26]); low = not P.get('air') or P.get('keep'); up = an < -60 and low; ha0 = P['hn']; z = shaft(tuple(ha0), tuple(rot((1, 0), an)), -ha0[1] - .5 if up else 20, 46 + ha0[1] if up else 34)
+        g0 = P['blade']; an = -86.5 if g0 == 90 and P.get('long', 20) < 12 else np.interp(g0, [26, 168, 210], [-86.5, -12, 26]); low = not P.get('air') or P.get('keep'); up = an < -60 and low; ha0 = P['hn']; z = shaft(tuple(ha0), tuple(rot((1, 0), an)), -ha0[1] - .5 if up else 20, 46 + ha0[1] if up else 34, hot)
         if low: z[OY:] = '.'
         lay(U, z, -OX, -OY)
-    if P.get('thrust'): lay(U, shaft(*P['thrust']), -OX, -OY)
+    if P.get('thrust'): lay(U, shaft(*P['thrust'], hot), -OX, -OY)
     if P.get('wings') is not None: lay(U, P['wings'], -OX, -OY)
     leg(L, hip + V(.6, 0), *P['far'], False); leg(L, hip + V(-.4, 0), *P['near'], True)
     t = (neck - hip) / np.hypot(*(neck - hip)); b = V(t[1], -t[0]); sh = neck - t * 2.2
@@ -195,10 +231,12 @@ def draw(P, x, hot=0, wear='sword', parts=False):
         sheath(U, *katana)
     if P.get('lost') and wear == 'spear': z = shaft((10.5, -.5), (1, 0), 10, 34); z[OY:] = '.'; lay(L, z, -OX, -OY)
     if P.get('lost') and wear in ('sword', 'katana'): line(L, V(10.5, -.5), V(27.5, -.5), 'i'); line(L, V(10.5, .5), V(26.5, .5), 'k')
-    if blade: sword(U, ha, P['tip'] + o if P.get('tip') is not None else P['blade'], P.get('long', 20))
+    if blade: sword(U, ha, P['tip'] + o if P.get('tip') is not None else P['blade'], P.get('long', 20), hot)
     if not katana: hand(U, ha)
-    c = hip + (neck - hip) * .52 - b * 2.0; z, ox, oy = CORE[P.get('core', 0) + hot]; warm(U, z, int(np.floor(c[0])) + ox, int(np.floor(c[1])) + oy, P.get('core', 0) + hot); lay(U, z, int(np.floor(c[0])) + ox, int(np.floor(c[1])) + oy)
+    c = hip + (neck - hip) * .52 - b * 2.0; z, ox, oy = CORE[P.get('core', 0) + lit(hot)]; warm(U, z, int(np.floor(c[0])) + ox, int(np.floor(c[1])) + oy, P.get('core', 0) + lit(hot)); lay(U, z, int(np.floor(c[0])) + ox, int(np.floor(c[1])) + oy)
+    if hot: y = (fine(x[0]) * .5 + fine(x[1]) * .5); n = len(y); bodycrack(U, c, t, b, y[int(n * .3):int(n * .72)], hot)
     lay(U, t0[:, ::-1] if k[0] == '-' else t0, sx, sy)
+    if hot: skullcrack(U, k, sx, sy, hot)
     if not P.get('air'): L[OY + 1:] = '.'; U[OY + 1 + (P.get('tip') is not None):] = '.'      # nothing of him is under the floor; only the black edge of a blade that struck it
     if P.get('mirror'):
         for g in (U, L): z = g[:, :2 * OX][:, ::-1].copy(); g[:] = '.'; g[:, :2 * OX] = z

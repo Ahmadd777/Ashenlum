@@ -122,3 +122,16 @@ Numbers, Kiwi: run into skid changes .36 of the outline (before .50); heel on th
 51. Death: neck down in one jump (.52); one old picture (`die_5`) put between, now .15 and .45.
 52. Stuck, first tenth: two single crumbs were not seen. Now earth stands up on both sides and lumps with a dark rim fly; the neck buckles, then is jerked straight; wings are swept back flat, not up, so it is no warning. Change from the last picture of Bite .33 (before .25 or less). First try left the cell on the right: spout cut narrower.
 53. HitDouble: two cuts through each other, gold inside. First size (71 wide, thick) hid his chest and half the bird: now 60, thinner, and hollow from the second picture (45 ms) on.
+
+## Three tiers
+54. Cracked flame: made from the great one, drawn smaller, each colour as a surface. At .62 hardly larger than the small one in a blow; .74 still near; now .80.
+55. Cracks: single dots looked like confetti on the cloak. Now joined lines: skull, chest up and down, one down the cloak, carried by it. They stay when he burns.
+56. Cracked arc: a rim of one dot was lost in grey. Now two to three dots orange, then gold, pale inside. Burning arc: gold inside, orange rim, red where it goes out, no white in it: white is only in his flame.
+57. FlameUp in front of him hid his face in `hurt`: now one order behind. FlameDown in one picture did not fit: from flame to chest is -4 to +10 dots sideways by pose. Two parts, each at its own place.
+58. BurnAway: first 100 ms nothing, then all gone between 300 and 400. The front moves slower and starts earlier. Charred at once, so the shape is still read.
+59. Track: the licks looked like red legs under him. Smaller, and 14 dots behind. The dash lacked its last piece.
+60. Embers: died before they fell. Nine, heavier, living to the end.
+Grey, strike_1: dots over 230 bright 163 / 57 / 55, fire dots 192 / 308 / 585 (whole / cracked / burning). Weakest pair in grey: cracked and burning in the last thin pictures of the arc.
+61. In grey the burning arc was darker than the whole one. Dots over 230 in strike_0: whole 207, burning 52, now 218. White is no longer only in his flame; a dark line still parts flame and arc.
+62. Pale Emberfall: orange has the grey of the sand. Dark red rim outside. The cracked arc there keeps only its pale half in grey (sheet left as it is by order).
+63. Burning arc ends in embers: six, then five, thrown a little outwards, cut at the floor. Cracked stays a line in the third picture, chips in the fourth.

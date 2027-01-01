@@ -1,4 +1,4 @@
-# Sound: what to put in, and where (round five). For آدم
+# Sound: what to put in, and where (round six). For آدم
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
@@ -7,7 +7,7 @@ From Basil. **All of it was measured and looked at as pictures. Nobody has heard
 ## New ids (<<N>>), add at the END of `SoundId`, in this order
 <<NEW>>
 
-**New since round two: the last fourteen**, from `HabitWarm` on. New in round five, the very last four: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Everything before them keeps its place, so no number moves.
+**New since round two: the last nineteen**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six, the very last five: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -74,15 +74,54 @@ Clips and times are تالا's (`Animation/HANDOFF.md`). Put on the film: `scave
 - `ScavengerAttack` at the start of `Bite`. It hits him: `HitTaken` in that frame, and nothing when the clip `Free` starts. It misses: `ScavengerStuck` at `Stuck` 0.
 - `ScavengerTug` at `Stuck` 240 (loudness .6), 500, 870 and 960 ms, `ScavengerStep` at 820. They hang on the clock of `Stuck`, which runs on under `StuckHurt`; one that falls inside a `StuckHurt` is left out. The last two are 90 ms apart, so the gap of `ScavengerTug` is .05.
 - `ScavengerFree` at `LiftOff` 0. Killed while stuck: no `ScavengerFree`.
-- **`HitDouble` replaces, it does not lie over.** While a blow counts double it is the only blow sound: not HitDealt or HitBone, not `...Heavy` or `...Last`, and no `HitUnder` when he is cracked. So the right moment always sounds the same. `Attack` (the swing) and `ScavengerHurt` stay.
+- **`HitDouble` replaces, it does not lie over.** While a blow counts double it is the only blow sound: not HitDealt or HitBone, not `...Heavy` or `...Last`, and under it only what his tier adds (next section). So the right moment always sounds the same. `Attack` (the swing) and `ScavengerHurt` stay.
 - **The double blow also kills:** `HitDouble` **instead of Kill**, in the same frame, and `ScavengerDeath` .04 s later as always: its falls lie on `StuckDead` 230 and 330 within 10 ms, and it was made shorter for that. Both together would be a heap, and Kill alone would hide that it was the right moment. `TakeDamage` has to say that the blow counted double before the sound is chosen.
 - AudioBuilder: the volume line gives `HitDouble` 1 by itself (it begins with Hit); three numbers in `gaps`.
+
+## Less life, harder blows: what plays in each tier
+One blow is **one blow sound and at most one under it, in the same frame**. Nothing else is added, whatever else is true.
+
+| | whole (over 66 %) | cracked | burning (33 % and less) |
+| --- | --- | --- | --- |
+| his swing | the weapon's own (`Attack`, `Swing...`) | the same | the same **+ `SwingBurn`** |
+| normal blow | `HitDealt` (or bone, wood, stone): **.89** | + `HitUnder`: **1.32** | + `HitBurn`: **1.38** |
+| last of a chain, dive, draw cut | `HitFleshHeavy` (or `...Heavy`): **.89** | + `HitUnder`: **1.37** | `HitFleshLast` (or `...Last`) + `HitBurn`: **1.67** |
+| double blow | `HitDouble`: **.89** | + `HitUnder`: **1.63** | + `HitBurn`: **1.65** |
+| it kills | `Kill`: **.89** | + `HitUnder`: **1.51** | + `HitBurn`: **1.50** |
+| a double blow kills | `HitDouble`, no Kill | as double | as double |
+
+So: cracked always adds `HitUnder`, burning always adds `HitBurn`. The numbers are summed peaks without the mixer, without the swing; with it up to 2.0. The head room and the compressor are needed for this.
+
+**Each step is heard as harder.** A-weighted level of the first 150 ms in dB, swing in it, mean of 12 takes; in brackets without everything under 250 Hz (a small speaker); then weight under 120 Hz:
+| | whole | cracked | burning |
+| --- | --- | --- | --- |
+| normal | -14.9 (-15.4) / -16.8 | -13.5 (-13.9) / -15.6 | -12.1 (-12.4) / -13.3 |
+| last | -14.4 (-14.9) / -12.3 | -13.0 (-13.4) / -12.2 | -11.3 (-11.7) / -10.0 |
+| double | -12.1 (-12.4) / -12.9 | -11.3 (-11.5) / -11.8 | -10.3 (-10.6) / -11.5 |
+| kill | -14.7 (-15.2) / -13.9 | -13.2 (-13.6) / -13.2 | -12.0 (-12.3) / -11.9 |
+
+Smallest steps: the double (about 1 dB each) and the weight of a cracked last blow (.1 dB). A double stays a double in every tier: nearest neighbour right in 36 of 36, also through a phone. Three blows .38 s apart get at most 1.9 dB louder.
+
+**The fire on him**
+- `FlameUp` (`flame_up` 0) and `FlameDown` (`flame_sink` 0; it is full at .17 and knocks at .2, when `flame_fill` is full). A blow on him, or a gift of life to the bird, takes him **down a tier**: `FlameUp`. First picture of the bigger flame, also in the frame of `HitTaken` (it is 8 dB quieter in the game and still 4 dB over it in its own range). `FlameDown`: healing takes him **up** a tier. Never both, never at loading or respawn. If a blow skips a tier, once.
+- `BurnAway`: made for **نور's cinders** (the effect in the game; تالا's `BurnPattern` is dropped). One call in the frame of the burning killing blow, besides `Kill` and the death sound: 0 to .12 s the body goes black (dry ticks), then the fire eats through it, fullest at about .3, over at .6, then loose cinders to 1.2 s. **Not for bosses**, and only when the killing blow was a burning one.
+- `track`: no sound of its own, `FlameNear` is there. Burning dash: `FlareDash`, as now.
+- `Music/FlameNear.mp3`, loop **48 s**, file 52, for `MusicDirector` like the ember layer, but **as an effect** (SfxGroup), and in every scene and every fight:
+  - `Swap(ref flame, "FlameNear", 48f, 0f, 1f, true)` once in `Arrived`; in `Update` `flame.FadeTo(low ? (DialogueManager.IsDialogueActive ? .7f : 1f) : 0f, low ? .6f : .5f, false)`. Level is squared there: .7 is 6 dB less. Start it in the frame of `FlameUp`, end it with `FlameDown`, dead = 0.
+  - No beat in it: its level wanders 1.5 dB, the strongest return is .31 (a beat is over .5). It is 2 dB over the air and 4 over Ashfall in its own range (150-900 Hz), 6 dB **under** the Weigher's music: in her fight it is more felt than heard. I left it so, her warnings need the room.
+
+On the film: `tiers_sound.mp4`, 0 to 15.27 s. Three heroes fight at once until 6.47: only air and music there. Then one hero falls through the tiers and heals, with everything, `FlameNear` and `Ember` too. Her blows land in the first frame of the swing, so swing and blow start together. The peak is over full scale before the mixer. `FlameDown` at both healing steps, 13.22 and 13.92 s, 14 dB or more over everything else in its range. The film still shows تالا's old cinders. The sound of healing itself (`Heal`) is left out, so that `FlameDown` can be judged.
+
+**The music layer `Ember`** (72 a minute, 4/4, 8 bars = 26.67 s, drums only)
+- **Ordinary fights: yes.** Every region runs at 72 in 4/4; Ashfall is 80 s = 3 rounds of it, with the pause 133.33 = 5 rounds. Its skins lie spread from C2 to G2, the strongest semitone holds 12 %, so it has no key to clash with A.
+- **Weigher: no, confirmed.** She has 100 a minute and seven beats (bar 4.2 s), Ember bars of 3.33 s: beats meet every 15 s, bar lines every 210 s. `FlameNear` alone. `Choose` already does this: in a fight with its own music `ember` is null.
+- **To change:** today Ember runs whenever he is low, also when he walks alone. It is a heart; for minutes it is an alarm. Condition `low` **and** an enemy in Chase or Attack within 15 units, or less than 4 s ago. Otherwise 0. `FlameNear` carries the rest.
 
 ## The people
 Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.
 
 ## Needed in the code
-1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. Stability Low: `...Last`. Mid: the usual one **and `HitUnder` in the same frame**. `Heavy` on the chain's finisher, dive and draw cut.
+1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. What each tier plays: the table in "Less life, harder blows".
 2. **Each bird its own sounds.** `BasicEnemyAttack`, `FlyingEnemyAttack` and `EnemyHealth` need SoundId fields (step, alert, tell, attack, hurt, death) that fall back to today's ids.
 3. **The Weigher.** In `Weigher.cs` swap the ids at lines 101 (Squat, or SquatShort if not `first`), 110 (Leave), 133 (Fall), 147 (Land), 163 (Draw, or DrawShort), 168 (Sweep), 187 (HopTell), 197 (Leave), 210 (HopLand), 221 (PeckTell), 226 (Peck), 245 (Iron), 262 (IronOff). New calls: Shadow after `Show(false)`, Stuck and Free, Turn, End, PanRise, PanCreak, Hurt.
    **Later parts are faster** (sweep .45 and .41 instead of .50). Give `SoundManager.Play` a second argument `speed = 1f` that multiplies `s.pitch`, and call the warnings with `length of the sound / wind-up`: 1.11 in part 2, 1.22 in part 3. They get shorter and higher together, which is what a harder part should sound like. For the irons: `IronOff` with 1, 1.04, 1.08, 1.12, each lighter than the last. Without this the warnings run up to 90 ms into the blow.
@@ -95,6 +134,7 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 | --- | --- | --- |
 | Ashfall.mp3 | 80 s (72 a minute, 24 bars) | replaces the same file; Ember fits under it as before |
 | BossWeigher.mp3 | **75.6 s** (100 a minute, seven beats to the bar, 18 bars) | new: `loops["BossWeigher"] = 75.6f`, and `music = "BossWeigher"` on the Weigher's RegionEncounter |
+| FlameNear.mp3 | **48 s** | new: his own fire while he burns, see above |
 | AirAshfall.mp3 | 56 s | replaces the same file |
 | AirTown.mp3 | 56 s | new: `places["Town"]` air, instead of AirSpires |
 

@@ -114,3 +114,11 @@ Judged on `Docs/Studio/Test/real_screens_1`. The new pictures are composed, not 
 - `side_net.png` 16x64, pivot top centre, repeats downward. It begins 32 dots under the top edge of the top piece and ends 13 dots above the bottom edge of the foot.
 - `side_net_top.png` 16x32, pivot in the middle across, 8 dots down. `side_net_foot.png` 16x16, pivot bottom centre, drawn over the net.
 - At x 34 `way_rope` shows through the mesh: shorten that rope to end above, or put it behind. Composed only (`samer/side_net_look.png`), not seen in Unity.
+
+# Trial, NOT to put in yet: less life, more light (with كريم, after bundle A's replay), 2027-01-01
+Composed on real screens, not seen in Unity. Exact rules are in the json files and `life.py`, `cinders.py`, `samer/scripts`.
+- **His glow** (`samer/light/`): stepped rings, additive, scale 1, order -1 (behind the foes), centre 22 dots above his feet. Whole: none. Cracked: `glow_cracked`, 44 dots, (.23, .14, .05). Burning: `glow_0, 1, 0, 2`, 72 dots, (.31, .19, .07). `PixelWorld` switches his old lamp off, so there is nothing to multiply.
+- **World while burning:** tint the back sheets only. Forest (.85, .93, 1), arcade (.77, .86, .98), town untouched. Cracked: half of it.
+- **Sleeping bird** `bird_warm_left/right` over her. **The fall** `fall_warm` under a sprite mask `fall_mask_*`, no glow.
+- **Life bar** (`dima/life/Life.png`, `.json`): cut life and coal by width, never stretch, snap to dots. At 20 life or less a slow red rim.
+- **Cinders** (`cinder_noise.png`, `Cinders.png`, `.json`): shader with the foe's rectangle and the struck side; time = 74 % distance + 26 % noise, 8 steps in .6 s. The body turns black before the fire. 16-36 cinders. Not for bosses.

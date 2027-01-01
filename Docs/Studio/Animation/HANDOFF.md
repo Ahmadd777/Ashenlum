@@ -273,3 +273,46 @@ When the habit is hurried (rule 2) leave its sounds out. `talk` carries no event
 - Only the head tells the pan here; hit boxes (`flesh.py`) were not made for these five.
 
 **Hero:** `idle_look` pictures 4 and 6 have a new front skull (نور). Same names, sizes and times; only Hero.png and HeroHot.png are to be copied again.
+
+## Less life, harder blows: three tiers. Programmer: آدم. Sound: باسل
+Film `tiers.mp4`, still `tiers_still.png` (in colour and grey). NOT tried in Unity; the film runs the rules below (`preview_tiers.py`). Everything comes out of `hero_flow.py` (`part=HeroWarm` and so on makes one sheet; `part=rest` last, for the times) and `tier_fx.py`.
+
+| Life | Sheet | Blow, spacing | Pause hit / kill | Spark |
+| --- | --- | --- | --- | --- |
+| > 66 % | `Hero` (unchanged) | 2, .40 | .03 / .06 | `Hit` |
+| 34 - 66 % | `HeroWarm` (new) | 3, .36 | .04 / .07 | `HitWarm` |
+| <= 33 % | `HeroHot` (new colours; embers at the end of a blow) | 5, .33 | .05 / .09 | `HitHot` |
+
+**Sheets.** Same 1120 names in the same order in all three. Keep move, picture and clock when the sheet changes; only the sheet is another. The first two arc pictures of `HeroHot` reach as today, 1.22. `HeroWarm` has the reach of `Hero`, 1.00: give its hit box no extra. Dying, his steel goes pale from `dead_6`: not a mistake.
+
+**Burning arc, second version:** core as bright as the bone arc, orange round it, dark red rim outside so that it holds on pale sand. First two pictures of every blow: the same dots as before. The third and fourth are loose embers on purpose (84 pictures have new boxes): copy `HeroHot.png` AND `HeroHot.json`. Still: `tiers_still.png`.
+
+**Sparks.** `HitWarm hit`: like `Hit`. `HitHot` has two moves, start both: `hit` (may be flipped and turned like `Hit`) and `embers` .50 s (flipX only: never turned, never upside down, they fall). Draw the embers behind the floor tiles.
+**Double blow:** always `HitDouble`, in every tier. It says "weak place" and must look the same every time. Burning: `HitHot embers` with it, no `HitHot hit`. Cracked: `HitDouble` alone.
+
+**`HeroFire`** (pivot px, py as in `Hit.json`: the point named in the table itself. His foot point lies 19 dots = 1.1875 units under his transform, because the hero's sheets have their pivot that much higher; `places.json` counts from the foot point):
+
+| Move | s | Where and when |
+| --- | --- | --- |
+| `track`, `track2` | .40 | burning, on the ground, moving: every 12 dots of way one of them in turn, 14 dots behind his foot point, on the floor. Stays in the world. Behind him |
+| `dash_fire` | .25 | burning dash: a piece at his foot point .04 s and .08 s after the start and where the dash ends. flipX as he. Stays in the world, behind him. Pieces, so that none goes through a wall |
+| `flame_up` | .12 | a tier DOWN in life. At the root of his flame, order one BEHIND him, moves with him. Sheet changes in its first frame |
+| `flame_sink`, then `flame_fill` | .15 + .15 | a tier UP (healing). `flame_sink` at the root of his flame, then `flame_fill` at the light in his chest, both in front of him. Sheet changes in the first frame |
+| `cinders` | .60 | NOT used, see cinders below; was with BurnAway, 14 dots above his feet, or in the middle of a flyer |
+
+Root of flame and chest light for every picture: `places.json` (`null`: no head, show nothing). For a blow add `hip` of `layers.json`. Facing left: x becomes -1 - x. Never turn these. Two tiers at once: play it once.
+
+**A foe turning to cinders:** use نور's effect only (`Docs/Studio/Art/HANDOFF.md`, last part, `cinder_noise.png`, `Cinders.png`). Ours was dropped so that there is one. باسل's `BurnAway` fits its .6 s. The film still shows our older one.
+
+**Times for باسل** (ms; the clock stands during a pause)
+| From | ms | What |
+| --- | --- | --- |
+| blow lands, cracked | 0 | `HitDealt`, a little lower, a dry crack in it |
+| blow lands, burning | 0 | `HitDealt` lower still + a gust of fire, about 200 long. Embers: 250 - 500 soft crackle, or nothing |
+| `flame_up` | 0, loudest at 30 | fire catching, over by 120 - 200. Under `HitTaken`, not instead of it |
+| `flame_sink` / `flame_fill` | 0 / 150, full at 200 | drawn in, like a breath; at 200 a soft low knock. With `Heal` |
+| burning dash | 0 | `Dash` + a torn flame, 250 |
+| BurnAway | 0 charred, 100 catches, 300 strongest, 600 gone | dry crackle rising to 300, ash to 600. With `Kill` |
+| `track` | - | no sound for each: one quiet loop while burning and running |
+
+In the film: blows of the burning lane at 1.50, 1.88 (kill), 3.06 s (kill); cracked 1.50, 1.91, 2.31 (kill), 3.45, 3.86 (kill). The second part starts at 6.47: bites at 7.92 and 10.42, healing at 13.22 and 13.92.

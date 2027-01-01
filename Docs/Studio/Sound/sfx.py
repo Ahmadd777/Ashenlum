@@ -89,6 +89,16 @@ def HitDouble():  # his blow on a head that cannot move. All of the weight, and 
     k = R(.94, 1.06); skull = mix((die(blow('log', 1.15 * k, .25), .07), 1, 0), (die(blow('slit', 1.1 * k, .22), .06), 1., 0), (die(blow('block', .6 * k, .16), .035), .7, 0)); split = mix((die(blow('crack', .62 * k, .2, lo=350), .05), 1, 0), (die(blow('clave', .5 * k, .1), .014), .5, .002), (die(blow('slit', 1.6 * k, .14), .045), .9, 0), (debris(.09, 5, 'slit', 500, 3500, .3, (.9, 1.7)), .4, .006))
     low = mix((die(blow('hide', .6 * k, .5), .085), 1.3, 0), (die(blow('skin', .78 * k, .5), .08), 1., 0), (die(blow('boxhard', .5 * k, .3), .07), .8, 0), (die(blow('clap', .4 * k, .2), .06), .5, 0))
     return mix((drive(low / 2, 2.6), .8, 0), (sub(49 * k, .36, .085), .34, 0), (drive(skull / 1.5, 2.), .85, .0005), (drive(split / 1.3, 2.), 1.15, R(.040, .046)))[:n(.42)]
+@sound(-14, 6, .14, 1.1, 4800, 1800)
+def HitBurn():    # laid UNDER a blow while he burns: a body a fifth lower, the splits of HitUnder deeper and wider, and behind them a mouthful of fire that opens after the crack of HitDouble (.09 s) and is gone before the next blow
+    k = R(.94, 1.06); up = lambda x, a: x * np.minimum(1, t(len(x) / SR)[:len(x)] / a) ** 1.5; s = .3
+    low = mix((die(blow('hide', .5 * k, .5), .085), 1., 0), (die(blow('tumba', .55 * k, .5), .09), .9, 0), (die(blow('skinopen', .6 * k, .5), .085), .9, 0))
+    roar = mix((band(kit.fire(s, 1.5, 0), 150, 900, 1) / 1.2, 1., 0), (air(s, [(0, 260), (.1, 760 * k), (s, 230)], 1.), 1.1, 0), (band(chunk('buzz', s, .35 * k), 200, 1300, 1), .5, 0))[:n(s)] * swell(s, .07, .2)
+    snap = lambda p: mix((die(blow('crack', .5 * p, .14, lo=300), .026), 1, 0), (die(blow('slit', 1.1 * p, .12), .03), .9, 0), (die(blow('clap', .5 * p, .1), .022), .5, .001)); edge = drive(mix((snap(k), 1, 0), (snap(1.3 * k), .6, R(.014, .02))) / .8, 3.)
+    return mix((drive(mix((up(drive(low / 2, 1.8), .012), 1., .004), (up(sub(43 * k, .4, .1), .012), .42, .004)), 2.6), .62, .008), (edge, .42, .022), (drive(roar / np.abs(roar).max(), 2.6), .9, .02))[:n(.34)]
+@sound(-19, 6, .08, .9, 3600)
+def SwingBurn():  # laid OVER his swing while he burns: the air is the other sound's work, this is the fire dragged behind the blade
+    k = R(.9, 1.1); s = R(.3, .36); f = kit.fire(s, 1.4, 3); return mix((band(f, 110, 1500, 1) / np.abs(f).max() * swell(s, .05, s - .07), 1, 0), (air(s, [(0, 170), (.08, 620 * k), (s, 150)], 1.) * swell(s, .045, s - .06), .7, 0), (die(blow('hidesoft', .7 * k, .3), .07), .25, .01))
 def planks(k): return [(blow('boxlow', 1.1 * k, .35), .6, 0), (blow('log', .6 * k, .3), .8, 0), (blow('slit', .5 * k, .22), .8, 0), (blow('boxhard', .6 * k, .25), 1., 0), (blow('crack', .36 * k, .14, lo=160), .35, 0)]
 @sound(-15, 5, .2, 1.3, 5200, snap=1.1)
 def HitWood(): k = R(.9, 1.1); return mix((strike(planks(k), .5, k, 2., .14, 62, .1), 1, 0), (rec('guiro', R(.25, .33), .2, 0, 150, 2200), .28, .01), (debris(.25, 6, 'slit', 250, 2600, .3, (.6, 1.3)), .25, .02))

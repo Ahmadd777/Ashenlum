@@ -1,4 +1,4 @@
-"""Sound on the animators' films. python3 film.py thaw|sleeper|kiwi|scavenger_stuck   -> *_sound.mp4. The pictures lead: every event is a picture in their own clips, put on the first frame that shows it
+"""Sound on the animators' films. python3 film.py thaw|sleeper|kiwi|scavenger_stuck|tiers   -> *_sound.mp4. The pictures lead: every event is a picture in their own clips, put on the first frame that shows it
 (60 a second, timing as in people/preview_people.py and foes/preview_kiwi.py). Air and music as the game plays them (.62), effects through bank.py, no pitch variance."""
 import sys, os, subprocess, json, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from compare import *; import bank, mock3
@@ -44,9 +44,21 @@ def scavenger_stuck():
             if q == 'run_start': ev += [(O + a + .06 + .18 * n, 'Footstep', 1) for n in range(2) if a + .06 + .18 * n < S['he'][i + 1][0]]
         O += S['len']
     return ev, O, 'AirAshfall', None
+def tiers():
+    """Times from Animation/preview_tiers.py. First three heroes side by side at once: only air and music there. Then the one hero who falls through the tiers and heals: everything. Slow parts: nothing."""
+    sys.dont_write_bytecode = True; from tiers import ROWS; sys.path.insert(0, os.path.abspath(ANI)); mine = sys.modules.pop('preview'); import preview_tiers as F; sys.modules['preview'] = mine      # two files of that name
+    Z = int(max(s.real for s in F.lanes()) * 60) / 60; s = F.falling(); at = lambda a: Z + s.back_to(a); ev = []; order = ('whole', 'warm', 'hot')
+    for a, c in s.foes[0]['clips']: ev += [(at(a), q, 1) for q in {'Notice': ('ScavengerAlert',), 'Prepare': ('ScavengerTell',), 'Bite': ('ScavengerAttack',), 'Free': ('HitTaken',)}.get(c, ())]
+    for a, T, _, dmg, left in s.log: j = order.index(T); ev += [(at(a), q, 1) for q in ('Attack',) + ('SwingBurn',) * (j == 2) + ROWS['normal' if left else 'kill'][j] + (('ScavengerHurt',) if left else ('BurnAway',) * (j == 2))]; ev += [] if left else [(at(a) + .04, 'ScavengerDeath', 1)]; kill = at(a)
+    for (_, a_), (t_, b_) in zip(s.tiers, s.tiers[1:]): ev.append((at(t_), 'FlameUp' if order.index(b_) > order.index(a_) else 'FlameDown', 1))
+    hot, cool = [at(t_) for t_, T in s.tiers if T == 'hot'][0], [at(t_) for t_, T in s.tiers if T == 'warm'][-1]
+    def more(y):                                # his fire, and the drums of an ordinary fight: until 4 s after the last foe, or until he burns no more
+        u = np.arange(len(y)) / SR; end = min(kill + 4, cool); e = mock3.load(mock3.scene.HERE + '/../../../Assets/Resources/Music/Ember.mp3'); k = int(80 / 3 * SR); e = e[:k] + np.pad(e[k:2 * k], ((0, max(0, 2 * k - len(e))), (0, 0)))
+        y += mock3.load(mock3.M + 'FlameNear.mp3')[4 * SR:][:len(y)] * (np.interp(u, (hot, hot + .6, cool, cool + .5), (0, 1, 1, 0)) ** 2)[:, None]; y += e[(np.arange(len(y)) + 8 * SR) % k] * (.62 * np.interp(u, (hot, hot + .8 * .68, end, end + 2.5 * .68), (0, .68, .68, 0)) ** 2)[:, None]; return y
+    return ev, Z + int(s.real * 60) / 60, 'AirAshfall', None, more
 if __name__ == '__main__':
     for nm in sys.argv[1:]:
-        ev, sec, air, dip = globals()[nm](); y = mock3.bed(sec, air, dip); last = {}; log = []
+        ev, sec, air, dip, *more = globals()[nm](); y = mock3.bed(sec, air, dip); y = more[0](y) if more else y; last = {}; log = []
         for t_, q, v in sorted(e for e in ev if e[0] < sec - .05):
             t_ = fr(t_); k = last[q] = (last.get(q, -1) + 1) % len(G[q]); x = read(G[q][k]) * v * bank.volume(q); i = int(round(t_ * SR)); m = min(len(x), len(y) - i); y[i:i + m] += x[:m]; log.append((t_, q, k))
         k = int(.4 * SR); y[-k:] *= np.linspace(1, 0, k)[:, None]; full = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', A + nm + '.mp4'], capture_output=True, text=True).stdout); y = np.pad(y, ((0, max(0, int(full * SR) - len(y))), (0, 0))); y = safe(y, nm); w = f'/tmp/{nm}.wav'; wavfile.write(w, SR, (np.clip(y, -1, 1) * 32767).astype(np.int16)); o = A + nm + '_sound.mp4'

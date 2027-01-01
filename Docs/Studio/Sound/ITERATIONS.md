@@ -76,3 +76,21 @@ Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own c
 23. Stuck: no flesh, no snap of the bill, a stop that is 10 dB down in .04 s, then ash and the neck.
 24. Against the film: the body in ScavengerDeath fell at .66 s and the neck at 1.02, the pictures at .23 and .33: moved. The gap of ScavengerTug (.12) would have eaten the second of the last two pulls (90 ms): .05. ScavengerFree only with LiftOff.
 25. Blow, hurt and swing together went to 1.62 of full scale in the film: 4 dB down and held, as asked of the game's mixer. Without that mixer the game clips here.
+
+# Round six: less life, harder blows
+| normal blow: whole / cracked / burning | first try | now |
+| --- | --- | --- |
+| summed peak | .89 / 1.74 / 1.59 | **.89 / 1.32 / 1.24** |
+| loudness | -13.4 / -11.9 / -11.5 | **-13.4 / -13.1 / -12.1** |
+| phone (over 300 Hz) | -18.1 / -17.3 / -16.5 | **-18.1 / -18.0 / -15.7** |
+
+26. HitUnder as it was made cracked as heavy as burning, and added its whole peak. Driven, shorter, lighter. HitBurn first was only weight: nothing for a phone, and its fire lay on the crack of HitDouble (5 dB apart). Now the fire opens behind that crack (.1 s), 11 dB apart.
+27. Burning no longer plays ...Last for every blow: it falls only 5 dB in .38 s and has no room for a double blow above it. It is the end of the chain now.
+28. FlameNear: no crackle, no beat; strongest return of its level .31. FlameDown sinks (359 to 269 Hz) without a note, FlameUp rises (197 to 333).
+29. Against تالا's table: FlameUp was too long and too loud over HitTaken (-4 dB, peak at .04 s), FlameDown's breath was full too early (.09, now .17) and knocked at .34 (now .2), BurnAway was strongest at once (now .25 s).
+30. Film `tiers_sound.mp4`: 25 of 26 events (one FlameUp lies under HitTaken and reads 17 ms off) found in the finished file within one frame; the life bar in the picture falls and rises in the same frames as FlameUp and FlameDown.
+
+# Round seven: each step harder
+31. Cracked was .1 dB over whole (A-weighted, first 150 ms) and nothing on a phone. HitUnder now has two or three dry splits 20 to 50 ms behind the edge; HitBurn has them deeper and its fire opens sooner: +1.4 and +1.4 dB on a normal blow, +1.5 and +1.5 without bass. Every step of every row rises, also under 120 Hz. Price: the peaks, and the crack of HitDouble stands only 3 to 5 dB over them (11 before), though it is still told apart 36 of 36.
+32. The burning last blow lay under the cracked one: it gets HitBurn too. One rule for all rows.
+33. BurnAway made for نور's cinders: ticks, fire to .6, loose cinders to 1.2. FlameDown 4 dB up.

@@ -28,16 +28,16 @@ SwingSpear|as now
 SwingKatana|as now
 HitDealt|light blow on flesh (as now)
 HitFleshHeavy*|third blow of a chain, dive, draw cut
-HitFleshLast*|his stability is Low: any blow
+HitFleshLast*|burning: the LAST blow of a chain, dive, draw cut, with HitBurn
 HitBone*|bone, shell, armour: the carrion bird, IArmoured
 HitBoneHeavy*|same, heavy
-HitBoneLast*|same, stability Low
+HitBoneLast*|same, burning, last blow of a chain
 HitWood*|crates, boards, pots of wood, KitePeg, TetherPeg, LiftKnot
 HitWoodHeavy*|same, heavy, or when it breaks
-HitWoodLast*|same, stability Low
+HitWoodLast*|same, burning, last blow of a chain
 HitStone*|BreakableWall, GaleStone, bells of stone
 HitStoneHeavy*|same, heavy, or when it breaks
-HitStoneLast*|same, stability Low
+HitStoneLast*|same, burning, last blow of a chain
 Clang|iron, a parry, IronWeight (as now)
 ClangWall*|his swing meets solid ground or a wall and nothing living
 HitTaken|as now
@@ -77,7 +77,7 @@ VoiceOld|no conversation asset in my copy uses it
 TextOpen*|DialogueManager.StartDialogue, after SetActive(true)
 TextNext*|DialogueManager.HandleAdvance, a new sentence
 TextClose*|DialogueManager.EndDialogue
-HitUnder*|stability Mid (cracked): together with ANY blow of his, in the same frame
+HitUnder*|cracked: under ANY blow of his, in the same frame (table "Less life, harder blows")
 WeigherTurn*|Enter(), 1.5 s after "Next.": she turns and puts her feet down
 WeigherSquat*|WARNING. Drop(), first fall of a string, instead of BruteTell. 0.50 s
 WeigherSquatShort*|WARNING. Drop(), every later fall. 0.25 s
@@ -146,7 +146,12 @@ KiwiTurn*|`Kiwi/Turn`, first frame (flipX)
 ScavengerStuck*|its bill misses and goes into the floor: `Scavenger/Stuck` 0 ms, never with `Free`
 ScavengerTug*|`Scavenger/Stuck` 240 (loudness .6), 500, 870, 960 ms; not while `StuckHurt` runs
 ScavengerFree*|`Scavenger/LiftOff` 0 ms. Not with the clip `Free`: there it was never stuck
-HitDouble*|a blow that counts double, INSTEAD of HitDealt, HitBone, ...Heavy, ...Last, HitUnder and Kill'''
+HitDouble*|a blow that counts double, INSTEAD of HitDealt, HitBone, ...Heavy, ...Last, and Kill. HitUnder or HitBurn under it by tier
+HitBurn*|burning: under HitDealt, Kill, HitDouble (and HitBone, HitWood, HitStone, ...Last), same frame
+SwingBurn*|burning: together with the swing of any weapon
+FlameUp*|he falls a tier: first picture of the bigger flame
+FlameDown*|healing lifts him a tier: first picture of the smaller flame
+BurnAway*|a burning blow kills (not a boss): same frame, 1.2 s with the loose cinders'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

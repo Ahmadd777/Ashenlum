@@ -64,7 +64,7 @@ No word about the wax door (D8).
 **Windows** (D3): Boy's, Washer's and the three in the hall burn from the start. Baker's: 10 sparks. Rope Man's (market right): after the Weigher. Torn house: after the Bell Line. House 8: `birds_3`. All others stay dark for good: sixty became four.
 
 ## (c) The sleeping bird, second by second (x 140-175)
-It takes **40, and never leaves him under 25**. From full life: 60%, blow 3 instead of 2, the flame on his head 0.36 -> 0.58. At 25 or less it takes nothing.
+**`04_hook.md` holds for the price (leaves 30, so he burns), for what changes on him, and for the words below, which are out.** As first written: it takes **40, and never leaves him under 25**. From full life: 60%, blow 3 instead of 2, the flame on his head 0.36 -> 0.58. At 25 or less it takes nothing.
 
 | Second | What happens |
 |---|---|

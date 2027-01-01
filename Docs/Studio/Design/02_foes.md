@@ -62,8 +62,8 @@ Kiwi: starts 9 away: .75 + .45 s before it reaches him; 1.5 high; a jump is abov
 | - | Hearth x63 | | | | no foe within 13 |
 | E2 | **Pigeon** x80 y13, hearth hall | 76-84 | from the hearth (17), circling in the tall light | strike up | was x121: now alone. NEEDS هالة: `Up + strike`, first time it hangs over him (she has 16 words spare) |
 | E3 | Scavenger **x126** y-6 | **118-133** | from the thorn steps, walking away, then it turns | E1 with thorns 7 behind his back | its partner overhead is gone |
-| E4 | Sleeping bird x147 | | | takes 40, leaves >=25: cracked | |
-| E5 | **Scavenger** x171 y-6, behind the roots | 166-175 | through the cold roots already, 6-8 away, its back to him; turns when they burn | the bird that took two openings dies in **one**. Then `Less life. Harder blows.` | D1. At 25 left he is burning: 2 blows; one stab leaves 5: still alive |
+| E4 | Sleeping bird x147 | | | **04_hook.md holds:** leaves 30: burning | |
+| E5 | **Scavenger** x171 y-6, behind the roots | 166-175 | through the cold roots already, 6-8 away, its back to him; turns when they burn | the bird that took two openings dies in **one**, two blows. No words (04) | D1. At 25 left he is burning: 2 blows; one stab leaves 5: still alive |
 | - | Town: net, first deck, first bridge, market | | | people | D5: nobody |
 | T1 | **Weaver**, left upper bridge, its start **+7.7** (x74), hangs at y 40 | width 2.6 | from the lift top, 3-5 away, 5 up, mending the bridge | she hits the place | The lift gives 1.1 to the left, 4.7 to the right: most go left to the lit window. NEEDS لينا: two missing planks under her, so he cannot run through in .35 s |
 | T2 | **Kiwi**, right upper bridge, its start **+10.5** (x103) | bridge start to far end of the clay deck, 93-115 | from the empty dark house (18 away), picking up grain, facing him; notices at 13 | jump, turn | needs 14+ of length; the dark house deck (8) has not. That deck is empty: he looks first, then steps out |

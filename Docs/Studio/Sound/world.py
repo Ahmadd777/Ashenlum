@@ -24,15 +24,29 @@ def BirdSparks(): # 3.0-4.0: twenty, light as glass, each higher than the last
 @sound(-16, 2, .24, 1.8, 5200, snap=1.)
 def RootsBurn():  # one blow, and they are gone in a second: dry and fast
     k = R(.94, 1.06); s = 1.; return mix((die(blow('hide', .8 * k, .4), .08), .8, 0), (die(blow('slit', .6 * k, .2), .04), .6, 0), (kit.fire(s, 1.6, 40) * swell(s, .03, .85), 1, .01), (air(.8, [(0, 300), (.12, 1100), (.8, 260)], 1.) * swell(.8, .04, .7), .8, .01), (debris(.8, 34, 'slit', 300, 4200, .35, (.7, 1.8), .018), .9, .01), (debris(.8, 20, 'guirohit', 250, 3000, .35, (.5, 1.2), .02), .6, .02))
-@sound(-17, 4, .22, 1.9, 1500, 1200)
-def HitUnder():   # laid UNDER any blow of his while he is cracked (stability Mid): the same stroke, a lower body. No edge of its own
-    k = R(.94, 1.05); return mix((blow('skinopen', .68 * k, .9), 1, 0), (die(blow('hide', .55 * k, .7), .16), .8, 0), (die(blow('tumba', .6 * k, .8), .25), .9, 0), (sub(48 * k, .8, .2), .3, 0), (band(kit.fire(.6, 1.2, 5), 80, 700, 1) * swell(.6, .02, .5), .3, .01))
+def dull_(x): return band(x, None, 300, 1)
+@sound(-20, 6, .1, .9, 5600, 2400)
+def HitUnder():   # laid UNDER any blow of his while he is cracked (stability Mid): a little more body, and something in him that cracks: two or three dry splits over 300 Hz, 12 to 45 ms behind the edge, all a phone has to play
+    k = R(.94, 1.06); low = drive(mix((die(blow('skinopen', .68 * k, .5), .09), 1, 0), (die(blow('hide', .55 * k, .5), .1), .8, 0), (sub(48 * k, .4, .1), .3, 0)) / 1.6, 2.6); low = dull_(low * np.minimum(1, t(len(low) / SR)[:len(low)] / .01))
+    def split(p): return mix((die(blow('crack', .6 * p, .1, lo=350), .016), 1, 0), (die(blow('slit', 1.5 * p, .1), .022), .8, 0), (die(blow('block', .7 * p, .08), .014), .5, .001))
+    return mix((low, .36, .004), (drive(mix((split(k), 1, 0), (split(1.25 * k), .6, R(.013, .019)), (split(.85 * k), .5, R(.027, .034)), (debris(.07, 5, 'slit', 500, 3600, .3, (.9, 1.7), .02), .4, .01)) / .6, 3.), .5, .022))[:n(.3)]
 @sound(-27, 1, .4, 3.4, 2600)
 def TuneNote():   # the words "Less life. Harder blows.": the first held note of the tune in Ashfall, the same celli, and no more
     return lay((score.play('cello', 45, 1.6, 0, .25, 1.6), 1, 0), (score.play('bass', 33, 1.5, 0, .5, 1.5), .25, .05))
 @sound(-24, 1, .34, 2.8, 3200)
 def FlameFall():  # the opening: a small light comes down through the cold. 1.6 s, and then nothing for a second
     s = 1.6; return mix((air(s, [(0, 900), (s, 240)], .35) * swell(s, .7, .5), .6, 0), (kit.fire(s, .9, 12) * swell(s, .5, .7), .7, 0), (die(blow('hidesoft', .62, .5), .14), .9, s - .12), (sparks(.4, 8), .25, s - .1))
+@sound(-20, 3, .2, 1.1, 2600)
+def FlameUp():    # the small brother of FlameCatch: less life, more fire. A skin, a gulp of air, and it stands higher. .5 s
+    k = R(.95, 1.06); s = .5; return mix((die(blow('skinopen', .7 * k, .5), .08) * np.minimum(1, t(.5) / .02), 1., 0), (sub(56 * k, .5, .12, 1.3) * np.minimum(1, t(.5) / .02), .4, 0), (air(s, [(0, 120), (.06, 520 * k), (s, 190)], 1.) * hit(s, .03, .1), 1.2, 0), (band(kit.fire(s, 1.3, 4), 90, 1500, 1) * swell(s, .035, .45), .6, .0))
+@sound(-20, 3, .18, 1.1, 2200)
+def FlameDown():  # the fire goes back into him: a breath that closes. It sinks and it has no note, so nothing is won by it
+    k = R(.94, 1.06); s = .6; return mix((air(s, [(0, 420 * k), (.12, 360 * k), (s, 120)], .9) * swell(s, .18, .4), 1, 0), (band(kit.fire(s, 1., 0), 80, 600, 1) * swell(s, .03, .5), .5, 0), (die(blow('hidesoft', .7 * k, .3), .06), .4, .2))
+@sound(-20, 4, .16, 1.1, 4200)
+def BurnAway():   # as the cinders of Nour: 0-.12 it goes black, dry ticks; .1-.6 the fire eats through it from one side, fullest at .3, and lets go; to 1.2 s loose cinders, fewer and smaller
+    k = R(.92, 1.08); s = .66; fire = mix((band(kit.fire(s, 1.5, 8), 110, 1700, 1), 1., 0), (air(s, [(0, 220), (.3, 640 * k), (s, 200)], 1.) * .9, 1, 0)); u = t(s); m = min(len(u), len(fire)); fire = fire[:m] * np.interp(u[:m], (0, .08, .3, .46, .64), (0, .12, 1, .7, 0)) ** 1.3
+    tick = lambda p, d: die(chunk('slit', .03, p, 400, 3600), d); ash = [(tick(R(.9, 1.7), .005), .5 * R(.5, 1) * (1 - (a - .5) / .75) ** 1.3, a) for a in np.sort(.52 + .68 * kit.rng.beta(1, 1.5, 15))]
+    return mix((fire, 1, 0), *[(tick(R(.6, 1.1), .008), R(.2, .4), a) for a in R(.0, .13, 6)], (chunk('brick', .5, .4 * k, 250, 2600) * lazy(.5, 34, 0, 1) ** 2 * swell(.5, .25, .25), .35, .1), (die(blow('hidesoft', .6 * k, .3), .07), .22, .5), *ash)
 @sound(-28, 4, .2, 1.6, 3600)
 def WindowLight():# a lamp goes on behind somebody's window
     k = R(.9, 1.1); return mix((die(blow('hidesoft', 1. * k, .3), .07), .6, 0), (kit.fire(.6, .9, 5) * swell(.6, .04, .5), 1, 0), (air(.35, [(0, 200), (.08, 520 * k), (.35, 190)], .9) * swell(.35, .04, .28), .6, 0), (die(blow('block', .5 * k, .08), .015), .2, 0))

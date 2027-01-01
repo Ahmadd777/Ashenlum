@@ -5,7 +5,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 
 ## What should be different for the player
 1. By minute 3 a person has told him what to do and why, and he has seen the light he is going to.
-2. He learns "less life, harder blows" by doing it: the bird that took two openings falls in one.
+2. He learns "less life, harder blows" by doing it: the bird that took two openings falls in one. Nobody tells him (`04_hook.md`).
 3. The town has people below, danger above. No foe before the lift.
 4. Each foe asks something else: wait / strike up / jump and turn / make her miss.
 5. The first boss: read which pan she wants, leap to the other, come down on her back.
@@ -23,12 +23,14 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 | 6 | The Weigher | 02 d, g step 6, 03 f |
 | 7 | The Bell Line | 01 d |
 | 8 | Full Weight | 02 e |
+| 2b | **The hook is felt, not told.** Blow, picture, sound per life tier; the bird leaves 30. After bundle A has been replayed; its own order of four parts | `04_hook.md` |
 
 **Steps 1 and 2 first, then stop and let it be played.** Steps 7 and 8 wait until 1 to 6 have passed.
 
-## Settled where the three files still differ
+## Settled where the files still differ
 | Thing | Holds |
 |---|---|
+| Life tiers, price of the sleeping bird, the words `Less life. Harder blows.` | **`04_hook.md`**: the bird leaves him 30 (always burning), the words leave the road |
 | Foe places in the town | 01: weaver (71.5, 44) `tied 5.25`, `width 5`; kiwi (99, 34) zone 86-100.5; weaver (122, 57) `tied .8`; kiwi (42, 32) zone 41-54; pigeon (47, 40) patrol 45-49, leash x 44-54, y 31-42. What 02 says about other places is out |
 | Body of a ground bird | pushes, costs 0. Only the beak hurts, and a step back saves him: it reaches 3.9 |
 | Scavenger behind the roots | x 171, zone **166-173**, because of the rim |
@@ -68,3 +70,4 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | "Hold to heal" stays | آدم's 7 s per wound holds |
 | | Waking the bird nearly dead, then the fall: best moment of both players | **Keep.** Nothing may be put between the bird, the one bird behind the roots and the jump |
 | | Dull: arches to the fire, town without foes | Open. Ask again when the Old Bird and the people of the town are in |
+| | Nobody noticed that less life hits harder | **The design had trusted a sentence, and led a whole man to the one tier that shows nothing.** New page `04_hook.md`. Checklist 3, 4 |

@@ -3,6 +3,7 @@
 #   python3 hero_flow.py look run turn ...   -> /tmp/t/look.png, those moves at 6x and filled black, to judge them by eye
 # The drawing itself (limbs, cloak, stamps) is in rig.py. Which picture is shown when: HANDOFF.md
 import sys, json, copy
+import rig
 from rig import *
 from PIL import Image, ImageDraw
 OUTD = os.path.join(HERE, 'hero'); DOT = 16; RUN = 13.8 * DOT; STRIDE = 80; REF = V(-.5, -10.5)
@@ -72,13 +73,25 @@ def standing(i, n=12):
         if s > 0: z[r, 2:2 + s] = '.'                       # the back of the hem moves, what hangs at his side stays
         if s < 0 and row[c - 1] != '.': z[r, 2 + s + c:2 + c] = row[c - 1]
     p['body'] = z; p['at'] = [x0 - 2, p['at'][1]]; p['skull'] = [p['skull'][0], p['skull'][1], q['skull'][2]]; p['flame'] = ['up', str(i % 6)]; return p
+def tier(p, hot):                                           # H.draw() knows two flames; the middle one is handed to it in the place of the small one
+    H.FL = (FL[2 if hot == 2 else 0], FL[1]); H_HOT[0] = hot; return p
+H_HOT = [0]; H.shaft = lambda *a: rig.shaft(*a, H_HOT[0])
+def fired(g, p, hot, l, name):                              # the same fire for a hand-drawn picture: l is the line of his blade
+    if hot and l is not None:
+        x0, y0, x1, y1 = l; L = np.hypot(x1 - x0, y1 - y0); u, v = ((XX - x0) * (x1 - x0) + (YY - y0) * (y1 - y0)) / L, ((XX - x0) * (y1 - y0) - (YY - y0) * (x1 - x0)) / L; on = (u > -1) & (u < L + 2.5) & (abs(v) < 1.8)
+        if hot == 1: z = (g == 'i') & on; g[(g == 'k') & on & (nd.binary_dilation(z, [[0, 1, 0], [1, 1, 1], [0, 1, 0]])) & (u > 2.5)] = 'o'; g[z] = 'y'
+        else: g[on & (g == 'i') & (u > L - 5)] = 'y'
+    if hot and 'core' in p and name != 'dead':
+        c = V(float(p['core'][1]) + .5, float(p['core'][2]) + .5); hang = c + V(-5.2, -2) + np.linspace(0, 1, 9)[:, None] * V(-3, 7.5) if name == 'idle' else None; bodycrack(g, c, V(0, -1), V(-1, 0), hang, hot)
+    if hot and 'skull' in p and name != 'dead': skullcrack(g, p['skull'][0], int(p['skull'][1]), int(p['skull'][2]), hot)
+    return g
 def byhand(p, hot, wear, name):                             # a hand-drawn picture with whatever he carries
-    if wear == 'sword': return H.draw(p, hot)
+    if wear == 'sword': return fired(H.draw(tier(p, hot), lit(hot)), p, hot, None if name == 'dead' else H.blade(p, name, p.get('src', 0)), name)
     l = H.blade(p, name, p.get('src', 0)); q = H.bare(p, name, p.get('src', 0), l); x, y, a, b = l
     if name == 'idle':                                      # nothing of the sword stays beside his thigh
         bd = q['body'].copy(); z = bd[9:16, max(0, 1 - int(q['at'][0])):]; z[np.isin(z, list('ki'))] = '.'; q['body'] = bd
     if wear == 'spear': d = np.array((a - x, b - y)) / np.hypot(a - x, b - y); q = dict(q, under=((x, y), (.06, -1), -y - .5, 46 + y) if name == 'idle' else ((x, y), tuple(-d), 20, 34), dry=name == 'idle')
-    g = H.draw(q, hot)
+    g = fired(H.draw(tier(q, hot), lit(hot)), q, hot, None, name)
     if wear == 'katana':
         k = V(2, -12.5) if name == 'idle' else V(5, -8.5); sheath(g, k, 158 if name == 'idle' else 183); hand(g, k + V(.5, 0)); g[OY + 1:] = '.'
     return g
@@ -225,22 +238,39 @@ def legs(M):
 
 # ---------- putting out
 def whole(m, i, hot=0, legs=None, wear='sword'):           # the picture as it is seen: legs, over them the upper body, over that the arc
-    if i >= len(m.pics): k = {'fists': 'dead-cinder-fists', 'spear': 'dead-lumen-spear'}.get(wear); return H.draw(H.carried(H.read())[k][i - len(m.pics) + 4] if k else m.table[i - len(m.pics)][0], hot)
+    if i >= len(m.pics): k = {'fists': 'dead-cinder-fists', 'spear': 'dead-lumen-spear'}.get(wear); rig.COLD = True; g = H.draw(tier(H.carried(H.read())[k][i - len(m.pics) + 4] if k else m.table[i - len(m.pics)][0], hot), lit(hot)); rig.COLD = False; return g
     if i in getattr(m, 'hand', {}): return byhand(m.hand[i], hot, wear, 'dash' if m.hand[i]['flame'][0] in ('dart', 'back') else 'idle')
-    P, x, p = m.pics[i]; U, L = draw(P, x, hot, wear, parts=True)
+    P, x, p = m.pics[i]; rig.COLD = hasattr(m, 'table') and i > 5; U, L = draw(P, x, hot, wear, parts=True); rig.COLD = False      # dying, the steel goes out before he does
     if not getattr(m, 'upper', 0): return lay(L, U, -OX, -OY)
     return U
 STRETCH = {'cinder-fists': (.9, .6), 'moonless-katana': (1.15, .8), 'moonless-katana-drawn': (1.15 * 1.35, .8)}      # along the blow, across it: the numbers of small_hero.armed()
 SPEARTIP = {'s': (7.5, -16, 33, -62, 48), 'u': (0, -20, 32, -148, -42), 'd': (3, -19, 32, 35, 145)}; WEAR = {'': 'sword', 'cinder-fists': 'fists', 'lumen-spear': 'spear', 'moonless-katana': 'katana', 'moonless-katana-drawn': 'katana'}
+def fire(g, hot, cx, cy, sx=1, sy=1, kind='full', a0=0., a1=1., low=None):                   # the same dots, other colours. Burning: gold inside, orange rim, red where it is going out. Cracked: pale as ever, only the edge that cuts glows
+    if not hot: return g
+    on = g != '.'; qx, qy = (XX - cx) / sx, (YY - cy) * 1.1 / sy; r = np.maximum(np.hypot(qx, qy), 1); ux, uy = qx / r, qy / r
+    def far(k): return on & ~nd.map_coordinates(on.astype(float), [YY + OY - .5 + uy * k, XX + OX - .5 + ux * k], order=0, cval=0).astype(bool)
+    rim = far(1.3); z = g.copy()
+    if hot == 2: z[far(2.5)] = 'o'; z[far(3.5) & ~far(2.5) & (g == 'W')] = 'y'; return z
+    if kind != 'full':                                      # it goes out in embers, along the line where the edge went, the last of them thrown a little outwards. The hit is long over
+        z[:] = '.'; P = np.argwhere(on); x, y = XX[P[:, 0], P[:, 1]], YY[P[:, 0], P[:, 1]]; mid = np.radians((a0 + a1) / 2); t = (np.arctan2((y - cy) / sy, (x - cx) / sx) - mid + np.pi) % (2 * np.pi); o = np.argsort(t if a1 > a0 else -t); n = len(o)
+        for k, (u, w, out) in enumerate(((.10, .8, 0), (.30, 1.1, .6), (.48, 1.5, 0), (.66, 1.5, 1.2), (.82, 2.1, 0), (.96, 1.6, .8)) if kind == 'thin' else ((.16, .6, 1.5), (.42, .8, 3), (.64, 1.2, 1.5), (.84, .8, 4), (.95, 1.2, 2.5))):
+            i = o[int(u * (n - 1))]; ex, ey = x[i], y[i]; R = np.hypot(ex - cx, ey - cy); ex += (ex - cx) / R * out; ey += (ey - cy) / R * out; tx, ty = -(ey - cy) / R, (ex - cx) / R; al = (XX - ex) * tx + (YY - ey) * ty; ac = (XX - ex) * ty - (YY - ey) * tx; q = np.hypot(al / 1.7, ac)
+            z[q < w] = 'r' if w < 1 and kind != 'thin' else 'o'; c = q < w - .75; z[c] = 'W' if kind == 'thin' and w > 1.4 else 'y'
+            if not (z[(q < 1.5)] != '.').any(): z[int(np.floor(ey)) + OY, int(np.floor(ex)) + OX] = 'o'
+        if low is not None: z[int(low) + OY + 1:] = '.'
+        return z
+    dist = lambda way: np.min([np.where(nd.map_coordinates(on.astype(float), [YY + OY - .5 + uy * k * way, XX + OX - .5 + ux * k * way], order=0, cval=0) > 0, 99, k) for k in range(1, 14)], 0)
+    a, b = dist(1), dist(-1); T = a + b - 1                  # from outside: a dark red rim (it holds on pale sand, where orange has the same grey), orange, two or three dots as bright as bone, gold, and orange again to the hollow side
+    z[on] = 'o'; z[on & (T > 2) & (a >= 2) & (a <= 3)] = 'W'; z[on & (T == 2) & (a == 2)] = 'y'; z[on & (T > 5)] = 'o'; z[on & (T > 5) & (a >= 3) & (a <= 5)] = 'W'; z[on & (T > 6) & (a == 6)] = 'y'; z[on & (T > 3) & (b == 1)] = 'r'; z[on & (a == 1) & (T > 2)] = 'r'; return z
 def arcpic(a, name, weapon, hot):                           # the same arc as today, for every weapon
     up = name.startswith(('up', 'down')); a = [a[0], *map(str, a[1:])]
-    if not weapon: a[3] = str(float(a[3]) * (1.22 if hot else 1)); return arc(*a)
+    if not weapon: a[3] = str(float(a[3]) * (1.22 if hot == 1 else 1)); return fire(arc(*a), hot, float(a[1]), float(a[2]), kind=a[0], a0=float(a[4]), a1=float(a[5]), low=float(a[-1]))
     if weapon == 'lumen-spear': a = [a[0], *map(str, SPEARTIP[name[0]]), *a[6:]]; along, across = 1.6, .55
     elif weapon == 'cinder-fists': along, across = .9, .6
     else: across, along = .8, STRETCH[weapon][0]
     if weapon == 'cinder-fists': sx, sy = (along, across) if up else (across, along)
     else: sx, sy = (across, along) if up else (along, across)
-    q = 1.22 if hot else 1; sx *= q; sy *= q; g = arc(*a); jj = np.floor((YY - H.MIDDLE) / sy + H.MIDDLE + OY).astype(int); ii = np.floor(XX / sx + OX).astype(int); ok = (jj >= 0) & (jj < HH) & (ii >= 0) & (ii < W); z = new(); z[ok] = g[jj[ok], ii[ok]]; z[int(float(a[-1])) + OY + 1:] = '.'; return z
+    q = 1.22 if hot == 1 else 1; sx *= q; sy *= q; g = arc(*a); jj = np.floor((YY - H.MIDDLE) / sy + H.MIDDLE + OY).astype(int); ii = np.floor(XX / sx + OX).astype(int); ok = (jj >= 0) & (jj < HH) & (ii >= 0) & (ii < W); z = new(); z[ok] = g[jj[ok], ii[ok]]; z[int(float(a[-1])) + OY + 1:] = '.'; return fire(z, hot, float(a[1]) * sx, (float(a[2]) - H.MIDDLE) * sy + H.MIDDLE, sx, sy, a[0], float(a[4]), float(a[5]), float(a[-1]))
 PUSH = [(0, 42), (1, 44), (4, 40), (9, 36), (12, 34), (14, 34), (16, 34), (18, 34), (19, 34), (20, 34), (20, 34)]
 def upper(m, i, hot=0, weapon='', name='strike'):           # body, arms, cloak, head and arc of a blow; the legs are not in it
     P, x, p = m.pics[i]; P = dict(P); wear = WEAR[weapon]
@@ -259,6 +289,9 @@ def upper(m, i, hot=0, weapon='', name='strike'):           # body, arms, cloak,
     if wear == 'katana' and P['tip'] is not None and i >= len(m.pics) - 2: P['tip'] = None; P['blade'] = 26.      # back into the sheath
     U, _ = draw(P, x, hot, wear, parts=True); g = new()
     if i < len(m.arcs): g = arcpic(m.arcs[i], name, weapon, hot)
+    if hot == 1 and i < len(m.arcs) and m.arcs[i][0] == 'full':      # his own flame stays the brightest thing: where it lies on the burning arc a dark line is left round it
+        f = np.isin(U, list('royW')) & (YY < P['neck'][1] + 1); lab, n = nd.label(f, np.ones((3, 3)))
+        if n: z = np.bincount(lab.ravel()); z[0] = 0; g[nd.binary_dilation(lab == z.argmax()) & (g != '.')] = 'H'
     return lay(g, U, -OX, -OY)
 def legpic(p): P = full(p); return draw(P, rest_x(P), 0, parts=True)[1]
 def rest_x(P): return Cloak(P).x
@@ -348,12 +381,36 @@ def everything(M, hot=0, weapons=WEAPONS):
     for (n, t), g in zip(K2, R): out.setdefault(n, []).append((g, t))
     for n, L in legs(M).items(): out['legs_' + n] = [(legpic(p), 50) for p in L]
     return out
-def put_out(M, quick=False):                                 # quick: the sword alone, to look at while working
-    os.makedirs(OUTD, exist_ok=True); T = sheet('HeroDust', dust(), 512, DUST) + sheet('Hero', everything(M, 0, ('',) if quick else WEAPONS)) + ([] if quick else sheet('HeroHot', everything(M, 1))); open(os.path.join(OUTD, 'Times.txt'), 'w', newline='\n').write('\n'.join(T) + '\n')
+def places(M):                                               # where the root of his flame and the light in his chest are in every picture (sword), from his foot point, x right, y DOWN: the small fires of tier_fx.py hang on them
+    out = {}
+    for n, m in M.items():
+        L = out[n] = []
+        for i in range(len(m.times)):
+            h = getattr(m, 'hand', {}).get(i) if i < len(m.pics) else m.table[i - len(m.pics)][0]
+            if h is not None:
+                if 'skull' not in h: L.append(None); continue
+                k, sx, sy = h['skull'][0], int(h['skull'][1]), int(h['skull'][2]); t, cx, cy = SK[k[-1]]; c = (int(h['core'][1]), int(h['core'][2])) if 'core' in h else (sx, sy + 12)
+            else:
+                P = m.pics[i][0]; o = np.floor(P['hip']) + .5 - P['hip']; hip = P['hip'] + o; neck = np.floor(P['neck'] + o) + .5; k, hx, hy = P['head']; t, cx, cy = SK[k[-1]]; sx, sy = int(np.floor(neck[0] + hx)), int(np.floor(neck[1] + hy)) + (k[-1] in 'LFQf' and hy <= -7.9); u = (neck - hip) / np.hypot(*(neck - hip)); c = tuple(int(v) for v in np.floor(hip + (neck - hip) * .52 - V(u[1], -u[0]) * 2.0))
+            x = sx + (t.shape[1] - 1 - cx if k[0] == '-' else cx); L.append([int(v) for v in (-1 - x if getattr(m, 'pics', None) and i < len(m.pics) and h is None and P.get('mirror') else x, sy + cy, *((-1 - c[0], c[1]) if h is None and P.get('mirror') else c))])
+    return out
+SHEETS = dict(Hero=0, HeroHot=1, HeroWarm=2)
+def put_out(M, parts=('HeroDust', 'Hero', 'HeroHot', 'HeroWarm', 'fx', 'rest'), quick=False):      # quick: the sword alone, to look at while working. The parts can run side by side; 'rest' comes last
+    os.makedirs(OUTD, exist_ok=True)
+    if 'HeroDust' in parts: sheet('HeroDust', dust(), 512, DUST)
+    for n, hot in SHEETS.items():
+        if n in parts: sheet(n, everything(M, hot, ('',) if quick else WEAPONS))
+    if 'fx' in parts: import tier_fx; tier_fx.out()
+    if 'rest' not in parts: return
+    T = []
+    for n in ('HeroDust', *SHEETS, 'HitHot', 'HitWarm', 'HeroFire'):
+        mv = {}; [mv.setdefault(q['name'].rsplit('_', 1)[0], []).append(str(q['ms'])) for q in json.load(open(os.path.join(OUTD, n + '.json')))['items']]; T += [' '.join([n, m] + v) for m, v in mv.items()]
+    i = next(i for i, l in enumerate(T) if l.startswith('HeroWarm')); T = T[:i] + ['HitDouble hit 45 50 60 70'] + T[i:]; open(os.path.join(OUTD, 'Times.txt'), 'w', newline='\n').write('\n'.join(T) + '\n')
+    json.dump(dict(about='[flame root x, y, chest light x, y] of every picture, dots from his foot point, x right (he looks right), y DOWN. null: no head to hang a flame on. Blows: add hip[i] of layers.json, as for the upper body. Every weapon and every one of the three sheets has the same.', moves=places(M)), open(os.path.join(OUTD, 'places.json'), 'w'))
     L = {n: [list(hipoff(p)) for p in v] for n, v in legs(M).items()}
     json.dump(dict(about='hip[i]: whole dots (x right, y DOWN, he looks right) by which the upper body of a blow is moved when it stands on legs_<name>_<i>. Divide by 16 for units; x changes its sign with flipX, and y up in Unity is minus this y. The arc is in the picture of the blow.',
         dotsPerUnit=16, strideDots=STRIDE, runPictures=16, hitPicture=0, upper=[n for n, m in M.items() if getattr(m, 'upper', 0)], legs={'legs_' + n: dict(hip=v) for n, v in L.items()}, airLowerEnd=RISE, legsUnderStandingBlow=dict(strike='legs_lunge', strike2='legs_lunge', strike3='legs_lunge3', up='legs_lunge', down='legs_air'), startIntoRun=dict(tail=4, runPictureAfter=2), turnIntoRun=dict(tail=4, runPictureAfter=4), dashIntoRun=dict(tail=0, runPictureAfter=15)), open(os.path.join(OUTD, 'layers.json'), 'w'), indent=1)
 if __name__ == '__main__':
     weapon = next((a[7:] for a in sys.argv if a[:7] == 'weapon='), ''); sys.argv = [a for a in sys.argv if a[:7] != 'weapon=']; M, C = build(); wear = next((a[5:] for a in sys.argv if a[:5] == 'wear='), 'sword'); black = 'black' in sys.argv; sys.argv = [a for a in sys.argv if a[:5] != 'wear=' and a != 'black']
     if len(sys.argv) > 2 and sys.argv[1] == 'look': look(sys.argv[2:], M, wear=wear if not weapon else WEAR[weapon], black=black, weapon=weapon)
-    else: put_out(M, 'quick' in sys.argv)
+    else: q = [a[5:] for a in sys.argv if a[:5] == 'part=']; put_out(M, *([q] if q else []), quick='quick' in sys.argv)

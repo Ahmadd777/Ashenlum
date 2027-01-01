@@ -21,13 +21,13 @@ if __name__ == '__main__':
         x = whole(M[a], range(len(M[a].pics))[i]); print('  seam', a, '->', b, j, round(change(x, whole(M[b], j)), 2))
     # loose dots: pieces under 3 dots that are neither flame, bone nor light
     from scipy import ndimage as nd
-    for hot in (0, 1):                                      # every weapon, healthy and near death. A dot of cloth, limb or blade may not hang free
+    for hot in (0, 1, 2):                                    # every weapon, healthy and near death. A dot of cloth, limb or blade may not hang free
         lo = {}; G = everything(M, hot)
         for n, v in G.items():
             for i, (g, _) in enumerate(v):
                 on = np.isin(g, list('kdmlHhb')); lab, k = nd.label(g != '.', np.ones((3, 3))); z = np.bincount(lab.ravel()); c = sum(1 for q in range(1, k + 1) if z[q] < 5 and on[lab == q].any())
                 if c: lo.setdefault(n, []).append((i, c))
-        print('loose dots of cloth or limb,', ('Hero', 'HeroHot')[hot], sum(len(v) for v in G.values()), 'pictures:', lo)
+        print('loose dots of cloth or limb,', ('Hero', 'HeroHot', 'HeroWarm')[hot], sum(len(v) for v in G.values()), 'pictures:', lo)
     # reach: outermost dots of arc and blade
     def box(g, c='WieE'): ys, xs = np.nonzero(np.isin(g, list('We')) | (g == 'i')); return int(xs.min() - OX), int(ys.min() - OY), int(xs.max() - OX), int(ys.max() - OY)
     for n in S.BLADE: print('  reach', n, 'old', box(arc(*S.read()[n][2]['arc'])), 'new', box(arc(*map(str, M[n].arcs[0]))), 'with blade old', box(OLD[n][2][0]), 'new', box(upper(M[n], 0)))

@@ -83,6 +83,11 @@ LIBAIR = [MISC + 'ambience1']; LIB['room'] = LIBAIR; LIB['bdroll'] = [MS + 'Bass
 def AirAshfall(): # open, cold, nothing near. Once in a while something very big moves, far off.
     L = 60.; return place([(wind(L, 105, 250, .8), 1., 0), (long_('room', L, .8), .07, 0), (long_('bdroll', L, .7), .04, 0), (wind(L, 300, 620, .5, 3.4), .20, -.5), (wind(L, 420, 800, .4, 4.1), .13, .5)],
         [(far(groan()), 4.8, .5, -.5), (far(mix((drum(.55), 1, 0), (debris(1.4, 26, 'brick', 80, 900, .4, (.25, .6)), .7, .1)), 420), 16.3, .55, .55), (far(tube(chunk('phrase', 2.6, .55), 1.3) * swell(2.6, .9, 1.4), 700), 31.1, .42, .15), (far(mix((groan(1.8, 1.3), 1, 0), (die(blow('boxlow', .4, .5), .15), .8, 1.5))), 43.9, .45, -.25)], 1)
+@track(-37, 48)
+def FlameNear():  # his own fire, close by, while he burns. Nothing in it comes back: no crackle that counts, no beat. Breath of a fire, wandering by 2 dB, and the seam lies under four seconds of crossing
+    L = 48.; T = L + TAIL; out = []
+    for c in (0, 1): a = band(noise(T), 90, 360, 1); b = band(chunk('sand', T, .22), 260, 900, 1); a, b = a / a.std(), b / b.std(); out.append(a * 10 ** (lazy(T, .45, -2, 2) / 20) * 10 ** (lazy(T, 5.3, -1.5, 1.5) / 20) + .55 * b * 10 ** (lazy(T, .31, -3, 2) / 20) * 10 ** (lazy(T, 7.1, -2, 2) / 20))
+    y = np.stack([.8 * out[0] + .6 * out[1], .8 * out[1] + .6 * out[0]], 1); k = n(TAIL); g = np.sin(np.linspace(0, np.pi / 2, k))[:, None]; y[:k] *= g; y[-k:] *= g[::-1]; return dull(y, 1100)
 @track(-36, 56)
 def AirTown():    # hung from ropes: the floor is closer and warmer, the ropes carry weight, one bell nobody rings
     L = 60.; return place([(wind(L, 120, 240, .7), .9, 0), (long_('room', L, 1.), .07, 0), (rec_bow(L, 38), .10, 0), (wind(L, 260, 480, .5, 3.1), .2, .5), (long_('sand', L, .2, lo=150, hi=900) * .2 * lazy(L, .4, .2, 1), .18, -.4)],

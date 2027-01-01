@@ -9,3 +9,9 @@ Known to fail in the version of round 2, do not report again: the first two.
 - The hero's new movement is NOT in that version; it comes alone afterwards, so replay the same road again then.
 - رامي fights the Scavenger both ways and compares life lost and time to kill: (a) only pressing strike, expected about 40 life lost; (b) step back, let the beak miss and stick, answer (blows count double), expected faster and free. Tests: Design/02 section f 3 and 3b; town edges: Design/01 section f 18 and 19.
 - From نور: the town's nets now end at an upright net. Does a player read it as a wall, or try to climb it? **Do not mention it in the players' briefs**; read it from their pictures, and ask only after they have reported.
+- **The hook, "before" answers, in the coming replay (bundle A):** after the player has reported freely, ask: "What did the bird do to you? When do you hit hardest?" Never name the idea in a brief.
+
+# For the round after that (Design/04_hook.md, 12 tests in section g)
+- Same two questions, compare with bundle A's answers.
+- Time to kill: the bird at x 42 at full life against the bird at x 171 while burning; expected 4.0 s and 1.7 s.
+- Hit pauses: short ones against .07 / .12.

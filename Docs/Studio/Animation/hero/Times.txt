@@ -291,3 +291,155 @@ HeroHot legs_land_soft 50 50 50 50 50 50
 HeroHot legs_lunge 50 50 50 50 50 50 50 50 50 50
 HeroHot legs_lunge3 50 50 50 50 50 50 50 50 50 50 50
 HitDouble hit 45 50 60 70
+HeroWarm idle 90 90 90 90 90 90 90 90 90 90 90 90
+HeroWarm run 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroWarm run_start 25 25 25 25 23 23 23 23
+HeroWarm run_stop 25 30 30 35 35 40 45 50
+HeroWarm turn 20 20 20 20 23 23 23 23 23
+HeroWarm turn_stand 28 28
+HeroWarm air 60 60 60 60 60 60 60 60 60 60
+HeroWarm fall 60 60 60 60
+HeroWarm takeoff 25 30
+HeroWarm land_soft 25 25 30 30 30 30
+HeroWarm land_hard 25 25 30 35 40 35 35 35 35 45
+HeroWarm dash_in 22
+HeroWarm dash 24 24 24
+HeroWarm dash_run 22 22 22
+HeroWarm dash_air 25 25 25
+HeroWarm strike 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike_run 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2_run 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike3 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm strike3_run 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm up 35 35 35 35 45 50 35 35 35 40
+HeroWarm up_run 35 35 35 35 45 50 35 35 35 40
+HeroWarm down 35 35 35 35 45 50 35 35 35 40
+HeroWarm idle_look 90 90 90 260 50 420 50 90 90
+HeroWarm hurt 35 40 40 40 40 40 40 40 40
+HeroWarm wall 70 70 70 70
+HeroWarm wall_jump 25 30 35
+HeroWarm glide_open 30 30
+HeroWarm glide 70 70 70 70 70 70
+HeroWarm kneel 40 50 60 70 70 70 60 60 60 60 60
+HeroWarm dead 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroWarm idle-cinder-fists 90 90 90 90 90 90 90 90 90 90 90 90
+HeroWarm run-cinder-fists 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroWarm run_start-cinder-fists 25 25 25 25 23 23 23 23
+HeroWarm run_stop-cinder-fists 25 30 30 35 35 40 45 50
+HeroWarm turn-cinder-fists 20 20 20 20 23 23 23 23 23
+HeroWarm turn_stand-cinder-fists 28 28
+HeroWarm air-cinder-fists 60 60 60 60 60 60 60 60 60 60
+HeroWarm fall-cinder-fists 60 60 60 60
+HeroWarm takeoff-cinder-fists 25 30
+HeroWarm land_soft-cinder-fists 25 25 30 30 30 30
+HeroWarm land_hard-cinder-fists 25 25 30 35 40 35 35 35 35 45
+HeroWarm dash_in-cinder-fists 22
+HeroWarm dash-cinder-fists 24 24 24
+HeroWarm dash_run-cinder-fists 22 22 22
+HeroWarm dash_air-cinder-fists 25 25 25
+HeroWarm strike-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike3-cinder-fists 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm strike3_run-cinder-fists 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm up-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm up_run-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm down-cinder-fists 35 35 35 35 45 50 35 35 35 40
+HeroWarm idle_look-cinder-fists 90 90 90 260 50 420 50 90 90
+HeroWarm hurt-cinder-fists 35 40 40 40 40 40 40 40 40
+HeroWarm wall-cinder-fists 70 70 70 70
+HeroWarm wall_jump-cinder-fists 25 30 35
+HeroWarm glide_open-cinder-fists 30 30
+HeroWarm glide-cinder-fists 70 70 70 70 70 70
+HeroWarm kneel-cinder-fists 40 50 60 70 70 70 60 60 60 60 60
+HeroWarm dead-cinder-fists 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroWarm idle-lumen-spear 90 90 90 90 90 90 90 90 90 90 90 90
+HeroWarm run-lumen-spear 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroWarm run_start-lumen-spear 25 25 25 25 23 23 23 23
+HeroWarm run_stop-lumen-spear 25 30 30 35 35 40 45 50
+HeroWarm turn-lumen-spear 20 20 20 20 23 23 23 23 23
+HeroWarm turn_stand-lumen-spear 28 28
+HeroWarm air-lumen-spear 60 60 60 60 60 60 60 60 60 60
+HeroWarm fall-lumen-spear 60 60 60 60
+HeroWarm takeoff-lumen-spear 25 30
+HeroWarm land_soft-lumen-spear 25 25 30 30 30 30
+HeroWarm land_hard-lumen-spear 25 25 30 35 40 35 35 35 35 45
+HeroWarm dash_in-lumen-spear 22
+HeroWarm dash-lumen-spear 24 24 24
+HeroWarm dash_run-lumen-spear 22 22 22
+HeroWarm dash_air-lumen-spear 25 25 25
+HeroWarm strike-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike3-lumen-spear 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm strike3_run-lumen-spear 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm up-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm up_run-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm down-lumen-spear 35 35 35 35 45 50 35 35 35 40
+HeroWarm idle_look-lumen-spear 90 90 90 260 50 420 50 90 90
+HeroWarm hurt-lumen-spear 35 40 40 40 40 40 40 40 40
+HeroWarm wall-lumen-spear 70 70 70 70
+HeroWarm wall_jump-lumen-spear 25 30 35
+HeroWarm glide_open-lumen-spear 30 30
+HeroWarm glide-lumen-spear 70 70 70 70 70 70
+HeroWarm kneel-lumen-spear 40 50 60 70 70 70 60 60 60 60 60
+HeroWarm dead-lumen-spear 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroWarm idle-moonless-katana 90 90 90 90 90 90 90 90 90 90 90 90
+HeroWarm run-moonless-katana 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+HeroWarm run_start-moonless-katana 25 25 25 25 23 23 23 23
+HeroWarm run_stop-moonless-katana 25 30 30 35 35 40 45 50
+HeroWarm turn-moonless-katana 20 20 20 20 23 23 23 23 23
+HeroWarm turn_stand-moonless-katana 28 28
+HeroWarm air-moonless-katana 60 60 60 60 60 60 60 60 60 60
+HeroWarm fall-moonless-katana 60 60 60 60
+HeroWarm takeoff-moonless-katana 25 30
+HeroWarm land_soft-moonless-katana 25 25 30 30 30 30
+HeroWarm land_hard-moonless-katana 25 25 30 35 40 35 35 35 35 45
+HeroWarm dash_in-moonless-katana 22
+HeroWarm dash-moonless-katana 24 24 24
+HeroWarm dash_run-moonless-katana 22 22 22
+HeroWarm dash_air-moonless-katana 25 25 25
+HeroWarm strike-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike_run-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike2_run-moonless-katana-drawn 35 35 35 35 45 50 35 35 35 40
+HeroWarm strike3-moonless-katana 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm strike3-moonless-katana-drawn 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm strike3_run-moonless-katana 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm strike3_run-moonless-katana-drawn 35 35 35 35 60 60 70 50 45 45 50
+HeroWarm up-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm up_run-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm down-moonless-katana 35 35 35 35 45 50 35 35 35 40
+HeroWarm idle_look-moonless-katana 90 90 90 260 50 420 50 90 90
+HeroWarm hurt-moonless-katana 35 40 40 40 40 40 40 40 40
+HeroWarm wall-moonless-katana 70 70 70 70
+HeroWarm wall_jump-moonless-katana 25 30 35
+HeroWarm glide_open-moonless-katana 30 30
+HeroWarm glide-moonless-katana 70 70 70 70 70 70
+HeroWarm kneel-moonless-katana 40 50 60 70 70 70 60 60 60 60 60
+HeroWarm dead-moonless-katana 45 45 40 40 50 50 60 90 90 45 45 220 260 400
+HeroWarm legs_run 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50
+HeroWarm legs_idle 50
+HeroWarm legs_air 50 50 50 50 50 50 50 50 50 50
+HeroWarm legs_run_start 50 50 50 50 50 50 50 50
+HeroWarm legs_run_stop 50 50 50 50 50 50 50 50
+HeroWarm legs_land_soft 50 50 50 50 50 50
+HeroWarm legs_lunge 50 50 50 50 50 50 50 50 50 50
+HeroWarm legs_lunge3 50 50 50 50 50 50 50 50 50 50 50
+HitHot hit 45 50 60 70
+HitHot embers 60 70 80 90 100 100
+HitWarm hit 45 50 60 70
+HeroFire track 70 90 110 130
+HeroFire track2 70 90 110 130
+HeroFire dash_fire 50 60 70 70
+HeroFire flame_up 30 40 50
+HeroFire flame_sink 50 50 50
+HeroFire flame_fill 50 50 50
+HeroFire cinders 60 70 80 90 100 100 100
