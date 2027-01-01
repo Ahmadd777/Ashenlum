@@ -14,6 +14,7 @@ public class FirstWords : MonoBehaviour {
     private bool free;
     private float held;
     private bool all;
+    private IEnumerator telling;
 
     // For tests that only want to play.
     public static bool Silent;
@@ -29,7 +30,8 @@ public class FirstWords : MonoBehaviour {
         s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         s.referenceResolution = new Vector2(1920f, 1080f);
         var w = go.AddComponent<FirstWords>();
-        w.StartCoroutine(w.Tell());
+        w.telling = w.Tell();
+        w.telling.MoveNext();
     }
 
     private T Whole<T>(string title) where T : Graphic {
@@ -47,6 +49,8 @@ public class FirstWords : MonoBehaviour {
         // The press that began the game is not meant for the words.
         held = Input.anyKey ? held + Time.unscaledDeltaTime : 0f;
         if (held > HoldToSkip) all = true;
+        // Not a coroutine: one that waits while the place is loaded was lost there, and the screen stayed black. So it may only yield null.
+        telling.MoveNext();
     }
 
     private IEnumerator Tell() {
@@ -60,7 +64,7 @@ public class FirstWords : MonoBehaviour {
         DotLetters.Set(text);
         while (Input.anyKey) yield return null;
         held = 0f;
-        yield return new WaitForSecondsRealtime(0.6f);
+        for (float t = 0f; t < 0.6f; t += Time.unscaledDeltaTime) yield return null;
 
         foreach (string line in Lines) {
             if (all) break;

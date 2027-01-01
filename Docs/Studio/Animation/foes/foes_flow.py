@@ -99,7 +99,16 @@ SLACK = dict(ha=-40, bob=4, tilt=-9, lean=-3, wings=.5, sway=-3, bone=18, taut=.
 T1 = dict(ha=-46, bob=3, tilt=-2, lean=-6, wings=.65, sway=4, bone=-4, taut=.9)
 T2 = dict(ha=-50, bob=1.5, tilt=4, lean=-8, wings=.8, sway=7, bone=-14, taut=1.)
 T3 = dict(ha=-56, bob=.5, tilt=9, lean=-8, near=(16, 0), wings=.95, sway=10, bone=-26, taut=1., eye=PALE)
-stick = [held(1, ((-9, 5), (-3, 9), (2, 7), (-12, 2)), **{**SLACK, 'ha': -35, 'bob': 6, 'tilt': -18, 'lean': 2, 'wings': .6, 'back': 30, 'bone': 26, 'eye': PALE}), held(1, ((-10, 1),), **SLACK), held(1, **{**SLACK, 'bob': 6, 'ha': -38, 'bone': 10, 'sway': -1}),
+def enters(spout, lumps, **k):                            # the blow into the floor. spout: how high the earth stands in each column; lumps of it fly (x, y, wide, high), all counted from the hole; never over the bird
+    def f():
+        q = scav(pinned(**k)); X, Y = S.OX + round(HOLE[0] * Q), S.OY; free = q.a == ''; m = np.zeros_like(free)
+        for x, h in spout.items(): m[Y - h + 1:Y + 1, X + x] = True
+        for x, y, w, h in lumps: m[Y - y - h + 1:Y - y + 1, X + x:X + x + w] = True
+        m &= free; top = m & ~np.roll(m, 1, 0); rim_ = (np.roll(m, 1, 0) | np.roll(m, -1, 0) | np.roll(m, 1, 1) | np.roll(m, -1, 1)) & ~m & free
+        q.a[m] = STONE; q.a[top] = CRUMB; rim_[Y + 2:] = False; q.a[rim_] = DARK; return broken(q, 1)
+    return f
+stick = [enters({-23: 1, -22: 3, -21: 2, -20: 5, -19: 8, -18: 6, -17: 3, -16: 4, -15: 6, -14: 5, -13: 3, -12: 4, -11: 3, -10: 2, 1: 10, 2: 13, 3: 8, 4: 10, 5: 5}, ((-24, 7, 2, 2), (-1, 17, 3, 3), (3, 15, 2, 2), (-7, 15, 4, 3), (-4, 21, 2, 2), (-25, 3, 2, 1)), **{**SLACK, 'ha': -30, 'bob': 7, 'tilt': -21, 'lean': 5, 'wings': .85, 'back': 62, 'bone': 34, 'sway': -8, 'taut': -.5, 'eye': PALE}),
+ enters({-16: 1, -15: 2, -14: 4, -13: 3, -12: 2, -11: 3, -10: 3, -9: 2, -8: 3, 3: 4, 4: 5, 5: 2}, ((-20, 6, 3, 3), (-15, 9, 2, 2), (-25, 9, 2, 2), (-22, 1, 2, 1), (1, 15, 4, 3), (4, 10, 2, 2), (-5, 20, 4, 3), (3, 24, 2, 2), (-12, 23, 3, 2), (-3, 27, 2, 2)), **{**SLACK, 'ha': -49, 'bob': 2, 'tilt': 2, 'lean': -8, 'wings': .55, 'back': 48, 'bone': -22, 'sway': 9, 'taut': .9, 'eye': None}), held(1, **{**SLACK, 'bob': 6, 'ha': -38, 'bone': 10, 'sway': -1}),
  held(1, **{**T1, 'bob': 4, 'tilt': -7, 'lean': -2, 'ha': -43}), held(1, ((-8, 4),), **T1),
  held(2, **{**SLACK, 'bob': 6, 'tilt': -17, 'ha': -37, 'lean': 2}), held(2, ((-9, 4), (2, 6)), **T2), held(2, ((-11, 6), (3, 8)), **{**T2, 'ha': -47, 'lean': -7, 'wings': 1., 'tilt': 1, 'bone': 4}),
  held(2, **{**SLACK, 'bob': 7, 'tilt': -18, 'lean': 2, 'near': (15, 5), 'wings': .5, 'ha': -38}), held(3, ((-10, 5), (2, 8), (-4, 3)), **{**T3, 'bob': 3, 'tilt': -2, 'lean': -3, 'ha': -48, 'wings': .7}),
@@ -189,7 +198,7 @@ CLIPS = [
     dict(sheet='Scavenger', clip='Scavenger/Turn', loop=False, end=30, frames=['turn_0', 'turn_1', 'turn_2', 'turn_3', 'idle_0'], at=[0, 6, 14, 20, 27], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Hurt', loop=False, end=26, frames=['hurt_0', 'hurt_1', 'hurt_2', 'hurt_3', 'idle_0'], at=[0, 6, 11, 17, 23], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Dead', loop=False, end=80, frames=['die_0', 'die_1', 'die_2', 'die_3', 'die_4', 'die_5', 'dead_0', 'die_6', 'dead_0'], at=[0, 10, 15, 21, 26, 30, 34, 38, 43], new=True),
-    dict(sheet='Scavenger', clip='Scavenger/Stuck', loop=False, end=118, frames=N('stuck', 0, 1, 2, 1, 3, 4, 5, 1, 2, 3, 6, 7, 6, 5, 1, 8, 9, 10, 11, 10, 11, 12), at=[0, 5, 12, 19, 24, 27, 34, 38, 43, 47, 50, 55, 59, 64, 69, 74, 82, 87, 92, 96, 101, 106], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/Stuck', loop=False, end=118, frames=[f'stuck_{i}' if i >= 0 else 'jolt_2' for i in (0, 1, 2, 2, 3, 4, 5, -1, 5, 3, 6, 7, 6, 5, -1, 8, 9, 10, 11, 10, 11, 12)], at=[0, 5, 12, 19, 24, 27, 34, 38, 43, 47, 50, 55, 59, 64, 69, 74, 82, 87, 92, 96, 101, 106], new=True),
     dict(sheet='Scavenger', clip='Scavenger/LiftOff', loop=False, end=31, frames=['pluck_0', 'peck_6', 'peck_7', 'peck_6', 'peck_8', 'peck_9'], at=[0, 4, 9, 14, 19, 25], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Free', loop=False, end=25, frames=N('free', 0, 1, 2, 3) + ['idle_0'], at=[0, 5, 11, 16, 21], new=True),
     dict(sheet='Scavenger', clip='Scavenger/StuckHurt', loop=False, end=21, frames=N('jolt', 0, 1, 2), at=[0, 6, 13], new=True),

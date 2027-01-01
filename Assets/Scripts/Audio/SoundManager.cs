@@ -41,6 +41,17 @@ public class SoundManager : MonoBehaviour {
 
     private readonly Dictionary<SoundId, float> nextAllowed = new();
 
+    [Tooltip("How loud his own blows are while a warning runs. 0.56 is 5 dB less")] [SerializeField] private float underWarning = 0.56f;
+    private static readonly HashSet<SoundId> Warns = Named((n) => n.Contains("Tell")), Hands = Named((n) => n != "HitTaken" && System.Array.Exists(HandNames, n.StartsWith));
+    private static string[] HandNames => new[] { "Attack", "Swing", "Hit", "Kill", "Clang", "Dash", "Jump", "Land", "DoubleJump", "DrawCut" };
+    private float warnUntil;
+
+    private static HashSet<SoundId> Named(System.Predicate<string> fits) {
+        var found = new HashSet<SoundId>();
+        foreach (SoundId id in System.Enum.GetValues(typeof(SoundId))) if (fits(id.ToString())) found.Add(id);
+        return found;
+    }
+
 #if UNITY_EDITOR
     // For playtests by script: nobody is there to listen.
     public static readonly Dictionary<SoundId, int> Heard = new();
@@ -111,7 +122,7 @@ public class SoundManager : MonoBehaviour {
 
     // For creatures and machines: quieter and to one side the further off they are. Not 3D sound,
     // because the camera stands so far back that everything would be equally faint.
-    public static void PlayFrom(SoundId id, Vector3 position) {
+    public static void PlayFrom(SoundId id, Vector3 position, float loudness = 1f) {
         if (Instance == null) return;
 
         if (Instance.ears == null) {
@@ -122,7 +133,7 @@ public class SoundManager : MonoBehaviour {
 
         Vector2 off = position - Instance.ears.position;
         float volume = Mathf.InverseLerp(Instance.far, Instance.near, off.magnitude);
-        if (volume > 0f) Instance.PlayInternal(id, null, volume, Mathf.Clamp(off.x / Instance.far, -0.7f, 0.7f));
+        if (volume > 0f) Instance.PlayInternal(id, null, volume * loudness, Mathf.Clamp(off.x / Instance.far, -0.7f, 0.7f));
     }
 
     private void PlayInternal(SoundId id, Vector3? position, float scale = 1f, float pan = 0f) {
@@ -141,6 +152,10 @@ public class SoundManager : MonoBehaviour {
         if (clip == null) return;
 
         AudioSource s = Take();
+
+        // His own blows step back while a creature warns, or they cover the one sound that can save him.
+        if (Warns.Contains(id)) warnUntil = Mathf.Max(warnUntil, Time.unscaledTime + clip.length);
+        else if (Hands.Contains(id) && Time.unscaledTime < warnUntil) scale *= underWarning;
 
         s.clip = clip;
         s.volume = entry.volume * scale;

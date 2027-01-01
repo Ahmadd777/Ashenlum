@@ -120,3 +120,5 @@ Numbers, Kiwi: run into skid changes .36 of the outline (before .50); heel on th
 49. Black outline test: the slack pose was too near the walk (both a low hump). Wings stay half open and the body hangs back: now wings up + neck down to the floor = stuck, wings up + neck up = warning, no wings = walk.
 50. Three tugs: .24 small, .50 with wings, .82 stamps a foot and pulls twice. End of StuckHurt moved nearer to the middle of them: outline change back into Stuck .13-.40.
 51. Death: neck down in one jump (.52); one old picture (`die_5`) put between, now .15 and .45.
+52. Stuck, first tenth: two single crumbs were not seen. Now earth stands up on both sides and lumps with a dark rim fly; the neck buckles, then is jerked straight; wings are swept back flat, not up, so it is no warning. Change from the last picture of Bite .33 (before .25 or less). First try left the cell on the right: spout cut narrower.
+53. HitDouble: two cuts through each other, gold inside. First size (71 wide, thick) hid his chest and half the bird: now 60, thinner, and hollow from the second picture (45 ms) on.

@@ -75,6 +75,19 @@ public class Corpse : MonoBehaviour {
         fallTo = 0f;
     }
 
+    private Sprite[] shown;
+    private float[] shownAt;
+    private float shownFor;
+
+    // It has pictures of its own for going down: they run on the body, the last one stays.
+    public void Show(Sprite[] pictures, float[] at, bool thrown) {
+        if (look == null || pictures == null || pictures.Length == 0) return;
+        shown = pictures;
+        shownAt = at;
+        look.sprite = pictures[0];
+        if (!thrown) body.linearVelocity = Vector2.zero;
+    }
+
     private Rigidbody2D body;
     private SpriteRenderer look;
     private float fallTo, fallen;
@@ -90,6 +103,12 @@ public class Corpse : MonoBehaviour {
 
     private void Update() {
         Fall();
+        if (shown != null) {
+            shownFor += Time.deltaTime;
+            int i = 0;
+            while (i + 1 < shown.Length && shownFor >= shownAt[i + 1]) i++;
+            look.sprite = shown[i];
+        }
         if (frozen || Time.time < freezeAt) return;
 
         frozen = true;

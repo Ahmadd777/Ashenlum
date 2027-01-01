@@ -59,10 +59,10 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
 
         // wait before hit
         enemyAnimation.TriggerPrepare();
-        SoundManager.PlayFrom(SoundId.EnemyTell, transform.position);
+        SoundManager.PlayFrom(beak != null ? SoundId.ScavengerTell : SoundId.EnemyTell, transform.position);
         yield return new WaitForSeconds(attackWindup);
         enemyAnimation.TriggerAttack();
-        SoundManager.PlayFrom(SoundId.EnemyLunge, transform.position);
+        SoundManager.PlayFrom(beak != null ? SoundId.ScavengerAttack : SoundId.EnemyLunge, transform.position);
 
         Collider2D active = GetActiveCollider();
 
@@ -76,16 +76,23 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
         active.enabled = true;
         float from = Time.time;
 
-        yield return new WaitForSeconds(attackDuration);
+        if (beak == null) yield return new WaitForSeconds(attackDuration);
+        else {
+            // The head comes back in the very frame of the hit, or the beak would stand in him.
+            bool hit = false;
+            EnemyHitbox box = active.GetComponent<EnemyHitbox>();
+            while (!hit && Time.time < from + beak.StrikeTime - pictureLead) {
+                yield return null;
+                hit = box != null && box.LastHitTime >= from;
+                if (Time.time >= from + attackDuration) active.enabled = false;
+            }
+            active.enabled = false;
+            freeAt = hit ? Time.time + beak.AfterHit : 0f;
+            // Still attacking while it is stuck: no step, no turn.
+            yield return hit ? beak.Pull() : beak.Stick();
+        }
 
         active.enabled = false;
-
-        if (beak != null) {
-            bool hit = active.TryGetComponent(out EnemyHitbox box) && box.LastHitTime >= from;
-            // Still attacking while it is stuck: no step, no turn.
-            if (!hit) yield return beak.Stick();
-            freeAt = Time.time + beak.Rest(hit);
-        }
 
         state.IsAttacking = false;
     }

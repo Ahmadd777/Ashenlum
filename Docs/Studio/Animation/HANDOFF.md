@@ -172,6 +172,20 @@ Same sheet, 25 pictures more at the end; `Clips_foes.json` has the clips. Film: 
 | StuckDead | 0, 230, 330 | struck, body down, neck down |
 In the film: a starts at 0.00, b 4.50, c (nobody strikes) 7.80; then at 1/4 speed a 11.40, b 29.40, c 42.60. In a and c: bite 1.45, Stuck 1.73, LiftOff 2.90; blows in a 2.02, 2.38, 2.74. In b: bite 1.45, hit and Free 1.53.
 
+**Changed after the first delivery (Karim's wish):** `stuck_0`, `stuck_1` are redrawn: earth bursts up, a jolt goes through neck and wings. In `Clips_foes.json` the list of `Stuck` has other pictures at 190, 380, 430 and 690 ms, so that the burst is seen once; times and number are the same. Take sheet AND clips.
+
+## The spark of a double blow. Programmer: آدم
+`hero/HitDouble.png, .json` (made by `hero/hit_double.py`), beside `Hit.png`, which is unchanged. Same rules: pictures `hit_0..3`, 45 50 60 70 ms, 16 dots a unit, Point, no compression, pivots from the json, (px, py) from the lower left. 60-75 dots wide, `Hit` is 40-50. Put it in `Resources/Pixel/`, slice it as `Hit.png`, and add the last line of `hero/Times.txt`: `HitDouble hit 45 50 60 70`.
+
+In `PixelSpark.cs` one argument more, all old calls stay as they are:
+```
+public static void Show(Vector2 at, bool right, bool vertical, bool twice = false) {
+    ...
+    spark.move = PixelSheet.Load(twice ? "HitDouble" : "Hit")["hit"];
+```
+Pass `true` where the blow is counted double (Scavenger in `Stuck` / `StuckHurt`, also the one that kills). Point: where blade and neck meet, not the middle of the body. NOT tried in Unity.
+In the film the three double blows have it; a plain blow with today's spark is in b at 2.38 (film 6.88 and 38.92 s). That plain blow is new and has no sound in the track.
+
 ## Kiwi (round 4). Programmer: آدم
 `foes/Kiwi/Kiwi.png, .json`, `foes/Clips_kiwi.json` (hundredths), made by `foes/kiwi_flow.py`, filmed by `foes/preview_kiwi.py` (`kiwi.mp4`: today's, ديما's, this one, on one path). NOT tried in Unity.
 - Built on ديما's new Kiwi: cell 58 x 38, px 22, py 26, her 20 names in her order, then 31 new ones. `walk_1`, `walk_4` are redrawn; `skid_0`, `skid_1` are her last ones (legs braced, `foes/src/Kiwi_dima_fix7.png`); the other 16 are the same dots. This sheet is the one for the game. Running her `kiwi.py` or the old `small_foes.py` over it undoes this. The cell is smaller than the one in the game today (84 x 44): the hit shape has to be made again from the new pictures. **In `skid_0`, `skid_1`, `skid_3`, `skid_4` the hit shape stops at column 42 of the cell (`skid_5` has no dirt): what lies beyond is flying dirt (and the tip of the beak, which need not count).**

@@ -229,6 +229,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
 
             corpse.GetComponent<Corpse>()?.Pop(lastHitDirection);
             corpse.GetComponent<Corpse>()?.Leave(sprite, lastHitDirection, deadPicture);
+            if (armour is StuckBeak beak) beak.LieDown(corpse.GetComponent<Corpse>());
         }
 
         if (persistentObject != null) {

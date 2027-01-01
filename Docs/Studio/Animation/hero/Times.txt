@@ -290,3 +290,4 @@ HeroHot legs_run_stop 50 50 50 50 50 50 50 50
 HeroHot legs_land_soft 50 50 50 50 50 50
 HeroHot legs_lunge 50 50 50 50 50 50 50 50 50 50
 HeroHot legs_lunge3 50 50 50 50 50 50 50 50 50 50 50
+HitDouble hit 45 50 60 70

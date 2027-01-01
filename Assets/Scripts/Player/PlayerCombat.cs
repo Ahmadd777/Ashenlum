@@ -409,12 +409,14 @@ public class PlayerCombat : MonoBehaviour {
                 int dealt = blow ? Mathf.RoundToInt(damage * Held.chainDamage) : damage;
                 bool destroyed = damageable.TakeDamage(dealt, transform.position);
 
-                SoundManager.Play(destroyed ? SoundId.Kill : SoundId.HitDealt);
+                // The right moment always sounds and shines the same, also when it kills.
+                bool twice = damageable is EnemyHealth && StuckBeak.DoubleFrame == Time.frameCount;
+                SoundManager.Play(twice ? SoundId.HitDouble : destroyed ? SoundId.Kill : SoundId.HitDealt);
 
                 Transform hitTransform = ((MonoBehaviour)damageable).transform;
 
                 // In dots the light stands where the blade met the body, not at its feet.
-                if (dots != null) PixelSpark.Show(results[i].ClosestPoint(activeCollider.bounds.center), state.IsFacingRight, attackType != AttackType.Side);
+                if (dots != null) PixelSpark.Show(results[i].ClosestPoint(activeCollider.bounds.center), state.IsFacingRight, attackType != AttackType.Side, twice);
                 else effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
                 if (blow) FinishChain(hitTransform.position);
 

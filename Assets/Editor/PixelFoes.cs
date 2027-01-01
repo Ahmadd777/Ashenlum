@@ -57,6 +57,7 @@ public static class PixelFoes {
         }
         foreach (Clip c in JsonUtility.FromJson<Book>(File.ReadAllText(Notes + "Clips.json")).items) Write(c, art[c.sheet]);
         Prefabs(art);
+        Beak(art["Scavenger"]);
         AssetDatabase.SaveAssets();
         Debug.Log($"[FOES] {n} creatures are in");
     }
@@ -74,6 +75,7 @@ public static class PixelFoes {
     private static void Write(Clip c, Dictionary<string, Sprite> art) {
         string path = Old + c.clip + ".anim";
         var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+        if (clip == null) AssetDatabase.CreateAsset(clip = new AnimationClip(), path);
         clip.frameRate = 100f;
         var keys = new ObjectReferenceKeyframe[c.frames.Length + 1];
         for (int i = 0; i < c.frames.Length; i++) keys[i] = new ObjectReferenceKeyframe { time = c.at[i] * 0.01f, value = art[c.frames[i]] };
@@ -83,6 +85,51 @@ public static class PixelFoes {
         set.loopTime = c.loop;
         AnimationUtility.SetAnimationClipSettings(clip, set);
         EditorUtility.SetDirty(clip);
+    }
+
+    // The states of the beak in the floor, which StuckBeak calls by name, and the two ways down. Out of the last two it walks on by itself.
+    private static void Beak(Dictionary<string, Sprite> art) {
+        var brain = AssetDatabase.LoadAssetAtPath<AnimatorController>(Old + "Scavenger/Scavenger.controller");
+        AnimatorStateMachine m = brain.layers[0].stateMachine;
+        AnimatorState State(string name) => m.states.Select(s => s.state).FirstOrDefault(s => s.name == name);
+        foreach (string name in new[] { "Stuck", "StuckHurt", "LiftOff", "Free" }) {
+            AnimatorState s = State(name) ?? m.AddState(name);
+            s.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(Old + "Scavenger/" + name + ".anim");
+            if (s.transitions.Length > 0 || name.StartsWith("Stuck")) continue;
+            foreach ((string when, string to) in new[] { ("IsPatroling", "Walk"), ("IsChasing", "Chase"), ("IsPreparing", "Prepare") }) {
+                AnimatorStateTransition t = s.AddTransition(State(to));
+                t.hasExitTime = false;
+                t.duration = 0f;
+                t.AddCondition(AnimatorConditionMode.If, 0f, when);
+            }
+        }
+        EditorUtility.SetDirty(brain);
+
+        Clip[] all = JsonUtility.FromJson<Book>(File.ReadAllText(Notes + "Clips.json")).items;
+        const string Path = "Assets/prefabs/Enemies/Scavenger/Scavenger.prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(Path);
+        var so = new SerializedObject(root.GetComponentInChildren<StuckBeak>(true));
+        foreach ((string clip, string pictures, string times) in new[] { ("Scavenger/Dead", "falls", "fallTimes"), ("Scavenger/StuckDead", "hangs", "hangTimes") }) {
+            Clip c = all.First(x => x.clip == clip);
+            SerializedProperty p = so.FindProperty(pictures), t = so.FindProperty(times);
+            p.arraySize = t.arraySize = c.frames.Length;
+            for (int i = 0; i < c.frames.Length; i++) {
+                p.GetArrayElementAtIndex(i).objectReferenceValue = art[c.frames[i]];
+                t.GetArrayElementAtIndex(i).floatValue = c.at[i] * 0.01f;
+            }
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        PrefabUtility.SaveAsPrefabAsset(root, Path);
+        PrefabUtility.UnloadPrefabContents(root);
+    }
+
+    [MenuItem("Ashenlum/Pixel world/Spark of a double blow")]
+    public static void Spark() {
+        const string Png = "Assets/Resources/Pixel/HitDouble.png";
+        ArtSheetImporter.Import(Png, "Tools/art/pixel/HitDouble.json", PixelWorld.DotsPerUnit);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(Png);
+        PixelThings.Sharp(importer);
+        importer.SaveAndReimport();
     }
 
     private static void Prefabs(Dictionary<string, Dictionary<string, Sprite>> art) {

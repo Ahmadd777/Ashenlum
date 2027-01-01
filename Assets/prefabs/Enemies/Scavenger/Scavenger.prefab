@@ -471,11 +471,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StuckBeak
   stuckTime: 1.17
-  afterMiss: 0.3
+  strikeTime: 0.28
+  liftTime: 0.3
+  freeTime: 0.24
+  joltTime: 0.2
   afterHit: 0.6
   worth: 2
-  lift: 0.7
   animator: {fileID: 0}
+  falls:
+  - {fileID: 2016659801, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 886301600, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 314736995, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 1997953266, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: -68216883, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 978436586, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 201022234, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 559982517, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 201022234, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  fallTimes:
+  - 0
+  - 0.099999994
+  - 0.14999999
+  - 0.21
+  - 0.26
+  - 0.29999998
+  - 0.34
+  - 0.38
+  - 0.42999998
+  hangs:
+  - {fileID: -1270891947, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: -635497603, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: -1532373342, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 1958209767, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 978436586, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 201022234, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 559982517, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  - {fileID: 201022234, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}
+  hangTimes:
+  - 0
+  - 0.089999996
+  - 0.16
+  - 0.22999999
+  - 0.29
+  - 0.32999998
+  - 0.37
+  - 0.42
 --- !u!1 &2200856533656048070
 GameObject:
   m_ObjectHideFlags: 0
