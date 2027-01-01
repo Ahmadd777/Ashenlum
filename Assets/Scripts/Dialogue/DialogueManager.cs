@@ -14,12 +14,15 @@ public class DialogueManager : MonoBehaviour {
     [SerializeField] private TMP_Text   dialogueText;
     [SerializeField] private TMP_Text   nameText;
 
+    [Tooltip("How far up the box goes when he stands where it would be")] [SerializeField] private float toTop = 725f;
+
     [Header("Typewriter")]
     [SerializeField] private float typeSpeed = 0.03f;
 
     // A sound for every letter is a rattle; one for every few is speech.
     [SerializeField] private int lettersToSyllable = 3;
 
+    private Vector3   home;
     private SoundId   voice;
     private string[]  sentences;
     private int       index;
@@ -38,6 +41,17 @@ public class DialogueManager : MonoBehaviour {
         IsDialogueActive = false;
 
         dialoguePanel.SetActive(false);
+        // Whole sentences are read as sentences.
+        dialogueText.fontStyle &= ~FontStyles.LowerCase;
+        home = dialoguePanel.transform.localPosition;
+    }
+
+    // Who speaks and who listens mostly stand in the lower half, exactly where the box was: then it goes to the top.
+    private void Place() {
+        GameObject hero = GameObject.FindGameObjectWithTag("Player");
+        Camera eye = FindFirstObjectByType<Camera>();
+        bool low = hero != null && eye != null && eye.WorldToViewportPoint(hero.transform.position).y < 0.5f;
+        dialoguePanel.transform.localPosition = home + (low ? Vector3.up * toTop : Vector3.zero);
     }
 
     // A static "frozen" flag must never outlive this object, or the player is locked out.
@@ -91,6 +105,7 @@ public class DialogueManager : MonoBehaviour {
         IsDialogueActive = true;
         lastInputFrame   = Time.frameCount;
 
+        Place();
         dialoguePanel.SetActive(true);
 
         bool hasName = !string.IsNullOrEmpty(conversation.speakerName);

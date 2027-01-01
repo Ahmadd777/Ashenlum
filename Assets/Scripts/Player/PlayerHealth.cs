@@ -130,6 +130,8 @@ public class PlayerHealth : MonoBehaviour {
 
     // False when it did nothing, so whoever struck knows the blow was not spent.
     public bool TakeDamage(int dmg, Vector2 attackerPos) {
+        // Nobody is struck while he listens: he can neither see it coming nor move.
+        if (DialogueManager.IsDialogueActive) return false;
         if (hp <= 0 || isInvincible) return false;
 
         lastHitTime = Time.time;

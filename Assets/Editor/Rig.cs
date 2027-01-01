@@ -76,6 +76,7 @@ public static class Rig {
                 case "film": yield return Film(p[1], F(p[2]), p.Length > 3 ? p[3] : "", p.Length > 4 ? F(p[4]) : 0.1f); break;
                 case "fight": yield return Fight(p[1], int.Parse(p[2]), p.Length > 3 ? F(p[3]) : 0f); break;
                 case "stand": yield return Stand(F(p[1])); break;
+                case "key": GameInput.PressNextFrame((KeyCode)Enum.Parse(typeof(KeyCode), p[1])); yield return Wait(0.1f); break;
                 case "map": Log($"map {MapSeen()}"); break;
                 default: Log("no such order: " + p[0]); break;
             }
