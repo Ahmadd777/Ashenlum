@@ -16,6 +16,7 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
 
     private float lastAttackTime, freeAt;
     private StuckBeak beak;
+    private BasicEnemyAI brain;
 
     private EnemyState state;
     private SpriteRenderer sprite;
@@ -28,12 +29,14 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         beak = GetComponent<StuckBeak>();
+        brain = GetComponent<BasicEnemyAI>();
 
         ResetForRespawn();
     }
 
-    // Coroutines die with the object, so the hitbox never gets switched back off.
+    // Coroutines die with the object, so the hitbox never gets switched back off. One that was only wounded is put back alive, and its strike must end too.
     public void ResetForRespawn() {
+        StopAllCoroutines();
         attackColliderRight.enabled = false;
         attackColliderLeft.enabled = false;
         lastAttackTime = freeAt = 0f;
@@ -60,11 +63,16 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
         // wait before hit
         enemyAnimation.TriggerPrepare();
         SoundManager.PlayFrom(beak != null ? SoundId.ScavengerTell : SoundId.EnemyTell, transform.position);
-        yield return new WaitForSeconds(attackWindup);
+        if (beak == null || brain == null) yield return new WaitForSeconds(attackWindup);
+        else for (float t = 0f; t < attackWindup; t += Time.deltaTime) {
+            if (t < attackWindup - beak.Commits) brain.FaceTarget();
+            yield return null;
+        }
         enemyAnimation.TriggerAttack();
         SoundManager.PlayFrom(beak != null ? SoundId.ScavengerAttack : SoundId.EnemyLunge, transform.position);
 
         Collider2D active = GetActiveCollider();
+        if (beak != null) beak.ReachIn(active as BoxCollider2D, state.IsFacingRight ? 1f : -1f);
 
         // Add Lunge force
         float dir = state.IsFacingRight ? 1f : -1f;

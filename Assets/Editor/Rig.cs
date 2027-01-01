@@ -17,7 +17,7 @@ public static class Rig {
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static readonly Stack<IEnumerator> work = new();
     private static PlayerInput.Scripted keys;
-    private static int last;
+    private static int last, waited;
 
     public static void Go(string orders) {
         Directory.CreateDirectory(Folder);
@@ -32,13 +32,16 @@ public static class Rig {
 
     private static void Push() {
         if (!EditorApplication.isPlaying) { EditorApplication.update -= Push; return; }
-        EditorApplication.Step();
-        if (Time.frameCount == last) return;
+        // One push a frame. Every push moves the clock, but the frame only comes some pushes later, and then timers ran ahead of everything else.
+        if (Time.frameCount == last && waited++ < 12) return;
+        waited = 0;
+        if (Time.frameCount == last) { EditorApplication.Step(); return; }
         last = Time.frameCount;
         try {
             while (work.Count > 0) {
                 if (!work.Peek().MoveNext()) { work.Pop(); continue; }
                 if (work.Peek().Current is IEnumerator inner) { work.Push(inner); continue; }
+                EditorApplication.Step();
                 return;
             }
         } catch (Exception e) { Log("FAULT " + e); work.Clear(); }
@@ -81,13 +84,13 @@ public static class Rig {
 
     private static string MapSeen() => GameManager.Instance.activeRun.ToSave() is object o ? JsonUtility.ToJson(o) : "";
 
-    private static string Where() => $"{SceneManager.GetActiveScene().name} x {N(Spot.x)} y {N(Spot.y)} life {(Hero ? Life.CurrentHP : -1)} time {N(Time.time)} scale {Time.timeScale} busy {UIState.Busy} words '{Words()}'";
+    private static string Where() => $"{SceneManager.GetActiveScene().name} x {N(Spot.x)} y {N(Spot.y)} life {(Hero ? Life.CurrentHP : -1)} time {N(Time.time)} frame {Time.frameCount} scale {Time.timeScale} busy {UIState.Busy} words '{Words()}'";
 
     // Every word on the screen right now, prompts and lessons too.
     private static string Words() {
         var all = new List<string>();
         foreach (TMPro.TMP_Text t in Object.FindObjectsByType<TMPro.TMP_Text>(FindObjectsSortMode.None))
-            if (t.isActiveAndEnabled && t.text.Length > 3 && (t is TMPro.TextMeshProUGUI ? t.canvasRenderer.GetInheritedAlpha() : 1f) * t.alpha > 0.2f) all.Add(t.text.Replace("\n", " "));
+            if (t.isActiveAndEnabled && t.text != null && t.text.Length > 3 && (t is TMPro.TextMeshProUGUI && t.canvasRenderer != null ? t.canvasRenderer.GetInheritedAlpha() : 1f) * t.alpha > 0.2f) all.Add(t.text.Replace("\n", " "));
         return string.Join(" | ", all);
     }
 
@@ -162,8 +165,8 @@ public static class Rig {
             foe.ResetToSpawn();
             typeof(PlayerHealth).GetField("hp", Any).SetValue(Life, 100);
             Keys("");
-            Put(new Vector2(28f, 5.9f));
-            yield return Wait(1.2f);
+            Put(new Vector2(54f, 5.9f));
+            yield return Wait(0.3f);
             int life = Life.CurrentHP, blows = 0, warned = 0, full = (int)left.GetValue(foe), was = full;
             float from = -1f, nextBlow = 0f, start = Time.time;
             bool attacking = false;
@@ -171,7 +174,7 @@ public static class Rig {
             while (Time.time - start < 25f && foe.gameObject.activeInHierarchy && !state.IsDead && Life.CurrentHP > 0) {
                 float gap = Mathf.Abs(foe.transform.position.x - Spot.x), dir = Mathf.Sign(foe.transform.position.x - Spot.x);
                 bool warn = state.IsAttacking && !beak.Stuck;
-                if (state.IsAttacking && !attacking) { warned++; if (from < 0f) from = Time.time; story += $" warn@{N(Time.time - from)}({N(gap)})"; }
+                if (state.IsAttacking && !attacking) { warned++; if (from < 0f) from = Time.time; story += $" warn@{N(Time.time - from)}({N(gap)} at {N(foe.transform.position.x)})"; }
                 if (!state.IsAttacking && attacking && (how == "stay" || how == "back")) break;
                 attacking = state.IsAttacking;
                 int now = (int)left.GetValue(foe);
@@ -180,9 +183,9 @@ public static class Rig {
 
                 float want = 0f;
                 if (how == "stay") want = attacking || gap < far ? 0f : dir;
-                else if (how == "back") want = warn ? -dir : gap > far ? dir : 0f;
+                else if (how == "back") want = warn ? (gap < 6.5f ? -dir : 0f) : gap > far ? dir : 0f;
                 else if (how == "press") want = gap > 1.6f ? dir : 0f;
-                else want = warn ? -dir : gap > 1.6f ? dir : 0f;
+                else want = warn ? (gap < 5.5f ? -dir : 0f) : gap > 1.6f ? dir : 0f;
                 keys = new PlayerInput.Scripted { move = new Vector2(want, 0f) };
                 // He strikes only what he looks at, as fast as a hand does.
                 if ((how == "press" || (how == "answer" && !warn)) && gap < 2.4f && Time.time >= nextBlow) { keys.attack = true; keys.move.x = dir; nextBlow = Time.time + 0.3f; blows++; }

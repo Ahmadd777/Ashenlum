@@ -10,6 +10,7 @@ public class StuckBeak : MonoBehaviour, IArmoured {
     [SerializeField] private float freeTime = 0.24f, joltTime = 0.2f;
     [Tooltip("Seconds from the hit until it may warn again")] [SerializeField] private float afterHit = 0.6f;
     [SerializeField] private int worth = 2;
+    [Tooltip("The last part of the warning, in which it no longer turns after him")] [SerializeField] private float commits = 0.3f;
     [SerializeField] private Animator animator;
 
     [Header("How it dies")]
@@ -25,6 +26,7 @@ public class StuckBeak : MonoBehaviour, IArmoured {
     public bool Stuck { get; private set; }
     public float StrikeTime => strikeTime;
     public float AfterHit => afterHit;
+    public float Commits => commits;
 
     // The frame in which a blow last counted double, for whoever lights and sounds that blow.
     public static int DoubleFrame { get; private set; } = -1;
@@ -36,6 +38,15 @@ public class StuckBeak : MonoBehaviour, IArmoured {
         if (animator == null) animator = GetComponentInChildren<Animator>();
         rb = GetComponent<Rigidbody2D>();
         if (TryGetComponent(out EnemyHealth life)) life.OnDied += () => SoundManager.PlayFrom(SoundId.ScavengerDeath, transform.position);
+    }
+
+    // The head comes down through the whole space before the breast, not only where the beak ends: nobody is safe under the chin.
+    public void ReachIn(BoxCollider2D box, float side) {
+        if (box == null) return;
+        float middle = side * (box.transform.localPosition.x + box.offset.x), far = middle + box.size.x * 0.5f, near = middle - box.size.x * 0.5f;
+        if (near < 0.01f) return;
+        box.size = new Vector2(far, box.size.y);
+        box.offset = new Vector2(side * far * 0.5f - box.transform.localPosition.x, box.offset.y);
     }
 
     public IEnumerator Stick() {

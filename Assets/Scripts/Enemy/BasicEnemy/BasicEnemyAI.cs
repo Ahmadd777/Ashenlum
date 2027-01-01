@@ -108,6 +108,15 @@ public class BasicEnemyAI : MonoBehaviour {
         }
     }
 
+    // While it still aims. Whoever ran through it used to stand behind a strike at nothing, and that was the easiest way to win.
+    public void FaceTarget() {
+        if (currentTarget == null) return;
+        float deltaX = currentTarget.position.x - transform.position.x;
+        if (Mathf.Abs(deltaX) < 0.2f) return;
+        state.IsFacingRight = deltaX > 0f;
+        sprite.flipX = deltaX < 0f;
+    }
+
     private float StopRange => struck || firstWarnRange <= 0f ? playerStopCheckRange : firstWarnRange;
 
     private void FixedUpdate() {
