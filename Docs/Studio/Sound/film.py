@@ -1,9 +1,15 @@
-"""Sound on the animators' films. python3 film.py thaw|sleeper|kiwi   -> *_sound.mp4. The pictures lead: every event is a picture in their own clips, put on the first frame that shows it
+"""Sound on the animators' films. python3 film.py thaw|sleeper|kiwi|scavenger_stuck   -> *_sound.mp4. The pictures lead: every event is a picture in their own clips, put on the first frame that shows it
 (60 a second, timing as in people/preview_people.py and foes/preview_kiwi.py). Air and music as the game plays them (.62), effects through bank.py, no pitch variance."""
 import sys, os, subprocess, json, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from compare import *; import bank, mock3
 A = '/mnt/project-files/studio/animation/'; E = mock3.scene.HERE + '/Effects'; G = groups([E]); ANI = mock3.scene.HERE + '/../Animation/'
+FEET = (0, 8)     # the walk pictures in which a foot comes down
 fr = lambda t: math.ceil(t * 60 - 1e-6) / 60
+def safe(y, nm):
+    """Over full scale: what HANDOFF asks of the mixer, all 4 dB down, and the last peaks held at .9 (5 ms ahead)."""
+    p = np.abs(y).max(); low = 0.
+    if p > .98: from scipy.ndimage import minimum_filter1d as mn, uniform_filter1d as un; y = y * 10 ** (-4 / 20); g = un(mn(np.minimum(1, .9 / np.maximum(np.abs(y).max(1), 1e-6)), 1323), 441); y = y * g[:, None]; low = 20 * np.log10(g.min())
+    print(nm, 'peak', round(p, 2), '->', round(np.abs(y).max(), 2), f'held {low:.1f} dB at most'); return y
 def thaw():
     Z = 1.5; c = mock3.CL; ev = [(Z + .0, 'HearthCatch', 1)]; T = c['OldBird/thaw']; at = dict(zip(T['frames'][::-1], (np.cumsum([0] + T['time'][:-1]) / 1000)[::-1])); w = T['ms'] / 1000
     ev += [(Z + at['thaw_1'], 'FrostRun', 1), (Z + at['thaw_13'], 'GoalNote', 1)]
@@ -22,12 +28,28 @@ def kiwi():
             if a / 100 < d - 1e-6 and ((q in ('walk', 'chase') and f in ('walk_0', 'walk_3')) or (q in ('peck', 'skid') and f == 'peck_0')): ev.append((T + a / 100, 'KiwiStep' if f[0] == 'w' else 'KiwiPeck', 1))
         T += d
     return ev, T, 'AirTown', None
+def scavenger_stuck():
+    """True-speed part only. Times from foes/preview_stuck.py: a three double blows, b he is hit, c nobody strikes."""
+    sys.path.insert(0, ANI + 'foes'); sys.dont_write_bytecode = True; import preview_stuck as F; ev = []; O = 0.; C = F.C; one = dict(Notice='ScavengerAlert', Prepare='ScavengerTell', Bite='ScavengerAttack', Stuck='ScavengerStuck', LiftOff='ScavengerFree')
+    for S in (F.A, F.B, F.D_):
+        for i, (a, q, x, v, *_) in enumerate(S['foe']):
+            end = S['foe'][i + 1][0] if i + 1 < len(S['foe']) else S['len']
+            if q in one: ev.append((O + a, one[q], 1))
+            if q == 'Stuck': ev += [(O + a + m / 1000, 'ScavengerTug', l) for m, l in ((240, .6), (500, 1), (870, 1), (960, 1)) if not any(0 <= a + m / 1000 - b < .2 for b in S['blows'])] + [(O + a + .82, 'ScavengerStep', 1)] * (not any(0 <= a + .82 - b < .2 for b in S['blows']))
+            if q == 'Walk' and v: ev += [(O + a + n + C['Walk']['at'][k] / 100, 'ScavengerStep', 1) for n in range(3) for k in FEET if a + n + C['Walk']['at'][k] / 100 < end - .01]
+            if q == 'Free': ev.append((O + a, 'HitTaken', 1))
+        ev += [(O + b, q, 1) for b in S['blows'] for q in ('HitDouble', 'ScavengerHurt')]
+        for i, (a, q, *_) in enumerate(S['he']):
+            if q.startswith('strike'): ev.append((O + a, 'Attack', 1))
+            if q == 'run_start': ev += [(O + a + .06 + .18 * n, 'Footstep', 1) for n in range(2) if a + .06 + .18 * n < S['he'][i + 1][0]]
+        O += S['len']
+    return ev, O, 'AirAshfall', None
 if __name__ == '__main__':
     for nm in sys.argv[1:]:
         ev, sec, air, dip = globals()[nm](); y = mock3.bed(sec, air, dip); last = {}; log = []
         for t_, q, v in sorted(e for e in ev if e[0] < sec - .05):
             t_ = fr(t_); k = last[q] = (last.get(q, -1) + 1) % len(G[q]); x = read(G[q][k]) * v * bank.volume(q); i = int(round(t_ * SR)); m = min(len(x), len(y) - i); y[i:i + m] += x[:m]; log.append((t_, q, k))
-        k = int(.4 * SR); y[-k:] *= np.linspace(1, 0, k)[:, None]; full = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', A + nm + '.mp4'], capture_output=True, text=True).stdout); y = np.pad(y, ((0, max(0, int(full * SR) - len(y))), (0, 0))); print(nm, 'peak', round(np.abs(y).max(), 2)); w = f'/tmp/{nm}.wav'; wavfile.write(w, SR, (np.clip(y, -1, 1) * 32767).astype(np.int16)); o = A + nm + '_sound.mp4'
+        k = int(.4 * SR); y[-k:] *= np.linspace(1, 0, k)[:, None]; full = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', A + nm + '.mp4'], capture_output=True, text=True).stdout); y = np.pad(y, ((0, max(0, int(full * SR) - len(y))), (0, 0))); y = safe(y, nm); w = f'/tmp/{nm}.wav'; wavfile.write(w, SR, (np.clip(y, -1, 1) * 32767).astype(np.int16)); o = A + nm + '_sound.mp4'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', A + nm + '.mp4', '-i', w, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', o], check=True)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', o, '-map', '0:a', '-f', 'f32le', '-ac', '2', '-ar', '44100', '-'], capture_output=True).stdout; z = np.frombuffer(r, np.float32).reshape(-1, 2).mean(1).astype(float)
         for t_, q, k in log:                     # where does it really lie in the finished file?

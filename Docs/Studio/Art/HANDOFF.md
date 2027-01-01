@@ -109,3 +109,8 @@ Judged on `Docs/Studio/Test/real_screens_1`. The new pictures are composed, not 
 
 ## Weaver
 - Purple is gone: soot body, pale ochre edge. Colour table: `dima/weaver_colours.json`. The sheet for the game comes from يزن with these colours.
+
+## Added 2027-01-01, late: `side_net`, the upright net at the ends of the ground (`samer/Town/`, كريم's 01_maps.md part c)
+- `side_net.png` 16x64, pivot top centre, repeats downward. It begins 32 dots under the top edge of the top piece and ends 13 dots above the bottom edge of the foot.
+- `side_net_top.png` 16x32, pivot in the middle across, 8 dots down. `side_net_foot.png` 16x16, pivot bottom centre, drawn over the net.
+- At x 34 `way_rope` shows through the mesh: shorten that rope to end above, or put it behind. Composed only (`samer/side_net_look.png`), not seen in Unity.

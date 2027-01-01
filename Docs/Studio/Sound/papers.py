@@ -49,7 +49,7 @@ ScavengerAlert*|first frame of Chase
 ScavengerTell*|instead of EnemyTell. Made for a wind-up of 0.85 s
 ScavengerAttack*|instead of EnemyLunge
 ScavengerHurt*|EnemyHealth.TakeDamage, not dead
-ScavengerDeath*|when it dies, 0.04 s after Kill
+ScavengerDeath*|when it dies, 0.04 s after Kill (or HitDouble). Fits `Dead` and `StuckDead`
 PegionWing*|each down-beat of the wings
 PegionAlert*|first frame of Chase
 PegionTell*|instead of EnemyTell, wind-up 0.80 s
@@ -142,7 +142,11 @@ GoalNote*|`OldBird/thaw` 890 ms, first picture in which she looks at the far lig
 KiwiRun*|first frame of the run, with KiwiAttack. 0.66 s, seven feet; stop it if the run is cut short
 KiwiSkid*|`Kiwi/Skid`, first frame (the speed becomes 0)
 KiwiPeck*|`Kiwi/Peck` at 0, .34 and 1.10 s, `Kiwi/Skid` at .72 s: every `peck_0`, the bill is on the floor in it
-KiwiTurn*|`Kiwi/Turn`, first frame (flipX)'''
+KiwiTurn*|`Kiwi/Turn`, first frame (flipX)
+ScavengerStuck*|its bill misses and goes into the floor: `Scavenger/Stuck` 0 ms, never with `Free`
+ScavengerTug*|`Scavenger/Stuck` 240 (loudness .6), 500, 870, 960 ms; not while `StuckHurt` runs
+ScavengerFree*|`Scavenger/LiftOff` 0 ms. Not with the clip `Free`: there it was never stuck
+HitDouble*|a blow that counts double, INSTEAD of HitDealt, HitBone, ...Heavy, ...Last, HitUnder and Kill'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

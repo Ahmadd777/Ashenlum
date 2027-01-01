@@ -1,6 +1,8 @@
 # ==== WHERE EVERYTHING HANGS ====   step 3 of Docs/Studio/Design: the ground of the town, without people, foes and the Bell Line
 LINE = False                                             # step 7: the trays and bells of the Bell Line
-safety((0, 11.5), (29.2, 11.5), 3.2); post(0, 11.5); post(29.2, 11.5)
+def upright(x, y0, y1): stand(f'upright {x} {y0}', [(x, y0), (x, y1)], False)     # a net that hangs upright: here the way ends, and he cannot fall off it. Picture: side_net (Art)
+safety((-.5, 11.5), (29.2, 11.5), 3.2); post(29.2, 11.5)                           # from the wall 'left end' on: it began later, and who slid down the wall fell through
+[upright(*u) for u in ((32., 9., 13.), (94.5, 13.5, 22.5), (101., 30.5, 34.), (125., 30., 57.8))]
 a0, a1 = house('house_clay', 33., 13); b0, b1 = house('market', 66.5, 14.5); bridge((a1, 13), (49.5, 13), 2.2); post(49.5, 13); ROPES.append((49.5, 13))
 book['lifts'].append(dict(name='Little lift', wheel=[54.1, 27.], gap=1.9, high=17., low=13., knot=[54.1, 20.])); ROPES.append((54.1, 28.))
 book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=36., low=15., knot=[80.5, 17.8]))

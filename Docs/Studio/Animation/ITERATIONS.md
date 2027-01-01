@@ -114,3 +114,9 @@ Numbers: old pictures identical in all three sheets, no loose dots. Outline chan
 Numbers, Kiwi: run into skid changes .36 of the outline (before .50); heel on the ground at 9.0, 8.1, 8.8, 10.9 (rolls off) over 19 dots of way; skid feet on the same dots from .03 to .58. End of the warning into the run still .63.
 46. Skid: ديما's braced legs. My in-between pictures keep her legs dot for dot and move only the body. First try: ribs hung in a black gap over the legs; thigh added, ribs within one dot of hers.
 47. Sleeping bird: gold of the wing one step darker. Feather edges: first as outlines, looked like cracks; now flat pale tips with a shadow under them, old creases gone where the colour is, upper rim of the wing stepped.
+
+## Scavenger, stuck
+48. Beak held by its tip: it lay along the floor, looked like resting. Now it goes in with a third of its length under the line, 13 degrees steeper, slabs pushed up on both sides, split under it. Solved backwards: the head's place follows from the angle, so the beak cannot slide.
+49. Black outline test: the slack pose was too near the walk (both a low hump). Wings stay half open and the body hangs back: now wings up + neck down to the floor = stuck, wings up + neck up = warning, no wings = walk.
+50. Three tugs: .24 small, .50 with wings, .82 stamps a foot and pulls twice. End of StuckHurt moved nearer to the middle of them: outline change back into Stuck .13-.40.
+51. Death: neck down in one jump (.52); one old picture (`die_5`) put between, now .15 and .45.

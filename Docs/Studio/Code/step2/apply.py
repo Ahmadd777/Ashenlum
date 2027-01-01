@@ -166,6 +166,77 @@ swap('PlaceBuilder.cs',
 swap('FirstArea.cs',
  ('    [MenuItem("Ashenlum/First area/2 Paint")]\n', open(HERE + '/StepTwo.txt', encoding='utf-8').read() + '\n    [MenuItem("Ashenlum/First area/2 Paint")]\n'))
 
+# ---- round two of playing (Docs/Studio/round2_after.md)
+# 2: a wide place is one room in the save, so it counts by the pieces he has really seen.
+swap('GameManager.cs',
+ ('    public bool HasSeenEvent(string eventId) {', """    // A wide place is one single room. There the map goes by pieces of it, as far as he could see.
+    public void VisitPieces(string scene, Vector2 at) {
+        if (CurrentProfileId < 0) return;
+        bool fresh = false;
+        foreach (Vector2 by in MapData.Sight) fresh |= activeRun.visitedRooms.Add(MapData.PieceId(scene, at + by));
+        if (fresh) MarkDirty();
+    }
+
+    public bool HasSeenEvent(string eventId) {"""))
+swap('MapData.cs',
+ ('    private static MapData loaded;\n', """    // Rooms bigger than this are told apart by pieces.
+    private const float Wide = 2600f;
+    private const float PieceWide = 10f, PieceHigh = 8f;
+    // The pieces he sees from where he stands: less than the screen, so that a corner is not known before he was near it.
+    public static readonly Vector2[] Sight = {
+        new(-10f, -8f), new(0f, -8f), new(10f, -8f), new(-10f, 0f), new(0f, 0f), new(10f, 0f), new(-10f, 8f), new(0f, 8f), new(10f, 8f),
+    };
+
+    public static string PieceId(string scene, Vector2 at) => $"{scene}#{Mathf.FloorToInt(at.x / PieceWide)},{Mathf.FloorToInt(at.y / PieceHigh)}";
+
+    private static MapData loaded;
+"""),
+ ('        public int RoomAt(Vector2 p) {\n', """        public bool IsWide(int room) => room >= 0 && rooms[room].area.width * rooms[room].area.height > Wide;
+
+        public int RoomAt(Vector2 p) {
+"""))
+swap('MapUI.cs',
+ ('    private void Update() {\n        ShowHint();\n', '    private void Update() {\n        Look();\n        ShowHint();\n'),
+ ('    // DRAWING\n', """    private float lookAt;
+
+    // What he passed is known, piece by piece.
+    private void Look() {
+        if (Time.time < lookAt || Run == null || data == null || GameManager.Instance.IsLoading) return;
+        lookAt = Time.time + 0.3f;
+        MapData.Area area = data.Find(SceneManager.GetActiveScene().name);
+        GameObject player = area != null ? GameObject.FindGameObjectWithTag("Player") : null;
+        if (player != null && area.IsWide(RoomNear(area, player.transform.position))) GameManager.Instance.VisitPieces(area.scene, player.transform.position);
+    }
+
+    private static bool Known(MapData.Area area, bool[] seen, int room, Vector2 at) =>
+        room >= 0 && seen[room] && (!area.IsWide(room) || Run.visitedRooms.Contains(MapData.PieceId(area.scene, at)));
+
+    // DRAWING
+"""),
+ ('(room < 0 || !seen[room] && !charts)', '(room < 0 || !Known(area, seen, room, m.at) && !charts)'),
+ ('        int found = 0;\n        foreach (bool s in seen) if (s) found++;\n', """        int found = 0, all = 0;
+        for (int i = 0; i < area.cells.Length; i++) {
+            int room = area.cells[i] - 1;
+            if (room < 0) continue;
+            all++;
+            if (Known(area, seen, room, area.bounds.min + new Vector2(i % area.bounds.width + 0.5f, i / area.bounds.width + 0.5f))) found++;
+        }
+"""),
+ ('{Mathf.RoundToInt(100f * found / Mathf.Max(1, seen.Length))}%', '{Mathf.FloorToInt(100f * found / Mathf.Max(1, all))}%'),
+ ('        var px = new Color32[w * S * h * S];\n', """        var px = new Color32[w * S * h * S];
+        var met = new bool[w * h];
+        for (int i = 0; i < met.Length; i++) met[i] = Known(area, seen, area.cells[i] - 1, area.bounds.min + new Vector2(i % w + 0.5f, i / w + 0.5f));
+"""),
+ ('return r >= 0 && (seen[r] || charts) ? r : -1;', 'return r >= 0 && (met[y * w + x] || charts) ? r : -1;'),
+ ('Color fill = r == inside ? current : seen[r] ? visited : charted;', 'bool was = met[y * w + x];\n                // A wide place is not "here" as a whole: the dot says where he is.\n                Color fill = r == inside && !area.IsWide(r) ? current : was ? visited : charted;'),
+ ('Color edge = seen[r] ? outline', 'Color edge = was ? outline'))
+# 5: it is said for a while after a blow, and then not again before the next one. Whatever belongs to this place may speak meanwhile.
+swap('Lessons.cs',
+ ('    private int ups;\n', '    private int ups;\n    private const float HealStays = 7f;\n    private float healSaid;\n    private int lastHp;\n'),
+ ('        if (!Learned(healId) && (me.x < hushFrom', '        if (health != null) {\n            if (health.CurrentHP < lastHp) healSaid = 0f;\n            lastHp = health.CurrentHP;\n        }\n        if (showing == healId) healSaid += Time.deltaTime;\n        if (!Learned(healId) && healSaid < HealStays && (me.x < hushFrom'))
+# 3: from below he comes up through a basket, like through every other floor here.
+swap('PlaceBuilder.cs', ('            MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false);\n', '            Through(MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false));\n'))
+
 # ---- pictures: (from, to)
 copies = []
 W = 'Assets/Sprites/Pixel/World/Emberfall/'; A = 'Docs/Studio/Art/samer/'; N = 'Docs/Studio/Animation/'
@@ -204,7 +275,7 @@ if m - len(held['supports']) != 1: bad += 1; print('!! support of the old platfo
 notes['Tools/art/pixel/extras_Emberfall.json'] = dict(pieces=[
  dict(file='king_light_0', at=[75.15, 13.2188], order=-59, follow=[.8, .959], anchor=[64, 12.75], frames=['king_light_0', 'king_light_1', 'king_light_2'], seconds=.45),
  dict(file='town_washing', at=[165.8125, 8 - 49 / 16], order=-5), dict(file='town_bell', at=[171.75, 10 - 94 / 16], order=-5),
- dict(file='town_rope', at=[181.9375, -24.], size=[2 / 16, 34.], order=-6), dict(file='town_tray', at=[180.375, -12 - 20 / 16], order=-5)])
+ dict(file='town_rope', at=[181.9375, -23.5], size=[2 / 16, 33.5], order=-6), dict(file='town_tray', at=[180.375, -12 - 20 / 16], order=-5)])
 
 # The town: ropes that reach what they hang from, a higher roof on the lit house, and the King's light far away.
 # Running town.py again writes the old list: then this has to be done again too.

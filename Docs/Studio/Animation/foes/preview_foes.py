@@ -1,4 +1,5 @@
 # Old above (what the game has today: its sheets, its Clips.json), new below. The same brain and the same paths for both.    python3 preview_foes.py OUT.mp4
+# (since the bite was split: the new row shows only Bite here and stands still after .28; the whole of it is in preview_stuck.py)
 import os, sys, json, math, subprocess
 from PIL import Image, ImageDraw, ImageFont
 import foes_flow as F

@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 5027357143328199094}
   - component: {fileID: 5226096236070550574}
   - component: {fileID: 1427598359033052874}
+  - component: {fileID: 5536985614821108572}
   m_Layer: 6
   m_Name: Scavenger
   m_TagString: Untagged
@@ -297,8 +298,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.15}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.27083334, y: 0.33870968}
-    oldSize: {x: 10, y: 6.458333}
+    pivot: {x: 0.34210527, y: 0.26785713}
+    oldSize: {x: 7.9166665, y: 5.833333}
     newSize: {x: 2.28, y: 1.81}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -327,9 +328,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   speed: 2.6
-  playerCheckRange: 9
-  playerStopCheckRange: 2.82
+  playerCheckRange: 14
+  playerStopCheckRange: 3.4
   loseTargetTime: 2
+  firstWarnRange: 0
   pointA: {fileID: 1608009180488360707}
   pointB: {fileID: 3898446542585630906}
   patrolSpeed: 1.5
@@ -349,9 +351,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   corpsePrefab: {fileID: 7912412954191203423, guid: c78c2af8ac924354e9982845ae93e6d5, type: 3}
   deadPicture: {fileID: 21300000, guid: f448ef77dc5c5f9419e203b0eccc16a9, type: 3}
-  hp: 6
+  hp: 15
   knockbackable: 1
-  knockbackStrength: 6
+  knockbackStrength: 0
   knockbackTime: 0.2
   hitFlashTime: 0.1
   iFrameTime: 0.1
@@ -387,10 +389,10 @@ MonoBehaviour:
   attackColliderRight: {fileID: 1141532385367919925}
   attackColliderLeft: {fileID: 2496978967392484400}
   enemyAnimation: {fileID: 5027357143328199094}
-  attackCooldown: 1.9
+  attackCooldown: 2.3
   attackWindup: 0.85
   attackDuration: 0.22
-  lungeForce: 5
+  lungeForce: 1.5
   pictureLead: 0.06
 --- !u!95 &128565936283276380
 Animator:
@@ -456,6 +458,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CombatZone
   pointA: {fileID: 663081974596042250}
   pointB: {fileID: 9163797415641860723}
+--- !u!114 &5536985614821108572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1663132774836255811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7a1ace0ffc4ac9bc0a785d2f530962, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StuckBeak
+  stuckTime: 1.17
+  afterMiss: 0.3
+  afterHit: 0.6
+  worth: 2
+  lift: 0.7
+  animator: {fileID: 0}
 --- !u!1 &2200856533656048070
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,6 +572,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!1 &3383916899153199937
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,6 +700,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 1
 --- !u!1 &6033226919042543383
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,6 +797,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!1 &6812931809935905709
 GameObject:
   m_ObjectHideFlags: 0

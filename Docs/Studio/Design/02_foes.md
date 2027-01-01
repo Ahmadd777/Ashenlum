@@ -25,20 +25,31 @@ Marks: **[R]** read in a file, **[C]** computed, **[G]** judgement. I played not
 
 | Foe | Question | Warning | Blow | Opening | Damage | Life, blows whole/cracked/burning | Speed |
 |---|---|---|---|---|---|---|---|
-| **Scavenger** (Emberfall only) | Let it strike first? | neck straight up, beak open, **.85** | stab .28 s, **reaches 3.9 (middle to middle)**, does not turn | **1.17** | 20 | 9: **5/3/2** | 2.6 |
+| **Scavenger** (Emberfall only) | Let it strike first? | neck straight up, beak open, **.85** | stab .28 s, **reaches 3.9 (middle to middle)**, does not turn | **only if it misses: 1.17, beak stuck in the floor, blows count double** | 20 | **15: 4/3/2 in openings, 8/5/3 beside them** | 2.6 |
 | **Pigeon** | Strike UP in time? | hangs over him, wings up, **.80** | falls at 12 | while it falls | 12 | 2: 1/1/1 | follows at 9 |
 | **Kiwi** | Jump, turn round? | beak up, red eye, **.75** | runs 10 through him at 16 | **.99** | 16 | 6: 3/2/2 | 2.5, run 16 |
 | **Weaver** | Make her miss? | thread shivers, wings spread, **.80** | falls at 26 on the PLACE | 1.25 | 14 | 12: 6/4/3 | fixed |
 
-**One opening each holds [C]:** scavenger 3 blows (.25 s to step back in, then .4 apart), kiwi 2, weaver 4. So the same law three times:
+**One opening each holds [C]:** scavenger 3 double blows (.25 s to step back in, then .4 apart), kiwi 2, weaver 4. So the same law three times:
 
 | | whole | cracked | burning |
 |---|---|---|---|
-| Scavenger 9 | 2 openings (3 + 2) | **1** | 1 |
+| Scavenger 15 | 2 openings (3 + 1) | **1** | 1 |
 | Kiwi 6 | 2 (2 + 1) | **1** | 1 |
 | Weaver 12 | 2 (4 + 2) | **1** | 1 |
 
-**Masher on a scavenger [C]:** whole: blows at 0, .4, .8, 1.2, 1.6: dead at **1.60**, beak live at .91-1.13: he always takes 20. Cracked: dead at .73, before the beak. That is not a hole, it is the hook: he may be rude when he is nearly dead. With +1: whole 3 blows, dead at .80.
+**One button must not win (round 2, checklist 1 and 2).** Step 2 as first written did not answer it: he paid 20, but pressing one key was still the *fastest* way. New rule for the scavenger, one sentence: **if its beak hits him it is free again at once; if it misses, the beak sticks in the floor and every blow counts double.** [C, `fight.py`: a sum with a man as a point, not play]
+
+| | life 100 | life 60 | life 25 |
+|---|---|---|---|
+| as first written (9 life): press and walk in | 2.6 s, -20 | 1.5 s, -20 | .5 s, 0 |
+| **now (15 life): press and walk in** | **3.4 s, -40** | 2.2 s, -20 | 1.4 s, -20 |
+| press and stand still | dies | dies | dies |
+| **now: wait, one step back, answer** | 4.0 s, 0 | 2.1 s, 0 | 1.7 s, 0 |
+| **now: two blows into the warning, back, answer** | **2.6 s, 0** | 1.7 s, 0 | 1.4 s, 0 |
+
+So the good player is the fastest and pays nothing; who only presses pays 40 for each of the first two birds and has little left for the sleeping one. Less life still means a faster kill in every row: the hook stays.
+With +1 (wax door) a whole blow is 3: one opening is enough.
 
 Pigeon and weaver both come from above and stay different: she is tied to one place and is hit after the miss; it is over HIM and is hit during the fall. Window about .25 s (1.5 units of travel at 12 + .14 s of blade), or jump and cut it while it hangs (6 up, jump 7.2).
 Kiwi: starts 9 away: .75 + .45 s before it reaches him; 1.5 high; a jump is above that for .85 s, it passes in .32.
@@ -149,9 +160,10 @@ Life 180, fall 24, sweep 20. [C] per 7.2 s a cracked man takes 11, a burning one
 | 1b | 2 | new player runs at E1 without stopping, 5 times | 5 of 5 thrown back by the body for 0; hit by the beak only after the whole warning; afterwards he can say what hit him |
 | 1c | 2 | warning begins at 3 away; he goes to 4.0, 4.5 and 6, ten times each; then stays at 3 | 0 of 10 hit at each; 10 of 10 hit if he stays |
 | 2 | 2 | stand still 15 s before each foe | each warns and hits; all within 5 s |
-| 3 | 2 | masher, whole, on E1 | loses 20 or more; scavenger dies at 1.6 s +-.2 |
+| 3 | 2 | **one button, walking in, whole, on E1, 10 times; then once through the whole first area without healing** | loses 40 each time, needs over 3 s; the area is not won this way in 3 of 3 |
+| 3b | 2 | two blows, one step back, answer, 10 times | faster than test 3, nothing lost in 9 of 10 |
 | 4 | 2 | right answer x10: whole, cracked | 2 openings, 1 opening; no damage in 9 of 10 |
-| 5 | 2 | bird at 100, 50, 30 life; E5 after it | 60, 25, 25; dies in 3 / 2 / 2 blows |
+| 5 | 2 | bird at 100, 50, 30 life; E5 after it, in its opening | 60, 25, 25; dies in 3 / 2 / 2 blows, one opening |
 | 6 | 5 | runner holds right | each foe's warning is in the picture; note life lost |
 | 7 | 5 | weaver whole / cracked; kiwi whole / cracked | 2 / 1 openings each |
 | 8 | 5 | run the Bell Line with all foes alive | no pigeon follows, nothing within 4 |
@@ -174,7 +186,10 @@ Afterwards the owner plays. Nothing replaces that.
 
 | What | Old -> new |
 |---|---|
-| Scavenger prefab | `hp 6->9`, `knockbackStrength 6->2`, `playerStopCheckRange 2.82->`**`3.4`**, **`lungeForce 5->1.5`**, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->`**`0 with push`** |
+| **Scavenger, the stuck beak** | `BasicEnemyAttack`, new: `sticks` (only the scavenger), `stuckTime` 1.17, `afterMiss` .3, `afterHit` .6, `stuckWorth` 2. The blow ends with one question: did this beak cost him life? **Yes:** beak off, next warning may begin after .6. **No:** beak off, it stays in the floor for 1.17 (`IsAttacking` stays true: no step, no turn), then .3. These replace `attackCooldown` for it. A push by the body is not a hit |
+| **Double** | `BasicEnemyAttack` is an `IArmoured`: `Soak` gives damage x 2 while stuck, else the damage. `EnemyHealth` asks it already |
+| To see and hear | the floor picture of the bite stays while it is stuck, then the lift-off as drawn; a deeper knock and the bigger spark for a double blow |
+| Scavenger prefab | `hp 6->`**`15`**, `knockbackStrength 6->`**`0`** (at 2 three blows carried it out of its own reach), `playerStopCheckRange 2.82->`**`3.4`**, **`lungeForce 5->1.5`**, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->`**`0 with push`** |
 | `EnemyHitbox`, new switch `push` | on touch only `ApplyHitRecoil` (2 units in .2 s) and a dull knock. **Not** through `TakeDamage(0)`: that would make him safe for 1 s and the beak would miss. At most once in .5 s |
 | `ember_kiwi_1` only | new field `firstWarnRange` 9 in `BasicEnemyAI`: used instead of `playerStopCheckRange` until its first blow is over, then never again; back after a rest or a death |
 
@@ -185,7 +200,7 @@ Afterwards the owner plays. Nothing replaces that.
 | Pigeon x121 | to (80, 13), patrol -4..+4 |
 | `HungryLamp` ember_bird | `price 20->40`, new field `leaves` 25; roots wait for one blow |
 
-Who else uses these prefabs [R, scene files]: scavenger only Emberfall and Town (gone there in step 5; until then 9 life there too). Pigeon and kiwi also in the old scenes `Start` and `Right`, which `Town` and `Glass` replaced: they change along.
+Who else uses these prefabs [R, scene files]: scavenger only Emberfall and Town (gone there in step 5; until then 15 life there too). Pigeon and kiwi also in the old scenes `Start` and `Right`, which `Town` and `Glass` replaced: they change along.
 
 **Step 5: town.**
 
@@ -219,7 +234,7 @@ Who else uses these prefabs [R, scene files]: scavenger only Emberfall and Town 
 
 | Step | يزن (movement) | نور (art) |
 |---|---|---|
-| 2 | Scavenger: head lifts from the floor and turns round (2-3), for E1 and E5. Pigeon: struck out of the air (1-2) | nothing for foes |
+| 2 | **Scavenger stuck: beak in the floor, two or three small tugs (2-3 pictures), 1.17 s**; until then the one floor picture holds. Scavenger: head lifts from the floor and turns round (2-3), for E1 and E5. Pigeon: struck out of the air (1-2) | nothing for foes |
 | 5 | **Kiwi: fast legs, 4 pictures, and a skid at the end (2)**; without them it slides 10 units. Kiwi picking grain (2). Weaver mending: needle in and out (3) | two missing planks under T1; spilled grain; wax on the torn door: shut, melting (3), gone |
 | 6 | Weigher from behind or turned away, looking over her shoulder (2); head turning to one pan before the squat (2) | her shadow in two strengths: following, lying still. Irons lying on the pan (exists: `iron.png`) |
 | 8 | He falls past the pan, looking up (1-2) | torn rope, end swinging (3); shadow as wide as the pan |

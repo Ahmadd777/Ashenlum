@@ -22,6 +22,8 @@ public static class PixelWorldBuilder {
     [Serializable] private class Piece { public string file; public float[] at, size; public bool flip, tiled; }
     [Serializable] private class Support { public Piece[] pieces; }
     [Serializable] private class Supports { public Support[] supports; }
+    [Serializable] private class Extra { public string file; public float[] at, size, follow, anchor; public int order; public string[] frames; public float seconds; }
+    [Serializable] private class Extras { public Extra[] pieces; }
     [Serializable] private class Places { public Place[] places; }
     [Serializable] internal class Drift { public string colour; public float count, x, y, size; }
     [Serializable] private class Book { public Square[] squares; public Sheet[] back; public string[] under; public float[] box; public int[] dark; public Drift[] drift; }
@@ -165,6 +167,18 @@ public static class PixelWorldBuilder {
                     r.drawMode = SpriteDrawMode.Tiled;
                     r.size = new Vector2(p.size[0], p.size[1]);
                 }
+        }
+        // Single things that belong to the story: a light far away, the first washing of the town.
+        string more = "Tools/art/pixel/extras_" + name + ".json";
+        if (File.Exists(more)) {
+            Transform extras = Group("Extras");
+            foreach (Extra e in JsonUtility.FromJson<Extras>(File.ReadAllText(more)).pieces) {
+                SpriteRenderer r = Picture(extras, e.file, Art + name + "/" + e.file + ".png", new Vector2(e.at[0], e.at[1]), e.order);
+                if (e.size != null && e.size.Length == 2) { r.drawMode = SpriteDrawMode.Tiled; r.size = new Vector2(e.size[0], e.size[1]); }
+                if (e.follow != null && e.follow.Length == 2) MireAssets.Set(r.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(e.follow[0], e.follow[1]), "anchor", new Vector2(e.anchor[0], e.anchor[1]));
+                if (e.frames == null || e.frames.Length < 2) continue;
+                MireAssets.Set(r.gameObject.AddComponent<FarLight>(), "target", r, "each", e.seconds, "frames", e.frames.Select(f => (Object)AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + "/" + f + ".png")).ToArray());
+            }
         }
         // What lies deeper than any picture is one dark colour, a bit bigger than the region, behind the ground and before the air.
         // It is left out where there is a picture: those pictures are partly clear.

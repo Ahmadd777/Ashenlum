@@ -7,3 +7,5 @@ Known to fail in the version of round 2, do not report again: the first two.
 - Give the newcomer the full key list in the brief, `f` included (the agent file lacks it and stays as it is).
 - Repeat round 2's five: left end of the arrival net, map percent, lift baskets at x 80, net end x 121, "Hold to heal" staying on screen.
 - The hero's new movement is NOT in that version; it comes alone afterwards, so replay the same road again then.
+- رامي fights the Scavenger both ways and compares life lost and time to kill: (a) only pressing strike, expected about 40 life lost; (b) step back, let the beak miss and stick, answer (blows count double), expected faster and free. Tests: Design/02 section f 3 and 3b; town edges: Design/01 section f 18 and 19.
+- From نور: the town's nets now end at an upright net. Does a player read it as a wall, or try to climb it? **Do not mention it in the players' briefs**; read it from their pictures, and ask only after they have reported.

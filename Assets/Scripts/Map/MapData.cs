@@ -33,6 +33,8 @@ public class MapData : ScriptableObject {
         public List<Room> rooms = new();
         public List<Mark> marks = new();
 
+        public bool IsWide(int room) => room >= 0 && rooms[room].area.width * rooms[room].area.height > Wide;
+
         public int RoomAt(Vector2 p) {
             int x = Mathf.FloorToInt(p.x) - bounds.x, y = Mathf.FloorToInt(p.y) - bounds.y;
             if (x < 0 || y < 0 || x >= bounds.width || y >= bounds.height) return -1;
@@ -46,6 +48,16 @@ public class MapData : ScriptableObject {
     // Rooms are told apart by where they stand as well as by name, because most are still called "RoomBounds (n)".
     public static string RoomId(string scene, Transform room) =>
         $"{scene}/{room.name}@{Mathf.RoundToInt(room.position.x)},{Mathf.RoundToInt(room.position.y)}";
+
+    // Rooms bigger than this are told apart by pieces.
+    private const float Wide = 2600f;
+    private const float PieceWide = 10f, PieceHigh = 8f;
+    // The pieces he sees from where he stands: less than the screen, so that a corner is not known before he was near it.
+    public static readonly Vector2[] Sight = {
+        new(-10f, -8f), new(0f, -8f), new(10f, -8f), new(-10f, 0f), new(0f, 0f), new(10f, 0f), new(-10f, 8f), new(0f, 8f), new(10f, 8f),
+    };
+
+    public static string PieceId(string scene, Vector2 at) => $"{scene}#{Mathf.FloorToInt(at.x / PieceWide)},{Mathf.FloorToInt(at.y / PieceHigh)}";
 
     private static MapData loaded;
     public static MapData Loaded => loaded != null ? loaded : loaded = Resources.Load<MapData>(ResourceName);

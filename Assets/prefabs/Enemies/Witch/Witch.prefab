@@ -413,6 +413,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!114 &1114516087196729403
 MonoBehaviour:
   m_ObjectHideFlags: 0

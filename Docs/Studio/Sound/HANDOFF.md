@@ -1,13 +1,13 @@
-# Sound: what to put in, and where (round four). For آدم
+# Sound: what to put in, and where (round five). For آدم
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
-**Files:** `Effects/Name_1.wav` ... (547 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
+**Files:** `Effects/Name_1.wav` ... (567 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
 
-## New ids (94), add at the END of `SoundId`, in this order
-FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn
+## New ids (98), add at the END of `SoundId`, in this order
+FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn, ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble
 
-**New since round two: the last ten**, from `HabitWarm` on; `KiwiTurn`, the very last, in round four. Everything before them keeps its place, so no number moves.
+**New since round two: the last fourteen**, from `HabitWarm` on. New in round five, the very last four: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -29,8 +29,9 @@ private static readonly Dictionary<string, float> gaps = new() {
     { "PegionWing", 0.12f }, { "PegionTell", 0.1f }, { "PegionAttack", 0.1f }, { "PegionHurt", 0.1f }, { "PegionDeath", 0.1f }, { "KiwiStep", 0.1f },
     { "KiwiTell", 0.1f }, { "KiwiAttack", 0.1f }, { "KiwiHurt", 0.1f }, { "KiwiDeath", 0.1f }, { "WeaverTell", 0.1f }, { "WeaverAttack", 0.1f },
     { "WeaverStick", 0.1f }, { "WeaverHurt", 0.1f }, { "WeaverDeath", 0.1f }, { "TextOpen", 0.1f }, { "TextNext", 0.08f }, { "TextClose", 0.1f },
-    { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "KingWarn", 0.12f },
-    { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
+    { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "HitDouble", 0.1f },
+    { "ScavengerStuck", 0.3f }, { "ScavengerTug", 0.05f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f },
+    { "MotherReed", 0.08f },
 };
 ```
 **Line 18**, `hands`: leave it. **Line 42**, the volume, becomes
@@ -83,6 +84,15 @@ Times are those of تالا's final clips (`OldBird/thaw`, `SleepingBird/wake`),
 
 ## The kiwi
 Warning .75 s, then `KiwiAttack` **and** `KiwiRun` in the first frame of the run. The code runs .66 s: `KiwiRun` is seven feet, one every .1 s (run_0 and run_2); if it runs into something earlier, stop the source. `KiwiSkid` in the frame in which the speed becomes 0. `KiwiStep` is for Walk and Chase only. `KiwiAlert` with Notice, `KiwiTurn` with Turn, `KiwiHurt` with Hurt, `KiwiDeath` with Dead, each on the first picture. The bill is on the floor in `peck_0`, not in `peck_1`.
+
+## The Scavenger's bill is stuck: double blows
+Clips and times are تالا's (`Animation/HANDOFF.md`). Put on the film: `scavenger_stuck_sound.mp4`.
+- `ScavengerAttack` at the start of `Bite`. It hits him: `HitTaken` in that frame, and nothing when the clip `Free` starts. It misses: `ScavengerStuck` at `Stuck` 0.
+- `ScavengerTug` at `Stuck` 240 (loudness .6), 500, 870 and 960 ms, `ScavengerStep` at 820. They hang on the clock of `Stuck`, which runs on under `StuckHurt`; one that falls inside a `StuckHurt` is left out. The last two are 90 ms apart, so the gap of `ScavengerTug` is .05.
+- `ScavengerFree` at `LiftOff` 0. Killed while stuck: no `ScavengerFree`.
+- **`HitDouble` replaces, it does not lie over.** While a blow counts double it is the only blow sound: not HitDealt or HitBone, not `...Heavy` or `...Last`, and no `HitUnder` when he is cracked. So the right moment always sounds the same. `Attack` (the swing) and `ScavengerHurt` stay.
+- **The double blow also kills:** `HitDouble` **instead of Kill**, in the same frame, and `ScavengerDeath` .04 s later as always: its falls lie on `StuckDead` 230 and 330 within 10 ms, and it was made shorter for that. Both together would be a heap, and Kill alone would hide that it was the right moment. `TakeDamage` has to say that the blow counted double before the sound is chosen.
+- AudioBuilder: the volume line gives `HitDouble` 1 by itself (it begins with Hit); three numbers in `gaps`.
 
 ## The people
 Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.
@@ -145,7 +155,7 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 | ScavengerTell* | ScavengerTell_1..4 | 1.55 | instead of EnemyTell. Made for a wind-up of 0.85 s | 1.0 | 0.02 | 0.1 |
 | ScavengerAttack* | ScavengerAttack_1..4 | 1.05 | instead of EnemyLunge | 0.6 | 0.05 | 0.1 |
 | ScavengerHurt* | ScavengerHurt_1..4 | 1.12 | EnemyHealth.TakeDamage, not dead | 0.6 | 0.05 | 0.1 |
-| ScavengerDeath* | ScavengerDeath_1..3 | 2.34 | when it dies, 0.04 s after Kill | 0.6 | 0.05 | 0.1 |
+| ScavengerDeath* | ScavengerDeath_1..3 | 1.96 | when it dies, 0.04 s after Kill (or HitDouble). Fits `Dead` and `StuckDead` | 0.6 | 0.05 | 0.1 |
 | PegionWing* | PegionWing_1..6 | 0.97 | each down-beat of the wings | 0.6 | 0.05 | 0.12 |
 | PegionAlert* | PegionAlert_1..3 | 1.77 | first frame of Chase | 0.6 | 0.05 | 1.0 |
 | PegionTell* | PegionTell_1..4 | 1.60 | instead of EnemyTell, wind-up 0.80 s | 1.0 | 0.02 | 0.1 |
@@ -239,6 +249,10 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 | KiwiSkid* | KiwiSkid_1..4 | 1.01 | `Kiwi/Skid`, first frame (the speed becomes 0) | 0.6 | 0.05 | 0.3 |
 | KiwiPeck* | KiwiPeck_1..6 | 0.45 | `Kiwi/Peck` at 0, .34 and 1.10 s, `Kiwi/Skid` at .72 s: every `peck_0`, the bill is on the floor in it | 0.6 | 0.05 | 0.05 |
 | KiwiTurn* | KiwiTurn_1..4 | 0.63 | `Kiwi/Turn`, first frame (flipX) | 0.6 | 0.05 | 0.2 |
+| ScavengerStuck* | ScavengerStuck_1..4 | 0.53 | its bill misses and goes into the floor: `Scavenger/Stuck` 0 ms, never with `Free` | 0.6 | 0.05 | 0.3 |
+| ScavengerTug* | ScavengerTug_1..6 | 0.65 | `Scavenger/Stuck` 240 (loudness .6), 500, 870, 960 ms; not while `StuckHurt` runs | 0.6 | 0.05 | 0.05 |
+| ScavengerFree* | ScavengerFree_1..4 | 0.79 | `Scavenger/LiftOff` 0 ms. Not with the clip `Free`: there it was never stuck | 0.6 | 0.05 | 0.05 |
+| HitDouble* | HitDouble_1..6 | 0.59 | a blow that counts double, INSTEAD of HitDealt, HitBone, ...Heavy, ...Last, HitUnder and Kill | 1.0 | 0.05 | 0.1 |
 
 ## Not made
 The bells of the Bell Line and the one that answers (step 7). Full Weight: the rope that tears, the shadow over the whole pan (step 8). LampFeed, LampOut, Shot, RailRide, Ability, Paper, WeaponPull, VoiceKing, VoiceMirror, EnemyTell/Lunge/Dive and every other boss keep the old sounds.

@@ -13,7 +13,7 @@ public static partial class PlaceBuilder {
     private const string Art = "Assets/Sprites/Pixel/Places/", Notes = "Tools/art/pixel/place_", Plain = "Assets/mats/Pixel.mat";
     private const float Dots = PixelWorld.DotsPerUnit;
 
-    [Serializable] private class Piece { public string file; public float[] at; public int order; public float follow; }
+    [Serializable] private class Piece { public string file; public float[] at, far, anchor; public int order; public float follow, seconds; public string[] frames; }
     [Serializable] private class Solid { public string name; public float[] line; public bool through, closed; }
     [Serializable] private class Bridge { public string strip; public float[] from, to; public float sag, give, landing; public int foot, order; public bool throws; }
     [Serializable] private class Lift { public string name; public float[] wheel, knot; public float gap, high, low; }
@@ -87,6 +87,10 @@ public static partial class PlaceBuilder {
         foreach (Piece p in book.pieces) {
             SpriteRenderer r = Picture(RegionKit.Scenery, p.file, p.at[0], p.at[1], p.order);
             if (p.follow != 0f) MireAssets.Set(r.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(p.follow, p.follow), "anchor", new Vector2(p.at[0], p.at[1]));
+            // Far away it goes along differently sideways and upwards, and is measured from one place where he sees it.
+            if (p.far != null && p.far.Length == 2) MireAssets.Set(r.gameObject.AddComponent<ParallaxLayer>(), "follow", new Vector2(p.far[0], p.far[1]), "anchor", new Vector2(p.anchor[0], p.anchor[1]));
+            if (p.frames != null && p.frames.Length > 1)
+                MireAssets.Set(r.gameObject.AddComponent<FarLight>(), "target", r, "each", p.seconds, "frames", p.frames.Select(f => (Object)Load(f)).ToArray());
         }
         Transform ground = RegionKit.Child(RegionKit.Root, "Ground");
         foreach (Solid s in book.solids) Stand(ground, s);
@@ -262,7 +266,7 @@ public static partial class PlaceBuilder {
             var rb = go.AddComponent<Rigidbody2D>();
             rb.bodyType = RigidbodyType2D.Kinematic;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-            MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false);
+            Through(MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false));
             return go.AddComponent<LiftBasket>();
         }
         LiftBasket a = Basket(l.wheel[0] - l.gap, l.low, out SpriteRenderer ra), b = Basket(l.wheel[0] + l.gap, l.high, out SpriteRenderer rb2);

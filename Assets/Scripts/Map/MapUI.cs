@@ -51,6 +51,7 @@ public class MapUI : MonoBehaviour {
     }
 
     private void Update() {
+        Look();
         ShowHint();
         if (GameInput.MapPressed) {
             if (IsOpen) Close();
@@ -120,6 +121,20 @@ public class MapUI : MonoBehaviour {
         return n;
     }
 
+    private float lookAt;
+
+    // What he passed is known, piece by piece.
+    private void Look() {
+        if (Time.time < lookAt || Run == null || data == null || GameManager.Instance.IsLoading) return;
+        lookAt = Time.time + 0.3f;
+        MapData.Area area = data.Find(SceneManager.GetActiveScene().name);
+        GameObject player = area != null ? GameObject.FindGameObjectWithTag("Player") : null;
+        if (player != null && area.IsWide(RoomNear(area, player.transform.position))) GameManager.Instance.VisitPieces(area.scene, player.transform.position);
+    }
+
+    private static bool Known(MapData.Area area, bool[] seen, int room, Vector2 at) =>
+        room >= 0 && seen[room] && (!area.IsWide(room) || Run.visitedRooms.Contains(MapData.PieceId(area.scene, at)));
+
     // DRAWING
 
     private void Draw() {
@@ -143,7 +158,7 @@ public class MapUI : MonoBehaviour {
         foreach (MapData.Mark m in area.marks) {
             int room = RoomNear(area, m.at);
             // Ways out are always drawn, even in the dark: they are what a lost player is looking for.
-            if (m.kind != MapData.MarkKind.Door && (room < 0 || !seen[room] && !charts)) continue;
+            if (m.kind != MapData.MarkKind.Door && (room < 0 || !Known(area, seen, room, m.at) && !charts)) continue;
             switch (m.kind) {
                 case MapData.MarkKind.Rest: Icon("diamond", rest, 26f, area, m.at, tile); break;
                 case MapData.MarkKind.Door: Way(area, m, tile); break;
@@ -156,10 +171,15 @@ public class MapUI : MonoBehaviour {
         you.gameObject.SetActive(here);
         if (here) { Place(you, area, player.transform.position, tile); you.SetAsLastSibling(); }
 
-        int found = 0;
-        foreach (bool s in seen) if (s) found++;
+        int found = 0, all = 0;
+        for (int i = 0; i < area.cells.Length; i++) {
+            int room = area.cells[i] - 1;
+            if (room < 0) continue;
+            all++;
+            if (Known(area, seen, room, area.bounds.min + new Vector2(i % area.bounds.width + 0.5f, i / area.bounds.width + 0.5f))) found++;
+        }
         title.text = area.title;
-        percent.text = $"{Mathf.RoundToInt(100f * found / Mathf.Max(1, seen.Length))}% explored";
+        percent.text = $"{Mathf.FloorToInt(100f * found / Mathf.Max(1, all))}% explored";
         help.text = GameInput.UsingGamepad ? "Left / Right   other regions        B   close" : "A / D   other regions        M   close";
         pages.text = known.Count > 1 ? $"<   {page + 1} / {known.Count}   >" : "";
     }
@@ -171,19 +191,23 @@ public class MapUI : MonoBehaviour {
         if (texture != null) Destroy(texture);
         texture = new Texture2D(w * S, h * S, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
         var px = new Color32[w * S * h * S];
+        var met = new bool[w * h];
+        for (int i = 0; i < met.Length; i++) met[i] = Known(area, seen, area.cells[i] - 1, area.bounds.min + new Vector2(i % w + 0.5f, i / w + 0.5f));
 
         int Cell(int x, int y) {
             if (x < 0 || y < 0 || x >= w || y >= h) return -1;
             int r = area.cells[y * w + x] - 1;
-            return r >= 0 && (seen[r] || charts) ? r : -1;
+            return r >= 0 && (met[y * w + x] || charts) ? r : -1;
         }
 
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++) {
                 int r = Cell(x, y);
                 if (r < 0) continue;
-                Color fill = r == inside ? current : seen[r] ? visited : charted;
-                Color edge = seen[r] ? outline : new Color(outline.r, outline.g, outline.b, 0.35f);
+                bool was = met[y * w + x];
+                // A wide place is not "here" as a whole: the dot says where he is.
+                Color fill = r == inside && !area.IsWide(r) ? current : was ? visited : charted;
+                Color edge = was ? outline : new Color(outline.r, outline.g, outline.b, 0.35f);
                 bool left = Cell(x - 1, y) < 0, right = Cell(x + 1, y) < 0, down = Cell(x, y - 1) < 0, up = Cell(x, y + 1) < 0;
                 for (int j = 0; j < S; j++)
                     for (int i = 0; i < S; i++) {

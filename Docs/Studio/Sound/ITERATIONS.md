@@ -63,3 +63,16 @@ Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own c
 19. Old Bird. My clock was three times too slow for her 2.3 s. FrostRun 2.0 -> .72 s (.17 to .89), the note there within .4 s and 9 dB down 1.35 s after its start. First the fire covered the frost (2 dB over it): fire 2 dB down and quick to settle, frost 3 dB up: 6-21 dB over it. Her voice lies 31 dB over the note, fire and music in its loud moments.
 20. Kiwi. Seven feet in .66 s. Skid: the pictures stand still, so the long scrape is out: two feet strike, the planks groan while the body swings. Death: the body was .13 s late, now down at .29 with dead_4. The pecks were on the wrong picture (bill up). New: KiwiTurn.
 21. Films with sound (`film.py`): every event on the first frame of its picture, found again in the finished file by correlation.
+
+# Round five: the stuck bill
+| over HitDealt | HitDouble, first try | HitDouble |
+| --- | --- | --- |
+| loudness | -0.6 dB | **+0.8 dB** |
+| weight under 120 Hz | +4.1 | **+3.8** |
+| phone (over 300 Hz) | -0.5 | **+2.8** |
+| falls before the next blow at .33 s (HitDealt 7 dB) | 25 dB | **25 dB** |
+
+22. First try: heavy, but on a phone weaker than the light blow: a sharp edge had eaten the room under the peak. Edge down, the hollow skull and the split (40 ms after it) longer and pressed. Six of six takes find their own kind among HitDealt, HitBone, Heavy, Last and Kill, also through a phone; nearest stranger is HitBone (.9).
+23. Stuck: no flesh, no snap of the bill, a stop that is 10 dB down in .04 s, then ash and the neck.
+24. Against the film: the body in ScavengerDeath fell at .66 s and the neck at 1.02, the pictures at .23 and .33: moved. The gap of ScavengerTug (.12) would have eaten the second of the last two pulls (90 ms): .05. ScavengerFree only with LiftOff.
+25. Blow, hurt and swing together went to 1.62 of full scale in the film: 4 dB down and held, as asked of the game's mixer. Without that mixer the game clips here.

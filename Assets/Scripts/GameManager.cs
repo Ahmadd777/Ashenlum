@@ -93,6 +93,7 @@ public class GameManager : MonoBehaviour {
         SaveSystem.SaveIndex(index);
         SaveSystem.SaveRun(profileId, activeRun.ToSave());
 
+        FirstWords.Say();
         GoToScene(startingScene, "");
         return true;
     }
@@ -226,7 +227,7 @@ public class GameManager : MonoBehaviour {
 
     // Counts play, deaths and open panels. Stops in the main menu, during loads and while paused.
     private void TickRunTimer() {
-        if (CurrentProfileId < 0 || IsLoading) return;
+        if (CurrentProfileId < 0 || IsLoading || UIState.CutsceneActive) return;
         if (PauseManager.Instance != null && PauseManager.Instance.IsPaused) return;
 
         activeRun.runTime += Time.unscaledDeltaTime;
@@ -417,6 +418,14 @@ public class GameManager : MonoBehaviour {
     // Called by the camera as it changes rooms: a room the camera has framed is a room on the map.
     public void VisitRoom(Transform room) {
         if (CurrentProfileId >= 0 && activeRun.visitedRooms.Add(MapData.RoomId(room.gameObject.scene.name, room))) MarkDirty();
+    }
+
+    // A wide place is one single room. There the map goes by pieces of it, as far as he could see.
+    public void VisitPieces(string scene, Vector2 at) {
+        if (CurrentProfileId < 0) return;
+        bool fresh = false;
+        foreach (Vector2 by in MapData.Sight) fresh |= activeRun.visitedRooms.Add(MapData.PieceId(scene, at + by));
+        if (fresh) MarkDirty();
     }
 
     public bool HasSeenEvent(string eventId) {

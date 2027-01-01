@@ -5,7 +5,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 
 ## What should be different for the player
 1. By minute 3 a person has told him what to do and why, and he has seen the light he is going to.
-2. He learns "less life, harder blows" by doing it: the bird that took five blows takes three.
+2. He learns "less life, harder blows" by doing it: the bird that took two openings falls in one.
 3. The town has people below, danger above. No foe before the lift.
 4. Each foe asks something else: wait / strike up / jump and turn / make her miss.
 5. The first boss: read which pan she wants, leap to the other, come down on her back.
@@ -16,7 +16,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 | Step | What | Where it is written |
 |---|---|---|
 | 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (proven); **no foe on the market, and a return point there** (round 1); nobody leaves his zone; lift knot only from inside the basket; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
-| 2 | **Emberfall:** five opening lines, Old Bird, the light, pigeon alone, **first bird warns from 9 away, thorns made new, E3 to x 126**, bird takes 40, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
+| 2 | **Emberfall:** five opening lines, Old Bird, the light, pigeon alone, **first bird warns from 9 away, thorns made new, E3 to x 126**, bird takes 40, **scavenger's beak sticks when it misses**, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
 | 3 | **Town ground.** `town_step3.txt` replaces the block "WHERE EVERYTHING HANGS" in `town.py`; it has run through the real painter and gives the lower picture of `town_before_after.png` | 01 c step 3 |
 | 4 | People, windows, lamps, hall | 01 c step 4, 03 e, h |
 | 5 | Foes of the town, wax door | 01 c, 02 g step 5 |
@@ -62,3 +62,9 @@ Nobody in this department watched a video for these pages. What rests on other g
 | 01-01, repairs of round 1 | Step 1 holds: net 0 lost in 12 s at 3 places, a death after the market returns him to the market | Nothing |
 | | First bird: stepping back to 4.5 is still hit, 6 of 6 | **A step back is enough.** `lungeForce` 5 -> 1.5, `playerStopCheckRange` 3.4; the 9 only for its first warning (02 g step 2) |
 | | Fall into the town: about 1.5 s pure black | Not wanted. .3 s at most (01 b "The fall") |
+| 01-01, round 2 | Arrival: falls off on the left, 10 of 10. Net end x 121, 2 of 2. Lift underside, 6 of 6 | Ends of the ground closed: 01 c "Now", `town_now.py`. Return point from the first net on |
+| | One button wins every fight in the first area | **Step 2 did not answer it, now it should:** the scavenger's beak sticks when it misses, blows count double then, 15 life (02 b, g). Checklist 1, 2 |
+| | Roots struck for 3 turns | The sleeping bird answers every blow on cold roots (03 c) |
+| | "Hold to heal" stays | آدم's 7 s per wound holds |
+| | Waking the bird nearly dead, then the fall: best moment of both players | **Keep.** Nothing may be put between the bird, the one bird behind the roots and the jump |
+| | Dull: arches to the fire, town without foes | Open. Ask again when the Old Bird and the people of the town are in |

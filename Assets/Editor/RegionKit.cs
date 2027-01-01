@@ -301,6 +301,8 @@ public static class RegionKit {
         box.isTrigger = true;
         box.offset = new Vector2((ends[0] + ends[1]) * 0.5f - x, 0.5f);
         box.size = new Vector2(ends[1] - ends[0], 3f);
+        // From here up to there, where the ground under it is not level.
+        if (ends.Length == 4) { box.offset = new Vector2(box.offset.x, (ends[2] + ends[3]) * 0.5f - floor - 1f); box.size = new Vector2(box.size.x, ends[3] - ends[2]); }
         MireAssets.Set(t.gameObject.AddComponent<ReturnPoint>(), "pointId", id);
     }
 

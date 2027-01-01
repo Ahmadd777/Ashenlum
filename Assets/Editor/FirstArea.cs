@@ -60,6 +60,225 @@ public static class FirstArea {
         Debug.Log("[FIRST] shaped");
     }
 
+    // Design step 2 (Docs/Studio/Design/01_maps.md b, 02_foes.md g): who he is, where he goes, and why less life is worth something.
+    // Foes first (PixelFoes.Build), then this, then world.py Emberfall ground, then Paint. Can be run again.
+    [MenuItem("Ashenlum/First area/3 Step two")]
+    public static void StepTwo() {
+        Birds();
+        var scene = EditorSceneManager.OpenScene(Path);
+        var map = GameObject.Find("Grid/Tilemap").GetComponent<Tilemap>();
+        TileBase rock = map.GetTile(new Vector3Int(95, -8, 0)) ?? map.GetTile(new Vector3Int(120, -8, 0));
+
+        // The thorns: a longer bank to land on, a stone lip that stops a runner, and they lie where he can see them.
+        Fill(map, rock, 104, -9, 106, -7);
+        Fill(map, rock, 107, -9, 110, -8);
+        Fill(map, rock, 106, -6, 106, -6);
+        // A rim before the shaft: nobody is pushed in, and it looks like a well and not like a trap.
+        Fill(map, rock, 174, -6, 175, -5);
+        TilemapDresser.RebuildCollision(map);
+        foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (t != null && t.name.StartsWith("Platform 105-109")) Object.DestroyImmediate(t.gameObject);
+        foreach (Spike bed in Object.FindObjectsByType<Spike>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (bed.name is "Pit Spikes 104" or "Pit Spikes 107") Thorns(bed);
+
+        // One bird, seen from far, whose first blow is warned of even for a runner.
+        MireAssets.Set(Brain("[Region] ember_kiwi_1"), "playerCheckRange", 14f, "firstWarnRange", 9f);
+        Ground("[Region] ember_kiwi_2", 126f, 118f, 133f);
+        Walk("[Region] ember_kiwi_2", 124f, 131f);
+        // The same bird once more, behind the roots: now it falls in one opening.
+        if (GameObject.Find("[Region] ember_kiwi_4") == null) RegionKit.Enemy("Enemies/Scavenger/Scavenger", "ember_kiwi_4", 171f, -4.8f);
+        Ground("[Region] ember_kiwi_4", 171f, 166f, 173f);
+        Walk("[Region] ember_kiwi_4", 166f, 173f);
+        Transform pigeon = GameObject.Find("[Region] ember_pigeon_1").transform;
+        pigeon.position = new Vector3(80f, 13f, 0f);
+        Walk("[Region] ember_pigeon_1", 76f, 84f);
+
+        foreach (HungryLamp lamp in Object.FindObjectsByType<HungryLamp>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+            if (new SerializedObject(lamp).FindProperty("lampId").stringValue != "ember_bird") continue;
+            MireAssets.Set(lamp, "price", 40, "leaves", 25);
+            Sleeper(lamp);
+        }
+        foreach (LampSleeper roots in Object.FindObjectsByType<LampSleeper>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+            if (roots.transform.position.x < 100f || new SerializedObject(roots).FindProperty("lampId").stringValue != "ember_bird") continue;
+            MireAssets.Set(roots, "byBlow", true);
+            var wall = roots.GetComponent<BoxCollider2D>();
+            Transform skin = roots.transform.Find("Skin");
+            if (skin == null) { skin = new GameObject("Skin").transform; skin.SetParent(roots.transform, false); skin.gameObject.AddComponent<BoxCollider2D>(); }
+            skin.gameObject.layer = LayerMask.NameToLayer("Breakable");
+            var box = skin.GetComponent<BoxCollider2D>();
+            box.isTrigger = true;
+            box.offset = wall.offset;
+            box.size = wall.size + new Vector2(0.3f, 0f);
+        }
+        var fire = GameObject.Find("[Region] ember_checkpoint").GetComponent<CheckPoint>();
+        MireAssets.Set(fire, "price", 0, "lightFirst", true);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(fire);
+
+        Transform region = GameObject.Find("Region").transform;
+        Old(region);
+        // Warm light out of the well: a hole with light in it is a way.
+        Transform well = Fresh(region, "Light from below");
+        MireAssets.Light(well, "Light", new Vector2(179.5f, -14f), 9f, 1.6f).color = new Color(0.95f, 0.72f, 0.35f);
+        Transform told = Fresh(region, "Hook told");
+        MireAssets.Set(told.gameObject.AddComponent<HookTold>(), "bird", GameObject.Find("[Region] ember_kiwi_4").GetComponentInChildren<EnemyState>(true));
+
+        // The list lies in the scene, so the new words have to be put there.
+        var so = new SerializedObject(GameObject.Find("[Region] Controls Hint").GetComponent<Lessons>());
+        SerializedProperty road = so.FindProperty("road");
+        for (int i = 0; i < road.arraySize; i++) {
+            SerializedProperty l = road.GetArrayElementAtIndex(i);
+            if (l.FindPropertyRelative("id").stringValue == "lesson_strike") l.FindPropertyRelative("at").vector2Value = new Vector2(40f, 9.5f);
+            if (l.FindPropertyRelative("id").stringValue == "lesson_down") l.FindPropertyRelative("after").stringValue = "hook_seen";
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        PixelGeo.Write("Emberfall");
+        Debug.Log("[FIRST] step two is in");
+    }
+
+    private static void Birds() {
+        void Change(string path, System.Action<GameObject> how) {
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            how(root);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        T One<T>(GameObject root) where T : Component => root.GetComponentInChildren<T>(true);
+        Change("Assets/prefabs/Enemies/Scavenger/Scavenger.prefab", r => {
+            MireAssets.Set(One<EnemyHealth>(r), "hp", 15, "knockbackStrength", 0f);
+            // One button must not win: a beak that misses sticks in the floor, one that hits is free at once.
+            if (r.GetComponentInChildren<StuckBeak>(true) == null) One<BasicEnemyAttack>(r).gameObject.AddComponent<StuckBeak>();
+            MireAssets.Set(One<BasicEnemyAI>(r), "playerStopCheckRange", 3.4f, "playerCheckRange", 14f);
+            MireAssets.Set(One<BasicEnemyAttack>(r), "attackCooldown", 2.3f, "lungeForce", 1.5f);
+            foreach (EnemyHitbox h in r.GetComponentsInChildren<EnemyHitbox>(true)) if (h.name == "BodyHit") MireAssets.Set(h, "push", true);
+        });
+        Change("Assets/prefabs/Enemies/Pegion/Pegion.prefab", r => {
+            MireAssets.Set(One<EnemyHealth>(r), "hp", 2);
+            MireAssets.Set(One<FlyingEnemyAI>(r), "chaseSpeed", 9f, "recoverSpeed", 8f, "recoverDuration", 1f);
+            foreach (EnemyHitbox h in r.GetComponentsInChildren<EnemyHitbox>(true)) MireAssets.Set(h, "damage", h.name == "BodyHit" ? 6 : 12);
+        });
+    }
+
+    private static BasicEnemyAI Brain(string bird) => GameObject.Find(bird).GetComponentInChildren<BasicEnemyAI>(true);
+
+    // Between which two points it goes to and fro.
+    private static void Walk(string bird, float from, float to) {
+        foreach (MonoBehaviour m in GameObject.Find(bird).GetComponentsInChildren<MonoBehaviour>(true)) {
+            if (m is not (BasicEnemyAI or FlyingEnemyAI)) continue;
+            var so = new SerializedObject(m);
+            string first = m is FlyingEnemyAI ? "patrolPointA" : "pointA", second = m is FlyingEnemyAI ? "patrolPointB" : "pointB";
+            if (so.FindProperty(first)?.objectReferenceValue is not Transform a || so.FindProperty(second)?.objectReferenceValue is not Transform b) { Debug.LogError("[FIRST] " + bird + " has no points to walk between"); return; }
+            a.position = new Vector3(from, m.transform.position.y, 0f);
+            b.position = new Vector3(to, m.transform.position.y, 0f);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(a);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(b);
+        }
+    }
+
+    private static Transform Fresh(Transform parent, string name) {
+        Transform old = parent.Find(name);
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        return RegionKit.Child(parent, name);
+    }
+
+    private static Sprite World(string file) {
+        string path = "Assets/Sprites/Pixel/World/Emberfall/" + file + ".png";
+        AssetDatabase.ImportAsset(path);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        if (importer.spritePixelsPerUnit != 16f) PixelWorldBuilder.Sharp(importer, SpriteAlignment.BottomLeft);
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    }
+
+    private static void Thorns(Spike bed) {
+        bed.name = "Pit Spikes 107";
+        bed.transform.position = new Vector3(109f, -6f, 0f);
+        foreach (BoxCollider2D box in bed.GetComponents<BoxCollider2D>()) { box.offset = new Vector2(0f, -0.1f); box.size = new Vector2(4f, 1.6f); }
+        SerializedProperty points = new SerializedObject(bed).FindProperty("points");
+        for (int i = 0; i < points.arraySize; i++) ((Transform)points.GetArrayElementAtIndex(i).objectReferenceValue).position = new Vector3(i == 0 ? 104.5f : 112.5f, -4.75f, 0f);
+        foreach (SpriteRenderer old in bed.GetComponentsInChildren<SpriteRenderer>(true)) Object.DestroyImmediate(old.gameObject == bed.gameObject ? old : old.gameObject);
+        var r = new GameObject("Thorns").AddComponent<SpriteRenderer>();
+        r.transform.SetParent(bed.transform, false);
+        r.transform.position = new Vector3(107f, -7f, 0f);
+        r.sprite = World("thorns");
+        r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat");
+        r.sortingOrder = 3;
+    }
+
+    [System.Serializable] private class Turn { public string sheet, name; public bool loop; public string[] frames; public int[] ms; }
+    [System.Serializable] private class Turns { public Turn[] items; }
+
+    private static TimedClips Alive(GameObject go, SpriteRenderer target, string sheet, string first) {
+        const string notes = "Tools/art/pixel/sheets/people/";
+        string png = "Assets/Sprites/Pixel/People/" + sheet + ".png";
+        AssetDatabase.ImportAsset(png);
+        ArtSheetImporter.Import(png, notes + sheet + ".json", 16f);
+        PixelThings.Sharp((TextureImporter)AssetImporter.GetAtPath(png));
+        var art = ArtSheetImporter.Load(png);
+        var clips = go.TryGetComponent(out TimedClips had) ? had : go.AddComponent<TimedClips>();
+        var so = new SerializedObject(clips);
+        so.FindProperty("target").objectReferenceValue = target;
+        so.FindProperty("first").stringValue = first;
+        SerializedProperty list = so.FindProperty("clips");
+        list.arraySize = 0;
+        foreach (Turn t in JsonUtility.FromJson<Turns>(System.IO.File.ReadAllText(notes + "Clips.json")).items) {
+            if (t.sheet != sheet) continue;
+            SerializedProperty c = list.GetArrayElementAtIndex(list.arraySize++);
+            c.FindPropertyRelative("name").stringValue = t.name;
+            c.FindPropertyRelative("loop").boolValue = t.loop;
+            SerializedProperty frames = c.FindPropertyRelative("frames"), ms = c.FindPropertyRelative("ms");
+            frames.arraySize = ms.arraySize = t.frames.Length;
+            for (int i = 0; i < t.frames.Length; i++) {
+                frames.GetArrayElementAtIndex(i).objectReferenceValue = art[t.frames[i]];
+                ms.GetArrayElementAtIndex(i).intValue = t.ms[i];
+            }
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        target.sprite = art[sheet == "OldBird" ? "frozen" : "sleeper"];
+        target.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/mats/Pixel.mat");
+        return clips;
+    }
+
+    // The bird that is given life. It keeps its place and its size; its range was measured in the old scale.
+    private static void Sleeper(HungryLamp lamp) {
+        var r = lamp.GetComponent<SpriteRenderer>();
+        TimedClips clips = Alive(lamp.gameObject, r, "SleepingBird", "sleep");
+        if (!lamp.TryGetComponent(out SleepingBird bird)) bird = lamp.gameObject.AddComponent<SleepingBird>();
+        MireAssets.Set(bird, "clips", clips);
+        // The colour is in the pictures now.
+        MireAssets.Set(lamp, "sprite", null);
+        r.color = Color.white;
+        Debug.Log("[FIRST] the sleeping bird stands at " + lamp.transform.position + " in the size " + lamp.transform.lossyScale);
+    }
+
+    private static void Old(Transform region) {
+        const string file = "Assets/Data/Dialogue/OldBird.asset";
+        System.IO.Directory.CreateDirectory("Assets/Data/Dialogue");
+        var words = AssetDatabase.LoadAssetAtPath<Conversation>(file);
+        if (words == null) { words = ScriptableObject.CreateInstance<Conversation>(); AssetDatabase.CreateAsset(words, file); }
+        words.speakerName = "Old Bird";
+        words.voice = SoundId.VoiceOld;
+        words.sentences = new[] { "The King took our fire.", "Bring it back, or your daughter freezes." };
+        EditorUtility.SetDirty(words);
+
+        Transform t = Fresh(region, "Old Bird");
+        t.position = new Vector3(66f, 5f, 0f);
+        var box = t.gameObject.AddComponent<BoxCollider2D>();
+        box.isTrigger = true;
+        // Only on her far side: nearer the fire the same key is the fire's.
+        box.offset = new Vector2(2f, 1.25f);
+        box.size = new Vector2(2.6f, 2.5f);
+        var prompt = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/prefabs/UI/InteractPrompt.prefab"), t);
+        prompt.transform.localPosition = new Vector3(0f, 3.6f, 0f);
+        var r = new GameObject("Picture").AddComponent<SpriteRenderer>();
+        r.transform.SetParent(t, false);
+        r.transform.localPosition = new Vector3(0f, 13f / 16f, 0f);
+        r.flipX = true;
+        r.sortingOrder = 2;
+        TimedClips clips = Alive(t.gameObject, r, "OldBird", "habit");
+        MireAssets.Set(t.gameObject.AddComponent<OldBird>(), "clips", clips, "words", words);
+    }
+
     [MenuItem("Ashenlum/First area/2 Paint")]
     public static void Paint() {
         PixelHud.Build();

@@ -32,7 +32,7 @@ Times are guesses. Top speed is 13.8 units a second [read], so the stops decide.
 | 0:16 | (1, 30) -> ground | A flame falls into a dead bird. It stands up | "That is me" | none | he stands -> control |
 | 0:20 | x 1 | Flat ground | Walk | `A` `D` `Walk` (LS) | as now -> x 6 |
 | 0:25 | x 14-19 | A step | Jump, hold | `Space` `Jump - hold it to go higher` (A) | as now -> on the step |
-| 0:35 | x 42 | Scavenger, **9 life: five blows, two of its openings** | Strike, wait for the beak | `LMB` `Strike` (X) | **now at (40, 9.5), over the bird, not at (34, 11) behind him** -> 3 swings or past it |
+| 0:35 | x 42 | Scavenger, **15 life: two of its openings** | Strike, wait for the beak | `LMB` `Strike` (X) | **now at (40, 9.5), over the bird, not at (34, 11) behind him** -> 3 swings or past it |
 | 0:50 | there | White sparks fly to him, the counter shows | The beaten leave sparks | none | |
 | 0:55 | where he is hurt | **The icon under the bar appears for the first time**: from his chest to its place, blinking with the line | Heal, and what that icon is | `F` `Hold to heal` (LB) | below 80%, nobody near -> held 0.6 s |
 | 1:20 | hearth x 63 | Cold bowl, the **Old Bird** grey with frost | Fire = rest | `E - Light the fire` (RB) | in reach -> pressed. Free |
@@ -68,7 +68,7 @@ It takes **40, and never leaves him under 25**. From full life: 60%, blow 3 inst
 
 | Second | What happens |
 |---|---|
-| before | He may meet the roots first (x 164.5). Cold roots: dull knock, a scratch, nothing more. Behind them he sees E5, its back to him |
+| before | He may meet the roots first (x 164.5). Cold roots: dull knock, and **the sleeping bird answers (round 2: two players struck them for 3-4 turns):** a spark runs along the floor from the roots to her (x 163 to 147, .4 s), she glows once (0 to .8 and back, .8 s) and breathes audibly. She is 17 away and in the picture (19). Every blow on cold roots does it. No word. Behind them he sees E5, its back to him |
 | 0 | `E - Wake the bird (takes 40 life)` (RB). The number is what it will really take. That piece of the bar blinks, as now. At 25 or less: `E - Wake the bird` |
 | 0.0-0.6 | He kneels, his chest opens, sparks cross to the bird. The piece of the bar flies to the bird too |
 | 0.6-1.4 | Colour runs through its feathers from wing to neck. One slow breath |
@@ -76,7 +76,7 @@ It takes **40, and never leaves him under 25**. From full life: 60%, blow 3 inst
 | 2.2-3.0 | **His flame jumps to its bigger size, his blade turns orange.** His burning pictures for one second. He can move again from 2.2 |
 | 3.0-4.0 | 20 sparks jump out, as now |
 | next | The roots glow. **One blow burns them.** They no longer vanish by themselves |
-| next | E5, x 171, zone 166-175, 9 life: turns round. **Three blows, one opening.** At x 42 it took five and two |
+| next | E5, x 171, zone 166-175, 15 life: turns round. **Three blows, one opening.** At x 42 it took two openings |
 | 1 s after its death | `Less life. Harder blows.` for 4 s. Raises `hook_seen` |
 
 - **No lock:** once the bird is awake any blow burns the roots, healed or not.

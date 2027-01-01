@@ -152,13 +152,15 @@ def dark(p): [p.line([(x, 0), (x + s, L)], '150a10', k) for x, s, L, k in ((14, 
 piece('near_dark', 112, 226, dark)
 
 # ==== WHERE EVERYTHING HANGS ====
-safety((4, 11.5), (32, 11.5), 3.2); post(4, 11.5); post(32, 11.5)
+def upright(x, y0, y1): stand(f'upright {x} {y0}', [(x, y0), (x, y1)], False)     # a net that hangs upright: here the way ends, and he cannot fall off it. Picture: side_net (Art)
+safety((-.5, 11.5), (32.7, 11.5), 3.2); post(32.7, 11.5)                           # from the wall 'left end' on: who slid down the wall fell through
+[upright(*u) for u in ((34., 7.5, 13.), (125., 9., 57.8))]
 a0, a1 = house('house_clay', 36.5, 13); b0, b1 = house('market', 66.5, 14.5); bridge((a1, 13), (b0, 14.5), 3.)
 book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=34., low=15., knot=[80.5, 17.8]))
 c0, c1 = house('house_wicker', 88.5, 34); d0, d1 = house('house_lit', 62., 36.); bridge((d1, 36), (c0 - 8.2, 35), 1.6, .8); bridge((c0 - 3.6, 34.6), (c0, 34), .3, .2) if False else None
 e0, e1 = house('house_torn', 36., 33); bridge((e1, 33), (d0, 36), 3.); f0, f1 = house('house_clay', 113., 36.5); bridge((c1, 34), (f0, 36.5), 2.8)
 for x, y in ((121.5, 40.5), (116., 45.5), (122., 50.5), (115.5, 55.5), (100.2, 57.)): step(x, y)
-safety((34, 7.5), (76, 7.5), 3.); safety((85, 9), (121, 9), 3.); step(80.5, 9.); [post(x, y) for x, y in ((34, 7.5), (76, 7.5), (85, 9), (121, 9))]
+safety((34, 7.5), (76, 7.5), 3.); safety((76, 7.5), (85, 9), .8); safety((85, 9), (125, 9), 3.); step(80.5, 9.); [post(x, y) for x, y in ((34, 7.5), (76, 7.5), (85, 9), (125, 9))]
 step(45.5, 20.); step(50.5, 25.); step(46.3, 29.8); step(26.5, 38); step(22.3, 27.)
 for x, y, o in ((46, 41, -6), (98, 48, -6), (18.5, 22, -6)): hang('washing', x, y, o, (0, 3))
 for x, y in ((54, 52), (55.8, 55), (76, 54), (98.5, 30), (28.5, 24)): hang('bell', x, y, -5, (12, 0)); ROPES.append((x, y))

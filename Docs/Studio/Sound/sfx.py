@@ -84,6 +84,11 @@ def HitBone():    # plate and bone: dry, it clacks, something loose jumps on it
 def HitBoneHeavy(): k = R(.74, .9); return mix((strike(bones(k) + bones(k * .8)[:3] + body(k), 1.1, k, 2.7, .28, 54, .22), 1, 0), (die(blow('scrap', .6 * k, .8), .2), .4, .003), (debris(.4, 8, 'slit', 200, 3000, .3, (.5, 1.1)), .3, .05), (die(rec('rattle', .33, .4, .02, 200, 2600), .14), .14, .02))
 @sound(-9, 4, .26, 2., 6000, snap=1.1)
 def HitBoneLast(): k = R(.72, .86); return last(mix((strike(bones(k) + bones(k * .8)[:3] + body(k), 1.1, k, 2.8, .28, 50, .3), 1, 0), (strike(bones(k * .9), 0., k, 1.8), .5, .07), (blow('scrap', .5 * k, .9), .6, .003), (debris(.6, 14, 'slit', 200, 3000, .3, (.4, 1.)), .8, .05), (die(rec('rattle', .3, .6, .02, 200, 2600), .2), .3, .03)), k)
+@sound(-10.5, 6, .14, .8, 6400, 1600, snap=.5)
+def HitDouble():  # his blow on a head that cannot move. All of the weight, and over it a hollow skull that knocks and then splits (40 ms later): that second crack is what a phone plays. Over before the next one comes (.33 s)
+    k = R(.94, 1.06); skull = mix((die(blow('log', 1.15 * k, .25), .07), 1, 0), (die(blow('slit', 1.1 * k, .22), .06), 1., 0), (die(blow('block', .6 * k, .16), .035), .7, 0)); split = mix((die(blow('crack', .62 * k, .2, lo=350), .05), 1, 0), (die(blow('clave', .5 * k, .1), .014), .5, .002), (die(blow('slit', 1.6 * k, .14), .045), .9, 0), (debris(.09, 5, 'slit', 500, 3500, .3, (.9, 1.7)), .4, .006))
+    low = mix((die(blow('hide', .6 * k, .5), .085), 1.3, 0), (die(blow('skin', .78 * k, .5), .08), 1., 0), (die(blow('boxhard', .5 * k, .3), .07), .8, 0), (die(blow('clap', .4 * k, .2), .06), .5, 0))
+    return mix((drive(low / 2, 2.6), .8, 0), (sub(49 * k, .36, .085), .34, 0), (drive(skull / 1.5, 2.), .85, .0005), (drive(split / 1.3, 2.), 1.15, R(.040, .046)))[:n(.42)]
 def planks(k): return [(blow('boxlow', 1.1 * k, .35), .6, 0), (blow('log', .6 * k, .3), .8, 0), (blow('slit', .5 * k, .22), .8, 0), (blow('boxhard', .6 * k, .25), 1., 0), (blow('crack', .36 * k, .14, lo=160), .35, 0)]
 @sound(-15, 5, .2, 1.3, 5200, snap=1.1)
 def HitWood(): k = R(.9, 1.1); return mix((strike(planks(k), .5, k, 2., .14, 62, .1), 1, 0), (rec('guiro', R(.25, .33), .2, 0, 150, 2200), .28, .01), (debris(.25, 6, 'slit', 250, 2600, .3, (.6, 1.3)), .25, .02))
@@ -148,11 +153,20 @@ def ScavengerTell(): # 0.85 s: the neck goes up and the croaks come closer toget
 @sound(-17, 4, .18, 1.4, 5600)
 def ScavengerAttack(): # the bill comes down: air, then it shuts on something
     k = R(.9, 1.1); return mix((clack(.8 * k), 1, 0), (die(blow('boxhard', .7 * k, .2), .05), .6, 0), (swing(v(700), .8, .22), .7, 0), (croak(.28, [(0, 60), (.28, 34)], .6, .8) * swell(.28, .01, .2), .4, .01), (neck(.36, (16, 10)) * swell(.36, .01, .25), .9, .01), (die(blow('hide', .9 * k, .3), .08), .5, 0))
+@sound(-14, 4, .1, .9, 3400, 1500, snap=.6)
+def ScavengerStuck(): # it missed: the bill through ash into stone. One hard dull stop, no flesh, no snap of the bill; the ash jumps, and the whole neck shakes behind it
+    k = R(.92, 1.08); return mix((die(blow('brick', .5 * k, .2, lo=140, hi=2200), .05), 1., 0), (die(blow('boxlow', .95 * k, .25), .05), .9, 0), (die(blow('log', .5 * k, .2), .035), .9, 0), (die(blow('slit', .42 * k, .15), .03), .8, 0), (chunk('sand', .3, .3, 180, 1900) * hit(.3, .006, .075), .8, .004), (rope(.34, [(0, 46), (.34, 14)], .3, 130, 1300) * hit(.34, .01, .12), .45, .02), (neck(.4, (19, 9)) * hit(.4, .03, .14), .4, .05), (debris(.3, 6, 'brick', 200, 2400, .35, (.5, 1.)), .3, .05))
+@sound(-22, 6, .08, .9, 3800)
+def ScavengerTug():   # it pulls and the stone keeps it: a grind, a strained neck, a stop
+    k = R(.88, 1.14); s = R(.15, .2); return mix((chunk('brick', s, .4 * k, 180, 2200) * lazy(s, 34, .25, 1) * swell(s, s * .6, .03), 1, 0), (rope(s, [(0, 20), (s, 64)], .34 * k, 160, 1700) * swell(s, s * .7, .03), .7, 0), (neck(s, (12, 19)) * swell(s, s * .6, .05), .8, 0), (die(blow('boxlow', 1.2 * k, .15), .035), .6, s - .015), (die(blow('slit', .6 * k, .1), .02), .35, s - .015))
+@sound(-19, 4, .12, 1.1, 4800)
+def ScavengerFree():  # the stone lets go: a pop, grit, and air comes back into the neck
+    k = R(.92, 1.1); return mix((die(blow('boxhard', .95 * k, .15), .035), .7, 0), (die(blow('slit', .95 * k, .1), .02), .8, 0), (chunk('brick', .1, .7 * k, 300, 3000) * hit(.1, .004, .03), .8, 0), (debris(.3, 9, 'brick', 250, 3200, .3, (.6, 1.3)), .45, .03), (chunk('sand', .25, .35, 200, 2200) * hit(.25, .02, .08), .4, .01), (neck(.3, (11, 20)) * swell(.3, .1, .18), .7, .05), (clack(1.), .35, .2))
 @sound(-19, 4, .2, 1.5, 5200)
 def ScavengerHurt(): k = R(.9, 1.12); s = R(.3, .38); return mix((croak(s, [(0, 78 * k), (.06, 95 * k), (s, 38)], np.linspace(.5, .7, n(s)), .8, hard=.5) * swell(s, .006, s * .7), .55, 0), (neck(s, (18, 11)) * swell(s, .006, s * .6), 1, 0), (clack(.8 * k), .4, .02), (cloth(.2, 220, 1600, 60, .1), .25, .02))
 @sound(-16, 3, .3, 2., 4800)
-def ScavengerDeath(): # the neck comes down last, a piece at a time
-    s = 1.5; L = np.interp(t(s), [0, .15, s], [.55, .6, 1.25]); return mix((croak(s, [(0, 84), (.2, 62), (.7, 26), (s, 9)], L, .8, hard=.4) * swell(s, .008, 1.2), .5, 0), (neck(s, (17, 4)) * swell(s, .008, 1.1), 1, 0), (die(blow('hide', .65, .6), .15), .9, .62), (die(blow('box', .8, .3), .08), .4, .64), (cloth(.4, 180, 1400, 40, .1), .35, .6), (clack(.7), .4, .98), (die(blow('hidesoft', .9, .4), .1), .5, .97), (debris(.5, 7, 'slit', 200, 2400, .4, (.5, 1.)), .25, 1.))
+def ScavengerDeath(): # body down .24 s after the blow, neck and bill .335 (the sound starts .04 after it): dead and hang pictures both
+    s = 1.1; L = np.interp(t(s), [0, .15, s], [.55, .6, 1.25]); return mix((croak(s, [(0, 84), (.15, 62), (.45, 26), (s, 9)], L, .8, hard=.4) * swell(s, .008, .85), .5, 0), (neck(s, (17, 4)) * swell(s, .008, .8), 1, 0), (die(blow('hide', .65, .6), .15), .9, .2), (die(blow('box', .8, .3), .08), .4, .21), (cloth(.4, 180, 1400, 40, .1), .35, .19), (clack(.7), .4, .3), (die(blow('hidesoft', .9, .4), .1), .5, .295), (debris(.5, 7, 'slit', 200, 2400, .4, (.5, 1.)), .25, .33))
 
 def coo(sec, pitch, purr, deep=.8, size=.62, air_=.5):
     """A pigeon's throat is shut: the sound comes through the skin. One note, chopped by a purr."""

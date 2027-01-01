@@ -4,10 +4,12 @@ public class EnemyHitbox : MonoBehaviour {
     [SerializeField] private int damage = 1;
     [SerializeField] private float hitCooldown = 0.5f;
     [SerializeField] private LayerMask playerLayer;
+    [Tooltip("Only shoves him aside. Costs nothing and gives no safe moment, so the beak still counts")] [SerializeField] private bool push;
 
     private const float Far = 9f;
 
     private float lastHitTime = -999f;
+    public float LastHitTime => lastHitTime;
 
     private Collider2D bodyCollider;
     private BoxCollider2D box;
@@ -44,7 +46,7 @@ public class EnemyHitbox : MonoBehaviour {
 
             // Only a blow that landed starts the wait. One spent on a player who was still safe
             // used to come back half a second later, with no attack anywhere to be seen.
-            if (player != null && player.TakeDamage(damage, From())) {
+            if (player != null && (push ? player.Shove(From()) : player.TakeDamage(damage, From()))) {
                 lastHitTime = Time.time;
                 return;
             }

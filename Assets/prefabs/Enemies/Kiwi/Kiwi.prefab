@@ -96,6 +96,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!1 &1933659212431904084
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,6 +226,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!1 &2263084864402747076
 GameObject:
   m_ObjectHideFlags: 0
@@ -416,6 +418,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!1 &5624135775749805519
 GameObject:
   m_ObjectHideFlags: 0
@@ -684,6 +687,7 @@ MonoBehaviour:
   playerCheckRange: 8
   playerStopCheckRange: 3
   loseTargetTime: 2
+  firstWarnRange: 0
   pointA: {fileID: 895291164967240146}
   pointB: {fileID: 6106696457269589702}
   patrolSpeed: 1.5

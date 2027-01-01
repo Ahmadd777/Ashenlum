@@ -80,7 +80,38 @@ D2 = s(near=(12, 0), far=(-8, 0), bob=9, tilt=12, lean=-5, head=(14, 47), ha=30,
 def flatter():                                              # what came down hard comes up a little once more
     q = S.dead(); a = q.a.copy(); n = ''; m = np.full_like(a, n); m[:-1] = a[1:]; m[S.OY + 1:] = n; q.a = np.where((np.arange(q.w)[None] > 40) & (np.arange(q.w)[None] < 84), m, a); q.a[S.OY + 1:] = n; return q
 die = [lambda: scav(D1), lambda: scav(along([(0, D1), (1, D2)], .55)), lambda: scav(D2), lambda: scav(along([(0, D2), (1, D3)], .6)), lambda: scav(D3), lambda: scav(D4), flatter]
-SCAV = dict(step=[lambda i=i: scav(step(i)) for i in range(16)], rear=[f for _, f in rear], peck=peck, feed=feed, rise=rise, turn=turn, hurt=hurt, die=die)
+# The beak in the floor. One dot of the beak (PIN, in the head's own measure) lies on one dot of the floor (HOLE) in every picture: the head can only turn round it, whatever the body does
+HOLE, PIN = (67.5, -1.), (18.5, -1.2)
+def pinned(ha, **k): a = np.deg2rad(ha); co, si = np.cos(a), np.sin(a); return s(B1, **{**dict(near=(12, 0), far=(-10, 0), head=(HOLE[0] - S.HS * (co * PIN[0] - si * PIN[1]), HOLE[1] - S.HS * (si * PIN[0] + co * PIN[1])), ha=ha, gape=0., eye=EYE, back=10, taut=.6), **k})
+STONE, CRUMB, DARK = S.L3, S.L1, S.INK
+SPLIT = ((-3, -1), (-2, -1), (-1, -1), (0, -1), (1, -1), (2, -1), (0, -2), (-4, -1)), ((3, -1), (-5, -1), (-6, -2), (-5, -2), (1, -2), (4, -2)), ((-7, -2), (-8, -1), (-9, -1), (5, -2), (6, -1), (-1, -2))
+def broken(q, stage, fly=()):                              # the floor round it: split under the sole line, two slabs pushed up; more with every tug. fly: crumbs in the air, dots from the hole
+    X, Y = S.OX + round(HOLE[0] * Q), S.OY; put = lambda x, y, c, over=True: (over or q.a[Y - y, X + x] == '') and q.a.__setitem__((Y - y, X + x), c)
+    [put(x, y, DARK) for part in SPLIT[:stage] for x, y in part]
+    slab = {1: {-6: 1, -5: 2, -4: 2, 3: 2, 4: 1}, 2: {-8: 1, -7: 2, -6: 3, -5: 3, -4: 2, 3: 3, 4: 2, 5: 1}, 3: {-10: 1, -9: 2, -8: 2, -7: 3, -6: 4, -5: 3, -4: 2, 3: 3, 4: 4, 5: 2, 6: 1}}[stage]
+    for x, h in slab.items():
+        for y in range(h): put(x, y, (CRUMB if y == h - 1 else STONE), False)
+        put(x, h, DARK, False)
+    for x, y in fly: put(x, y, CRUMB, False); put(x + 1, y, STONE, False)
+    return q
+def held(stage, fly=(), **k): return lambda: broken(scav(pinned(**k)), stage, fly)
+SLACK = dict(ha=-40, bob=4, tilt=-9, lean=-3, wings=.5, sway=-3, bone=18, taut=.45)
+T1 = dict(ha=-46, bob=3, tilt=-2, lean=-6, wings=.65, sway=4, bone=-4, taut=.9)
+T2 = dict(ha=-50, bob=1.5, tilt=4, lean=-8, wings=.8, sway=7, bone=-14, taut=1.)
+T3 = dict(ha=-56, bob=.5, tilt=9, lean=-8, near=(16, 0), wings=.95, sway=10, bone=-26, taut=1., eye=PALE)
+stick = [held(1, ((-9, 5), (-3, 9), (2, 7), (-12, 2)), **{**SLACK, 'ha': -35, 'bob': 6, 'tilt': -18, 'lean': 2, 'wings': .6, 'back': 30, 'bone': 26, 'eye': PALE}), held(1, ((-10, 1),), **SLACK), held(1, **{**SLACK, 'bob': 6, 'ha': -38, 'bone': 10, 'sway': -1}),
+ held(1, **{**T1, 'bob': 4, 'tilt': -7, 'lean': -2, 'ha': -43}), held(1, ((-8, 4),), **T1),
+ held(2, **{**SLACK, 'bob': 6, 'tilt': -17, 'ha': -37, 'lean': 2}), held(2, ((-9, 4), (2, 6)), **T2), held(2, ((-11, 6), (3, 8)), **{**T2, 'ha': -47, 'lean': -7, 'wings': 1., 'tilt': 1, 'bone': 4}),
+ held(2, **{**SLACK, 'bob': 7, 'tilt': -18, 'lean': 2, 'near': (15, 5), 'wings': .5, 'ha': -38}), held(3, ((-10, 5), (2, 8), (-4, 3)), **{**T3, 'bob': 3, 'tilt': -2, 'lean': -3, 'ha': -48, 'wings': .7}),
+ held(3, ((-12, 7), (3, 11)), **T3), held(3, ((-9, 3), (1, 7)), **{**T3, 'wings': .45, 'ha': -52, 'lean': -7, 'bone': 6}), held(3, ((-8, 7), (-13, 4), (3, 6), (-3, 12)), **{**T3, 'ha': -62, 'bob': 0, 'tilt': 12, 'lean': -9, 'wings': 1.05})]
+# struck while it hangs there: the body is thrown back and up, the neck whips, the beak does not leave the floor
+jolt = [held(2, ((-10, 8), (2, 9), (-5, 12), (-14, 5)), **{**T2, 'ha': -65, 'bob': 2, 'tilt': 15, 'lean': -10, 'near': (11, 3), 'wings': .9, 'gape': 0., 'eye': None, 'sway': 13, 'bone': 42, 'taut': .5}), held(2, ((-12, 4), (3, 4)), **{**T1, 'ha': -54, 'bob': 5, 'tilt': 5, 'lean': -7, 'wings': .6, 'eye': None, 'sway': 8, 'bone': -20, 'taut': .5}), held(2, **{**SLACK, 'bob': 4, 'tilt': -3, 'lean': -5, 'ha': -47, 'wings': .7})]
+# dead where it hangs: the legs go first, the neck lies down last
+hangs = [held(3, ((-10, 8), (2, 9), (-5, 12), (-14, 5)), **{**T3, 'ha': -68, 'tilt': 20, 'lean': -10, 'near': (13, 5), 'eye': None, 'bone': 56, 'taut': .4}), held(3, ((-12, 3),), **{**T1, 'ha': -55, 'bob': 7, 'tilt': 6, 'lean': -6, 'eye': None, 'wings': .5, 'bone': -10}), held(3, **{**SLACK, 'ha': -43, 'bob': 12, 'tilt': -6, 'lean': -2, 'near': (13, 0), 'far': (-12, 0), 'eye': None, 'wings': .2, 'bone': 44}), held(3, **{**SLACK, 'ha': -31, 'bob': 16, 'tilt': -13, 'lean': 0, 'near': (14, 0), 'far': (-13, 0), 'eye': None, 'wings': 0., 'bone': 62})]
+pluck = [lambda: broken(scav(s(B1, near=(13, 0), bob=1, tilt=12, lean=-8, head=(39, 27), ha=-14, gape=.1, sway=9, bone=-26, wings=.8, taut=.8, back=10, eye=EYE)), 3, ((-10, 9), (-6, 5), (1, 8), (-3, 13), (3, 4), (-15, 6)))]
+# it struck him: nothing holds it. Beak shut and off the floor in the very first picture, the neck folds back in one curve
+loose = [lambda: scav(s(B1, near=(11, 0), bob=2, tilt=4, lean=-3, head=(35, 41), ha=2, gape=0., sway=5, bone=-6, wings=.3, taut=.5, back=10, eye=EYE)), lambda: scav(s(near=(9, 0), tilt=8, lean=-6, head=(27, 42), ha=-10, sway=6, bone=-16, wings=.2, taut=.1)), lambda: scav(s(near=(8, 0), tilt=3, bob=1, head=(26, 34), ha=-24, sway=1, bone=-4)), lambda: scav(s(bob=1.5, tilt=-2, head=(27.5, 27), ha=-33, sway=-2, bone=6))]
+SCAV = dict(step=[lambda i=i: scav(step(i)) for i in range(16)], rear=[f for _, f in rear], peck=peck, feed=feed, rise=rise, turn=turn, hurt=hurt, die=die, stuck=stick, jolt=jolt, hang=hangs, pluck=pluck, free=loose)
 FIRST = dict(hurt=1)                                       # names that go on counting after an old picture
 
 # ---------- PEGION
@@ -152,12 +183,17 @@ CLIPS = [
     dict(sheet='Scavenger', clip='Scavenger/Walk', loop=True, end=100, frames=N('step', *range(16)), at=even(16, 6.25)),
     dict(sheet='Scavenger', clip='Scavenger/Chase', loop=True, end=58, frames=N('step', *range(16)), at=even(16, 3.625)),
     dict(sheet='Scavenger', clip='Scavenger/Prepare', loop=False, end=86, frames=N('rear', *range(15)), at=[t for t, _ in rear]),
-    dict(sheet='Scavenger', clip='Scavenger/Bite', loop=False, end=118, frames=['peck_0', 'bite_0', 'bite_1', 'peck_1', 'peck_2', 'peck_1', 'peck_2', 'peck_3', 'peck_4', 'peck_5', 'peck_6', 'peck_7', 'peck_6', 'peck_8', 'peck_9', 'idle_0', 'idle_1', 'idle_0'], at=[0, 3, 8, 14, 21, 28, 35, 42, 48, 54, 58, 64, 69, 75, 81, 88, 98, 108]),
+    dict(sheet='Scavenger', clip='Scavenger/Bite', loop=False, end=29, frames=['peck_0', 'bite_0', 'bite_1', 'peck_1', 'peck_2'], at=[0, 3, 8, 14, 21]),
     dict(sheet='Scavenger', clip='Scavenger/Feed', loop=True, end=150, frames=['feed_0', 'feed_1', 'feed_0', 'feed_1', 'feed_2', 'feed_0'], at=[0, 40, 48, 58, 66, 90], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Notice', loop=False, end=52, frames=['rise_0', 'rise_1', 'rise_2', 'rise_3', 'idle_0'], at=[0, 7, 12, 20, 46], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Turn', loop=False, end=30, frames=['turn_0', 'turn_1', 'turn_2', 'turn_3', 'idle_0'], at=[0, 6, 14, 20, 27], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Hurt', loop=False, end=26, frames=['hurt_0', 'hurt_1', 'hurt_2', 'hurt_3', 'idle_0'], at=[0, 6, 11, 17, 23], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Dead', loop=False, end=80, frames=['die_0', 'die_1', 'die_2', 'die_3', 'die_4', 'die_5', 'dead_0', 'die_6', 'dead_0'], at=[0, 10, 15, 21, 26, 30, 34, 38, 43], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/Stuck', loop=False, end=118, frames=N('stuck', 0, 1, 2, 1, 3, 4, 5, 1, 2, 3, 6, 7, 6, 5, 1, 8, 9, 10, 11, 10, 11, 12), at=[0, 5, 12, 19, 24, 27, 34, 38, 43, 47, 50, 55, 59, 64, 69, 74, 82, 87, 92, 96, 101, 106], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/LiftOff', loop=False, end=31, frames=['pluck_0', 'peck_6', 'peck_7', 'peck_6', 'peck_8', 'peck_9'], at=[0, 4, 9, 14, 19, 25], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/Free', loop=False, end=25, frames=N('free', 0, 1, 2, 3) + ['idle_0'], at=[0, 5, 11, 16, 21], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/StuckHurt', loop=False, end=21, frames=N('jolt', 0, 1, 2), at=[0, 6, 13], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/StuckDead', loop=False, end=80, frames=N('hang', 0, 1, 2, 3) + ['die_5', 'dead_0', 'die_6', 'dead_0'], at=[0, 9, 16, 23, 29, 33, 37, 42], new=True),
     dict(sheet='Pegion', clip='Pegion/Fly', loop=True, end=BEAT_END, frames=N('beat', *range(12)), at=BEAT),
     dict(sheet='Pegion', clip='Pegion/Prepare', loop=False, end=81, frames=N('hover', *range(13)), at=[0, 6, 13, 20, 27, 34, 41, 47, 53, 59, 64, 69, 72]),
     dict(sheet='Pegion', clip='Pegion/Attack', loop=False, end=60, frames=['stoop_0', 'stoop_1', 'stoop_2', 'stoop_3', 'stoop_4', 'stoop_2', 'stoop_3', 'stoop_4', 'stoop_2', 'stoop_3', 'stoop_4'], at=[0, 4, 8, 13, 18, 23, 28, 33, 38, 43, 48]),

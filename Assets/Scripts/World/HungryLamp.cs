@@ -12,6 +12,7 @@ public class HungryLamp : Interactable {
 
     [SerializeField] private string lampId;
     [SerializeField] private int price = 30;
+    [Tooltip("Never brings him under this. 0: down to the last point")] [SerializeField] private int leaves;
     [SerializeField] private string verb = "Feed the lamp";
 
     [Header("Look")]
@@ -38,15 +39,24 @@ public class HungryLamp : Interactable {
     }
 
     protected override bool CanInteract => !lit;
-    protected override string PromptVerb => $"{verb} (costs {price} life)";
-    protected override int LifePrice => price;
+    protected override string PromptVerb => Cost > 0 ? $"{verb} (takes {Cost} life)" : verb;
+    protected override int LifePrice => Cost;
+
+    // The number on the prompt is the number that goes.
+    private int Cost {
+        get {
+            PlayerHealth health = leaves > 0 && Player != null ? Player.GetComponentInParent<PlayerHealth>() : null;
+            return health == null ? price : Mathf.Clamp(health.CurrentHP - leaves, 0, price);
+        }
+    }
 
     protected override void Interact() {
         PlayerHealth health = Player.GetComponentInParent<PlayerHealth>();
         if (health == null) return;
 
         lit = true;
-        health.Drain(price);
+        int cost = Cost;
+        if (cost > 0) health.Drain(cost);
         GameManager.Instance.RegisterEvent(lampId);
         SoundManager.Play(SoundId.LampFeed);
         StartCoroutine(Kindle());

@@ -40,7 +40,8 @@ public class BasketLift : MonoBehaviour {
 
     // True when there was a jar to let go.
     public bool Cut() {
-        if (jarIn || jarFalls || jar == null || !jar.enabled || right.transform.position.y < high - 0.3f) return false;
+        // Cut from anywhere else the basket went up without him.
+        if (!left.JustLoaded || jarIn || jarFalls || jar == null || !jar.enabled || right.transform.position.y < high - 0.3f) return false;
         StartCoroutine(Drop());
         return true;
     }

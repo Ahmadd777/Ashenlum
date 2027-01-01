@@ -260,6 +260,14 @@ public class PlayerHealth : MonoBehaviour {
     // Thrown, and the keys do nothing: long enough to be felt as a blow, too short to be a second one.
     [SerializeField] private float staggerTime = 0.17f;
 
+    // A body that is only in the way. Not a blow: no life, no flash, no safe moment.
+    public bool Shove(Vector2 from) {
+        if (hp <= 0 || isInvincible) return false;
+        SoundManager.PlayFrom(SoundId.Land, transform.position);
+        ApplyHitRecoil(from);
+        return true;
+    }
+
     private void ApplyHitRecoil(Vector2 attackerPos) {
         Vector2 dir = (transform.position - (Vector3)attackerPos).normalized;
 

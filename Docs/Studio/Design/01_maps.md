@@ -150,11 +150,25 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 | **the three on the market (round 1: dead there)**: town_kiwi_1 (70), town_scav_1 (62), town_scav_3 (66); and town_weaver_1 (48.2, 23), which stabs the first bridge | **delete now**, not in step 3. Without this, steps 1 and 2 make the market worse: he arrives with less life than عمر did, and the scavenger has 9 |
 | a death in the town puts him back in Emberfall until he has rested at (62, 36), and the first weaver stands before that fire | **return point `town_market`** at (64.5, 14.5), no picture, no word, no healing. Standing anywhere on the deck x 58.5-74.5 sets it, **only if the saved scene is not `Town`**, so it never takes the place of a real fire. `SetCheckpoint` does the saving; `FinishCheckpointTeleport` looks only for `CheckPoint`, it must find this too. Not on the travel list |
 
+**Now, before the next replay: the ends of the ground (round 2).** `town_now.py` beside this file puts all of it into `town.py`; it was run on a copy of today's `town.py` and the painter went through (39 solids). `town_step3.txt` has the same for later.
+
+| Found | New |
+|---|---|
+| Left of the first net he falls (10 of 10). There is already a wall, `left end` at x -.5; the net begins at 4, so who slides down the wall goes through | arrival net from **(-.5, 11.5)** to (32.7, 11.5) |
+| Net ends at x 121 in nothing | net to **(125, 9)** and an **upright net** there: solid line (125, 9) to (125, 57.8). It also catches who falls off the trays to the right |
+| Open piece under the lift, x 76-85 | `safety((76, 7.5), (85, 9), .8)` under the tray |
+| Left end of the market net, x 34 | upright (34, 7.5) to (34, 13) |
+| Lift: head against the other basket | baskets let him through from below, as آدم has written. **And `BasketLift.Cut` only answers if the left basket was loaded in the last 1.0 s:** from below he could now cut the knot and the basket would leave without him |
+| Death between arrival and market goes back to Emberfall | **one return point instead of the one on the market:** x 36, y 13, zone x -.5 to 74.5, and its box from y 5 to 17.5 (today 3 high, so the net is not in it). It still needs firm ground under him |
+| Upright net | picture `side_net`, 1 wide, hangs from a rope, tiles downward: سامر. Until it is there, draw the line with `strip_net` turned |
+
+After it no x between -.5 and 125 is open [C, `check_ends.py`, both versions]. In step 3 the last house (94.5) and the high net (101 and 125) get upright ends too.
+
 **Step 3, town ground (build and play without line, people, windows, foes)**
 
 | Old | New |
 |---|---|
-| `safety((4,11.5),(32,11.5),3.2)`, posts | `safety((0,11.5),(29.2,11.5),3.2)`, posts 0 and 29.2 |
+| `safety((4,11.5),(32,11.5),3.2)`, posts | `safety((-.5,11.5),(29.2,11.5),3.2)`, post 29.2 |
 | `house('house_clay',36.5,13)` | `house('house_clay',33,13)` (deck 29.5-36.5) |
 | `bridge((a1,13),(b0,14.5),3.)` | `bridge((a1,13),(49.5,13),2.2)`; `post(49.5,13)`; ROPES (49.5,13) |
 | - | `book['lifts'].append(dict(name='Little lift',wheel=[54.1,27.],gap=1.9,high=17.,low=13.,knot=[54.1,20.]))`; ROPES (54.1,28) |
@@ -280,6 +294,8 @@ Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle
 | 12 | New players at the top of the lift | 3 of 5 go to the fire before the trays. If not: gate at x 82 |
 | 13 | Bell Line, good player | first finish after 15-80 falls; back in control < 0.5 s |
 | 15 | Emberfall: run right from the hearth without stopping, 5 times; then a new player | 5 of 5 stand before the lip unhurt; the new player says "thorns" before he jumps, 0 life lost |
+| 18 | Hold left from the first moment of the fall, 10 times; then walk right along every net to its end | 0 life lost; he stands at every end |
+| 19 | Jump up from below at x 78, 79.9, 80.5, 81.2, 82.4, and strike the knot from there | always through; the knot does not fall unless he came out of the basket |
 | 17 | Fall into the town 5 times, film it | never more than .3 s (18 pictures of 60) without anything but him; no jump at the change; also on the first start of the game |
 | 16 | Arrive in the town with 25 life, stand 60 s on the market; then die at the first weaver | 0 life lost; wakes on the market; back at her in < 20 s |
 | 14 | Walk, jump, fall below the line without striking | never put on a perch |

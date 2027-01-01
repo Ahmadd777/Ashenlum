@@ -96,6 +96,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!1 &3944673544160201405
 GameObject:
   m_ObjectHideFlags: 0

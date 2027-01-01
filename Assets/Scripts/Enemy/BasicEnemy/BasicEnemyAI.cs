@@ -14,6 +14,7 @@ public class BasicEnemyAI : MonoBehaviour {
     [SerializeField] private float playerCheckRange = 7f;
     [SerializeField] private float playerStopCheckRange = 3f;
     [SerializeField] private float loseTargetTime = 2f;
+    [Tooltip("The first blow is warned of from this far, so that even a runner sees a whole warning. 0: like all others")] [SerializeField] private float firstWarnRange;
 
 
     [Header("Patrol")]
@@ -32,6 +33,7 @@ public class BasicEnemyAI : MonoBehaviour {
     private Transform currentTarget;
     private Transform patrolTarget;
     private float loseTargetTimer;
+    private bool struck, striking;
 
 
     void Start() {
@@ -53,8 +55,10 @@ public class BasicEnemyAI : MonoBehaviour {
         // A blow once begun is finished in its own picture. Stepping back used to turn the warning into a walk, and the bite still came.
         if (state.IsAttacking) {
             state.CurrentState = EnemyState.EnemyStateType.Attack;
+            striking = true;
             return;
         }
+        if (striking) struck = true;
 
         if (currentTarget != null && !IsInsideCombatArea(currentTarget.position.x)) {
             currentTarget = null;
@@ -76,7 +80,7 @@ public class BasicEnemyAI : MonoBehaviour {
 
                 float distance = Vector2.Distance(transform.position, currentTarget.position);
 
-                if (distance > playerStopCheckRange)
+                if (distance > StopRange)
                     state.CurrentState = EnemyState.EnemyStateType.Chase;
                 else
                     state.CurrentState = EnemyState.EnemyStateType.Attack;
@@ -92,7 +96,7 @@ public class BasicEnemyAI : MonoBehaviour {
             if (currentTarget != null) {
                 float distance = Vector2.Distance(transform.position, currentTarget.position);
 
-                if (distance > playerStopCheckRange)
+                if (distance > StopRange)
                     state.CurrentState = EnemyState.EnemyStateType.Chase;
                 else
                     state.CurrentState = EnemyState.EnemyStateType.Attack;
@@ -103,6 +107,8 @@ public class BasicEnemyAI : MonoBehaviour {
             state.CurrentState = EnemyState.EnemyStateType.Patrol;
         }
     }
+
+    private float StopRange => struck || firstWarnRange <= 0f ? playerStopCheckRange : firstWarnRange;
 
     private void FixedUpdate() {
         if (state.IsDead) return;

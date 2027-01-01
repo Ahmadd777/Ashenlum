@@ -14,7 +14,8 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
     [SerializeField] private float lungeForce = 3f;
     [SerializeField] private float pictureLead = 0.06f;
 
-    private float lastAttackTime;
+    private float lastAttackTime, freeAt;
+    private StuckBeak beak;
 
     private EnemyState state;
     private SpriteRenderer sprite;
@@ -26,6 +27,7 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
         state = GetComponent<EnemyState>();
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        beak = GetComponent<StuckBeak>();
 
         ResetForRespawn();
     }
@@ -34,7 +36,8 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
     public void ResetForRespawn() {
         attackColliderRight.enabled = false;
         attackColliderLeft.enabled = false;
-        lastAttackTime = 0f;
+        lastAttackTime = freeAt = 0f;
+        if (beak != null) beak.Free();
     }
 
     private void Update() {
@@ -44,7 +47,7 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
         if (state.IsAttacking)
             return;
 
-        if (Time.time >= lastAttackTime + attackCooldown) {
+        if (Time.time >= (beak != null ? freeAt : lastAttackTime + attackCooldown)) {
             lastAttackTime = Time.time;
             StartCoroutine(DoAttack());
         }
@@ -71,10 +74,18 @@ public class BasicEnemyAttack : MonoBehaviour, IRespawnReset {
         // Never before the picture of the lunge is on the screen.
         yield return new WaitForSeconds(pictureLead);
         active.enabled = true;
+        float from = Time.time;
 
         yield return new WaitForSeconds(attackDuration);
 
         active.enabled = false;
+
+        if (beak != null) {
+            bool hit = active.TryGetComponent(out EnemyHitbox box) && box.LastHitTime >= from;
+            // Still attacking while it is stuck: no step, no turn.
+            if (!hit) yield return beak.Stick();
+            freeAt = Time.time + beak.Rest(hit);
+        }
 
         state.IsAttacking = false;
     }

@@ -119,11 +119,11 @@ Everything in `foes/`. Made by `foes/foes_flow.py` (10 s), checked by `foes/chec
 
 - `foes/<Name>/<Name>.png` -> `Assets/Sprites/Pixel/Foes/`, `.json` -> `Tools/art/pixel/sheets/foes/`. Cell, foot point and all older pictures are the same dots in the same places (Scavenger and Pegion: Dima's, so her cells); new pictures follow. Run Dima's `scavenger.py` / `pegion.py` or `town_foes.py` and the new ones are gone.
 - `foes/Clips_foes.json`: entries for `sheets/foes/Clips.json`, hundredths of a second. Walk, Chase, Prepare, Bite, Fly, Attack **replace** those with the same clip name (also those of `Clips_walk.json`).
-- New clips: `PixelFoes.Write` only fills .anim files that exist. Create them empty first and give them states: `Scavenger/Feed, Notice, Turn, Hurt, Dead`, `Pegion/PullUp, Struck, Tumble, Dead`. Until then leave those entries out, or `Build()` stops with a null.
+- New clips: `PixelFoes.Write` only fills .anim files that exist. Create them empty first and give them states: `Scavenger/Feed, Notice, Turn, Hurt, Dead, Stuck, LiftOff, Free, StuckHurt, StuckDead`, `Pegion/PullUp, Struck, Tumble, Dead`. Until then leave those entries out, or `Build()` stops with a null.
 
 | Enemy | Warning | Code has to say |
 | --- | --- | --- |
-| Scavenger | .85 | `attackWindup .85`. Bite: picture 0 (30 ms) is the neck on its way down, the beak is on the floor from .03; lift off the floor at .48, head back at .69, standing at .88, clip 1.17 |
+| Scavenger | .85 | `attackWindup .85`. Bite: see the next section |
 | Pegion | .80 | `windupTime .8` (0.4 in the script's default) |
 | Weaver | .80 | nothing, `tellTime` is .8 |
 
@@ -140,6 +140,37 @@ Accent in the warning: Scavenger draws in at .66 and throws wings and beak open 
 **Weaver** plays through `SpriteClips`, whose slots are all equally long: `foes/Clips_weaver.json` has the frame list (a picture that stays stands in it twice), frame time and loop for `hang, tell, dive, stuck, climb`, and the new `mend` and `hurt`. `mend`: the thread in her beak is in the picture; play it while nobody is within 15. `hurt` is .18 s; only while she hangs or is stuck.
 
 Distances walked: one round of Walk and of Chase is 24 dots = 1.5 units as before (1.5 u/s and 2.6 u/s). Other speed: end = 150 / speed.
+
+## Scavenger: the bite that hits and the bite that sticks. Programmer: آدم. Sound: باسل
+Same sheet, 25 pictures more at the end; `Clips_foes.json` has the clips. Film: `scavenger_stuck.mp4` (`foes/preview_stuck.py`). NOT tried in Unity. `Scavenger/Bite` is now only the strike; the old one of 1.17 is gone.
+
+| Clip | s | When |
+| --- | --- | --- |
+| `Bite` | .28 | after `Prepare`. The beak is down from .03 |
+| `Free` | .24 | it HIT: start it in the very frame of the hit, do not wait for .28. Then stand or walk. Next warning .6 s after the hit |
+| `Stuck` | 1.17 | at .28 without a hit. Every blow counts double. It must not turn or be pushed: the beak is fixed to one dot of the floor, 42.5 dots = 2.66 units ahead of its middle |
+| `StuckHurt` | .20 | a blow in `Stuck`. Start it from 0 at every blow. The clock of `Stuck` runs on underneath; afterwards `Stuck` goes on at that time: `Play("Stuck", 0, t / 1.17f)` |
+| `LiftOff` | .30 | at 1.17, also when a `StuckHurt` is still running. Then it walks on |
+| `StuckDead` | .79 | killed in `Stuck` or `StuckHurt`, instead of `Dead`. Last picture stays (the same `dead_0`) |
+
+- Not `Hurt` or `Dead` while it is stuck: both pull the beak out. Push it by 0 there.
+- Two rows of the cell lie under the sole line: the split in the floor. Draw it in front of the ground, or the split is hidden.
+- Hit shape: in `stuck_*`, `jolt_*`, `pluck_0` slabs and crumbs round the beak are in the picture (from column 59 of the cell). If flesh.py takes them in, no harm for blows on it, but the body must not hurt by them.
+
+**Times for باسل**, ms from the start of the clip
+| Clip | ms | What |
+| --- | --- | --- |
+| Bite | 30 | beak down |
+| Stuck | 0 | the beak goes INTO the floor, crumbs fly |
+| Stuck | 240 | first tug, small |
+| Stuck | 500 | second tug, wings beat (550) |
+| Stuck | 820 | a foot is stamped down in front |
+| Stuck | 870, 960 | third tug, two pulls with the wings |
+| Stuck | 1060 | the floor begins to give |
+| LiftOff | 0 | it is out |
+| StuckHurt | 0 | blow on a stuck one: should sound different from a plain blow |
+| StuckDead | 0, 230, 330 | struck, body down, neck down |
+In the film: a starts at 0.00, b 4.50, c (nobody strikes) 7.80; then at 1/4 speed a 11.40, b 29.40, c 42.60. In a and c: bite 1.45, Stuck 1.73, LiftOff 2.90; blows in a 2.02, 2.38, 2.74. In b: bite 1.45, hit and Free 1.53.
 
 ## Kiwi (round 4). Programmer: آدم
 `foes/Kiwi/Kiwi.png, .json`, `foes/Clips_kiwi.json` (hundredths), made by `foes/kiwi_flow.py`, filmed by `foes/preview_kiwi.py` (`kiwi.mp4`: today's, ديما's, this one, on one path). NOT tried in Unity.

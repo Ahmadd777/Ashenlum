@@ -21,8 +21,8 @@ public class Lessons : MonoBehaviour {
     [SerializeField] private Lesson[] road = {
         new() { id = "lesson_walk", keys = "A D", words = "Walk", from = -30f, to = 30f, at = new Vector2(1f, 5.5f), done = new Vector2(6f, -99f) },
         new() { id = "lesson_jump", keys = "Space", words = "Jump - hold it to go higher", from = 6f, to = 26f, at = new Vector2(14f, 7.5f), done = new Vector2(19f, 4.6f) },
-        new() { id = "lesson_strike", keys = "LMB", words = "Strike", from = 24f, to = 56f, at = new Vector2(34f, 11f), done = new Vector2(48f, -99f) },
-        new() { id = "lesson_down", after = "ember_bird", keys = "", words = "The hanging town lies below. Jump in.", from = 160f, to = 186f, at = new Vector2(177f, 0f), done = new Vector2(999f, 0f) },
+        new() { id = "lesson_strike", keys = "LMB", words = "Strike", from = 24f, to = 56f, at = new Vector2(40f, 9.5f), done = new Vector2(48f, -99f) },
+        new() { id = "lesson_down", after = "hook_seen", keys = "", words = "The hanging town lies below. Jump in.", from = 160f, to = 186f, at = new Vector2(177f, 0f), done = new Vector2(999f, 0f) },
     };
 
     [Header("When he is hurt and nobody is near")]
@@ -35,13 +35,25 @@ public class Lessons : MonoBehaviour {
     [SerializeField] private string strikeId = "lesson_strike";
     [SerializeField] private int enough = 3;
 
+    [Header("While something hangs over him")]
+    [SerializeField] private string upId = "lesson_up";
+    [SerializeField] private float upPast = 86f;
+    private int ups;
+    private const float HealStays = 7f;
+    private float healSaid;
+    private int lastHp;
+
+    [Header("From here on nothing is said of healing until he knows why he may want to stay hurt")]
+    [SerializeField] private float hushFrom = 140f;
+    [SerializeField] private string hushUntil = "hook_seen";
+
     [SerializeField] private float gap = 0.3f;
     [SerializeField] private float fade = 3f;
 
     private readonly Dictionary<string, Transform> caps = new();
     private readonly Dictionary<string, TMP_Text> marks = new();
     private readonly Dictionary<string, string> keyboard = new();
-    private static readonly Dictionary<string, string> Pad = new() { ["A"] = "LS", ["D"] = "", ["Space"] = "A", ["LMB"] = "X", ["F"] = "LB" };
+    private static readonly Dictionary<string, string> Pad = new() { ["A"] = "LS", ["D"] = "", ["Space"] = "A", ["LMB"] = "X", ["F"] = "LB", ["W"] = "LS" };
 
     private TMP_Text words;
     private SpriteRenderer plate;
@@ -84,6 +96,17 @@ public class Lessons : MonoBehaviour {
         Fade(0f);
     }
 
+    private static string said = "";
+    private static Vector2 saidAt;
+    private static float saidUntil;
+
+    // A line that belongs to a moment and not to a place.
+    public static void Say(string what, Vector2 at, float seconds) {
+        said = what;
+        saidAt = at;
+        saidUntil = Time.time + seconds;
+    }
+
     private bool Learned(string id) => GameManager.Instance.HasSeenEvent(id);
 
     private void Learn(string id) {
@@ -109,7 +132,8 @@ public class Lessons : MonoBehaviour {
             shown = Mathf.MoveTowards(shown, 0f, Time.deltaTime * fade * 2f);
             if (shown <= 0f) Lay();
         } else if (showing != "") {
-            shown = Mathf.MoveTowards(shown, 1f, Time.deltaTime * fade);
+            // It hangs there for less than a second: its words may not take a third of that to come.
+            shown = Mathf.MoveTowards(shown, 1f, Time.deltaTime * (showing == upId ? fade * 4f : fade));
         }
         Fade(shown);
     }
@@ -117,12 +141,34 @@ public class Lessons : MonoBehaviour {
     private string Pick() {
         Vector2 me = player.position;
 
+        if (Time.time < saidUntil) {
+            spot = saidAt;
+            line = said;
+            keyLine = "";
+            return "said";
+        }
+        if (!Learned(upId)) {
+            if (me.x > upPast && me.y < 20f) Learn(upId);
+            else if (Overhead(me, out Vector2 bird)) {
+                if (showing == upId && input != null && input.AttackPressed && input.LookUpHeld && ++ups >= enough) Learn(upId);
+                if (showing != upId) spot = bird + Vector2.up * 2.5f;
+                line = "Strike up";
+                keyLine = "W LMB";
+                return upId;
+            }
+        }
+
         if (showing == strikeId && input != null && input.AttackPressed && ++blows >= enough) Learn(strikeId);
         if (showing == healId && input != null && input.HealAbilityHeld) {
             held += Time.deltaTime;
             if (held > 0.6f) Learn(healId);
         }
-        if (!Learned(healId) && health != null && health.CurrentHP > 0 && health.CurrentHP < health.MaxHP * hurtBelow && Alone(me)) {
+        if (health != null) {
+            if (health.CurrentHP < lastHp) healSaid = 0f;
+            lastHp = health.CurrentHP;
+        }
+        if (showing == healId) healSaid += Time.deltaTime;
+        if (!Learned(healId) && healSaid < HealStays && (me.x < hushFrom || Learned(hushUntil)) && health != null && health.CurrentHP > 0 && health.CurrentHP < health.MaxHP * hurtBelow && Alone(me)) {
             if (showing != healId) spot = me + Vector2.up * healHeight;
             // He walked off with it unread: it comes along.
             else if (Mathf.Abs(spot.x - me.x) > 9f) return "";
@@ -144,6 +190,15 @@ public class Lessons : MonoBehaviour {
             return l.id;
         }
         return "";
+    }
+
+    private static bool Overhead(Vector2 me, out Vector2 bird) {
+        bird = default;
+        foreach (FlyingEnemyAI e in FindObjectsByType<FlyingEnemyAI>(FindObjectsSortMode.None)) {
+            bird = e.transform.position;
+            if (Mathf.Abs(bird.x - me.x) < 2f && bird.y > me.y + 1f && bird.y < me.y + 10f && e.TryGetComponent(out EnemyState s) && s.IsAttacking && !s.IsDead) return true;
+        }
+        return false;
     }
 
     private bool Alone(Vector2 me) {

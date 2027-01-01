@@ -63,7 +63,7 @@ public static class ThroatBuilder {
         for (int x = 176; x < 184; x++) for (int y = -75; y < -26; y++) map.SetTile(new Vector3Int(x, y, 0), null);
         TilemapDresser.RebuildCollision(map);
         RegionKit.Root = GameObject.Find("Region").transform;
-        Set("Emberfall_Town", 36f, new Vector2(180f, -41f), Vector2.down, "Ember_1", "Town", "Town_0", new Vector2(168f, -4.75f), 30f);
+        Set("Emberfall_Town", 36f, new Vector2(180f, -41f), Vector2.down, "Ember_1", "Town", "Town_0", new Vector2(168f, -4.75f), 30f, 24f);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         Debug.Log("[THROAT] the abbey ends in the town");

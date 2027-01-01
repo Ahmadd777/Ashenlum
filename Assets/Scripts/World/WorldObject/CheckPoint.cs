@@ -29,6 +29,7 @@ public class CheckPoint : Interactable {
 
     // What a cold hearth asks for. Drain never takes the last point, so it cannot kill.
     [SerializeField] private int price = 25;
+    [Tooltip("The first press lights it and no more: somebody beside it has something to say")] [SerializeField] private bool lightFirst;
 
     private bool resting;
     private bool discovering;
@@ -58,7 +59,7 @@ public class CheckPoint : Interactable {
 
     protected override bool CanInteract => !resting && !discovering;
 
-    protected override string PromptVerb => Discovered || price <= 0 ? "Rest" : $"Light the fire (costs {price} life)";
+    protected override string PromptVerb => Discovered || price <= 0 && !lightFirst ? "Rest" : lightFirst && price <= 0 ? "Light the fire" : $"Light the fire (costs {price} life)";
     protected override int LifePrice => Discovered ? 0 : price;
 
     // Start, not Awake: GameManager is up by then, so the saved state can be read.
@@ -127,7 +128,8 @@ public class CheckPoint : Interactable {
 
             // First visit only lights it. Resting is the second press.
             Apply(false);
-            if (price > 0) return;
+            if (lightFirst && giver != null) giver.Heal(giver.MaxHP);
+            if (price > 0 || lightFirst) return;
             // Nothing was asked, so nothing has to be pressed twice.
             BeginRest();
             return;

@@ -289,7 +289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   corpsePrefab: {fileID: 7912412954191203423, guid: c78c2af8ac924354e9982845ae93e6d5, type: 3}
   deadPicture: {fileID: 0}
-  hp: 4
+  hp: 2
   knockbackable: 1
   knockbackStrength: 7
   knockbackTime: 0.2
@@ -334,7 +334,7 @@ MonoBehaviour:
   patrolSpeed: 2
   patrolHoverAmplitude: 2
   patrolHoverFrequency: 0.5
-  chaseSpeed: 3.5
+  chaseSpeed: 9
   hoverAbovePlayerHeight: 6
   detectionRadius: 9
   obstacleMask:
@@ -342,10 +342,10 @@ MonoBehaviour:
     m_Bits: 8
   losePlayerRadius: 12
   recoverCeiling: {fileID: 8384138887810041271}
-  recoverSpeed: 4
+  recoverSpeed: 8
   recoverDistance: 3
   recoverHeight: 6
-  recoverDuration: 2
+  recoverDuration: 1
 --- !u!114 &585163442067036479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,8 +439,8 @@ BoxCollider2D:
   m_Offset: {x: -0.03011322, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4868421, y: 0.484375}
-    oldSize: {x: 4.75, y: 4}
+    pivot: {x: 0.537037, y: 0.41666666}
+    oldSize: {x: 3.375, y: 3}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -538,11 +538,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1035df2f40f5838419f29dc99c94181d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
-  damage: 15
+  damage: 6
   hitCooldown: 0.5
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0
 --- !u!61 &5109192605943991748
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -711,8 +712,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1035df2f40f5838419f29dc99c94181d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
-  damage: 20
+  damage: 12
   hitCooldown: 0.5
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
+  push: 0

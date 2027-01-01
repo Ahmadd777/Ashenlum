@@ -1,4 +1,4 @@
-# Sound: what to put in, and where (round four). For آدم
+# Sound: what to put in, and where (round five). For آدم
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
@@ -7,7 +7,7 @@ From Basil. **All of it was measured and looked at as pictures. Nobody has heard
 ## New ids (<<N>>), add at the END of `SoundId`, in this order
 <<NEW>>
 
-**New since round two: the last ten**, from `HabitWarm` on; `KiwiTurn`, the very last, in round four. Everything before them keeps its place, so no number moves.
+**New since round two: the last fourteen**, from `HabitWarm` on. New in round five, the very last four: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -68,6 +68,15 @@ Times are those of تالا's final clips (`OldBird/thaw`, `SleepingBird/wake`),
 
 ## The kiwi
 Warning .75 s, then `KiwiAttack` **and** `KiwiRun` in the first frame of the run. The code runs .66 s: `KiwiRun` is seven feet, one every .1 s (run_0 and run_2); if it runs into something earlier, stop the source. `KiwiSkid` in the frame in which the speed becomes 0. `KiwiStep` is for Walk and Chase only. `KiwiAlert` with Notice, `KiwiTurn` with Turn, `KiwiHurt` with Hurt, `KiwiDeath` with Dead, each on the first picture. The bill is on the floor in `peck_0`, not in `peck_1`.
+
+## The Scavenger's bill is stuck: double blows
+Clips and times are تالا's (`Animation/HANDOFF.md`). Put on the film: `scavenger_stuck_sound.mp4`.
+- `ScavengerAttack` at the start of `Bite`. It hits him: `HitTaken` in that frame, and nothing when the clip `Free` starts. It misses: `ScavengerStuck` at `Stuck` 0.
+- `ScavengerTug` at `Stuck` 240 (loudness .6), 500, 870 and 960 ms, `ScavengerStep` at 820. They hang on the clock of `Stuck`, which runs on under `StuckHurt`; one that falls inside a `StuckHurt` is left out. The last two are 90 ms apart, so the gap of `ScavengerTug` is .05.
+- `ScavengerFree` at `LiftOff` 0. Killed while stuck: no `ScavengerFree`.
+- **`HitDouble` replaces, it does not lie over.** While a blow counts double it is the only blow sound: not HitDealt or HitBone, not `...Heavy` or `...Last`, and no `HitUnder` when he is cracked. So the right moment always sounds the same. `Attack` (the swing) and `ScavengerHurt` stay.
+- **The double blow also kills:** `HitDouble` **instead of Kill**, in the same frame, and `ScavengerDeath` .04 s later as always: its falls lie on `StuckDead` 230 and 330 within 10 ms, and it was made shorter for that. Both together would be a heap, and Kill alone would hide that it was the right moment. `TakeDamage` has to say that the blow counted double before the sound is chosen.
+- AudioBuilder: the volume line gives `HitDouble` 1 by itself (it begins with Hit); three numbers in `gaps`.
 
 ## The people
 Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.
