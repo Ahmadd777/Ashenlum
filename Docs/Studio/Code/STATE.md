@@ -17,4 +17,5 @@ Not checked: whether the heal words leave after 7 s, the spark of a blow straigh
 
 Rules: after `town.py` run `py -3 Docs/Studio/Code/step2/town_after.py` once, then `PlaceBuilder.Town()` and bake the map. Never run `step2/apply.py` again.
 Prepared outside Assets, compiled, not played: `hook1.py` (part 1 of 04_hook.md and the closed ledge), `BUILD.md` (a fresh exe beside his).
-Next, after سلمى's replay: 1. `hook1.py` by itself. 2. its sounds and sparks. 3. Bundle B (`Code/hero`) with fresh files from Docs/Studio/Animation/hero. 4. light rings, life bar, cinders.
+Also prepared: `art6/apply.py` (fourth and sixth delivery of نور, with the key prompts in dots). It goes in with `hook1.py`; from then on `shaft_walls.py` is not run any more.
+Next, after سلمى's replay: 1. `hook1.py` and `art6`. 2. its sounds and sparks. 3. Bundle B (`Code/hero`) with fresh files from Docs/Studio/Animation/hero. 4. light rings, life bar, cinders.

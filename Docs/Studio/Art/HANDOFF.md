@@ -122,3 +122,12 @@ Composed on real screens, not seen in Unity. Exact rules are in the json files a
 - **Sleeping bird** `bird_warm_left/right` over her. **The fall** `fall_warm` under a sprite mask `fall_mask_*`, no glow.
 - **Life bar** (`dima/life/Life.png`, `.json`): cut life and coal by width, never stretch, snap to dots. At 20 life or less a slow red rim.
 - **Cinders** (`cinder_noise.png`, `Cinders.png`, `.json`): shader with the foe's rectangle and the struck side; time = 74 % distance + 26 % noise, 8 steps in .6 s. The body turns black before the fire. 16-36 cinders. Not for bosses.
+
+# Sixth delivery: corrections from the second real screens, 2027-01-02
+Judged on `Docs/Studio/Test/real_screens_2`. Composed on those screens, not yet seen in Unity. See `samer/real2_before_after.png`, `samer/fall_new.gif`, `dima/real2_before_after.png`.
+- **The fall:** `samer/Town/throats/Emberfall_Town.png` (768x992, same place) goes straight into `Places/Throats/`. **Do not run `Docs/Studio/Code/shaft_walls.py` any more**, it would paint over it. It is drawn from top to bottom now, no black.
+- **King's light:** it looked like a lamp floating in the air. Two sets now, `samer/story/king_light_forest_0..2` and `king_light_town_0..2`, 96x168. Lower left corner: forest (73.15, 8.2188), town (92.64, 37.2688). Follow, anchor, order and the centre of the light as before; `story.json` is up to date. Take the old `king_light_*` away.
+- **First net of the town:** its ends hung on nothing. Lower left corners: `hang_855` (-.625, 12.375) order -9; `net_end` (-.8125, 9.375), `net_tie_0` (32.875, 11.1875), `net_tie_1` (31.8125, 8.0625), all order 5.
+- **Key prompts** (`dima/keys/Keys.png`, `.json`): replace the smooth grey boxes and the blurred shadow. Slices repeat, never stretch. Capitals on the caps. Mouse and gamepad are in the same sheet. Point filter, no compression.
+- **Knot to strike** (`dima/knot/knot_tied`, `knot_loose`): same size. The game's rope stands 1-2 dots right of the knot's middle, so two ropes show above it: move the rope.
+- For the later light trial: `samer/light/fall_warm.png` was made again, because the roots moved.

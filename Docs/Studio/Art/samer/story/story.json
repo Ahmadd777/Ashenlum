@@ -3,15 +3,15 @@
  "at": "lower left corner of the picture",
  "pieces": [
   {
-   "file": "king_light_0",
+   "file": "king_light_forest_0",
    "scene": "Emberfall",
    "at": [
-    75.15,
-    13.2188
+    73.15,
+    8.2188
    ],
    "size": [
-    2,
-    5.5
+    6,
+    10.5
    ],
    "order": -59,
    "follow": [
@@ -23,9 +23,9 @@
     12.75
    ],
    "frames": [
-    "king_light_0",
-    "king_light_1",
-    "king_light_2"
+    "king_light_forest_0",
+    "king_light_forest_1",
+    "king_light_forest_2"
    ],
    "seconds": 0.45,
    "centre": [
@@ -34,15 +34,15 @@
    ]
   },
   {
-   "file": "king_light_0",
+   "file": "king_light_town_0",
    "scene": "Town",
    "at": [
-    94.64,
-    42.2687
+    92.64,
+    37.2688
    ],
    "size": [
-    2,
-    5.5
+    6,
+    10.5
    ],
    "order": -57,
    "follow": [
@@ -54,9 +54,9 @@
     39.8
    ],
    "frames": [
-    "king_light_0",
-    "king_light_1",
-    "king_light_2"
+    "king_light_town_0",
+    "king_light_town_1",
+    "king_light_town_2"
    ],
    "seconds": 0.45,
    "centre": [

@@ -60,9 +60,7 @@ def bird():
     im = load(f'{ROOT}/Assets/Sprites/Pixel/Things/EmberfallScenery.png').crop((48, 8, 157, 65)); q = np.asarray(im).copy(); l, n = nd.label(q[..., 3] > 0); q[l != 1 + np.argmax(np.bincount(l.ravel())[1:])] = 0; im = Image.fromarray(q)
     for n, s in (('left', -1), ('right', 1)): warm_edges(im, np.full((1, 1), s), 'f0a848', '9a5a3a').save(f'{OUT}/bird_warm_{n}.png', optimize=True)
     return im
-def fall_edges():
-    im = load(f'{ART}/Town/throats/Emberfall_Town.png'); a = np.asarray(im).copy(); root = (a[..., :3].astype(float) @ LU > 7) & (np.arange(a.shape[0])[:, None] < 19 * D) & (a[..., 3] > 0); a[~root] = 0
-    x = np.arange(a.shape[1]) + .5 - 24 * D; warm_edges(Image.fromarray(a), np.where(x < 0, 1, -1)[None], 'e08a3c', '6e3a26').save(f'{OUT}/fall_warm.png', optimize=True); return im
+def fall_edges(): return load(f'{ART}/Town/throats/Emberfall_Town.png')          # fall_warm.png itself is written by shaft.py, which knows where the roots are
 def scene_bird(t, P, B):                                 # he stands left of her. Built from our pictures: there is no real screen of this place
     eye = (146, 1.6); v = Image.fromarray(np.asarray(ember(True, eye, (-900, -900), light=False)).astype('u1')).convert('RGBA'); at0 = (143 - 3 * 0, -6); back = Image.new('RGBA', (W, H), (0, 0, 0, 255)); b = js('Tools/art/pixel/world_Emberfall.json'); [s.__setitem__('follow', FOLLOW) for s in b['back'] if s['name'] == 'back_open_1']; air(back, b['back'], lambda n: load(f'{ART}/Emberfall/{n}.png'), eye, b['box'], 'open')
     g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); [at(g, load(f'{ROOT}/Assets/Sprites/Pixel/World/Emberfall/{q["name"]}.png'), eye, *q['at'][:2]) for q in b['squares'] if abs(q['at'][0] + 16 - eye[0]) < 60]; al = np.asarray(g)[..., 3:] / 255.; a = np.asarray(v)[..., :3].astype(float); f = 1 + (np.array(AREA['forest']) - 1) * (0, .45, 1)[t]; a = a - (1 - al) * np.asarray(back)[..., :3] * (1 - f); v = Image.fromarray(a.clip(0, 255).astype('u1')).convert('RGBA')
