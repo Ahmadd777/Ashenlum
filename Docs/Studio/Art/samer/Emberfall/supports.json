@@ -1,0 +1,431 @@
+{
+ "order": "behind the ground squares and behind the ledges, in front of the back sheets",
+ "anchor": "lower left corner",
+ "dots_per_unit": 16,
+ "supports": [
+  {
+   "platform": "Platform -9--5 at 5",
+   "held": "from below",
+   "pieces": [
+    {
+     "file": "support_post",
+     "at": [
+      -7.375,
+      -0.25
+     ],
+     "size": [
+      1.75,
+      4.1
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_post_top",
+     "at": [
+      -7.75,
+      3.0
+     ],
+     "size": [
+      2.5,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post_foot",
+     "at": [
+      -8.0,
+      -0.25
+     ],
+     "size": [
+      3.0,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform 118-123 at -1",
+   "held": "from below",
+   "pieces": [
+    {
+     "file": "support_post",
+     "at": [
+      118.025,
+      -6.25
+     ],
+     "size": [
+      1.75,
+      4.1
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_post_top",
+     "at": [
+      117.65,
+      -3.0
+     ],
+     "size": [
+      2.5,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post_foot",
+     "at": [
+      117.4,
+      -6.25
+     ],
+     "size": [
+      3.0,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post",
+     "at": [
+      122.225,
+      -6.25
+     ],
+     "size": [
+      1.75,
+      4.1
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_post_top",
+     "at": [
+      121.85,
+      -3.0
+     ],
+     "size": [
+      2.5,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post_foot",
+     "at": [
+      121.6,
+      -6.25
+     ],
+     "size": [
+      3.0,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform -17--12 at 10",
+   "held": "from the side",
+   "pieces": [
+    {
+     "file": "support_root",
+     "at": [
+      -22.6,
+      3.45
+     ],
+     "size": [
+      10.0,
+      6.0
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform -22--17 at -9",
+   "held": "from the side",
+   "pieces": [
+    {
+     "file": "support_root",
+     "at": [
+      -26.9,
+      -15.55
+     ],
+     "size": [
+      10.0,
+      6.0
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform -22--18 at -19",
+   "held": "from the side",
+   "pieces": [
+    {
+     "file": "support_root",
+     "at": [
+      -27.8,
+      -25.55
+     ],
+     "size": [
+      10.0,
+      6.0
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform 30-35 at -20",
+   "held": "from below",
+   "pieces": [
+    {
+     "file": "support_post",
+     "at": [
+      30.025,
+      -24.25
+     ],
+     "size": [
+      1.75,
+      3.1000000000000014
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_post_top",
+     "at": [
+      29.65,
+      -22.0
+     ],
+     "size": [
+      2.5,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post_foot",
+     "at": [
+      29.4,
+      -24.25
+     ],
+     "size": [
+      3.0,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post",
+     "at": [
+      34.225,
+      -24.25
+     ],
+     "size": [
+      1.75,
+      3.1000000000000014
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_post_top",
+     "at": [
+      33.85,
+      -22.0
+     ],
+     "size": [
+      2.5,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_post_foot",
+     "at": [
+      33.6,
+      -24.25
+     ],
+     "size": [
+      3.0,
+      1.25
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform 112-116 at 4",
+   "held": "from above",
+   "pieces": [
+    {
+     "file": "support_chain",
+     "at": [
+      112.45,
+      3.75
+     ],
+     "size": [
+      0.5,
+      16.05
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_chain_top",
+     "at": [
+      111.825,
+      19.65
+     ],
+     "size": [
+      1.75,
+      2.0
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_chain",
+     "at": [
+      116.05,
+      3.75
+     ],
+     "size": [
+      0.5,
+      16.05
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_chain_top",
+     "at": [
+      115.425,
+      19.65
+     ],
+     "size": [
+      1.75,
+      2.0
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform -14--10 at -14",
+   "held": "from above",
+   "pieces": [
+    {
+     "file": "support_chain",
+     "at": [
+      -13.65,
+      -14.25
+     ],
+     "size": [
+      0.5,
+      10.05
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_chain_top",
+     "at": [
+      -14.275,
+      -4.35
+     ],
+     "size": [
+      1.75,
+      2.0
+     ],
+     "flip": false,
+     "tiled": false
+    },
+    {
+     "file": "support_chain",
+     "at": [
+      -9.85,
+      -14.25
+     ],
+     "size": [
+      0.5,
+      10.05
+     ],
+     "flip": false,
+     "tiled": true
+    },
+    {
+     "file": "support_chain_top",
+     "at": [
+      -10.475,
+      -4.35
+     ],
+     "size": [
+      1.75,
+      2.0
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform 105-109 at -3",
+   "held": "from the side",
+   "pieces": [
+    {
+     "file": "support_root",
+     "at": [
+      99.2,
+      -9.55
+     ],
+     "size": [
+      10.0,
+      6.0
+     ],
+     "flip": false,
+     "tiled": false
+    }
+   ]
+  },
+  {
+   "platform": "Platform -12--10 at -5",
+   "held": "from the side",
+   "pieces": [
+    {
+     "file": "support_root",
+     "at": [
+      -11.8,
+      -11.55
+     ],
+     "size": [
+      10.0,
+      6.0
+     ],
+     "flip": true,
+     "tiled": false
+    }
+   ]
+  }
+ ]
+}

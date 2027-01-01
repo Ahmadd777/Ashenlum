@@ -1,0 +1,17 @@
+# ==== WHERE EVERYTHING HANGS ====   step 3 of Docs/Studio/Design: the ground of the town, without people, foes and the Bell Line
+LINE = False                                             # step 7: the trays and bells of the Bell Line
+safety((0, 11.5), (29.2, 11.5), 3.2); post(0, 11.5); post(29.2, 11.5)
+a0, a1 = house('house_clay', 33., 13); b0, b1 = house('market', 66.5, 14.5); bridge((a1, 13), (49.5, 13), 2.2); post(49.5, 13); ROPES.append((49.5, 13))
+book['lifts'].append(dict(name='Little lift', wheel=[54.1, 27.], gap=1.9, high=17., low=13., knot=[54.1, 20.])); ROPES.append((54.1, 28.))
+book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=36., low=15., knot=[80.5, 17.8]))
+c0, c1 = house('market', 93., 34); d0, d1 = house('house_lit', 62., 36.); bridge((66, 36), (70.1, 35.5), .5, .6); bridge((72.9, 35.5), (76.3, 35.2), .4, .6); [(post(x, y), ROPES.append((x, y))) for x, y in ((70.1, 35.5), (72.9, 35.5), (76.3, 35.2))]
+e0, e1 = house('house_torn', 36., 33); bridge((e1, 33), (d0, 36), 3.); f0, f1 = house('house_clay', 113., 36.5); bridge((c1, 34), (f0, 36.5), 1.2)
+house('house_clay', 91., 13.5); house('house_wicker', 8., 19.5)
+for x, y in ((121.5, 40.5), (116., 45.5), (122., 50.5), (115.5, 55.5), (122., 33.5)): step(x, y)
+safety((32, 9), (87.2, 13), 2.6); safety((101, 30.5), (125, 30), 2.2); [post(x, y) for x, y in ((32, 9), (87.2, 13), (101, 30.5), (125, 30))]
+step(45.5, 20.); step(49.5, 25.); step(46.3, 29.8); step(26.5, 38); step(22.3, 27.)
+for x, y, o in ((46, 41, -6), (98, 48, -6), (18.5, 22, -6)): hang('washing', x, y, o, (0, 3))
+for x, top in ((22.5, 14.),) + (((50, 49.5), (60.5, 50), (81.5, 53), (92, 53.5), (83, 55.8), (71.5, 56.3), (82.5, 56), (91, 55.5)) if LINE else ()): hang('bell', x, top + 4.4, -5, (12, 0)); ROPES.append((x, top + 4.4))
+if LINE: [step(x, y) for x, y in ((43., 42.), (39., 47.), (71.5, 50.5), (58.5, 55.5), (98., 57.))]
+[ROPES.append((x, y)) for x, y in ((80.5, 45.), (80.5, 17.8), (82.4, 41.2))]
+for x, y in ((30, 60),): hang('near_dark', x, y, 50, (56, 0), -.16)

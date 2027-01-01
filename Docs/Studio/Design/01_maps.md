@@ -1,0 +1,267 @@
+# 01 Maps: Emberfall and the Hanging Town. لينا for كريم (replaces draft_maps.md; follows decisions.md)
+
+Marks: **[R]** read in a file, **[C]** computed by `check_town.py` (result: **0 failures**, output `check_out.txt`), **[S]** seen on a staged picture, **[G]** my guess. I played nothing.
+Picture 40 x 22.5: he sees 19 behind, 21 ahead, 7.4 under and 15.1 over his feet. Body 0.65 x 1.48.
+Jump curve, rebuilt from the code (7.2 up, 15.0 across, as measured):
+
+| landing higher by | 6 | 5 | 4 | 3 | 2 | 0 | -4 | -8 |
+|---|---|---|---|---|---|---|---|---|
+| reach | 10.5 | 11.5 | 12.3 | 13.0 | 13.7 | 15.0 | 17.6 | 20.2 |
+
+Jump + Dash: about 25 in my rebuild, about 20 in the rules. Open. Nothing here needs Dash.
+
+## (a) What is wrong now
+
+| # | Where | What | Evidence |
+|---|---|---|---|
+| 1 | Town, net 34-76, y 7.5 | Its middle hangs inside "The deep" (top y 3.5): feet at 2.3 standing, 1.5 after a fall. Standing at x 44-66 should cost 10 life and put him back on the same net. Fits the freeze "held by The deep", does not prove it | R, C |
+| 2 | Town, net 85-121, y 9 | Same after a hard fall (3.0). Right end leads to nothing; walked off three times | C, `first_play.md` |
+| 3 | Market, first bridge | Three foes where people belong; weaver x48.2 stabs onto the first bridge | R |
+| 4 | Lift knot (76.6, 19.2) | Can be cut from the deck. The basket leaves without him, back after about 11 s | R, C |
+| 5 | Bridge end (76.3, 35) | No post, no rope: looks broken | R, S |
+| 6 | Tray (100.2, 57) | Not reachable with what he has (slab at y 57.8 holds his feet at 56.3) | C |
+| 7 | Town | Two black front shapes hide the play at (72, 57) and (110, 34); nobody lives anywhere | S, R |
+| 8 | Emberfall | Floor flat for 72 units (x 19-91) and 64 (x 111-175); limit is 24 | R |
+| 9 | Emberfall x 176 | The way on is a black hole, like the old trap | `first_play.md` 20 |
+
+## (b) Emberfall (step 2)
+
+Ground at x 164-175 checked: flat, y -6, roof y 10 [R `Temp/geo`]. The shaft is x 176-184.
+
+| # | What | Exactly | Why | It worked if |
+|---|---|---|---|---|
+| E-a | **A rim before the shaft.** Hall is not made longer: shaft and passage picture are fixed at x 180 | `FirstArea.Shape`: `Fill(map, rock, 174, -6, 175, -5)`: 2 wide, top at y -4. Then `world.py Emberfall ground`, then Paint | Nothing is pushed in, no bird walks in, and the hole now looks like a well, not like the old trap | Bird and player fight 60 s, neither falls |
+| E-b | Scavenger E5 | x 171, y -6; **zone and patrol 166-173** (not 175: the rim). Seen over 8 units from the roots x 163 | زيد, D1 | seen before the roots burn |
+| E-c | Pigeon E2 | (80, 13), patrol 76-84. Notices at 9; fire x 63 is 13 away, Old Bird x 66 is 10 away | roof at 25 | nobody is attacked at the fire |
+| E-d | Scavenger E3 | x 123, zone 116-133 | زيد | |
+| E-e | Town shows itself early, pictures only | `washing` from (165.8, 8); `bell` at (172.5, 10); rope x 182 from y 10 to -24 with a `tray` at (182, -12); order -5 | One room early | asked before the jump, he says "houses / things that hang" |
+| E-f | Warm light from below | lights at (179.5, -14) and (179.5, -26), radius 12, f2b85a | hole = way on | jumps within 5 s |
+| E-g | Old Bird | (66, 5), right of the fire (its picture covers about 60-66) | هالة | |
+| E-h | King's light | see "The King's light" below | | |
+
+Not changed: the long flat floors. The hearth hall is one painted picture over x 24-94.5. The pigeon now stands in the emptiest part of it.
+
+## (c) The town
+
+### Stops
+
+| # | Stop, shape | Job; one new thing | Eye sees first | Shows the way on (same picture) | If he falls |
+|---|---|---|---|---|---|
+| 1 | Arrival net, **bowl** | land; a bell he can strike | Boy at (34.5, 13), his lit window | the Boy | cannot |
+| 2 | Boy's house, **balcony** | first person | Boy | two cups and a light knot, lamp at x 49.5 | market net, up at x 35 (5.3); 4 s |
+| 3 | Little lift, **pair of cups** | weight, safe | the high cup | Baker and her dark window | same net |
+| 4 | Market, **long table** | people, rest; sparks for a window | Baker, Rope Man | basket x 78.6 and bright knot, lamp | net, up at x 74 (6.2) or at the lift |
+| 5 | Last house (91, 13.5), **full stop** | ends the street: empty, dark, coins | a dark door | the lift, 10 to the left | deep, 10 life, put back |
+| 6 | Great lift, **shaft** | weight on the way, once | the knot | at the top: fire, lit window, weaver left; long dark deck, lamp, kiwi right | net below |
+| 7 | T1, left upper bridge, **broken rope** | first weaver, alone | her at (71.5, 44) | the fire behind her | net; back in about 8 s |
+| 8 | Upper fire (62, 36), **nest** | rest, Washer | fire | King's light when he turns right | - |
+| 9 | T2, long dark deck 84.5-101.5, **empty market** | runner on flat ground | the kiwi among spilled grain | lamp on the pot house | net below / high net |
+| 10 | Right bridge 101.5-109.5, **short rope** | breathe | pot house | pot house | high net, 2 jumps, 3 s |
+| 11 | T3, trays, **stairs** | weaver over the step he needs | tray (121.5, 40.5) | each tray shows the next two | tray below, or high net (23 down); about 6 s |
+| 12 | Weighing hall, **hall** | rest; what she did | hall windows, lit from the start | gate x 133, the King's light in the window | - |
+| 13 | The Weigher | the toy is the fight | her | > Glass | net throws him back |
+| S | Left wing: bridge, torn house (36, 33), trays, house 8, **loop** | M1 and the wax door; bells above | kiwi before a red door | door; then bells | bridge 1 or net |
+
+**Does the lift have to put him on the left first? No, and I do not force it.** The basket stops 1.1 from the left bridge and 4.7 from the right deck; fire, lit window and a moving weaver are all in the picture at the top [C]. But the knot makes him look right, so some will go right and meet T3 before T1 [G]. Forcing it needs a gap of 17 or a gate, which would cost everybody a wall. Test 12 decides; if it fails, hang the existing `gate` picture at x 82 until he has stood at the fire.
+
+### The foes, final places (D6)
+
+| Foe | Place | Zone / leash | Spare [C] |
+|---|---|---|---|
+| T1 weaver | **(71.5, 44)**, stays. I moved the line up instead. `tied 12 -> 5.25`: her thread ends under the basket of perch 1. **`width 2.6 -> 5`** | watches x 66.5-76.5; fire and lift basket are outside | 4.8 to the line |
+| T2 kiwi | **(99, 34)**, was (107, 34) | zone and patrol 86-100.5: 14.5 flat | 16 to the line; he lands 14.5 away, it notices at 13 |
+| T3 weaver | **(122, 57)**, `tied .8` | asleep while he stands on the trays below; seen from tray 2, 6 across | 21.7 to the line |
+| M1 kiwi | **(42, 32)** | zone and patrol 41-54 (13 long) | 10 to the line |
+| M1 pigeon | **(47, 40)**, was (49, 43) | patrol 45-49 (so it does not notice him at the fire); **leash x 44-54, y 31-42** | 4.1 to the line. It hangs 6 over him: 38.1 to 40.1, fits |
+
+- **The pigeon needs a leash in code:** today it follows him anywhere and up, 6 over his head [R `FlyingEnemyAI`]. Without it D6 cannot hold.
+- **A jump does not slow him in her shade.** He flies as fast as he runs: 0.40 s through her old width, she needs 1.0 s. So both: the bridge is broken under her (gap 2.8), and she wakes earlier. A runner then sees the whole warning and is 7 past her when she lands. Nobody who keeps running gets hit.
+- **Flat deck for the kiwi: yes, cheap.** The dark house (88.5) becomes a second `market` piece. The same house as below, but dark and empty: that is the point of it. The sagging bridge behind it shrinks to 8.
+- **Weaver seen from the first bridge: no.** The picture ends at x 64, y 26; she hangs at (71.5, 44). Dropped.
+- **For زيد:** a weaver can be struck while she hangs. Her beak is 5.8 over the left bridge (3.8 over the tray at T3); a full jump with an up-strike reaches 10.4.
+- **For هالة:** her rule "no foe within 14 of a speaker" cannot hold at the upper fire. Washer (59, 36): kiwi zone ends 5 away, pigeon 5, weaver 12.5. None of them may leave its zone.
+
+### Map (one sign = 2.5 units; `b` bell, `v` basket, `k` knot, `H` window, `p` Boy, `*` fire, `u` net, `~` bridge, `-` tray, `0 1 2` perches, `G` end of the line)
+```
+ 70                                          #####################################
+ 67       |
+ 65 ##### | ###############################
+ 62                                        #
+ 60       |                                 # *                      W
+ 57                                          ##### ######               ##########
+ 55                        2    b    b  b  G      -        ____________
+ 52                                 b   b
+ 50                         b   1                   -
+ 47                     b                                uuuuuuuuuuuuuuuu
+ 45                0                              -
+ 42 
+ 40                  -                              -
+ 37           -             H*                   H
+ 35               H       ~====~~~~ v    H     ====
+ 32             ====~    ~~      ~~  ========~~~    -
+ 30                 ~~~~~                   u         u
+ 27                   -                      uuuuuuuuu
+ 25         -          -
+ 22 
+ 20    H              -  k
+ 17  ====                           k
+ 15              p        v  H  H  v    H
+ 12          b ====    ~v  ========   u===
+ 10 uu        uu   ~~~~~         uuuuuu
+  7  uuuuuuuuuu uuuuuuuuuuuuuuuuuu
+  5 
+  2 
+    0       20      40      60      80      100     120     140     160     180     
+```
+
+### Build table. Step = D13 (town.py from "WHERE EVERYTHING HANGS")
+
+**Step 1, faults, in the town as it is**
+
+| Old | New |
+|---|---|
+| `book['deep'] = [-20,-9,214,3.5]` | `[-20,-9,214,1.0]`. Deepest old net is then 1.5 |
+| Lift `knot=[76.6,19.2]` and its ROPES entry | `[80.5,17.8]`: only reachable from inside the basket |
+| bridge end (76.3, 35) | `post(76.3,35)`, `ROPES.append((76.3,35))` |
+| town fire 25 life | 0 |
+
+**Step 3, town ground (build and play without line, people, windows, foes)**
+
+| Old | New |
+|---|---|
+| `safety((4,11.5),(32,11.5),3.2)`, posts | `safety((0,11.5),(29.2,11.5),3.2)`, posts 0 and 29.2 |
+| `house('house_clay',36.5,13)` | `house('house_clay',33,13)` (deck 29.5-36.5) |
+| `bridge((a1,13),(b0,14.5),3.)` | `bridge((a1,13),(49.5,13),2.2)`; `post(49.5,13)`; ROPES (49.5,13) |
+| - | `book['lifts'].append(dict(name='Little lift',wheel=[54.1,27.],gap=1.9,high=17.,low=13.,knot=[54.1,20.]))`; ROPES (54.1,28) |
+| market (66.5, 14.5) | stays |
+| great lift `high=34.` | `high=36.` (the bells come into the picture at the top) |
+| `house('house_wicker',88.5,34)` = c0, c1 | `house('market',93,34)` (deck 84.5-101.5) |
+| `bridge((d1,36),(c0-8.2,35),1.6,.8)` and its post | `bridge((66,36),(70.1,35.5),.5,.6)`; `bridge((72.9,35.5),(76.3,35.2),.4,.6)`; posts and ROPES at 70.1, 72.9, 76.3 |
+| `bridge((c1,34),(f0,36.5),2.8)` | `bridge((101.5,34),(109.5,36.5),1.2)` |
+| `safety((34,7.5),(76,7.5),3.)`, posts | `safety((32,9),(87.2,13),2.6)`, posts. Deepest feet 5.1 |
+| `safety((85,9),(121,9),3.)`, posts; `step(80.5,9.)` | **delete** |
+| - | `house('house_clay',91,13.5)`; `house('house_wicker',8,19.5)` |
+| - | `safety((101,30.5),(125,30),2.2)`, posts; `step(122,33.5)` |
+| `step(50.5,25.)` | `step(49.5,25.)` |
+| `step(100.2,57.)` | **delete** (comes back in step 7) |
+| five old bells and their ROPES; `near_dark` (72,57), (110,34) | **delete** |
+| `hang('way_rope',33.9,13.4,..)`; `ins` at `[35.,13.]` | `hang('way_rope',30.4,13.4,..)`; at `[31.5,13.]`. Under the Boy's house, off his seat |
+| all nine foes in `things` (kiwi_1, 2; scav_1, 2, 3; weaver_1 to 4) | **delete**; the five new ones come in step 5 |
+| money_1 (35, 33); money_2 (26.5, 38); secret (100.2, 57) | money_1 (93, 13.5); money_2 stays; new money_3 (8, 19.5); secret out until step 5 |
+
+After it: bake the map, play tests 1-6.
+
+**Step 4, people, windows, lamps, hall, light**
+
+| Piece | Where |
+|---|---|
+| Boy | (34.5, 13), legs over the edge; after the Weigher (180, 61) |
+| Baker | (60.2, 14.5), left of her window so that it stays visible. Table at 58.6 |
+| Rope Man | (74, 14.5). His short rope: new piece, from (74.8, 14.5) down to y 10, ends in the haze over the net |
+| Washer | (59, 36); fire stays (62.6, 36) |
+| Hall, floor y 61, fire 107.2 unchanged | **counter** 110.4-113.2; **nails** on the wall 117.5-119.6, y 62.5-67, 6 x 10 (takes the place of the carved bird at 118.5); **stones** 120.4-122.8; **coats** 123.8-126.8, hooks at y 64.5 (carved bird at 124.7 goes). The hatch 113.6-117.4 stays free |
+| Last hall | stool at (184.5, 61) before the window 186 |
+
+Windows (D3). Centre: clay deck + .53, radius .87; wicker deck + .76, radius .93; market left + .70, right + .39.
+
+| Window | Lights |
+|---|---|
+| Boy (33, 13.5); Washer (62, 36.8); hall (109.2, 115.4, 121.6) | from the start |
+| Baker (62.5, 15.2) | 10 sparks |
+| Rope Man (70.6, 14.9) | after the Weigher |
+| house 8 (8, 20.3) | `birds_3` |
+| torn house (36, 33.8) | after the Bell Line |
+| last house (91, 14); long deck (89, 34.7) and (97.1, 34.4); pot house (113, 37) | never |
+
+Plain lamps, new small piece `lamp` on a rope, light radius 6: **L0** (49.5, 16) before the cups; **L1** (75.5, 18) over the market's edge; **L2** (84.8, 37) start of the dark deck; **L3** (109.7, 39.5) pot house; **L4** (113, 56.5) under the hatch's left rim, seen from tray 2 on.
+
+### The King's light
+One small orange spark (about 6 dots, white core, no round disc: it must not be a second moon), same picture in both scenes. NEEDS نور.
+
+| Scene | `ParallaxLayer` | Put at | Where it is seen [C] |
+|---|---|---|---|
+| Emberfall | follow (1, 1), anchor (64, 12.75) | (80.5, 17.75), behind the hearth picture, before the far sheets | at the hearth: 16.5 right, 5 up, in the open sky right of the last arch [S, tight: twigs near it] |
+| Town | follow (.901, .770), anchor (79.6, 39.8), order -57 | (94.6, 46.8) | top of the lift +15 / +7; upper fire +16.8 / +7; long deck +12.9 / +7.5; pot house +11.6 / +6.9. Hidden on all lower decks. At the hall fire it stands in window 121.6, in the last hall in window 186 |
+
+The higher he climbs, the more it comes down to his own height: in the last hall he looks straight at it.
+
+### Step 5, foes and the wax door
+Foes as in the table above; patrol points set with the zone. In `things`: weaver (71.5, 44), (122, 57); kiwi `y` is the middle of the body: (99, 35.2), (42, 33.3); pigeon (47, 40). T1 needs `step(71.5,50.5)` now (her thread hangs from it; he cannot reach it yet).
+
+**Wax door, torn house (36, 33), deck 32.2-39.8**
+- The door is the house's own round hole: centre (36, 33.8), radius .9. Red wax over it, the King's seal on it. New picture.
+- He stands on the deck, in reach x 34.5-37.5, at 66 % life or less: it melts in 1 s. Saved as `town_wax`.
+- **The prize (+1) lies in the hole**, seen only after melting: `Award` with its object at (36, 34.6), not with the usual +2.16, or it hangs in the roof. Check its size in the hole.
+- **He never goes inside**, so nobody can be shut in. He leaves as he came over the bridge, or off the left edge: tray (26.5, 38) from the roof, tray (22.3, 27), house 8, arrival net.
+- The kiwi's zone ends at x 41: the door itself is quiet.
+
+### Step 7: The Bell Line, trays and bells: (d)
+
+## (d) The Bell Line
+
+He crosses under the whole branch by striking bells from above. Ten strikes, two perches, about 11 s without a mistake. **No Dash needed**, so people can try it in their first hour; each strike adds 5 % speed (Flow), so it gets faster by itself. With Dash he can skip bells and beat his time.
+**Seen early:** from the top of the lift (b2, perch 1) and from the fire (b1, perch 1). **Learned:** practice bell, top (22.5, 14), over the arrival net.
+**Moved since the draft:** everything 3 to 5 higher, so that T1 and the pigeon keep their places. That costs one more tray on the way in.
+
+**Way in:** torn house roof > `step(43,42)` (gap 4.1, up 4.6) > perch 0 `step(39,47)` (gap .9, up 5). **Way out:** drop from the end onto the long dark deck.
+
+Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle. Bells catch within ±1.3, perches ±1.9; the moment to strike lasts about 0.2 s.
+
+| From > to | Top of target | Gap | Up | Reach | Spare |
+|---|---|---|---|---|---|
+| perch 0 (39, 47) > b1 | (50, 49.5) | 9.4 | +3.3 | 12.8 | 3.4 |
+| b1 > b2 | (60.5, 50) | 10.5 | +0.5 | 12.0 | 1.5 |
+| b2 > perch 1 | (71.5, 50.5) | 11.0 | -0.3 | 13.2 | 2.2 |
+| perch 1 > b3 | (81.5, 53) | 8.4 | +3.3 | 12.8 | 4.4 |
+| b3 > b4 | (92, 53.5) | 10.5 | +0.5 | 12.0 | 1.5 |
+| b4 > b5, **turns back** | (83, 55.8) | 9.0 | +2.3 | 10.1 (1.0 off for turning) | 1.1 |
+| b5 > b6 | (71.5, 56.3) | 11.5 | +0.5 | 13.2 | 1.7 |
+| b6 > perch 2 | (58.5, 55.5) | 13.0 | -1.6 | 15.4 | 2.4 |
+| perch 2 > **b6 again** | (71.5, 56.3) | 11.4 | +1.6 | 13.9 | 2.5 |
+| b6 > b7, swings ±1.5 in 3.33 s | (82.5, 56) | 11.0 (9.5-12.5) | -0.3 | 12.6 | 1.6 (3.1 to 0.1) |
+| b7 > b8, swings against it | (91, 55.5) | 8.5 (5.5-11.5) | -0.5 | 13.3 | 4.8 (7.8 to 1.8) |
+| b8 > end | (98, 57) | 7.0 | +0.7 | 13.0 | must brake: key held 0.35-0.55 s |
+
+- Trays: `step(43,42)`, `step(39,47)`, `step(58.5,55.5)`, `step(98,57)`. Bell with top T: `hang('bell', x, T+4.4, ..)`, trigger 1.3 x 1.2, `PogoTarget` 1.2, one note each.
+- Head under the branch: tightest 0.4, from perch 2.
+- A try begins with the first strike after a perch; before that a fall is only a fall. It ends when his feet are 4 under the last perch, or he stands on anything else. Back on the perch in under 0.5 s, no life lost. Feathers, time, falls, "without a fall" at the end.
+- Reuse `SwiftRoad` / `SwiftPerch` / `SwiftThorn`, with own saved fields and without the one-life rule.
+- Too easy: take away perch 2, then 1. Too hard: stop the swinging.
+- Prize: the torn house lights up, all bells ring once. No power.
+
+## (e) Coming back
+
+| From | Finds | Changed |
+|---|---|---|
+| Street, rope to (31.5, 13) | Boy's balcony from below; about 15 s to the hall | rope hangs, Rope Man's window lit, people's second lines; Dash makes the line a race |
+| Glass, over the scales | gates open, pans still tilt: gap 5.5, up 5.5, reach 11.1 | trays quickly down; house 8 lights at `birds_3` |
+
+## (f) Tests
+
+| # | Do | Pass |
+|---|---|---|
+| 1 | 10 s in the middle of every net, then fall in. **Also in today's town: proves or kills a1** | no life lost |
+| 2 | New player, net to market | < 40 s, 0 damage, names the Boy |
+| 3 | Great lift | up within 40 s of the market's end, never misses the basket |
+| 4 | Fall on purpose at 2, 4, 7, 9, 10, 11 | back in < 5, 5, 12, 12, 5, 9 s |
+| 5 | At each stop hide the game: "where next?" | 9 of 10 right |
+| 6 | Right along every net and deck to its end | nobody walks into nothing |
+| 7 | 60 s alone: log every foe | each inside its zone; pigeon never over y 42 |
+| 8 | Stand on each perch and bell path for 30 s, foes awake | no foe within 4 |
+| 9 | Hold right from fire to lift through T1 | her warning is seen whole; no damage |
+| 10 | Wax door at 67 %, 66 %; then leave three ways | shut, melts, always out |
+| 11 | "Point at the King's light" at hearth, upper fire, last hall | 4 of 5 each |
+| 12 | New players at the top of the lift | 3 of 5 go to the fire before the trays. If not: gate at x 82 |
+| 13 | Bell Line, good player | first finish after 15-80 falls; back in control < 0.5 s |
+| 14 | Walk, jump, fall below the line without striking | never put on a perch |
+
+## (g) Not verified
+- Nothing built or played. Turning loss, strike height and swinging are estimates on top of my rebuild.
+- a1 is computed, not seen.
+- T3: زيد wanted a net within 10 below. The high net is 23 below; the tray at (121.5, 40.5) right under her catches most falls [G].
+- T1 from the lift: whether a warning that fires behind a runner teaches anything.
+- The last tray jump brushes the hall floor with his head (reach 6.6, needs 3.4): works, feels like a bump.
+- Two lifts in one scene; a kiwi run on a flat deck beside an open edge (needs زيد's zone code from step 1).
+- The King's light: I checked where it stands, not whether it shows against the orange sky, nor whether far houses pass before it.
+- Size of hearth, prize and people beside each other on an 8-wide deck. No new picture was drawn.
+- Branch, hall and houses were checked as boxes, not dot by dot.

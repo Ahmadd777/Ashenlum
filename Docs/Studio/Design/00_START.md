@@ -1,0 +1,52 @@
+# Design, New Game to the end of the town (كريم, 2027-01-01)
+
+Read this page, then only the part you build. Where the files differ, **this page wins**, then `01_maps.md` for places, `02_foes.md` for numbers, `03_story.md` for words.
+Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). State: **designed and computed, not built, not played.** Every time and size is a first try until سلمى's testers have been through it.
+
+## What should be different for the player
+1. By minute 3 a person has told him what to do and why, and he has seen the light he is going to.
+2. He learns "less life, harder blows" by doing it: the bird that took five blows takes three.
+3. The town has people below, danger above. No foe before the lift.
+4. Each foe asks something else: wait / strike up / jump and turn / make her miss.
+5. The first boss: read which pan she wants, leap to the other, come down on her back.
+6. Two things for those who want to show off, both optional: The Bell Line (route) and Full Weight (the boss again, harder).
+
+## Order of building. One step, then play it, then the next
+
+| Step | What | Where it is written |
+|---|---|---|
+| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (test it first); nobody leaves his zone; lift knot only from inside the basket; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
+| 2 | **Emberfall:** four opening lines, Old Bird, the light, pigeon alone, bird takes 40, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
+| 3 | **Town ground.** `town_step3.txt` replaces the block "WHERE EVERYTHING HANGS" in `town.py`; it has run through the real painter and gives the lower picture of `town_before_after.png` | 01 c step 3 |
+| 4 | People, windows, lamps, hall | 01 c step 4, 03 e, h |
+| 5 | Foes of the town, wax door | 01 c, 02 g step 5 |
+| 6 | The Weigher | 02 d, g step 6, 03 f |
+| 7 | The Bell Line | 01 d |
+| 8 | Full Weight | 02 e |
+
+**Steps 1 and 2 first, then stop and let it be played.** Steps 7 and 8 wait until 1 to 6 have passed.
+
+## Settled where the three files still differ
+| Thing | Holds |
+|---|---|
+| Foe places in the town | 01: weaver (71.5, 44) `tied 5.25`, `width 5`; kiwi (99, 34) zone 86-100.5; weaver (122, 57) `tied .8`; kiwi (42, 32) zone 41-54; pigeon (47, 40) patrol 45-49, leash x 44-54, y 31-42. What 02 says about other places is out |
+| Scavenger behind the roots | x 171, zone **166-173**, because of the rim |
+| Strength +1 behind the wax door | way B: a saved field `bonusDamage` (in `GameRunProfile` and `RunSave`), added in `StrengthBonus`. Nothing else in the game moves |
+| Boy after the Weigher | (180, 61), not x 175 |
+| Baker, Washer | (60.2, 14.5), (59, 36) |
+| Perch 0, where the down-strike lesson may show again | (39, 47) |
+| How she begins | her back to him, `Next.`; then she turns, his pan rises, `Not heavy enough. You must leave.` Later tries: no words, start after 1 s |
+| Her irons | wherever she ends, when he leaves the scales and comes back they lie on the right pan |
+| Full Weight | no board: one toast with time, tries, life left. Torn to the three new things in 02 e |
+| Which King | the small frightened one (scene `Wax`). `Finish` keeps its place until `Wax` has a door: a later job, not in these steps |
+| The daughter | asked of Ahmad on 2027-01-01. Until he answers, the neutral words hold |
+
+## Checked by كريم himself
+Picture is 40 x 22.5 (`PixelFrame.cs`), the town's deep box, the wary King's clock, strength counted as level x own asset (`PlayerCombat.cs:124`). `check_town.py` was run again: 0 failures. Steps 3 and 7 were drawn with the real painter.
+Nobody in this department watched a video for these pages. What rests on other games comes from `Docs/study/watched.md` and `players_2.md`, with their own marks.
+
+## When testing finds something
+سلمى sends: where (scene, x, y), what the player did, what he said, how many of how many. We answer with changed numbers in these files and one line in the list below.
+
+| Date | Found | Changed |
+|---|---|---|
