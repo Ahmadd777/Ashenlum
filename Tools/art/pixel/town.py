@@ -160,7 +160,7 @@ book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=34., low
 c0, c1 = house('house_wicker', 88.5, 34); d0, d1 = house('house_lit', 62., 36.); bridge((d1, 36), (c0 - 8.2, 35), 1.6, .8); bridge((c0 - 3.6, 34.6), (c0, 34), .3, .2) if False else None
 e0, e1 = house('house_torn', 36., 33); bridge((e1, 33), (d0, 36), 3.); f0, f1 = house('house_clay', 113., 36.5); bridge((c1, 34), (f0, 36.5), 2.8)
 for x, y in ((121.5, 40.5), (116., 45.5), (122., 50.5), (115.5, 55.5), (100.2, 57.)): step(x, y)
-safety((34, 7.5), (76, 7.5), 3.); safety((76, 7.5), (85, 9), .8); safety((85, 9), (125, 9), 3.); step(80.5, 9.); [post(x, y) for x, y in ((34, 7.5), (76, 7.5), (85, 9), (125, 9))]
+safety((31.6, 8.3), (76, 7.5), 3.); safety((76, 7.5), (85, 9), .8); safety((85, 9), (125, 9), 3.); step(80.5, 9.); [post(x, y) for x, y in ((31.6, 8.3), (76, 7.5), (85, 9), (125, 9))]
 step(45.5, 20.); step(50.5, 25.); step(46.3, 29.8); step(26.5, 38); step(22.3, 27.)
 for x, y, o in ((46, 41, -6), (98, 48, -6), (18.5, 22, -6)): hang('washing', x, y, o, (0, 3))
 for x, y in ((54, 52), (55.8, 55), (76, 54), (98.5, 30), (28.5, 24)): hang('bell', x, y, -5, (12, 0)); ROPES.append((x, y))

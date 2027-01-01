@@ -1,0 +1,1 @@
+cd /c/Users/user/OneDrive/Desktop/Ashenlum; for i in $(seq 1 ${1:-60}); do grep -q "^END" Temp/rig/log.txt && break; sleep 3; done; cut -c1-${2:-700} Temp/rig/log.txt; tail -n 300 "$LOCALAPPDATA/Unity/Editor/Editor.log" | grep -aE "^[A-Za-z]*Exception" | sort | uniq -c

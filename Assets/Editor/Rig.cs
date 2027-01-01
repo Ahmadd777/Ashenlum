@@ -68,7 +68,7 @@ public static class Rig {
                 case "ready": while (Hero == null || UIState.Busy || GameManager.Instance.IsLoading) yield return null; yield return Wait(0.5f); break;
                 case "go": GameManager.Instance.GoToScene(p[1], p.Length > 2 ? p[2] : ""); yield return Wait(0.5f); break;
                 case "at": Put(new Vector2(F(p[1]), F(p[2]))); yield return Wait(0.3f); break;
-                case "hp": typeof(PlayerHealth).GetField("hp", Any).SetValue(Life, int.Parse(p[1])); yield return null; break;
+                case "hp": typeof(PlayerHealth).GetField("hp", Any).SetValue(Life, int.Parse(p[1])); GameManager.Instance.activeRun.currentHp = int.Parse(p[1]); yield return null; break;
                 case "wait": yield return Wait(F(p[1])); break;
                 case "hold": Keys(p[1]); yield return Wait(F(p[2])); Keys(""); yield return null; break;
                 case "shot": yield return Wait(0.1f); Shot(p[1]); yield return Wait(0.1f); break;
@@ -77,6 +77,14 @@ public static class Rig {
                 case "fight": yield return Fight(p[1], int.Parse(p[2]), p.Length > 3 ? F(p[3]) : 0f); break;
                 case "stand": yield return Stand(F(p[1])); break;
                 case "key": GameInput.PressNextFrame((KeyCode)Enum.Parse(typeof(KeyCode), p[1])); yield return Wait(0.1f); break;
+                case "talk":
+                    for (int line = 0; line < 20 && (DialogueManager.IsDialogueActive || line < 1); line++) {
+                        yield return Wait(2.2f);
+                        Log($"  {Words()}");
+                        UIInput.AdvanceFrame = Time.frameCount + 1;
+                        yield return Wait(0.2f);
+                    }
+                    break;
                 case "map": Log($"map {MapSeen()}"); break;
                 default: Log("no such order: " + p[0]); break;
             }

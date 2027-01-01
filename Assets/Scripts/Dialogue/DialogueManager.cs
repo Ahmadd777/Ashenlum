@@ -8,6 +8,7 @@ public class DialogueManager : MonoBehaviour {
 
     // Static so gameplay scripts can gate on it with no reference and no null check.
     public static bool IsDialogueActive { get; private set; }
+    public static float LastTalk { get; private set; } = -10f;
 
     [Header("UI")]
     [SerializeField] private GameObject dialoguePanel;
@@ -39,6 +40,7 @@ public class DialogueManager : MonoBehaviour {
         }
         Instance = this;
         IsDialogueActive = false;
+        LastTalk = -10f;
 
         dialoguePanel.SetActive(false);
         // Whole sentences are read as sentences.
@@ -183,6 +185,7 @@ public class DialogueManager : MonoBehaviour {
         yield return null;
 
         IsDialogueActive = false;
+        LastTalk         = Time.time;
         closeRoutine     = null;
 
         System.Action callback = finished;

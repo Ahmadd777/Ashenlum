@@ -27,3 +27,8 @@ for s in town['solids']:
 # One place to come back to between the arrival and the market's far end.
 back = [t for t in town['things'] if t['kind'] == 'return']; assert len(back) == 1; back[0].update(x=36., y=13., zone=[-.5, 74.5, 5., 17.5])
 json.dump(town, open(P, 'w', newline='\n')); print('town:', len(rest), 'pictures,', ends, 'upright nets')
+
+# The town's redraw brings back the passage picture with its black middle: the walls go in again.
+import runpy, os
+os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..')))
+runpy.run_path('Docs/Studio/Code/shaft_walls.py')
