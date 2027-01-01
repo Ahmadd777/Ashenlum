@@ -184,9 +184,13 @@ def frames(name, moves=None):
     for n, _, o in R:
         if o: print('  OUT OF THE CELL', name, n, o)
     return R
+def soot(im):  # Dima's table: the Weaver without purple. Every dot of an old colour becomes the new one, alpha stays
+    t = {bytes.fromhex(a): bytes.fromhex(b) for a, b in json.load(open(os.path.join(HERE, 'src', 'weaver_colours.json')))['colours'].items()}
+    o = im.copy(); o.putdata([(*t[bytes(q[:3])], q[3]) if bytes(q[:3]) in t else q for q in im.getdata()]); return o
 def put_out(name):
     j, O = old(name); R = frames(name); names = j['names'] + [n for n, _, _ in R]; G = O + [g for _, g, _ in R]; assert len(set(names)) == len(names); C, w, h = j['cols'], j['cw'], j['ch']; im = Image.new('RGBA', (C * w, h * -(-len(G) // C)))
     for i, g in enumerate(G): im.paste(g, (i % C * w, i // C * h))
+    if name == 'Weaver': im = soot(im)
     d = os.path.join(HERE, name); os.makedirs(d, exist_ok=True); im.save(os.path.join(d, name + '.png'), optimize=True); json.dump({**j, 'names': names}, open(os.path.join(d, name + '.json'), 'w')); print(name, im.size, len(j['names']), 'old +', len(R), 'new,', len(im.getcolors(9999)) - 1, 'colours'); return dict(zip(names, G))
 def look(name, moves, k=4):
     R = frames(name, moves); j = cellbox(name); C = 1900 // (j['cw'] * k); rows = -(-len(R) // C); o = Image.new('RGB', (C * j['cw'] * k, rows * j['ch'] * k), (122, 116, 128)); d = ImageDraw.Draw(o)

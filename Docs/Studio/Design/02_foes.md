@@ -25,7 +25,7 @@ Marks: **[R]** read in a file, **[C]** computed, **[G]** judgement. I played not
 
 | Foe | Question | Warning | Blow | Opening | Damage | Life, blows whole/cracked/burning | Speed |
 |---|---|---|---|---|---|---|---|
-| **Scavenger** (Emberfall only) | Let it strike first? | neck straight up, beak open, **.85** | stab .28 s, 5.2 ahead, does not turn | **1.17** | 20 | 9: **5/3/2** | 2.6 |
+| **Scavenger** (Emberfall only) | Let it strike first? | neck straight up, beak open, **.85** | stab .28 s, **reaches 3.9 (middle to middle)**, does not turn | **1.17** | 20 | 9: **5/3/2** | 2.6 |
 | **Pigeon** | Strike UP in time? | hangs over him, wings up, **.80** | falls at 12 | while it falls | 12 | 2: 1/1/1 | follows at 9 |
 | **Kiwi** | Jump, turn round? | beak up, red eye, **.75** | runs 10 through him at 16 | **.99** | 16 | 6: 3/2/2 | 2.5, run 16 |
 | **Weaver** | Make her miss? | thread shivers, wings spread, **.80** | falls at 26 on the PLACE | 1.25 | 14 | 12: 6/4/3 | fixed |
@@ -47,7 +47,7 @@ Kiwi: starts 9 away: .75 + .45 s before it reaches him; 1.5 high; a jump is abov
 
 | # | Foe, place | Zone | First seen | He learns | Why here |
 |---|---|---|---|---|---|
-| E1 | Scavenger, Emberfall x42 y5 | 26-56 | from x21 (21 away), facing left, head low to the floor; notices at 14. **It warns from 9 away, not 4.5** (only this one) | step back 1.2-2, answer | alone, flat, low hall. **Runner [C]:** the warning starts 9 away, he is thrown back by the body at .6, the beak comes at .91 and reaches him: he has seen the whole warning. Who stops, sees it strike the air and has 1.17 s |
+| E1 | Scavenger, Emberfall x42 y5 | 26-56 | from x21 (21 away), facing left, head low to the floor; notices at 14. **Its first warning comes from 9 away, later ones from 3.4 like all others** | **a step back is enough:** he strikes from about 3, steps back 1.2-2, the beak stops short, answer | alone, flat, low hall. **Runner [C]:** the warning starts 9 away, he is thrown back by the body at .6, the beak comes at .91 and reaches him: he has seen the whole warning. Who stops, sees it strike the air and has 1.17 s |
 | - | Hearth x63 | | | | no foe within 13 |
 | E2 | **Pigeon** x80 y13, hearth hall | 76-84 | from the hearth (17), circling in the tall light | strike up | was x121: now alone. NEEDS هالة: `Up + strike`, first time it hangs over him (she has 16 words spare) |
 | E3 | Scavenger **x126** y-6 | **118-133** | from the thorn steps, walking away, then it turns | E1 with thorns 7 behind his back | its partner overhead is gone |
@@ -147,6 +147,7 @@ Life 180, fall 24, sweep 20. [C] per 7.2 s a cracked man takes 11, a burning one
 |---|---|---|---|
 | 1 | 1 | leave town and Emberfall alone 60 s, log every foe | nobody off its ground |
 | 1b | 2 | new player runs at E1 without stopping, 5 times | 5 of 5 thrown back by the body for 0; hit by the beak only after the whole warning; afterwards he can say what hit him |
+| 1c | 2 | warning begins at 3 away; he goes to 4.0, 4.5 and 6, ten times each; then stays at 3 | 0 of 10 hit at each; 10 of 10 hit if he stays |
 | 2 | 2 | stand still 15 s before each foe | each warns and hits; all within 5 s |
 | 3 | 2 | masher, whole, on E1 | loses 20 or more; scavenger dies at 1.6 s +-.2 |
 | 4 | 2 | right answer x10: whole, cracked | 2 openings, 1 opening; no damage in 9 of 10 |
@@ -173,9 +174,11 @@ Afterwards the owner plays. Nothing replaces that.
 
 | What | Old -> new |
 |---|---|
-| Scavenger prefab | `hp 6->9`, `knockbackStrength 6->2`, `playerStopCheckRange 2.82->4.5`, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->`**`0 with push`** |
+| Scavenger prefab | `hp 6->9`, `knockbackStrength 6->2`, `playerStopCheckRange 2.82->`**`3.4`**, **`lungeForce 5->1.5`**, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->`**`0 with push`** |
 | `EnemyHitbox`, new switch `push` | on touch only `ApplyHitRecoil` (2 units in .2 s) and a dull knock. **Not** through `TakeDamage(0)`: that would make him safe for 1 s and the beak would miss. At most once in .5 s |
-| `ember_kiwi_1` only | `playerStopCheckRange` 9 |
+| `ember_kiwi_1` only | new field `firstWarnRange` 9 in `BasicEnemyAI`: used instead of `playerStopCheckRange` until its first blow is over, then never again; back after a rest or a death |
+
+**Why 1.5 (question from آدم, 6 of 6 hit after stepping back to 4.5):** the beak's box ends 3.13 ahead, his half body is .33, the lunge carries `lungeForce` x .28 s [R]. With 5 that is 1.4: he is hit up to 4.9. With 1.5 it is .4: hit up to **3.9**, safe from 4.0 [C]. He strikes from about 3, so one step of 1.2 saves him, and he has .91 s for it. `playerStopCheckRange` must stay under 3.9, or the bird pecks the air in front of somebody who stands still. If the drawn beak still looks longer than that, the picture is shortened, not the rule.
 | Scavenger x123 | to **x126**, zone 114-133 -> **118-133**, patrol 124-131 |
 | Scavenger new | `ember_kiwi_4`, x171, zone 166-175 |
 | Pigeon prefab | `hp 4->2`, `chaseSpeed 3.5->9`, `recoverSpeed 4->8`, `recoverDuration 2->1`, blow `20->12`, `BodyHit 15->6` |

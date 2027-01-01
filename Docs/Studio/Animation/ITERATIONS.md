@@ -112,3 +112,5 @@ Numbers: old pictures identical in all three sheets, no loose dots. Outline chan
 44. Kiwi, run: four pictures between hers (6.4 dots each instead of 12.8); clip loops, because the code runs .66 s and hers ended at .60.
 45. Kiwi, new: turn, notice, hurt, dead. First versions had toes under the floor and the glint out of the cell; both mended.
 Numbers, Kiwi: run into skid changes .36 of the outline (before .50); heel on the ground at 9.0, 8.1, 8.8, 10.9 (rolls off) over 19 dots of way; skid feet on the same dots from .03 to .58. End of the warning into the run still .63.
+46. Skid: ديما's braced legs. My in-between pictures keep her legs dot for dot and move only the body. First try: ribs hung in a black gap over the legs; thigh added, ribs within one dot of hers.
+47. Sleeping bird: gold of the wing one step darker. Feather edges: first as outlines, looked like cracks; now flat pale tips with a shadow under them, old creases gone where the colour is, upper rim of the wing stepped.

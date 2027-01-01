@@ -1,0 +1,10 @@
+{
+ "sheet": "Weaver",
+ "name": "soot",
+ "colours": {
+  "231521": "1a1513",
+  "55304a": "43342c",
+  "9c6474": "c9a878"
+ },
+ "rule": "every dot of the old colour becomes the new one, alpha stays; colours not named stay"
+}

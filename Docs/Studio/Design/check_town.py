@@ -5,7 +5,7 @@ BODY=.33; H=1.48; HC=2.2; bad=0
 def say(ok,*a):
     global bad; bad+=not ok; print('ok ' if ok else 'BAD',*a)
 half=dict(house_clay=3.5,house_wicker=4,house_lit=4,house_torn=3.75,market=8.5)
-topof=dict(house_clay=3.94,house_wicker=5.7,house_lit=5.7,house_torn=5.49,market=5.49); under=3.75
+topof=dict(house_clay=3.94,house_wicker=5.7,house_lit=8.7,house_torn=5.49,market=5.49); under=3.75
 H_=[('house_clay',33,13),('market',66.5,14.5),('house_clay',91,13.5),('house_wicker',8,19.5),('house_torn',36,33),('house_lit',62,36),('market',93,34),('house_clay',113,36.5)]
 N={'arrival':((0,11.5),(29.2,11.5),3.2,2.2,3.03),'market net':((32,9),(87.2,13),2.6,2.2,3.03),'high net':((101,30.5),(125,30),2.2,2.2,3.03),
    'bridge 1':((36.5,13),(49.5,13),2.2,1.1,1.48),'bridge lit A':((66,36),(70.1,35.5),.5,.6,.9),'bridge lit B':((72.9,35.5),(76.3,35.2),.4,.6,.9),'bridge torn':((39.75,33),(58,36),3.,1.1,1.48),'bridge right':((101.5,34),(109.5,36.5),1.2,1.1,1.48)}

@@ -5,6 +5,7 @@ a0, a1 = house('house_clay', 33., 13); b0, b1 = house('market', 66.5, 14.5); bri
 book['lifts'].append(dict(name='Little lift', wheel=[54.1, 27.], gap=1.9, high=17., low=13., knot=[54.1, 20.])); ROPES.append((54.1, 28.))
 book['lifts'].append(dict(name='Lift', wheel=[80.5, 44.], gap=1.9, high=36., low=15., knot=[80.5, 17.8]))
 c0, c1 = house('market', 93., 34); d0, d1 = house('house_lit', 62., 36.); bridge((66, 36), (70.1, 35.5), .5, .6); bridge((72.9, 35.5), (76.3, 35.2), .4, .6); [(post(x, y), ROPES.append((x, y))) for x, y in ((70.1, 35.5), (72.9, 35.5), (76.3, 35.2))]
+book['solids'] = [s for s in book['solids'] if not s['name'].startswith('roof house_lit')]   # picture only: from this roof he could jump into the middle of the Bell Line
 e0, e1 = house('house_torn', 36., 33); bridge((e1, 33), (d0, 36), 3.); f0, f1 = house('house_clay', 113., 36.5); bridge((c1, 34), (f0, 36.5), 1.2)
 house('house_clay', 91., 13.5); house('house_wicker', 8., 19.5)
 for x, y in ((121.5, 40.5), (116., 45.5), (122., 50.5), (115.5, 55.5), (122., 33.5)): step(x, y)

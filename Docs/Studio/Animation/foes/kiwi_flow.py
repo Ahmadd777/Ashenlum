@@ -11,11 +11,15 @@ K = dict(__name__='kiwi_more', __file__=f'{DIMA}/kiwi.py'); exec(src[:src.index(
 # ---- the old names that are drawn better: the foot that comes through goes high and wide behind the standing leg, so the two never lie on each other
 ST = [(6, 0, 0), (2, 0, 0), (-2, 0, 0), (-6, 0, 0), (-10.6, 3.4, -48), (3, 4.5, -15)]
 def walk(i): n, f = ST[i], ST[(i + 3) % 6]; j = i % 3; return kiwi(n[:2], (f[0] - (2 if f[0] > -9 else 0), f[1]), (.6, .2, .3)[j], (-2, 0, 1)[j], (14.4 - j * 1.4, (15, 15.6, 16)[j]), (-20, -23, -26)[j], toes=(n[2], f[2]), neck=-1.2, grains=((5, 9),) if i == 1 else ((3, 5),) if i == 2 else ((0, 1),) if i == 3 else ())
-F = (15, 0), (-3, 0)                                      # where both feet stand through the whole skid: they do not move while the rest of it does
-def skid(**k): a = dict(near=F[0], far=F[1], toes=(20, 12)); a.update(k); return kiwi(**a)
+# the skid: her own two cells of the last delivery (heels down, claws up). Between them only the body moves: her legs are laid under it, dot for dot, so the two legs never change
+FIX = Image.open(f'{HERE}/src/Kiwi_dima_fix7.png').convert('RGBA'); hers = lambda i: np.array(FIX.crop((i % 6 * 58, i // 6 * 38, i % 6 * 58 + 58, i // 6 * 38 + 38))); CUT = 42      # past this column: flying dirt
+def braced(legs=17, dust=0, **k):                         # the body alone, then her legs; over the body where they are leg, under it elsewhere
+    keep = K['leg']; K['leg'] = lambda p, hip, foot, near, toe=0: near and p.tube([(hip[0], hip[1] - 1.6), (3, 9.2), (7.4, 8.2)], 4.2, 1.9, K['Q2']); im = image(kiwi(near=(14, 0), far=(3, 0), **k)); K['leg'] = keep; x0, y0 = OX - 22 + 3, OY - 8 - 26; a = np.array(im.crop((x0, y0, x0 + 58, y0 + 38))); h = hers(legs)
+    if not dust: h[:, CUT] = 0; h[34, 29:34] = 0
+    m = np.zeros((38, 58), bool); m[26:, 15:CUT + 1] = h[26:, 15:CUT + 1, 3] > 0; m[:29, 33:] = False; m[24:26, 24:28] = (h[24:26, 24:28, :3] == (0xa8, 0x8f, 0x6c)).all(2)
+    skin = (h[..., 0] > 0x50) & m; put = m & (skin | (a[..., 3] == 0)); a[put] = h[put]; a[30:35, CUT + 1:] = np.where(h[30:35, CUT + 1:, 3:] > 0, h[30:35, CUT + 1:], a[30:35, CUT + 1:]) if dust else a[30:35, CUT + 1:]; return a
 BETTER = {'walk_1': lambda: walk(1), 'walk_4': lambda: walk(4),
- 'skid_0': lambda: skid(bob=2.6, tilt=17, head=(6.6, 20.6), ha=10, gape=1, raise_=.8, neck=-1.4, grains=((20, 3), (24, 7), (27, 2), (17, 9), (29, 9), (23, 11), (31, 5)), splint=((22, 5, 2), (27, 4, 2), (30, 0, 1))),
- 'skid_1': lambda: skid(bob=3., tilt=-10, head=(15, 9.6), ha=-34, gape=.5, raise_=.25, toes=(4, 4), neck=2.4, grains=((24, 1), (29, 3)), splint=((27, 4, 1),))}
+ 'skid_0': lambda: hers(16), 'skid_1': lambda: hers(17)}
 # ---- new
 RUN = [((4.6, 0), 2), ((-9.4, 2.6), -42), ((-13.4, 7), -112), ((12.6, 3.2), 12)]         # between her four: 6.4 dots a picture, 25 ms each = 256 dots a second
 def run(i): n, f = RUN[i], RUN[(i + 2) % 4]; return kiwi(n[0], f[0], (.1, 1.1)[i % 2], -6, ((12.4, 15), (12.4, 14.6))[i % 2], (-5, -5)[i % 2], long=1.03, toes=(n[1], f[1]), neck=.2, grains=((-3, 8), (-11, 8), (-18, 5)) if i % 2 == 0 else ((-1, 10), (-7, 7), (-16, 9)))
@@ -25,11 +29,11 @@ NEW = {**{f'run_{i + 4}': (lambda i=i: run(i)) for i in range(4)},
  'warn_4': lambda: kiwi(**W, bob=1, tilt=15, head=(7.6, 20.6), ha=37, gape=1, raise_=1.2, neck=-1.6, glint=True, grains=((5, 4),)),
  'warn_5': lambda: kiwi((3, 0), (-10, 0), 3, 4, (8.4, 17.6), 12, gape=.5, raise_=.8, neck=1.6, glint=True),                                     # down it comes, the spark still on the beak
  'skid_2': lambda: kiwi((6, 3), (-6, 1.6), 1.6, 8, (10.4, 17.4), 2, gape=.4, raise_=.4, toes=(24, -20), neck=-.4, grains=((-6, 6), (-13, 8))),      # from the run: the near leg shoots ahead
- 'skid_3': lambda: skid(bob=3.4, tilt=6, head=(10.6, 17.6), ha=-8, gape=.9, raise_=.5, toes=(14, 8), neck=.6, grains=((20, 5), (25, 9), (28, 1), (32, 3)), splint=((24, 3, 2), (30, 5, 1))),
- 'skid_4': lambda: skid(bob=3.6, tilt=-5, head=(14.4, 12), ha=-28, gape=.7, raise_=.3, toes=(8, 6), neck=2.2, grains=((22, 3), (27, 6), (31, 1)), splint=((25, 2, 1),)),
- 'skid_5': lambda: skid(bob=2., tilt=-3, head=(13.6, 13.4), ha=-26, raise_=.1, toes=(0, 0), neck=1.4),
- 'skid_6': lambda: kiwi((9, 3), (-3, 0), 1.4, -2, (13.4, 13.6), -26, raise_=0, toes=(-16, 0), neck=1.),                                      # it steps back under itself
- 'skid_7': lambda: kiwi((3, 0), (-6, 2.4), 1., -5, (13.6, 12.6), -34, toes=(0, -18), neck=1.),
+ 'skid_3': lambda: braced(16, 1, bob=3., tilt=15, head=(13, 17.4), ha=-4, gape=.9, raise_=.5, neck=0, grains=((29, 8), (34, 5))),
+ 'skid_4': lambda: braced(17, 1, bob=3.2, tilt=9, head=(14.4, 15.6), ha=-28, gape=.5, raise_=.15, neck=2, grains=((34, 3),)),
+ 'skid_5': lambda: braced(17, 0, bob=2.4, tilt=6, head=(15, 16), ha=-27, raise_=.1, neck=1.4),                     # the dirt has fallen, the body comes up
+ 'skid_6': lambda: kiwi((14, 0), (-3, 3), 1.8, 0, (12.8, 13.8), -28, toes=(0, -24), neck=1.),                                       # one leg, then the other, back under itself
+ 'skid_7': lambda: kiwi((7, 2.6), (-7, 0), 1., -5, (13.4, 12.8), -36, toes=(-18, 0), neck=1.),
  'turn_0': lambda: kiwi((4, 0), (-5, 0), 1.2, 4, (-1.6, 19.6), -12, long=.86, neck=1.6, d=-1, raise_=.3),                                    # drawn in the NEW direction: the head still looks where it came from
  'turn_1': lambda: kiwi((2, 3.4), (-4, 0), .8, 8, (4, 21), -22, long=.74, toes=(-18, 0), neck=.4, raise_=.5),
  'turn_2': lambda: kiwi((6, 0), (-5, 3.), .6, 2, (11, 18.4), -14, long=.9, toes=(0, -20), neck=-.6, raise_=.3, grains=((-4, 6),)),
@@ -62,7 +66,9 @@ def old(): j = json.load(open(f'{DIMA}/Kiwi.json')); im = Image.open(f'{DIMA}/Ki
 def put_out():
     j, G = old(); O = dict(G); x0, y0 = OX - j['px'], OY - 8 - j['py']; cut = {}; w, h = j['cw'], j['ch']
     for n, f in {**BETTER, **NEW}.items():
-        im = image(f()); b = im.getbbox()
+        im = f()
+        if isinstance(im, np.ndarray): G[n] = im; continue
+        im = image(im); b = im.getbbox()
         if b[0] < x0 or b[1] < y0 or b[2] > x0 + w or b[3] > y0 + h: cut[n] = (b[0] - x0, b[1] - y0, x0 + w - b[2], y0 + h - b[3])
         G[n] = np.asarray(im.crop((x0, y0, x0 + w, y0 + h)))
     names = list(G); c = j['cols'] * 2; o = np.zeros((-(-len(names) // c) * h, c * w, 4), np.uint8)

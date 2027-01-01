@@ -35,10 +35,18 @@ Ground at x 164-175 checked: flat, y -6, roof y 10 [R `Temp/geo`]. The shaft is 
 | E-c | Pigeon E2 | (80, 13), patrol 76-84. Notices at 9; fire x 63 is 13 away, Old Bird x 66 is 10 away | roof at 25 | nobody is attacked at the fire |
 | E-d | Scavenger E3 | **x 126, zone 118-133, patrol 124-131** (was 123, 116-133) | who jumps the thorns lands at x 118: then 8 units of room, not 3-5 | nobody is struck within 1 s of landing |
 | E-i | **Thorns** (round 1) | see "The thorns" below | he met them falling, they lay under the picture | test 15 |
-| E-e | Town shows itself early, pictures only | `washing` from (165.8, 8); `bell` at (172.5, 10); rope x 182 from y 10 to -24 with a `tray` at (182, -12); order -5 | One room early | asked before the jump, he says "houses / things that hang" |
-| E-f | Warm light from below | lights at (179.5, -14) and (179.5, -26), radius 12, f2b85a | hole = way on | jumps within 5 s |
+| E-e | Town shows itself early, pictures only | `washing` from (165.8, 8); `bell` at (172.5, 10); rope x 182 from y 10 to **-23.5** with a `tray` at (182, -12); order -5 | One room early | asked before the jump, he says "houses / things that hang" |
+| E-f | Warm light from below | **one light** at (179.5, -14), radius **9**, f2b85a. (The second one is out: it would go out in front of his eyes when the scenes change.) Further down the light is painted, see "The fall" | hole = way on | jumps within 5 s |
 | E-g | Old Bird | (66, 5), right of the fire (its picture covers about 60-66) | هالة | |
 | E-h | King's light | see "The King's light" below | | |
+
+**The fall into the town (round 1: about 1.5 s of pure black).** Not wanted. Only the moment of the change has to be dark, and it needs far less. He sees 15 above his feet and 7.4 under them, so everything higher than 17 above the middle of the passage (y -41) or lower than 10 under it can be seen without showing at the change.
+
+| Who | What |
+|---|---|
+| سامر, `throat.py` `abbey_town` | d = units under the middle. Roots stay readable down to **d -17** (today they are as good as black from about -26), their under sides with a thin warm rim, warmer the deeper. From **d 10** (today 16.6) the warm light of the town on the wood, first a few dots, then rings; at d 11-16 one rope and the edge of a tray. Between -17 and 10 nothing but night, as now |
+| آدم, `ThroatBuilder.FromEmberfall` | `dark` 12.5 -> **24**, as the lit passages have it: the town is loaded earlier, so nothing waits in the dark. Falling 24 units takes 1.2 s |
+| Result [C] | black for about 4.5 units, **.25 s** |
 
 **The thorns, made new (round 1).** What happened [logged]: he ran off the step at x 100 (feet -2) at about 13/s and came down at x 104.8. The thorns begin at 104. The bank is 4 wide, a runner needs 5. They also lie 3 under the bank, so they enter the picture only while he falls.
 
@@ -94,7 +102,7 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 - **Flat deck for the kiwi: yes, cheap.** The dark house (88.5) becomes a second `market` piece. The same house as below, but dark and empty: that is the point of it. The sagging bridge behind it shrinks to 8.
 - **Weaver seen from the first bridge: no.** The picture ends at x 64, y 26; she hangs at (71.5, 44). Dropped.
 - **For زيد:** a weaver can be struck while she hangs. Her beak is 5.8 over the left bridge (3.8 over the tray at T3); a full jump with an up-strike reaches 10.4.
-- **For هالة:** her rule "no foe within 14 of a speaker" cannot hold at the upper fire. Washer (59, 36): kiwi zone ends 5 away, pigeon 5, weaver 12.5. None of them may leave its zone.
+- **For هالة:** her rule "no foe within 14 of a speaker" cannot hold at the upper fire. Washer (58.5, 36): kiwi zone ends 4.5 away, pigeon 4.5, weaver 13. None of them may leave its zone.
 
 ### Map (one sign = 2.5 units; `b` bell, `v` basket, `k` knot, `H` window, `p` Boy, `*` fire, `u` net, `~` bridge, `-` tray, `0 1 2` perches, `G` end of the line)
 ```
@@ -175,7 +183,8 @@ After it: bake the map, play tests 1-6.
 | Boy | (34.5, 13), legs over the edge; after the Weigher (180, 61) |
 | Baker | (60.2, 14.5), left of her window so that it stays visible. Table at 58.6 |
 | Rope Man | (74, 14.5). His short rope: new piece, from (74.8, 14.5) down to y 10, ends in the haze over the net |
-| Washer | (59, 36); fire stays (62.6, 36) |
+| Washer | **(58.5, 36)**, free of the fire's left wing; the deck begins at 58, so no further. Fire stays (62.6, 36) |
+| The lit house, 3 higher (نور) | Its roof stops being ground: **delete `roof house_lit 62.0`**, do not raise it. From the new ridge (44.7) a jump of 7.2 reaches the second bell (60.5, 50) and perch 1, past the first part of the Bell Line; from the old one (41.7) it did not. No way uses this roof [C: `check_town.py` with the new height, 0 failures] |
 | Hall, floor y 61, fire 107.2 unchanged | **counter** 110.4-113.2; **nails** on the wall 117.5-119.6, y 62.5-67, 6 x 10 (takes the place of the carved bird at 118.5); **stones** 120.4-122.8; **coats** 123.8-126.8, hooks at y 64.5 (carved bird at 124.7 goes). The hatch 113.6-117.4 stays free |
 | Last hall | stool at (184.5, 61) before the window 186 |
 
@@ -271,6 +280,7 @@ Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle
 | 12 | New players at the top of the lift | 3 of 5 go to the fire before the trays. If not: gate at x 82 |
 | 13 | Bell Line, good player | first finish after 15-80 falls; back in control < 0.5 s |
 | 15 | Emberfall: run right from the hearth without stopping, 5 times; then a new player | 5 of 5 stand before the lip unhurt; the new player says "thorns" before he jumps, 0 life lost |
+| 17 | Fall into the town 5 times, film it | never more than .3 s (18 pictures of 60) without anything but him; no jump at the change; also on the first start of the game |
 | 16 | Arrive in the town with 25 life, stand 60 s on the market; then die at the first weaver | 0 life lost; wakes on the market; back at her in < 20 s |
 | 14 | Walk, jump, fall below the line without striking | never put on a perch |
 

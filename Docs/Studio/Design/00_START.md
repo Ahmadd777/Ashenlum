@@ -30,11 +30,11 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 | Thing | Holds |
 |---|---|
 | Foe places in the town | 01: weaver (71.5, 44) `tied 5.25`, `width 5`; kiwi (99, 34) zone 86-100.5; weaver (122, 57) `tied .8`; kiwi (42, 32) zone 41-54; pigeon (47, 40) patrol 45-49, leash x 44-54, y 31-42. What 02 says about other places is out |
-| Body of a ground bird | pushes, costs 0. Only the beak hurts |
+| Body of a ground bird | pushes, costs 0. Only the beak hurts, and a step back saves him: it reaches 3.9 |
 | Scavenger behind the roots | x 171, zone **166-173**, because of the rim |
 | Strength +1 behind the wax door | way B: a saved field `bonusDamage` (in `GameRunProfile` and `RunSave`), added in `StrengthBonus`. Nothing else in the game moves |
 | Boy after the Weigher | (180, 61), not x 175 |
-| Baker, Washer | (60.2, 14.5), (59, 36) |
+| Baker, Washer | (60.2, 14.5), **(58.5, 36)**. The roof of the lit house behind her is picture only (01 c step 4) |
 | Perch 0, where the down-strike lesson may show again | (39, 47) |
 | How she begins | her back to him, `Next.`; then she turns, his pan rises, `Not heavy enough. You must leave.` Later tries: no words, start after 1 s |
 | Her irons | wherever she ends, when he leaves the scales and comes back they lie on the right pan |
@@ -59,3 +59,6 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | First bird x 37: struck while running, not noticed | **The design had halved it, not solved it.** Body pushes for 0, warning from 9 away, `Strike` stands over the bird (02 b, c, g). Checklist 1, 2. يزن: the knock of the body and the blow of the beak must sound different |
 | | Roots x 163: "Jump in" while shut | Words only after `hook_seen` (03 b). Checklist 19 |
 | | Does not know why he goes on, what the sparks are, what the bird gave him | Already answered in step 2 (Old Bird; bird and E5) and step 4 (Baker). Nothing changed: ask again after step 2. Checklist 4, 14 |
+| 01-01, repairs of round 1 | Step 1 holds: net 0 lost in 12 s at 3 places, a death after the market returns him to the market | Nothing |
+| | First bird: stepping back to 4.5 is still hit, 6 of 6 | **A step back is enough.** `lungeForce` 5 -> 1.5, `playerStopCheckRange` 3.4; the 9 only for its first warning (02 g step 2) |
+| | Fall into the town: about 1.5 s pure black | Not wanted. .3 s at most (01 b "The fall") |

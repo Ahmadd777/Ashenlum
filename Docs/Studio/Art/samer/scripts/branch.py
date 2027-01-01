@@ -3,9 +3,7 @@
 import os, sys; sys.dont_write_bytecode = True
 from dots import *; from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, *['..'] * 5)); OUT = os.path.join(os.path.dirname(HERE), 'Town')
-TOOLS = f'{ROOT}/Tools/art/pixel'; sys.path.append(TOOLS)
-import worlds as w
-sys.path[:] = [p for p in sys.path if os.path.abspath(p or '.') != TOOLS]      # the project has a town.py too, and it WRITES when imported: its folder must not stay on the path
+import worlds_copy as w          # a copy: no script of the project is ever imported from here
 OLD = f'{ROOT}/Assets/Sprites/Pixel/Places/Town/'; D = 16
 BK = '150b12 20131a 2a1a21 38232a 553430 82503a b8703f 4a4347 635a59 a87d57 74503f 34191e 2e161b 3f2125 6b3a31 a8573a 1d0d12 f0a848 fff3d0 46282b 5c3936 6d483f'.split()      # 0 crack .. 4 lit 5 6 the edge | 7 8 ash | 9 10 rope | 11 12 13 wall 14 15 light on wood 16 ink | 17 18 lamp | 19 20 21 the wall lower down, where the evening comes back off the floor
 KN = ((576, 60, 24, 12), (992, 84, 28, 15), (1408, 50, 21, 11), (1790, 24, 12, 7), (2330, 22, 13, 6), (250, 34, 10, 6))                    # knots: x, y, rx, ry
@@ -92,6 +90,7 @@ def post():
     for y in (26, 62, 98): b = m & (s.yy >= y) & (s.yy < y + 13); s.put(b, 10); s.put(b & ((s.yy - y + (s.xx - 8) // 5) % 4 < 2), 9); s.put(b & (s.xx > 20), 10); s.put(m & (s.yy == y + 13), 0); s.put(m & (s.yy == y - 1), 0)          # wound with rope where it once split
     for a, b in (((15, 42), (17, 58)), ((18, 78), (16, 94)), ((14, 114), (17, 126))): s.line([a, b], 0, 1, m)
     for y0, y1 in ((0, 12), (128, 142)): c = (s.yy >= y0) & (s.yy < y1) & (s.xx > 2) & (s.xx < 30); s.put(c, 14); s.put(c & (s.xx > 20), 13); s.put(c & (s.yy < y0 + 2), 6); s.put(c & (s.yy >= y1 - 2), 0); nail(s, 10, y0 + 5, c)
+    low = (s.yy > 111) & (s.yy < 140); o = s.a.copy(); [s.a.__setitem__(low & (o == k), v) for k, v in ((12, 21), (13, 10), (14, 10), (0, 21))]          # lighter where he walks past
     s.a[al & (s.a < 0)] = 0; saw(s, 'door_post', al)
 def throats():                                           # the two passages were painted with the old rings: the same bark goes on in them
     os.makedirs(f'{OUT}/throats', exist_ok=True)

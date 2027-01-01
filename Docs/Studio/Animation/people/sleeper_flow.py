@@ -2,15 +2,28 @@
 #   python3 sleeper_flow.py        -> people/SleepingBird.png, .json, Clips_sleeper.json, the checks
 #   python3 sleeper_flow.py look   -> /tmp/t/sb.png
 import sys, os, json; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../../..')); sys.path.insert(0, f'{ROOT}/Tools/art/pixel')
-import numpy as np; from PIL import Image; from scipy import ndimage as nd
+import numpy as np; from PIL import Image, ImageDraw; from scipy import ndimage as nd
 real = os.makedirs; os.makedirs = lambda *a, **k: None; import puppet as P; os.makedirs = real
 W, H0, TOP = 105, 65, 17; H = H0 + TOP; N = P.N; S = P.S; SRC = Image.open(f'{HERE}/src/EmberfallScenery.png').convert('RGBA'); OLD = np.array(SRC.crop((50, SRC.height - 31 - 65, 155, SRC.height - 31)))
 C = lambda s: np.array([[int(q[i:i + 2], 16) for i in (0, 2, 4)] for q in s.split()], 'u1')
-WARM = dict(wing=C('241a20 40262a 6e3b30 a15f3c cf9452 f0cb84'), body=C('241a20 3a2a2e 634a44 957458 c8a77c ecd8ae'), neck=C('2a2026 4c3a3c 83695c b59a7c dcc6a0 f8ecd0'), crest=C('4a1c1c 7a2a20 b04426 dc6c2c f39c40 ffd070'), bone=C('2a1c1a 5a3a22 92602c c98a3a eeb852 ffe49a'))
+WARM = dict(wing=C('241a20 40262a 6e3b30 a15f3c b97a46 cf9452'), body=C('241a20 3a2a2e 634a44 957458 c8a77c ecd8ae'), neck=C('2a2026 4c3a3c 83695c b59a7c dcc6a0 f8ecd0'), crest=C('4a1c1c 7a2a20 b04426 dc6c2c f39c40 ffd070'), bone=C('2a1c1a 5a3a22 92602c c98a3a eeb852 ffe49a'))
+# rows of feathers across the wing, tail first so that the next row lies on it: (tip, which way it points, width, length). They come with the colour: stone has none
+ROWS = [[((17, 47.6), 140), ((20, 52.6), 150), ((26, 56.6), 165)], [((32, 36.8), 155), ((32.6, 42.6), 152), ((36, 48.4), 156), ((42, 53.4), 165), ((49, 57.4), 175)], [((48, 31.2), 172), ((47.6, 36.8), 162), ((50, 42.6), 158), ((55, 48.), 162), ((61, 52.6), 170)]]
+def feathers(L):                                            # 0 nothing, 1 the flat of a feather, 2 the shadow under its tip, 3 the pale flat edge of the tip
+    im = Image.new('L', (W, H)); d = ImageDraw.Draw(im)
+    for row in ROWS:
+        for (x, y), a in row[::-1]:
+            a = np.deg2rad(a); ux, uy = np.cos(a), np.sin(a); x, y = L((x, y), float(np.clip((74 - x) / 62, .1, 1))); f = lambda o, l, w: [(round(x + o * ux + b * ux - c * uy), round(y + o * uy + b * uy + c * ux)) for b, c in ((-l, -w), (-3, -w), (-.8, -w * .62), (0, 0), (-.8, w * .62), (-3, w), (-l, w))]
+            d.polygon(f(1, 9, 3.4), fill=2); d.polygon(f(0, 9, 3.4), fill=3); d.polygon(f(-2, 7, 3.), fill=1)
+    q = np.array(im)
+    for v in (2, 3, 1, 2, 3):                               # single dots left over between two feathers take what lies round them
+        lab, n = nd.label(q == v, np.ones((3, 3))); z = np.bincount(lab.ravel())
+        for y, x in np.argwhere((lab > 0) & (z[lab] < 4)): b = np.bincount(q[max(y - 1, 0):y + 2, max(x - 1, 0):x + 2].ravel(), minlength=4); b[v] = 0; q[y, x] = b.argmax()
+    return q
 EDGE = C('f0903c ffc860 fff0b8'); EYE, PUP = C('ffb83c')[0], C('1a1418')[0]
 SLEEP = [(76, 50), (88, 47), (95, 38), (93, 26), (84, 19), (74, 19), (66, 24)]; BREATH = [(76, 49), (88, 45), (96, 35), (93, 22.6), (84, 15.6), (74, 16), (66, 21)]
 MID = [(76, 49), (88, 44), (92, 32), (88, 19), (79, 9), (70, 5), (62, 7)]; UP = [(76, 49), (86, 43), (88, 31), (83, 20), (76, 10), (72, .5), (67, -7)]; EAST = [(76, 49), (86, 43), (88, 31), (84, 20), (78, 10), (76, .5), (79, -7)]
-def bird(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=0., glow=0., gape=0.):       # ang: turns the head (beak up is plus); d: -1 looks the other way; wing: lifts off the floor; col: how far the colour has run, 0..1; glow: how bright its edge
+def bird(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=0., glow=0., gape=0., plain=False):       # ang: turns the head (beak up is plus); d: -1 looks the other way; wing: lifts off the floor; col: how far the colour has run, 0..1; glow: how bright its edge
     D = P.Dots(W, H); y = lambda p: (p[0], p[1] + TOP); tag = {}
     def part(k, f): a = D.n; f(); [tag.__setitem__(i, k) for i in range(a + 1, D.n + 1)]
     up = lambda p, k=1.: (p[0], p[1] + TOP - breath * k)
@@ -18,7 +31,7 @@ def bird(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=
     part('body', lambda: D.bone(up((38, 50), .4), up((66, 46), .6), 13 + breath * .3, 17 + breath * .5, 'ash', amb=.12))
     L = lambda p, k: (p[0] - wing * .25 * k, p[1] + TOP - breath * (1. if p[1] < 50 else .3) - wing * k)
     part('wing', lambda: D.flat([L(*q) for q in (((70, 34), .2), ((52, 31), .5), ((30, 38), .8), ((8, 55), 1), ((2, 62), 1), ((22, 58), .7), ((44, 60), .4), ((66, 58), .1), ((76, 48), 0))], 'ash', 8, amb=.14))
-    [D.crease([L((66 - i * 9, 36 + i * 3), .4), L((56 - i * 11, 46 + i * 2.6), .5), L((34 - i * 9, 57 + i), .7)], .8, -.28) for i in range(4)]; [D.crease([L((60 - i * 8, 33 + i * 3.4), .5), L((48 - i * 9, 40 + i * 3.6), .6)], .7, .16) for i in range(4)]
+    plain or [D.crease([L((66 - i * 9, 36 + i * 3), .4), L((56 - i * 11, 46 + i * 2.6), .5), L((34 - i * 9, 57 + i), .7)], .8, -.28) for i in range(4)]; plain or [D.crease([L((60 - i * 8, 33 + i * 3.4), .5), L((48 - i * 9, 40 + i * 3.6), .6)], .7, .16) for i in range(4)]
     n = [y(q) for q in neck]; hx, hy = n[-1]; a = np.deg2rad(ang); co, si = np.cos(a), np.sin(a)
     t = lambda p: (hx + d * (co * (p[0] - 66) - si * (p[1] - 24)), hy + si * (p[0] - 66) + co * (p[1] - 24))      # the head as it lies on its back, hung on the end of the neck
     part('neck', lambda: D.tube(n, [6.4 - i * .5 for i in range(7)], 'ash', amb=.14)); part('head', lambda: D.bone(t((66, 24)), t((61, 26)), 5, 4, 'ash', amb=.16))
@@ -27,11 +40,14 @@ def bird(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=
     eye == 'shut' and D.crease([t((61, 25)), t((65, 26))], .6, -.6)
     (ux, uy), (vx, vy) = n[4], n[5]; l = np.hypot(vx - ux, vy - uy); ux, uy = (vx - ux) / l, (vy - uy) / l; nx, ny = -uy * d, ux * d; m_ = lambda p: (vx - (p[0] - 74) * ux - (p[1] - 19) * nx, vy - (p[0] - 74) * uy - (p[1] - 19) * ny)      # the crest sits on the nape and goes where the neck goes
     part('crest', lambda: [D.flat([m_((70 + i * 3 + e[0], 16 + e[1])) for e in ((0, 0), (3 + crest * (2 - i), -8 + i * 2 - crest * 3), (5, 0))], 'ash', 1, amb=.1) for i in range(3)])
-    c = D.done(); im = np.zeros((H, W, 4), 'u1'); on = c >= 0; im[on, 3] = 255; key, sh = c // N, c % N; ash = P.KEYS.index('ash'); cold = {**{i: COLD[i] for i in range(N)}}
+    c = D.done(); im = np.zeros((H, W, 4), 'u1'); on = c >= 0; im[on, 3] = 255; key, sh = c // N, c % N
+    if plain: return sh
+    ash = P.KEYS.index('ash'); cold = {**{i: COLD[i] for i in range(N)}}
     for i in range(N): im[on & (key == ash) & (sh == i), :3] = COLD[i]; im[on & (key != ash) & (sh == i), :3] = P.TABLE[P.KEYS.index('bone'), i]
     if col > 0:
         part_ = D.part.reshape(H, S, W, S).transpose(0, 2, 1, 3).reshape(H, W, S * S); own = np.zeros((H, W), 'i4')
         for Y, X in zip(*np.nonzero(on)): b = np.bincount(part_[Y, X]); b[0] = 0; own[Y, X] = b.argmax()
+        q = feathers(L); sh = bird(neck, ang, d, breath, wing, crest, eye, col, glow, gape, True); wing_ = next(i for i, k in tag.items() if k == 'wing'); out = (q > 0) & ~on & (np.arange(H)[:, None] < TOP + 54) & nd.binary_dilation(own == wing_, np.ones((3, 3)), 1); own[out] = wing_; sh[out] = 4; m = own == wing_; sh[m & (q == 2)] -= 1; sh[m & (q == 3)] += 1; sh = np.clip(sh, 0, 5)
         yy, xx = np.mgrid[0:H, 0:W]; rag = np.array([0, 3, 1, 4, 2, 5, 1, 3, 0, 4, 2])[((yy + TOP) // 3 + xx // 9) % 11] * .011; way = np.full((H, W), 9.)
         q = np.array(n); seg = np.argmin(np.stack([np.hypot(xx - u, yy - v) for u, v in [n[i] * np.array(1 - k) + n[i + 1] * np.array(k) if 0 else (n[i][0] * (1 - k) + n[i + 1][0] * k, n[i][1] * (1 - k) + n[i + 1][1] * k) for i in range(6) for k in (0, .25, .5, .75)]]), 0) / 23.
         for i, k in tag.items():
@@ -39,8 +55,8 @@ def bird(neck=SLEEP, ang=0., d=1, breath=0., wing=0., crest=0., eye='shut', col=
             if k in ('wing', 'body'): way[m] = np.clip((xx[m] - (yy[m] - TOP - 48) * .7) / 80., 0, 1) * .55
             if k == 'neck': way[m] = .5 + seg[m] * .42
             if k != 'floor':
-                w = m & (way + rag < col * 1.05); im[w, :3] = WARM['neck' if k == 'head' else k][sh[w]]
-                e = m & ~w & (way + rag < col * 1.05 + .03 * (glow > 0)) | w & (way + rag > col * 1.05 - .03 * glow) & (col < 1); im[e, :3] = EDGE[np.clip(sh[e] // 2, 0, 2)]
+                w = m & (way + rag < col * 1.05); im[w, :3] = WARM['neck' if k == 'head' else k][sh[w]]; im[w, 3] = 255
+                e = m & ~w & (way + rag < col * 1.05 + .03 * (glow > 0)) | w & (way + rag > col * 1.05 - .03 * glow) & (col < 1); e &= im[..., 3] > 0; lab, _ = nd.label(e, np.ones((3, 3))); e &= np.bincount(lab.ravel())[lab] > 2; im[e, :3] = EDGE[np.clip(sh[e] // 2, 0, 2)]
     if eye != 'shut':
         ex, ey = t((62.4, 24.6)); X, Y = int(round(ex)), int(round(ey)); im[Y - 1:Y + 2, X - 1:X + 2, :3] = PUP; im[Y - 1:Y + 1, X - 1 if d > 0 else X:X + 1 if d > 0 else X + 2, :3] = EYE if eye == 'open' else C('fff0b8')[0]; im[Y, X, :3] = PUP if eye == 'open' else EYE
     return im

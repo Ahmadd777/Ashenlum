@@ -1,0 +1,373 @@
+{
+ "ropes": [
+  {
+   "was": "hang_589",
+   "file": "hang_621",
+   "at": [
+    36.4375,
+    27.375
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_565",
+   "file": "hang_597",
+   "at": [
+    66.4375,
+    28.875
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_253",
+   "file": "hang_285",
+   "at": [
+    88.4375,
+    48.375
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_221",
+   "file": "hang_253",
+   "at": [
+    61.9375,
+    50.375
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_269",
+   "file": "hang_301",
+   "at": [
+    35.9375,
+    47.375
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_117",
+   "file": "hang_117",
+   "at": [
+    112.9375,
+    50.875
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_223",
+   "file": "hang_223",
+   "at": [
+    121.4375,
+    44.25
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_184",
+   "file": "hang_184",
+   "at": [
+    115.9375,
+    49.25
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_63",
+   "file": "hang_63",
+   "at": [
+    121.9375,
+    54.25
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_24",
+   "file": "hang_24",
+   "at": [
+    115.4375,
+    59.25
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_823",
+   "file": "hang_855",
+   "at": [
+    80.4375,
+    12.75
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_647",
+   "file": "hang_679",
+   "at": [
+    45.4375,
+    23.75
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_567",
+   "file": "hang_599",
+   "at": [
+    50.4375,
+    28.75
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_490",
+   "file": "hang_522",
+   "at": [
+    46.2375,
+    33.55
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_359",
+   "file": "hang_391",
+   "at": [
+    26.4375,
+    41.75
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_535",
+   "file": "hang_567",
+   "at": [
+    22.2375,
+    30.75
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_195",
+   "file": "hang_227",
+   "at": [
+    53.9375,
+    52.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_147",
+   "file": "hang_179",
+   "at": [
+    55.7375,
+    55.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_163",
+   "file": "hang_195",
+   "at": [
+    75.9375,
+    54.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_517",
+   "file": "hang_539",
+   "at": [
+    98.4375,
+    30.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_643",
+   "file": "hang_675",
+   "at": [
+    28.4375,
+    24.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": "hang_307",
+   "file": "hang_339",
+   "at": [
+    80.4375,
+    45.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_742",
+   "file": "hang_774",
+   "at": [
+    80.4375,
+    17.8
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_368",
+   "file": "hang_400",
+   "at": [
+    82.3375,
+    41.2
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_467",
+   "file": "hang_499",
+   "at": [
+    76.2375,
+    35.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_165",
+   "file": "hang_165",
+   "at": [
+    134.5375,
+    59.55
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": "hang_165",
+   "file": "hang_165",
+   "at": [
+    169.3375,
+    59.55
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  },
+  {
+   "was": null,
+   "file": "hang_403",
+   "at": [
+    55.9975,
+    41.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": null,
+   "file": "hang_163",
+   "at": [
+    107.9975,
+    48.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": false
+  },
+  {
+   "was": null,
+   "file": "hang_355",
+   "at": [
+    78.5375,
+    44.0
+   ],
+   "order": -9,
+   "follow": 0.0,
+   "used": true
+  }
+ ],
+ "near": [
+  {
+   "was": "near_dark",
+   "file": "near_dark_1",
+   "at": [
+    26.5,
+    45.875
+   ],
+   "order": 50,
+   "follow": -0.16
+  },
+  {
+   "was": "near_dark",
+   "file": "near_dark_2",
+   "at": [
+    68.5,
+    42.875
+   ],
+   "order": 50,
+   "follow": -0.16
+  },
+  {
+   "was": "near_dark",
+   "file": "near_dark_3",
+   "at": [
+    106.5,
+    19.875
+   ],
+   "order": 50,
+   "follow": -0.16
+  }
+ ],
+ "roof": {
+  "name": "roof house_lit 62.0",
+  "add": [
+   0,
+   3.0
+  ]
+ }
+}

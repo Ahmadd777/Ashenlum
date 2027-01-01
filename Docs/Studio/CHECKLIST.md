@@ -32,9 +32,9 @@ Who: D كريم design, P آدم programming, A نور art, Y يزن animation a
 | 14b | After the opening, does a new player say by himself that he climbs to bring the fire back for his daughter? **Ask only once design step 2 is in the game** | D, T | Not built (reason chosen by the owner, 2027-01-01, passed on by كريم) | owner |
 | 15 | Is a new thing seen safely before it is needed, with nothing else attacking? | D | No: thorns x 102, then a bird | A12, B 4 |
 | 16 | After a death, can he say what he would do differently? | D | No at the town porch: could not tell what hit him | B 3 |
-| 17 | From death back to the same place under 20 s, nothing to gather again? | D | No: from the town back to Emberfall | B 3 |
-| 18 | Does no safe-looking ground kill? | P | **No: town net x 34-76, 3 of 3** | round 1 |
-| 19 | Does what is shut look shut, and no text says "go" before it is open? | D, P | No: roots x 163 | B 4, round 1 |
+| 17 | From death back to the same place under 20 s, nothing to gather again? | D | Half: the market is a fire now; a death before it still goes to Emberfall | B 3 |
+| 18 | Does no safe-looking ground kill? | P | Net x 34-76 repaired (0 lost, 3 of 3). **No: left end of the arrival net, x 4** | round 1 |
+| 19 | Does what is shut look shut, and no text says "go" before it is open? | D, P | Words repaired; نادين still struck the shut roots for 3 turns | B 4, round 1 |
 | 20 | One sentence of what happens in each room, and two ways through? | D | ? | B 4 |
 | 21 | Do the hands do something else at least every 90 s? | D, T | ? | A15 |
 | 22 | In the first five minutes, something he sees and cannot reach yet? | D, A | ? | A16 |

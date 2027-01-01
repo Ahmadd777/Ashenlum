@@ -175,7 +175,17 @@ def house(name, kind, rx, ry, wide, lit=False, two=False):
     if name == 'house_wicker': c = s.poly([(a + 16, up + 9), (a + 31, up + 9), (a + 30, up + 40), (a + 27, up + 50), (a + 24, up + 43), (a + 20, up + 52), (a + 17, up + 38)], 7); s.put(c & (s.xx == a + 21), 0); s.put(c & (s.xx == a + 18), 8); s.put(c & (s.xx == a + 27), 0)
     if name == 'house_clay': [line([(b - 24 + j * 4, up + 11), (b - 24 + j * 4, up + 22 + 5 * (j % 2))], 1) for j in range(3)]; s.oval(b - 20, up + 30, 5, 6, 1); s.oval(b - 21, up + 29, 2, 3, 3)
     if name == 'house_torn': line([(b - 12, up + 10), (b - 6, up + 34)], 1, 3); line([(b - 12, up + 10), (b - 7, up + 33)], 3)
-    s.clean(3, 1); s.save(f'{OUT}/{name}.png')
+    s.clean(3, 1); lift(s, name, up, xs, rx, ry, a, b); s.save(f'{OUT}/{name}.png')
+def lift(s, name, up, xs, rx, ry, a, b):                 # where he walks, the evening comes back off the deck: every colour one step lighter and calmer, so that his cloak stands out (measured by outline.py)
+    old = s.a.copy(); swap = lambda m, t: [s.a.__setitem__(m & (old == k), v) for k, v in t.items()]; low = (s.yy < up) & (old >= 0)
+    for i, x in enumerate(xs):
+        r1, r2 = (rx, ry) if i == 0 else (rx * .86, ry * .9); y = up + 14 - r2 * .55; u = (s.xx - x) / r1; body = low & (np.abs(u) < 1.02); d = np.hypot(s.xx - x, s.yy - y - r2 * .10); door = body & (d < r1 * .33 + 3)
+        if name == 'house_clay' or i: w = body & (s.yy > y - .40 * r2 + 3 * (1 - u ** 2)); swap(w & (s.yy > y - .40 * r2 + 34 * np.clip(u - .7, 0, 1)), {0: 12, 1: 12}); swap(w, {12: 13}); swap(w & door, {0: 2, 1: 2, 2: 3, 3: 4})
+        else:
+            w = body & (s.yy > up - 36); eave = (old == 0) & (s.yy < up - 24) & ~door; straw = (old > 0) & (s.yy < up - 24); eave &= s.move(straw, 0, 1) | s.move(straw, 0, 2); swap(w & ~eave, {0: 2, 1: 2, 2: 3}); swap(w & eave, {0: 1})
+            if name == 'house_lit': lamp = door & (d < r1 * .33 + .8); s.a[lamp] = old[lamp]
+            if name in ('house_wicker', 'market'): swap(door, {0: 1, 1: 7, 7: 8}); k = door & (s.yy < up - 20) & (old == 0); s.a[k] = 1
+    s.a[low & (s.yy >= up - 15) & (old == 1) & ((s.xx < a + 6) | (s.xx > b - 7))] = 2          # the two posts
 def houses(): house('house_wicker', 'wicker', 45, 58, 128); house('house_lit', 'wicker', 45, 58, 128, lit=True); house('house_clay', 'clay', 42, 50, 112); house('house_torn', 'torn', 44, 56, 120)
 def market(): house('market', 'wicker', 44, 56, 272, two=True)
 # THE SMALL THINGS: same sizes, same points to hang by and to stand on

@@ -135,13 +135,15 @@ Accent in the warning: Scavenger draws in at .66 and throws wings and beak open 
 - `Dead`: once, last picture stays.
 - `PullUp`: when `DoDive` ends, then Fly. `Struck` then `Tumble` (loop) while it falls dead, `Dead` when it touches: lowest dot is 7 dots (0.44 units) under its middle.
 
+**Weaver colours:** soot with an ochre edge (ديما), no purple. `foes/Weaver/Weaver.png` is the sheet for the game; the table is `foes/src/weaver_colours.json`. Only colours changed.
+
 **Weaver** plays through `SpriteClips`, whose slots are all equally long: `foes/Clips_weaver.json` has the frame list (a picture that stays stands in it twice), frame time and loop for `hang, tell, dive, stuck, climb`, and the new `mend` and `hurt`. `mend`: the thread in her beak is in the picture; play it while nobody is within 15. `hurt` is .18 s; only while she hangs or is stuck.
 
 Distances walked: one round of Walk and of Chase is 24 dots = 1.5 units as before (1.5 u/s and 2.6 u/s). Other speed: end = 150 / speed.
 
 ## Kiwi (round 4). Programmer: آدم
 `foes/Kiwi/Kiwi.png, .json`, `foes/Clips_kiwi.json` (hundredths), made by `foes/kiwi_flow.py`, filmed by `foes/preview_kiwi.py` (`kiwi.mp4`: today's, ديما's, this one, on one path). NOT tried in Unity.
-- Built on ديما's new Kiwi: cell 58 x 38, px 22, py 26, her 20 names in her order, then 31 new ones. Four of hers are redrawn: `walk_1`, `walk_4`, `skid_0`, `skid_1`; the other 16 are the same dots. Running her `kiwi.py` or the old `small_foes.py` over it undoes this. The cell is smaller than the one in the game today (84 x 44): the hit shape has to be made again from the new pictures.
+- Built on ديما's new Kiwi: cell 58 x 38, px 22, py 26, her 20 names in her order, then 31 new ones. `walk_1`, `walk_4` are redrawn; `skid_0`, `skid_1` are her last ones (legs braced, `foes/src/Kiwi_dima_fix7.png`); the other 16 are the same dots. This sheet is the one for the game. Running her `kiwi.py` or the old `small_foes.py` over it undoes this. The cell is smaller than the one in the game today (84 x 44): the hit shape has to be made again from the new pictures. **In `skid_0`, `skid_1`, `skid_3`, `skid_4` the hit shape stops at column 42 of the cell (`skid_5` has no dirt): what lies beyond is flying dirt (and the tip of the beak, which need not count).**
 - `PrepareAttack/Prepare` .75 = `attackWindup .75`. Beak up and glinting from .21 to the last picture; head goes down to aim at .68.
 - `Attack/attack` is now a **loop** of .20 (it was a single run): the code runs for `pictureLead .06 + attackDuration .6` = .66 s, so a clip of .60 would stand still at 16 u/s for the last .06. One round is 51.2 dots = 3.2 units. Another speed: end = 320 / speed.
 - `Skid`: start it in the frame in which the speed is set to 0. Both feet stand still in the pictures from .03 to .58 and the body swings over them, so it fits the dead stop of today's code. Do not let him slide along under it.
@@ -179,6 +181,7 @@ Files: `people/<Name>.png, .json` (OldBird, Boy, Baker, RopeMan, Washer), `peopl
 - Replaces sprite `sleeper` of EmberfallScenery. Cell 105 x 82, pivot in the middle of the lower edge as before; 17 rows higher than the old sprite (room for the neck), so same place, same size. First picture = the old one, dot for dot.
 - `sleep` (one picture: it does not breathe, so that its first breath is an event), `wake` 4000 once, `awake` loop 12180, for good. After a load with the bird already woken: start with `awake`.
 - ms 0 of `wake` = the picture in which he kneels. Sparks that cross (0-600) and the twenty that jump out (3000) are NOT in the sheet: effects. His bigger flame at 2200 is HeroHot.
+- The feather edges and the darker gold of the wing arrive with the colour; the grey picture has neither.
 - At 5410 of `awake` it looks to the roots (x 164).
 - To check in the scene: the raised head is about 77 dots over its floor; in my preview the ledge above lies at about 62. Draw the bird before the ledge, or move it. Its exact place is not checked.
 

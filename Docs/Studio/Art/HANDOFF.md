@@ -93,3 +93,19 @@ Menu, save slots, shop with the merchant, inventory. Send نور real screens of
 - `dima/Kiwi.png`: only `skid_0` and `skid_1` changed (legs braced ahead). If `flesh.py` makes their hit shape, cut it at column 42 of the cell: what lies beyond is flying dirt, not the bird.
 - `samer/Town/`: `house_wicker`, `house_torn`, `house_lit`, `house_clay`, `market`, `door_post`. Lighter behind the hero, whose cloak was lost there. Same names, sizes and transparency. Import these six again if the town is already in.
 - **Kiwi: the sheet for the game is the one in `Docs/Studio/Animation` (يزن), not `dima/Kiwi.png`.** It holds ديما's pictures and تالا's new movements. Ours over it would lose them.
+
+# Fifth delivery: corrections from the first real screens, 2027-01-01
+Judged on `Docs/Studio/Test/real_screens_1`. The new pictures are composed, not yet seen in Unity. See `samer/real_fixes_before_after.png`.
+
+## Town: take `samer/Town/` again, together with delivery three
+- **Ropes: replace all `hang_*` and `near_dark*` in one go from `samer/Town/ropes.json`** (`was` -> `file`, place, order). Some old names now mean another rope, so a half replacement hangs the wrong ones. Decoration ropes are paler, the ones he uses stay dark (`used`).
+- The old ropes stopped up to 1.8 units short. In `town.py`, `und()`: 64.2 becomes 66.2. Three new ropes at (56.06, 41), (108.06, 48), (78.6, 44).
+- `house_lit`: the lit window now stands above the stone wings of the fire. The roof is higher, and it is picture only: **delete `roof house_lit 62.0`** (كريم, 01_maps.md part c, step 4), or a jump from the ridge skips part of the Bell Line.
+- Take away the washing at (18.5, 18.94): its left end hangs on nothing.
+- The Washer is partly hidden by the left wing: she stands at (58.5, 36), as far left as the deck allows (كريم).
+
+## The fall into the town
+- `samer/Town/throats/Emberfall_Town.png` -> `Places/Throats/`. Same size and place, after كريم's numbers: roots readable to d -17, pure night, the town's light from d 10. Goes with the earlier loading of the town.
+
+## Weaver
+- Purple is gone: soot body, pale ochre edge. Colour table: `dima/weaver_colours.json`. The sheet for the game comes from يزن with these colours.
