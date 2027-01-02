@@ -12,7 +12,7 @@ for n in ('Assembly-CSharp', 'Assembly-CSharp-Editor'):
         elif l.startswith('-refout:'): l = f'-refout:"{d}/{n}.ref.dll"'
         elif n.endswith('Editor') and 'Assembly-CSharp.ref.dll' in l: l = f'-r:"{d}/Assembly-CSharp.ref.dll"'
         out.append(l)
-    if n.endswith('Editor'): out += [f'"{p}"' for b, p in new.items() if not glob.glob('Assets/**/' + b, recursive=True)]   # new files: editor code only
+    out += [f'"{p}"' for b, p in new.items() if not glob.glob('Assets/**/' + b, recursive=True) and ('using UnityEditor' in open(p, encoding='utf-8-sig').read()) == n.endswith('Editor')]   # new files
     open(f'{d}/{n}.rsp', 'w', encoding='utf-8').write('\n'.join(out))
     r = subprocess.run([U + 'NetCoreRuntime/dotnet.exe', U + 'DotNetSdkRoslyn/csc.dll', '/noconfig', f'@{d}/{n}.rsp'], capture_output=True, text=True)
     bad = [x for x in (r.stdout + r.stderr).splitlines() if 'error ' in x]; worst |= r.returncode
