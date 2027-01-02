@@ -451,7 +451,7 @@ public class GameManager : MonoBehaviour {
             return;
         }
 
-        AbilityGetUI.Show(info.icon, info.DisplayName, info.description);
+        AbilityGetUI.Show(info.icon, info.DisplayName, info.Description);
     }
 
     public void GrantAbility(ActiveAbility ability) {

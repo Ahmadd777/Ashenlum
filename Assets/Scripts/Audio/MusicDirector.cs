@@ -88,6 +88,22 @@ public class MusicDirector : MonoBehaviour {
         instance.Swap(ref instance.ember, null, 0f, 1f, 1f);
     }
 
+    // The track goes, the place stays: whoever won knows it before the gate opens.
+    public static void Silence(float fade) {
+        if (instance?.track != null) instance.track.FadeTo(0f, fade, false);
+    }
+
+    // A hole in the music, for a moment that has to be quiet: 12 dB down, and back.
+    public static void Dip() => dipAt = Time.unscaledTime;
+
+    private static float dipAt = -9f;
+    private static float Dipped {
+        get {
+            float t = Time.unscaledTime - dipAt;
+            return t < 0.05f ? Mathf.Lerp(1f, 0.25f, t / 0.05f) : t < 0.45f ? 0.25f : Mathf.Lerp(0.25f, 1f, (t - 0.45f) / 0.5f);
+        }
+    }
+
     private void Awake() => SceneManager.sceneLoaded += Arrived;
     private void OnDestroy() => SceneManager.sceneLoaded -= Arrived;
     private void Start() => Arrived(SceneManager.GetActiveScene(), LoadSceneMode.Single);
@@ -164,10 +180,12 @@ public class MusicDirector : MonoBehaviour {
         private float target, speed;
         private bool ending;
         private readonly float loudest;
+        private readonly bool tune;
 
         public Loop(GameObject on, AudioClip clip, float length, UnityEngine.Audio.AudioMixerGroup group) {
             Name = clip.name;
             this.length = length;
+            tune = group == SoundManager.Instance.MusicGroup;
             loudest = group == SoundManager.Instance.MusicGroup ? MusicVolume : 1f;
             for (int i = 0; i < 2; i++) {
                 pair[i] = on.AddComponent<AudioSource>();
@@ -196,7 +214,7 @@ public class MusicDirector : MonoBehaviour {
         public bool Tick() {
             Level = Mathf.MoveTowards(Level, target, speed * Time.unscaledDeltaTime);
             // An ear hears equal steps in power, not in volume.
-            foreach (AudioSource s in pair) s.volume = Level * Level * loudest;
+            foreach (AudioSource s in pair) s.volume = Level * Level * loudest * (tune ? Dipped : 1f);
 
             if (ending && Level <= 0f) {
                 foreach (AudioSource s in pair) Destroy(s);

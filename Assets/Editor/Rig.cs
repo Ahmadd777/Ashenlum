@@ -80,7 +80,10 @@ public static class Rig {
                 case "film": yield return Film(p[1], F(p[2]), p.Length > 3 ? p[3] : "", p.Length > 4 ? F(p[4]) : 0.1f); break;
                 case "fight": yield return Fight(p[1], int.Parse(p[2]), p.Length > 3 ? F(p[3]) : 0f); break;
                 case "stand": yield return Stand(F(p[1])); break;
+                case "duel": yield return Duel(F(p[1]), p.Length > 2 ? F(p[2]) : 1f); break;
+                case "weigh": yield return Weigh(p[1], int.Parse(p[2]), F(p[3])); break;
                 case "key": GameInput.PressNextFrame((KeyCode)Enum.Parse(typeof(KeyCode), p[1])); yield return Wait(0.1f); break;
+                case "page": UIInput.AdvanceFrame = Time.frameCount + 1; yield return Wait(0.1f); break;
                 case "talk":
                     for (int line = 0; line < 20 && (DialogueManager.IsDialogueActive || line < 1); line++) {
                         yield return Wait(2.2f);
@@ -154,6 +157,118 @@ public static class Rig {
             yield return null;
         }
         Keys("");
+    }
+
+    // The Weigher's mind. weigh <how> <part> <seconds>: her life is held in that part, his is filled up before every string.
+    // cross: always to the other pan. left, right: always the same step. fool: crosses until she has tapped twice, then stays. foolstep: the same with a step.
+    // With -gap or -rim behind it he waits on that side of his pan. The log says from where she looked which way, and where she landed.
+    private static IEnumerator Weigh(string how, int part, float seconds) {
+        Weigher she = Object.FindFirstObjectByType<Weigher>();
+        Scales scales = Object.FindFirstObjectByType<Scales>();
+        if (she == null || scales == null) { Log("no Weigher here"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        SpriteRenderer shadow = null;
+        foreach (SpriteRenderer r in she.GetComponentsInChildren<SpriteRenderer>(true)) if (r.name == "Shadow") shadow = r;
+        FieldInfo hers = typeof(MireMotherHealth).GetField("hp", Any), his = typeof(PlayerHealth).GetField("hp", Any);
+        int whole = (int)hers.GetValue(she.Health);
+        string doing = "", mind = "", clip = "", story = "", waits = how.EndsWith("-gap") ? "gap" : how.EndsWith("-rim") ? "rim" : "";
+        how = how.Split('-')[0];
+        int answers = 0;
+        float began = 0f, stuck = 0f, since = Time.time, away = 0f;
+        int pan = 0, life = 100;
+        Vector2 stood = Spot;
+        bool warned = false;
+        while (Time.time - since < seconds) {
+            hers.SetValue(she.Health, Mathf.RoundToInt(whole * (part == 1 ? 0.9f : part == 2 ? 0.5f : 0.2f)));
+            if (she.Doing != doing) {
+                if (doing != "") Log($"{how} {part} {doing} {N(Time.time - began)} s, stuck {N(stuck)}, cost {life - Life.CurrentHP}, from pan {pan} x {N(stood.x)} to {scales.SideOf(Spot.x)} x {N(Spot.x)}{(Spot.y < scales.Top(scales.SideOf(Spot.x)) - 1f ? " UNDER" : "")}, '{mind}' -> '{she.Mind}'{story}");
+                doing = she.Doing; mind = she.Mind; warned = mind.Contains("warned"); began = Time.time; stuck = 0f; story = ""; pan = scales.SideOf(Spot.x); stood = Spot;
+                his.SetValue(Life, 100); life = 100; away = 0f;
+            }
+            if (clips.Now != clip) {
+                clip = clips.Now;
+                story += $" {clip}@{N(Time.time - began)}";
+                if (clip.StartsWith("squat")) { story += $"[looks {(clips.transform.localScale.x > 0f ? "right" : "left")} from {N(she.transform.position.x)}, he {N(Spot.x)}]"; if (doing == "Drop" && warned && part > 1) answers++; }
+                if (clip == "land") story += $"[lands {N(she.transform.position.x)}]";
+            }
+            if (clip is "land" or "stuck" or "stuck_long" or "outwitted") stuck += Time.deltaTime;
+
+            // In the net under the pans she does not reach him: nothing counts from there.
+            if (Spot.y < scales.Top(scales.SideOf(Spot.x)) - 2.5f) { story += $" NET@{N(Time.time - began)}"; int here = scales.SideOf(Spot.x); Put(new Vector2(scales.Centre(here), scales.Top(here) + 1.2f)); }
+
+            float want = 0f; bool jump = false;
+            bool falls = shadow.enabled && doing.Contains("Drop"), still = falls && shadow.color.a > 0.9f;
+            float mark = shadow.transform.position.x;
+            bool mine = falls && scales.SideOf(mark) == scales.SideOf(Spot.x);
+            if (how is "cross" or "fool") {
+                if (mine && away == 0f && !(how == "fool" && warned)) away = scales.SideOf(Spot.x) == 0 ? 1f : -1f;
+                if (away != 0f) {
+                    float goal = scales.Centre(away > 0f ? 1 : 0);
+                    if ((goal - Spot.x) * away <= 0f) want = 0f;
+                    else { want = away; jump = Mathf.Abs(Spot.x - 152f) < 3.2f; }
+                }
+            } else if (still && mine) {
+                float way = how == "right" ? 1f : -1f;
+                if (how == "foolstep" && warned) way = 1f;
+                if ((Spot.x - mark) * way < 3.3f) want = way;
+            }
+            if (!falls && (doing == "" || waits != "")) {
+                // Back to the middle of his pan, so that there is room on both sides, or to the side asked for.
+                int on = scales.SideOf(Spot.x);
+                float middle = scales.Centre(on) + (waits == "" ? 0f : waits == "gap" == (on == 0) ? 4f : -4f);
+                if (Mathf.Abs(middle - Spot.x) > 0.6f) want = Mathf.Sign(middle - Spot.x);
+            }
+            keys = new PlayerInput.Scripted { move = new Vector2(want, 0f), jump = jump };
+            yield return null;
+        }
+        Keys("");
+        hers.SetValue(she.Health, whole);
+        Log($"{how} {waits} {part}: {answers} answers in {N(seconds)} s");
+    }
+
+    // The whole fight, to her end or his: out from under the shadow, over the sweep, and blows while she rests. skill: how often he sees what comes (0 to 1), over 1: as 1, and his life is filled up again, to see the end.
+    private static IEnumerator Duel(float seconds, float skill) {
+        Weigher she = Object.FindFirstObjectByType<Weigher>();
+        Scales scales = Object.FindFirstObjectByType<Scales>();
+        if (she == null || scales == null) { Log("no Weigher here"); yield break; }
+        SpriteClips clips = she.GetComponentInChildren<SpriteClips>();
+        SpriteRenderer shadow = null;
+        foreach (SpriteRenderer r in she.GetComponentsInChildren<SpriteRenderer>(true)) if (r.name == "Shadow") shadow = r;
+        FieldInfo hers = typeof(MireMotherHealth).GetField("hp", Any);
+        float began = Time.time, shown = 0f, blow = 0f, hop = 0f, leap = 0f, dark = -9f, darkSince = 0f, darkAt = 0f, side = 0f, across = 0f, over = 0f; string clip = ""; int hurt = 0, life = Life.CurrentHP, nets = 0; bool sees = true, under = false;
+        var cost = new Dictionary<string, int>();
+        while (Time.time - began < seconds && Life.CurrentHP > 0 && she != null && (int)hers.GetValue(she.Health) > 0) {
+            if (Life.CurrentHP < life) { hurt += life - Life.CurrentHP; string by = she.Doing + "/" + clips.Now; cost[by] = (cost.TryGetValue(by, out int c) ? c : 0) + life - Life.CurrentHP;
+                Log($"  hit at {N(Time.time - began)} by {by}: she {hers.GetValue(she.Health)} at {N(she.transform.position.x)}, he {N(Spot.x)} {N(Spot.y)}, shadow last {N(Time.time - dark)} s ago at {N(darkAt)}, it lay {N(dark - darkSince)} s, '{she.Mind}'");
+                if (skill > 1f && Life.CurrentHP < 50) typeof(PlayerHealth).GetField("hp", Any).SetValue(Life, 100); }
+            life = Life.CurrentHP;
+            if (shadow.enabled) { if (Time.time - dark > 0.2f) darkSince = Time.time; dark = Time.time; darkAt = shadow.transform.position.x; }
+            if (clips.Now != clip) { clip = clips.Now; if (clip.StartsWith("squat") || clip.StartsWith("draw") || clip.StartsWith("peck_draw") || clip.StartsWith("hop_tell")) sees = UnityEngine.Random.value < skill;
+                // The sweep crosses the pan in a quarter second: he has to be up before it starts.
+                if (sees && clip.StartsWith("draw")) leap = Time.time + (clip == "draw" ? 0.34f : 0.13f);
+                if (sees && (clip.StartsWith("peck_draw") || clip.StartsWith("peck_turn") || clip.StartsWith("peck_next"))) { leap = Time.time + (clip == "peck_draw" ? 0.2f : 0.05f); across = Mathf.Sign(she.transform.position.x - Spot.x); over = Time.time + 0.65f; } }
+            if (leap > 0f && Time.time > leap) { leap = 0f; hop = Time.time + 0.45f; }
+            int on = scales.SideOf(Spot.x); float apart = she.transform.position.x - Spot.x, want = 0f; bool strike = false;
+            bool net = Spot.y < scales.Top(on) - 2.5f;
+            if (net && !under) nets++;
+            under = net;
+            bool rests = clip.StartsWith("stuck") || clip.StartsWith("spent") || clip.StartsWith("count") || clip == "outwitted";
+            if (shadow.enabled && scales.SideOf(shadow.transform.position.x) == on) {
+                // While it follows him running is no use: to the middle, and away to the roomier side once it lies still.
+                float off = Spot.x - shadow.transform.position.x;
+                if (shadow.color.a < 0.9f) { side = 0f; if (Mathf.Abs(scales.Centre(on) - Spot.x) > 1f) want = Mathf.Sign(scales.Centre(on) - Spot.x); }
+                else { if (side == 0f) side = shadow.transform.position.x > scales.Centre(on) ? -1f : 1f; if (sees && off * side < 3.4f) want = side; }
+            } else if (rests && she.transform.position.y < Spot.y + 6f) {
+                if (Mathf.Abs(apart) > 2.4f) { want = Mathf.Sign(apart); if (scales.SideOf(she.transform.position.x) != on && Mathf.Abs(Spot.x - 152f) < 3.2f) hop = Time.time + 0.45f; }
+                else { strike = Time.time > blow; if (strike) blow = Time.time + 0.32f; }
+            } else if (sees && clip.StartsWith("peck") && Time.time < over) want = Time.time > over - 0.45f && (she.transform.position.x - Spot.x) * across > -2.6f ? across : 0f;
+            else if (Mathf.Abs(scales.Centre(on) - Spot.x) > 1f) want = Mathf.Sign(scales.Centre(on) - Spot.x);
+            keys = new PlayerInput.Scripted { move = new Vector2(want, 0f), jump = Time.time < hop, attack = strike };
+            if (Time.time - began > shown) { shown += 10f; Log($"duel {N(Time.time - began)} s: she {hers.GetValue(she.Health)}, he {Life.CurrentHP}, {she.Doing}/{clip}, at {N(Spot.x)} {N(Spot.y)}, '{she.Mind}'"); }
+            yield return null;
+        }
+        Keys("");
+        Log($"duel over after {N(Time.time - began)} s: she {(she == null ? 0 : hers.GetValue(she.Health))}, he {Life.CurrentHP}, lost {hurt}, nets {nets}, irons {scales.IronsOn(0)} left {scales.IronsOn(1)} right, by {string.Join(", ", System.Linq.Enumerable.Select(cost, k => k.Key + " " + k.Value))}");
     }
 
     // Seconds on one spot: what it costs, and where he ends.

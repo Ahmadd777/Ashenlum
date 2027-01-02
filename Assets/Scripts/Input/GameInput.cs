@@ -77,6 +77,9 @@ public static class GameInput {
         viewSpent = viewHold || viewTap;
     }
 
+    public static string WithKeys(string text) => string.IsNullOrEmpty(text) ? text :
+        text.Replace("{dash}", UsingGamepad ? "B" : "SHIFT").Replace("{jump}", UsingGamepad ? "A" : "SPACE");
+
     public static bool ConfirmPadPressed => Input.GetKeyDown(PadA);
 
     // MOVEMENT

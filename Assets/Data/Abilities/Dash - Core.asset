@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreAbilityInfo
   ability: 0
   displayName: Flicker
-  description: Dash a short distance.
+  description: 'Press {dash} to dash, on the ground or in the air.'
   icon: {fileID: -7848039375673857549, guid: 0d21bb26d0ebbb24a8e60ea5f8ac8f25, type: 3}

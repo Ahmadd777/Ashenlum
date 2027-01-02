@@ -16,7 +16,8 @@ public class IronWeight : MonoBehaviour, IDamageable {
     private Scales scales;
     private Weigher boss;
     private Vector2 from, speed;
-    private float along, flight, age;
+    private float along, flight, age, loudness = 1f;
+    private bool given;
 
     // The pan it makes heavier, or none.
     public int Side { get; private set; } = -1;
@@ -32,6 +33,14 @@ public class IronWeight : MonoBehaviour, IDamageable {
         from = transform.position;
     }
 
+    // One she takes off herself at the end. It hurts nobody, nobody knocks it away, and it stays.
+    public void Give(Scales on, int side, float along, float time, float loud) {
+        Launch(on, null, side, along, time);
+        given = true;
+        loudness = loud;
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
+    }
+
     private Vector2 Place => new(scales.Centre(aim) + along, scales.Top(aim));
 
     private void Update() {
@@ -43,11 +52,11 @@ public class IronWeight : MonoBehaviour, IDamageable {
                 if (k >= 1f) { Settle(); return; }
                 transform.position = Vector2.Lerp(from, Place, k) + Vector2.up * (4f * arc * k * (1f - k));
                 transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Floor(k * 8f) * 45f);
-                Hurt();
+                if (!given) Hurt();
                 break;
             case State.Lies:
                 transform.position = Place;
-                if (age > stays) Go(new Vector2(Mathf.Sign(along) * 7f, 6f));
+                if (!given && age > stays) Go(new Vector2(Mathf.Sign(along) * 7f, 6f));
                 break;
             default:
                 speed.y -= gravity * Time.deltaTime;
@@ -66,7 +75,7 @@ public class IronWeight : MonoBehaviour, IDamageable {
         scales.Add(this);
         transform.rotation = Quaternion.identity;
         transform.position = Place;
-        SoundManager.PlayFrom(SoundId.Clang, transform.position);
+        SoundManager.PlayFrom(given ? SoundId.IronLand : SoundId.Clang, transform.position, loudness);
     }
 
     private void Hurt() {
@@ -76,7 +85,7 @@ public class IronWeight : MonoBehaviour, IDamageable {
     }
 
     public bool TakeDamage(int amount, Vector2 attackerPos) {
-        if (state == State.Knocked) return false;
+        if (given || state == State.Knocked) return false;
         Go(new Vector2(transform.position.x >= attackerPos.x ? knocked.x : -knocked.x, knocked.y));
         SoundManager.PlayFrom(SoundId.Clang, transform.position);
         return true;

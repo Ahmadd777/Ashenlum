@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 R = '../../../'; STEP = 4; PPU = 16
-SKIP = ('Bloom', 'Clips', 'Words', 'WordsWide', 'GreatWords', 'Letters', 'Coal', 'BoneFlame', 'StepKite', 'Smith', 'Librarian')
+SKIP = ('WeigherIrons', 'WeigherStraw', 'Bloom', 'Clips', 'Words', 'WordsWide', 'GreatWords', 'Letters', 'Coal', 'BoneFlame', 'StepKite', 'Smith', 'Librarian')
 # How thick a thing must be to be flesh, in dots. Big birds have thicker feathers.
 THICK = {'Matriarch': 9, 'Waker': 9, 'WakerTin': 9, 'LampEater': 9, 'Weigher': 7, 'Bloom': 7, 'GreatLibrarian': 9, 'Maggot': 3, 'GlassMoth': 3, 'PipeBat': 3, 'SparkBat': 3, 'Blot': 3, 'Kiwi': 3, 'Pegion': 3, 'OtherSelf': 4, 'Scavenger': 2, 'GlassCrane': 2, 'InkHeron': 4, 'Slider': 3}
 # Pictures on which something is drawn that is not the creature (fire, a wave, a weapon): only what lies in this frame counts, in units: left, bottom, right, top.
@@ -43,7 +43,7 @@ def outline(o, px, py):
 def foot(j): return (j['px'] * j['cw'], (1 - j['py']) * j['ch']) if j['px'] <= 1 else (j['px'], j['py'])
 
 # The clips on which a creature strikes with something drawn in its own picture. Its box hurts only where this is.
-STRIKES = {'OldGuard': ('blow',), 'Blot': ('strike',), 'Stoker': (), 'Waker': ('peck',), 'Gardener': ('snip',), 'FirstGardener': ('snip',), 'AnchorMan': ('blow',), 'IceCrane': ('stab',), 'Slider': ('dive', 'slide', 'air'), 'StiltPriest': ('swing',), 'Gulper2': ('leap',), 'Weigher': ('scoop',), 'Weaver': ('dive',), 'Matriarch': ('swoop',), 'LampEater': ('skim', 'spit', 'rise')}
+STRIKES = {'OldGuard': ('blow',), 'Blot': ('strike',), 'Stoker': (), 'Waker': ('peck',), 'Gardener': ('snip',), 'FirstGardener': ('snip',), 'AnchorMan': ('blow',), 'IceCrane': ('stab',), 'Slider': ('dive', 'slide', 'air'), 'StiltPriest': ('swing',), 'Gulper2': ('leap',), 'Weigher': ('scoop', 'peck', 'peck_b'), 'Weaver': ('dive',), 'Matriarch': ('swoop',), 'LampEater': ('skim', 'spit', 'rise')}
 
 def pictures():
     for f in sorted(glob.glob('sheets/foes/*.json')):

@@ -53,3 +53,12 @@ Development build, 13 scenes, 0 errors. Checked without a window (`-batchmode -n
 - `-first -cold`: never wakes the bird. He hops at the roots and does not get through, as meant. (He seemed to hang in the air: the log looked every 5 s and his jump repeats in step with that. His speed shows that he moves.)
 - `-tour`: all 12 places load with a hero, 0 errors.
 Not seen: one picture of the exe, its smoothness on his screen, sound, gamepad, the lift and the fights in the exe, loading his old save.
+
+# 2027-01-02, 12:30: the Weigher who thinks is IN (not in the user's exe: it was built before)
+`minds/apply.py` and `weigher/apply.py` have run, never again. `WeigherBuilder.Build()` + `AudioBuilder.Build()` can. MindBuilder is gone.
+Put right while testing: her list of short warnings was empty in the prefab (an older single number had the same name) and stopped the whole fight after her first fall; two more old times; her body hurt him for 12 whenever she stepped nearer, now only her blows do; her last line left the picture when the pan rose; the reward cards name their key (`{dash}`, `{jump}`).
+Measured (bench, .02 s steps, programs only):
+- Two clangs, then the answer: crossing, step left, step right. Seen through: stuck 2.8 (crossing), 1.4 (step). Part 3: both lie.
+- New order `duel <s> <skill>` plays all of it. A player who waits, moves when the shadow lies still and hops the sweep: 58 to 68 s, lost 52 to 148 life (the last run 52), dies of bad timing, not of anything unseen. It was filled up at under 50, so "won without help" is NOT shown.
+- Her end, four irons, `Now weigh me.`, the dash, and the way on from both pans: yes.
+Not looked at: how fast it feels, sounds by ear, somebody who does not know her, the net under the pans as a hiding place (she does not reach him there).

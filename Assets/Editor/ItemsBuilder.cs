@@ -53,7 +53,7 @@ public static class ItemsBuilder {
         Charm("Kindling", "kindling", "Near death, every kill gives back a little life.", "kindling", TalismanType.Kindling, 5f, 0);
 
         Ability(AbilityType.Dive, "Dive", "Light Dive", "In the air, hold down and dash. Breaks cracked floors.", "dive");
-        Ability(AbilityType.Glide, "Glide", "Glide", "Hold jump while falling. Near death you fall slower still.", "glide");
+        Ability(AbilityType.Glide, "Glide", "Glide", "Hold {jump} while falling. Near death you fall slower still.", "glide");
         Ability(AbilityType.Lantern, "Lantern", "Lantern", "Keeps the dark away and shows what is hidden. Widest near death.", "lantern");
         Register();
         AssetDatabase.SaveAssets();

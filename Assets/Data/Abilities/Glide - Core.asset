@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreAbilityInfo
   ability: 4
   displayName: Glide
-  description: Hold jump while falling. Near death you fall slower still.
+  description: Hold {jump} while falling. Near death you fall slower still.
   icon: {fileID: -946835821, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}

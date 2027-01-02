@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreAbilityInfo
   ability: 3
   displayName: Light Dive
-  description: In the air, hold down and dash. Breaks cracked floors.
+  description: In the air, hold down and press {dash}. Breaks cracked floors.
   icon: {fileID: 585309998, guid: c58eb0fc635fabc42bc2694ce3564a75, type: 3}

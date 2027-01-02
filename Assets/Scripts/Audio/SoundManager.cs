@@ -44,7 +44,12 @@ public class SoundManager : MonoBehaviour {
     [Tooltip("How loud his own blows are while a warning runs. 0.56 is 5 dB less")] [SerializeField] private float underWarning = 0.56f;
     private static readonly HashSet<SoundId> Warns = Named((n) => n.Contains("Tell")), Hands = Named((n) => n != "HitTaken" && System.Array.Exists(HandNames, n.StartsWith));
     private static string[] HandNames => new[] { "Attack", "Swing", "Hit", "Kill", "Clang", "Dash", "Jump", "Land", "DoubleJump", "DrawCut" };
-    private float warnUntil;
+    private float warnUntil, hushUntil;
+    // In her fight her warnings are all he has to go by, and her two irons the only thing that rings.
+    [Tooltip("The same while the Weigher warns or taps her irons. 0.4 is 8 dB less")] [SerializeField] private float underHers = 0.4f;
+    private static readonly HashSet<SoundId> Hers = Named((n) => System.Array.Exists(new[] { "WeigherSquat", "WeigherDraw", "WeigherPeckTell", "WeigherHopTell", "WeigherCount" }, n.StartsWith));
+    private SoundId[] plays;
+    private float[] fades;
 
     private static HashSet<SoundId> Named(System.Predicate<string> fits) {
         var found = new HashSet<SoundId>();
@@ -69,6 +74,8 @@ public class SoundManager : MonoBehaviour {
         Instance = this;
 
         pool = new AudioSource[Mathf.Max(1, voices)];
+        plays = new SoundId[pool.Length];
+        fades = new float[pool.Length];
         for (int i = 0; i < pool.Length; i++) pool[i] = MakeSource($"SFX {i}", sfxGroup);
 
         // Pulled, so load order with GameSettings cannot matter.
@@ -117,6 +124,26 @@ public class SoundManager : MonoBehaviour {
 
     public static void Play(SoundId id) => Instance?.PlayInternal(id, null);
 
+    // Faster and as much higher: a warning that got shorter has to end when it strikes.
+    public static void Play(SoundId id, float speed) => Instance?.PlayInternal(id, null, 1f, 0f, speed);
+
+    // Takes back what still rings of it.
+    public static void Fade(SoundId id, float seconds) {
+        if (Instance == null) return;
+        for (int i = 0; i < Instance.pool.Length; i++)
+            if (Instance.pool[i].isPlaying && Instance.plays[i] == id) Instance.fades[i] = Instance.pool[i].volume / Mathf.Max(0.01f, seconds);
+    }
+
+    private void Update() {
+        for (int i = 0; i < pool.Length; i++) {
+            if (fades[i] <= 0f) continue;
+            pool[i].volume -= fades[i] * Time.unscaledDeltaTime;
+            if (pool[i].volume > 0f) continue;
+            pool[i].Stop();
+            fades[i] = 0f;
+        }
+    }
+
     public static void PlayAt(SoundId id, Vector3 position) =>
         Instance?.PlayInternal(id, position);
 
@@ -136,7 +163,7 @@ public class SoundManager : MonoBehaviour {
         if (volume > 0f) Instance.PlayInternal(id, null, volume * loudness, Mathf.Clamp(off.x / Instance.far, -0.7f, 0.7f));
     }
 
-    private void PlayInternal(SoundId id, Vector3? position, float scale = 1f, float pan = 0f) {
+    private void PlayInternal(SoundId id, Vector3? position, float scale = 1f, float pan = 0f, float speed = 1f) {
         if (bank == null) return;
 
         SoundBank.Entry entry = bank.Find(id);
@@ -152,15 +179,20 @@ public class SoundManager : MonoBehaviour {
         if (clip == null) return;
 
         AudioSource s = Take();
+        int voice = System.Array.IndexOf(pool, s);
+        plays[voice] = id;
+        fades[voice] = 0f;
 
         // His own blows step back while a creature warns, or they cover the one sound that can save him.
-        if (Warns.Contains(id)) warnUntil = Mathf.Max(warnUntil, Time.unscaledTime + clip.length);
+        if (Hers.Contains(id)) hushUntil = Mathf.Max(hushUntil, Time.unscaledTime + (id is SoundId.WeigherCount or SoundId.WeigherCountTwo ? 0.3f : clip.length / speed));
+        else if (Hands.Contains(id) && Time.unscaledTime < hushUntil) scale *= underHers;
+        else if (Warns.Contains(id)) warnUntil = Mathf.Max(warnUntil, Time.unscaledTime + clip.length);
         else if (Hands.Contains(id) && Time.unscaledTime < warnUntil) scale *= underWarning;
 
         s.clip = clip;
         s.volume = entry.volume * scale;
         s.panStereo = pan;
-        s.pitch = 1f + Random.Range(-entry.pitchVariance, entry.pitchVariance);
+        s.pitch = speed * (1f + Random.Range(-entry.pitchVariance, entry.pitchVariance));
 
         if (position.HasValue) {
             s.transform.position = position.Value;

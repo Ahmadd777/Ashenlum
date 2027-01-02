@@ -48,13 +48,15 @@ public class Scales : MonoBehaviour {
 
     private float On(int side) => (Pan(side).Loaded ? 1f : 0f) + (bossSide == side ? bossWeight : 0f) + IronsOn(side);
 
-    public void Slam(int side) {
+    // Was he on the other one, and is now in the air?
+    public bool Slam(int side) {
         slamming = side;
         LiftBasket other = Pan(1 - side);
-        if (!other.Loaded) return;
+        if (!other.Loaded) return false;
         GameObject hero = GameObject.FindGameObjectWithTag("Player");
-        if (hero == null || !hero.TryGetComponent(out Rigidbody2D body)) return;
+        if (hero == null || !hero.TryGetComponent(out Rigidbody2D body)) return false;
         body.linearVelocity = new Vector2(body.linearVelocity.x, throwSpeed);
+        return true;
     }
 
     private void Start() {

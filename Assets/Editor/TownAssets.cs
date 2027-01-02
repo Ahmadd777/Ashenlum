@@ -68,16 +68,13 @@ public static class TownAssets {
         Transform visual = new GameObject("Visual") { layer = foe }.transform;
         visual.SetParent(go.transform, false);
         SpriteRenderer sr = M.Renderer(visual.gameObject, art["idle_0"], 1, skin);
-        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "idle", new Dictionary<string, (float, bool)> {
-            ["idle"] = (0.28f, true), ["walk"] = (0.14f, true), ["squat"] = (0.25f, false), ["rise"] = (0.09f, true), ["fall"] = (0.1f, true), ["stuck"] = (0.13f, true),
-            ["free"] = (0.3f, false), ["draw"] = (0.26f, false), ["scoop"] = (0.09f, true), ["lift"] = (0.3f, false), ["take"] = (0.4f, false), ["throw"] = (0.14f, false),
-            ["stagger"] = (0.2f, true), ["cry"] = (0.3f, false), ["dead"] = (0.6f, false), ["light"] = (0.16f, true) });
+        SpriteClips clips = M.Clips(visual.gameObject, sr, art, "idle", new Dictionary<string, (float, bool)> { ["idle"] = (0.28f, true) });
         var hurt = new GameObject("Hurtbox") { layer = foe };
         hurt.transform.SetParent(go.transform, false);
         Vector2 at = new(0f, 2.5f), size = new(2.8f, 4.4f);
         BoxCollider2D box = M.Box(hurt, at, size, true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 125);
+        M.Set(health, "sprite", sr, "maxHp", 135);
         EnemyHitbox contact = M.Hitbox(go.transform, "Contact", foe, at, size * 0.7f, 12);
         const string dark = "Assets/Sprites/Pixel/Places/Town/her_shadow.png";
         AssetDatabase.ImportAsset(dark);
@@ -96,6 +93,7 @@ public static class TownAssets {
         so.ApplyModifiedPropertiesWithoutUndo();
         PrefabUtility.SaveAsPrefabAsset(go, Boss);
         Object.DestroyImmediate(go);
+        WeigherBuilder.Build();
         Debug.Log("[TOWN] the Weigher is ready");
     }
 }

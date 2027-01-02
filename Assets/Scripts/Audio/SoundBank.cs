@@ -59,7 +59,8 @@ public enum SoundId {
     HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch,
     FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn, ScavengerStuck, ScavengerTug,
     ScavengerFree, HitDouble, HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway, SleeperBreath,
-    SleeperTwitch, SleeperStir,
+    SleeperTwitch, SleeperStir, WeigherCount, WeigherCountTwo, WeigherOutwitted, WeigherSquatFar, WeigherSquatShortFar, WeigherShadowShort,
+    WeigherStep, WeigherTurnQuick, WeigherSpent, WeigherGather, WeigherStuckLong, IronLand, FireTongue,
 }
 
 [CreateAssetMenu(fileName = "Sound Bank", menuName = "Ashenlum/Sound Bank")]

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreAbilityInfo
   ability: 1
   displayName: Rekindle
-  description: Catch yourself in open air and rise a second time.
+  description: Press {jump} in open air to rise a second time.
   icon: {fileID: -116059596369708853, guid: 541a4d755b213944c90d4ce4df283a69, type: 3}

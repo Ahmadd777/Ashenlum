@@ -29,6 +29,10 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
     public int CurrentHP => hp;
     public float Normalized => Mathf.Clamp01((float)hp / maxHp);
     public System.Action OnDied;
+    // A blow landed, also the last one.
+    public System.Action OnStruck;
+    // Something is to be seen on it now that a white flash would hide.
+    public bool NoFlash { get; set; }
 
     // For a fight that starts over without the place being loaded again.
     public void Refill() { hp = maxHp; safeUntil = 0f; }
@@ -57,8 +61,11 @@ public class MireMotherHealth : MonoBehaviour, IDamageable {
         if (Holds > 0f) hp = Mathf.Max(hp, Mathf.CeilToInt(maxHp * Holds));
         safeUntil = Time.time + iFrameTime;
 
-        if (flash != null) StopCoroutine(flash);
-        flash = StartCoroutine(Flash());
+        OnStruck?.Invoke();
+        if (!NoFlash) {
+            if (flash != null) StopCoroutine(flash);
+            flash = StartCoroutine(Flash());
+        }
 
         if (!IsDead) return false;
         OnDied?.Invoke();

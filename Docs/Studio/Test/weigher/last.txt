@@ -1,0 +1,18 @@
+ pan: Town x 164.00 y 51.82 life 90 time 120.83 frame 6031 scale 1 busy False words ''
+up 0 t 0.00 Town 164.00 51.82 life 90
+up 1 t 0.12 Town 165.24 54.79 life 90
+up 2 t 0.22 Town 166.91 57.07 life 90
+up 3 t 0.32 Town 168.60 58.43 life 90
+up 4 t 0.42 Town 170.28 58.98 life 90
+up 5 t 0.52 Town 171.60 59.04 life 90
+up 6 t 0.62 Town 171.66 58.73 life 90
+up 7 t 0.72 Town 171.66 57.80 life 90
+up 8 t 0.82 Town 171.89 56.41 life 90
+up 9 t 0.92 Town 173.45 54.11 life 90
+up 10 t 1.02 Town 175.13 51.59 life 90
+ a: Town x 177.16 y 33.89 life 90 time 122.85 frame 6118 scale 1 busy False words ''
+ step: Town x 168.94 y 56.62 life 90 time 125.93 frame 6249 scale 1 busy False words ''
+ deck: Town x 184.92 y 61.82 life 90 time 127.99 frame 6336 scale 1 busy False words ''
+ leftpan: Town x 142.00 y 62.33 life 90 time 129.83 frame 6415 scale 1 busy False words ''
+ over: Town x 159.99 y 51.82 life 90 time 132.17 frame 6514 scale 1 busy False words ''
+END

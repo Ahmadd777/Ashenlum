@@ -74,6 +74,11 @@ public abstract class RegionBoss : MonoBehaviour {
         Named();
         yield return new WaitForSeconds(1.5f);
     }
+    // Between two moves. Whoever turns round in a picture of its own does not flip here.
+    protected virtual void Ready() {
+        clips.Play("idle");
+        Face();
+    }
     protected virtual IEnumerator Turns() {
         Cry(0.8f);
         yield return new WaitForSeconds(1.2f);
@@ -84,6 +89,10 @@ public abstract class RegionBoss : MonoBehaviour {
     // What it may do in this phase, and the one that opens it.
     protected abstract string[] Moves(int phase);
     protected virtual string Opener(int phase) => null;
+    // Which of these comes next (Docs/Studio/Design/05_minds.md). By lot, unless this one looks at what he does. Asked between two strings only, never inside one.
+    protected virtual string Choose(List<string> may) => may[Random.Range(0, may.Count)];
+    // What it has noticed about him, gone with the fight.
+    protected virtual void Forget() { }
     protected abstract IEnumerator Do(string move);
     // Whatever an interrupted attack left switched on.
     protected virtual void Quiet() { }
@@ -128,6 +137,7 @@ public abstract class RegionBoss : MonoBehaviour {
         phase = 1;
         last = null;
         bag.Clear();
+        Forget();
         Doing = "";
         BossBar.Hide();
         health.Refill();
@@ -141,15 +151,14 @@ public abstract class RegionBoss : MonoBehaviour {
 
         while (true) {
             Still();
-            clips.Play("idle");
-            Face();
+            Ready();
             int now = Part;
             bool opens = now != phase;
             if (opens) {
                 phase = now;
                 bag.Clear();
                 yield return Turns();
-                clips.Play("idle");
+                Ready();
             }
             yield return Rest();
 
@@ -177,7 +186,7 @@ public abstract class RegionBoss : MonoBehaviour {
         List<string> choices = bag.FindAll(m => m != last);
         if (choices.Count == 0) choices = new List<string>(System.Array.FindAll(Moves(phase), m => m != last));
         // Who has only one move left does it again, or he would stand there for good.
-        return choices.Count == 0 ? last : choices[Random.Range(0, choices.Count)];
+        return choices.Count == 0 ? last : Choose(choices);
     }
 
     // Knocks it off its feet for a while. Moves call this, or the world does.

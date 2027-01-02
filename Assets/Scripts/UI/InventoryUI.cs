@@ -206,7 +206,7 @@ public class InventoryUI : MonoBehaviour {
             if (hover != null) {
                 CoreAbilityInfo info = db != null ? db.FindCoreAbility(binding.ability) : null;
 
-                if (info != null) hover.Set(info.icon, info.DisplayName, info.description, unlocked);
+                if (info != null) hover.Set(info.icon, info.DisplayName, info.Description, unlocked);
                 else              hover.Clear();
             }
 

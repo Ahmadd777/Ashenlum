@@ -13,5 +13,8 @@ public class CoreAbilityInfo : ScriptableObject {
 
     public Sprite icon;
 
+    // {dash} and {jump} stand for the key or the button: a card that does not say which one teaches nothing.
+    public string Description => GameInput.WithKeys(description);
+
     public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
 }

@@ -1,0 +1,30 @@
+sitting
+ in: Town x 142.00 y 58.87 life 100 time 36.68 frame 2073 scale 1 busy False words 'Not heavy enough. You must leave.'
+cross 1 Drop 0.50 s, stuck 0.22, cost 0, from pan 0 x 143.59 to 0 x 143.59, 'None 0' -> 'None 0' stuck@0.00 free@0.26
+cross 1 Scoop 1.76 s, stuck 0.00, cost 0, from pan 0 x 144.56 to 0 x 145.18, 'None 0' -> 'None 0' draw@0.00 scoop@0.52 spent@0.82
+cross 1 Drop 5.10 s, stuck 2.26, cost 0, from pan 0 x 143.71 to 1 x 161.01, 'None 0' -> 'Cross 1' squat_near@0.00[looks left from 147.05, he 143.71] leave@0.52 fall@1.88 land@2.08[lands 144.30] stuck_long@2.28 count1@4.76
+cross 1 Scoop 2.72 s, stuck 0.00, cost 20, from pan 1 x 160.06 to 1 x 161.65, 'Cross 1' -> 'Cross 1' hop_tell@0.00 hop@0.42 hop_land@1.02 draw_short@1.18 scoop@1.46 spent@1.76
+cross 1 Drop 5.08 s, stuck 2.22, cost 0, from pan 1 x 159.92 to 0 x 143.41, 'Cross 1' -> 'Cross 2 warned' squat_near@0.00[looks left from 163.05, he 159.92] leave@0.52 fall@1.86 land@2.08[lands 160.00] stuck_long@2.26 count2@4.74
+cross 1 Scoop 2.72 s, stuck 0.00, cost 20, from pan 0 x 143.41 to 0 x 145.00, 'Cross 2 warned' -> 'Cross 2 warned' hop_tell@0.00 hop@0.42 hop_land@1.02 draw_turn@1.18 scoop@1.48 spent@1.78
+cross 1 Drop 5.08 s, stuck 2.22, cost 0, from pan 0 x 143.79 to 1 x 160.56, 'Cross 2 warned' -> 'Cross 3 warned' squat_near@0.00[looks left from 147.05, he 143.79] leave@0.54 fall@1.88 land@2.08[lands 144.30] stuck_long@2.26 count2@4.74
+cross 1 Scoop 2.68 s, stuck 0.00, cost 20, from pan 1 x 160.56 to 1 x 162.15, 'Cross 3 warned' -> 'Cross 3 warned' hop_tell@0.00 hop@0.42 hop_land@1.00 draw_short@1.16 scoop@1.44 spent@1.74
+cross 1 Drop 5.08 s, stuck 2.24, cost 0, from pan 1 x 159.89 to 0 x 143.38, 'Cross 3 warned' -> 'Cross 4 warned' squat_near@0.00[looks left from 163.05, he 159.89] leave@0.52 fall@1.86 land@2.06[lands 160.00] stuck_long@2.26 count2@4.74
+cross 1 Scoop 2.70 s, stuck 0.00, cost 20, from pan 0 x 143.83 to 0 x 145.42, 'Cross 4 warned' -> 'Cross 4 warned' hop_tell@0.00 hop@0.42 hop_land@1.00 draw_turn@1.18 scoop@1.46 spent@1.76
+cross 1 Drop 5.12 s, stuck 2.26, cost 0, from pan 0 x 143.69 to 1 x 160.72, 'Cross 4 warned' -> 'Cross 5 warned' squat_near@0.00[looks left from 147.05, he 143.69] leave@0.52 fall@1.86 land@2.08[lands 144.30] stuck_long@2.26 count2@4.76
+cross  1: 0 answers in 45.00 s
+cross 2 Scoop 0.32 s, stuck 0.00, cost 0, from pan 1 x 161.62 to 1 x 161.62, 'Cross 5 warned' -> 'Cross 5 warned' spent@0.00
+cross 2 Drop 4.74 s, stuck 2.30, cost 0, from pan 1 x 159.88 to 1 x 159.88, 'Cross 5 warned' -> 'None 0' squat_far@0.00[looks left from 163.05, he 159.88] leave@0.46 fall@1.58 land@1.80[lands 144.00] outwitted@2.00 stuck_long@2.42 free@4.52
+cross 2 DropScoop 3.64 s, stuck 0.16, cost 0, from pan 1 x 159.88 to 0 x 143.37, 'None 0' -> 'None 0' squat_far@0.00[looks right from 145.25, he 159.88] leave@0.46 fall@1.58 land@1.80[lands 158.90] free_short@1.98 draw_short@2.12 scoop@2.40 spent@2.70
+cross 2 Pecks 3.52 s, stuck 0.00, cost 36, from pan 0 x 143.82 to 0 x 147.31, 'None 0' -> 'None 0' hop_tell@0.00 hop@0.42 hop_land@1.00 turn@1.16 peck_draw@1.28 peck@1.58 peck_turn@1.72 peck_b@2.00 peck_turn@2.14 peck@2.44 spent@2.58
+cross 2 Drop 4.80 s, stuck 2.26, cost 0, from pan 0 x 144.95 to 1 x 160.92, 'None 0' -> 'Cross 1' squat_near_turn@0.00[looks left from 147.45, he 144.95] leave@0.46 fall@1.58 land@1.80[lands 145.10] stuck_long@2.00 count1@4.48
+cross 2 DropScoop 3.66 s, stuck 0.16, cost 0, from pan 1 x 159.71 to 0 x 142.94, 'Cross 1' -> 'Cross 1' squat_far@0.00[looks right from 146.35, he 159.71] leave@0.46 fall@1.60 land@1.80[lands 159.70] free_short@1.98 draw_short@2.12 scoop@2.40 spent@2.70
+cross 2 Pecks 3.56 s, stuck 0.00, cost 36, from pan 0 x 144.15 to 0 x 147.64, 'Cross 1' -> 'Cross 1' hop_tell@0.00 hop@0.42 hop_land@1.00 turn@1.16 peck_draw@1.30 peck@1.60 peck_turn@1.74 peck_b@2.02 peck_turn@2.16 peck@2.46 spent@2.60
+cross 2 Drop 4.80 s, stuck 2.26, cost 0, from pan 0 x 145.24 to 1 x 160.76, 'Cross 1' -> 'Cross 2 warned' squat_near_turn@0.00[looks left from 147.78, he 145.24] leave@0.46 fall@1.58 land@1.80[lands 144.00] stuck_long@1.98 count2@4.46
+cross 2 DropScoop 3.70 s, stuck 0.16, cost 0, from pan 1 x 160.07 to 0 x 143.29, 'Cross 2 warned' -> 'Cross 2 warned' squat_far@0.00[looks right from 145.25, he 160.07] leave@0.46 fall@1.60 land@1.82[lands 158.10] free_short@2.00 draw_short@2.14 scoop@2.42 spent@2.74
+cross 2 Pecks 3.52 s, stuck 0.00, cost 36, from pan 0 x 143.99 to 0 x 147.48, 'Cross 2 warned' -> 'Cross 2 warned' hop_tell@0.00 hop@0.42 hop_land@1.00 turn@1.18 peck_draw@1.30 peck@1.60 peck_turn@1.76 peck_b@2.04 peck_turn@2.18 peck@2.46 spent@2.58
+cross 2 Drop 4.70 s, stuck 2.24, cost 0, from pan 0 x 144.95 to 0 x 144.32, 'Cross 2 warned' -> 'None 0' squat_far@0.00[looks right from 147.61, he 144.95] leave@0.46 fall@1.60 land@1.80[lands 160.00] outwitted@1.98 stuck_long@2.40 free@4.48
+cross 2 DropScoop 3.66 s, stuck 0.16, cost 0, from pan 0 x 144.32 to 1 x 160.56, 'None 0' -> 'None 0' squat_far@0.00[looks left from 158.75, he 144.32] leave@0.46 fall@1.60 land@1.82[lands 145.10] free_short@2.00 draw_short@2.14 scoop@2.42 spent@2.72
+cross 2 Pecks 3.52 s, stuck 0.00, cost 36, from pan 1 x 160.56 to 1 x 164.05, 'None 0' -> 'None 0' hop_tell@0.00 hop@0.44 hop_land@1.02 peck_draw@1.20 peck@1.60 peck_turn@1.74 peck_b@2.02 peck_turn@2.16 peck@2.46 spent@2.58
+cross 2 Drop 4.82 s, stuck 2.24, cost 0, from pan 1 x 161.69 to 0 x 143.33, 'None 0' -> 'Cross 1' squat_near_turn@0.00[looks left from 164.19, he 161.69] leave@0.46 fall@1.60 land@1.82[lands 156.50] stuck_long@2.00 count1@4.48
+cross  2: 2 answers in 60.00 s
+END

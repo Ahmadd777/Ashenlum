@@ -1,0 +1,671 @@
+fileFormatVersion: 2
+guid: d107a9e6a8cc3f740bc354a47c58ec22
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1143701112444073807
+    second: WeigherStraw_0
+  - first:
+      213: -6613216384441016928
+    second: WeigherStraw_1
+  - first:
+      213: -1885979886068438111
+    second: WeigherStraw_2
+  - first:
+      213: 6065782029600837546
+    second: WeigherStraw_3
+  - first:
+      213: 7026521060168768919
+    second: WeigherStraw_4
+  - first:
+      213: -8174243539890862436
+    second: WeigherStraw_5
+  - first:
+      213: 9130534803949647640
+    second: WeigherStraw_6
+  - first:
+      213: -8079004060688494840
+    second: WeigherStraw_7
+  - first:
+      213: 2844078001109797805
+    second: WeigherStraw_8
+  - first:
+      213: 7067709072477092822
+    second: WeigherStraw_9
+  - first:
+      213: 1828682481357408185
+    second: WeigherStraw_10
+  - first:
+      213: -8435149439008900733
+    second: WeigherStraw_11
+  - first:
+      213: 5738151486035136634
+    second: WeigherStraw_12
+  - first:
+      213: -3650352022995266129
+    second: WeigherStraw_13
+  - first:
+      213: 7962755225781851239
+    second: WeigherStraw_14
+  - first:
+      213: 2739957532018504960
+    second: WeigherStraw_15
+  - first:
+      213: 5045004845236247837
+    second: WeigherStraw_16
+  - first:
+      213: -3474465860488778021
+    second: WeigherStraw_17
+  - first:
+      213: -7125843278979271385
+    second: WeigherStraw_18
+  - first:
+      213: -8363218245526331885
+    second: WeigherStraw_19
+  - first:
+      213: -6914427894031119580
+    second: WeigherStraw_20
+  - first:
+      213: 8317313202867071836
+    second: WeigherStraw_21
+  - first:
+      213: 3349956717651456875
+    second: WeigherStraw_22
+  - first:
+      213: -584750118055136267
+    second: WeigherStraw_23
+  - first:
+      213: -6498107463206857294
+    second: WeigherStraw_24
+  - first:
+      213: 8904039683951620656
+    second: WeigherStraw_25
+  - first:
+      213: -712288743518814871
+    second: WeigherStraw_26
+  - first:
+      213: 2099641783353048270
+    second: WeigherStraw_27
+  - first:
+      213: 5970400782429792931
+    second: WeigherStraw_28
+  - first:
+      213: 2906355369929986474
+    second: WeigherStraw_29
+  - first:
+      213: -932318416951071930
+    second: WeigherStraw_30
+  - first:
+      213: 2399601980736865145
+    second: WeigherStraw_31
+  - first:
+      213: 3624573716279143853
+    second: WeigherStraw_32
+  - first:
+      213: -1678102446507324129
+    second: WeigherStraw_33
+  - first:
+      213: 1092671964969500584
+    second: WeigherStraw_34
+  - first:
+      213: -3550929320058435146
+    second: WeigherStraw_35
+  - first:
+      213: 6321677124170979685
+    second: WeigherStraw_36
+  - first:
+      213: -443412501588948276
+    second: WeigherStraw_37
+  - first:
+      213: -5160001275942699643
+    second: WeigherStraw_38
+  - first:
+      213: 4670402196300572422
+    second: WeigherStraw_39
+  - first:
+      213: -2721803791827571377
+    second: WeigherStraw_40
+  - first:
+      213: 5599882904755935169
+    second: WeigherStraw_41
+  - first:
+      213: -564911778911287957
+    second: WeigherStraw_42
+  - first:
+      213: 5654455611041424143
+    second: WeigherStraw_43
+  - first:
+      213: -4244322954347163062
+    second: WeigherStraw_44
+  - first:
+      213: -1009509889677453769
+    second: WeigherStraw_45
+  - first:
+      213: 3783055705357685310
+    second: WeigherStraw_46
+  - first:
+      213: 5760380604682133990
+    second: WeigherStraw_47
+  - first:
+      213: 4560074787720677468
+    second: WeigherStraw_48
+  - first:
+      213: 6713563625555820464
+    second: WeigherStraw_49
+  - first:
+      213: -9213732884580224466
+    second: WeigherStraw_50
+  - first:
+      213: 2584885988303747315
+    second: WeigherStraw_51
+  - first:
+      213: 7651300298863802684
+    second: WeigherStraw_52
+  - first:
+      213: -1011436699069086369
+    second: WeigherStraw_53
+  - first:
+      213: -7928981954923324946
+    second: WeigherStraw_54
+  - first:
+      213: 5829029667611627248
+    second: WeigherStraw_55
+  - first:
+      213: 4375816836639673730
+    second: WeigherStraw_56
+  - first:
+      213: 7666440847860202771
+    second: WeigherStraw_57
+  - first:
+      213: 1928796455515241678
+    second: WeigherStraw_58
+  - first:
+      213: -5679094272215850528
+    second: WeigherStraw_59
+  - first:
+      213: -3950706902927702860
+    second: WeigherStraw_60
+  - first:
+      213: -1706919719092177201
+    second: WeigherStraw_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: straw_land_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 926d20a6eb0156d4fa0219c757382336
+      internalID: 665111669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_land_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9a85ac47aed554c89f55f12761dab0
+      internalID: 2047049995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_land_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0623fa80753d3b046943a5a321cb701c
+      internalID: -1258963925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_land_3
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a65847858bfce5459fe700b3d48aab6
+      internalID: -407964962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_land_4
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb85ea4f880be1f4e9a1dfaa6fafe644
+      internalID: -52825753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_land_5
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14f9391a544d7f4a9de9476eac89614
+      internalID: 2128572644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_hop_0
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbb09dea766a32e4a88636d0b7277a36
+      internalID: -815437478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_hop_1
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 72
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 463190af46a20c84e8dd3d570d1ece85
+      internalID: 2049784310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_hop_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21bfedf45e27eba4ab6146c8cadc8580
+      internalID: 92715657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_hop_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f52fbecaa19de4ea17ceb52bb56065
+      internalID: 711455774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_hop_4
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 181690b347ca4164cb142c7785b87690
+      internalID: -31491939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_skid_0
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3172ec601ca8246479a14beabfab431e
+      internalID: -362793234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_skid_1
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52fb5ebf68db60e4f96431ad9b1cc277
+      internalID: -302137619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_skid_2
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1778edcec83b3364497327a4e4bf0c95
+      internalID: 225956379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_skid_3
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac09562b9e70e2d4c87c2c72f19b46dc
+      internalID: -780194344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: straw_skid_4
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7a6dcd89234ac347b79b62a367d7fd4
+      internalID: 1710281927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4302da24ead0a7d4da34321135002a25
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      straw_hop_0: -815437478
+      straw_hop_1: 2049784310
+      straw_hop_2: 92715657
+      straw_hop_3: 711455774
+      straw_hop_4: -31491939
+      straw_land_0: 665111669
+      straw_land_1: 2047049995
+      straw_land_2: -1258963925
+      straw_land_3: -407964962
+      straw_land_4: -52825753
+      straw_land_5: 2128572644
+      straw_skid_0: -362793234
+      straw_skid_1: -302137619
+      straw_skid_2: 225956379
+      straw_skid_3: -780194344
+      straw_skid_4: 1710281927
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
