@@ -1,0 +1,85 @@
+{
+ "units": "16 dots = 1 unit",
+ "at": "lower left corner in the scene",
+ "pieces": [
+  {
+   "files": [
+    "lamp_0",
+    "lamp_1",
+    "lamp_2",
+    "lamp_3"
+   ],
+   "ms": [
+    110,
+    90,
+    130,
+    100
+   ],
+   "at": [
+    195.05,
+    36.525
+   ],
+   "size": [
+    152,
+    128
+   ],
+   "order": "right in front of the g_ squares, behind him and the merchant"
+  },
+  {
+   "files": [
+    "candles_a_0",
+    "candles_a_1",
+    "candles_a_2"
+   ],
+   "ms": [
+    140,
+    120,
+    160
+   ],
+   "at": [
+    189.925,
+    31.4
+   ],
+   "size": [
+    58,
+    48
+   ],
+   "order": "as the lamp"
+  },
+  {
+   "files": [
+    "candles_b_0",
+    "candles_b_1",
+    "candles_b_2"
+   ],
+   "ms": [
+    120,
+    150,
+    130
+   ],
+   "at": [
+    197.3,
+    31.4
+   ],
+   "size": [
+    65,
+    48
+   ],
+   "order": "as the lamp"
+  },
+  {
+   "files": [
+    "counter"
+   ],
+   "at": [
+    204.175,
+    31.4
+   ],
+   "size": [
+    80,
+    56
+   ],
+   "order": "as the lamp: behind the merchant and him, no collider"
+  }
+ ]
+}

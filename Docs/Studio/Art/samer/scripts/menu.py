@@ -8,7 +8,7 @@ PAL = ('0e151b 151f26 1d2a31 283941 364a50 485f60 5f7670 7a8d7f '           # 0-
        '212e36 2c3d46 3a4e55 4a6063 '                                      # 8-11 what stands far off
        '070a0e 0d1218 151c23 1f2930 2c383e 3d4a4c 55605c '                 # 12-18 near: black, ash, bone in the dark
        '4a2c26 7c4426 b8632e e8943c ffc95e fff2c4 c8401c 7c2018 '          # 19-26 fire, and what it lights
-       'f6ebc8 cfae80 8a5a50 2a3a5c 1a2138 46618a 7ea0b8 8a5c46 d8e6e0').split()      # 27-29 his mask 30-33 the cloak 34 leg 35 blade
+       'f6ebc8 cfae80 8a5a50 2a3a5c 1a2138 46618a 7ea0b8 8a5c46 d8e6e0 445961 52686a').split()      # 27-29 his mask 30-33 the cloak 34 leg 35 blade 36 37 feet of the far towers, drowning
 class L(Dots):
     def __init__(s, w=680, h=380): super().__init__(w, h, PAL, None, False); s.yy, s.xx = s.yy - OY, s.xx - OX
     def mask(s, f): im = Image.new('1', (s.w, s.h)); f(ImageDraw.Draw(im), lambda p: [(float(x) + OX, float(y) + OY) for x, y in p]); return np.asarray(im).copy()
@@ -26,6 +26,10 @@ def sky():
         for i in range(h): s.put((s.yy == y - i) & (np.abs(x - cx) < l / 2 * (1 - .8 * (i / h) ** 1.6)), c)
     
     s.clean(12); return s
+def drown(s, t, c, y, seed):                              # below y a tower is one step nearer to the colour of the mist. The line is lying tongues, never straight
+    r = np.random.default_rng(seed); k = np.repeat(r.integers(-2, 4, 200), 9)[:s.xx.shape[1]]; s.put(t & (s.yy >= y + k[None] * 2 + (s.xx // 5 % 2)), {10: 36}.get(c, c))
+def bank(s, x, w_, y, c):                                # mist heaped up against the foot of what stands in it
+    for k, (dx, f, up) in enumerate(((0, 1., 6), (-.16, .62, 10), (.14, .46, 14), (-.05, .26, 18))): a, l = x + dx * w_, w_ * f; s.put(s.mask(lambda d, X: d.rounded_rectangle([*X([(a - l / 2, y - up)])[0], *X([(a + l / 2, y + 6)])[0]], radius=3, fill=1)), c)
 def far():                                               # what is left of the world: dead towers on a dead tree line, and the mist has no floor
     s = L(); r = np.random.default_rng(3); ridge = [(-20, 236), (30, 226), (80, 232), (140, 220), (200, 230), (260, 238), (330, 234), (390, 240), (450, 232), (500, 222), (545, 214), (590, 222), (660, 230), (660, 400), (-20, 400)]; s.poly(ridge, 11)
     def spire(x, w_, top, c=10):
@@ -34,15 +38,21 @@ def far():                                               # what is left of the w
         s.poly([(x - k / 2, y), (x, y - w_ * .9), (x + k / 2, y)], c)
     for q in ((44, 20, 172), (72, 13, 196), (18, 12, 204), (410, 12, 208), (436, 17, 186), (604, 20, 180), (632, 13, 204)): spire(*q)
     for x, y in ((40, 198), (46, 214), (74, 212), (437, 206), (601, 204), (608, 218)): s.put((np.abs(s.xx - x) < 1) & (np.abs(s.yy - y) < 2), 20)
-    mist(s, 240, 6, 5, 8, 8); mist(s, 256, 5, 9, 7, 8); s.clean(4); return s
+    t = s.a == 10
+    for c_, l, top in ((48, 92, 224), (424, 84, 226), (614, 80, 222)):          # every group has its own hill, one step from the mist, and goes down into it
+        h = s.M(sp([(c_ - l, 262), (c_ - l * .62, 243), (c_ - l * .4, 238), (c_ - l * .24, top + 5), (c_ - l * .05, top + 1), (c_ + l * .1, top), (c_ + l * .27, top + 6), (c_ + l * .42, top + 8), (c_ + l * .66, 244), (c_ + l, 262)], 3)) & ~t; s.put(h, 37); s.put(h & ~s.move(h, 0, 2), 11)
+    drown(s, t, 10, 212, 3); drown(s, t, 11, 219, 4); drown(s, t, 37, 227, 5)
+    mist(s, 249, 6, 5, 8, 8)
+    for x, w_ in ((20, 84), (74, 60), (396, 74), (462, 84), (588, 70), (646, 70)): bank(s, x, w_, 252, 6)
+    mist(s, 256, 5, 9, 7, 8); s.clean(4); return s
 def king(i):                                             # the same light as in the game, nearer: a needle, and on its point all the fire there is
     s = L(); c = 530; lx, ly = 530, 88; d = np.abs(s.xx + .5 - c)
     def leg(y0, y1, w0, w1, col=9): s.put((s.yy >= y0) & (s.yy < y1) & (d < w0 + (w1 - w0) * (s.yy - y0) / (y1 - y0)), col)
     leg(97, 104, 1.1, 1.6); leg(104, 108, 4.6, 3.4); leg(108, 140, 2, 3); leg(140, 145, 6.6, 5); leg(145, 186, 3.4, 5); leg(186, 192, 11, 9); leg(192, 262, 6, 11)
     for sx, t in ((-1, 166), (1, 176)): s.put((np.abs(s.xx + .5 - c - sx * 13) < 1.1) & (s.yy >= t) & (s.yy < 206), 9); s.poly([(c + sx * 13 - 3, 206), (c + sx * 13 + 3, 206), (c + sx * 6, 222), (c + sx * 4, 214)], 9); s.put((np.abs(s.xx + .5 - c - sx * 13) < 2.1) & (s.yy >= t + 9) & (s.yy < t + 12), 9)
     b = s.a == 9; s.put(b & (s.xx < c - 1) & ~s.move(b, 1, 0), 10); s.put(b & (s.yy < 128) & (s.xx >= c), 19); s.put(b & (s.yy < 112), 20); s.put(b & (s.yy < 101), 21); [s.put((d < 1) & (np.abs(s.yy - y) < 2), 22) for y in (152, 170, 200)]; [s.put((np.abs(s.xx - c - a) < 1) & (np.abs(s.yy - y) < 2), 21) for a, y in ((-4, 214), (4, 226))]
-    s.swap(s.yy > 222, {9: 10}); s.a[s.yy > 246] = -1
-    for x_, y_, l_, c_ in ((c - 11, 230, 16, 6), (c + 10, 234, 14, 6), (c + 8, 241, 84, 6), (c - 14, 237, 54, 6), (c + 2, 248, 110, 5), (c + 20, 245, 60, 5)): s.put(s.mask(lambda d_, X: d_.rounded_rectangle([*X([(x_ - l_ / 2, y_)])[0], *X([(x_ + l_ / 2, y_ + 7)])[0]], radius=3, fill=1)), c_)
+    t = (s.a == 9) | (s.a == 10); rock = s.M(sp([(c - 74, 262), (c - 52, 246), (c - 36, 241), (c - 24, 230), (c - 13, 227), (c - 8, 216), (c + 8, 215), (c + 14, 224), (c + 27, 229), (c + 40, 240), (c + 62, 247), (c + 80, 262)], 3)) & (s.a < 0); s.put(rock, 10); t |= rock; drown(s, t & (s.yy > 214), 10, 219, 6); drown(s, t, 11, 227, 7); drown(s, t, 37, 236, 8); s.a[s.yy > 254] = -1          # it stands on a crag, and the crag drowns in the mist
+    for x_, w_, y_ in ((c - 40, 96, 252), (c + 36, 110, 253), (c - 6, 70, 249)): bank(s, x_, w_, y_, 6)
     h, lean = ((17, 0), (20, 1), (18, -1))[i]; q = lambda w_, t, b_: s.M(sp([(lx - w_, b_ - 6), (lx - w_ * .6, (t + b_) / 2 - 1), (lx + lean, t), (lx + w_ * .66, (t + b_) / 2), (lx + w_, b_ - 6), (lx + w_ * .5, b_), (lx - w_ * .5, b_)], 8, True))
     s.put(q(9, ly + 8 - h - 4, ly + 9), 25); s.put(q(7.2, ly + 9 - h, ly + 8), 21); s.put(q(5.6, ly + 12 - h, ly + 7), 22); s.put(q(4.2, ly + 15 - h, ly + 6), 23); s.put(q(2.7, ly + 18 - h, ly + 5), 24)
     for a, b_ in ((-1, 0), (1, 0)): s.put((s.yy == ly + 1) & (a * (s.xx - lx) > 10) & (a * (s.xx - lx) < 15 + (i * 2) % 3), 22)

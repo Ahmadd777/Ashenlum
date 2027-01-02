@@ -129,6 +129,9 @@ A cutscene of five stills in our own pixels can later lie behind the same words.
 | OldBird_1 | Old Bird | VoiceOld | The King took our fire. \| Bring it back, or your daughter freezes. | first. Raises `told_goal` (new) |
 | OldBird_2 | Old Bird | VoiceOld | I am warm now. Go. The town is below. | `told_goal` |
 | OldBird_3 | Old Bird | VoiceOld | More birds pass here now. They fly up. | `birds_3` (new) |
+| **Shop** (the trader in the old shop, scene `Shop`; not on the road to the town, so outside the 200 words) | **Trader** | VoiceDealer | You still burn. Then we can trade. \| The dead left these. I carry them. \| I take sparks. They keep me warm. | first. Raises `met_trader` (new) |
+| Shop_2 | Trader | VoiceDealer | You again. Show me your sparks. | `met_trader` |
+| Shop_burning | Trader | VoiceDealer | So little left of you. And so bright. | `met_trader`, 33 % life or less |
 | Boy_1 | Boy | VoiceBird | The Weigher puts us all on her scale. \| Not heavy enough? You must leave. I carry stones. | first |
 | Boy_2 | Boy | VoiceBird | You won. I put my stones down. \| See that light? The King keeps it there. | boss `Weigher`, x 175 |
 | Boy_3 | Boy | VoiceBird | I jumped from the window. I did not fall. | `birds_3`, x 175, blue coat |

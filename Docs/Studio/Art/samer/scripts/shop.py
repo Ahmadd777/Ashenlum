@@ -44,9 +44,7 @@ def ground():
     for a in V[1:-1]: [s.put(o & (np.abs(x - a) + np.abs(y - c) < 4), 5) for c in U[1:-1]]
     s.put(o & (x < X0 + 4) & (y > NY), 9); post = o & (np.abs(x - NX) < 4) & (y > NY - 2); s.put(post, 4); s.put(post & (x == NX + 3), 6)                       # the post between porch and room
     # THE WICK hangs in the hood: a brass cup, a cord, and the fire he lives by
-    g = lambda rx, ry, dy=0: s.O(FX, FY + dy, rx, ry) & o
-    s.put(g(44, 42, -6), 14); s.put(g(31, 31, -6), 15)
-    fl_ = lambda k, c_, q=0: s.put(s.M(sp([(FX - 9 * k, FY + 6), (FX - 10 * k, FY - 7 * k), (FX - 4 * k, FY - 16 * k), (FX - 3 * k, FY - 31 * k + q), (FX + 5 * k, FY - 17 * k), (FX + 10 * k, FY - 6 * k), (FX + 9 * k, FY + 6)], 8, True)), c_); fl_(1.15, 23); fl_(.85, 13, 1); fl_(.58, 16, 2); s.put((np.abs(x - FX) < 1) & (y > FY - 3) & (y < FY + 9), 24)
+    s.put((np.abs(x - FX) < 1) & (y > FY + 2) & (y < FY + 9), 2)          # the fire and its light are pieces of their own now: shop_live.py
     c = s.M([(FX - 30, FY + 8), (FX + 30, FY + 8), (FX + 24, FY + 17), (FX + 11, FY + 24), (FX - 11, FY + 24), (FX - 24, FY + 17)]); s.put(s.move(c, 1, 0) | s.move(c, -1, 0) | s.move(c, 0, 1), 2); s.put(c, 4); s.put(c & (y < FY + 15), 5); s.put(c & (y < FY + 10), 8); s.put(c & (y == FY + 10), 2); s.put(c & (x > FX - 23) & (x < FX - 17) & (y > FY + 11), 7)
     for q in (-27, 27): s.put(o & (np.abs(x - FX - q) < 1) & (y < FY + 8) & (y % 5 < 4), 4)
     k = s.M([(FX - 5, FY + 25), (FX + 5, FY + 25), (FX, FY + 33)]); s.put(k, 4); s.put(k & (x < FX - 1), 6)
@@ -63,8 +61,6 @@ def ground():
     shelf(200, 316, 552); box(206, 552, 18, 17); jar(236, 552, 13, 23, 20, 21); mask_(254, 552); book(278, 552, 5); jar(309, 552, 9, 13)
     for a, b, l in ((214, 470, 0), (250, 486, 0), (288, 466, 0), (430, 462, 0), (494, 458, 0)):         # the little lamps he has for sale: out, all of them
         s.put(o & (np.abs(x - a) < 1) & (y < b), 3); m = (np.abs(x - a) < 6) & (y >= b) & (y < b + 14); s.put(m, 9); s.put((np.abs(x - a) < 7) & ((y == b) | (y == b + 1) | (y == b + 13)), 3); s.put(m & (x == (a + 4 if a < FX else a - 4)) & (y > b + 2) & (y < b + 12), 13); s.put((np.abs(x - a) < 3) & (y >= b - 3) & (y < b), 3); s.put(m & (np.abs(x - a) < 1) & (y > b + 8) & (y < b + 13), 22)
-    for a, hs in ((210, (16, 21, 13, 18)), (328, (10, 17, 22, 14, 8))):         # candle ends on the floor, where they always stood
-        for i, h in enumerate(hs): q = (x >= a + i * 7) & (x < a + i * 7 + 4) & (y >= FL - 1 - h) & (y < FL - 1); s.put(q, 22); s.put(q & (x == a + i * 7 + 3), 6); s.put(q & (y == FL - h), 15); i % 2 and (s.put((np.abs(x - a - i * 7 - 1.5) < 1) & (y >= FL - h - 5) & (y < FL - 1 - h), 23), s.put((x == a + i * 7 + 1) & (y >= FL - h - 3) & (y < FL - 1 - h), 15))
     for n, (a, b, c, e) in parts().items(): p = Dots(c - a, e - b, SP, None, False); p.a = s.a[b:e, a:c]; p.save(f'{OUT}/{n}.png')
     return s, o
 NP = '060b10 0a1219 0f1a22 15242c 1d3138 28424a e2b25c 0b1016 050709'.split()
@@ -78,7 +74,8 @@ def outside():
     s = Dots(1300, 440, NP)                              # the ribs of the great roof, and the other lamps of the street, far off. Three burn
     for i, x in enumerate(range(30, 1300, 130)): s.stroke(sp([(x - 30, 450), (x - 6, 300), (x + 34, 150), (x + 110, -10)], 10), 5, 1); s.stroke(sp([(x - 27, 450), (x - 3, 300), (x + 37, 150), (x + 113, -10)], 10), 1, 3)
     for y in (70, 190, 310, 400): s.put((np.abs(s.yy - y) < 2), 1); s.put(s.yy == y + 2, 3)
-    for i, (x, y) in enumerate(((90, 210), (260, 120), (420, 250), (560, 170), (700, 96), (850, 236), (990, 150), (1180, 220))): s.line([(x, -4), (x, y)], 8, 2); m = s.M([(x - 5, y), (x + 5, y), (x + 12, y + 9), (x + 9, y + 30), (x - 9, y + 30), (x - 12, y + 9)]); s.put(m, 8); s.put(m & (np.abs(s.xx - x) < 7) & (s.yy > y + 11) & (s.yy < y + 27), 6 if i in (1, 3, 6) else 2); s.put(m & (s.xx == x), 8)
+    for i, (x, y) in enumerate(((90, 196), (260, 118), (420, 236), (560, 158), (700, 92), (850, 222), (990, 132), (1180, 206))):   # far off: small and pale, or a cut one looks like a broken lamp in the room
+        s.put((s.xx == x) & (s.yy < y), 3); m = s.M([(x - 2, y), (x + 2, y), (x + 6, y + 5), (x + 4, y + 15), (x - 4, y + 15), (x - 6, y + 5)]); s.put(m, 3); s.put(m & (np.abs(s.xx - x) < 3) & (s.yy > y + 5) & (s.yy < y + 13), 6 if i in (1, 3, 6) else 1)
     s.save(f'{OUT}/back_open_1.png')
     s = Dots(1400, 440, NP)                              # close to the glass: two ropes and a stay of iron
     for x in (140, 840): s.put((np.abs(s.xx - x) < 3), 8); s.put((s.xx == x + 2), 2); s.line([(x, 60), (x + 110, -10)], 8, 4); s.put((np.abs(s.xx - x - 66) < 1) & (s.yy % 6 < 5), 8)

@@ -65,7 +65,7 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | First bird: stepping back to 4.5 is still hit, 6 of 6 | **A step back is enough.** `lungeForce` 5 -> 1.5, `playerStopCheckRange` 3.4; the 9 only for its first warning (02 g step 2) |
 | | Fall into the town: about 1.5 s pure black | Not wanted. .3 s at most (01 b "The fall") |
 | 01-01, round 2 | Arrival: falls off on the left, 10 of 10. Net end x 121, 2 of 2. Lift underside, 6 of 6 | Ends of the ground closed: 01 c "Now", `town_now.py`. Return point from the first net on |
-| | One button wins every fight in the first area | **Step 2 did not answer it, now it should:** the scavenger's beak sticks when it misses, blows count double then, 15 life (02 b, g). Checklist 1, 2 |
+| | One button wins every fight in the first area | **Step 2 did not answer it, now it should:** the scavenger's beak sticks when it misses, blows count double then (**three times** since round 3), 15 life (02 b, g). Checklist 1, 2 |
 | | Roots struck for 3 turns | The sleeping bird answers every blow on cold roots (03 c) |
 | | "Hold to heal" stays | آدم's 7 s per wound holds |
 | | Waking the bird nearly dead, then the fall: best moment of both players | **Keep.** Nothing may be put between the bird, the one bird behind the roots and the jump |
@@ -75,5 +75,6 @@ Nobody in this department watched a video for these pages. What rests on other g
 | 01-01, نور on real screens | The King's light looked like a lamp post close by. The passage to the town had night in its middle | New far tower, same place and follow values; the passage is drawn all the way (01 b "The fall", test 11) |
 | 01-02, round 3 | Shut roots: 2 of 2 struck them 4-7 turns, never woke the bird, never saw the town | **Our answer was cut off by the next blow** and she stood 16 away. Roots now at her side (x 154), her words stand over her while he strikes, she opens her eye and looks at him and stays so (01 E-c0, 03 "Cold roots") |
 | | Nobody can say when he hits hardest | The "before" of `04_hook.md`; part 1 goes in |
-| | First bird: pressing 2.8 s, right answer 4.6 s; two blows then back costs 20; hopping wins free 12 of 12 | Open, waits for فارس: why the bench differs |
+| | First bird: pressing 2.8 s, right answer 4.6 s; two blows then back costs 20; hopping wins free 12 of 12 | **Bench and play agree.** Blows on the stuck beak count three times, it is stuck 1.5 s, its box is 3 high: the right answer about 2.4 s and free (02 b, "Round 3"). Jumping over it stays a right answer |
 | 01-02, Ahmad | The bosses should have intelligence | New page `05_minds.md`: rules for all, the Weigher in full, one different mind for each of the others |
+| | The trader only says "Hey." | Words in 03 e, rows Shop |

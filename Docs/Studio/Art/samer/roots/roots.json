@@ -68,7 +68,7 @@
   "place": "pivot at x 154.5, 2 units over the floor; in front of the gate and of him, over his beak"
  },
  "move": {
-  "bird_house_x": 141.5,
+  "bird_house_x": 137.5,
   "swords_x": 160.5,
   "gate_order": "behind him"
  }

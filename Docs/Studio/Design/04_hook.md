@@ -51,14 +51,14 @@ The pause stops the clock on which the next blow waits, so it eats his speed: wi
 ## (e) The road
 | Place | What he has | What he is meant to feel |
 |---|---|---|
-| x 42, first bird, whole | 2 a blow; 2 openings, 4 blows, 4.0 s | the ordinary blow: dry, short. This is the measure for all that follows |
+| x 42, first bird, whole | 2 a blow, 6 on the stuck beak; one opening, **3 blows** | the ordinary blow: dry, short. This is the measure for all that follows |
 | same, if he only presses | -40: crosses to cracked in the middle of the fight | first jump of the flame, unasked |
 | x 63, hearth | whole again | the flame goes small in front of the biggest fire of the area |
 | x 80, x 126 | whole or cracked, as he fights | he sees the flame jump again and may begin to wonder |
 | x 154, cold roots, before the bird | a dull knock, and she looks up | **remembers the thing that would not break** |
 | **x 147, the bird** | **leaves him 30: always burning** | he gives nearly all, and gets the big flame, a gold blade and the light of it on her feathers (warm pictures for his side) |
 | x 154, roots | one blow, cinders | the same thing, now one blow |
-| x 171, the same bird as at x 42 | 5 a blow; **one opening, 2 blows, 1.7 s**; cinders | the same foe, now nothing. One beak (20) leaves 10, the second kills: he is strong *and* close to death |
+| x 171, the same bird as at x 42 | 5 a blow, 15 on the stuck beak: **one blow**; cinders | the same foe, now nothing. One beak (20) leaves 10, the second kills: he is strong *and* close to death |
 | x 175, the fall | burning. In the passage the roots light up round him | the picture to remember. **Nothing between bird, roots, foe and fall** |
 | the town to the fire | no foes; he may heal or not | his flame lights faces and nets; people are small beside it |
 | fire of the town | resting makes him whole | the flame goes small again. He had it, he gave it away |
@@ -94,7 +94,7 @@ Never name the hook in a player's brief, never ask "did you notice". Ask after t
 | 2 | newcomer | three stills: whole, cracked, burning, unnamed, bar cut off. "In which does he hit hardest? In which is he nearest to death?" | the burning one, twice |
 | 3 | newcomer | a 2 s clip of one blow whole and one burning, **hero covered** | says which is heavier, from the blow alone |
 | 4 | same | the same clips, sound only | the same |
-| 5 | expert | bird x 42 whole and bird x 171 burning, waiting for the beak, 5 times each | about 4.0 s and 1.7 s; burning at least 40 % shorter (checklist 3) |
+| 5 | expert | bird x 42 whole and bird x 171 burning, waiting for the beak, 5 times each | 3 blows and 1 blow (checklist 3) |
 | 6 | all | life when he jumps at x 175; did he heal after the bird, and what did he say when he did? | burning in most runs. Healing is no fault; not seeing the flame go small is |
 | 7 | all | deaths between x 147 and 175 | at most 1 in 5 first tries. More: that bird's beak takes 10, the price stays |
 | 8 | film | frames from the contact to spark, sound, pause; frames in which a key was lost at a change of tier | 0-1 frame; 0 |

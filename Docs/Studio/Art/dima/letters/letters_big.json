@@ -1,0 +1,392 @@
+{
+"cw": 30,
+"ch": 28,
+"cols": 12,
+"cap": 22,
+"baseline": 23,
+"outline": 1,
+"gap": 4,
+"space": 10,
+"line": 32,
+"about": "the letter stands in the upper left of its cell with one dark dot round it; width counts without that dot. Next pen = pen + width + gap + kern. baseline: rows from the top of the cell to the line below the feet. Capitals only: turn the words to capitals.",
+"glyphs": [
+{
+"c": "A",
+"i": 0,
+"width": 20
+},
+{
+"c": "B",
+"i": 1,
+"width": 16
+},
+{
+"c": "C",
+"i": 2,
+"width": 16
+},
+{
+"c": "D",
+"i": 3,
+"width": 18
+},
+{
+"c": "E",
+"i": 4,
+"width": 14
+},
+{
+"c": "F",
+"i": 5,
+"width": 14
+},
+{
+"c": "G",
+"i": 6,
+"width": 18
+},
+{
+"c": "H",
+"i": 7,
+"width": 20
+},
+{
+"c": "I",
+"i": 8,
+"width": 8
+},
+{
+"c": "J",
+"i": 9,
+"width": 12
+},
+{
+"c": "K",
+"i": 10,
+"width": 16
+},
+{
+"c": "L",
+"i": 11,
+"width": 14
+},
+{
+"c": "M",
+"i": 12,
+"width": 24
+},
+{
+"c": "N",
+"i": 13,
+"width": 20
+},
+{
+"c": "O",
+"i": 14,
+"width": 18
+},
+{
+"c": "P",
+"i": 15,
+"width": 16
+},
+{
+"c": "Q",
+"i": 16,
+"width": 18
+},
+{
+"c": "R",
+"i": 17,
+"width": 18
+},
+{
+"c": "S",
+"i": 18,
+"width": 14
+},
+{
+"c": "T",
+"i": 19,
+"width": 20
+},
+{
+"c": "U",
+"i": 20,
+"width": 20
+},
+{
+"c": "V",
+"i": 21,
+"width": 20
+},
+{
+"c": "W",
+"i": 22,
+"width": 28
+},
+{
+"c": "X",
+"i": 23,
+"width": 18
+},
+{
+"c": "Y",
+"i": 24,
+"width": 20
+},
+{
+"c": "Z",
+"i": 25,
+"width": 16
+},
+{
+"c": "0",
+"i": 26,
+"width": 16
+},
+{
+"c": "1",
+"i": 27,
+"width": 10
+},
+{
+"c": "2",
+"i": 28,
+"width": 14
+},
+{
+"c": "3",
+"i": 29,
+"width": 14
+},
+{
+"c": "4",
+"i": 30,
+"width": 16
+},
+{
+"c": "5",
+"i": 31,
+"width": 14
+},
+{
+"c": "6",
+"i": 32,
+"width": 14
+},
+{
+"c": "7",
+"i": 33,
+"width": 14
+},
+{
+"c": "8",
+"i": 34,
+"width": 14
+},
+{
+"c": "9",
+"i": 35,
+"width": 14
+},
+{
+"c": ".",
+"i": 36,
+"width": 4
+},
+{
+"c": ",",
+"i": 37,
+"width": 4
+},
+{
+"c": ":",
+"i": 38,
+"width": 4
+},
+{
+"c": "'",
+"i": 39,
+"width": 4
+},
+{
+"c": "-",
+"i": 40,
+"width": 10
+},
+{
+"c": "!",
+"i": 41,
+"width": 4
+},
+{
+"c": "?",
+"i": 42,
+"width": 12
+},
+{
+"c": "(",
+"i": 43,
+"width": 6
+},
+{
+"c": ")",
+"i": 44,
+"width": 6
+},
+{
+"c": "%",
+"i": 45,
+"width": 14
+},
+{
+"c": "+",
+"i": 46,
+"width": 10
+},
+{
+"c": "/",
+"i": 47,
+"width": 10
+}
+],
+"kern": [
+{
+"pair": "AV",
+"by": -4
+},
+{
+"pair": "VA",
+"by": -4
+},
+{
+"pair": "AT",
+"by": -4
+},
+{
+"pair": "TA",
+"by": -4
+},
+{
+"pair": "AY",
+"by": -4
+},
+{
+"pair": "YA",
+"by": -4
+},
+{
+"pair": "LT",
+"by": -4
+},
+{
+"pair": "LV",
+"by": -4
+},
+{
+"pair": "LY",
+"by": -4
+},
+{
+"pair": "AW",
+"by": -2
+},
+{
+"pair": "WA",
+"by": -2
+},
+{
+"pair": "PA",
+"by": -2
+},
+{
+"pair": "FA",
+"by": -2
+},
+{
+"pair": "LW",
+"by": -2
+},
+{
+"pair": "TO",
+"by": -2
+},
+{
+"pair": "OT",
+"by": -2
+},
+{
+"pair": "RT",
+"by": -2
+},
+{
+"pair": "RV",
+"by": -2
+},
+{
+"pair": "RY",
+"by": -2
+},
+{
+"pair": "TC",
+"by": -2
+},
+{
+"pair": "OV",
+"by": -2
+},
+{
+"pair": "VO",
+"by": -2
+},
+{
+"pair": "YO",
+"by": -2
+},
+{
+"pair": "OY",
+"by": -2
+},
+{
+"pair": "AU",
+"by": -2
+},
+{
+"pair": "AO",
+"by": -2
+},
+{
+"pair": "AC",
+"by": -2
+},
+{
+"pair": "AG",
+"by": -2
+},
+{
+"pair": "AQ",
+"by": -2
+},
+{
+"pair": "DA",
+"by": -2
+},
+{
+"pair": "OA",
+"by": -2
+},
+{
+"pair": "LO",
+"by": -2
+},
+{
+"pair": "LU",
+"by": -2
+},
+{
+"pair": "DY",
+"by": -2
+}
+]
+}

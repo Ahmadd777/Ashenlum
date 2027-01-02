@@ -25,18 +25,36 @@ Marks: **[R]** read in a file, **[C]** computed, **[G]** judgement. I played not
 
 | Foe | Question | Warning | Blow | Opening | Damage | Life, blows whole/cracked/burning | Speed |
 |---|---|---|---|---|---|---|---|
-| **Scavenger** (Emberfall only) | Let it strike first? | neck straight up, beak open, **.85** | stab .28 s, **reaches 3.9 (middle to middle)**, does not turn | **only if it misses: 1.17, beak stuck in the floor, blows count double** | 20 | **15: 4/3/2 in openings, 8/5/3 beside them** | 2.6 |
+| **Scavenger** (Emberfall only) | Let it strike first? | neck straight up, beak open, **.85** | stab .28 s, **reaches 3.9 (middle to middle)**, does not turn | **only if it misses: 1.5, beak stuck in the floor, blows count THREE times** (round 3) | 20 | **15: 3/2/1 in openings, 8/5/3 beside them** | 2.6 |
 | **Pigeon** | Strike UP in time? | hangs over him, wings up, **.80** | falls at 12 | while it falls | 12 | 2: 1/1/1 | follows at 9 |
 | **Kiwi** | Jump, turn round? | beak up, red eye, **.75** | runs 10 through him at 16 | **.99** | 16 | 6: 3/2/2 | 2.5, run 16 |
 | **Weaver** | Make her miss? | thread shivers, wings spread, **.80** | falls at 26 on the PLACE | 1.25 | 14 | 12: 6/4/3 | fixed |
 
-**One opening each holds [C]:** scavenger 3 double blows (.25 s to step back in, then .4 apart), kiwi 2, weaver 4. So the same law three times:
+**One opening each holds [C]:** scavenger 3 blows of triple worth (.25 s to step back in, then .43 apart), kiwi 2, weaver 4. So the same law three times:
 
 | | whole | cracked | burning |
 |---|---|---|---|
-| Scavenger 15 | 2 openings (3 + 1) | **1** | 1 |
+| Scavenger 15 | 1 opening, **3 blows** | 1, **2 blows** | 1, **one blow** |
 | Kiwi 6 | 2 (2 + 1) | **1** | 1 |
 | Weaver 12 | 2 (4 + 2) | **1** | 1 |
+
+**Round 3, this holds; the table of round 2 below is history.** Measured in the game by سلمى and آدم: pressing 2.9-3.1 s, -40; stepping back 4.6-4.8 s, 0. The right answer was the slower one because three double blows give 12 and the bird has 15: he had to wait for a second warning with one blow missing.
+
+| Changed | From | To | Why |
+|---|---|---|---|
+| `StuckBeak.worth` | 2 | **3** | 2 x 3 x 3 = 18: one opening is enough. Cracked 9 x 2, **burning 15: one blow** |
+| `StuckBeak.stuckTime` | 1.17 | **1.5** | the third blow came at 2.36 s, the beak was free at 2.30. Now free at 2.63 |
+| Beak box (`attackCollider` left and right) | 1.46 high, top 1.45 over the floor | **3.0 high, offset y +.25: top 2.95**, same lower edge | hopping beside it let the beak pass under him, 12 of 12. The head comes down from above, so the box may be there |
+
+| Whole, from the first warning | Seconds | Life |
+|---|---|---|
+| only pressing (measured) | 2.9-3.1 | -40 |
+| step back, answer [C] | **about 2.4** | 0 |
+| one blow, step back, answer: on every warning after the first [C] | about 2.2 | 0 |
+| two blows into the **first** warning | slower | -20. **Stays so:** he needs half a second to get there, and greed shall cost. The promise of 0 in test 3b is out |
+| **jumping over it** in the last .8 s of the warning | as the step back | 0. **Stays so: it is a right answer too**, and the prettier one. He is above 2.95 from .11 to .95 s after the jump |
+
+At x 42 the bird falls in three blows, behind the roots (30 life) the same bird falls in **one**. That is the hook in one picture.
 
 **One button must not win (round 2, checklist 1 and 2).** Step 2 as first written did not answer it: he paid 20, but pressing one key was still the *fastest* way. New rule for the scavenger, one sentence: **if its beak hits him it is free again at once; if it misses, the beak sticks in the floor and every blow counts double.** [C, `fight.py`: a sum with a man as a point, not play]
 
@@ -116,6 +134,9 @@ Between strings .28 / .20 / .12. Between parts 1.2 s, nothing hurts.
 
 **Each blow can be avoided [C]:** sweep 1.7 high, he is above it .07-.93 s after jumping; sweeps come every .57-.59: one full jump clears two, then .2 s to jump again. Body top 4.04: above it .19-.83 s. Pecks gain 6.5/s, he runs 15; at the rim jump over her. Fall: shadow still for .51-.62 s, needs .24. Hop: .40 + .48 s with mark.
 
+**Shorter absence (تالا, 01-02):** she is out of the picture 13 % of the time. From leaving to landing: part 1 stays 1.29, part 2 1.22 -> **1.12**, part 3 1.16 -> **1.10**, taken from the time the shadow follows him; it still lies still for .50. Crossing takes 1.01 with a reaction of .22, but her neck shows the pan half a second earlier. Who reacts late steps aside (.24). First play decides: if crossing fails in more than half of a practised player's tries in part 2 or 3, back to the old times.
+A straight jump, fully held (1.3 s), does not save him from the Fall. Meant: the Fall is answered with the feet.
+
 ### Does it last 60-100 s? The sum
 Openings of .9 s: first blow .25 s after the string ends, next .40 later = **2 blows** (2 in every tier). Crossing: 3-4. Blow on her stuck back 3 / 4 / 8, otherwise 2 / 3 / 5. Misses one in four. The draft, fought whole and without crossings: part 1 gives 8 life in 5.0 s, part 2 10 in 8.5, part 3 14 in 11.3: 95 s without a miss, **about 130 with: too long.** So every opening after sweeps and pecks is now .9 (was .7-.8): 10 life in 5.2 s, 14 in 9, 16 in 11.5.
 
@@ -161,7 +182,9 @@ Life 180, fall 24, sweep 20. [C] per 7.2 s a cracked man takes 11, a burning one
 | 1c | 2 | warning begins at 3 away; he goes to 4.0, 4.5 and 6, ten times each; then stays at 3 | 0 of 10 hit at each; 10 of 10 hit if he stays |
 | 2 | 2 | stand still 15 s before each foe | each warns and hits; all within 5 s |
 | 3 | 2 | **one button, walking in, whole, on E1, 10 times; then once through the whole first area without healing** | loses 40 each time, needs over 3 s; the area is not won this way in 3 of 3 |
-| 3b | 2 | two blows, one step back, answer, 10 times | faster than test 3, nothing lost in 9 of 10 |
+| 3b | 2 | step back at the warning, answer, 10 times | at least .4 s faster than test 3, one opening, nothing lost in 9 of 10 |
+| 3c | 2 | hop beside it and strike without looking, 12 times; then jump over it on purpose in the last .8 s of the warning, 12 times | the first loses life in most fights; the second in none |
+| 3d | 2 | E5 with 30 life, one blow on the stuck beak | dead, 10 of 10 |
 | 4 | 2 | right answer x10: whole, cracked | 2 openings, 1 opening; no damage in 9 of 10 |
 | 5 | 2 | bird at 100, 50, 30 life; E5 after it, in its opening | 60, 25, 25; dies in 3 / 2 / 2 blows, one opening |
 | 6 | 5 | runner holds right | each foe's warning is in the picture; note life lost |
@@ -186,8 +209,8 @@ Afterwards the owner plays. Nothing replaces that.
 
 | What | Old -> new |
 |---|---|
-| **Scavenger, the stuck beak** | `BasicEnemyAttack`, new: `sticks` (only the scavenger), `stuckTime` 1.17, `afterMiss` .3, `afterHit` .6, `stuckWorth` 2. The blow ends with one question: did this beak cost him life? **Yes:** beak off, next warning may begin after .6. **No:** beak off, it stays in the floor for 1.17 (`IsAttacking` stays true: no step, no turn), then .3. These replace `attackCooldown` for it. A push by the body is not a hit |
-| **Double** | `BasicEnemyAttack` is an `IArmoured`: `Soak` gives damage x 2 while stuck, else the damage. `EnemyHealth` asks it already |
+| **Scavenger, the stuck beak** | `BasicEnemyAttack`, new: `sticks` (only the scavenger), `stuckTime` ~~1.17~~ **1.5**, `afterMiss` .3, `afterHit` .6, `stuckWorth` ~~2~~ **3**. The blow ends with one question: did this beak cost him life? **Yes:** beak off, next warning may begin after .6. **No:** beak off, it stays in the floor for 1.17 (`IsAttacking` stays true: no step, no turn), then .3. These replace `attackCooldown` for it. A push by the body is not a hit |
+| **Double** | `BasicEnemyAttack` is an `IArmoured`: `Soak` gives damage x **3** while stuck, else the damage. `EnemyHealth` asks it already |
 | To see and hear | the floor picture of the bite stays while it is stuck, then the lift-off as drawn; a deeper knock and the bigger spark for a double blow |
 | Scavenger prefab | `hp 6->`**`15`**, `knockbackStrength 6->`**`0`** (at 2 three blows carried it out of its own reach), `playerStopCheckRange 2.82->`**`3.4`**, **`lungeForce 5->1.5`**, `playerCheckRange 9->14`, `attackCooldown 1.9->2.3`, `BodyHit 15->`**`0 with push`** |
 | `EnemyHitbox`, new switch `push` | on touch only `ApplyHitRecoil` (2 units in .2 s) and a dull knock. **Not** through `TakeDamage(0)`: that would make him safe for 1 s and the beak would miss. At most once in .5 s |

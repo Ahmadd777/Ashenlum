@@ -1,0 +1,91 @@
+{
+"about": "x, y from the upper left. slice: left, top, right, bottom; the middle is repeated (tiled) or stretched, it is flat. Plates are 24 high and only grow in width. mark_0, mark_1: the skull beside the chosen word, 180 ms each.",
+"items": [
+{
+"name": "plate_normal",
+"x": 0,
+"y": 0,
+"w": 27,
+"h": 24,
+"slice": [
+12,
+0,
+12,
+0
+]
+},
+{
+"name": "plate_chosen",
+"x": 28,
+"y": 0,
+"w": 27,
+"h": 24,
+"slice": [
+12,
+0,
+12,
+0
+]
+},
+{
+"name": "plate_pressed",
+"x": 56,
+"y": 0,
+"w": 27,
+"h": 24,
+"slice": [
+12,
+0,
+12,
+0
+]
+},
+{
+"name": "plate_disabled",
+"x": 84,
+"y": 0,
+"w": 27,
+"h": 24,
+"slice": [
+12,
+0,
+12,
+0
+]
+},
+{
+"name": "frame",
+"x": 0,
+"y": 25,
+"w": 51,
+"h": 51,
+"slice": [
+24,
+24,
+24,
+24
+]
+},
+{
+"name": "mark_0",
+"x": 52,
+"y": 25,
+"w": 13,
+"h": 12
+},
+{
+"name": "mark_1",
+"x": 66,
+"y": 25,
+"w": 13,
+"h": 12
+},
+{
+"name": "rule",
+"x": 0,
+"y": 77,
+"w": 121,
+"h": 7
+}
+]
+}

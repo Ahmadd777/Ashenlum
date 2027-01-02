@@ -140,3 +140,45 @@ Composed on a real screen, not yet seen in Unity. See `samer/roots/roots_look.pn
 - **Gate behind him:** its order is 5 today and covers him.
 - **Dust** `dust_0..3`, 60 ms each, for a blow on the shut gate.
 - **Move:** the hanging bird house to x 141.5, the swords to x 160.5; they crowd the gate.
+
+# Eighth delivery: corrections from the third real screens, 2027-01-02
+Judged on `Docs/Studio/Test/real_screens_3`. Composed on those screens, not yet seen in Unity. See `samer/real3_before_after.png`, `samer/shop/shop_live.gif`, `dima/letters/real3_before_after.png`.
+**Same name, size and place, only replace:**
+- `samer/Town/throats/Emberfall_Town.png`: the stones no longer end in a straight cut under the ground.
+- `samer/Emberfall/back_open_0.png`: the moon was cut by its own cloud.
+- `samer/menu/layers/far.png`, `king_light_0..2.png`: the towers stand in the haze instead of floating.
+- `samer/shop/g_01_00, g_01_01, g_02_00, g_02_01.png`: the still fire and candles are out of the wall. Put these in together with the next point, or the shop has no fire.
+
+**New pieces, shop** (`samer/shop/shop_pieces.json`: places, times, sizes): `lamp_0..3`, `candles_a_0..2`, `candles_b_0..2`, `counter`. Right in front of the wall, behind hero and merchant, no collider.
+
+**Places and code:**
+- **Trade prompt:** it hangs on the big lamp. Lower it to just above the merchant's goods, about 54 dots (3.4 units) above the floor.
+- **Hanging bird house** to x 137.5 (not 141.5 as the seventh delivery said): it stood on the King's light.
+- **Menu picture** is shown at 1.15 times, so its dots are uneven: show it at whole dots (1.0). The layers hold 20 spare dots sideways and 10 up and down for the movement.
+
+**Lettering, buttons, panels** (`dima/letters/`, for menu, pause, options, shop and dialogue headings):
+- `title.png` (211x36) in place of the written title.
+- `letters*.png` with `letters.json` (11 dots high), `letters_big*.png` with `letters_big.json` (22). Each in bone, ember (chosen) and dim (disabled). Next pen = pen + width + gap + kern. Capitals only, no accents: turn words to capitals. Running dialogue text keeps its present font.
+- `plates.png`, `plates.json`: four button states 24 high, growing only in width; panel frame, at least 51x51, by slices; `mark_0/1`, the skull beside the chosen word, 180 ms each; `rule` under a heading.
+- Point filter, no compression, whole dots, scale 1. Take away the blurred bars, white lines and old frame.
+- This is the larger piece of work: it can come after the rest.
+
+# Ninth delivery: the living menu (one piece of work with the lettering), and one shop picture, 2027-01-02
+**Model to copy: `samer/menu/menu_live.mp4`** (24 s, one whole round, made by `samer/scripts/menu_live.py` with exactly the numbers below). Composed outside Unity.
+
+**Shop, only replace:** `samer/shop/back_open_1.png`, same name and size. The far street lamps were too large and black, and a cut one looked like a broken lamp in the room. Now small and pale.
+
+**Menu, picture** (all measures in dots of 640x360; one dot = 3 canvas units on 1920x1080):
+- Take `Temp-MenuBG.png` away. One Image per layer of `samer/menu/layers/layers.json`, 680x380 dots = 2040x1140 units, centred, in the order given there. Scale 1, point filter, no compression. Files 1:1, never stretched to the screen.
+- **Sway by itself:** `dx = 8 * sin(2 pi t / 24)`, `dy = 3 * sin(2 pi t / 12 + 1)`, t in real seconds (unscaled time). Each layer stands at `-dx * move, -dy * move`; `move` per layer: sky 0, far .15, king_light .2, mid .5, near 1, hero 1. near and hero must always have the same offset, he stands on the skull.
+- Round each offset to whole SCREEN pixels, not to whole dots: at this slow speed whole dots would jerk.
+- Optional, mouse or right stick: add up to 6 dots sideways and 3 up and down, followed softly in about .4 s. Together never more than 20 and 10, or the edge shows.
+- **Pictures that change:** hero 4 x .14 s, king_light 3 x .45 s, in a circle.
+- **Ash:** three tiled sheets of 320x180, orders 15, 35, 55, over the whole screen. Fall 5, 10, 18 dots a second, drift to the left 2, 5, 9. In whole dots. They take no part in the sway.
+
+**Menu, words** (stand still, they never sway):
+- `title.png` 211x36, upper left corner (215, 52).
+- Five buttons 164x24, left edge 238, upper edges 151, 184, 218, 251, 284. Word centred on x 320, its capitals begin 6 below the upper edge. Skull `mark_0/1`, 180 ms each, its left edge 21 left of the word, 4 below the upper edge.
+- Exactly one button is chosen at all times, `Continue` at the start (`New Game` if there is no save, then `Continue` is disabled). Mouse over a button chooses it, so mouse and gamepad never light two. The change is at once, no fading.
+- Pressed: plate `pressed`, word 1 dot lower, for 90 ms, then act.
+- The same buttons and the frame serve the pause panel: frame 240x192 from (200, 84); heading in `letters_big`, centred on x 320, capitals from y 104; `rule` at (260, 132); buttons at 150, 184, 218. See `dima/letters/real3_before_after.png`.

@@ -7,7 +7,7 @@ for i, f in enumerate(F):
     a = np.asarray(f).astype(int).copy(); y0 = Y[i] if i < len(Y) else None
     x0 = {8: 42, 9: 59}.get(i, 64)
     if y0 is not None:
-        o, n = (np.zeros((360, 640, 4), int) for _ in '12'); t = max(0, -y0); b = min(360, H_ - y0); o[t:b], n[t:b] = O_[y0 + t:y0 + b, x0:x0 + 640], N[y0 + t:y0 + b, x0:x0 + 640]; same = np.abs(a - o[..., :3]).sum(2) < 34; d = ~same & (o[..., 3] > 0); hero = nd.binary_fill_holes(nd.binary_closing(d[:, 262:318], np.ones((3, 3)), 2)); lb, k = nd.label(hero, np.ones((3, 3))); hero = np.isin(lb, 1 + np.flatnonzero(nd.sum(hero, lb, range(1, k + 1)) > 30)); hud = d.copy(); d = nd.binary_opening(d, np.ones((3, 3))); d[:, 262:318] = hero; d[330:, 580:] = hud[330:, 580:]; d[:34, :130] = hud[:34, :130]; m = (o[..., 3] > 0) & ~d; a[m] = n[m][:, :3]
+        o, n = (np.zeros((360, 640, 4), int) for _ in '12'); t = max(0, -y0); b = min(360, H_ - y0); o[t:b], n[t:b] = O_[y0 + t:y0 + b, x0:x0 + 640], N[y0 + t:y0 + b, x0:x0 + 640]; same = np.abs(a - o[..., :3]).sum(2) < 34; d = ~same & (o[..., 3] > 0); hero = nd.binary_fill_holes(nd.binary_closing(d[:, 262:318], np.ones((3, 3)), 2)); lb, k = nd.label(hero, np.ones((3, 3))); hero = np.isin(lb, 1 + np.flatnonzero(nd.sum(hero, lb, range(1, k + 1)) > 30)); hud = d.copy(); d = nd.binary_opening(d, np.ones((3, 3))); d[:, 262:318] = hero; d[330:, 580:] = hud[330:, 580:]; d[:34, :130] = hud[:34, :130]; m = (o[..., 3] > 0) & ~d; a[m] = n[m][:, :3]; z = m & (n[..., 3] == 0); a[z] = (11, 12, 17)
     out.append(Image.fromarray(a.astype('u1')))
 if __name__ == '__main__':
     out[0].save(f'{ART}/fall_new.gif', save_all=True, append_images=out[1:], duration=100, loop=0)

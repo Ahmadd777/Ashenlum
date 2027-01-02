@@ -22,3 +22,4 @@ Orders stand at the top of `Assets/Editor/Rig.cs`. `at x y` puts him there witho
 
 ## Cold player in real time (round 3)
 One resident command after `Playtest.Begin()`: starts a new game, photographs the opening words into `round3/<name>/words_N.png`, pauses when he may move, logs the path, and lets `space` / `mouse1` of the hands turn a page (`e` does not reach an open conversation: tell the player). Set `who`.
+When Unity is covered by another window the game stands at frame 1: push it with a resident `EditorApplication.update` that calls `Step()` only when the frame number has changed (see `Rig.Push`), starts when `isPaused` turns false and stops when a new picture is in `Temp/hands`. Used in round 4.

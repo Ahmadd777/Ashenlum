@@ -19,7 +19,7 @@ In code, once for all: `Next()` asks `protected virtual string Choose(List<strin
 ## (b) The Weigher: she counts your habits. BUILD THIS NOW
 Strings, times, openings and life stay as in 02 (d). One question of the fight stays: *which pan does she want?* Until now the answer was always "yours". Now it is not.
 
-**1. What she wants is decided when she squats, and her neck says it.** Second 0 of the Fall: target pan fixed, neck stretched to it until she leaves at .50, shadow on that pan from .50, lands on it at 1.79. Today `side` is set only after the rise (`Drop`, `side = scales.SideOf(...)`): move that line to the start. The shadow follows him only while he is on the target pan; is he not, it lies in the middle of it.
+**1. What she wants is decided when she squats, and her neck says it.** Second 0 of the Fall: target pan fixed, neck stretched to it until she leaves at .50 (**she turns to the PAN, not to or from him:** standing with him on her pan and wanting the other, she looks over the gap, also when he is on that side of her), shadow on that pan from .50, lands on it at 1.79. Today `side` is set only after the rise (`Drop`, `side = scales.SideOf(...)`): move that line to the start. The shadow follows him only while he is on the target pan; is he not, it lies in the middle of it.
 
 **2. She counts.** Only the Fall that stands alone (A), and the first fall of A3. At the landing:
 
@@ -31,12 +31,12 @@ Strings, times, openings and life stay as in 02 (d). One question of the fight s
 
 The same as last time: count +1. Another: count = 1. When she frees herself (the .30 s of `free`) she taps her belt instead: **one iron, one clang at 1; two irons, two clangs at 2.** Two clangs say: next time she has an answer.
 
-**3. She answers** with the next counted Fall. From part 2. Part 2 needs 2 in the count, **part 3 needs 1** (and then she taps twice at 1). What she counted in part 1 is kept.
+**3. She answers** with the next counted Fall. From part 2. **Always 2 in the count, never less: two clangs, then an answer** (one rule for the whole fight, آدم). The count is kept from part to part.
 
 | Habit | Answer | What is right now | What it gives |
 |---|---|---|---|
 | `cross` | **target = the pan he is NOT on.** Neck away from him | **stay.** He is thrown over her | stuck 2.8, as for a crossing |
-| `step` | target = his pan as always, but the shadow lies still **1.5 to the side he always steps to**. Only if 2.0 of pan are left on the other side, else no shift | step the **other** way: 1.3 instead of 2.8 | stuck **1.4** instead of .9: 3 blows instead of 2 |
+| `step` | target = his pan as always, but the shadow is **1.5 to the side he always steps to, from its first moment**, follows him like that and lies still like that. Only if 2.0 of pan are left on the other side, else no shift | step the **other** way: 1.3 instead of 2.8 | stuck **1.4** instead of .9: 3 blows instead of 2 |
 
 Both can be survived also by who falls for it [C, running 12.4/s]: crossed into the shadow: .62 s of still shadow, needs .24. Stepped the old way: 4.3 units, .35 s of .62.
 After an answer: count 0. When he did not fall for it her irons hang silent for the first .4 s of the stuck time (`outwitted`).
@@ -45,14 +45,14 @@ After an answer: count 0. When he did not fall for it her irons hang silent for 
 
 | Part | He is | String |
 |---|---|---|
-| 1 | | A, B in turn, B first if he is far from her at the start of it |
+| 1 | | A, B in turn, A first always |
 | 2, 3 | on her pan, 4.5 or nearer | C / C3 |
 | | on her pan, further | B2 / B3 |
-| | on the other pan | A2 / hop, then B3 |
+| | on the other pan | A2 / hop, then **two** sweeps, not three: her landing sinks the pan, and a full jump would come down inside the third (يزن, simulated) |
 
 Every third string is A (A3) as before. Never the same twice running: then the next line of the table. So he can **call** the string he likes best by standing in the right place. That is meant.
 
-**What a whole fight gives [C]:** about 24 strings; 4 counted Falls in part 1, 2-3 in part 2, 2 in part 3. Who always does the same gets 2-3 answers. Length as in 02 (d): no opening was taken away.
+**What a whole fight gives [C]:** about 24 strings; 4 counted Falls in part 1, 2-3 in part 2, 2 in part 3. Who always does the same gets about 2 answers. In A3 whoever saw through her has his opening at once, the second fall is left out. Length as in 02 (d): no opening was taken away.
 
 **How he learns it, without a word:** clang (part 1) - two clangs (part 1) - her neck goes the other way (part 2) - he is hit or not - silence - clang again.
 **The clip:** he crosses twice on purpose, hears both clangs, stays where he is with his arms down, and she throws him over her own head.
@@ -82,7 +82,7 @@ Briefs say nothing of a mind.
 
 | # | Who | How | Passes when |
 |---|---|---|---|
-| 1 | program | 20 fights, always crosses | never an answer in part 1; every answer after two clangs (part 3: after the double tap); never two running |
+| 1 | program | 20 fights, always crosses | never an answer in part 1; every answer after two clangs; never two running |
 | 2 | program | 20 fights, always steps left | shadow shifted left by 1.5, at least 2.0 of pan on the right |
 | 3 | program | falls for every answer, then reacts .25 s after the shadow lies still | 0 hits in 20: it can always be saved |
 | 4 | film | neck at .15 s of the squat, as a black shape | the pan is named right, 10 of 10 pictures |
@@ -91,7 +91,7 @@ Briefs say nothing of a mind.
 | 7 | all | length | as 02 (d): 60-120 s |
 | 8 | streamer | which 15 s would he cut? | one of them is an answer, won or lost |
 
-5 fails with "random": louder clang and longer neck, not more answers. 5 fails with "unfair": part 2 needs 3 in the count.
+5 fails with "random": louder clang and longer neck, not more answers. 5 fails with "unfair": 3 in the count. If in test 1 a rigid player gets fewer than 2 answers a fight: part 3 needs 1, with a double tap.
 
 ## (e) Not verified
 All of it in play. Whether .30 s is enough for a tap that is understood; whether a newcomer survives long enough to meet an answer at all (he falls at about the sixth hit). Comparisons with other games were not made here.
