@@ -130,7 +130,9 @@ files[W] = t[:a] + '''    private bool opened;
         if (turns) want = 1 - his;
         opened = false;
 
-        if (turns) Face(player.position.x >= transform.position.x ? -1 : 1);
+        // Toward the pan she wants. Is she on it already and he on the other, then away from him.
+        if (turns && want != side) Face(scales.Centre(want) >= transform.position.x ? 1 : -1);
+        else if (turns) Face(player.position.x >= transform.position.x ? -1 : 1);
         else Face();
         SoundManager.Play(SoundId.BruteTell);
         Squash(1.2f, 0.82f);
@@ -275,6 +277,7 @@ edit('Assets/Editor/TownAssets.cs', ('"maxHp", 125', '"maxHp", 135'))
 edit('Assets/Editor/Rig.cs', ('                case "stand": yield return Stand(F(p[1])); break;\n', '                case "stand": yield return Stand(F(p[1])); break;\n                case "weigh": yield return Weigh(p[1], int.Parse(p[2]), F(p[3])); break;\n'),
 ('    // Seconds on one spot: what it costs, and where he ends.\n', '''    // The Weigher's mind. weigh <how> <part> <seconds>: her life is held in that part, his is filled up before every string.
     // cross: always to the other pan. left, right: always the same step. fool: crosses until she has tapped twice, then stays. foolstep: the same with a step.
+    // With -gap or -rim behind it he waits on that side of his pan. The log says from where she looked which way, and where she landed.
     private static IEnumerator Weigh(string how, int part, float seconds) {
         Weigher she = Object.FindFirstObjectByType<Weigher>();
         Scales scales = Object.FindFirstObjectByType<Scales>();
@@ -284,7 +287,9 @@ edit('Assets/Editor/Rig.cs', ('                case "stand": yield return Stand(
         foreach (SpriteRenderer r in she.GetComponentsInChildren<SpriteRenderer>(true)) if (r.name == "Shadow") shadow = r;
         FieldInfo hers = typeof(MireMotherHealth).GetField("hp", Any), his = typeof(PlayerHealth).GetField("hp", Any);
         int whole = (int)hers.GetValue(she.Health);
-        string doing = "", mind = "", clip = "", story = "";
+        string doing = "", mind = "", clip = "", story = "", waits = how.EndsWith("-gap") ? "gap" : how.EndsWith("-rim") ? "rim" : "";
+        how = how.Split('-')[0];
+        int answers = 0;
         float began = 0f, stuck = 0f, since = Time.time, away = 0f;
         int pan = 0, life = 100;
         Vector2 stood = Spot;
@@ -296,7 +301,12 @@ edit('Assets/Editor/Rig.cs', ('                case "stand": yield return Stand(
                 doing = she.Doing; mind = she.Mind; warned = mind.Contains("warned"); began = Time.time; stuck = 0f; story = ""; pan = scales.SideOf(Spot.x); stood = Spot;
                 his.SetValue(Life, 100); life = 100; away = 0f;
             }
-            if (clips.Now != clip) { clip = clips.Now; story += $" {clip}@{N(Time.time - began)}"; }
+            if (clips.Now != clip) {
+                clip = clips.Now;
+                story += $" {clip}@{N(Time.time - began)}";
+                if (clip.StartsWith("squat")) { story += $"[looks {(clips.transform.localScale.x > 0f ? "right" : "left")} from {N(she.transform.position.x)}, he {N(Spot.x)}]"; if (doing == "Drop" && warned && part > 1) answers++; }
+                if (clip == "stuck") story += $"[lands {N(she.transform.position.x)}]";
+            }
             if (clip is "stuck" or "outwitted") stuck += Time.deltaTime;
 
             float want = 0f; bool jump = false;
@@ -314,9 +324,11 @@ edit('Assets/Editor/Rig.cs', ('                case "stand": yield return Stand(
                 float way = how == "right" ? 1f : -1f;
                 if (how == "foolstep" && warned) way = 1f;
                 if ((Spot.x - mark) * way < 3.3f) want = way;
-            } else if (!falls && mine == false && doing == "") {
-                // Back to the middle of his pan, so that there is room on both sides.
-                float middle = scales.Centre(scales.SideOf(Spot.x));
+            }
+            if (!falls && (doing == "" || waits != "")) {
+                // Back to the middle of his pan, so that there is room on both sides, or to the side asked for.
+                int on = scales.SideOf(Spot.x);
+                float middle = scales.Centre(on) + (waits == "" ? 0f : waits == "gap" == (on == 0) ? 4f : -4f);
                 if (Mathf.Abs(middle - Spot.x) > 0.6f) want = Mathf.Sign(middle - Spot.x);
             }
             keys = new PlayerInput.Scripted { move = new Vector2(want, 0f), jump = jump };
@@ -324,6 +336,7 @@ edit('Assets/Editor/Rig.cs', ('                case "stand": yield return Stand(
         }
         Keys("");
         hers.SetValue(she.Health, whole);
+        Log($"{how} {waits} {part}: {answers} answers in {N(seconds)} s");
     }
 
     // Seconds on one spot: what it costs, and where he ends.
