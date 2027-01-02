@@ -1,0 +1,21 @@
+try 0 start hero 50.6 11.6
+ 1st board? hero 45.5 11.6
+ 2nd board? hero 50.6 11.5
+ 3rd board? hero 46.0 11.4
+ upper bridge? hero 51.5 11.8
+try 1 start hero 49.2 11.2
+ 1st board? hero 45.5 11.5
+ 2nd board? hero 50.6 11.6
+ 3rd board? hero 46.1 11.4
+ upper bridge? hero 51.5 11.8
+try 2 start hero 48.2 11.1
+ 1st board? hero 45.5 11.6
+ 2nd board? hero 50.6 11.6
+ 3rd board? hero 46.3 11.4
+ upper bridge? hero 51.5 11.8
+walking right along the arrival net: hero 33.7 7.8
+walking right along the arrival net: hero 33.7 7.8
+walking right along the arrival net: hero 33.7 7.8
+under the post: hero 36.6 7.3
+walking left under it: hero 34.3 8.5
+END

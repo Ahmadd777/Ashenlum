@@ -1,0 +1,13 @@
+from hero 41.2 13.1 (highest 0.0)
+ 1st (45.5, top 18.5): hero 45.8 19.3 (highest 20.2)
+from hero 42.6 12.5 (highest 0.0)
+ 1st (45.5, top 18.5): hero 45.7 19.3 (highest 19.6)
+from hero 53.8 12.7 (highest 0.0)
+ 1st (45.5, top 18.5): hero 45.2 19.3 (highest 19.9)
+from hero 56.4 14.1 (highest 0.0)
+ 1st (45.5, top 18.5): hero 45.4 19.3 (highest 21.3)
+1st to 2nd (50.5, top 24.2): hero 50.7 25.0 (highest 26.6)
+2nd to 3rd (46.3, top 29.8): hero 46.3 31.2 (highest 32.3)
+3rd to the upper bridge: hero 51.3 32.7 (highest 38.4)
+3rd to the upper bridge, left: hero 42.0 32.8 (highest 38.4)
+END

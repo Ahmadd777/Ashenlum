@@ -1,0 +1,20 @@
+basket (78.60, 14.50, 0.00) Center: (78.60, 14.00, 0.00), Extents: (1.20, 0.45, 0.00)
+Bridge 40 40.0..58.0 top 14.5
+tray 45.5 44.0..47.1 top 18.5
+tray 50.5 49.0..52.1 top 24.2
+tray 46.3 44.8..47.9 top 29.8
+Bridge 39.75 39.8..58.0 top 36.0
+blow at 77.6 to 1: basket 34.0 hero 77.4 34.8
+blow at 77.6 to -1: basket 34.0 hero 78.0 34.8
+blow at 78.3 to 1: basket 34.0 hero 78.0 34.8
+blow at 78.3 to -1: basket 34.0 hero 78.5 34.8
+blow at 79 to 1: basket 34.0 hero 78.8 34.8
+blow at 79 to -1: basket 34.0 hero 79.2 34.8
+blow at 79.7 to 1: basket 34.0 hero 79.5 34.8
+blow at 79.7 to -1: basket 34.0 hero 79.9 34.8
+jumping blow: basket 14.5 hero 78.9 15.3
+cut from the deck, standing outside: basket 14.5 hero 76.1 15.1
+ran through the cut basket: basket 14.5 hero 82.7 10.8
+jumped over or through: basket 14.5 hero 83.1 10.8
+then stands in it: basket 34.0 hero 78.5 34.8
+END

@@ -1,0 +1,16 @@
+  Trade
+ after_first: Shop x 201.50 y 32.22 life 100 time 461.44 frame 27851 scale 1 busy False words 'Trade'
+  Options | Paused | Resume | Exit
+  Trade
+ sky: Swift x 25.00 y 6.82 life 1 time 471.20 frame 28619 scale 1 busy False words ''
+END
+ one: Shop x 201.50 y 32.22 life 1 time 473.38 frame 28714 scale 1 busy False words 'Trade'
+  You still burn. Then we can trade. | Trader
+  The dead left these. I carry them. | Trader
+  I take sparks. They keep me warm. | Trader
+ shop_open: Shop x 201.50 y 32.22 life 1 time 483.34 frame 29191 scale 0 busy True words 'Chart of the Hanging Town | Shop | Shows the whole area on your map. | Blow of Light | Puts your lumens in a safe place | 1 / 7 | Increases your max health | Lumen Bundle'
+ two: Shop x 201.50 y 32.22 life 1 time 484.66 frame 29248 scale 1 busy False words 'Trade'
+  Your echo reached your shade first | So little left of you. And so bright. | Trader
+ three: Shop x 201.50 y 32.22 life 20 time 491.98 frame 29615 scale 1 busy False words 'Trade'
+  So little left of you. And so bright. | Trader
+END

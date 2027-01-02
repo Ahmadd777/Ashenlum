@@ -89,3 +89,8 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | Right answer 2.6-2.7 s, free, 5 of 5; pressing 2.9-3.2 s, 40, 5 of 5. Hopping: free 2, 20 twice, 40 four times of 8 | **The first fight stands.** Hopping is a gamble, as it should be |
 | | Did not name the daughter; had pressed through the Old Bird | One line on the map under the name of the place (03 h). No longer talk |
 | | "Nothing I saw told me", fourth newcomer | 04 (i), after this build |
+| 01-02, round 6 | **Through the town, 1 of 1, 80 turns, never wanted to stop.** Named the daughter from the map's line | Lift, map line and price stand |
+| | Lift took 6 turns: waited, pressed E, then struck | The basket strains at its rope (01 c, after round 6, 1) |
+| | Fell through the empty lift shaft to x 96.7 | The lift stays up while he is up (2) |
+| | 34 life lost on the bridge, did not know to whom | One foe per place (3); whoever hits him flares orange (4) |
+| | The hook, fifth newcomer | 04 (i), right after the Weigher |

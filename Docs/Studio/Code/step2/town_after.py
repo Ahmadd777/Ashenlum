@@ -26,7 +26,7 @@ for i, x in enumerate(sorted((x for x in rest if x['file'] == 'tray'), key=lambd
 gone = [x for x in rest if x['file'] == 'washing' and x['at'][0] == 18.5]; assert len(gone) == 1; rest.remove(gone[0])
 rest.append(dict(file='king_light_town_0', at=[92.64, 37.2688], order=-57, follow=0., far=[0.881, 0.77], anchor=[79.6, 39.8], frames=[f'king_light_town_{i}' for i in range(3)], seconds=.45))
 # What the first net hangs on.
-rest += [dict(file=f, at=a, order=o, follow=0.) for f, a, o in (('hang_855', [-.625, 12.375], -9), ('net_end', [-.8125, 9.375], 5), ('net_tie_0', [32.875, 11.1875], 5), ('net_tie_1', [31.8125, 8.0625], 5))]
+rest += [dict(file=f, at=a, order=o, follow=0.) for f, a, o in (('hang_855', [-.625, 12.375], -9), ('net_end', [-.8125, 9.375], 5), ('net_tie_0', [33.1875, 12.6875], 5), ('net_tie_1', [31.8125, 8.0625], 5))]
 # The higher roof of the lit house is a picture only (كريم): from there he would reach the second bell.
 n = len(town['solids']); town['solids'] = [s for s in town['solids'] if s['name'] != rope['roof']['name']]; assert n - len(town['solids']) == 1
 # The nets that hang upright where the ground ends, each in one piece.

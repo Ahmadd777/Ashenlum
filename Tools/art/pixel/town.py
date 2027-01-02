@@ -153,7 +153,7 @@ piece('near_dark', 112, 226, dark)
 
 # ==== WHERE EVERYTHING HANGS ====
 def upright(x, y0, y1): stand(f'upright {x} {y0}', [(x, y0), (x, y1)], False)     # a net that hangs upright: here the way ends, and he cannot fall off it. Picture: side_net (Art)
-safety((-.5, 11.5), (32.7, 11.5), 3.2); post(32.7, 11.5)                           # from the wall 'left end' on: who slid down the wall fell through
+safety((-.5, 11.5), (33., 13.), 3.2); post(33., 13.)                           # from the wall 'left end' on: who slid down the wall fell through
 [upright(*u) for u in ((34., 7.5, 13.), (97., 9., 20.), (125., 30., 57.8))]
 a0, a1 = house('house_clay', 36.5, 13); b0, b1 = house('market', 66.5, 14.5); bridge((a1, 13), (b0, 14.5), 3.)
 # The basket is the end of the deck (كريم, round 5): he walks into it, it is tied down at his chest, he cuts it and it pulls him up. Two newcomers of two did not understand the one before.

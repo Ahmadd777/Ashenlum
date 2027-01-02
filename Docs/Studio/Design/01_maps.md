@@ -176,12 +176,20 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 | Knot's box | 1.4 x 1.8 | **x 76.6-81, y 15-17.4**: any blow in the basket hits it, whichever way he faces |
 | Cut | waits for one touch of the basket | waits until he has **stood in it .3 s** without a break. Brushing counts for nothing. The basket does not sink (`dip` out), it stays and waits, the knot stays loose |
 | `jarHeight` | 5 | **2**: the pull comes about .26 s after the blow |
-| He stands in it 4 s and does nothing | - | the knot swings once |
+| He stands in it and does nothing | - | the basket strains at its rope, see "After round 6" |
 | Tray (80.5, 9) | under the knot | **gone.** Board (84, 10), only to climb back from the net: 4.5 up |
 | Trays x 45.5 and 50.5 | y 20 (7 up, hardly to be reached), 25 | **y 18.5, 24.2**: each at most 5.7 up. A second way up, to the bridge before the fire. Who tries them is right as well |
 | `tray.png`, 13 places | round basket on ropes | flat worn board: nobody waits in it (نور) |
 
 **Right end (round 5).** The fallen bird and its sparks drew people to the dead end; out. A piece of step 3 comes forward: lower net (85, 9)-(97, 9), sag 1.5, upright (97, 9 to 20), so the end is in the picture from the lift. High net `safety((94,30.5),(125,30),2.2)`, upright (125, 30 to 57.8), board (121, 33.5). No opening from -.5 to 132 [C, `lift5_check.py` and `check_ends.py`].
+
+**After round 6 (first newcomer through the town; the lift works). Four small things, all code or numbers, none urgent:**
+1. **The lift says what it waits for.** She stood in it, waited, pressed E, then struck: about 6 turns. From .5 s after he steps in, every 1.5 s: the basket strains up .25, the tight rope jerks it back, the knot swings, a creak. Takes the place of the single swing at 4 s. `Drop` must then also start at `low + .3`.
+2. **The lift stays up as long as he is up.** She came from the fire, hopped off the bridge (76.3, 35) and fell through the empty shaft to the lower net: the basket had gone down again, which leaves a gap of 8.2. Rule: it goes home only when nobody is in it for `patience` **and he is below y 25**. While it hangs at the top the gaps are 1.1 and 4.7. If he stands still in it, it takes him down, as before.
+3. **One danger on the long bridge, not three.** She lost 14 and 20 within about a second and a half at x 102-106: scavenger and weaver stood over the same spot. `town_weaver_3` (104, 44) goes. `town_scav_2` zone [103, 115.5] -> **[110, 115.5]**, so he waits on firm boards. The weaver at x 96 stays, alone: first look at her, then a foe.
+4. **Who hit me?** For every foe in the game: when its blow lands, the foe that did it turns orange (`ff7a3c`) for .12 s, through the pause of the hit, and is drawn in front. Not white: white means it was hurt. `EnemyHitbox` knows its `picture` already.
+
+Left as it is: she overshot the boards x 121.5 twice and the high net caught her, 0 life, 3 turns. That is climbing, and the net does its work.
 
 **Houses (round 4).** A soft curtain or a light inside means "come in". Only houses he can enter, or where someone answers, have one. All others are boarded, like the egg house. First the wicker huts at x 62.6 (until the Baker lives there, step 4) and x 83.75.
 
