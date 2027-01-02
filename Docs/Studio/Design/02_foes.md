@@ -134,7 +134,7 @@ Between strings .28 / .20 / .12. Between parts 1.2 s, nothing hurts.
 
 **Each blow can be avoided [C]:** sweep 1.7 high, he is above it .07-.93 s after jumping; sweeps come every .57-.59: one full jump clears two, then .2 s to jump again. Body top 4.04: above it .19-.83 s. Pecks gain 6.5/s, he runs 15; at the rim jump over her. Fall: shadow still for .51-.62 s, needs .24. Hop: .40 + .48 s with mark.
 
-**Her body hurts nobody (01-02):** not when she steps nearer, not in the sweep. Only the bill does, 1.7 high, and its box reaches back to her breast, so nobody stands unhurt between bill and body. Who jumps the bill has answered right, even if he brushes her back. He passes through her; she does not carry him along.
+**Her body hurts nobody (01-02):** not when she steps nearer, not in the sweep. Only the bill does, 1.7 high, and its box reaches from her middle to 5.5 before it, so nobody stands unhurt between bill and body, nor inside her. Who jumps the bill has answered right, even if he brushes her back. He passes through her; she does not carry him along.
 
 **Shorter absence (تالا, 01-02):** she is out of the picture 13 % of the time. From leaving to landing: part 1 stays 1.29, part 2 1.22 -> **1.12**, part 3 1.16 -> **1.10**, taken from the time the shadow follows him; it still lies still for .50. Crossing takes 1.01 with a reaction of .22, but her neck shows the pan half a second earlier. Who reacts late steps aside (.24). First play decides: if crossing fails in more than half of a practised player's tries in part 2 or 3, back to the old times.
 A straight jump, fully held (1.3 s), does not save him from the Fall. Meant: the Fall is answered with the feet.
@@ -142,7 +142,7 @@ A straight jump, fully held (1.3 s), does not save him from the Fall. Meant: the
 ### Does it last 60-100 s? The sum
 Openings of .9 s: first blow .25 s after the string ends, next .40 later = **2 blows** (2 in every tier). Crossing: 3-4. Blow on her stuck back 3 / 4 / 8, otherwise 2 / 3 / 5. Misses one in four. The draft, fought whole and without crossings: part 1 gives 8 life in 5.0 s, part 2 10 in 8.5, part 3 14 in 11.3: 95 s without a miss, **about 130 with: too long.** So every opening after sweeps and pecks is now .9 (was .7-.8): 10 life in 5.2 s, 14 in 9, 16 in 11.5.
 
-**`maxHp` 125 -> 135.** Fight in seconds (blows landed / strings) [C]; add 4 s for the start:
+**`maxHp` 125 -> 135, since round 7: 150** (05 b2, 6). Fight in seconds (blows landed / strings) [C]; add 4 s for the start:
 
 | Player | 2/3/5 | with +1 |
 |---|---|---|

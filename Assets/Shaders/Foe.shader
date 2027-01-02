@@ -7,6 +7,7 @@ Shader "Ashenlum/Foe" {
         _MaskTex ("Mask", 2D) = "white" {}
         _NormalMap ("Normal Map", 2D) = "bump" {}
         _FlashAmount ("Flash Amount", Range(0, 1)) = 0
+        _BlowAmount ("Its blow landed", Range(0, 1)) = 0
         _Lean ("Thrown back by a blow, to the right", Range(-1, 1)) = 0
         _EdgeLight ("Edge", Range(0, 1)) = 0.45
         _Own ("Its own colours, seen without any lamp", Range(0, 1)) = 0.3
@@ -45,7 +46,7 @@ Shader "Ashenlum/Foe" {
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own, _Lean;
+                half _FlashAmount, _BlowAmount, _EdgeLight, _EdgeWidth, _Own, _Lean;
             CBUFFER_END
 
             Varyings LitVertex(Attributes input) {
@@ -81,7 +82,7 @@ Shader "Ashenlum/Foe" {
                 half4 own = input.color * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 c.rgb = max(c.rgb, own.rgb * _Own);
                 c.rgb = lerp(c.rgb, half3(0.90, 0.86, 0.78), edge * _EdgeLight);
-                c.rgb = lerp(c.rgb, 1, _FlashAmount);
+                c.rgb = lerp(lerp(c.rgb, half3(1, 0.195, 0.045), _BlowAmount), 1, _FlashAmount);
                 return c;
             }
             ENDHLSL
@@ -109,7 +110,7 @@ Shader "Ashenlum/Foe" {
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                half _FlashAmount, _EdgeLight, _EdgeWidth, _Own, _Lean;
+                half _FlashAmount, _BlowAmount, _EdgeLight, _EdgeWidth, _Own, _Lean;
             CBUFFER_END
 
             Varyings UnlitVertex(Attributes input) {
@@ -122,7 +123,7 @@ Shader "Ashenlum/Foe" {
             }
             half4 UnlitFragment(Varyings input) : SV_Target {
                 half4 c = CommonUnlitFragment(input, input.color);
-                c.rgb = lerp(c.rgb, 1, _FlashAmount);
+                c.rgb = lerp(lerp(c.rgb, half3(1, 0.195, 0.045), _BlowAmount), 1, _FlashAmount);
                 return c;
             }
             ENDHLSL

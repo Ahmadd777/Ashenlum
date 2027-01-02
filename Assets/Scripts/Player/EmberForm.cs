@@ -95,7 +95,8 @@ public class EmberForm : MonoBehaviour {
         if (health == null || health.CurrentStabilityState != StabilityState.Low) return;
 
         RaycastHit2D floor = Physics2D.Raycast(swingCentre, Vector2.down, burnReach, combat.GroundLayer);
-        if (floor.collider == null) return;
+        // Inside something means a wall or a gate, and fire does not lie in the air before it.
+        if (floor.collider == null || floor.distance < 0.05f) return;
 
         while (patches.Count > 0 && (patches.Peek() == null || patches.Count >= maxBurningPatches)) {
             BurningGround old = patches.Dequeue();

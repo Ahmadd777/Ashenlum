@@ -1346,3 +1346,30 @@ MonoBehaviour:
     volume: 1
     pitchVariance: 0
     minInterval: 0.05
+  - id: 240
+    clips:
+    - {fileID: 8300000, guid: 94e38390382258e43be884e8ee698ee9, type: 3}
+    - {fileID: 8300000, guid: 627357c1e601f7543a90423c2b3504e2, type: 3}
+    - {fileID: 8300000, guid: 6bf297efaa4089b49898b08055a47815, type: 3}
+    - {fileID: 8300000, guid: d69666dbc2c21e0488b35f48639abf31, type: 3}
+    - {fileID: 8300000, guid: 8b7a3bf847aae08489728c13759cdca6, type: 3}
+    - {fileID: 8300000, guid: 6e6e50df7ddbc9d4aa76b416345c291a, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    minInterval: 0.2
+  - id: 223
+    clips:
+    - {fileID: 8300000, guid: 17c23c9d8ebe4074185d5a0b812259d9, type: 3}
+    - {fileID: 8300000, guid: bfd80344ebe254a44a3e5ce1f014f170, type: 3}
+    - {fileID: 8300000, guid: e4c208d2cd5055441bfacee1e8f9d9be, type: 3}
+    volume: 0.6
+    pitchVariance: 0
+    minInterval: 0.5
+  - id: 222
+    clips:
+    - {fileID: 8300000, guid: 25dd34531f9b66b48ac09f5e3adcbec0, type: 3}
+    - {fileID: 8300000, guid: a3eb7c584d0ab5b4aa1a59e2d010f338, type: 3}
+    - {fileID: 8300000, guid: 4214754630f9b2f4582a590327fb7a7e, type: 3}
+    volume: 0.6
+    pitchVariance: 0
+    minInterval: 0.5

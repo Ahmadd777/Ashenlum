@@ -94,3 +94,7 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | Fell through the empty lift shaft to x 96.7 | The lift stays up while he is up (2) |
 | | 34 life lost on the bridge, did not know to whom | One foe per place (3); whoever hits him flares orange (4) |
 | | The hook, fifth newcomer | 04 (i), right after the Weigher |
+| 01-02, round 7 (programs, game stood still while they thought) | The Weigher beaten at the first try by both, 55 and 38 s. **Nobody noticed her mind**: one answer a fight, 12 s after its sign, sign on her belt | **05 (b2):** two clangs, and the very next string answers; an eye opens in the shadow and the shadow leaves him. Right answer: stand still |
+| | Two clangs in part 1 without an answer | They never lie any more |
+| | Net: 75 s, 0 hits | The net throws him up and breaks a heal (b2, 5) |
+| | Jumping over to the other pan was counted as a step | On the way counts as a crossing (b2, 4) |

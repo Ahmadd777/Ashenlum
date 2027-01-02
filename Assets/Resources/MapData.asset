@@ -127,12 +127,12 @@ MonoBehaviour:
         height: 78
     marks:
     - kind: 0
-      at: {x: 62.6, y: 39.25}
+      at: {x: 107.2, y: 64.25}
       id: 
       once: 
       secret: 0
     - kind: 0
-      at: {x: 107.2, y: 64.25}
+      at: {x: 62.6, y: 39.25}
       id: 
       once: 
       secret: 0
@@ -457,12 +457,12 @@ MonoBehaviour:
         height: 100
     marks:
     - kind: 0
-      at: {x: 199, y: 63.25}
+      at: {x: 70, y: 23.250002}
       id: 
       once: 
       secret: 0
     - kind: 0
-      at: {x: 70, y: 23.250002}
+      at: {x: 199, y: 63.25}
       id: 
       once: 
       secret: 0
@@ -501,12 +501,12 @@ MonoBehaviour:
         height: 142
     marks:
     - kind: 0
-      at: {x: 46, y: 103.25}
+      at: {x: 170, y: 3.250002}
       id: 
       once: 
       secret: 0
     - kind: 0
-      at: {x: 170, y: 3.250002}
+      at: {x: 46, y: 103.25}
       id: 
       once: 
       secret: 0
@@ -569,12 +569,12 @@ MonoBehaviour:
         height: 0
     marks:
     - kind: 0
-      at: {x: 74, y: 117.25}
+      at: {x: 48, y: 11.250002}
       id: 
       once: 
       secret: 0
     - kind: 0
-      at: {x: 48, y: 11.250002}
+      at: {x: 74, y: 117.25}
       id: 
       once: 
       secret: 0

@@ -251,6 +251,9 @@ MonoBehaviour:
     - {fileID: 890572764, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.16
     loop: 1
+    times: []
+    way: []
+    struck: []
   - name: mend
     frames:
     - {fileID: -1674500663, guid: 981f6f992aa000949a96313d816937a1, type: 3}
@@ -268,6 +271,9 @@ MonoBehaviour:
     - {fileID: 984478000, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.11
     loop: 1
+    times: []
+    way: []
+    struck: []
   - name: tell
     frames:
     - {fileID: -662425843, guid: 981f6f992aa000949a96313d816937a1, type: 3}
@@ -288,6 +294,9 @@ MonoBehaviour:
     - {fileID: 647507119, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.05
     loop: 0
+    times: []
+    way: []
+    struck: []
   - name: dive
     frames:
     - {fileID: -1523888632, guid: 981f6f992aa000949a96313d816937a1, type: 3}
@@ -296,6 +305,9 @@ MonoBehaviour:
     - {fileID: -1031552966, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.03
     loop: 0
+    times: []
+    way: []
+    struck: []
   - name: stuck
     frames:
     - {fileID: -9981799, guid: 981f6f992aa000949a96313d816937a1, type: 3}
@@ -314,6 +326,9 @@ MonoBehaviour:
     - {fileID: 1636025697, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.0893
     loop: 0
+    times: []
+    way: []
+    struck: []
   - name: climb
     frames:
     - {fileID: 847166464, guid: 981f6f992aa000949a96313d816937a1, type: 3}
@@ -324,6 +339,9 @@ MonoBehaviour:
     - {fileID: 623207208, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.07
     loop: 1
+    times: []
+    way: []
+    struck: []
   - name: hurt
     frames:
     - {fileID: -764897759, guid: 981f6f992aa000949a96313d816937a1, type: 3}
@@ -331,6 +349,9 @@ MonoBehaviour:
     - {fileID: -1962473683, guid: 981f6f992aa000949a96313d816937a1, type: 3}
     frameTime: 0.06
     loop: 0
+    times: []
+    way: []
+    struck: []
   playOnEnable: hang
 --- !u!114 &6961289969387903279
 MonoBehaviour:

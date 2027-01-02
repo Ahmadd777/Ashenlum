@@ -85,7 +85,8 @@ public class StuckBeak : MonoBehaviour, IArmoured {
 
     public int Soak(int damage, Vector2 attackerPos) {
         SoundManager.PlayFrom(SoundId.ScavengerHurt, transform.position);
-        if (!Stuck) return damage;
+        // The fire only licks at it: three times as much is for a blade at the right moment.
+        if (!Stuck || FireTongue.Touching) return damage;
         DoubleFrame = Time.frameCount;
         jolted = joltTime;
         animator.Play("StuckHurt", 0, 0f);

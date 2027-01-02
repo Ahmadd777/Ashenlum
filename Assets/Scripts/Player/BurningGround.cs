@@ -3,10 +3,13 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 // A short strip of fire left on the floor by an Ember-tier swing (EmberForm spawns it).
-// Burns whatever stands in it every tick, then fades out. Built from code with a plain
-// strip and a glow, so it needs no prefab; real art replaces the strip later.
+// Burns whatever stands in it every tick, then burns down. Small flames in the dots of the world, made from code.
 public class BurningGround : MonoBehaviour {
-    private static Sprite strip;
+    private const int Dots = 16, High = 7, Looks = 4, Sinks = 3;
+    private const float Flicker = 0.09f;
+    private static readonly Color32[] fire = { new(255, 226, 138, 255), new(255, 168, 44, 255), new(240, 92, 24, 255), new(176, 36, 22, 255) };
+    // First how far it has burnt down, then the flicker.
+    private static Sprite[,] flames;
 
     private ContactFilter2D filter;
     private Vector2 size;
@@ -44,16 +47,13 @@ public class BurningGround : MonoBehaviour {
     }
 
     private void Build() {
-        // A child, so stretching the strip does not stretch the light.
-        var stripGo = new GameObject("Strip");
-        stripGo.transform.SetParent(transform, false);
-        stripGo.transform.localScale = new Vector3(size.x, 0.12f, 1f);
-
-        sprite = stripGo.AddComponent<SpriteRenderer>();
-        sprite.sprite = Strip();
-        sprite.color = tint;
-        // A little in front of most scenery.
-        sprite.sortingOrder = 50;
+        sprite = gameObject.AddComponent<SpriteRenderer>();
+        sprite.sharedMaterial = PixelWorld.Plain;
+        // Behind him and everybody, before the ground.
+        sprite.sortingOrder = -1;
+        sprite.flipX = Random.value < 0.5f;
+        transform.position = new Vector3(Mathf.Round(transform.position.x * Dots) / Dots, Mathf.Round(transform.position.y * Dots) / Dots, 0f);
+        sprite.sprite = Flames(size.x)[0, 0];
 
         glow = gameObject.AddComponent<Light2D>();
         glow.lightType = Light2D.LightType.Point;
@@ -63,13 +63,31 @@ public class BurningGround : MonoBehaviour {
         glow.pointLightInnerRadius = 0f;
     }
 
-    // One shared white pixel, stretched by the renderer.
-    private static Sprite Strip() {
-        if (strip != null) return strip;
-
-        strip = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
-        strip.name = "BurningGroundStrip";
-        return strip;
+    private static Sprite[,] Flames(float wide) {
+        if (flames != null && flames[0, 0] != null) return flames;
+        int w = Mathf.RoundToInt(wide * Dots);
+        flames = new Sprite[Sinks, Looks];
+        var chance = new System.Random(7);
+        // Tongues a few dots wide, lower towards both ends.
+        var tall = new int[w];
+        for (int x = 0; x < w;) {
+            int broad = chance.Next(3, 6), top = chance.Next(3, High);
+            for (int i = 0; i < broad && x < w; i++, x++) tall[x] = Mathf.Max(1, top - Mathf.Abs(i - broad / 2) * 2);
+        }
+        for (int s = 0; s < Sinks; s++)
+            for (int l = 0; l < Looks; l++) {
+                var t = new Texture2D(w, High, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, hideFlags = HideFlags.DontSave };
+                var dots = new Color32[w * High];
+                for (int x = 0; x < w; x++) {
+                    int edge = Mathf.Min(x, w - 1 - x), h = Mathf.Min(tall[x] + chance.Next(-1, 2), 1 + edge) - s * 2;
+                    if (s == Sinks - 1) h = chance.Next(3) == 0 ? 1 : 0;
+                    for (int y = 0; y < h && y < High; y++) dots[y * w + x] = fire[Mathf.Clamp(y + fire.Length - h + s, 0, fire.Length - 1)];
+                }
+                t.SetPixels32(dots);
+                t.Apply();
+                flames[s, l] = Sprite.Create(t, new Rect(0, 0, w, High), new Vector2(0.5f, 0f), Dots, 0, SpriteMeshType.FullRect);
+            }
+        return flames;
     }
 
     private void Update() {
@@ -80,11 +98,9 @@ public class BurningGround : MonoBehaviour {
             return;
         }
 
-        // Full strength for most of its life, then a quick fade so it does not pop out.
+        // Full strength for most of its life, then it burns down.
         float fade = 1f - Mathf.InverseLerp(lifetime * 0.7f, lifetime, age);
-        Color c = tint;
-        c.a *= fade;
-        sprite.color = c;
+        sprite.sprite = Flames(size.x)[Mathf.Min(Sinks - 1, (int)((1f - fade) * Sinks)), (int)(age / Flicker) % Looks];
         glow.intensity = glowIntensity * fade * (0.85f + 0.15f * Mathf.Sin(age * 25f));
 
         if (age >= nextTick) {

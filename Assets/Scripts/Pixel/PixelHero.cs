@@ -53,6 +53,9 @@ public class PixelHero : MonoBehaviour {
 
     // Aim: 0 ahead, 90 up, -90 down, as for the weapons. Every weapon has its own picture of the blow, as long as it
     // really reaches. One without a picture is swung like the sword.
+    // The blow that runs, or ran last.
+    public string Blow => blow;
+
     public void Swing(float aim, string weapon = null, bool drawn = false) {
         blow = aim > 45f ? "up" : aim < -45f ? "down" : "strike";
         if (blow == "strike") {

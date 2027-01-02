@@ -13,7 +13,7 @@ public class EnemyHitbox : MonoBehaviour {
 
     private Collider2D bodyCollider;
     private BoxCollider2D box;
-    private SpriteRenderer picture;
+    private SpriteRenderer picture, seen;
 
     private ContactFilter2D filter;
     private readonly Collider2D[] results = new Collider2D[5];
@@ -25,6 +25,13 @@ public class EnemyHitbox : MonoBehaviour {
         for (Transform t = transform; t != null && picture == null; t = t.parent) {
             var clips = t.GetComponentInChildren<SpriteClips>(true);
             if (clips != null) picture = clips.Target;
+        }
+
+        // The birds that move by an Animator have no SpriteClips. Only for showing who struck: where they hurt is their box, as it was.
+        seen = picture;
+        for (Transform t = transform; t != null && seen == null; t = t.parent) {
+            var moves = t.GetComponentInChildren<Animator>(true);
+            if (moves != null) seen = moves.GetComponentInChildren<SpriteRenderer>(true);
         }
 
         filter = new ContactFilter2D();
@@ -48,6 +55,7 @@ public class EnemyHitbox : MonoBehaviour {
             // used to come back half a second later, with no attack anywhere to be seen.
             if (player != null && (push ? player.Shove(From()) : player.TakeDamage(damage, From()))) {
                 lastHitTime = Time.time;
+                if (!push) BlowMark.On(seen);
                 return;
             }
         }

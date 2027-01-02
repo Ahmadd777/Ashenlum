@@ -70,7 +70,8 @@ public class AbilityGetUI : MonoBehaviour {
 
     private void Update() {
         if (!IsOpen || Time.unscaledTime < acceptAt) return;
-        if (!UIInput.AdvancePressed) return;
+        // The card says "Press SHIFT", so that is what people press.
+        if (!UIInput.AdvancePressed && !GameInput.DashKeyPressed) return;
 
         Close();
     }

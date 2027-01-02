@@ -307,7 +307,14 @@ public class PlayerCombat : MonoBehaviour {
         activeCollider.enabled = true;
 
         ProcessAttackHit(activeCollider, attackType);
-        if (weapon != null && weapon.lanceLength > 0f && Stability == StabilityState.Low) ThrowLance(weapon, activeCollider, attackType);
+        if (Stability == StabilityState.Low) {
+            bool spear = weapon != null && weapon.lanceLength > 0f;
+            if (dots != null) {
+                // The spear throws further and harder: there the fire is only the picture of its first four units.
+                float tip = FireTongue.Throw(transform, Way(attackType), dots.Blow, weapon != null ? weapon.Id : null, drawing && attackType == AttackType.Side, struck, !spear, groundLayer, filter, hitDamageables);
+                if (spear) ThrowLance(weapon, activeCollider, attackType, tip + FireTongue.Length);
+            } else if (spear) ThrowLance(weapon, activeCollider, attackType, 0f);
+        }
         if (drawing && weapon.drawEcho > 0f && Stability == StabilityState.Low) StartCoroutine(Echo(activeCollider.bounds, damage * weapon.drawEcho));
         Swung?.Invoke(dots != null && attackType == AttackType.Side ? (Vector2)transform.position + Vector2.right * (attackDir * 1.4f * Reach) : activeCollider.bounds.center);
 
@@ -497,9 +504,11 @@ public class PlayerCombat : MonoBehaviour {
     }
 
     // Light keeps going where the spear stops, through everything but rock.
-    private void ThrowLance(Weapon weapon, Collider2D box, AttackType type) {
+    private Vector2 Way(AttackType type) => type == AttackType.Up ? Vector2.up : type == AttackType.Down ? Vector2.down : Vector2.right * attackDir;
+
+    private void ThrowLance(Weapon weapon, Collider2D box, AttackType type, float seenFrom) {
         SoundManager.Play(SoundId.Lance);
-        Vector2 dir = type == AttackType.Up ? Vector2.up : type == AttackType.Down ? Vector2.down : Vector2.right * attackDir;
+        Vector2 dir = Way(type);
         float tip = type == AttackType.Side ? box.bounds.extents.x : box.bounds.extents.y;
         Vector2 from = dots != null ? (Vector2)transform.position + dir * tip : box.bounds.center;
 
@@ -507,7 +516,8 @@ public class PlayerCombat : MonoBehaviour {
         float length = wall.collider != null ? wall.distance : tip + weapon.lanceLength;
         Vector2 size = type == AttackType.Side ? new Vector2(length, 0.7f) : new Vector2(0.7f, length);
 
-        LightFlash.Streak(from, from + dir * length, 0.5f, lowSlashTint);
+        if (seenFrom <= 0f) LightFlash.Streak(from, from + dir * length, 0.5f, lowSlashTint);
+        else if (seenFrom < tip + length) LightFlash.Streak((Vector2)transform.position + dir * seenFrom, from + dir * length, 0.5f, lowSlashTint);
         Strike(Physics2D.OverlapBoxAll(from + dir * length * 0.5f, size, 0f, filter.layerMask), Mathf.Max(1, Mathf.RoundToInt(damage * weapon.lanceDamage)));
     }
 
@@ -522,7 +532,8 @@ public class PlayerCombat : MonoBehaviour {
 
     // getting data about which attack is happening
     private (Collider2D, AttackType) GetAttackData() {
-        float vertical = movement.MoveInput.y;
+        // From where the blow was read too: asked of the movement it was a frame old, and up pressed together with the blow struck ahead.
+        float vertical = input.Movement.y;
 
         if (vertical > 0.5f)
             return (attackColliderUp, AttackType.Up);

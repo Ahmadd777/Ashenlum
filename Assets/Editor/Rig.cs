@@ -83,6 +83,21 @@ public static class Rig {
                 case "duel": yield return Duel(F(p[1]), p.Length > 2 ? F(p[2]) : 1f); break;
                 case "weigh": yield return Weigh(p[1], int.Parse(p[2]), F(p[3])); break;
                 case "key": GameInput.PressNextFrame((KeyCode)Enum.Parse(typeof(KeyCode), p[1])); yield return Wait(0.1f); break;
+                case "card": GameManager.Instance.GrantAbility((AbilityType)Enum.Parse(typeof(AbilityType), p[1])); yield return Wait(0.1f); Log($"card open {AbilityGetUI.IsOpen}"); break;
+                // How far each bird near him is, and its life.
+                case "foes":
+                    foreach (EnemyHealth f in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+                        if (Mathf.Abs(f.transform.position.x - Spot.x) < 14f) Log($"foe {f.name} {N(f.transform.position.x - Spot.x)} life {typeof(EnemyHealth).GetField("hp", Any).GetValue(f)}");
+                    break;
+                // He stands so far before the nearest bird, on its level.
+                case "face": {
+                    EnemyHealth near = null;
+                    foreach (EnemyHealth f in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+                        if (near == null || (f.transform.position - (Vector3)Spot).sqrMagnitude < (near.transform.position - (Vector3)Spot).sqrMagnitude) near = f;
+                    Put(new Vector2(near.transform.position.x - F(p[1]), Spot.y));
+                    Keys("d"); yield return null; Keys(""); yield return null;
+                    break;
+                }
                 case "page": UIInput.AdvanceFrame = Time.frameCount + 1; yield return Wait(0.1f); break;
                 case "talk":
                     for (int line = 0; line < 20 && (DialogueManager.IsDialogueActive || line < 1); line++) {

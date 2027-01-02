@@ -188,6 +188,7 @@ RectTransform:
   - {fileID: 4296949246627603715}
   - {fileID: 4063675397454802923}
   - {fileID: 2549667530568788222}
+  - {fileID: 2885194551132246382}
   m_Father: {fileID: 8212229810835200321}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -1129,6 +1130,7 @@ MonoBehaviour:
   dialogueText: {fileID: 3252720713892161528}
   nameText: {fileID: 4528814484787254829}
   toTop: 725
+  deafFor: 0.4
   typeSpeed: 0.03
   lettersToSyllable: 3
 --- !u!1 &888389424968165120
@@ -9866,6 +9868,116 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8038382904215503949
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2885194551132246382}
+  - component: {fileID: 8621329607957912524}
+  - component: {fileID: 4592164592623434213}
+  - component: {fileID: 208500423714175084}
+  m_Layer: 0
+  m_Name: Wick
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2885194551132246382
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8038382904215503949}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6420208606526685141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.32954547, y: 1}
+  m_AnchorMax: {x: 0.32954547, y: 1}
+  m_AnchoredPosition: {x: 1.5, y: 0}
+  m_SizeDelta: {x: 39, y: 57}
+  m_Pivot: {x: 0.5, y: 0.31578946}
+--- !u!222 &8621329607957912524
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8038382904215503949}
+  m_CullTransparentMesh: 1
+--- !u!114 &4592164592623434213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8038382904215503949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1070422447, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &208500423714175084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8038382904215503949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa2b52d2f87845e6b7b368e3dbd3348b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarWick
+  picture: {fileID: 4592164592623434213}
+  cold: {fileID: -1070422447, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  caught:
+  - {fileID: -291573164, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: -864698948, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: -315244397, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: -1130600361, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: 1137713283, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  burns:
+  - {fileID: 1910877197, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: -1705861439, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: 1344506822, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: 1848057734, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  goesOut:
+  - {fileID: -369533303, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: 1192877024, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: 1165148121, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  - {fileID: -368832900, guid: 2e6e6c363b11bb1419b5a09bfdebf2d9, type: 3}
+  catchTime: 0.06
+  burnTime: 0.11
+  outTime: 0.08
+  quiet: 3
 --- !u!1 &8040491629889057254
 GameObject:
   m_ObjectHideFlags: 0

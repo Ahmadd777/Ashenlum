@@ -25,11 +25,11 @@ public static class AudioBuilder {
         { "WeaverStick", 0.1f }, { "WeaverHurt", 0.1f }, { "WeaverDeath", 0.1f }, { "TextOpen", 0.1f }, { "TextNext", 0.08f }, { "TextClose", 0.1f },
         { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "HitDouble", 0.1f }, { "HitUnder", 0.06f },
         { "ScavengerStuck", 0.3f }, { "ScavengerTug", 0.05f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f },
-        { "MotherReed", 0.08f }, { "SleeperBreath", 0f }, { "SleeperTwitch", 0.4f }, { "SleeperStir", 3f }, { "ColdRoots", 0.1f },
+        { "MotherReed", 0.08f }, { "SleeperBreath", 0f }, { "SleeperTwitch", 0.4f }, { "SleeperStir", 3f }, { "ColdRoots", 0.1f }, { "FireTongue", 0.2f }, { "FlameUp", 0.5f }, { "FlameDown", 0.5f },
     };
 
     // What his own hands do: never drowned by the music.
-    private static readonly HashSet<string> hands = new() { "Attack", "HitDealt", "Kill", "SwingFist", "SwingSpear", "SwingKatana", "DrawCut", "Lance" };
+    private static readonly HashSet<string> hands = new() { "Attack", "HitDealt", "Kill", "SwingFist", "SwingSpear", "SwingKatana", "DrawCut", "Lance", "FireTongue" };
 
     [MenuItem("Ashenlum/Build the sound bank")]
     public static void Build() {

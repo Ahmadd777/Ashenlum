@@ -77,6 +77,8 @@ public static class GameInput {
         viewSpent = viewHold || viewTap;
     }
 
+    public static bool DashKeyPressed => Down(KeyCode.LeftShift) || Input.GetKeyDown(PadB);
+
     public static string WithKeys(string text) => string.IsNullOrEmpty(text) ? text :
         text.Replace("{dash}", UsingGamepad ? "B" : "SHIFT").Replace("{jump}", UsingGamepad ? "A" : "SPACE");
 

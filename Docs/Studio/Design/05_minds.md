@@ -10,14 +10,14 @@ State: designed from code and sums. Nothing built, nothing played. **Build the W
 3. **No warning gets shorter, no blow faster, no life or damage changes.** An answer is another place or another order.
 4. **He sees it coming:** first a sign that she noticed, then a sign that she will use it. Each boss has one sign, with one sound, used for nothing else. A change he cannot see is for him the same as chance.
 5. **Every answer can be turned against her.** Who knows her mind shows her something false and gets a longer opening than by plain good play.
-6. Part 1 only watches. She answers from part 2 on.
+6. The first time a move comes it is plain. Only then she watches, and a sign is followed by its answer **at once**, not later (round 7).
 7. After an answer she forgets. Never two answers running, and one kind of answer per boss.
 8. No life-saving help, no hidden easing. If somebody fails again and again we change numbers for all.
 
 In code, once for all: `Next()` asks `protected virtual string Choose(List<string> may)`; left alone it draws by lot, as today. What a boss remembers is cleared in `Anew()`.
 
-## (b) The Weigher: she counts your habits. BUILD THIS NOW
-Strings, times, openings and life stay as in 02 (d). One question of the fight stays: *which pan does she want?* Until now the answer was always "yours". Now it is not.
+## (b) The Weigher: she counts your habits. First version, built; (b2) changes it
+Strings, times and openings stay as in 02 (d). One question of the fight stays: *which pan does she want?* Until now the answer was always "yours". Now it is not.
 
 **1. What she wants is decided when she squats, and her neck says it.** Second 0 of the Fall: target pan fixed, neck stretched to it until she leaves at .50 (**she turns to the PAN, not to or from him:** standing with him on her pan and wanting the other, she looks over the gap, also when he is on that side of her), shadow on that pan from .50, lands on it at 1.79. Today `side` is set only after the rise (`Drop`, `side = scales.SideOf(...)`): move that line to the start. The shadow follows him only while he is on the target pan; is he not, it lies in the middle of it.
 
@@ -61,6 +61,57 @@ Every third string is A (A3) as before. Never the same twice running: then the n
 
 **Full Weight (02 e)** takes the same mind, 1 in the count from the start.
 
+## (b2) The Weigher after round 7. THIS HOLDS where it differs from (b)
+Nobody saw her mind: one answer in a whole fight, 12 s after its sign, and the sign was on her belt while every eye was on the shadow. Now: **sign, answer, reward in one place, the shadow, and right after each other.**
+
+**What he can learn in one sentence: when the eye opens, do not do what you did just now.**
+
+**1. When.** One look is enough: a counted Fall, two clangs, **and the very next string is the Fall that answers it.** About 4 s apart instead of 12.
+
+| Part | Order of strings |
+|---|---|
+| 1 | Fall (teaches, not counted), sweep, **Fall counted, Fall answers**, sweep, counted, answers ... |
+| 2, 3 | **counted, answers**, two strings by where he stands (table in b), counted, answers ... |
+
+- What he did in the counted Fall is what she expects: cross, left or right. No second time needed. `count2` (two irons, two clangs) is always the sign; `count1` is not used any more. So two clangs never lie.
+- He was hit, or was below the pans: no clang, one other string, then a counted Fall again. What she knows already is kept over a change of part.
+- After an answer she forgets. Never two answers running.
+- "Never the same twice running" compares with the last string that was **not** the lone Fall.
+- Part 3: the counted Fall is single. The second Fall follows only if he **fell for the answer** (hit, or he did the old thing).
+
+**2. The shadow shows it.** In an answer, counted from the moment she leaves:
+
+| s | |
+|---|---|
+| 0 | The shadow lies under him as always, **but an eye is open in it.** The pupil looks to where she will go: to his habit side, or over the gap. Her neck already said the same |
+| .30 | One clang. **The shadow leaves him**, .12 s, to where he always goes |
+| .42 to still | it follows from there as now |
+| last .62 / .50 / .50 | lies still, as now |
+
+- Habit step: **3.2** to that side (was 1.5). **No room there, because he stands near the rim: 3.2 to the OTHER side.** From there he can only run one way, and she knows it. So every two clangs are followed by an eye, always (before: 114 of 356 answers came without one).
+- Habit cross: the **middle** of the other pan (the inner end caught too few: 62 of 246 who did not look, the middle 111 of 252); once he is over that pan it is under him. Until .30 the shadow is drawn on HIS pan although she wants the other (`Mark` takes `Floor` of `side`: give it the pan).
+- **So the right answer is always the same: stand still, or turn round.** Standing still is never hit, in both cases.
+- Counted again [C, `mind2_check.py`, a man without a dash]: stands still: 0 hits. Falls for it and turns .25 s after the shadow left: 0 of 288 in each part. Does the old thing without looking: hit in about 45 of 100.
+- A plain Fall has no eye, ever, also the Falls inside other strings.
+
+**3. What he gets.** Fooled by standing still after a step habit: stuck **2.0** (was 1.4), 4 blows. After a cross habit he is thrown over her: 2.8 as before. The .4 s of silence stays, and the eye shuts.
+
+**4. What is a crossing.** At the landing he is over the other pan, **or in the air and on his way to it** (off her pan, moving towards the other, more than 3 a second). Then `crossedTime` as well.
+
+**5. The net is not a room.** It was meant to throw him up at once, but while he heals his speed is set to 0, so it never does. Now: **whoever touches the net is thrown up, and a heal he has begun is broken.** That is all. No blow from below, no trembling, no Fall because of it (a first version with these struck nobody in 80 heals: يزن). Who begins to heal high above the net may finish before he sinks into it; that is skill and stays.
+
+**6. Life 135 -> 150.** Simulated with 160: good man, cracked 51-60 s, whole 82-95 s, a middling one who stays whole 130-175 s: too long. 150 takes 6 % off all of these. In round 7 the players took 2.5 and 3.6 life a second from her, which gives 42 to 60 s. About 4 answers a minute, so **three in a first fight**. Damage stays: round 7 stood still while the players thought, so it cannot say "too easy". First a person, then that number.
+
+**7. Box of the sweep:** x 0 to 5.5 before her middle (centre 2.75, width 5.5). Inside her was a safe place for hammering. The last .6 of the bill stays free, in his favour.
+
+**Blows into her warnings** make half of her losses. Left alone for now: he pays for it with the sweep. If mashing still wins after this: outside her openings 2 / 2 / 3.
+
+**More variety** (the expert called her "a small set of moves"): not now. First the same moves with a mind that is seen. If he says it again: one thing for the last tenth of her life, when one pan tears off and the end is fought over the net that throws.
+
+**Pictures:** the eye is drawn (`weigher_eye.png`), it opens on the front of the pan, under his feet.
+
+**Simulated by يزن with these rules, before the two changes of place:** stands still 0 of 187; falls for it and turns 0 of 192; with the middle of the other pan 0 of 103 and 1 of 116.
+
 ## (c) The others. One mind each
 | Boss | How she is clever | Sign | What she does | How he turns it against her |
 |---|---|---|---|---|
@@ -82,11 +133,13 @@ Briefs say nothing of a mind.
 
 | # | Who | How | Passes when |
 |---|---|---|---|
-| 1 | program | 20 fights, always crosses | never an answer in part 1; every answer after two clangs; never two running |
-| 2 | program | 20 fights, always steps left | shadow shifted left by 1.5, at least 2.0 of pan on the right |
+| 1 | program | 20 fights, always crosses | first Fall never counted; after every two clangs the next string is an answer; never two running; 3 or more in a fight of 60 s |
+| 2 | program | 20 fights, always steps left | shadow leaves him at .30 and lies 3.2 to the left, or no answer |
+| 2b | program | 20 fights, stands still whenever the eye is open | 0 hits from answers |
+| 2c | program | falls into the net and holds heal | thrown up, no life gained |
 | 3 | program | falls for every answer, then reacts .25 s after the shadow lies still | 0 hits in 20: it can always be saved |
 | 4 | film | neck at .15 s of the squat, as a black shape | the pan is named right, 10 of 10 pictures |
-| 5 | newcomer, after 3 tries | "Does she always do the same? What did the sound on her belt mean?" | says she notices / remembers / learns; not "random", not "unfair" |
+| 5 | newcomer, after the fight | "What was the eye?" then "Does she always do the same?" | says she notices / remembers / learns; not "random", not "unfair" |
 | 6 | expert | told: fool her | does it within 3 tries, and gains by it: more blows per Fall than by crossing honestly |
 | 7 | all | length | as 02 (d): 60-120 s |
 | 8 | streamer | which 15 s would he cut? | one of them is an answer, won or lost |

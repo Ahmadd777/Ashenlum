@@ -22,11 +22,12 @@ public class BasketLift : MonoBehaviour {
     [SerializeField] private float jarPull = 26f;
     [SerializeField] private float homeSpeed = 3f;
     [Tooltip("Seconds nobody is in it before it goes home")] [SerializeField] private float patience = 2.5f;
+    [Tooltip("It stays up as long as he is higher than this, or he falls through the empty shaft")] [SerializeField] private float homeBelow = 25f;
 
     [Header("He and the knot")]
-
     [Tooltip("So long he has to stand in it before the jar lets go. A touch in passing sent it up without him")] [SerializeField] private float settles = 0.3f;
-    [Tooltip("Stands in it so long and does nothing: the knot moves once")] [SerializeField] private float nudgeAfter = 4f;
+    [Tooltip("In it for so long, and then again and again, it strains upwards and the rope jerks it back: it wants to go and something holds it")] [SerializeField] private float strainsAfter = 0.5f;
+    [SerializeField] private float strainEvery = 1.5f, strainHeight = 0.25f;
 
     [Header("Jar")]
     [SerializeField] private LiftKnot knot;
@@ -35,8 +36,10 @@ public class BasketLift : MonoBehaviour {
     [SerializeField] private Sprite[] shards;
 
     private const float RopeTop = 0.6f, Hook = 1.6f, JarFoot = 0.1f;
-    private float leftAt, speed, alone;
-    private bool jarIn, jarFalls, cut, nudged;
+    private const float Up = 0.3f, Jerk = 0.08f;
+    private float leftAt, speed, alone, strain, strained = -1f;
+    private PlayerHealth him;
+    private bool jarIn, jarFalls, cut;
 
     // It waits with the left basket below, where he comes from.
     private void Start() {
@@ -99,15 +102,11 @@ public class BasketLift : MonoBehaviour {
             cut = false;
             StartCoroutine(Drop());
         }
-        if (left.Stood < nudgeAfter) nudged = false;
-        else if (!nudged && !cut && !jarIn && !jarFalls && leftAt <= low + 0.05f && knot != null) {
-            nudged = true;
-            knot.Nudge();
-        }
+        Strain();
         bool full = left.Loaded || right.Loaded || jarIn;
         alone = full || jarFalls ? 0f : alone + Time.fixedDeltaTime;
         float want = jarIn ? jarSpeed : left.Loaded == right.Loaded ? 0f : left.Loaded ? -topSpeed : topSpeed, hard = jarIn ? jarPull : pull;
-        if (alone > patience) want = leftAt > low ? -homeSpeed : 0f;
+        if (alone > patience && HeIsBelow()) want = leftAt > low ? -homeSpeed : 0f;
         speed = Mathf.MoveTowards(speed, want, hard * Time.fixedDeltaTime);
         // Soft into the end, or his knees feel it.
         float room = speed < 0f ? leftAt - low : high - leftAt, most = Mathf.Sqrt(2f * hard * 1.4f * Mathf.Max(0f, room)) + 0.05f;
@@ -120,14 +119,32 @@ public class BasketLift : MonoBehaviour {
         else if (!jar.enabled && leftAt <= low + 0.01f) HangJar(0f);
     }
 
+    // Only a picture of a pull: the way itself does not change, so the jar may fall at any moment of it.
+    private void Strain() {
+        float t = left.Stood - strainsAfter, was = strained, goal = 0f;
+        strained = t;
+        if (t >= 0f && knot != null && !cut && !jarIn && !jarFalls && leftAt <= low + 0.05f) {
+            float now = t % strainEvery, before = was < 0f ? -1f : was % strainEvery;
+            if (before < 0f || before > now) SoundManager.PlayFrom(SoundId.PanCreak, left.transform.position);
+            if (before < Up && now >= Up) knot.Nudge();
+            if (now < Up) goal = strainHeight * Mathf.Sin(now / Up * Mathf.PI * 0.5f);
+        }
+        strain = goal > 0f ? goal : Mathf.MoveTowards(strain, 0f, strainHeight / Jerk * Time.fixedDeltaTime);
+    }
+
+    private bool HeIsBelow() {
+        if (him == null) him = FindFirstObjectByType<PlayerHealth>();
+        return him == null || him.transform.position.y < homeBelow;
+    }
+
     private void Place(bool now) {
         float rightAt = high + low - leftAt;
         if (now) {
             left.transform.position = new Vector3(left.transform.position.x, leftAt, 0f);
             right.transform.position = new Vector3(right.transform.position.x, rightAt, 0f);
         } else {
-            left.Go(leftAt);
-            right.Go(rightAt);
+            left.Go(leftAt + strain);
+            right.Go(rightAt - strain);
         }
     }
 
