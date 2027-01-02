@@ -134,6 +134,8 @@ Between strings .28 / .20 / .12. Between parts 1.2 s, nothing hurts.
 
 **Each blow can be avoided [C]:** sweep 1.7 high, he is above it .07-.93 s after jumping; sweeps come every .57-.59: one full jump clears two, then .2 s to jump again. Body top 4.04: above it .19-.83 s. Pecks gain 6.5/s, he runs 15; at the rim jump over her. Fall: shadow still for .51-.62 s, needs .24. Hop: .40 + .48 s with mark.
 
+**Her body hurts nobody (01-02):** not when she steps nearer, not in the sweep. Only the bill does, 1.7 high, and its box reaches back to her breast, so nobody stands unhurt between bill and body. Who jumps the bill has answered right, even if he brushes her back. He passes through her; she does not carry him along.
+
 **Shorter absence (تالا, 01-02):** she is out of the picture 13 % of the time. From leaving to landing: part 1 stays 1.29, part 2 1.22 -> **1.12**, part 3 1.16 -> **1.10**, taken from the time the shadow follows him; it still lies still for .50. Crossing takes 1.01 with a reaction of .22, but her neck shows the pan half a second earlier. Who reacts late steps aside (.24). First play decides: if crossing fails in more than half of a practised player's tries in part 2 or 3, back to the old times.
 A straight jump, fully held (1.3 s), does not save him from the Fall. Meant: the Fall is answered with the feet.
 
