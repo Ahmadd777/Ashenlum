@@ -7,13 +7,15 @@ using UnityEngine.SceneManagement;
 // the errors of each to Player.log, keeps a picture of it, and quits. Only in development builds. It
 // never loads a slot, and a run without a slot is never saved.
 // "Ashenlum.exe -throat" falls from the abbey into the hanging town three times and writes down how long the picture stood still.
+// "Ashenlum.exe -first" presses New Game like a player and finds its way from the first word to the market of the hanging town. It writes
+// into a free slot: put the saves aside before it (Tools/watch/saves.sh).
 // "Ashenlum.exe -walk" does the same for the lit way between the hanging town and the glass house, three times there and back.
 public class BuildTour : MonoBehaviour {
     private int errors;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Spawn() {
-        if (!Asked("-tour") && !Asked("-throat") && !Asked("-walk")) return;
+        if (!Asked("-tour") && !Asked("-throat") && !Asked("-walk") && !Asked("-first")) return;
         DontDestroyOnLoad(new GameObject("Build tour", typeof(BuildTour)));
     }
 
@@ -34,6 +36,7 @@ public class BuildTour : MonoBehaviour {
         System.IO.Directory.CreateDirectory(folder);
         yield return new WaitForSecondsRealtime(2f);
 
+        if (Asked("-first")) { yield return First(); Application.Quit(); yield break; }
         GameManager.Instance.activeRun = new GameRunProfile { freshRun = true };
         if (Asked("-throat")) { yield return Fall(); Application.Quit(); yield break; }
         if (Asked("-walk")) { yield return Walk(); Application.Quit(); yield break; }
@@ -60,6 +63,46 @@ public class BuildTour : MonoBehaviour {
         }
         Debug.Log("[TOUR] done");
         Application.Quit();
+    }
+
+    // No clever player: to the right, striking, over whatever stops it. Enough to show that the way from the menu to the town is open.
+    private IEnumerator First() {
+        string Here() {
+            GameObject h = GameObject.FindGameObjectWithTag("Player");
+            return $"{SceneManager.GetActiveScene().name} {(h != null ? h.transform.position.x : 0f):0.0} {(h != null ? h.transform.position.y : 0f):0.0}, slot {GameManager.Instance.CurrentProfileId}, errors {errors}";
+        }
+        Debug.Log($"[FIRST] menu: {Here()}");
+        bool began = GameManager.Instance.StartNewGame();
+        Debug.Log($"[FIRST] new game: {began}");
+        if (!began) yield break;
+        float start = Time.realtimeSinceStartup, still = 0f, told = 0f, free = -1f;
+        bool jump = false, strike = false, use = false;
+        float way = 0f;
+        PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = jump, attack = strike, use = use };
+        while (Time.realtimeSinceStartup - start < 300f) {
+            yield return null;
+            float now = Time.realtimeSinceStartup - start;
+            if (now - told > 5f) { told = now; Debug.Log($"[FIRST] {now:0} s: {Here()}"); }
+            if (DialogueManager.IsDialogueActive) { way = 0f; if (Time.frameCount % 40 == 0) UIInput.AdvanceFrame = Time.frameCount + 1; continue; }
+            GameObject h = GameObject.FindGameObjectWithTag("Player");
+            if (h == null || UIState.Busy || GameManager.Instance.IsLoading) { way = 0f; continue; }
+            if (free < 0f) { free = now; Debug.Log($"[FIRST] may move after {now:0.0} s: {Here()}"); }
+            string place = SceneManager.GetActiveScene().name;
+            float x = h.transform.position.x;
+            if (place == "Town" && x > 62f) { Debug.Log($"[FIRST] the market after {now:0} s: {Here()}"); break; }
+            bool abbey = place == "Emberfall", bird = abbey && x > 146f && x < 149f;
+            way = 1f;
+            strike = Time.time % 0.5f < 0.1f;
+            // The sleeping bird is pressed for, the thorns are jumped.
+            use = bird && Time.time % 0.6f < 0.1f;
+            if (bird && Time.time % 6f < 3f) way = 0f;
+            still = Mathf.Abs(h.GetComponent<Rigidbody2D>().linearVelocity.x) < 1f ? still + Time.deltaTime : 0f;
+            jump = still > 0.25f ? Time.time % 0.9f < 0.4f : abbey && x > 104f && x < 113f;
+        }
+        way = 0f;
+        PlayerInput.Autoplay = null;
+        yield return new WaitForSecondsRealtime(3f);
+        Debug.Log($"[FIRST] done: {Here()}");
     }
 
     // With the picture tied to the screen, as a player has it.

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public static class UIInput {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
     // For test players, who have no keyboard: the frame in which they turn the page.
     public static int AdvanceFrame = -1;
 #else
