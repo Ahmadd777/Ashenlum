@@ -58,12 +58,10 @@ public static class ArtEight {
         // It hung on the big lamp: now over the trader, a little above his goods.
         foreach (Shop s in Object.FindObjectsByType<Shop>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
             Transform prompt = s.GetComponentInChildren<InteractPrompt>(true).transform;
-            foreach (SpriteRenderer plate in prompt.GetComponentsInChildren<SpriteRenderer>(true)) {
-                if (plate.name != "Plate") continue;
-                Vector3 off = new Vector3(203f, 31.4f + 3.4f, 0f) - plate.transform.position;
-                prompt.position += new Vector3(off.x, off.y, 0f);
-                break;
-            }
+            // The plate is only made when the game runs, around the middle of the words.
+            var words = prompt.GetComponentInChildren<TMPro.TMP_Text>(true).transform;
+            Vector3 off = new Vector3(203f, 31.4f + 3.4f, 0f) - words.position;
+            prompt.position += new Vector3(off.x, off.y, 0f);
             PrefabUtility.RecordPrefabInstancePropertyModifications(prompt);
             Debug.Log("[ART8] prompt at " + prompt.position);
         }
