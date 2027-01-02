@@ -105,6 +105,19 @@ def WeigherCountTwo(): # count2: the same iron, and a second one a fourth higher
     return two(TAP)
 def two(gap): # the first is stopped short before the second falls (12 dB), or both melt into one
     a = clang(880.); u = t(len(a) / SR)[:len(a)]; g = 10 ** (np.interp(u, (0, .012, gap - .004, gap + .02, .3), (0, 0, -12, -12, -7)) / 20); return mix((a[:len(g)] * g, .9, 0), (clang(1174.7), 1.05, gap))
+@sound(-12, 3, .12, 1.8, 7000)
+def WeigherEye():      # an answer, from the frame she leaves: 0 to .30 a lid of wicker opens in the shadow under him, at .30 the same iron, and .12 s of something sliding off. Count two goes up, A to D; this comes back to the A, 880 Hz, dry and near, with a foot of weight under it. Weight and slide are kept small: louder they made it .81 like her peck
+    k = R(.96, 1.04); s = .30; g = grow(s, .2, 1.3); lid = mix((wicker(s, [(0, 16), (s, 62)], .8 * k, 200, 2400) * g, .8, 0), (moving(rope(s, [(0, 24), (s, 90)], .3 * k, 140, 2200), slide(s, [(0, 380), (s, 900 * k)]), 260) * g, 1.1, 0), (air(s, [(0, 300), (s, 1000 * k)], .5) * g, .9, 0))[:n(s)]
+    lid = lid / np.abs(lid).max() * np.clip((s - t(s)) / .008, 0, 1); slid = air(.2, [(0, 760 * k), (.12, 360), (.2, 200)], .7) * swell(.2, .02, .14); return mix((lid, .40, 0), (clang(880.), 1., s), (band(die(blow('hide', .8 * k, .3), .07), None, 130), .25, s), (slid / np.abs(slid).max(), .05, s + .03))
+def net_rope(s, a, b, k=1.): return rope(s, [(0, a), (s, b)], .24 * k, 90, 1500)
+@sound(-17.5, 3, .1, 1.3, 3400)
+def NetTremble():      # from her leaving to her landing, 1.29 (parts 2, 3: speed 1.15, 1.17): the whole net under him begins to shiver, faster and harder. Ropes and a slack string, no iron
+    s = 1.29; k = R(.95, 1.05); u = t(s)[:n(s)]; ph = np.cumsum(np.interp(u, (0, s), (7 * k, 19 * k))) / SR; sh = .25 + .75 * (.5 - .5 * np.cos(2 * np.pi * ph)) ** 1.5; g = grow(s, .16, 1.2)[:n(s)]
+    return mix(((moving(net_rope(s, 26, 90, k), slide(s, [(0, 320), (s, 1000 * k)]), 300)[:n(s)] * 2.2 + net_rope(s, 18, 60, .8 * k)[:n(s)] * .6) * sh * g, 1., 0), (low(s, [(0, .8), (s, 1.5 * k)], 3)[:n(s)] * sh * g, .7, 0), (chunk('cabasa', s, .4, 200, 1800)[:n(s)] * sh * g, .35, 0))
+@sound(-12, 3, .16, 1.6, 4200, snap=1.1)
+def NetStruck():       # the pan hits the net: a deep slap, every rope pulled tight at once, and it throws him up: the ropes climb for .3 s
+    k = R(.94, 1.05); s = .36; up = mix((moving(net_rope(s, 150, 40, k), slide(s, [(0, 240), (s, 900 * k)]), 260) * swell(s, .03, .22), 1.3, 0), (air(s, [(0, 200), (.2, 760 * k), (s, 1100 * k)], .7) * swell(s, .07, .2), 1., 0), (low(s, [(0, 1.1), (s, 2.6 * k)], 3) * swell(s, .02, .2), .8, 0))
+    return mix((drive(mix((die(blow('hide', .48 * k, .7), .13), 1.2, 0), (die(blow('skinopen', .55 * k, .6), .12), 1., 0), (die(blow('basspizz', .5 * k, .8, which=3), .12), .9, .001), (die(blow('crack', .4 * k, .2, lo=150), .05), .6, .001), (die(blow('slit', .45 * k, .2), .04), .6, .001), (die(blow('clap', .42 * k, .3), .05), .9, .002), (die(blow('solo', .5 * k, .3), .05), .6, .012)) / 2, 2.4), 1, 0), (sub(46 * k, .5, .13), .3, 0), (up / np.abs(up).max(), .85, .05), (net_rope(.7, 60, 8, .8) * hit(.7, .03, .22), .35, .3))
 @sound(-13, 3, .05, .7, 3000)
 def WeigherOutwitted():# outwitted, .40: her breath goes in, the irons knock dead, once, and there is nothing: no tail, no room
     k = R(.95, 1.05); s = .07; br = mix((air(s, [(0, 260), (s, 620 * k)], .5), .7, 0), (chest(s, 92, 120, 1.5), .4, 0))[:n(s)] * np.minimum(1, t(s) / .02) * np.clip((s - t(s)) / .006, 0, 1)

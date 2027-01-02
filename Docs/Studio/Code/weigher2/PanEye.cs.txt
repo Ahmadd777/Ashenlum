@@ -13,21 +13,19 @@ public class PanEye : MonoBehaviour {
         public float[] times;
     }
 
-    private const int Order = 6;
-    // Under the top of the pan: the boards he stands on stay free.
-    private const float Under = 1.3f;
+    // In front of the pan, which is 3.
+    private const int Order = 5;
 
-    private Scales scales;
+    private Transform pan;
     private SpriteRenderer picture;
     private readonly Dictionary<string, Clip> clips = new();
     private Clip now;
-    private float clock, x;
-    private int pan, n;
+    private float clock, x, top, copied;
+    private int n;
     private bool shutting;
 
-    public static PanEye Make(Scales scales, Clip[] drawn) {
+    public static PanEye Make(Clip[] drawn) {
         var eye = new GameObject("Eye in the shadow").AddComponent<PanEye>();
-        eye.scales = scales;
         eye.picture = eye.gameObject.AddComponent<SpriteRenderer>();
         eye.picture.sharedMaterial = PixelWorld.Plain;
         eye.picture.sortingOrder = Order;
@@ -37,27 +35,36 @@ public class PanEye : MonoBehaviour {
     }
 
     // way: where she will go. over: to the other pan.
-    public void Open(float at, int on, float way, bool over) {
+    public void Open(float at, float high, float way, bool over) {
         x = at;
-        pan = on;
+        top = high;
+        pan = null;
         shutting = false;
         picture.enabled = true;
         string side = way < 0f ? "left" : "right";
         Play("open", over ? "far_" + side : side);
     }
 
+    // He runs to the other side while it looks: it follows.
+    public void Look(float way) => Play(way < 0f ? "left" : "right");
+
     public void Go(float way) => Play(way < 0f ? "go_left" : "go_right");
 
-    public void Lie(float at, int on, bool there, bool settled) {
+    public void Lie(float at, float high, bool there, bool settled) {
         x = at;
-        pan = on;
-        if (there) Play(settled ? "still" : "there");
+        top = high;
+        if (settled) Play("still");
+        else if (there && now?.name != "ahead") Play("there", "ahead");
     }
 
-    public void Shut(bool fooled) {
+    // She is down, and the pan sinks under her with the eye on it. Who was not fooled gets no more of it.
+    public void Shut(bool fooled, Transform on) {
+        pan = on;
         shutting = true;
-        Play(fooled ? "fooled" : "shut");
+        Play(fooled ? "fooled" : "gone");
     }
+
+    public void Ride(Transform on) => pan = on;
 
     public void Hide() {
         picture.enabled = false;
@@ -79,9 +86,14 @@ public class PanEye : MonoBehaviour {
     private void LateUpdate() {
         if (!picture.enabled || now == null) return;
         // On whole dots, or it swims on the boards.
-        transform.position = new Vector3(Mathf.Round(x * 16f) / 16f, scales.Top(pan) - Under, 0f);
+        transform.position = new Vector3(Mathf.Round(x * 16f) / 16f, pan != null ? pan.position.y : top, 0f);
+        if (now.name.StartsWith("go_") && Time.time >= copied) {
+            copied = Time.time + 0.03f;
+            Afterimage.Of(picture, new Color(1f, 1f, 1f, 0.6f));
+        }
         clock += Time.deltaTime;
-        while (clock >= now.times[n]) {
+        // No time: that picture is held.
+        while (now.times[n] > 0f && clock >= now.times[n]) {
             clock -= now.times[n];
             if (n + 1 < now.frames.Length) n++;
             else if (now.loop) n = 0;
@@ -98,7 +110,7 @@ public class PanEye : MonoBehaviour {
         return new[] {
             One("open", 0.05f, slit, half), One("left", 1f, left), One("right", 1f, right), One("far_left", 1f, left), One("far_right", 1f, right),
             One("go_left", 1f, Lens(4f, -14f)), One("go_right", 1f, Lens(4f, 14f)), One("there", 1f, open), One("still", 1f, half),
-            One("fooled", 0.13f, half, slit, slit), One("shut", 0.06f, half, slit)
+            One("fooled", 0.13f, half, slit, slit), One("ahead", 1f, open), One("gone", 0.02f, half, slit)
         };
     }
 
@@ -120,6 +132,6 @@ public class PanEye : MonoBehaviour {
                 t.SetPixel(i, j, inside && !black ? gold : inside || rim ? ink : none);
             }
         t.Apply();
-        return Sprite.Create(t, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f);
+        return Sprite.Create(t, new Rect(0, 0, w, h), new Vector2(0.5f, 1.45f), 16f);
     }
 }

@@ -68,9 +68,13 @@ edit(W,
         bool away = false;
 ''', '''        // The shadow is there from the moment she leaves, and she from the same clock: it lies still exactly so long before she lands.
         // In an answer it lies under him first, with an eye in it, and then goes ahead of him.
-        float x = answered ? On(his, player.position.x) : Aim(0f), lies = Leave + gone + Falls - still, quick = 40f;
+        float x = answered ? On(his, player.position.x) : Aim(0f), lies = Leave + gone + Falls - still, left = 0f;
         bool away = false, ahead = !answered;
-        if (answered) Look(his, turns ? want - his : Ahead(aside), turns);
+        if (answered) {
+            Look(his, turns ? want - his : Ahead(aside), turns);
+            // The clang at .3 is in the same file.
+            SoundManager.Play(SoundId.WeigherEye);
+        }
 '''),
 ('''            if (!settled) x = Mathf.MoveTowards(x, Aim(aside), 40f * Time.deltaTime);
             // He has walked over to the other side of it: no answer any more.
@@ -79,16 +83,23 @@ edit(W,
 ''', '''            if (!ahead && t >= looks) {
                 ahead = true;
                 aside = Ahead(aside);
-                quick = Mathf.Max(40f, Mathf.Abs(Aim(aside) - x) / slides);
-                SoundManager.Play(SoundId.WeigherCount);
+                left = x;
                 eye.Go(aside != 0f ? aside : want - his);
             }
-            if (!settled) x = Mathf.MoveTowards(x, ahead ? Aim(aside) : On(his, player.position.x), (t < looks + slides ? quick : 40f) * Time.deltaTime);
-            // Over the gap it lies on whichever pan is nearer.
-            int under = ahead ? scales.SideOf(x) : his;
+            // Until it leaves him the eye looks to the side she would take now: decided any earlier, it would lie on a man who stands still at the rim.
+            else if (!ahead && !turns && t >= 0.15f) eye.Look(Ahead(aside));
+            // So much of the way from his pan to hers it has run: slow out of his feet, slow into its place.
+            float gone01 = !answered ? 1f : ahead ? Mathf.Clamp01((t - looks) / slides) : 0f, share = gone01 * gone01 * (3f - 2f * gone01);
+            if (!settled) {
+                if (answered && gone01 < 1f) x = ahead ? Mathf.Lerp(left, Aim(aside), share) : Mathf.MoveTowards(x, On(his, player.position.x), 40f * Time.deltaTime);
+                else x = Mathf.MoveTowards(x, Aim(aside), 40f * Time.deltaTime);
+            }
             Mark(x, settled ? 1f : 0.55f);
-            marker.transform.position = new Vector3(x, scales.Top(under) + 0.1f, 0f);
-            if (answered) eye.Lie(x, under, ahead && t >= looks + slides, settled);
+            if (answered) {
+                float top = Mathf.Lerp(scales.Top(his), Floor, share);
+                marker.transform.position = new Vector3(x, top + 0.1f, 0f);
+                eye.Lie(x, top, gone01 >= 1f, settled);
+            }
 '''),
 ('        float stood = player.position.x;\n        scales.Stand', '        float stood = player.position.x;\n        bool leaps = Leaps();\n        scales.Stand'),
 ('''        bool hit = Life < life, answered = turns || aside != 0f;
@@ -107,7 +118,8 @@ edit(W,
 part(W, '    // Where her shadow belongs on the pan she wants:', '    // His opening after a Drop, counted from the landing.', '''    // In the air and on his way from her pan to the other one.
     private bool Leaps() {
         if (!player.TryGetComponent(out Rigidbody2D body) || !player.TryGetComponent(out PlayerMovement legs) || legs.LastOnGroundTime > 0f) return false;
-        return body.linearVelocity.x * (side == 0 ? 1f : -1f) > crossing;
+        float inward = side == 0 ? 1f : -1f;
+        return body.linearVelocity.x * inward > crossing && (player.position.x - scales.Centre(side)) * inward > 0f;
     }
 
     private float On(int pan, float x) => Mathf.Clamp(x, scales.Centre(pan) - Scales.HalfPan + Margin, scales.Centre(pan) + Scales.HalfPan - Margin);
@@ -124,7 +136,7 @@ part(W, '    // Where her shadow belongs on the pan she wants:', '    // His ope
     private PanEye eye;
     private void Look(int pan, float way, bool over) {
         if (eye == null) eye = PanEye.Make(scales, eyes, eyeClips);
-        eye.Open(On(pan, player.position.x), pan, way, over);
+        eye.Open(On(pan, player.position.x), scales.Top(pan), way, over);
     }
 
     // How he got away from it. Returns how often she strikes her irons: twice, and then the next string is the answer. So two clangs never lie.

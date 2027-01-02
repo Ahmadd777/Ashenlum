@@ -1,4 +1,4 @@
-# Sound: what to put in, and where (round ten). For آدم
+# Sound: what to put in, and where (round eleven). For آدم
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
@@ -7,7 +7,7 @@ From Basil. **All of it was measured and looked at as pictures. Nobody has heard
 ## New ids (<<N>>), add at the END of `SoundId`, in this order
 <<NEW>>
 
-**New since round two: the last thirty-five**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. Round eight: `SleeperBreath, SleeperTwitch, SleeperStir`. **Round ten, the very last thirteen: `WeigherCount` to `IronLand`, and `FireTongue`.** `SwingBurn` is **not used any more** (`FireTongue` took its place); its id and files stay, so no number moves. **`ColdRoots` was made again** and has its id already; it is the blow on shut roots ("RootsCold"). `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
+**New since round two: the last thirty-eight**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. Round eight: `SleeperBreath, SleeperTwitch, SleeperStir`. **Round ten, the very last thirteen: `WeigherCount` to `IronLand`, and `FireTongue`.** **Round eleven, the very last three: `WeigherEye, NetTremble, NetStruck`.** `WeigherCount` (one iron) and `SwingBurn` are **not used any more** (`FireTongue` took its place; one clang is gone from the fight); ids and files stay, so no number moves. **`ColdRoots` was made again** and has its id already; it is the blow on shut roots ("RootsCold"). `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -20,7 +20,7 @@ Today it gives .6 (4.4 dB less) to every warning, to `HitFleshLast` and to every
 ```
 **Line 18**, `hands`: leave it. **Line 42**, the volume, becomes
 ```csharp
-e.FindPropertyRelative("volume").floatValue = hands.Contains(takes.Key) || takes.Key.StartsWith("Hit") || takes.Key.StartsWith("Weigher") || takes.Key == "FireTongue" || takes.Key.Contains("Tell") ? 1f : takes.Key.StartsWith("Voice") ? 0.8f : 0.6f;
+e.FindPropertyRelative("volume").floatValue = hands.Contains(takes.Key) || takes.Key.StartsWith("Hit") || takes.Key.StartsWith("Weigher") || takes.Key == "FireTongue" || takes.Key.StartsWith("Net") || takes.Key.Contains("Tell") ? 1f : takes.Key.StartsWith("Voice") ? 0.8f : 0.6f;
 ```
 `Contains("Tell")` also lifts the old warnings (EnemyTell, BruteTell ...) by 4.4 dB. That is wanted: they were quieter than the blows that cover them. `HitTaken` is lifted too.
 
@@ -31,7 +31,7 @@ e.FindPropertyRelative("pitchVariance").floatValue = Pitch(takes.Key);
 and under `Files(...)`:
 ```csharp
     // A warning is as long as its wind-up, and pitch changes length. Scenes and single notes do not vary at all.
-    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "WeigherCount", "WeigherOutwitted", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
+    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow", "NetTremble" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "WeigherCount", "WeigherEye", "WeigherOutwitted", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
     private static float Pitch(string q) => exact.Any(q.Contains) ? 0.02f : still.Any(q.StartsWith) ? 0f : q.StartsWith("Voice") ? 0.03f : 0.05f;
 ```
 New in round ten: `WeigherCount` and `WeigherOutwitted` in `still` (`WeigherCount` covers `WeigherCountTwo`; her sign is always the same note). `WeigherTurn` in `still` also covers `WeigherTurnQuick`. New in round three: `"KiwiRun"` in `exact`, three names in `still`, `KiwiRun`, `KiwiSkid` and `KiwiTurn` in `gaps`. The habits stay at .6.
@@ -81,8 +81,20 @@ Clips and times are تالا's (`Animation/HANDOFF.md`). Put on the film: `scave
 ## The Weigher's whole fight, with her mind
 On the film: `weigher_fight_sound.mp4` (0-6 s the old fight with old sounds; the strings, music and mixer from 6.0). Clips are تالا's (`Animation/HANDOFF.md`, last sections). Line numbers are those of today's `Weigher.cs`. NOT tried in Unity.
 
+**The eye in her shadow (كريم, 05_minds b2; holds where it differs from the lines below).** A counted Fall, `WeigherCountTwo`, and the very next string is the Fall that answers it. `count1` is not played any more.
+- `WeigherEye`: **one call, in the frame she leaves** (`leave` 0), only when the Fall is an answer. The file holds both moments: 0 to .30 a lid of wicker opens, **at .30 the clang**, with a short breath of the shadow sliding off in it. Do not start it at .30. No pitch variance, speed 1 in every part.
+- In an answer `WeigherLeave` at loudness **.6**, or it covers the lid. Shadow, fall and landing as in the table.
+- The three irons make one figure: 880, 1175 (question), 880 (answer: back to where it came from, dry and near). Same iron, same recording.
+- Heard at 33 places of her music, with shadow, leave and his steps, all three parts: the clang 100 % of its first .25 s, 40 dB over everything else (worst 33), the same on a phone. The lid 45 % (worst 33): it helps the eye, it is no warning by itself. The shadow beside it 74, 86, 78 % by part: nothing lost.
+- 97 % of it lies on one frequency, `WeigherCountTwo` 86, every other sound of hers 19 or less. Likeness from the clang on: to `WeigherCountTwo` .66, phone .73 (kin); to the nearest of the others .70 (`WeigherPeck`), phone .66 (`WeigherFree`).
+- The eye shuts: no sound of its own, `WeigherOutwitted` as before.
+
+**The net**
+- `NetTremble`: from `leave` 0 to her landing, only if he is in the net. 1.29 s; speed **1, 1.15, 1.17** in parts 1, 2, 3. Has to be stoppable: fade .05 s at the landing, or .15 s when he jumps out. Under it her shadow is heard 61, 79, 70 % (alone 74, 86, 78), the trembling itself 54: it grows, its first third is meant to be missed.
+- `NetStruck`: in the frame of the landing, when the pan strikes the net. With it `WeigherLand` at **.7**, or they are one heap. It climbs for .3 s: that is him going up. Who takes 12: `HitTaken` in the same frame. Who only dropped in: no `HitTaken`. 82 % heard, 17 dB over the rest. No ring: 3 %.
+
 **Her sign: "I have understood you".** `WeigherCount` = one iron, 880 Hz. `WeigherCountTwo` = the same iron, stopped short, and a second a fourth higher, 1175 Hz.
-- Fire at **110 ms of `count1`**, at **60 ms of `count2`**. One call each. Always two clangs before an answer, in every part.
+- `WeigherCountTwo` at **60 ms of `count2`**, one call. (`WeigherCount` at 110 ms of `count1`: not used since round eleven.)
 - **The two taps are .14 s apart in the sound, .054 in the picture. The picture stays as it is.** The first iron is in its frame, the second sounds .09 s after its picture, while the irons swing on (.77 s). At .054 the gap is only about as long as the one from his own blow to the first tap (67 ms, as at 20.03 in the film), so blow, iron and iron would run together; that is a judgement from numbers, not heard. With his blow 67 ms before, the level falls 8.9 dB between the two at .14, 6.8 at .054. To change it: `TAP` in `weigher.py`, then `python3 make.py WeigherCountTwo`.
 - **Nothing else in the fight rings.** Share of a sound (.06 to .3 s) on one single frequency: Count 93 %, CountTwo 86 %, every other sound of hers 19 % or less. Likeness (1 = the same picture) to the nearest of all her sounds: .58 full (`WeigherStep`), .50 through a phone (`WeigherPeck`). One and two are like each other, .76: meant, it is the same iron. For it `WeigherIron, WeigherHopTell, IronOff, WeigherTurn, WeigherStuck, WeigherPart, WeigherLand, WeigherLeave, WeigherSweep` were made again with irons held by leather: they knock. **Do not use `Clang` in her fight.**
 - No pitch variance, and never another ringing iron in her arena. No `WeigherHurt` from .25 s before to .3 s after it.
@@ -97,7 +109,9 @@ On the film: `weigher_fight_sound.mp4` (0-6 s the old fight with old sounds; the
 | `fall` 0 (133) / `land` 0 (147) | `WeigherFall` / `WeigherLand`, and `PanRise` if he is thrown |
 | `stuck` 0 (151) / each round of `stuck_long` | `WeigherStuck` (.55) / `WeigherStuckLong` (1.225: three tugs, then she gasps). Not in the .10 before `free_short`. Stop it when the count or `free` begins |
 | `free` 0 (156) | `WeigherFree`. **Not with `free_short`**: the next warning comes .12 s later and would lie under it |
-| `count1` 110, `count2` 60 (instead of `free`) | her sign, see above |
+| `count2` 60 (instead of `free`) | `WeigherCountTwo` |
+| `leave` 0, the Fall is an answer | `WeigherEye`, and `WeigherLeave` at .6 |
+| `leave` 0 / landing, he is in the net | `NetTremble` / `NetStruck`, and `WeigherLand` at .7 |
 | `draw` 0 / `draw_short`, `draw_turn` 0 (163) | `WeigherDraw` / `WeigherDrawShort` |
 | `scoop` 0 (168) | `WeigherSweep`, over at .32 with the skid of the straw in it: nothing for `brake` |
 | `spent` 0 / 700 | `WeigherSpent` (two heavy breaths: NOW) / `WeigherGather` (it closes) |
@@ -226,7 +240,7 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. What each tier plays: the table in "Less life, harder blows".
 2. **Each bird its own sounds.** `BasicEnemyAttack`, `FlyingEnemyAttack` and `EnemyHealth` need SoundId fields (step, alert, tell, attack, hurt, death) that fall back to today's ids.
 3. **The Weigher:** everything in "The Weigher's whole fight".
-4. **Sounds that must be stoppable:** `BurstCharge`, `WeigherShadow`, `WeigherStuck`, `WeigherStuckLong`, `WeigherLand`, `PanRise`. `Play` returns nothing today.
+4. **Sounds that must be stoppable:** `BurstCharge`, `WeigherShadow`, `WeigherStuck`, `WeigherStuckLong`, `WeigherLand`, `PanRise`, `NetTremble`. `Play` returns nothing today.
 5. **Syllables.** One every third letter is one every 0.1 s, and a syllable is 0.1-0.2 s. Set `lettersToSyllable` to 4 or 5, or leave it to the gaps, which drop every second one.
 6. **Ground.** FootstepStone and FootstepWood need to know what he stands on.
 

@@ -121,3 +121,10 @@ Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own c
 49. WeigherHurt and WeigherFree lay on warnings .1 s later: two rules in HANDOFF. The short squat went from 33 to 83 % in the place where it was worst.
 50. FireTongue: first 5.5 dB over the plain swing and a burning last blow summed to 2.77; now 1.2 dB softer and drier, 4.7 dB over it. SwingBurn is unused.
 51. Films: `weigher_fight_sound.mp4`, 381 of 444 sounds found within one frame in the finished file, the others are his steps, jumps and landings under something louder, one step of hers and WeigherPart under his last blow. The whole mix lies on the film to the sample. `scavenger_stuck_sound.mp4` made again for the 1.5 s.
+
+# Round eleven: the eye in her shadow, and the net
+52. First pass of WeigherEye: the D an octave lower (587 Hz). The figure closed, but it was .31 like count two and .82 like her peck: no kin. Now the A of the first iron, 880.
+53. Second pass: the thump under his feet and the slide made it .81 like the peck again. Both are only a hint now: .66 like count two, .70 like the peck, 97 % on one frequency.
+54. The lid lay under WeigherLeave: a little louder, and Leave at .6 in an answer.
+55. NetTremble was heard 35 %: louder and quicker to grow, 58 %, but it took a quarter of the shadow in part 1 (75 to 51 %); 1.5 dB back: 54 % and 61 %.
+56. NetStruck drowned in WeigherLand (61 %): a slap with more skin and palm in it, and Land at .7: 82 %.

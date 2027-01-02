@@ -2,7 +2,9 @@
 files['Assets/Scripts/Enemy/Town/PanEye.cs'] = open(H + 'PanEye.cs.txt', encoding='utf-8').read()
 edit(W,
 ('    private const float Leave = 0.42f,', '    [Tooltip("The eye in her shadow. Empty: the plain one PanEye makes itself")] [SerializeField] private PanEye.Clip[] eyeClips;\n\n    private const float Leave = 0.42f,'),
-('PanEye.Make(scales, eyes, eyeClips)', 'PanEye.Make(scales, eyeClips)'),
+('PanEye.Make(scales, eyes, eyeClips)', 'PanEye.Make(eyeClips)'),
+('if (answered) eye.Shut(fooled);', 'if (answered) eye.Shut(fooled, scales.Holder(side));'),
+('        int life = Life;\n', '        if (answered) eye.Ride(scales.Holder(side));\n        int life = Life;\n'),
 ('        landing.gameObject.SetActive(false);\n        scoop', '        if (eye != null) eye.Hide();\n        landing.gameObject.SetActive(false);\n        scoop'),
 ('        base.OnDestroy();\n', '        base.OnDestroy();\n        if (eye != null) Destroy(eye.gameObject);\n'))
 edit('BlowMark.cs',
@@ -24,3 +26,34 @@ edit(S,
 
         // The Scene view'''))
 edit('Lessons.cs', ('            shown = Mathf.MoveTowards(shown, 0f, Time.deltaTime * fade * 2f);', '            // A card stops the time, and the prompt would stand behind it until it closes.\n            shown = Mathf.MoveTowards(shown, 0f, Time.unscaledDeltaTime * fade * 2f);'))
+
+edit('SoundBank.cs', ('IronLand, FireTongue,\n', 'IronLand, FireTongue, WeigherEye,\n'))
+edit('SoundManager.cs',
+('"WeigherHopTell", "WeigherCount" }', '"WeigherHopTell", "WeigherCount", "WeigherEye" }'),
+('SoundId.WeigherCount or SoundId.WeigherCountTwo ? 0.3f', 'SoundId.WeigherCount or SoundId.WeigherCountTwo or SoundId.WeigherEye ? 0.6f'))
+edit('AudioBuilder.cs', ('"WeigherCount", "WeigherOutwitted"', '"WeigherCount", "WeigherEye", "WeigherOutwitted"'), ('{ "WeigherCountTwo", 1f },', '{ "WeigherCountTwo", 1f }, { "WeigherEye", 1f },'))
+edit('WeigherBuilder.cs',
+('        string[][] belt = ', """        // The eye in her shadow: a sheet of its own, with its times beside it.
+        Dictionary<string, Sprite> lids = Cut("WeigherEye");
+        string[] rows = File.ReadAllLines(Notes + "WeigherEye.txt").Where(l => l != "").ToArray();
+        SerializedProperty eyes = so.FindProperty("eyeClips");
+        eyes.arraySize = rows.Length;
+        for (int i = 0; i < rows.Length; i++) {
+            string[] p = rows[i].Split(' ');
+            SerializedProperty c = eyes.GetArrayElementAtIndex(i);
+            c.FindPropertyRelative("name").stringValue = p[0];
+            c.FindPropertyRelative("loop").boolValue = false;
+            Fill(c.FindPropertyRelative("frames"), Row(lids, p[0]));
+            Fill(c.FindPropertyRelative("times"), p.Skip(1).Select(float.Parse).ToArray(), 0.001f);
+        }
+        string[][] belt = """))
+
+def bring():
+    import json, shutil, glob as g
+    a = 'Docs/Studio/Animation/foes/Weigher/WeigherEye'; notes = 'Tools/art/pixel/sheets/foes/'
+    shutil.copy(a + '.png', 'Assets/Sprites/Pixel/Foes/'); shutil.copy(a + '.json', notes)
+    clips = json.load(open(a + '.json'))['clips']
+    open(notes + 'WeigherEye.txt', 'w', newline='\n').write('\n'.join(n + ' ' + ' '.join(map(str, c['time'])) for n, c in clips.items()) + '\n')
+    for w in g.glob('Docs/Studio/Sound/Effects/WeigherEye_*.wav'): shutil.copy(w, 'Assets/Sound/Effects/')
+# Her leaving would cover the lid that opens.
+edit(W, ('        SoundManager.Play(SoundId.WeigherLeave);\n', '        if (answered) SoundManager.PlayFrom(SoundId.WeigherLeave, transform.position, 0.6f);\n        else SoundManager.Play(SoundId.WeigherLeave);\n'))

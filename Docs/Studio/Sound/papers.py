@@ -155,7 +155,7 @@ BurnAway*|a burning blow kills (not a boss): same frame, 1.2 s with the loose ci
 SleeperBreath*|own looping source on the clock of `SleepingBird/sleep` and `listen`, he within 14 units. Volume by distance
 SleeperTwitch*|`SleepingBird/twitch` 0 and `stir_again` 0
 SleeperStir*|`SleepingBird/stir` 0, in the frame of the first blow on shut roots. Once
-WeigherCount*|HER SIGN. `count1` 110 ms: one
+WeigherCount*|NOT USED since round eleven: one clang is gone. Keep the id
 WeigherCountTwo*|HER SIGN. `count2` 60 ms: two, both taps in one file
 WeigherOutwitted*|`outwitted` 0. Land, PanRise and music step back with it
 WeigherSquatFar*|WARNING. `squat_far`, `squat_far_turn`: she jumps to the other pan. 0.50 s
@@ -167,7 +167,10 @@ WeigherSpent*|`spent` 0
 WeigherGather*|`spent` 700 ms
 WeigherStuckLong*|each round of `stuck_long`, 0
 IronLand*|`dead`: 450 ms after each iron thrown
-FireTongue*|burning: with the swing, same frame, instead of SwingBurn'''
+FireTongue*|burning: with the swing, same frame, instead of SwingBurn
+WeigherEye*|an answer: `leave` 0, the clang is at .30 in the file
+NetTremble*|he is in the net: `leave` 0 to the landing. Stoppable, speed 1, 1.15, 1.17
+NetStruck*|the pan strikes the net: frame of the landing, WeigherLand at .7'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

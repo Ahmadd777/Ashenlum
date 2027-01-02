@@ -2,7 +2,7 @@
 #   python3 preview_weigher.py sim | part I N OUT.mp4 | strip T0 T1 STEP OUT.png     NOT Unity: this is the rules of HANDOFF.md run once
 import sys, os, json, subprocess; sys.dont_write_bytecode = True; F_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(F_), F_]
 import numpy as np; import preview as PV; from preview import *; import tier_fx as X
-FPS = 60; DT = 1 / 60; FX_ = '/root/ash/weigher_in/Assets/Sprites/Pixel/Places/Town/'; VW, VH = 640, 360; CAMX, CAMTOP = 132., 72.1; LATE = .22
+FPS = 60; DT = 1 / 60; FX_ = '/root/ash/weigher_in/Assets/Sprites/Pixel/Places/Town/'; VW, VH = 640, 360; CAMX, CAMTOP = 132., 72.1; LATE = .22; SWEEP = (1., 5.4, .1, 1.7)      # weigher_mind.py (the rules after round 7) widens it to 0 - 5.5
 sx = lambda x: int(np.floor((x - CAMX) * 16)); sy = lambda y: int(round((CAMTOP - y) * 16))
 def cells(png, js): j = json.load(open(js)); S = Image.open(png).convert('RGBA'); w, h, c = j['cw'], j['ch'], j['cols']; return {n: S.crop((i % c * w, i // c * h, i % c * w + w, i // c * h + h)) for i, n in enumerate(j['names'])}, j
 NEW, J = cells(F_ + '/Weigher/Weigher.png', F_ + '/Weigher/Weigher.json'); OLDP, _ = cells(ROOT + '/Assets/Sprites/Pixel/Foes/Weigher.png', ROOT + '/Tools/art/pixel/sheets/foes/Weigher.json'); IRS, IJ = cells(F_ + '/Weigher/WeigherIrons.png', F_ + '/Weigher/WeigherIrons.json'); STR, SJ = cells(F_ + '/Weigher/WeigherStraw.png', F_ + '/Weigher/WeigherStraw.json')
@@ -264,7 +264,7 @@ class Man:                                              # he knows the dance, an
         free = c in ('spent', 'outwitted', 'stuck', 'stuck_long', 'land', 'lift') and not (c == 'spent' and (left < .0)) and not (c == 'spent' and 'greedy' not in plan and left < .05)
         if c not in ('stuck', 'stuck_long', 'outwitted', 'land'): s.down = 0
         free = free or (q.part == 1 or 'extra' in q.plan) and (q.clip in ('turn', 'step', 'step_b', 'spent', 'free', 'count1', 'count2') or q.clip.startswith('squat') and q.ct < (.1 if q.part == 1 else .3)) and abs(gap) < 3.1 and t - q.hurt < .5
-        if free and (c == 'spent' and q.part == 3 or q.part == 3 and q.won != 'yes' and not q.crossed) and q.hurt > q.t0: free = False      # one blow and away: he wants the next Fall, not her life
+        if free and (c == 'spent' and q.part == 3 or q.part == 3 and q.won != 'yes' and not q.crossed) and q.hurt > q.t0 and not getattr(s, 'keen', 0): free = False      # one blow and away: he wants the next Fall, not her life
         free = free and 'hold' not in q.plan
         if c in ('spent', 'outwitted', 'stuck', 'stuck_long', 'land') and not free and mine == q.side: to(q.x + (4.3 if gap >= 0 else -4.3) + pace if abs(q.x + (4.3 if gap >= 0 else -4.3) - C[mine]) < 5.6 else C[mine] + (4.6 if gap >= 0 else -4.6) + pace, .3); return
         if free and not (q.note == 'A2' and c != 'spent'):
@@ -323,21 +323,21 @@ class Fight:
                     d = DMG[T] * she.soft; s.left -= d; she.hp = s.left / s.hpmax; she.hurt = t; s.blows.append((t, T, d, she.clip, she.crossed if hasattr(she, 'crossed') else False)); s.log.append((t, f'hero hit {d:g}', round(she.x, 2))); hitnow = round(PAUSE[T] * FPS); hx = h.x + .6 * np.sign(dx) * min(abs(dx), 2); fx.append((t, dict(whole='Hit', warm='HitWarm', hot='HitHot')[T], 'hit', she.x - np.sign(dx) * 1.1, max(she.y() + 1.6, min(she.y() + 3.2, h.y + 1.1)), h.face, 1)); s.log.append((t, 'hitstop', hitnow / FPS))
                     if dn: h.vy = 15.
             if she.box and h.safe <= 0 and not she.over:
-                k, lf = she.box; b = (-2.5, 2.5, 0, 2.4) if k == 'land' else (1., 5.4, .1, 1.7); a0, a1 = sorted((she.x + b[0] * she.face, she.x + b[1] * she.face)); f = she.y()
+                k, lf = she.box; b = (-2.5, 2.5, 0, 2.4) if k == 'land' else SWEEP; a0, a1 = sorted((she.x + b[0] * she.face, she.x + b[1] * she.face)); f = she.y()
                 if a0 - .33 < h.x < a1 + .33 and f + b[2] < h.y + 1.48 and h.y < f + b[3]:
                     h.life -= 20 if k == 'land' else 16; h.safe = 1.; h.stun = .22; h.vx = 9. * (1 if h.x > she.x else -1); h.vy = 9.; h.ground = False; h.on = -1; h.ev.append('hurt'); hitnow = 4; s.hits.append((t, k)); s.log.append((t, 'hero hurt', round(h.x, 2))); she.shake(.2, 2.)
             if she.box: she.box = (she.box[0], she.box[1] - DT) if she.box[1] - DT > 0 else None
             if 'jump' in h.ev: s.log.append((t, 'hero jump', round(h.x, 2)))
             if 'land' in h.ev: s.log.append((t, 'hero land on ' + ('left pan', 'right pan', 'tray', 'tray', 'net')[h.on], round(h.x, 2)))
-            q = dict(x=ox + (h.x - ox) * acc / .02, y=h.y if h.ground else oy + (h.y - oy) * acc / .02, vx=h.vx, vy=h.vy, ground=h.ground, dash=False, face=h.face, want=h.want, ev=list(h.ev), weapon='', wall=False, glide=False, kneel=False, dead=False)
+            q = dict(x=ox + (h.x - ox) * acc / .02, y=h.y if h.ground else oy + (h.y - oy) * acc / .02, vx=h.vx, vy=h.vy, ground=h.ground, dash=False, face=h.face, want=h.want, ev=list(h.ev), weapon='', wall=False, glide=False, kneel=getattr(h, 'heal', 0) > 0, dead=False)
             T = h.tier(); P_ = who['whole']; P_.sh = SH[T].m; n0 = len(P_.fx); pics, face = P_.go(q, DT); fx += [(t, 'HeroDust', p[0], p[1], p[2], p[3], 0) for p in P_.fx[n0:]]; h.ev = []
-            st = dict(t=t, she=(she.pic(), she.x, she.y(), she.face, she.seen), sq=tuple(she.squash), mark=she.mark, pans=(s.sc.top(0), s.sc.top(1)), hero=(pics, face, q['x'], q['y']), fl=s.sc.top(h.on) if h.on in (0, 1) else None, life=h.life, hp=max(0, s.left / s.hpmax), note='hop' if she.note == 'B3' and getattr(she, 'hopped', False) else she.note, clip=she.clip, say=she.say, cap=she.cap, part=she.part, T=T, flash=h.safe > 0 and int(t * 14) % 2, speed=abs(h.vx) + abs(h.vy) * (not h.ground), flesh=t - she.hurt < .06 and not she.clip.startswith('count'))
+            st = dict(t=t, she=(she.pic(), she.x, she.y(), she.face, she.seen), sq=tuple(she.squash), mark=she.mark, eye=getattr(she, 'eye', None), net=getattr(she, 'net', None), pans=(s.sc.top(0), s.sc.top(1)), hero=(pics, face, q['x'], q['y']), fl=s.sc.top(h.on) if h.on in (0, 1) else None, life=h.life, hp=max(0, s.left / s.hpmax), note='hop' if she.note == 'B3' and getattr(she, 'hopped', False) else she.note, clip=she.clip, say=she.say, cap=she.cap, part=she.part, T=T, flash=h.safe > 0 and int(t * 14) % 2, speed=abs(h.vx) + abs(h.vy) * (not h.ground), flesh=t - she.hurt < .06 and not she.clip.startswith('count'))
             for i in range(2): z = she.squash[i]; she.squash[i] = z + float(np.clip(1 - z, -1.8 * DT, 1.8 * DT))
             she.ct += DT
             for _ in range(1 + hitnow): s.fr.append(st)
             t += DT
         s.fx = fx; s.sfx = she.fx; s.trail = she.trail; s.end = t
-SPARK = None
+SPARK = EYE = NET = None      # EYE, NET: set by weigher_mind.py
 def arts():
     global SH, LAYERS, FX, BG, PANP, ROPES_, ROPE, SHADOW, IRON, GATE
     im = lambda n: Image.open(FX_ + n + '.png').convert('RGBA'); SH = {k: Sheet(f'{OUTD}/{v}.png', f'{OUTD}/{v}.json') for k, v in dict(whole='Hero', warm='HeroWarm', hot='HeroHot').items()}; LAYERS = json.load(open(OUTD + '/layers.json'))
@@ -345,7 +345,7 @@ def arts():
     BG = im('back_0').convert('RGB').crop((0, 60, 640, 420)); a = im('back_1'); BG.paste(a, (-250, 20), a); a = im('back_2'); BG.paste(a, (-480, 10), a); b = im('branch_2'); BG.paste(b, (-64, sy(72)), b); z = im('branch_1'); BG.paste(z, (-64 - 1024, sy(72)), z)
     for x in (133.2, 170.8): BG.paste(GATE, (sx(x) - 10, sy(69.6)), GATE)
     n = im('strip_net') if os.path.exists(FX_ + 'strip_net.png') else None; t = im('tray')
-    for i in range(0, 608, 24): u = (i + 12) / 608; BG.paste(n, (sx(133) + i, sy(50.5 - 2.6 * 4 * u * (1 - u))), n)
+    for i in range(0, 0 if NET else 608, 24): u = (i + 12) / 608; BG.paste(n, (sx(133) + i, sy(50.5 - 2.6 * 4 * u * (1 - u))), n)
     for x in (134.6, 169.4): BG.paste(t, (sx(x) - 26, sy(55.8) - 60), t)
 def fade(im, k): a = np.array(im); a[..., 3] = (a[..., 3] * k).astype('u1'); return Image.fromarray(a)
 def her(v, n, x, y, f, sq=(1, 1), k=1., old=False, white=False):
@@ -357,7 +357,7 @@ def her(v, n, x, y, f, sq=(1, 1), k=1., old=False, white=False):
 F26 = ImageFont.load_default(36); F20 = ImageFont.load_default(20); F34 = ImageFont.load_default(34); F22 = ImageFont.load_default(24)
 def picture(s, i, top=''):
     top, _, dim = top.partition('|')
-    st = s.fr[i]; t = st['t']; v = BG.copy().convert('RGBA'); sh = [(a, b, c) for n, a, b, c in [q for q in s.sfx if q[0] == 'shake'] if a <= t < a + b]
+    st = s.fr[i]; t = st['t']; v = BG.copy().convert('RGBA'); NET and NET(v, st); sh = [(a, b, c) for n, a, b, c in [q for q in s.sfx if q[0] == 'shake'] if a <= t < a + b]
     for k in (0, 1):
         y = st['pans'][k]; c = Pans.C[k]; X0, Y0 = sx(c), sy(y); h = sy(y + 6) - sy(69.7)
         if h > 0: r = ROPE.resize((2, 16)); [v.paste(r, (X0 - 1, sy(69.7) + j), r) for j in range(0, h + 2, 16) if j < h]
@@ -380,6 +380,7 @@ def picture(s, i, top=''):
         if q[0] == 'irons' and q[1] <= t < q[1] + .77 and seen and not s.old: g = IRS[f'irons_{q[2]}_{int((t - q[1]) * 1000 / IJ["ms"])}']; g = g if f > 0 else g.transpose(0); bx, by = J['belt'][n]; v.alpha_composite(g, (sx(x) + (bx - PX) * f - 56, sy(y) + by - PY - 56))
     for k in (0, 1): v.paste(PANP, (sx(Pans.C[k]) - 110, sy(st['pans'][k])), PANP)
     if st['mark']: m = st['mark']; yy_ = st['pans'][s.she.sc.sideof(m[0])]; z = fade(SHADOW, m[1]); w_ = 80 if m[2] else 64; z = z.resize((w_, 8), 0); v.alpha_composite(z, (sx(m[0]) - w_ // 2, sy(yy_ + .1) - 3))
+    if st['eye']: EYE(v, st, s)
     fx(0); pics, face, hx, hy = st['hero']
     if not st['flash']: put(v, pics, face, sx(hx), sy(hy) - 1)
     fx(1)

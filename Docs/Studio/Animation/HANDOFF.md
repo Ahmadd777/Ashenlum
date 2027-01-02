@@ -349,7 +349,7 @@ Film `sleeper_near.mp4` (`people/preview_sleeper.py` runs these rules; NOT tried
 **Scene:** roots set at x 155 in the film, he strikes from 5 units to her right.
 
 ## The Weigher's whole fight. Programmer: آدم. Numbers: كريم. Sound: باسل
-Film `weigher_fight.mp4` (FINAL cut, by the settled rules of كريم): 0-6 s today's fight, then the new one. Her mind is at the end of this section, **read it with كريم's 05_minds.md (b)**. `foes/preview_weigher.py`, class `She`, runs every line below; where this text and that class differ, the class is what was filmed. **NOT tried in Unity.**
+**Her mind has changed after round 7: 05_minds.md (b2), film `weigher_eye.mp4`, `foes/weigher_mind.py`; its rules are at the end of this section and go before everything else here.** Film `weigher_fight.mp4` is right for her moves, clips and times, NOT for her mind: 0-6 s the first fight, then the new one. `foes/preview_weigher.py`, class `She`, runs every line below; where this text and that class differ, the class is what was filmed. **NOT tried in Unity.**
 Made by `python3 foes/weigher_flow.py` (20 s), her puppet is `foes/weigher_rig.py`; with the old numbers it draws the old poses (35 of 40 dot for dot; the other five lost only what hung through the floor, or one loose dot).
 
 **Files**
@@ -372,7 +372,7 @@ Made by `python3 foes/weigher_flow.py` (20 s), her puppet is `foes/weigher_rig.p
 | leaves (109-117) | `leave`. y = floor + 22 * (t / .42)^1.35. Shadow is there from the first moment | .42 |
 | falls (132-144) | `fall`, as today | .17 |
 | lands (149-150) | `land`, box .12, `straw_land`, then | .15 |
-| stuck .9 (153) | `stuck` (three tugs, each stronger), then `free`; after a counted Fall `count1` or `count2` instead | .55, .20 / .30 |
+| stuck .9 (153) | `stuck` (three tugs, each stronger), then `free`; after a counted Fall `count2` instead of `free` | .55, .20 / .30 |
 | stuck 2.8, he was thrown | `stuck_long` twice, `free` | 2 x 1.225, .20 |
 | stuck .12 (A2) / .22 (A3) | `free_short` .12 / `stuck` for .10, then `free_short` .12 | |
 | Sweep, first (164) | `draw`. If he is behind her: `turn` .10 first, taken OUT of the same warning | .50 .45 .41 |
@@ -391,7 +391,7 @@ Old names still there: `idle walk squat rise fall stuck free draw scoop lift sta
 
 **When a blow lands on her** in `spent`, `stuck`, `stuck_long` (also under `lift`, `stagger`): for .09 s show `struck[i]` instead of `frames[i]`. The clip's clock runs on; nothing waits. Elsewhere only the white flash as today.
 
-**Boxes.** Landing 5 x 2.4, sweep 4.4 x 1.6 at 3.2: unchanged, the bill reaches as far as the box. Run `flesh.py` again for what can be hit: it goes by the pictures. In `STRIKES` her line must be `'Weigher': ('scoop', 'peck_0', 'peck_1', 'peck_2', 'peck_b')`, or the pecks do not hurt: today they are `scoop` pictures. `peck_draw`, `peck_next`, `peck_turn` must not be in it.
+**Boxes.** Landing 5 x 2.4, sweep **5.5 x 1.6 at 2.75** (0 to 5.5 before her middle, b2): under her belly it is no longer safe; the last .6 of the bill does not hurt. Run `flesh.py` again for what can be hit: it goes by the pictures. In `STRIKES` her line must be `'Weigher': ('scoop', 'peck_0', 'peck_1', 'peck_2', 'peck_b')`, or the pecks do not hurt: today they are `scoop` pictures. `peck_draw`, `peck_next`, `peck_turn` must not be in it.
 
 **For كريم, measured in this film, nothing changed by me**
 - She is out of the picture 13 % of the fight, .85 s at the longest. He needs .79 s from her leaving until he stands on the other pan if he runs at once and lets the jump go; with .22 s of reaction 1.01. Holding the jump to the end costs 1.3 s and **misses the 1.29 by a hair**: this may feel unfair, please look at test 6.
@@ -401,33 +401,60 @@ Old names still there: `idle walk squat rise fall stuck free draw scoop lift sta
 
 **Not in the film's sum:** her body hurting him (`contact`, 12), healing, dash, walls. Her life is the real 135; he comes in cracked (64 of 100).
 
-### Her mind, between the strings. For آدم
-`She.fall`, `pit`, `choose` in `preview_weigher.py` are the rules as filmed.
-- **Second 0 of the squat fixes everything:** pan, side shift, clip. Which way she faces: `far` always to the gap. `near`: to him if he is on her pan; if he is on the other one, AWAY from the gap, or to the middle of her pan when she stands more than 2 outside it.
-- **Shadow's speed while it follows: 40** (settled by كريم; the film was made with 16). Tests 1-3 run again with 40: nothing against the rules, 0 of 120 answers hit who reacts within .25 s.
-- **Shadow:** he is not on the wanted pan: middle of it. Step-answer: it lies 1.5 beside him from the moment it appears, not only when it stops, so he can see it. Less than 2.0 of pan free on the other side: no shift.
-- **`count1`, `count2`** (.30, exactly in place of `free`; the stuck time before it stays .55, so nothing is taken from him). Rings: `count1` at 110 ms, `count2` at 60 and 114 ms. A blow landing on her in these clips: sparks yes, white flash NO, it hides the sign.
-- **The irons swing on:** when the count clip ends lay `foes/Weigher/WeigherIrons.png` (`irons_one_0..21`, `irons_two_0..21`, 35 ms each, cell 112, middle 56, 56) over her at `belt[name of her picture]` (Weigher.json, dots in her cell, flipped with her), whatever she plays, .77 s. Made by `python3 foes/weigher_irons.py`.
-- **`outwitted`** .40, straight after `land`, then `stuck` / `stuck_long` for what is left. It has `struck` pictures like `stuck`.
-- Any string may follow any other: all enders (`free`, `count1`, `count2`, `spent`) end in her standing pose, all starters begin from it. Measured for every pair: her middle moves 11.5 dots at most from the last picture to the first.
+### Her mind, second version (b2). For آدم
+`foes/weigher_mind.py` (`She.choose`, `string`, `fall`, `pit`) is what was filmed and tested, with كريم's answers in it. **Her life: 150.** NOT tried in Unity. **Gone: `count1`, 1.5 aside (`lead`), `fooledTime` 1.4, `seen`, "two of the same", the double Fall of part 3 as a rule.**
 
-**For كريم: two holes in the page, filled in the film like this, please confirm**
-**Settled by كريم since, and filmed so:** always two clangs, never less; seen through in A3 = the second Fall is left out; after a hop two sweeps, not three; her second line is `Not heavy enough. You must leave.` The two points below are how the questions stood.
-1. In part 2 she counts 1 (one clang); part 3 begins and needs only 1: she would answer without ever having struck two irons. Against your own rule 4. In the film she answers only if her last tap was a double one.
-2. A3, first Fall is an answer and he sees through it: the page does not say what happens to the second Fall. In the film the string ends there and she is stuck 2.8 / 1.4; otherwise in part 3 seeing through her would never pay. He falls for it: the second Fall comes as usual.
+**Order.** Fight begins: Fall, not counted. Then `need` other strings (1 in part 1, 2 later), counted Fall, and if he was not hit and did not lie in the net: `count2`, **and the very next string is the answer**. After an answer the count of others is 0. After a counted Fall that hit: one other string, then counted again. Part 3: a second Fall only after an answer he fell for.
 
-**Is .30 enough for the tap?** For two sounds yes, for the eye alone no: the irons are out for .13 s in `count2`. With the swing going on over the next clip it is about .5 s, one can see it. Who plays without sound will still miss it at times. If سلمى's test 5 fails, .40 before anything else, in place of .10 of the rest after it.
-
-**باسل, final times in the film (they replace all older ones):** 8.32 squat_far; 12.95 count1, tap 1; 15.48 squat_near; 20.10 count2, tap 1; 20.17 count2, tap 2; 22.40 part 2; 28.80 ANSWER cross; 28.80 squat_far_turn; 30.60 he fell for it; 36.60 squat_near; 39.00 count1, tap 1; 39.42 squat_far; 45.47 squat_near; 47.85 count2, tap 1; 47.92 count2, tap 2; 48.12 part 3; 49.48 hop_tell; 49.88 hop; 50.37 hop_land; 54.08 squat_near; 56.68 ANSWER cross; 56.68 squat_far; 58.37 fooled; 58.37 outwitted; 61.25 squat_near; 63.20 squat_short_near; 65.40 count1, tap 1; 65.73 squat_near; 67.65 squat_short_near; 69.80 count2, tap 1; 69.87 count2, tap 2; 70.20 ANSWER left; 70.20 squat_near; 71.88 fooled; 71.88 outwitted; 72.90 dead; 73.50 iron thrown; 73.95 iron lands; 74.10 iron thrown; 74.55 iron lands; 74.70 iron thrown; 75.15 iron lands; 75.30 iron thrown; 75.75 iron lands; 80.73 gone. The others are in `weigher_events.json`. Three pieces (strings C3 and B3 each time, 6.9 s each) are cut out of part 3 at the dark blinks: music has to run over them.
-
-**Program tests 1-3 of 05_minds.md (d)**, `python3 foes/test_weigher.py 1|2|3 [seed]`, with always-2, 20 fights each, his reaction .17-.28 s, whole or cracked:
-| Test | Answers | Against the rules |
+**Seconds of an answer, from `leave`.** The pan is fixed at the squat as before (`squat_near`, `squat_far`).
+| s | Shadow | Eye |
 | --- | --- | --- |
-| 1 always crosses | 65 (2-4 a fight) | 0: none in part 1, two clangs before every one, never two running |
-| 2 always steps left | 64 (2-4 a fight) | 0: shadow 1.5 to the left of him, 2.0 or more of pan free on the right. With the shorter times he is now hit in 49 of them if he never learns (before: in none) |
-| 3 falls for every answer (half crosses, a quarter each steps left, right), then reacts .25 s after the shadow lies still | 117 in two runs, with .50 of still shadow | 0 hits: every one could be saved |
+| 0 - .15 | under him, on HIS pan, also when she wants the other | `open` 35 35 35 45 ms |
+| .15 - .30 | follows him, 40 | step: `left` or `right`, the way the shadow will go (see Side).  Cross: `far_left` or `far_right`, over the gap |
+| .30 - .42 | clang. Runs to its new place by shares 0 .12 .5 .88 1 of the way (at 0 .25 .5 .75 1 of the .12); over the gap its height runs along from pan to pan. The strip is 104 dots long meanwhile | `go_left` / `go_right` 4 x 30 ms, and 3 pale copies of 1, 2, 3 frames ago (.6 .4 .22), as `Trail()` |
+| .42 - still | 3.2 beside him, kept within 4.3 of the pan's middle; cross: the MIDDLE of the other pan, and under him once he is over it | `there` 50 ms, then `ahead` |
+| still - landing | lies still, full strength | `still` |
+| landing - .15 | gone, as today | `still` stays open under her. He is hit, or did what she expected: `gone` 2 x 17 ms at once |
+| fooled: .15 - .55 | | `fooled` 70 60 80 90 100 ms, together with `outwitted`: it stares, goes dull, the lid falls |
 
-One thing for آدم: the landing hurts for .12 s. Who saves himself and runs straight back in to strike is caught by it. That is as it should be, but the box must not stay open longer. Rules of the simulator, not of Unity.
+**`foes/Weigher/WeigherEye.png, .json`** (`python3 foes/weigher_eye.py`): cell 128 x 40, point 64, 4 = middle of the shadow on the upper edge of the pan. 27 pictures, clips and times in the json, time 0 = held. **Order: in front of the pan, behind her and him.** It lies on the FRONT of the pan, under his feet: so nothing ever covers it. Never flipped: left and right are both drawn. Full strength always, whatever the shadow's strength is. It goes up and down with the pan. A plain Fall has none. Test picture `weigher_eye.png`.
+
+**Side of a step answer.** There is always an eye. Habit side, if 3.2 to that side is within 4.3 of the pan's middle; else he stands at the rim and can only run the other way, so the shadow goes 3.2 to the OTHER side.
+- **Decide it at .30, when the shadow leaves him, NOT at `leave`.** Until then ask every frame and let the pupil follow the answer. Decided at `leave`, he may still run to the other rim; the shadow is then stopped by the 4.3 and comes down on the man who stands still.
+- What she expects = the way the shadow went (`left`, `right`, `cross`), not the old habit. Fooled = not hit and not gone that way.
+
+**Openings:** 2.8 crossed or thrown, **2.0** fooled by a step, .9 else.
+**Crossed** = over the other pan at the landing, or in the air between her pan's middle and the gap and faster than 3 towards it.
+**`count2`** .30 in place of `free`, rings at 60 and 114 ms, no white flash in it. Irons swing on after it: `WeigherIrons`, `irons_two`, at `belt`, .77 s.
+**Facing in the squat:** `far` to the gap. `near`: to him if he is on her pan; else away from the gap, or to the middle when she stands more than 2 outside it. Shadow of a plain Fall: under him; he is not on that pan: its middle.
+
+**The net:** whoever touches it is thrown up (`ThrowNet`, .14 as it is) and his heal breaks at the touch. Nothing else: no Fall into the net, no damage, no trembling. A Fall she counts is not counted when he was in the net at the landing.
+
+**Tests, life 150, 40 fights each** (`python3 foes/weigher_mind.py test NAME 20 7`, and seed 21; names `still turn blind_cross blind_left blind_right mix good middling net`; he reacts in .17-.28 s, no dash; half of them whole, half cracked; he may stand anywhere on the pan, also at the rim). `runs` behind it = worst case, he is running right across the pan while the eye opens.
+| He | Hit in answers | of these at the rim |
+| --- | --- | --- |
+| stands still when he sees the eye (`still`) | **0 of 198**; `runs` 0 of 198 | 0 of 30; `runs` 0 of 44 |
+| falls for it, turns .25 s after the shadow left (`turn`) | **0 of 207**; `runs` 0 of 206 | 0 of 47 |
+| always crosses, never looks (`blind_cross`) | 101 of 228 | |
+| always steps left, never looks (`blind_left`) | 168 of 236 | 58 of 122 |
+| always steps right, never looks (`blind_right`) | 190 of 245 | 45 of 96 |
+| mixes (`mix`) | 37 of 212 | 7 of 56 |
+| good (`good`) | 0 of 203 | |
+| middling (`middling`: .25-.32 s late, misses 45 % of his blows, falls for two answers in three) | 78 of 350 | |
+Nothing against the order in any: two clangs, then the answer; never two running; none without an eye. 3-7 answers a fight, 4.2-4.8 per 60 s. `net`: wants to heal there for 60 s, 40 times: no heal finished.
+| Length, s (10 / 50 / 90 of 100) | cracked | whole |
+| --- | --- | --- |
+| good | 49 / 54 / 58 | 83 / 86 / 91 |
+| mixes | 50 / 54 / 59 | 81 / 85 / 90 |
+| middling | 76 / 91 / 110 | 124 / 142 / 158 |
+
+**Weak points.** Who runs across the pan while the eye opens sees the pupil turn once, before the shadow leaves. At the rim, always stepping the old way fools her by chance about half the time: she looks the other way.
+
+**Film `weigher_eye.mp4`, 24 s, the game's camera:** he steps and steps again, hit; he stands still, fooled; after a crossing he stays, fooled, and is thrown; at the left rim, the shadow goes right, fooled.
+
+**باسل:** events of the new film in `foes/weigher_eye_events.json`. New sounds: the eye opens (at `leave`), one clang at .30 as the shadow leaves him, the eye shutting with `outwitted`. Nothing new for the net. `weigher_events.json` stays true for `weigher_fight.mp4`.
+
+One thing stays for آدم: the landing hurts for .12 s; who runs straight back in is caught. The box must not stay open longer.
 
 ## The tongue of fire (burning only). Programmer: آدم. Sound: باسل. Numbers: كريم
 Film `fire_tongue.mp4` (runs the rules below, `preview_tongue.py`). NOT tried in Unity. Made by `tongue_fx.py`, which reads `HeroHot` for the places: run it after `hero_flow.py`.

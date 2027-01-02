@@ -1,4 +1,4 @@
-# كريم's program tests 1-3 (05_minds.md d) on the rules of preview_weigher.py. No pictures, nothing is written.   python3 test_weigher.py 1|2|3 [SEED]     NOT Unity
+# كريم's program tests 1-3 (05_minds.md d) on the rules of preview_weigher.py. No pictures, nothing is written.   python3 test_weigher.py 1|2|3 [SEED]     NOT Unity     OLD RULES (b), replaced by weigher_mind.py
 import sys, random; sys.dont_write_bytecode = True
 import preview_weigher as P; P.NEED.update({1: 99, 2: 2, 3: 2}); N = 20
 class Man(P.Man):

@@ -1,0 +1,929 @@
+{
+"about": "weigher_eye.mp4, seconds of the film, pauses of blows in; x in units (the picture shows 132 to 172)",
+"events": [
+{
+"t": 0.0,
+"what": "string A",
+"x": 147.05,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 0.0,
+"what": "squat_near",
+"x": 147.05,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 0.5,
+"what": "leave",
+"x": 147.05,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 0.5,
+"what": "shadow",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 1.633,
+"what": "fall",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 1.817,
+"what": "land",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 1.967,
+"what": "counts left",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 1.967,
+"what": "stuck",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.117,
+"what": "hero swing",
+"x": 143.4,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.117,
+"what": "hero hit 4.5",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.117,
+"what": "hitstop",
+"x": 0.03,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.517,
+"what": "hero swing",
+"x": 143.47,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.517,
+"what": "hero hit 4.5",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.517,
+"what": "hitstop",
+"x": 0.03,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.65,
+"what": "count2, tap 1",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.717,
+"what": "count2, tap 2",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.917,
+"what": "string over",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.917,
+"what": "step",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.917,
+"what": "hero swing",
+"x": 143.47,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.917,
+"what": "hero hit 3",
+"x": 145.67,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 2.917,
+"what": "hitstop",
+"x": 0.03,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.233,
+"what": "string A",
+"x": 144.42,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.233,
+"what": "squat_near",
+"x": 144.42,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.333,
+"what": "hero swing",
+"x": 143.17,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.333,
+"what": "hero hit 3",
+"x": 144.42,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.333,
+"what": "hitstop",
+"x": 0.03,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.767,
+"what": "leave",
+"x": 144.42,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.767,
+"what": "ANSWER left",
+"x": 144.42,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.767,
+"what": "eye opens",
+"x": 145.89,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 3.767,
+"what": "shadow",
+"x": 145.89,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 4.067,
+"what": "clang: the shadow leaves him",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 4.9,
+"what": "fall",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.083,
+"what": "land",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.083,
+"what": "hero hurt",
+"x": 140.91,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.3,
+"what": "he fell for it",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.3,
+"what": "stuck",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.517,
+"what": "hero swing",
+"x": 140.24,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.517,
+"what": "hero hit 4.5",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.517,
+"what": "hitstop",
+"x": 0.03,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.833,
+"what": "hero land on left pan",
+"x": 141.44,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.883,
+"what": "free",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.967,
+"what": "hero swing",
+"x": 140.29,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.967,
+"what": "hero hit 3",
+"x": 142.71,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 5.967,
+"what": "hitstop",
+"x": 0.03,
+"case": "he steps aside, and steps aside again"
+},
+{
+"t": 6.433,
+"what": "fall",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 6.617,
+"what": "land",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 6.767,
+"what": "counts left",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 6.767,
+"what": "stuck",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 6.917,
+"what": "hero swing",
+"x": 143.13,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 6.917,
+"what": "hero hit 4.5",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 6.917,
+"what": "hitstop",
+"x": 0.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.317,
+"what": "hero swing",
+"x": 143.2,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.317,
+"what": "hero hit 4.5",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.317,
+"what": "hitstop",
+"x": 0.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.45,
+"what": "count2, tap 1",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.517,
+"what": "count2, tap 2",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.717,
+"what": "string over",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.717,
+"what": "step",
+"x": 145.4,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.917,
+"what": "string A",
+"x": 144.15,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 7.917,
+"what": "squat_near",
+"x": 144.15,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 8.367,
+"what": "leave",
+"x": 144.15,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 8.367,
+"what": "ANSWER left",
+"x": 144.15,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 8.367,
+"what": "eye opens",
+"x": 143.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 8.367,
+"what": "shadow",
+"x": 143.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 8.667,
+"what": "clang: the shadow leaves him",
+"x": 142.58,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.317,
+"what": "fall",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.5,
+"what": "land",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.65,
+"what": "fooled",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.65,
+"what": "outwitted",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.85,
+"what": "hero swing",
+"x": 145.5,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.85,
+"what": "hero hit 4.5",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 9.85,
+"what": "hitstop",
+"x": 0.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.083,
+"what": "stuck",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.25,
+"what": "hero swing",
+"x": 144.8,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.25,
+"what": "hero hit 4.5",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.25,
+"what": "hitstop",
+"x": 0.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.65,
+"what": "hero swing",
+"x": 144.8,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.65,
+"what": "hero hit 4.5",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 10.65,
+"what": "hitstop",
+"x": 0.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 11.05,
+"what": "hero swing",
+"x": 144.8,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 11.05,
+"what": "hero hit 4.5",
+"x": 142.59,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 11.05,
+"what": "hitstop",
+"x": 0.03,
+"case": "he sees the eye and stands still"
+},
+{
+"t": 11.167,
+"what": "hero jump",
+"x": 149.81,
+"case": "the same after a crossing"
+},
+{
+"t": 11.717,
+"what": "fall",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 11.9,
+"what": "land",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 11.917,
+"what": "hero land on right pan",
+"x": 159.78,
+"case": "the same after a crossing"
+},
+{
+"t": 12.05,
+"what": "counts cross",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 12.05,
+"what": "stuck",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 13.283,
+"what": "hero swing",
+"x": 149.29,
+"case": "the same after a crossing"
+},
+{
+"t": 13.283,
+"what": "hero hit 4.5",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 13.283,
+"what": "hitstop",
+"x": 0.03,
+"case": "the same after a crossing"
+},
+{
+"t": 13.517,
+"what": "hero land on left pan",
+"x": 149.29,
+"case": "the same after a crossing"
+},
+{
+"t": 13.683,
+"what": "hero swing",
+"x": 149.29,
+"case": "the same after a crossing"
+},
+{
+"t": 13.683,
+"what": "hero hit 4.5",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 13.683,
+"what": "hitstop",
+"x": 0.03,
+"case": "the same after a crossing"
+},
+{
+"t": 14.083,
+"what": "hero swing",
+"x": 149.29,
+"case": "the same after a crossing"
+},
+{
+"t": 14.083,
+"what": "hero hit 4.5",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 14.083,
+"what": "hitstop",
+"x": 0.03,
+"case": "the same after a crossing"
+},
+{
+"t": 14.483,
+"what": "hero swing",
+"x": 149.29,
+"case": "the same after a crossing"
+},
+{
+"t": 14.483,
+"what": "hero hit 4.5",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 14.483,
+"what": "hitstop",
+"x": 0.03,
+"case": "the same after a crossing"
+},
+{
+"t": 14.7,
+"what": "count2, tap 1",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 14.767,
+"what": "count2, tap 2",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 14.967,
+"what": "string over",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 14.967,
+"what": "part 3",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 16.2,
+"what": "step",
+"x": 146.97,
+"case": "the same after a crossing"
+},
+{
+"t": 16.333,
+"what": "string A",
+"x": 148.22,
+"case": "the same after a crossing"
+},
+{
+"t": 16.333,
+"what": "squat_far",
+"x": 148.22,
+"case": "the same after a crossing"
+},
+{
+"t": 16.75,
+"what": "leave",
+"x": 148.22,
+"case": "the same after a crossing"
+},
+{
+"t": 16.75,
+"what": "ANSWER cross",
+"x": 148.22,
+"case": "the same after a crossing"
+},
+{
+"t": 16.75,
+"what": "eye opens",
+"x": 146.39,
+"case": "the same after a crossing"
+},
+{
+"t": 16.75,
+"what": "shadow",
+"x": 146.39,
+"case": "the same after a crossing"
+},
+{
+"t": 17.05,
+"what": "clang: the shadow leaves him",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 17.683,
+"what": "fall",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 17.867,
+"what": "land",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 17.867,
+"what": "pan rise: he is thrown",
+"x": 149.15,
+"case": "the same after a crossing"
+},
+{
+"t": 18.017,
+"what": "fooled",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 18.017,
+"what": "outwitted",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 18.417,
+"what": "stuck",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 19.417,
+"what": "hero swing",
+"x": 159.99,
+"case": "the same after a crossing"
+},
+{
+"t": 19.417,
+"what": "hero hit 4.5",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 19.417,
+"what": "hitstop",
+"x": 0.03,
+"case": "the same after a crossing"
+},
+{
+"t": 20.133,
+"what": "hero swing",
+"x": 161.29,
+"case": "the same after a crossing"
+},
+{
+"t": 20.133,
+"what": "hero hit 4.5",
+"x": 160.0,
+"case": "the same after a crossing"
+},
+{
+"t": 20.133,
+"what": "hitstop",
+"x": 0.03,
+"case": "the same after a crossing"
+},
+{
+"t": 20.35,
+"what": "hero land on right pan",
+"x": 162.47,
+"case": "the same after a crossing"
+},
+{
+"t": 20.717,
+"what": "fall",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 20.9,
+"what": "land",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.05,
+"what": "counts left",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.05,
+"what": "stuck",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.2,
+"what": "hero swing",
+"x": 159.43,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.2,
+"what": "hero hit 4.5",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.2,
+"what": "hitstop",
+"x": 0.03,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.6,
+"what": "hero swing",
+"x": 159.5,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.6,
+"what": "hero hit 4.5",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.6,
+"what": "hitstop",
+"x": 0.03,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.733,
+"what": "count2, tap 1",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 21.8,
+"what": "count2, tap 2",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.0,
+"what": "string over",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.0,
+"what": "step",
+"x": 161.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.133,
+"what": "string A",
+"x": 160.45,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.133,
+"what": "squat_near",
+"x": 160.45,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.55,
+"what": "leave",
+"x": 160.45,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.55,
+"what": "ANSWER left",
+"x": 160.45,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.55,
+"what": "eye opens",
+"x": 158.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.55,
+"what": "shadow",
+"x": 158.7,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 22.85,
+"what": "clang: the shadow leaves him",
+"x": 159.97,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 23.483,
+"what": "fall",
+"x": 159.96,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 23.667,
+"what": "land",
+"x": 159.96,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 23.817,
+"what": "fooled",
+"x": 159.96,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 23.817,
+"what": "outwitted",
+"x": 159.96,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 24.017,
+"what": "hero swing",
+"x": 158.81,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 24.017,
+"what": "hero hit 4.5",
+"x": 159.96,
+"case": "he always goes left and stands at the left rim"
+},
+{
+"t": 24.017,
+"what": "hitstop",
+"x": 0.03,
+"case": "he always goes left and stands at the left rim"
+}
+]
+}

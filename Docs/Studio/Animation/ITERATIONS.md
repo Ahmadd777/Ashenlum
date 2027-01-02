@@ -196,3 +196,18 @@ Numbers, whole fight: 86 s until she is beaten (81.9 s of film with three pairs 
 103. In the film, first look: the tongue lay under the foe and seemed to stop at him. Over the foes now, so it is seen to go through. Lines moved 1-3 dots, so that the picture lies round the middle of the hit box.
 104. Second look, blade and tongue together: for .09 s of pause the struck bird was gone under arc, HitHot, embers and tongue. When the blade strikes, the tongue goes under the foe, and the HitHot embers are gone for good. The bird is there again.
 105. World or hero: it stays in the world. Running (13.8) he walks into its root just as that burns away; falling, the arc sinks away from it or into it, both look thrown. Not tried the other way in a film; it would sweep over foes whom it does not hurt.
+
+## The Weigher's eye (after round 7)
+106. Where can an eye lie that he does not stand on? Not in the shadow strip, 8 dots high. On the front of the pan under it: 62 dots wide, 24 high, nothing ever passes before it.
+107. First drawing: a cat's eye, slit pupil. Not hers. Flat heavy brow that cuts the eye off above, round pupil, a point when she aims. Pupil further out, so that left and right are told by where the bright part is.
+108. First film: at the landing the eye shut and opened again .1 s later to be fooled. Now it stays open under her until it is known.
+109. The shadow over the gap jumped from pan to pan. Long thin eye, three pale copies, height runs along.
+110. Net: first in pieces of 24 dots, would have torn. Column by column, as the game draws it. The camera of the film sits 3.2 lower so that the net is in the picture.
+111. Found by the tests: the sunken pan of part 3 is lower than the line for "in the net". He hung in the air over the net in my picture: the net is a curve for him too now.
+112. Second look: cuts between the cases trimmed, so that no new string begins in them; he crosses without falling into the net.
+
+## The Weigher's eye, كريم's answers
+113. Net: no Fall, no trembling, its formula gone. It throws and breaks the heal, so nothing is drawn for it, and the film's camera is the game's again.
+114. Cross to the middle of the other pan, rim answer to the other side. First test: who stood still was hit every time at the rim (25 of 25). She chose the side at `leave`, he was still running, the shadow was stopped short and came down on him. Now chosen at .30, as the shadow leaves him, and the pupil follows until then: 0 of 198. At .15, .20, .25 it was still 33, 29, 8 hits in the worst case.
+115. My man walked back into the landing box to strike and was caught. He waits out the .12 s now: the old rule, not a new one.
+116. Film anew, 24 s: the rim as a fourth case. Cuts begin just before the counted landing, so that one sees the clangs and then the eye.
