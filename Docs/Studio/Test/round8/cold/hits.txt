@@ -1,0 +1,11 @@
+pic 5 t 15.7 life 100 -> 80 at 40.4 5.8 Emberfall near: Scavenger(EnemyHealth) 1.6 | jar_a(LifeJar) 9.3 | jar_a(LifeJar) 10.1
+pic 7 t 17.3 life 80 -> 60 at 39.6 5.8 Emberfall near: Scavenger(EnemyHealth) 1.7 | jar_a(LifeJar) 8.4 | jar_a(LifeJar) 9.3
+pic 9 t 20.6 life 60 -> 80 at 36.3 5.8 Emberfall near: jar_a(LifeJar) 5.1 | jar_a(LifeJar) 6.0 | jar_a(LifeJar) 11.4
+pic 11 t 25.0 life 80 -> 100 at 64.7 5.8 Emberfall near: 
+pic 22 t 44.8 life 100 -> 80 at 125.7 -5.2 Emberfall near: Scavenger(EnemyHealth) 2.2 | [Region] ember_money_3(BreakableMoneyBox) 7.4
+pic 23 t 46.4 life 80 -> 60 at 127.3 -5.2 Emberfall near: Scavenger(EnemyHealth) 3.2 | [Region] ember_money_3(BreakableMoneyBox) 8.5
+pic 24 t 48.3 life 60 -> 80 at 128.2 -5.2 Emberfall near: [Region] ember_money_3(BreakableMoneyBox) 9.2
+pic 26 t 51.2 life 80 -> 30 at 145.9 -5.2 Emberfall near: Roots ember_bird(LampSleeper) 8.1
+pic 29 t 59.8 life 30 -> 50 at 152.2 -5.2 Emberfall near: 
+pic 31 t 63.7 life 50 -> 30 at 167.3 -5.2 Emberfall near: Scavenger(EnemyHealth) 2.2
+pic 49 t 102.8 life 30 -> 100 at 61.8 37.3 Town near: [Region] town_weaver_2(EnemyHealth) 11.5

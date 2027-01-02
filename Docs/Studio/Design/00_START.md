@@ -92,7 +92,7 @@ Nobody in this department watched a video for these pages. What rests on other g
 | 01-02, round 6 | **Through the town, 1 of 1, 80 turns, never wanted to stop.** Named the daughter from the map's line | Lift, map line and price stand |
 | | Lift took 6 turns: waited, pressed E, then struck | The basket strains at its rope (01 c, after round 6, 1) |
 | | Fell through the empty lift shaft to x 96.7 | The lift stays up while he is up (2) |
-| | 34 life lost on the bridge, did not know to whom | One foe per place (3); whoever hits him flares orange (4) |
+| | 34 life lost on the bridge, did not know to whom | One foe per place (3); whoever hits him turns ink and bone for a moment (4) |
 | | The hook, fifth newcomer | 04 (i), right after the Weigher |
 | 01-02, round 7 (programs, game stood still while they thought) | The Weigher beaten at the first try by both, 55 and 38 s. **Nobody noticed her mind**: one answer a fight, 12 s after its sign, sign on her belt | **05 (b2):** two clangs, and the very next string answers; an eye opens in the shadow and the shadow leaves him. Right answer: stand still |
 | | Two clangs in part 1 without an answer | They never lie any more |

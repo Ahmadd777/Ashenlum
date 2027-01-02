@@ -83,8 +83,8 @@ Nobody saw her mind: one answer in a whole fight, 12 s after its sign, and the s
 
 | s | |
 |---|---|
-| 0 | The shadow lies under him as always, **but an eye is open in it.** The pupil looks to where she will go: to his habit side, or over the gap. Her neck already said the same |
-| .30 | One clang. **The shadow leaves him**, .12 s, to where he always goes |
+| 0 | The shadow lies under him as always, **but an eye is open in it.** Habit cross: the pupil looks over the gap, as her neck does. Habit step: it looks straight up at him |
+| .30 | Habit step: **only now the side is chosen**, from where he stands now, and the pupil turns there. One clang. **The shadow leaves him**, .12 s, to where he always goes |
 | .42 to still | it follows from there as now |
 | last .62 / .50 / .50 | lies still, as now |
 
@@ -110,7 +110,7 @@ Nobody saw her mind: one answer in a whole fight, 12 s after its sign, and the s
 
 **Pictures:** the eye is drawn (`weigher_eye.png`), it opens on the front of the pan, under his feet.
 
-**Simulated by يزن with these rules, before the two changes of place:** stands still 0 of 187; falls for it and turns 0 of 192; with the middle of the other pan 0 of 103 and 1 of 116.
+**Simulated by يزن, all rules together, 40 fights per kind, no dash:** stands still 0 of 198; falls for it and turns .25 s after the slide 0 of 207; never looks: crosses 101 of 228, left 168 of 236, right 190 of 245. Chosen earlier than .30, who stopped at the rim was hit 25 of 25. With life 150: good man 54 s cracked, 86 whole; middling 91 and 142. *Fooled* = not hit, and he did not go where the shadow went. Known and accepted: at the rim the old step fools her by luck about half the time.
 
 ## (c) The others. One mind each
 | Boss | How she is clever | Sign | What she does | How he turns it against her |
