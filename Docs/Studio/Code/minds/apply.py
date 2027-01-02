@@ -36,11 +36,13 @@ edit(W,
 // Her mind (Docs/Studio/Design/05_minds.md): she counts how he gets away from the lone Drop. One clang of her irons: she has noticed. Two: next time
 // she has an answer, and who knows that can fool her. Between the strings she picks by where he stands, so he can call the one he likes.
 '''),
-('squatTime = 0.45f', 'squatTime = 0.5f'), ('shadowTime = 0.62f', 'shadowTime = 0.7f'),
+('squatTime = 0.45f', 'squatTime = 0.5f'),
+('    [SerializeField] private float shadowTime = 0.62f;\n', '''    [Tooltip("From leaving the pan to landing, in each part")] [SerializeField] private float[] awayTime = { 1.29f, 1.12f, 1.1f };
+    [Tooltip("So long before she lands the shadow no longer follows him")] [SerializeField] private float[] stillTime = { 0.62f, 0.5f, 0.5f };
+'''),
 ('''    [Tooltip("How long her bill is stuck after the last one. Whoever was thrown is in the air for almost two seconds, and has to come down in time to use it")]
     [SerializeField] private float stuckTime = 1.8f;
-''', '''    [Tooltip("The part of its time in which the shadow still follows him")] [SerializeField] private float follows = 0.35f;
-    [Tooltip("Stuck when he was thrown over her. He is in the air for a second and a half, and has to come down in time to use it")]
+''', '''    [Tooltip("Stuck when he was thrown over her. He is in the air for a second and a half, and has to come down in time to use it")]
     [SerializeField] private float crossedTime = 2.8f;
     [Tooltip("Stuck when he only stepped aside, and when he stepped the other way than she expected")] [SerializeField] private float steppedTime = 0.9f;
     [SerializeField] private float fooledTime = 1.4f;
@@ -110,9 +112,10 @@ edit(W,
                 if (phase == 3) yield return Drop(true, true, false);
                 break;
             default:
+                // A sweep and one back in the second part, one more in the third. Not after a hop: her landing sinks the pan, and a full jump would come down inside the third.
+                int sweeps = SamePan ? phase : Mathf.Min(phase, 2);
                 if (!SamePan) yield return Hop();
-                // A sweep and one back in the second part, one more in the third.
-                for (int i = 1; i <= phase; i++) yield return Scoop(i == 1, i == phase);
+                for (int i = 1; i <= sweeps; i++) yield return Scoop(i == 1, i == sweeps);
                 break;
         }
 '''),
@@ -122,7 +125,7 @@ files[W] = t[:a] + '''    private bool opened;
 
     // counts: the lone one. Only this is counted, and only this is answered.
     private IEnumerator Drop(bool first, bool last, bool counts) {
-        float squat = Windup(first ? squatTime : againTime), shadow = Windup(first ? shadowTime : shadowTime * 0.9f);
+        float squat = Windup(first ? squatTime : againTime), shadow = awayTime[phase - 1] - above / riseSpeed - fallTime, lies = shadow + fallTime - stillTime[phase - 1];
         // Which pan she wants is decided now, and nothing about it changes any more.
         int his = scales.SideOf(player.position.x), want = his;
         bool thinks = counts && Phase > 1 && warned, turns = thinks && habit == Habit.Cross;
@@ -159,9 +162,9 @@ files[W] = t[:a] + '''    private bool opened;
         Show(false);
         for (float t = 0f; t < shadow; t += Time.deltaTime) {
             // It follows him for a while, then it lies where it lies.
-            bool still = t >= shadow * follows;
+            bool still = t >= lies;
             if (!still) x = Mathf.MoveTowards(x, Aim(aside), 40f * Time.deltaTime);
-            else if (aside != 0f && (x - player.position.x) * aside <= 0f && t - Time.deltaTime < shadow * follows) aside = 0f;
+            else if (aside != 0f && (x - player.position.x) * aside <= 0f && t - Time.deltaTime < lies) aside = 0f;
             Mark(x, still ? 1f : 0.55f);
             yield return null;
         }
@@ -234,8 +237,8 @@ files[W] = t[:a] + '''    private bool opened;
         Habit now = over ? Habit.Cross : left ? Habit.StepLeft : Habit.StepRight;
         seen = now == habit ? seen + 1 : 1;
         habit = now;
-        // She answers only after two clangs, whatever part it is: he has to have heard it.
-        warned = seen >= 2 || Phase == 3;
+        // Two clangs, then an answer: one rule for the whole fight, and he has to have heard it.
+        warned = seen >= 2;
         return warned ? 2 : 1;
     }
 
@@ -264,7 +267,7 @@ public static class MindBuilder {
     [MenuItem("Ashenlum/Bosses/The Weigher: her mind")]
     public static void Weigher() {
         GameObject go = PrefabUtility.LoadPrefabContents(TownAssets.Boss);
-        MireAssets.Set(go.GetComponent<Weigher>(), "squatTime", 0.5f, "shadowTime", 0.7f, "follows", 0.35f, "crossedTime", 2.8f, "steppedTime", 0.9f, "fooledTime", 1.4f,
+        MireAssets.Set(go.GetComponent<Weigher>(), "squatTime", 0.5f, "crossedTime", 2.8f, "steppedTime", 0.9f, "fooledTime", 1.4f,
             "drawTime", 0.5f, "scoopRest", 0.9f, "againTime", 0.3f);
         MireAssets.Set(go.GetComponentInChildren<MireMotherHealth>(true), "maxHp", 135);
         PrefabUtility.SaveAsPrefabAsset(go, TownAssets.Boss);

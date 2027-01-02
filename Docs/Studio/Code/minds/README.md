@@ -15,3 +15,6 @@ Not in it: her two lines, her back at the start, `Now weigh me.` at the end, and
 `py -3 Docs/Studio/Code/minds/round3.py go` AFTER apply.py, refresh, `RoundThree.Build()`. Design: 02_foes.md b "Round 3", 03_story.md e.
 Bench: `fight press 5`, `fight answer 10`, `fight hop 12`, `fight over 12`; E5 at 30 life with one blow on the stuck beak by hand orders.
 The stuck picture still runs 1.18 s and holds its last one until يزن has the longer one; then set `pictureTime`.
+
+Times of the Fall (تالا): away 1.29 / 1.12 / 1.10 s; the shadow lies still .62 in part 1 (as it was), .50 in parts 2 and 3. Two sweeps after a hop in part 3.
+Her second line, when the clips come: `Not heavy enough. You must leave.`
