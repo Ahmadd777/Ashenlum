@@ -69,7 +69,7 @@ No word about the wax door (D8).
 | Second | What happens |
 |---|---|
 | before | He may run past her and meet the roots (x 154, close beside her since round 3). **See "Cold roots" below.** Behind them he sees E5 |
-| 0 | `E - Wake the bird (takes 40 life)` (RB). The number is what it will really take. That piece of the bar blinks, as now. At 25 or less: `E - Wake the bird` |
+| 0 | `E - Wake the bird (you keep 30 life)` (RB; round 4, 04 e). That piece of the bar which goes blinks, as now. At 25 or less: `E - Wake the bird` |
 | 0.0-0.6 | He kneels, his chest opens, sparks cross to the bird. The piece of the bar flies to the bird too |
 | 0.6-1.4 | Colour runs through its feathers from wing to neck. One slow breath |
 | 1.4-2.2 | It lifts its neck and looks at him. Silence |
@@ -188,7 +188,7 @@ Counted from the words above; key caps, life bar and map label not counted. **Ce
 | **Everything, first visit** | **200** |
 | The least (no talk in the market or at the fire, no lamp, no bell, no rest) | 111 |
 
-The daughter adds 6 (both lines were shortened for it), so the first-death line is gone and the word at the bell stays. **The budget is full:** a new word needs an old one to go, also the hard fight prompt (6).
+The daughter adds 6 (both lines were shortened for it), so the first-death line is gone and the word at the bell stays. **Round 4: one word more in the price (197 with the four words of the hook gone).** **The budget is full:** a new word needs an old one to go, also the hard fight prompt (6).
 
 ## (h) What needs new code, by the steps of D13
 "None" = words or values in parts that exist.
@@ -204,9 +204,9 @@ The daughter adds 6 (both lines were shortened for it), so the first-death line 
 | 2 | `Strike up` | `Lessons`: a lesson bound to a hanging pigeon; needs the pad label for `W` |
 | 2 | Icon under the bar first appears with `Hold to heal` | small, `AbilityCooldownUI` |
 | 2 | `E - Light the fire` | `CheckPoint.PromptVerb`: a free cold fire says `Rest` today |
-| 2 | OldBird_1 | start by the fire or x 70, not only by E; raise `told_goal` |
+| 2 | OldBird_1 | starts **when the fire has caught**, or when he goes past x 70 without lighting it. Before that she only lifts her head and looks at the hearth (round 4: she spoke first, and the fire was never lit). Raises `told_goal` |
 | 2 | OldBird_2 | none: `Dialogue` with `giftId` = `told_goal` and no gift |
-| 2 | `Wake the bird (takes 40 life)` | `HungryLamp`: what it must leave, and the new words |
+| 2 | `Wake the bird (you keep 30 life)` | `HungryLamp.PromptVerb`: life less `Cost`; holds for every lamp that takes life |
 | 2 | Roots burn by a blow; `Less life. Harder blows.` | small, both |
 | 3 | `Jump, strike down` | `Lessons`: begins with a struck bell |
 | 4 | Boy_1, Baker_1, RopeMan_1, Washer_1 | none: `Dialogue`. The place list needs the kind "person" |

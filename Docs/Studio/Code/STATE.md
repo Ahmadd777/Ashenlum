@@ -23,3 +23,13 @@ Rules: after `town.py` run `py -3 Docs/Studio/Code/step2/town_after.py` once, th
 Prepared outside Assets, compiled, not played: `hook1.py` (part 1 of 04_hook.md and the closed ledge), `BUILD.md` (a fresh exe beside his).
 Also prepared: `art6/apply.py` (fourth and sixth delivery of نور, with the key prompts in dots). It goes in with `hook1.py`; from then on `shaft_walls.py` is not run any more.
 Next, after سلمى's replay: 1. `hook1.py` and `art6`. 2. its sounds and sparks. 3. Bundle B (`Code/hero`) with fresh files from Docs/Studio/Animation/hero. 4. light rings, life bar, cinders.
+
+# 2027-01-02, after round 4: in the game, played by the bench only
+- **Lift** (`BasketLift`): the knot may be cut from anywhere. The jar holds until he stands in the left basket, which sinks 2.8 toward him (after .1 s, or .7 when he was just in it). Bench: from the tray 2 of 2 up (once he fell straight into the left basket, once by way of the sunk basket), from the left basket 1 of 1. From the net the knot is cut and the basket sinks; the ride from there was not played. Never left without him. The creak of rope that goes with it is not in.
+- **First bird**: stuck 1.5 s with its own longer picture, every blow there worth three, beak box higher. Bench, newest pictures: answering wins in 2.8 to 3.1 s for 0 life (3 of 3), pressing costs 40 (2 of 2), hopping beside her 0 or 40.
+- **Price** says what he keeps. **Trader** has three sets of words; only "Trade" was seen, the words themselves not.
+- **Old Bird** is unchanged: she already speaks only when the fire burns or when he passes x 70. The newcomer had passed it.
+- **Map**: the shop square only for a door into `Shop`; a rope is a way out once it is down (`MapData.Mark.once`). Seen: no square in the town. Not tried: the rope after it is down. The door to the Swift now shows as a way out with its name.
+- **Town**: boarded doors, the one who fell, 15 sparks (`town_money_3`), all also in `step2/town_after.py`.
+- Shop fire, candles, counter, prompt; menu picture at 1.0; bird house at 137.5. Pictures: `Docs/Studio/Test/real_screens_4`.
+- NOT in: the Weigher (`minds/apply.py`), the living menu, the tongue of fire.

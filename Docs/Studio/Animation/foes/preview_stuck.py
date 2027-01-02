@@ -14,9 +14,9 @@ def spark(v, x, y, t, double, left, down):                 # as PixelSpark does 
     if left: im = im.transpose(0); a = im.width - a
     if down: im = im.transpose(1); b = im.height - b
     v.paste(im, (round(x - a), round(y - b)), im)
-BLOWS = [2.02, 2.38, 2.74]; S0 = 1.73; L0 = S0 + 1.17
+BLOWS = [2.02, 2.38, 2.74]; S0 = 1.73; L0 = S0 + 1.5
 A = dict(len=4.5, foe=[(0, 'Walk', X0 - 9.6, 24), (.4, 'Notice', X0, 0), (.6, 'Prepare', X0, 0), (S0 - .28, 'Bite', X0, 0), (S0, 'Stuck', X0, 0), (L0, 'LiftOff', X0, 0), (L0 + .3, 'Walk', X0, 24)], blows=BLOWS, he=[(0, 'idle', 344, 0, 1), (1.2, 'run_start', 344, 120, 0), (1.47, 'turn_stand', 376, 0, 1), (1.6, 'idle', 376, 0, 1), (1.78, 'run_start', 376, -120, 1), (1.95, 'strike', 356, 0, 1), (2.31, 'strike2', 356, 0, 1), (2.67, 'strike3', 356, 0, 1), (3.05, 'run_start', 356, 110, 0), (3.4, 'turn_stand', 394, 0, 1), (3.55, 'idle', 394, 0, 1)],
-    words=[(0, 'the warning, .85 s'), (S0 - .28, 'the bite, .28 s: he is not there'), (S0, 'Stuck, 1.17 s: the beak is in the floor'), (BLOWS[0], 'StuckHurt: each blow counts double'), (L0, 'LiftOff, .30 s')])
+    words=[(0, 'the warning, .85 s'), (S0 - .28, 'the bite, .28 s: he is not there'), (S0, 'Stuck, 1.5 s: the beak is in the floor'), (BLOWS[0], 'StuckHurt: each blow counts double'), (L0, 'LiftOff, .30 s')])
 B = dict(len=3.3, plain=2.38, foe=[(0, 'Walk', X0 - 9.6, 24), (.4, 'Notice', X0, 0), (.6, 'Prepare', X0, 0), (1.45, 'Bite', X0, 0), (1.45 + HIT, 'Free', X0, 0), (1.45 + HIT + .24, 'Walk', X0, 0), (1.45 + HIT + .6, 'Prepare', X0, 0)], blows=[], he=[(0, 'idle', 344, 0, 1), (1.45 + HIT, 'hurt', 344, 70, 1), (1.83, 'idle', 367, 0, 1), (2.1, 'run_start', 367, -125, 1), (2.31, 'strike', 341, 0, 1)], words=[(0, 'the warning, .85 s'), (1.45, 'the bite: he stands still'), (1.45 + HIT, 'Free, .24 s: it was never stuck'), (1.45 + HIT + .6, 'the next warning, .6 s after the hit'), (2.38, 'a plain blow: the spark of today')])
 D_ = {**A, 'len': 3.6, 'blows': [], 'he': A['he'][:4], 'words': [A['words'][0], A['words'][1], (S0, 'nobody strikes: the three tugs of Stuck'), A['words'][-1]]}
 def still(S, t):

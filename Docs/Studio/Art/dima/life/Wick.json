@@ -1,0 +1,67 @@
+{
+"cw": 13,
+"ch": 19,
+"cols": 8,
+"names": [
+"cold",
+"near_0",
+"near_1",
+"burn_0",
+"burn_1",
+"burn_2",
+"burn_3",
+"catch_0",
+"catch_1",
+"catch_2",
+"catch_3",
+"catch_4",
+"out_0",
+"out_1",
+"out_2",
+"out_3"
+],
+"mark": [
+6,
+13
+],
+"pivot": [
+0.5,
+0.3157894736842105
+],
+"ms": {
+"near": [
+300,
+300
+],
+"catch": [
+60,
+60,
+60,
+60,
+60
+],
+"burn": [
+110,
+110,
+110,
+110
+],
+"out": [
+80,
+80,
+80,
+80
+]
+},
+"at": {
+"screen_dots": [
+58,
+13
+],
+"cell_upper_left": [
+52,
+0
+]
+},
+"about": "mark: dot of the cell (from the upper left) that lies on the upper rim of the bar at 33 %; pivot: the same place, its upper edge, in parts of the cell from the lower left. The last six rows are the clamp across the bar: it takes the place of notch / notch_lit. Same place for today's bar and for the one in Life.png."
+}

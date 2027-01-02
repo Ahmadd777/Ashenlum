@@ -35,7 +35,7 @@ def scavenger_stuck():
         for i, (a, q, x, v, *_) in enumerate(S['foe']):
             end = S['foe'][i + 1][0] if i + 1 < len(S['foe']) else S['len']
             if q in one: ev.append((O + a, one[q], 1))
-            if q == 'Stuck': ev += [(O + a + m / 1000, 'ScavengerTug', l) for m, l in ((240, .6), (500, 1), (870, 1), (960, 1)) if not any(0 <= a + m / 1000 - b < .2 for b in S['blows'])] + [(O + a + .82, 'ScavengerStep', 1)] * (not any(0 <= a + .82 - b < .2 for b in S['blows']))
+            if q == 'Stuck': ev += [(O + a + m / 1000, 'ScavengerTug', l) for m, l in ((240, .6), (500, 1), (1200, 1), (1290, 1)) if not any(0 <= a + m / 1000 - b < .2 for b in S['blows'])] + [(O + a + 1.15, 'ScavengerStep', 1)] * (not any(0 <= a + 1.15 - b < .2 for b in S['blows']))
             if q == 'Walk' and v: ev += [(O + a + n + C['Walk']['at'][k] / 100, 'ScavengerStep', 1) for n in range(3) for k in FEET if a + n + C['Walk']['at'][k] / 100 < end - .01]
             if q == 'Free': ev.append((O + a, 'HitTaken', 1))
         ev += [(O + b, q, 1) for b in S['blows'] for q in ('HitDouble', 'ScavengerHurt')]

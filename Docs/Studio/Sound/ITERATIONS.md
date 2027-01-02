@@ -105,3 +105,19 @@ Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own c
 38. SleeperStir lies at 400-900 and 1300-2300 Hz, over his swing. First 3 dB louder than needed: down.
 39. Listening is the same loop with the floor taken out (320 Hz) and 4 dB more. The loop is baked 4 dB louder and played 4 dB lower, or the source would pass 1.
 40. Film `sleeper_near_sound.mp4`: all 34 single sounds within one frame. Against the final clips: `sleep` begins with the breath out (no 1.9 s offset), `stir` begins with the blow (not .2 s later), `listen` begins with the breath out, `stir_again` is new and gets SleeperTwitch.
+
+# Round ten: the Weigher's whole fight, and the tongue of fire
+**First pass.**
+41. Her sign is a ring and the rest of her is not. A suspended brake drum (679 Hz in the recording, one tone) at 880 and 1175 Hz with bowed iron as its tail. All irons on her belt made again without ring.
+42. Nine old sounds fitted to the new clips. Level when the next thing begins: Sweep before the short draw -16 dB, now -28; Stuck before free -18, now -23; IronOff before the iron lies -8, now -15. The pecks were right already (-25 after .38 s) and were left alone.
+43. New: Outwitted, SquatFar, Step, TurnQuick, Spent, Gather, StuckLong, IronLand. Left out because they only add noise: brake, peck_next, peck_turn, free_short, straw as a sound of its own.
+
+**Second pass, after measuring them in the fight.**
+44. CountTwo: the level fell only 3 dB between the two irons. Now the first is stopped before the second: 14 dB. The gap went from .054 to .14 s.
+45. WeigherLeave rang on into the shadow (-4 dB where it begins in part 3): shorter, -17. Share of the shadow that is heard 59 to 74 %.
+46. Out of sight is .53 and .51 s in parts 2 and 3: WeigherShadowShort. As a copy of the long one it began too softly (68 %), now it opens earlier: 85 %.
+47. Near and far squat were nearly one sound (.89). Near sinks now (its middle stays at 280 Hz), far climbs 344 to 671. By the picture of the whole sound they are still .88 alike: the difference is the way, not the colour.
+48. Outwitted lay under her own landing (42 %): 2 dB up, and landing, pan and music step back with it: 67 %. Its clunk at 70 ms, where the picture stands still.
+49. WeigherHurt and WeigherFree lay on warnings .1 s later: two rules in HANDOFF. The short squat went from 33 to 83 % in the place where it was worst.
+50. FireTongue: first 5.5 dB over the plain swing and a burning last blow summed to 2.77; now 1.2 dB softer and drier, 4.7 dB over it. SwingBurn is unused.
+51. Films: `weigher_fight_sound.mp4`, 381 of 444 sounds found within one frame in the finished file, the others are his steps, jumps and landings under something louder, one step of hers and WeigherPart under his last blow. The whole mix lies on the film to the sample. `scavenger_stuck_sound.mp4` made again for the 1.5 s.

@@ -130,7 +130,7 @@ public static partial class PlaceBuilder {
                         if (Mathf.Abs(d.x - t.x) < 20f && Mathf.Abs(d.y - t.y) < 6f) Debug.LogError($"[PLACE] {t.what} at {t.x}, {t.y} waits right at the door {d}");
                     if (!File.Exists($"Assets/prefabs/{t.what}.prefab")) { Debug.LogWarning("[PLACE] nobody has made a " + t.what); break; }
                     RegionKit.Zone(RegionKit.Enemy(t.what, t.id, t.x, t.y), t.zone); break;
-                case "money": Money(t.id, t.x, t.y); break;
+                case "money": Money(t.id, t.x, t.y, t.what); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
                 case "rest": RegionKit.Rest(t.id, t.x, t.y, t.free); rests.Add((t.id, t.what)); break;
                 case "return": RegionKit.Return(t.id, t.x, t.y, t.zone); break;
@@ -553,8 +553,9 @@ public static partial class PlaceBuilder {
     }
 
     // His money, as big as he is and nothing he has to jump over. The box of the old regions is a wall.
-    private static void Money(string id, float x, float floor) {
+    private static void Money(string id, float x, float floor, string sparks = "") {
         var box = RegionKit.Money(id, x, floor).GetComponent<BreakableMoneyBox>();
+        if (!string.IsNullOrEmpty(sparks)) MireAssets.Set(box.GetComponent<LumenDropper>(), "minDrop", int.Parse(sparks), "maxDrop", int.Parse(sparks));
         Transform t = box.transform;
         t.position = new Vector3(x, floor, 0f);
         t.localScale = Vector3.one;

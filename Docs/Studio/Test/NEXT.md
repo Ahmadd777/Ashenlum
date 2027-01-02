@@ -23,3 +23,10 @@ Holds: bird looks and sounds alive, roots point back to it, start point after de
 - Look for anything the new pictures or the heavier blows broke. Death, menu, continue: where does he start?
 - From كريم (Design/01_maps.md rows E-c0, E-c1): the roots stand next to the bird now; she stirs and watches him once he strikes them. **Test 20: the newcomer wakes her within 2 turns of the first blow on the roots.** Nobody gets over the roots (رامي or a script: jump, dash, from every step). Does "takes 70 life" scare the player off? Read it from what they do, do not ask beforehand.
 - Test 20, addition: a blow on the gate sends heat along a floor root to the bird; the hero covers half of that root when he stands at the gate. Does the player mention it unasked? Take pictures during the blow, not only at the end.
+
+## Short town round 5 (asked by the coordinator, 2027-01-02; wait until the editor is given)
+- Design tests 19 (rewritten, the lift) and 13. Strike the knot from the tray, the net and the left basket.
+- The bird's prompt says "you keep 30 life": does the newcomer still hesitate to pay?
+- Upright net at x 125: do they still walk to its end, and what do they think it is? (A fallen bird and sparks may be there.)
+- Anything broken by: the first bird's new numbers, the trader's words, the new shop and menu pictures.
+- New cold name (used: عمر، نادين، ليلى، تالا). If it passes, آدم makes the user's build.

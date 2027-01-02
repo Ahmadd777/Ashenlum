@@ -1,0 +1,68 @@
+{
+ "units": "16 dots = 1 unit",
+ "at": "lower left corner",
+ "order": "behind hero and foes, in front of the ground; no collider that stops or hurts",
+ "cold": {
+  "file": "brush_cold.png",
+  "at": [
+   161.875,
+   -6.0625
+  ],
+  "size": [
+   68,
+   32
+  ]
+ },
+ "tufts": {
+  "file": "brush_tufts.png",
+  "cell": [
+   26,
+   32
+  ],
+  "rows": [
+   "a",
+   "b",
+   "c"
+  ],
+  "columns": [
+   "cold",
+   "catch_0",
+   "catch_1",
+   "catch_2",
+   "burn_0",
+   "burn_1",
+   "burn_2",
+   "burn_3",
+   "die_0",
+   "die_1",
+   "die_2",
+   "burnt_0",
+   "burnt_1",
+   "burnt_2"
+  ],
+  "at": [
+   [
+    161.875,
+    -6.0625
+   ],
+   [
+    163.1875,
+    -6.0625
+   ],
+   [
+    164.5,
+    -6.0625
+   ]
+  ]
+ },
+ "how": "on his burning blow: hide brush_cold, show the three tufts (column cold). The struck side catches first, the next 150 ms later, the last 300 ms",
+ "delay_ms": 150,
+ "ms": {
+  "catch": 90,
+  "burn": 90,
+  "die": 90,
+  "burnt": 220
+ },
+ "last": "burnt_2 stays",
+ "total_ms": 1860
+}

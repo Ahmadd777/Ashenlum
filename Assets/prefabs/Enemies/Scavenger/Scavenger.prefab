@@ -470,13 +470,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7a1ace0ffc4ac9bc0a785d2f530962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StuckBeak
-  stuckTime: 1.17
+  stuckTime: 1.5
   strikeTime: 0.28
   liftTime: 0.3
+  pictureTime: 1.5
   freeTime: 0.24
   joltTime: 0.2
   afterHit: 0.6
-  worth: 2
+  worth: 3
   commits: 0.3
   animator: {fileID: 0}
   falls:
@@ -584,7 +585,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.3941666, y: -0.5208333}
+  m_Offset: {x: 1.3941666, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -594,7 +595,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.908333, y: 1.4583333}
+  m_Size: {x: 2.908333, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &3322959932323678514
 MonoBehaviour:
@@ -809,7 +810,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -2.5141664, y: -0.5208333}
+  m_Offset: {x: -2.5141664, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -819,7 +820,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.9083333, y: 1.4583333}
+  m_Size: {x: 2.9083333, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &4511444024432779481
 MonoBehaviour:

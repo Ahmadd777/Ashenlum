@@ -21,6 +21,8 @@ public class MapData : ScriptableObject {
         public Vector2 at;
         // What the save calls a lamp, which changes once it is lit. For a door, the scene behind it.
         public string id;
+        // Not drawn until this has happened. Empty: always.
+        public string once;
     }
 
     [Serializable]

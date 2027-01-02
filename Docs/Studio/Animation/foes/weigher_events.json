@@ -1,0 +1,3189 @@
+{
+"about": "weigher_fight.mp4, seconds of the film; x in units of the world (the picture shows 132 to 172); 0-6 s is the old fight, without events",
+"events": [
+{
+"t": 6.0,
+"what": "Next.",
+"x": 163.0,
+"part": 1,
+"clip": "back",
+"on_film": true
+},
+{
+"t": 7.5,
+"what": "turn",
+"x": 163.0,
+"part": 1,
+"clip": "back_turn",
+"on_film": true
+},
+{
+"t": 7.867,
+"what": "stamp: pan rise",
+"x": 163.0,
+"part": 1,
+"clip": "back_turn",
+"on_film": true
+},
+{
+"t": 8.317,
+"what": "string A",
+"x": 163.0,
+"part": 1,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 8.317,
+"what": "squat_far",
+"x": 163.0,
+"part": 1,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 8.817,
+"what": "leave",
+"x": 163.0,
+"part": 1,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 8.817,
+"what": "shadow",
+"x": 146.71,
+"part": 1,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 8.95,
+"what": "hero jump",
+"x": 148.92,
+"part": 1,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 9.95,
+"what": "fall",
+"x": 144.0,
+"part": 1,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 10.033,
+"what": "hero land on right pan",
+"x": 163.48,
+"part": 1,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 10.133,
+"what": "land",
+"x": 144.0,
+"part": 1,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 10.133,
+"what": "pan rise: he is thrown",
+"x": 163.54,
+"part": 1,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 10.283,
+"what": "counts cross, 1",
+"x": 144.0,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 10.283,
+"what": "stuck",
+"x": 144.0,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 11.083,
+"what": "hero land on right pan",
+"x": 153.47,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 11.75,
+"what": "hero swing",
+"x": 146.19,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 11.75,
+"what": "hero hit 4.5",
+"x": 144.0,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 11.75,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 12.433,
+"what": "hero swing",
+"x": 145.22,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 12.433,
+"what": "hero hit 4.5",
+"x": 144.0,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 12.433,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 12.683,
+"what": "hero land on left pan",
+"x": 146.34,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 12.833,
+"what": "hero swing",
+"x": 146.35,
+"part": 1,
+"clip": "count1",
+"on_film": true
+},
+{
+"t": 12.833,
+"what": "hero hit 3",
+"x": 144.0,
+"part": 1,
+"clip": "count1",
+"on_film": true
+},
+{
+"t": 12.833,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "count1",
+"on_film": true
+},
+{
+"t": 12.95,
+"what": "count1, tap 1",
+"x": 144.0,
+"part": 1,
+"clip": "count1",
+"on_film": true
+},
+{
+"t": 13.15,
+"what": "string over",
+"x": 144.0,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 13.15,
+"what": "step",
+"x": 144.0,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 13.233,
+"what": "hero swing",
+"x": 146.35,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 13.233,
+"what": "hero hit 3",
+"x": 144.27,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 13.233,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 13.467,
+"what": "string B",
+"x": 145.25,
+"part": 1,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 13.467,
+"what": "draw",
+"x": 145.25,
+"part": 1,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 13.783,
+"what": "hero jump",
+"x": 149.28,
+"part": 1,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 13.967,
+"what": "sweep",
+"x": 145.25,
+"part": 1,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 14.217,
+"what": "spent",
+"x": 148.3,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 14.65,
+"what": "hero land on left pan",
+"x": 145.94,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 14.683,
+"what": "hero swing",
+"x": 146.1,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 14.683,
+"what": "hero hit 3",
+"x": 148.3,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 14.683,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 15.083,
+"what": "hero swing",
+"x": 146.16,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 15.083,
+"what": "hero hit 3",
+"x": 148.3,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 15.083,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 15.183,
+"what": "string over",
+"x": 148.3,
+"part": 1,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 15.183,
+"what": "turn",
+"x": 148.3,
+"part": 1,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 15.333,
+"what": "step",
+"x": 148.3,
+"part": 1,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 15.483,
+"what": "string A",
+"x": 147.05,
+"part": 1,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 15.483,
+"what": "squat_near",
+"x": 147.05,
+"part": 1,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 15.5,
+"what": "hero swing",
+"x": 146.32,
+"part": 1,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 15.5,
+"what": "hero hit 3",
+"x": 147.05,
+"part": 1,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 15.5,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 16.017,
+"what": "leave",
+"x": 147.05,
+"part": 1,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 16.017,
+"what": "shadow",
+"x": 147.12,
+"part": 1,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 16.417,
+"what": "hero jump",
+"x": 149.72,
+"part": 1,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 17.15,
+"what": "fall",
+"x": 147.23,
+"part": 1,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 17.183,
+"what": "hero land on right pan",
+"x": 159.96,
+"part": 1,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 17.333,
+"what": "land",
+"x": 147.23,
+"part": 1,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 17.333,
+"what": "pan rise: he is thrown",
+"x": 161.89,
+"part": 1,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 17.483,
+"what": "counts cross, 2",
+"x": 147.23,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 17.483,
+"what": "stuck",
+"x": 147.23,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 18.283,
+"what": "hero land on right pan",
+"x": 153.48,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 18.883,
+"what": "hero swing",
+"x": 147.2,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 18.883,
+"what": "hero hit 4.5",
+"x": 147.23,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 18.883,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 19.633,
+"what": "hero swing",
+"x": 145.63,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 19.633,
+"what": "hero hit 4.5",
+"x": 147.23,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 19.633,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 19.867,
+"what": "hero land on left pan",
+"x": 144.95,
+"part": 1,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 20.033,
+"what": "hero swing",
+"x": 144.95,
+"part": 1,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 20.033,
+"what": "hero hit 3",
+"x": 147.23,
+"part": 1,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 20.033,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 20.1,
+"what": "count2, tap 1",
+"x": 147.23,
+"part": 1,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 20.167,
+"what": "count2, tap 2",
+"x": 147.23,
+"part": 1,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 20.367,
+"what": "string over",
+"x": 147.23,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 20.367,
+"what": "step",
+"x": 147.23,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 20.433,
+"what": "hero swing",
+"x": 144.95,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 20.433,
+"what": "hero hit 3",
+"x": 147.04,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 20.433,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 20.683,
+"what": "string B",
+"x": 145.98,
+"part": 1,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 20.683,
+"what": "draw",
+"x": 145.98,
+"part": 1,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 21.0,
+"what": "hero jump",
+"x": 141.23,
+"part": 1,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 21.183,
+"what": "sweep",
+"x": 145.98,
+"part": 1,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 21.433,
+"what": "spent",
+"x": 139.7,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 21.85,
+"what": "hero land on left pan",
+"x": 142.1,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 21.883,
+"what": "hero swing",
+"x": 142.1,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 21.883,
+"what": "hero hit 3",
+"x": 139.7,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 21.883,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 22.283,
+"what": "hero swing",
+"x": 142.1,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 22.283,
+"what": "hero hit 3",
+"x": 139.7,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 22.283,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 1,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 22.4,
+"what": "string over",
+"x": 139.7,
+"part": 2,
+"clip": "cry",
+"on_film": true
+},
+{
+"t": 22.4,
+"what": "part 2",
+"x": 139.7,
+"part": 2,
+"clip": "cry",
+"on_film": true
+},
+{
+"t": 23.633,
+"what": "step",
+"x": 139.7,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 23.833,
+"what": "string C",
+"x": 140.95,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 23.833,
+"what": "peck_tell",
+"x": 140.95,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 24.117,
+"what": "hero jump",
+"x": 146.24,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 24.217,
+"what": "peck",
+"x": 140.95,
+"part": 2,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 24.333,
+"what": "peck_tell_short",
+"x": 143.32,
+"part": 2,
+"clip": "peck_next",
+"on_film": true
+},
+{
+"t": 24.617,
+"what": "peck",
+"x": 143.32,
+"part": 2,
+"clip": "peck_b",
+"on_film": true
+},
+{
+"t": 24.733,
+"what": "turn",
+"x": 145.7,
+"part": 2,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 24.733,
+"what": "peck_tell_short",
+"x": 145.7,
+"part": 2,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 25.017,
+"what": "peck",
+"x": 145.7,
+"part": 2,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 25.133,
+"what": "spent",
+"x": 143.32,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.367,
+"what": "hero swing",
+"x": 140.79,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.367,
+"what": "hero hit 3",
+"x": 143.32,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.367,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.55,
+"what": "hero land on left pan",
+"x": 140.84,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.767,
+"what": "hero swing",
+"x": 140.84,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.767,
+"what": "hero hit 3",
+"x": 143.32,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 25.767,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 26.1,
+"what": "string over",
+"x": 143.32,
+"part": 2,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 26.1,
+"what": "step",
+"x": 143.32,
+"part": 2,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 26.3,
+"what": "string B2",
+"x": 142.07,
+"part": 2,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 26.3,
+"what": "draw",
+"x": 142.07,
+"part": 2,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 26.567,
+"what": "hero jump",
+"x": 138.65,
+"part": 2,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 26.75,
+"what": "sweep",
+"x": 142.07,
+"part": 2,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 27.083,
+"what": "turn",
+"x": 139.7,
+"part": 2,
+"clip": "draw_turn",
+"on_film": true
+},
+{
+"t": 27.083,
+"what": "draw_short",
+"x": 139.7,
+"part": 2,
+"clip": "draw_turn",
+"on_film": true
+},
+{
+"t": 27.367,
+"what": "sweep",
+"x": 139.7,
+"part": 2,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 27.617,
+"what": "spent",
+"x": 148.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 27.967,
+"what": "hero land on left pan",
+"x": 143.79,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 28.15,
+"what": "hero swing",
+"x": 145.93,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 28.15,
+"what": "hero hit 3",
+"x": 148.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 28.15,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 28.55,
+"what": "string over",
+"x": 148.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 28.55,
+"what": "turn",
+"x": 148.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 28.55,
+"what": "hero swing",
+"x": 146.0,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 28.55,
+"what": "hero hit 3",
+"x": 148.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 28.55,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 28.733,
+"what": "step",
+"x": 148.3,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 28.8,
+"what": "string A",
+"x": 147.05,
+"part": 2,
+"clip": "squat_far_turn",
+"on_film": true
+},
+{
+"t": 28.8,
+"what": "ANSWER cross",
+"x": 147.05,
+"part": 2,
+"clip": "squat_far_turn",
+"on_film": true
+},
+{
+"t": 28.8,
+"what": "squat_far_turn",
+"x": 147.05,
+"part": 2,
+"clip": "squat_far_turn",
+"on_film": true
+},
+{
+"t": 29.25,
+"what": "leave",
+"x": 147.05,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 29.25,
+"what": "shadow",
+"x": 160.0,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 29.567,
+"what": "hero jump",
+"x": 149.7,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 30.2,
+"what": "fall",
+"x": 158.13,
+"part": 2,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 30.383,
+"what": "land",
+"x": 158.13,
+"part": 2,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 30.383,
+"what": "hero hurt",
+"x": 160.05,
+"part": 2,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 30.6,
+"what": "he fell for it",
+"x": 158.13,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 30.6,
+"what": "stuck",
+"x": 158.13,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 30.883,
+"what": "hero swing",
+"x": 160.48,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 30.883,
+"what": "hero hit 4.5",
+"x": 158.13,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 30.883,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 31.117,
+"what": "hero land on right pan",
+"x": 160.45,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 31.183,
+"what": "free",
+"x": 158.13,
+"part": 2,
+"clip": "free",
+"on_film": true
+},
+{
+"t": 31.283,
+"what": "hero swing",
+"x": 160.45,
+"part": 2,
+"clip": "free",
+"on_film": true
+},
+{
+"t": 31.283,
+"what": "hero hit 3",
+"x": 158.13,
+"part": 2,
+"clip": "free",
+"on_film": true
+},
+{
+"t": 31.283,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "free",
+"on_film": true
+},
+{
+"t": 31.417,
+"what": "string over",
+"x": 158.13,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 31.417,
+"what": "turn",
+"x": 158.13,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 31.567,
+"what": "step",
+"x": 158.13,
+"part": 2,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 31.633,
+"what": "string C",
+"x": 159.38,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 31.633,
+"what": "peck_tell",
+"x": 159.38,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 31.917,
+"what": "hero jump",
+"x": 164.7,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 32.017,
+"what": "peck",
+"x": 159.38,
+"part": 2,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 32.133,
+"what": "peck_tell_short",
+"x": 161.76,
+"part": 2,
+"clip": "peck_next",
+"on_film": true
+},
+{
+"t": 32.417,
+"what": "peck",
+"x": 161.76,
+"part": 2,
+"clip": "peck_b",
+"on_film": true
+},
+{
+"t": 32.533,
+"what": "turn",
+"x": 164.13,
+"part": 2,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 32.533,
+"what": "peck_tell_short",
+"x": 164.13,
+"part": 2,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 32.817,
+"what": "peck",
+"x": 164.13,
+"part": 2,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 32.933,
+"what": "spent",
+"x": 161.76,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.167,
+"what": "hero swing",
+"x": 159.23,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.167,
+"what": "hero hit 3",
+"x": 161.76,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.167,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.35,
+"what": "hero land on right pan",
+"x": 159.28,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.567,
+"what": "hero swing",
+"x": 159.28,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.567,
+"what": "hero hit 3",
+"x": 161.76,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.567,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 33.9,
+"what": "string over",
+"x": 161.76,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 33.9,
+"what": "step",
+"x": 161.76,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 34.1,
+"what": "string B2",
+"x": 160.51,
+"part": 2,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 34.1,
+"what": "draw",
+"x": 160.51,
+"part": 2,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 34.367,
+"what": "hero jump",
+"x": 155.56,
+"part": 2,
+"clip": "draw",
+"on_film": true
+},
+{
+"t": 34.55,
+"what": "sweep",
+"x": 160.51,
+"part": 2,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 34.883,
+"what": "turn",
+"x": 155.7,
+"part": 2,
+"clip": "draw_turn",
+"on_film": true
+},
+{
+"t": 34.883,
+"what": "draw_short",
+"x": 155.7,
+"part": 2,
+"clip": "draw_turn",
+"on_film": true
+},
+{
+"t": 35.167,
+"what": "sweep",
+"x": 155.7,
+"part": 2,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 35.417,
+"what": "spent",
+"x": 164.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 35.783,
+"what": "hero land on right pan",
+"x": 159.98,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 35.95,
+"what": "hero swing",
+"x": 162.11,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 35.95,
+"what": "hero hit 3",
+"x": 164.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 35.95,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 36.35,
+"what": "string over",
+"x": 164.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 36.35,
+"what": "turn",
+"x": 164.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 36.35,
+"what": "hero swing",
+"x": 162.18,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 36.35,
+"what": "hero hit 3",
+"x": 164.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 36.35,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 36.533,
+"what": "step",
+"x": 164.3,
+"part": 2,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 36.6,
+"what": "string A",
+"x": 163.05,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 36.6,
+"what": "squat_near",
+"x": 163.05,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 37.05,
+"what": "leave",
+"x": 163.05,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 37.05,
+"what": "shadow",
+"x": 156.25,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 37.567,
+"what": "hero jump",
+"x": 154.21,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 38.0,
+"what": "fall",
+"x": 155.7,
+"part": 2,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 38.183,
+"what": "land",
+"x": 155.7,
+"part": 2,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 38.333,
+"what": "counts cross, 1",
+"x": 155.7,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 38.333,
+"what": "stuck",
+"x": 155.7,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 38.4,
+"what": "hero land on left pan",
+"x": 145.78,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 39.0,
+"what": "count1, tap 1",
+"x": 155.7,
+"part": 2,
+"clip": "count1",
+"on_film": true
+},
+{
+"t": 39.2,
+"what": "string over",
+"x": 155.7,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 39.2,
+"what": "turn",
+"x": 155.7,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 39.35,
+"what": "step",
+"x": 155.7,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 39.417,
+"what": "string A2",
+"x": 155.7,
+"part": 2,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 39.417,
+"what": "squat_far",
+"x": 155.7,
+"part": 2,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 39.867,
+"what": "leave",
+"x": 155.7,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 39.867,
+"what": "shadow",
+"x": 144.09,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 40.817,
+"what": "fall",
+"x": 142.71,
+"part": 2,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 41.0,
+"what": "land",
+"x": 142.71,
+"part": 2,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 41.15,
+"what": "stuck",
+"x": 142.71,
+"part": 2,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 41.15,
+"what": "free",
+"x": 142.71,
+"part": 2,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 41.283,
+"what": "draw_short",
+"x": 142.71,
+"part": 2,
+"clip": "draw_short",
+"on_film": true
+},
+{
+"t": 41.367,
+"what": "hero jump",
+"x": 147.3,
+"part": 2,
+"clip": "draw_short",
+"on_film": true
+},
+{
+"t": 41.567,
+"what": "sweep",
+"x": 142.71,
+"part": 2,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 41.817,
+"what": "spent",
+"x": 148.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.217,
+"what": "hero land on left pan",
+"x": 145.91,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.25,
+"what": "hero swing",
+"x": 145.91,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.25,
+"what": "hero hit 3",
+"x": 148.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.25,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.65,
+"what": "hero swing",
+"x": 145.91,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.65,
+"what": "hero hit 3",
+"x": 148.3,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.65,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 42.783,
+"what": "string over",
+"x": 148.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 42.783,
+"what": "turn",
+"x": 148.3,
+"part": 2,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 42.933,
+"what": "step",
+"x": 148.3,
+"part": 2,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 43.0,
+"what": "string C",
+"x": 147.05,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 43.0,
+"what": "peck_tell",
+"x": 147.05,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 43.283,
+"what": "hero jump",
+"x": 141.43,
+"part": 2,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 43.383,
+"what": "peck",
+"x": 147.05,
+"part": 2,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 43.5,
+"what": "peck_tell_short",
+"x": 144.68,
+"part": 2,
+"clip": "peck_next",
+"on_film": true
+},
+{
+"t": 43.783,
+"what": "peck",
+"x": 144.68,
+"part": 2,
+"clip": "peck_b",
+"on_film": true
+},
+{
+"t": 43.9,
+"what": "turn",
+"x": 142.3,
+"part": 2,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 43.9,
+"what": "peck_tell_short",
+"x": 142.3,
+"part": 2,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 44.183,
+"what": "peck",
+"x": 142.3,
+"part": 2,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 44.3,
+"what": "spent",
+"x": 144.68,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.55,
+"what": "hero swing",
+"x": 147.16,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.55,
+"what": "hero hit 3",
+"x": 144.68,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.55,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.717,
+"what": "hero land on left pan",
+"x": 147.11,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.95,
+"what": "hero swing",
+"x": 147.11,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.95,
+"what": "hero hit 3",
+"x": 144.68,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 44.95,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 45.267,
+"what": "string over",
+"x": 144.68,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 45.267,
+"what": "step",
+"x": 144.68,
+"part": 2,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 45.467,
+"what": "string A",
+"x": 145.93,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 45.467,
+"what": "squat_near",
+"x": 145.93,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 45.483,
+"what": "hero swing",
+"x": 147.92,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 45.483,
+"what": "hero hit 3",
+"x": 145.93,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 45.483,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 2,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 45.95,
+"what": "leave",
+"x": 145.93,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 45.95,
+"what": "shadow",
+"x": 148.3,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 46.467,
+"what": "hero jump",
+"x": 149.71,
+"part": 2,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 46.9,
+"what": "fall",
+"x": 148.3,
+"part": 2,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 47.083,
+"what": "land",
+"x": 148.3,
+"part": 2,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 47.233,
+"what": "counts cross, 2",
+"x": 148.3,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 47.233,
+"what": "stuck",
+"x": 148.3,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 47.317,
+"what": "hero land on right pan",
+"x": 157.69,
+"part": 2,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 47.85,
+"what": "count2, tap 1",
+"x": 148.3,
+"part": 2,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 47.917,
+"what": "count2, tap 2",
+"x": 148.3,
+"part": 2,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 48.117,
+"what": "string over",
+"x": 148.3,
+"part": 3,
+"clip": "cry",
+"on_film": true
+},
+{
+"t": 48.117,
+"what": "part 3",
+"x": 148.3,
+"part": 3,
+"clip": "cry",
+"on_film": true
+},
+{
+"t": 49.35,
+"what": "step",
+"x": 148.3,
+"part": 3,
+"clip": "step",
+"on_film": true
+},
+{
+"t": 49.483,
+"what": "string B3",
+"x": 148.3,
+"part": 3,
+"clip": "hop_tell",
+"on_film": true
+},
+{
+"t": 49.483,
+"what": "hop_tell",
+"x": 148.3,
+"part": 3,
+"clip": "hop_tell",
+"on_film": true
+},
+{
+"t": 49.883,
+"what": "hop",
+"x": 148.3,
+"part": 3,
+"clip": "hop",
+"on_film": true
+},
+{
+"t": 50.367,
+"what": "hop_land",
+"x": 156.69,
+"part": 3,
+"clip": "hop_land",
+"on_film": true
+},
+{
+"t": 50.5,
+"what": "draw_short",
+"x": 156.69,
+"part": 3,
+"clip": "draw_short",
+"on_film": true
+},
+{
+"t": 50.567,
+"what": "hero jump",
+"x": 160.53,
+"part": 3,
+"clip": "draw_short",
+"on_film": true
+},
+{
+"t": 50.75,
+"what": "sweep",
+"x": 156.69,
+"part": 3,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 51.083,
+"what": "turn",
+"x": 164.3,
+"part": 3,
+"clip": "draw_turn",
+"on_film": true
+},
+{
+"t": 51.083,
+"what": "draw_short",
+"x": 164.3,
+"part": 3,
+"clip": "draw_turn",
+"on_film": true
+},
+{
+"t": 51.333,
+"what": "sweep",
+"x": 164.3,
+"part": 3,
+"clip": "scoop",
+"on_film": true
+},
+{
+"t": 51.583,
+"what": "spent",
+"x": 155.7,
+"part": 3,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 51.683,
+"what": "hero land on right pan",
+"x": 161.94,
+"part": 3,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 52.133,
+"what": "hero swing",
+"x": 158.01,
+"part": 3,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 52.133,
+"what": "hero hit 3",
+"x": 155.7,
+"part": 3,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 52.133,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 3,
+"clip": "spent",
+"on_film": true
+},
+{
+"t": 52.517,
+"what": "string over",
+"x": 155.7,
+"part": 3,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 52.517,
+"what": "turn",
+"x": 155.7,
+"part": 3,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 52.65,
+"what": "string C3",
+"x": 155.7,
+"part": 3,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 52.65,
+"what": "peck_tell",
+"x": 155.7,
+"part": 3,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 52.933,
+"what": "hero jump",
+"x": 161.07,
+"part": 3,
+"clip": "peck_draw",
+"on_film": true
+},
+{
+"t": 53.033,
+"what": "peck",
+"x": 155.7,
+"part": 3,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 53.15,
+"what": "peck_tell_short",
+"x": 158.07,
+"part": 3,
+"clip": "peck_next",
+"on_film": true
+},
+{
+"t": 53.433,
+"what": "peck",
+"x": 158.07,
+"part": 3,
+"clip": "peck_b",
+"on_film": true
+},
+{
+"t": 53.55,
+"what": "turn",
+"x": 160.45,
+"part": 3,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 53.55,
+"what": "peck_tell_short",
+"x": 160.45,
+"part": 3,
+"clip": "peck_turn",
+"on_film": true
+},
+{
+"t": 53.833,
+"what": "peck",
+"x": 160.45,
+"part": 3,
+"clip": "peck",
+"on_film": true
+},
+{
+"t": 54.083,
+"what": "squat_near",
+"x": 158.07,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 54.283,
+"what": "hero land on right pan",
+"x": 155.47,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 54.5,
+"what": "leave",
+"x": 158.07,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 54.5,
+"what": "shadow",
+"x": 157.81,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 55.433,
+"what": "fall",
+"x": 161.4,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 55.617,
+"what": "land",
+"x": 161.4,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 55.767,
+"what": "stuck",
+"x": 161.4,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 55.983,
+"what": "hero swing",
+"x": 159.13,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 55.983,
+"what": "hero hit 4.5",
+"x": 161.4,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 55.983,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 56.35,
+"what": "free",
+"x": 161.4,
+"part": 3,
+"clip": "free",
+"on_film": true
+},
+{
+"t": 56.55,
+"what": "string over",
+"x": 161.4,
+"part": 3,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 56.55,
+"what": "step",
+"x": 161.4,
+"part": 3,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 56.683,
+"what": "string A3",
+"x": 160.15,
+"part": 3,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 56.683,
+"what": "ANSWER cross",
+"x": 160.15,
+"part": 3,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 56.683,
+"what": "squat_far",
+"x": 160.15,
+"part": 3,
+"clip": "squat_far",
+"on_film": true
+},
+{
+"t": 57.1,
+"what": "leave",
+"x": 160.15,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 57.1,
+"what": "shadow",
+"x": 144.0,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 58.033,
+"what": "fall",
+"x": 144.0,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 58.217,
+"what": "land",
+"x": 144.0,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 58.217,
+"what": "pan rise: he is thrown",
+"x": 155.25,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 58.367,
+"what": "fooled",
+"x": 144.0,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 58.367,
+"what": "outwitted",
+"x": 144.0,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 58.767,
+"what": "stuck",
+"x": 144.0,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 59.55,
+"what": "hero swing",
+"x": 143.92,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 59.55,
+"what": "hero hit 4.5",
+"x": 144.0,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 59.55,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.333,
+"what": "hero swing",
+"x": 142.35,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.333,
+"what": "hero hit 4.5",
+"x": 144.0,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.333,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.567,
+"what": "hero land on left pan",
+"x": 141.68,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.733,
+"what": "hero swing",
+"x": 141.68,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.733,
+"what": "hero hit 4.5",
+"x": 144.0,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.733,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 3,
+"clip": "stuck_long",
+"on_film": true
+},
+{
+"t": 60.917,
+"what": "free",
+"x": 144.0,
+"part": 3,
+"clip": "free",
+"on_film": true
+},
+{
+"t": 61.117,
+"what": "string over",
+"x": 144.0,
+"part": 3,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 61.117,
+"what": "turn",
+"x": 144.0,
+"part": 3,
+"clip": "turn",
+"on_film": true
+},
+{
+"t": 61.25,
+"what": "string A3",
+"x": 148.3,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 61.25,
+"what": "squat_near",
+"x": 148.3,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 61.667,
+"what": "leave",
+"x": 148.3,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 61.667,
+"what": "shadow",
+"x": 145.21,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 62.6,
+"what": "fall",
+"x": 145.76,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 62.783,
+"what": "land",
+"x": 145.76,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 62.933,
+"what": "counts left, 1",
+"x": 145.76,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 62.933,
+"what": "stuck",
+"x": 145.76,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 63.033,
+"what": "free",
+"x": 145.76,
+"part": 3,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 63.15,
+"what": "hero swing",
+"x": 143.49,
+"part": 3,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 63.15,
+"what": "hero hit 3",
+"x": 145.76,
+"part": 3,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 63.15,
+"what": "hitstop",
+"x": 0.03333333333333333,
+"part": 3,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 63.2,
+"what": "squat_short_near",
+"x": 145.76,
+"part": 3,
+"clip": "squat_short_near",
+"on_film": true
+},
+{
+"t": 63.45,
+"what": "leave",
+"x": 145.76,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 63.45,
+"what": "shadow",
+"x": 141.13,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 64.4,
+"what": "fall",
+"x": 142.16,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 64.583,
+"what": "land",
+"x": 142.16,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 64.733,
+"what": "stuck",
+"x": 142.16,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 65.4,
+"what": "count1, tap 1",
+"x": 142.16,
+"part": 3,
+"clip": "count1",
+"on_film": true
+},
+{
+"t": 65.6,
+"what": "string over",
+"x": 142.16,
+"part": 3,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 65.6,
+"what": "step",
+"x": 142.16,
+"part": 3,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 65.733,
+"what": "string A3",
+"x": 143.65,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 65.733,
+"what": "squat_near",
+"x": 143.65,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 66.15,
+"what": "leave",
+"x": 143.65,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 66.15,
+"what": "shadow",
+"x": 146.39,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 67.083,
+"what": "fall",
+"x": 146.32,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 67.267,
+"what": "land",
+"x": 146.32,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 67.417,
+"what": "counts left, 2",
+"x": 146.32,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 67.417,
+"what": "stuck",
+"x": 146.32,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 67.517,
+"what": "free",
+"x": 146.32,
+"part": 3,
+"clip": "free_short",
+"on_film": true
+},
+{
+"t": 67.65,
+"what": "squat_short_near",
+"x": 146.32,
+"part": 3,
+"clip": "squat_short_near",
+"on_film": true
+},
+{
+"t": 67.9,
+"what": "leave",
+"x": 146.32,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 67.9,
+"what": "shadow",
+"x": 140.84,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 68.85,
+"what": "fall",
+"x": 142.26,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 69.033,
+"what": "land",
+"x": 142.26,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 69.183,
+"what": "stuck",
+"x": 142.26,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 69.8,
+"what": "count2, tap 1",
+"x": 142.26,
+"part": 3,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 69.867,
+"what": "count2, tap 2",
+"x": 142.26,
+"part": 3,
+"clip": "count2",
+"on_film": true
+},
+{
+"t": 70.067,
+"what": "string over",
+"x": 142.26,
+"part": 3,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 70.067,
+"what": "step",
+"x": 142.26,
+"part": 3,
+"clip": "step_b",
+"on_film": true
+},
+{
+"t": 70.2,
+"what": "string A3",
+"x": 148.3,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 70.2,
+"what": "ANSWER left",
+"x": 148.3,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 70.2,
+"what": "squat_near",
+"x": 148.3,
+"part": 3,
+"clip": "squat_near",
+"on_film": true
+},
+{
+"t": 70.617,
+"what": "leave",
+"x": 148.3,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 70.617,
+"what": "shadow",
+"x": 140.68,
+"part": 3,
+"clip": "leave",
+"on_film": true
+},
+{
+"t": 71.55,
+"what": "fall",
+"x": 140.68,
+"part": 3,
+"clip": "fall",
+"on_film": true
+},
+{
+"t": 71.733,
+"what": "land",
+"x": 140.68,
+"part": 3,
+"clip": "land",
+"on_film": true
+},
+{
+"t": 71.883,
+"what": "fooled",
+"x": 140.68,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 71.883,
+"what": "outwitted",
+"x": 140.68,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 72.067,
+"what": "hero swing",
+"x": 143.06,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 72.067,
+"what": "hero hit 7.5",
+"x": 140.68,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 72.067,
+"what": "hitstop",
+"x": 0.05,
+"part": 3,
+"clip": "outwitted",
+"on_film": true
+},
+{
+"t": 72.333,
+"what": "stuck",
+"x": 140.68,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.45,
+"what": "hero swing",
+"x": 143.0,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.45,
+"what": "hero hit 7.5",
+"x": 140.68,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.45,
+"what": "hitstop",
+"x": 0.05,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.833,
+"what": "hero swing",
+"x": 143.0,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.833,
+"what": "hero hit 7.5",
+"x": 140.68,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.833,
+"what": "hitstop",
+"x": 0.05,
+"part": 3,
+"clip": "stuck",
+"on_film": true
+},
+{
+"t": 72.9,
+"what": "dead",
+"x": 140.68,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 73.433,
+"what": "hero jump",
+"x": 150.31,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 73.5,
+"what": "iron thrown",
+"x": 140.68,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 73.95,
+"what": "iron lands",
+"x": 155.6,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 74.1,
+"what": "iron thrown",
+"x": 140.68,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 74.4,
+"what": "hero land on right pan",
+"x": 157.49,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 74.55,
+"what": "iron lands",
+"x": 157.1,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 74.7,
+"what": "iron thrown",
+"x": 140.68,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 75.15,
+"what": "iron lands",
+"x": 158.6,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 75.3,
+"what": "iron thrown",
+"x": 140.68,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 75.75,
+"what": "iron lands",
+"x": 160.1,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 76.3,
+"what": "Now weigh me.",
+"x": 140.68,
+"part": 3,
+"clip": "dead",
+"on_film": true
+},
+{
+"t": 77.7,
+"what": "light",
+"x": 140.68,
+"part": 3,
+"clip": "lightly",
+"on_film": true
+},
+{
+"t": 80.733,
+"what": "gone",
+"x": 140.68,
+"part": 3,
+"clip": "light",
+"on_film": true
+}
+]
+}

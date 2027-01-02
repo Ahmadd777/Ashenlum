@@ -99,6 +99,12 @@ def HitBurn():    # laid UNDER a blow while he burns: a body a fifth lower, the 
 @sound(-19, 6, .08, .9, 3600)
 def SwingBurn():  # laid OVER his swing while he burns: the air is the other sound's work, this is the fire dragged behind the blade
     k = R(.9, 1.1); s = R(.3, .36); f = kit.fire(s, 1.4, 3); return mix((band(f, 110, 1500, 1) / np.abs(f).max() * swell(s, .05, s - .07), 1, 0), (air(s, [(0, 170), (.08, 620 * k), (s, 150)], 1.) * swell(s, .045, s - .06), .7, 0), (die(blow('hidesoft', .7 * k, .3), .07), .25, .01))
+@sound(-16.2, 6, .07, 1.0, 4600, 900)
+def FireTongue():  # his burning blow throws fire 4 units on. It is torn off the blade and FLIES AWAY: bright and near in the first .03 s, then lower, duller and quieter until it is gone at .2. The air and the blade are Attack's
+    k = R(.93, 1.07); s = .24; go = lambda a, b: slide(s, [(0, a * k), (.03, a * 1.15 * k), (.18, b * k), (s, b * .8 * k)]); f = kit.fire(s, 1.7, 2); f = f / np.abs(f).max()
+    away = np.minimum(1, t(s) / .004)[:n(s)] * np.exp(-np.maximum(0, t(s)[:n(s)] - .05) / .052)
+    rush = moving(noise(s) * .5 + chunk('sand', s, .6) * .8, go(1500, 330), go(1300, 420)); tongue = moving(f, go(900, 260), go(900, 380)); nz = lambda z: z / (np.abs(z).max() + 1e-9)
+    return mix((nz(rush) * away, 1., 0), (nz(tongue) * away, 1.1, 0), (nz(air(s, [(0, 620 * k), (.05, 480 * k), (s, 130)], .8)) * away, .9, 0), (die(blow('hidesoft', .75 * k, .2), .04), .5, 0), (die(blow('clap', .5 * k, .08, hi=2600), .012), .35, 0))
 def planks(k): return [(blow('boxlow', 1.1 * k, .35), .6, 0), (blow('log', .6 * k, .3), .8, 0), (blow('slit', .5 * k, .22), .8, 0), (blow('boxhard', .6 * k, .25), 1., 0), (blow('crack', .36 * k, .14, lo=160), .35, 0)]
 @sound(-15, 5, .2, 1.3, 5200, snap=1.1)
 def HitWood(): k = R(.9, 1.1); return mix((strike(planks(k), .5, k, 2., .14, 62, .1), 1, 0), (rec('guiro', R(.25, .33), .2, 0, 150, 2200), .28, .01), (debris(.25, 6, 'slit', 250, 2600, .3, (.6, 1.3)), .25, .02))

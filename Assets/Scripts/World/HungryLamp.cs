@@ -40,10 +40,17 @@ public class HungryLamp : Interactable {
     }
 
     protected override bool CanInteract => !lit;
-    protected override string PromptVerb => Cost > 0 ? $"{verb} (takes {Cost} life)" : verb;
+    protected override string PromptVerb => Cost > 0 ? $"{verb} (you keep {Keeps} life)" : verb;
     protected override int LifePrice => Cost;
 
-    // The number on the prompt is the number that goes.
+    // What is left, not what goes: a big number that goes sounded like all of it, and nobody dared.
+    private int Keeps {
+        get {
+            PlayerHealth health = Player != null ? Player.GetComponentInParent<PlayerHealth>() : null;
+            return health != null ? Mathf.Max(1, health.CurrentHP - Cost) : 0;
+        }
+    }
+
     private int Cost {
         get {
             PlayerHealth health = leaves > 0 && Player != null ? Player.GetComponentInParent<PlayerHealth>() : null;

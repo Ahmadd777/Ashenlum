@@ -158,6 +158,7 @@ public class MapUI : MonoBehaviour {
 
         for (int i = marks.childCount - 1; i >= 0; i--) if (marks.GetChild(i) != you) Destroy(marks.GetChild(i).gameObject);
         foreach (MapData.Mark m in area.marks) {
+            if (!string.IsNullOrEmpty(m.once) && !GameManager.Instance.HasSeenEvent(m.once)) continue;
             int room = RoomNear(area, m.at);
             // Ways out are always drawn, even in the dark: they are what a lost player is looking for.
             if (m.kind != MapData.MarkKind.Door && (room < 0 || !Known(area, seen, room, m.at) && !charts)) continue;

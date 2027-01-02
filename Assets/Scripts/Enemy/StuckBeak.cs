@@ -1,15 +1,16 @@
 using System.Collections;
 using UnityEngine;
 
-// A beak that hits nobody stays in the floor for a while, and every blow on it then counts double. So standing there and striking is the worst
+// A beak that hits nobody stays in the floor for a while, and every blow on it then counts three times. So standing there and striking is the worst
 // way to fight it, and letting it miss the best. Its pictures run here, because a blow shakes it without stopping the clock it is stuck by.
 public class StuckBeak : MonoBehaviour, IArmoured {
-    [SerializeField] private float stuckTime = 1.17f;
+    [SerializeField] private float stuckTime = 1.5f;
     [Tooltip("From the first moment of the strike: until then it can still hit")] [SerializeField] private float strikeTime = 0.28f;
     [Tooltip("Pulls itself out. It cannot warn before that is over")] [SerializeField] private float liftTime = 0.3f;
+    [Tooltip("How long its picture of being stuck runs. Stuck for longer, it holds the last one")] [SerializeField] private float pictureTime = 1.5f;
     [SerializeField] private float freeTime = 0.24f, joltTime = 0.2f;
     [Tooltip("Seconds from the hit until it may warn again")] [SerializeField] private float afterHit = 0.6f;
-    [SerializeField] private int worth = 2;
+    [SerializeField] private int worth = 3;
     [Tooltip("The last part of the warning, in which it no longer turns after him")] [SerializeField] private float commits = 0.3f;
     [SerializeField] private Animator animator;
 
@@ -20,15 +21,15 @@ public class StuckBeak : MonoBehaviour, IArmoured {
     [SerializeField] private float[] hangTimes;
 
     // When it pulls, after the beak went in.
-    private static readonly float[] Tugs = { 0.24f, 0.5f, 0.87f, 0.96f };
-    private const float Stamp = 0.82f;
+    private static readonly float[] Tugs = { 0.24f, 0.5f, 1.2f, 1.29f };
+    private const float Stamp = 1.15f;
 
     public bool Stuck { get; private set; }
     public float StrikeTime => strikeTime;
     public float AfterHit => afterHit;
     public float Commits => commits;
 
-    // The frame in which a blow last counted double, for whoever lights and sounds that blow.
+    // The frame in which a blow last counted for more, for whoever lights and sounds that blow.
     public static int DoubleFrame { get; private set; } = -1;
 
     private Rigidbody2D rb;
@@ -61,7 +62,7 @@ public class StuckBeak : MonoBehaviour, IArmoured {
                 jolted -= Time.deltaTime;
                 shaking = true;
             } else {
-                if (shaking) animator.Play("Stuck", 0, t / stuckTime);
+                if (shaking) animator.Play("Stuck", 0, Mathf.Min(t / pictureTime, 0.999f));
                 shaking = false;
                 foreach (float tug in Tugs) if (was < tug && t >= tug) SoundManager.PlayFrom(SoundId.ScavengerTug, transform.position, tug < 0.3f ? 0.6f : 1f);
                 if (was < Stamp && t >= Stamp) SoundManager.PlayFrom(SoundId.ScavengerStep, transform.position);

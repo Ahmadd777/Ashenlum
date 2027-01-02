@@ -10,6 +10,8 @@ public class SceneDoor : Interactable {
 
     private bool loading;
 
+    public string SceneToLoad => sceneToLoad;
+
     protected override void Awake() {
         base.Awake();
 

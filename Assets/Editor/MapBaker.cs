@@ -75,15 +75,19 @@ public static class MapBaker {
         foreach (CheckPoint c in Object.FindObjectsByType<CheckPoint>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Rest, c, "");
         foreach (SceneTransition t in Object.FindObjectsByType<SceneTransition>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Door, t, t.SceneToLoad);
         foreach (Throat t in Object.FindObjectsByType<Throat>(FindObjectsSortMode.InstanceID)) if (!string.IsNullOrEmpty(t.SceneToLoad)) Mark(area, MapData.MarkKind.Door, t, t.SceneToLoad);
-        foreach (SceneDoor d in Object.FindObjectsByType<SceneDoor>(FindObjectsSortMode.InstanceID)) Mark(area, MapData.MarkKind.Shop, d, "");
+        foreach (SceneDoor d in Object.FindObjectsByType<SceneDoor>(FindObjectsSortMode.InstanceID)) {
+            // Only a shop is a shop. A rope is a way out, and there is none before it has been let down.
+            if (d.SceneToLoad == "Shop") Mark(area, MapData.MarkKind.Shop, d, "");
+            else Mark(area, MapData.MarkKind.Door, d, d.SceneToLoad, d is RopeWay r ? r.Remembers : "");
+        }
         foreach (HungryLamp l in Object.FindObjectsByType<HungryLamp>(FindObjectsSortMode.InstanceID))
             Mark(area, MapData.MarkKind.Lamp, l, new SerializedObject(l).FindProperty("lampId").stringValue);
         return area;
     }
 
-    private static void Mark(MapData.Area area, MapData.MarkKind kind, Component c, string id) {
+    private static void Mark(MapData.Area area, MapData.MarkKind kind, Component c, string id, string once = "") {
         var box = c.GetComponent<Collider2D>();
-        area.marks.Add(new MapData.Mark { kind = kind, at = box != null ? box.bounds.center : c.transform.position, id = id });
+        area.marks.Add(new MapData.Mark { kind = kind, at = box != null ? box.bounds.center : c.transform.position, id = id, once = once });
     }
 
     // Where rooms overlap, the small one is the one a player would name.

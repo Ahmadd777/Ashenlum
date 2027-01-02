@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, glob
 from compare import *
 E_ = os.environ.get("EFF", os.path.join(os.path.dirname(os.path.abspath(__file__)), "Effects")) + "/"
-WIND = dict(ScavengerTell=.85, PegionTell=.80, KiwiTell=.75, WeaverTell=.80, WeigherSquat=.50, WeigherSquatShort=.25, WeigherShadow=.70, WeigherDraw=.50, WeigherDrawShort=.26, WeigherPeckTell=.38, WeigherHopTell=.40)
+WIND = dict(ScavengerTell=.85, PegionTell=.80, KiwiTell=.75, WeaverTell=.80, WeigherSquat=.50, WeigherSquatShort=.25, WeigherShadow=.70, WeigherDraw=.50, WeigherDrawShort=.26, WeigherPeckTell=.38, WeigherHopTell=.40, WeigherSquatFar=.50, WeigherSquatShortFar=.25, WeigherShadowShort=.52)
 if __name__ == '__main__':
     print('warning          wind-up  loudest at   in the last third   audible by   150 ms after the end')
     for q, w in WIND.items():

@@ -5,7 +5,7 @@ using UnityEngine;
 public class LiftBasket : MonoBehaviour, ICarries {
     public Vector2 Velocity { get; private set; }
     public bool Loaded => loadedUntil > Time.time;
-    // He stood in it a moment ago: who jumps to strike the knot still means this basket.
+    // He stood in it a moment ago: who jumps to strike the knot falls back into it.
     public bool JustLoaded => loadedUntil + 1f > Time.time;
 
     private Rigidbody2D rb;

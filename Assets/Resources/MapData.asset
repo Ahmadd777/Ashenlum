@@ -97,12 +97,15 @@ MonoBehaviour:
     - kind: 0
       at: {x: 63, y: 8.250002}
       id: 
+      once: 
     - kind: 1
       at: {x: 180, y: -41}
       id: Town
+      once: 
     - kind: 3
       at: {x: 148.5, y: -3.7}
       id: ember_bird
+      once: 
   - scene: Town
     title: The Hanging Town
     bounds:
@@ -121,17 +124,21 @@ MonoBehaviour:
         height: 78
     marks:
     - kind: 0
-      at: {x: 107.2, y: 64.25}
-      id: 
-    - kind: 0
       at: {x: 62.6, y: 39.25}
       id: 
+      once: 
+    - kind: 0
+      at: {x: 107.2, y: 64.25}
+      id: 
+      once: 
     - kind: 1
       at: {x: 218, y: 65}
       id: Glass
-    - kind: 2
+      once: 
+    - kind: 1
       at: {x: 35, y: 14.5}
-      id: 
+      id: Street
+      once: town_rope
   - scene: Glass
     title: The Glass House
     bounds:
@@ -215,24 +222,31 @@ MonoBehaviour:
     - kind: 0
       at: {x: 115, y: 50.15}
       id: 
+      once: 
     - kind: 1
       at: {x: 102, y: 12}
       id: Street
+      once: 
     - kind: 1
       at: {x: 26, y: 40}
       id: Town
+      once: 
     - kind: 1
       at: {x: 332, y: 46}
       id: MirrorLake
+      once: 
     - kind: 1
       at: {x: 166, y: 138}
       id: Sky
+      once: 
     - kind: 1
       at: {x: 216, y: 94}
       id: Bones
+      once: 
     - kind: 2
       at: {x: 55.5, y: 75.5}
       id: 
+      once: 
   - scene: Street
     title: The Drowned Street
     bounds:
@@ -272,23 +286,29 @@ MonoBehaviour:
         height: 78
     marks:
     - kind: 0
-      at: {x: 57, y: 38.25}
-      id: 
-    - kind: 0
       at: {x: 268, y: 28.750002}
       id: 
+      once: 
+    - kind: 0
+      at: {x: 57, y: 38.25}
+      id: 
+      once: 
     - kind: 1
       at: {x: -21.75, y: 11}
       id: Engine
+      once: 
     - kind: 1
       at: {x: 300, y: 29.5}
       id: Glass
+      once: 
     - kind: 1
       at: {x: 346, y: 11}
       id: MirrorLake
-    - kind: 2
+      once: 
+    - kind: 1
       at: {x: 14.4, y: 33.1}
-      id: 
+      id: Town
+      once: 
   - scene: Engine
     title: The Engine
     bounds:
@@ -321,17 +341,21 @@ MonoBehaviour:
         height: 96
     marks:
     - kind: 0
-      at: {x: 202, y: 10.250002}
-      id: 
-    - kind: 0
       at: {x: 78, y: 25.250002}
       id: 
+      once: 
+    - kind: 0
+      at: {x: 202, y: 10.250002}
+      id: 
+      once: 
     - kind: 1
       at: {x: 258, y: 82}
       id: Sky
+      once: 
     - kind: 1
       at: {x: 240, y: 11}
       id: Street
+      once: 
   - scene: Sky
     title: The Tied Sky
     bounds:
@@ -352,24 +376,31 @@ MonoBehaviour:
     - kind: 0
       at: {x: 204.6, y: 93.25}
       id: 
+      once: 
     - kind: 0
       at: {x: 66, y: 15.250002}
       id: 
+      once: 
     - kind: 0
       at: {x: 134, y: 79.25}
       id: 
+      once: 
     - kind: 1
       at: {x: 215.5, y: 91.3}
       id: Swift
+      once: 
     - kind: 1
       at: {x: 26, y: 16}
       id: Engine
+      once: 
     - kind: 1
       at: {x: 16, y: 80}
       id: Book
+      once: 
     - kind: 1
       at: {x: -29, y: 8}
       id: Glass
+      once: 
   - scene: Book
     title: The Painted Book
     bounds:
@@ -397,15 +428,19 @@ MonoBehaviour:
     - kind: 0
       at: {x: 70, y: 23.250002}
       id: 
+      once: 
     - kind: 0
       at: {x: 199, y: 63.25}
       id: 
+      once: 
     - kind: 1
       at: {x: -20, y: 18}
       id: MirrorLake
+      once: 
     - kind: 1
       at: {x: 266, y: 64}
       id: Sky
+      once: 
   - scene: MirrorLake
     title: Mirror Lake
     bounds:
@@ -433,21 +468,27 @@ MonoBehaviour:
     - kind: 0
       at: {x: 46, y: 103.25}
       id: 
+      once: 
     - kind: 0
       at: {x: 170, y: 3.250002}
       id: 
+      once: 
     - kind: 1
       at: {x: 16, y: 4}
       id: Street
+      once: 
     - kind: 1
       at: {x: 16, y: 104}
       id: Glass
+      once: 
     - kind: 1
       at: {x: 240, y: 104}
       id: Book
+      once: 
     - kind: 3
       at: {x: 147, y: 11.6}
       id: lake_lamp
+      once: 
   - scene: Bones
     title: The Bird of Bones
     bounds:
@@ -489,15 +530,19 @@ MonoBehaviour:
     - kind: 0
       at: {x: 74, y: 117.25}
       id: 
+      once: 
     - kind: 0
       at: {x: 48, y: 11.250002}
       id: 
+      once: 
     - kind: 1
       at: {x: 103.6, y: 214.4}
       id: Finish
+      once: 
     - kind: 1
       at: {x: -22, y: 12}
       id: Glass
+      once: 
   - scene: Ascent
     title: The Last Stair
     bounds:
@@ -567,12 +612,15 @@ MonoBehaviour:
     - kind: 0
       at: {x: 113, y: 47.25}
       id: 
+      once: 
     - kind: 1
       at: {x: 262, y: 46.75}
       id: Finish
+      once: 
     - kind: 1
       at: {x: -18, y: 2.75}
       id: Glass
+      once: 
   - scene: Finish
     title: Throne of Light
     bounds:
@@ -607,6 +655,8 @@ MonoBehaviour:
     - kind: 0
       at: {x: 488.55017, y: 20.551268}
       id: 
+      once: 
     - kind: 1
       at: {x: 294.89996, y: 11.199999}
       id: Bones
+      once: 

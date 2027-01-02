@@ -142,15 +142,15 @@ Accent in the warning: Scavenger draws in at .66 and throws wings and beak open 
 Distances walked: one round of Walk and of Chase is 24 dots = 1.5 units as before (1.5 u/s and 2.6 u/s). Other speed: end = 150 / speed.
 
 ## Scavenger: the bite that hits and the bite that sticks. Programmer: آدم. Sound: باسل
-Same sheet, 25 pictures more at the end; `Clips_foes.json` has the clips. Film: `scavenger_stuck.mp4` (`foes/preview_stuck.py`). NOT tried in Unity. `Scavenger/Bite` is now only the strike; the old one of 1.17 is gone.
+Same sheet, 29 pictures more at the end; `Clips_foes.json` has the clips. Film: `scavenger_stuck.mp4` (`foes/preview_stuck.py`). NOT tried in Unity. `Scavenger/Bite` is now only the strike; the old one of 1.17 is gone.
 
 | Clip | s | When |
 | --- | --- | --- |
 | `Bite` | .28 | after `Prepare`. The beak is down from .03 |
 | `Free` | .24 | it HIT: start it in the very frame of the hit, do not wait for .28. Then stand or walk. Next warning .6 s after the hit |
-| `Stuck` | 1.17 | at .28 without a hit. Every blow counts double. It must not turn or be pushed: the beak is fixed to one dot of the floor, 42.5 dots = 2.66 units ahead of its middle |
-| `StuckHurt` | .20 | a blow in `Stuck`. Start it from 0 at every blow. The clock of `Stuck` runs on underneath; afterwards `Stuck` goes on at that time: `Play("Stuck", 0, t / 1.17f)` |
-| `LiftOff` | .30 | at 1.17, also when a `StuckHurt` is still running. Then it walks on |
+| `Stuck` | **1.5** | at .28 without a hit. Every blow counts double. It must not turn or be pushed: the beak is fixed to one dot of the floor, 42.5 dots = 2.66 units ahead of its middle |
+| `StuckHurt` | .20 | a blow in `Stuck`. Start it from 0 at every blow. The clock of `Stuck` runs on underneath; afterwards `Stuck` goes on at that time: `Play("Stuck", 0, t / 1.5f)` |
+| `LiftOff` | .30 | at **1.5**, also when a `StuckHurt` is still running. Then it walks on |
 | `StuckDead` | .79 | killed in `Stuck` or `StuckHurt`, instead of `Dead`. Last picture stays (the same `dead_0`) |
 
 - Not `Hurt` or `Dead` while it is stuck: both pull the beak out. Push it by 0 there.
@@ -164,13 +164,17 @@ Same sheet, 25 pictures more at the end; `Clips_foes.json` has the clips. Film: 
 | Stuck | 0 | the beak goes INTO the floor, crumbs fly |
 | Stuck | 240 | first tug, small |
 | Stuck | 500 | second tug, wings beat (550) |
-| Stuck | 820 | a foot is stamped down in front |
-| Stuck | 870, 960 | third tug, two pulls with the wings |
-| Stuck | 1060 | the floor begins to give |
+| Stuck | 750, 910 | out of breath: the body sinks, lifts at 830, sinks again (a breath, if you like; low) |
+| Stuck | 980 | a small shove that gives nothing, no sound needed |
+| Stuck | **1150** | a foot is stamped down in front |
+| Stuck | **1200, 1290** | third tug, two pulls with the wings |
+| Stuck | **1390** | the floor begins to give |
 | LiftOff | 0 | it is out |
 | StuckHurt | 0 | blow on a stuck one: should sound different from a plain blow |
 | StuckDead | 0, 230, 330 | struck, body down, neck down |
-In the film: a starts at 0.00, b 4.50, c (nobody strikes) 7.80; then at 1/4 speed a 11.40, b 29.40, c 42.60. In a and c: bite 1.45, Stuck 1.73, LiftOff 2.90; blows in a 2.02, 2.38, 2.74. In b: bite 1.45, hit and Free 1.53.
+In the film: a starts at 0.00, b 4.50, c (nobody strikes) 7.80; then at 1/4 speed a 11.40, b 29.40, c 42.60. In a and c: bite 1.45, Stuck 1.73, LiftOff 3.23; blows in a 2.02, 2.38, 2.74. In b: bite 1.45, hit and Free 1.53.
+
+**`Stuck` is 1.5 s now, not 1.17.** .33 s are new between the second and the third tug (four pictures `gasp_0..3`, at the very end of the sheet; the 108 before them stand where they stood). Until .74 and from the stamp to the end nothing changed but the .33. باسل: `ScavengerTug` at 240, 500, 1200, 1290, `ScavengerStep` at 1150; the gap of .05 stays right. `StuckHurt` and `StuckDead` do not hang on the length. Take sheet, json AND clips. Film `scavenger_stuck.mp4` is new; `scavenger_stuck_sound.mp4` still has the old length.
 
 **Changed after the first delivery (Karim's wish):** `stuck_0`, `stuck_1` are redrawn: earth bursts up, a jolt goes through neck and wings. In `Clips_foes.json` the list of `Stuck` has other pictures at 190, 380, 430 and 690 ms, so that the burst is seen once; times and number are the same. Take sheet AND clips.
 
@@ -270,6 +274,7 @@ When the habit is hurried (rule 2) leave its sounds out. `talk` carries no event
 **Weigher** (`WeigherMore`: cw 176, ch 144, px 76, py 132, as her own sheet). Same `flipX` as when she FACES him; in `back_` the body is already drawn turned away.
 - `Next.`: her `idle_0` with flipX the other way (back to him), `back_0` 80 ms, `back_1` held to 1.5 s, `back_0` 80 ms, `idle_0` facing him. Later tries: the same inside .8 s.
 - The Fall, inside the .50 s of the squat: pan **behind** her: `aim_0` 70 ms, `aim_1` 250 ms, then `squat_1` 90, `squat_2` 90. Pan **before** her: `aim_ahead` 320 ms, then `squat_1`, `squat_2`. `aim_ahead` was not ordered: without it only one of the two pans would be told by the head.
+- **Replaced** by the last section of this file, "The Weigher's whole fight": `WeigherMore` is no longer needed.
 - Only the head tells the pan here; hit boxes (`flesh.py`) were not made for these five.
 
 **Hero:** `idle_look` pictures 4 and 6 have a new front skull (نور). Same names, sizes and times; only Hero.png and HeroHot.png are to be copied again.
@@ -342,3 +347,107 @@ Film `sleeper_near.mp4` (`people/preview_sleeper.py` runs these rules; NOT tried
 **Cutting:** `stir` and every wake may start at once from any picture of `sleep` or `listen`; the breath need not be finished. At most 8 % of her outline changes from `sleep` (into `stir` or a wake), 11 % from `listen` into a wake; steps inside `stir` go up to 15 %. Only from `stir` itself wait for the end (rule 4).
 **Scale: exactly 1.** EmberBuilder places her with `Give(... 1.15f)`: make it `1f`, or her dots are larger than everyone else's. The film shows her at 1.
 **Scene:** roots set at x 155 in the film, he strikes from 5 units to her right.
+
+## The Weigher's whole fight. Programmer: آدم. Numbers: كريم. Sound: باسل
+Film `weigher_fight.mp4` (FINAL cut, by the settled rules of كريم): 0-6 s today's fight, then the new one. Her mind is at the end of this section, **read it with كريم's 05_minds.md (b)**. `foes/preview_weigher.py`, class `She`, runs every line below; where this text and that class differ, the class is what was filmed. **NOT tried in Unity.**
+Made by `python3 foes/weigher_flow.py` (20 s), her puppet is `foes/weigher_rig.py`; with the old numbers it draws the old poses (35 of 40 dot for dot; the other five lost only what hung through the floor, or one loose dot).
+
+**Files**
+- `foes/Weigher/Weigher.png, .json` -> her old places. Cell 176 x 144, foot 76, 132, colours: as before. 536 pictures, sheet **4048 x 3456: import size must be 4096**. `take` and `throw` are gone: take them out of TownAssets.
+- `foes/Clips_weigher.json`: every clip with its pictures and **uneven times** (ms). `M.Clips` gives one time to all pictures of a clip and finds them by name: it cannot play these. Read this file instead; pictures are shared between clips.
+- `way`: units forward at the end of each picture, read between them. `struck`: twin pictures, see below.
+- `foes/Weigher/WeigherStraw.png, .json` (`python3 foes/weigher_straw.py`): splinters, cell 144 x 72, foot 72, 66: `straw_land`, `straw_hop`, `straw_skid`. In front of the pan, moving with it.
+- `foes/weigher_events.json`: 398 events of the film in seconds of the film (pauses of blows included), with x.
+
+**Three rules for everything**
+1. `Play(clip, seconds)` stretches the whole clip: every picture times seconds / `ms`.
+2. **Delete every `Squash` and `LateUpdate` stretch in Weigher.cs** (102, 105, 149, 166, 188, 196, 212, 225): weight is in the pictures now, both together would be double. `Trail()` stays.
+3. The box that hurts opens with the first picture of `scoop`, `peck`, `land`, `hop_land`, never before; `facing` flips at the first picture of a turn. Inside a `turn`, `draw_turn`, `peck_turn`, `back_turn` her body is still drawn turned away: draw with the NEW facing from the start.
+
+**Clip per moment**
+| Moment (line in Weigher.cs) | Clip | Seconds |
+| --- | --- | --- |
+| Between strings, `Rest()` (.28 / .20 / .12) | he is behind her: `turn` in min(rest, .14). What is left over .05: `step`, `step_b` in turn, x += facing * `way`, clamped with `Inside`. She never plays `idle` in a fight | as they are |
+| Fall, squat (103) | the pan is fixed at this moment. On her own pan: `squat_near`; the other: `squat_far`. She has to turn for it: the same name + `_turn`, with the NEW facing from the start. Second Fall of A3: `squat_short_near`, `squat_short_far`, + `_turn`. (`squat`, `squat_ahead`, `squat_behind` still exist and are these.) | .50 .45 .41 / .25 |
+| leaves (109-117) | `leave`. y = floor + 22 * (t / .42)^1.35. Shadow is there from the first moment | .42 |
+| falls (132-144) | `fall`, as today | .17 |
+| lands (149-150) | `land`, box .12, `straw_land`, then | .15 |
+| stuck .9 (153) | `stuck` (three tugs, each stronger), then `free`; after a counted Fall `count1` or `count2` instead | .55, .20 / .30 |
+| stuck 2.8, he was thrown | `stuck_long` twice, `free` | 2 x 1.225, .20 |
+| stuck .12 (A2) / .22 (A3) | `free_short` .12 / `stuck` for .10, then `free_short` .12 | |
+| Sweep, first (164) | `draw`. If he is behind her: `turn` .10 first, taken OUT of the same warning | .50 .45 .41 |
+| Sweep, later, or after a Fall or hop | he is before her: `draw_short`; behind her: `draw_turn`, low, she does not get up | .27 / .25 |
+| sweeps (167-178) | `scoop` in **.24 whatever the way is**: x = start + (end - start) * way(t) / 8.625, so she pushes off, races and brakes instead of 36 at once. Shortest way: from the rim she has less to run and is slower | .24 |
+| between sweeps (179) | `brake`, `straw_skid` at its start | .08 |
+| opening (180-181, 237-238) | `spent`. At .70 she gathers: wings up, head up. Its name switches `contact` off by itself | .90 |
+| Pecks (222-236) | `peck_draw`; `peck`; `peck_next`; `peck_b`; `peck_next_b`; `peck`. He got behind her: `peck_turn` instead of the `next`. x by `way`, 2.375 each | .38 .11 .27 .11 .27 .11 |
+| Hop (189-214) | `hop_tell`, `hop`, `hop_land`, `straw_hop`; then the SHORT warning of the string | .40 .48 .12 |
+| Part change | `cry`; shake at .23, stamps at .70 and .94 (`straw_hop`, small shake); sway from .94 of part 3 | 1.20 |
+| Start | `back` with facing away from him (her face towards the hall: -1 in the film), `back_turn`; her 4 weight on the pan at **.36** of it. Later tries: `back` from 940 ms on | 1.50, .60 |
+| End (258-264) | she turns to the OTHER pan, `dead`; at .6, 1.2, 1.8, 2.4 one iron leaves her bill and flies .45 s in an arc (`iron.png`, one turn, 5.5 high) onto the other pan, 4.4, 2.9, 1.4 before its middle and .1 past it. Her weight -1 when it leaves, +1 on the other pan when it lands: the scale does the rest | 3.0 |
+| goes (265) | after the words `lightly`, she leaves the pan at .30 of it; then `light` in a loop, speed 1 + 3.6 t, at most 9, until she is out of the picture | .79, loop |
+| Asleep, waiting | `idle` | 2.8 loop |
+Old names still there: `idle walk squat rise fall stuck free draw scoop lift stagger cry dead light`. `rise`, `lift`, `stagger`, `walk` are made of the new pictures.
+
+**When a blow lands on her** in `spent`, `stuck`, `stuck_long` (also under `lift`, `stagger`): for .09 s show `struck[i]` instead of `frames[i]`. The clip's clock runs on; nothing waits. Elsewhere only the white flash as today.
+
+**Boxes.** Landing 5 x 2.4, sweep 4.4 x 1.6 at 3.2: unchanged, the bill reaches as far as the box. Run `flesh.py` again for what can be hit: it goes by the pictures. In `STRIKES` her line must be `'Weigher': ('scoop', 'peck_0', 'peck_1', 'peck_2', 'peck_b')`, or the pecks do not hurt: today they are `scoop` pictures. `peck_draw`, `peck_next`, `peck_turn` must not be in it.
+
+**For كريم, measured in this film, nothing changed by me**
+- She is out of the picture 13 % of the fight, .85 s at the longest. He needs .79 s from her leaving until he stands on the other pan if he runs at once and lets the jump go; with .22 s of reaction 1.01. Holding the jump to the end costs 1.3 s and **misses the 1.29 by a hair**: this may feel unfair, please look at test 6.
+- **Settled: from leaving to landing 1.29 / 1.12 / 1.10 s by part.** That is `leave` .42, then out of sight .70 / .53 / .51, then `fall` .17. **No clip changed its length**, only the time she is out of sight. The shadow lies still for the last .62 in part 1 and .50 in parts 2, 3 and in the second Fall of A3, landing counted from. (The films before this one held it still .17 longer than they said.)
+- After a hop onto his pan the pan sinks up to 6 units while he is in the air: a full jump lasts longer and he comes down in the third sweep of B3. A short jump clears it.
+- The irons now fly onto the other pan, so the scale obeys itself. They lie on the RIGHT pan, as your page says, only if she dies on the left one. If Full Weight needs them on the right always: let her hop left first when she is on the right.
+
+**Not in the film's sum:** her body hurting him (`contact`, 12), healing, dash, walls. Her life is the real 135; he comes in cracked (64 of 100).
+
+### Her mind, between the strings. For آدم
+`She.fall`, `pit`, `choose` in `preview_weigher.py` are the rules as filmed.
+- **Second 0 of the squat fixes everything:** pan, side shift, clip. Which way she faces: `far` always to the gap. `near`: to him if he is on her pan; if he is on the other one, AWAY from the gap, or to the middle of her pan when she stands more than 2 outside it.
+- **Shadow:** he is not on the wanted pan: middle of it. Step-answer: it lies 1.5 beside him from the moment it appears, not only when it stops, so he can see it. Less than 2.0 of pan free on the other side: no shift.
+- **`count1`, `count2`** (.30, exactly in place of `free`; the stuck time before it stays .55, so nothing is taken from him). Rings: `count1` at 110 ms, `count2` at 60 and 114 ms. A blow landing on her in these clips: sparks yes, white flash NO, it hides the sign.
+- **The irons swing on:** when the count clip ends lay `foes/Weigher/WeigherIrons.png` (`irons_one_0..21`, `irons_two_0..21`, 35 ms each, cell 112, middle 56, 56) over her at `belt[name of her picture]` (Weigher.json, dots in her cell, flipped with her), whatever she plays, .77 s. Made by `python3 foes/weigher_irons.py`.
+- **`outwitted`** .40, straight after `land`, then `stuck` / `stuck_long` for what is left. It has `struck` pictures like `stuck`.
+- Any string may follow any other: all enders (`free`, `count1`, `count2`, `spent`) end in her standing pose, all starters begin from it. Measured for every pair: her middle moves 11.5 dots at most from the last picture to the first.
+
+**For كريم: two holes in the page, filled in the film like this, please confirm**
+**Settled by كريم since, and filmed so:** always two clangs, never less; seen through in A3 = the second Fall is left out; after a hop two sweeps, not three; her second line is `Not heavy enough. You must leave.` The two points below are how the questions stood.
+1. In part 2 she counts 1 (one clang); part 3 begins and needs only 1: she would answer without ever having struck two irons. Against your own rule 4. In the film she answers only if her last tap was a double one.
+2. A3, first Fall is an answer and he sees through it: the page does not say what happens to the second Fall. In the film the string ends there and she is stuck 2.8 / 1.4; otherwise in part 3 seeing through her would never pay. He falls for it: the second Fall comes as usual.
+
+**Is .30 enough for the tap?** For two sounds yes, for the eye alone no: the irons are out for .13 s in `count2`. With the swing going on over the next clip it is about .5 s, one can see it. Who plays without sound will still miss it at times. If سلمى's test 5 fails, .40 before anything else, in place of .10 of the rest after it.
+
+**باسل, final times in the film (they replace all older ones):** 8.32 squat_far; 12.95 count1, tap 1; 15.48 squat_near; 20.10 count2, tap 1; 20.17 count2, tap 2; 22.40 part 2; 28.80 ANSWER cross; 28.80 squat_far_turn; 30.60 he fell for it; 36.60 squat_near; 39.00 count1, tap 1; 39.42 squat_far; 45.47 squat_near; 47.85 count2, tap 1; 47.92 count2, tap 2; 48.12 part 3; 49.48 hop_tell; 49.88 hop; 50.37 hop_land; 54.08 squat_near; 56.68 ANSWER cross; 56.68 squat_far; 58.37 fooled; 58.37 outwitted; 61.25 squat_near; 63.20 squat_short_near; 65.40 count1, tap 1; 65.73 squat_near; 67.65 squat_short_near; 69.80 count2, tap 1; 69.87 count2, tap 2; 70.20 ANSWER left; 70.20 squat_near; 71.88 fooled; 71.88 outwitted; 72.90 dead; 73.50 iron thrown; 73.95 iron lands; 74.10 iron thrown; 74.55 iron lands; 74.70 iron thrown; 75.15 iron lands; 75.30 iron thrown; 75.75 iron lands; 80.73 gone. The others are in `weigher_events.json`. Three pieces (strings C3 and B3 each time, 6.9 s each) are cut out of part 3 at the dark blinks: music has to run over them.
+
+**Program tests 1-3 of 05_minds.md (d)**, `python3 foes/test_weigher.py 1|2|3 [seed]`, with always-2, 20 fights each, his reaction .17-.28 s, whole or cracked:
+| Test | Answers | Against the rules |
+| --- | --- | --- |
+| 1 always crosses | 65 (2-4 a fight) | 0: none in part 1, two clangs before every one, never two running |
+| 2 always steps left | 64 (2-4 a fight) | 0: shadow 1.5 to the left of him, 2.0 or more of pan free on the right. With the shorter times he is now hit in 49 of them if he never learns (before: in none) |
+| 3 falls for every answer (half crosses, a quarter each steps left, right), then reacts .25 s after the shadow lies still | 117 in two runs, with .50 of still shadow | 0 hits: every one could be saved |
+
+One thing for آدم: the landing hurts for .12 s. Who saves himself and runs straight back in to strike is caught by it. That is as it should be, but the box must not stay open longer. Rules of the simulator, not of Unity.
+
+## The tongue of fire (burning only). Programmer: آدم. Sound: باسل. Numbers: كريم
+Film `fire_tongue.mp4` (runs the rules below, `preview_tongue.py`). NOT tried in Unity. Made by `tongue_fx.py`, which reads `HeroHot` for the places: run it after `hero_flow.py`.
+
+**`FireTongue`** (pivot px, py = the start). Every tongue 50, 35, 40, 55 ms = .18 s, full 64 dots in the first picture.
+
+| Blow | Move |
+| --- | --- |
+| strike / strike2 / strike3, also `_run` and every weapon | `side1` / `side2` / `side3` |
+| up / down | `up` / `down` (already turned: never rotate them) |
+| at a wall | `splash` 45, 55, 70 ms, wall on its right. Left wall: flipX. Ground: turn 90 clockwise. Ceiling: 90 the other way |
+| the tongue alone touches a foe | `lick` 45, 50, 60 ms on him, instead of any `Hit` |
+
+**Start:** `tongue_places.json`, as `places.json`: picture 0 of the blow, plus `hip[i]` of `layers.json`, foot point, y down. Sword: side 47,-19; up 0,-55; down 0,15. The side height is the height of his transform, where `ThrowLance` has its box. Looking left -1 - x and flipX.
+**It stays in the world** from the first frame. Never a child of the hero, not ended by a dash, a hurt or a landing. It stops with the clock when the blade's pause stops it.
+**Wall:** ray from his middle, as in `ThrowLance`. L = dots from the start to the wall. L under 64: cut the sprite's rect at L dots from the start (`cut()` in `preview_tongue.py`; `Sprite.Create` with a smaller rect), a picture that begins beyond L is not shown, and `splash` at the wall in the same frame. L of 0 or less: `splash` alone. No set of lengths is needed.
+**Order:** hero and arc over the tongue, tongue over the foes. **Did the blade itself touch somebody: tongue UNDER the foes.**
+**Goes (settled by كريم):** an ordinary burning blow starts no `HitHot` at all, neither `hit` nor `embers`; the plain `Hit` with its orange chips stays, so that the contact is seen. `HitHot` only with `HitDouble`. The film still shows `HitHot hit`. The tongue adds no pause and no shake.
+**Hurts (settled by كريم): 1**, not 2, for the first **.085 s** (its two pictures at full length), each foe once, and only whom the blade did not touch. The film says 2.
+**Lumen Spear (settled):** no longer picture. It shows this tongue for the first 4 units and its old streak to the end, with its own damage.
+
+**Dry brush: use نور's**, set into the place at x 161.9 to 166.1. Ours lies in `hero/unused/` and is not for the game; the film shows ours.
+
+**For باسل**, from the key: tongue 0 to .18, loudest 0 to .05, torn at .085, splash at 0 (same frame). Brush: catches 0, whole .19, full .27, dies 1.35, out 1.59 (three rounds).

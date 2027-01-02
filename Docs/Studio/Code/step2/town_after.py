@@ -29,6 +29,11 @@ for s in town['solids']:
     x, lo, _, hi = s['line']; h = round((hi + .5 - lo) * 16); im = Image.new('RGBA', (16, h)); im.paste(top, (0, 0))
     for y in range(32, h - 13, 64): im.paste(net.crop((0, 0, 16, min(64, h - 13 - y))), (0, y))
     im.alpha_composite(foot, (0, h - 16)); name = f'upright_{int(x)}'; im.save(T + name + '.png'); rest.append(dict(file=name, at=[x - .5, lo], order=0, follow=0.)); ends += 1
+# The one who fell, in the net at the far end, and what it carried. In front of it and behind him, so the net goes one back.
+for i in range(2): shutil.copyfile(A + f'Town_end/fallen_{i}.png', T + f'fallen_{i}.png')
+[x for x in rest if x['file'] == 'upright_125'][0]['order'] = -1
+rest.append(dict(file='fallen_0', at=[122.625, 7.5], order=0, follow=0., frames=['fallen_0', 'fallen_1'], seconds=.7))
+town['things'].append(dict(kind='money', id='town_money_3', what='15', x=121.8, y=8.1))
 # One place to come back to between the arrival and the market's far end.
 back = [t for t in town['things'] if t['kind'] == 'return']; assert len(back) == 1; back[0].update(x=36., y=13., zone=[-.5, 74.5, 5., 17.5])
 json.dump(town, open(P, 'w', newline='\n')); print('town:', len(rest), 'pictures,', ends, 'upright nets')

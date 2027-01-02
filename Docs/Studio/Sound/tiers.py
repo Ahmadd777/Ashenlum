@@ -9,7 +9,7 @@ TIER = ('whole', 'cracked', 'burning'); STEP = (.45, .41, .38)     # .40 / .36 /
 def one(row, i, swing=None):
     """all layers in one frame; take i of each. swing: seconds the swing starts before the blow"""
     xs = [(read(G[q][(i * (1 + 2 * k) + k) % len(G[q])]) * bank.volume(q), 0. if swing is None else swing) for k, q in enumerate(row)]
-    if swing is not None: xs += [(read(G[q][i % len(G[q])]) * bank.volume(q), 0.) for q in (('Attack', 'SwingBurn') if 'HitBurn' in row else ('Attack',))]
+    if swing is not None: xs += [(read(G[q][i % len(G[q])]) * bank.volume(q), 0.) for q in (('Attack', 'FireTongue') if 'HitBurn' in row else ('Attack',))]
     y = np.zeros((max(int(a * SR) + len(x) for x, a in xs), 2)); [y.__setitem__(slice(int(a * SR), int(a * SR) + len(x)), y[int(a * SR):int(a * SR) + len(x)] + x) for x, a in xs]; return y
 def string(rows, gap, swing=.05, pad=1.):
     y = np.zeros((int((gap * len(rows) + pad) * SR), 2))

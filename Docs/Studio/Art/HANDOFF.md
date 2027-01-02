@@ -182,3 +182,16 @@ Judged on `Docs/Studio/Test/real_screens_3`. Composed on those screens, not yet 
 - Exactly one button is chosen at all times, `Continue` at the start (`New Game` if there is no save, then `Continue` is disabled). Mouse over a button chooses it, so mouse and gamepad never light two. The change is at once, no fading.
 - Pressed: plate `pressed`, word 1 dot lower, for 90 ms, then act.
 - The same buttons and the frame serve the pause panel: frame 240x192 from (200, 84); heading in `letters_big`, centred on x 320, capitals from y 104; `rule` at (260, 132); buttons at 150, 184, 218. See `dima/letters/real3_before_after.png`.
+
+# Tenth delivery: the town after round 4, settled with كريم, 2027-01-02
+Composed on the newcomer's screens, not yet seen in Unity. See `samer/Town_end/look.png`.
+- **Shop square on the map (code):** there is no shop in the town. The square stands on the rope to the Street (35, 13), because `MapBaker` marks every `SceneDoor` as a shop, and `RopeWay` is one. A `RopeWay` gets the mark `Door` (way out), drawn only once its event (`town_rope`) has been seen: `MapUI` draws doors even in the dark, so it needs that check. `Shop` only for a `SceneDoor` whose `sceneToLoad` is `Shop`. Bake the map again.
+- **Boarded doors, only replace:** `samer/Town/house_wicker.png`, `market.png`, same names and sizes. Rule for the town: a curtain or a light only where he can enter or someone answers.
+- **The one who fell** (`samer/Town_end/fallen_0, fallen_1`, 700 ms each, `place.json`): lower left corner (122.625, 7.5), in front of `upright_125`, behind him, no collider, no prompt. `town_after.py` copies only `samer/Town`, so add this folder and the piece there.
+- **15 sparks** on the lower net between x 121.1 and 122.6, taken once (`town_money_3`).
+
+# Eleventh delivery: the wick and the dry brush, for part (i) of `Design/04_hook.md`, 2027-01-02
+**Goes in together with the tongue of fire, NOT before, and not in the next build** (كريم). Composed on real screens, not seen in Unity.
+- **Wick on the life bar** (`dima/life/Wick.png`, `.json`; see `wick_look.png`, `wick.gif`): takes the place of the notch at 33 %. Mark at dot (58, 13) of the screen, for today's bar and for the later ember bar. Life above: `cold`. The pictures `near_0, near_1` are NOT used (كريم): only cold and burning. Falls to the mark or below: `catch` once, then `burn` in a circle. Healed above it: `out` once, then `cold`.
+- `catch` starts in the same frame in which his own flame jumps, with one shared sound, `FlameUp`; `out` goes with `FlameDown` (يزن). Alone it is hardly seen by someone who looks at the hero: ديما and نور both say so.
+- **Dry brush** (`samer/brush/`, places and times in `brush.json`; see `look.png`, `brush.gif`): `brush_cold` lies there until a burning blow or the tongue touches it. Then hide it and show the three tufts, the struck side first, 150 ms apart; `burnt_2` stays, also after coming back to the scene. Hurts nobody, stops nobody. 1.86 s. Needs the swords at x 160.5 (seventh delivery).

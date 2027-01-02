@@ -21,7 +21,7 @@ Each sign must be there **in the same frame** as the thing it belongs to. Nothin
 |---|---|---|---|
 | **Blow:** damage, rate, reach (stay) | 2, 1, 1 | 3, 1.1, 1.1 | 5, 1.2, 1.25 |
 | Arc and blade | pale bone, as now | pale, hot edge on the outer rim | **gold core, orange rim, both blade and arc** |
-| Spark where it lands | `Hit`, white chips | `Hit` with orange chips | `HitHot`: tongues thrown the way of the blow; embers fall .5 s |
+| Spark where it lands | `Hit`, white chips | `Hit` with orange chips | `Hit` with orange chips, as cracked; `HitHot` **only with the double blow** (with the tongue of (i) it hid the struck foe: يزن) |
 | Pause on a hit (now .05) | **.03** | .04 | .05 |
 | Pause on a kill (now .08) | .06 | .07 | .09 |
 | Shake on a hit (kill +1) | 1 | 2 | 3.5 |
@@ -66,12 +66,13 @@ The pause stops the clock on which the next blow waits, so it eats his speed: wi
 | the Weigher | each tier he loses, his blows on her stuck back are 3, 4, 8 | the nearer she has him, the nearer she is |
 
 **The bird, new price.** Whole road must lead to burning, not to the silent middle:
-- More than 30 life: takes everything over 30. Whole: `Wake the bird (takes 70 life)`. In `HungryLamp`: `price` 70, `leaves` 30; the prompt then counts by itself.
+- More than 30 life: takes everything over 30. In `HungryLamp`: `price` 70, `leaves` 30.
+- **The prompt says what he keeps (round 4):** `Wake the bird (you keep 30 life)`. "Takes 64 life" was heard as "maybe all of me". The number is his life less `Cost`. On the bar the part that goes blinks, as now; **the part he keeps stands still and bright**. Nothing is hidden: both are in the picture at once.
 - **30 or less: takes 20, never the last point** (21 and more: 1 to 10 left). That is exactly what both testers liked best. One new line in `Cost`. At 1: takes nothing.
 - Who dies behind the roots stands up at the hearth, the bird stays awake, the roots stay burnt. To be counted: see test 7.
 - 03 (c) holds otherwise: control back at 2.2 s, `FlameCatch` at 2.2. "Burning pictures for one second" is out: he now really burns.
 
-**The words `Less life. Harder blows.` leave the road.** `hook_seen` is still raised where it was. Budget 196 of 200. They come back at the same place only if test 1 fails twice, and only after the signs were made bigger once.
+**The words `Less life. Harder blows.` leave the road.** `hook_seen` is still raised where it was. Budget 197 of 200 (one word more in the price). They come back at the same place only if test 1 fails twice, and only after the signs were made bigger once.
 
 ## (f) Who makes what
 | Who | What |
@@ -91,6 +92,7 @@ Never name the hook in a player's brief, never ask "did you notice". Ask after t
 | # | Who | How | Passes when |
 |---|---|---|---|
 | 1 | newcomer, fresh save | "What did the bird do to you?" then "When do you hit hardest?" | he says by himself: less life / when the flame is big. No words were shown (checklist 4) |
+| 1b | newcomer | after the town's fire (he is whole again and has struck once): "What is different about your blow now?" then "How would you get it back?" | he names the fire unasked; the second answer is about less life, not "the bird gave it to me" |
 | 2 | newcomer | three stills: whole, cracked, burning, unnamed, bar cut off. "In which does he hit hardest? In which is he nearest to death?" | the burning one, twice |
 | 3 | newcomer | a 2 s clip of one blow whole and one burning, **hero covered** | says which is heavier, from the blow alone |
 | 4 | same | the same clips, sound only | the same |
@@ -104,6 +106,33 @@ Never name the hook in a player's brief, never ask "did you notice". Ask after t
 | 12 | newcomer | at 20 life or less: "How many more blows can you take?" | "one", with no screen edge |
 
 A player who is a program does not feel. 1 to 4 show whether it can be **read**; whether it is a joy only Ahmad can say.
+| 13 | newcomer, brief says nothing | stands before the sleeping bird. Afterwards: "Did you think you might die of it?" | no; and he pays at his first or second visit |
+| 14 | expert | the Weigher, burning from start to end, only from a distance; then close | close is at least twice as fast. If not: tongue shorter, 3. If nobody ever uses it at 1: try 2 |
+
+## (i) Round 4: a different blow, not a bigger one
+Three rounds, three newcomers, one answer: no difference. Heavier blows were in the last time. تالا even killed the bird in one turn and did not wonder. Two reasons:
+- **Nobody compares a number with a number of three minutes ago.** He has to see something his blow could not do before.
+- She read the flame rightly: little life. What is missing is only the other half: *what it gives him*.
+
+**So: burning, every blow throws a tongue of fire.**
+| | |
+|---|---|
+| When | burning only (33 % and less). Whole and cracked: nothing, no half version |
+| Shape | starts at the tip of the arc, in the same frame, **4 units** further, .7 thick, same way as the blow (side, up, down); .18 s to be seen. Goes through foes, ends at a wall |
+| Hurts | **1**, and only whom the blade did not touch. At 2 he would do about 6 a second from a safe distance, more than a whole man close up (5): fights would be won standing far off. At 1 it is 3, against 15 with the blade. It is there to be seen and to reach, not to win |
+| How long | the **.085 s** it stands at full length, each foe once. `ThrowLance` looks only once today: look at every physics step, as the blade does |
+| Does not | count three times on a stuck beak, throw him up when he strikes down, hold him back a single frame |
+| Does | cut the knot, ring bells, burn roots, once they are warm, make dry things catch |
+| Code | it exists: `PlayerCombat.ThrowLance`, today only for the Lumen Spear. Base length 4 and fixed damage 1 for the hero with every weapon. The spear keeps its own 6 and half the blow (2-3) instead, so it stays worth buying; it shows the tongue for the first 4 and its old streak to the end. No longer picture is drawn until somebody can get the spear on the road we test |
+
+**What he learns by himself, in this order:** he pays, the bar falls below the notch, the flame jumps; his next key throws fire. He rests: the first blow is dry again. That loss is the lesson, more than the gain. Wounded later he has it back, and now he knows why.
+
+- **A wick stands on the life bar at the 33 mark** (نور: about 9 wide, 10-12 high, on the upper edge; inside the bar it is lost). Above 33: cold and black. Below: it burns. It flares once, **in the same frame as the flame on his head jumps and with the same `FlameUp`**; the ear ties the two. Out again with `FlameDown`. Two states only, no warning state. This is the only thing that ties the fire to his life and not to the bird, so it comes together with the tongue (نور).
+- **Something to throw it at:** three tufts of dry brush on the floor, x 162-166, between the roots and the last bird. The first tongue sets them alight one after the other, about 2 s, then black stubs (picture only, hurts nobody). It lies there grey when he comes the first time.
+- **A reason to want it:** later, in step 4, one dead lamp in the town across a gap of 4 that only thrown fire lights. Not on the way, pays sparks.
+
+**Order:** tongue and wick together, before the light rings and the cinders. With the old streak picture it can be tried in a day; a good picture comes only if test 1b passes. If 1b fails as well, the four words come back.
+**Guesses:** 4 units and damage 1 are first tries. The films (`fire_tongue.mp4`, `.mp3`) are drawn and not tried in Unity. Swing and tongue are 4.7 dB louder than the dry swing, three times a second: ask whether it tires. What it does to the length of fights is not computed; test 14 looks at it.
 
 ## (h) Not verified
 Times come from `fight.py`, a sum with the man as a point. Pauses, shakes and light are first tries. That a fair share survive E5 at 30 life is a guess.

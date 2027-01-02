@@ -6,6 +6,8 @@ public class RopeWay : SceneDoor {
     [SerializeField] private string remembers;
     [SerializeField] private SpriteRenderer rope;
 
+    public string Remembers => remembers;
+
     private bool Down => GameManager.Instance != null && GameManager.Instance.HasSeenEvent(remembers);
 
     protected override void Awake() {

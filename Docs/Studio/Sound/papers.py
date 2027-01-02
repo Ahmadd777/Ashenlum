@@ -78,15 +78,15 @@ TextOpen*|DialogueManager.StartDialogue, after SetActive(true)
 TextNext*|DialogueManager.HandleAdvance, a new sentence
 TextClose*|DialogueManager.EndDialogue
 HitUnder*|cracked: under ANY blow of his, in the same frame (table "Less life, harder blows")
-WeigherTurn*|Enter(), 1.5 s after "Next.": she turns and puts her feet down
-WeigherSquat*|WARNING. Drop(), first fall of a string, instead of BruteTell. 0.50 s
-WeigherSquatShort*|WARNING. Drop(), every later fall. 0.25 s
+WeigherTurn*|`back_turn` 0, 1.5 s after "Next."
+WeigherSquat*|WARNING. `squat_near`, `_turn`: up and down on her own pan. 0.50 s
+WeigherSquatShort*|WARNING. `squat_short_near`, `_turn`. 0.25 s
 WeigherLeave*|she leaves a pan (Drop and Hop), instead of MatriarchGust
-WeigherShadow*|WARNING. Drop(), when she is out of the picture and the shadow shrinks. 0.70 s
+WeigherShadow*|WARNING. part 1, `leave` + .42, out of sight .70 s
 WeigherFall*|Drop(), clips.Play("fall"), instead of MatriarchDive. 0.17 s
 WeigherLand*|Drop(), scales.Slam, instead of BossSlam
-WeigherStuck*|when she is stuck, and again every 0.9 s until she is free
-WeigherFree*|clips.Play("free")
+WeigherStuck*|`stuck` 0, .55 s, three tugs
+WeigherFree*|`free` 0, not `free_short`
 WeigherDraw*|WARNING. Scoop(), first of a string, instead of EnemyTell. 0.50 s
 WeigherDrawShort*|WARNING. Scoop(), every later one. 0.26 s
 WeigherSweep*|Scoop(), clips.Play("scoop"), instead of MatriarchDive
@@ -144,17 +144,30 @@ KiwiSkid*|`Kiwi/Skid`, first frame (the speed becomes 0)
 KiwiPeck*|`Kiwi/Peck` at 0, .34 and 1.10 s, `Kiwi/Skid` at .72 s: every `peck_0`, the bill is on the floor in it
 KiwiTurn*|`Kiwi/Turn`, first frame (flipX)
 ScavengerStuck*|its bill misses and goes into the floor: `Scavenger/Stuck` 0 ms, never with `Free`
-ScavengerTug*|`Scavenger/Stuck` 240 (loudness .6), 500, 870, 960 ms; not while `StuckHurt` runs
+ScavengerTug*|`Scavenger/Stuck` 240 (loudness .6), 500, 1200, 1290 ms; not while `StuckHurt` runs
 ScavengerFree*|`Scavenger/LiftOff` 0 ms. Not with the clip `Free`: there it was never stuck
 HitDouble*|a blow that counts double, INSTEAD of HitDealt, HitBone, ...Heavy, ...Last, and Kill. HitUnder or HitBurn under it by tier
 HitBurn*|burning: under HitDealt, Kill, HitDouble (and HitBone, HitWood, HitStone, ...Last), same frame
-SwingBurn*|burning: together with the swing of any weapon
+SwingBurn*|NOT USED since round ten: FireTongue. Keep the id
 FlameUp*|he falls a tier: first picture of the bigger flame
 FlameDown*|healing lifts him a tier: first picture of the smaller flame
 BurnAway*|a burning blow kills (not a boss): same frame, 1.2 s with the loose cinders
 SleeperBreath*|own looping source on the clock of `SleepingBird/sleep` and `listen`, he within 14 units. Volume by distance
 SleeperTwitch*|`SleepingBird/twitch` 0 and `stir_again` 0
-SleeperStir*|`SleepingBird/stir` 0, in the frame of the first blow on shut roots. Once'''
+SleeperStir*|`SleepingBird/stir` 0, in the frame of the first blow on shut roots. Once
+WeigherCount*|HER SIGN. `count1` 110 ms: one
+WeigherCountTwo*|HER SIGN. `count2` 60 ms: two, both taps in one file
+WeigherOutwitted*|`outwitted` 0. Land, PanRise and music step back with it
+WeigherSquatFar*|WARNING. `squat_far`, `squat_far_turn`: she jumps to the other pan. 0.50 s
+WeigherSquatShortFar*|WARNING. `squat_short_far`, `_turn`. 0.25 s
+WeigherShadowShort*|WARNING. parts 2 and 3, out of sight .53 and .51 s
+WeigherStep*|`step`, `step_b` 240 ms
+WeigherTurnQuick*|`turn` 0, not with a warning in the same frame
+WeigherSpent*|`spent` 0
+WeigherGather*|`spent` 700 ms
+WeigherStuckLong*|each round of `stuck_long`, 0
+IronLand*|`dead`: 450 ms after each iron thrown
+FireTongue*|burning: with the swing, same frame, instead of SwingBurn'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

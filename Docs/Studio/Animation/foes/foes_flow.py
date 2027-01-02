@@ -113,6 +113,9 @@ stick = [enters({-23: 1, -22: 3, -21: 2, -20: 5, -19: 8, -18: 6, -17: 3, -16: 4,
  held(2, **{**SLACK, 'bob': 6, 'tilt': -17, 'ha': -37, 'lean': 2}), held(2, ((-9, 4), (2, 6)), **T2), held(2, ((-11, 6), (3, 8)), **{**T2, 'ha': -47, 'lean': -7, 'wings': 1., 'tilt': 1, 'bone': 4}),
  held(2, **{**SLACK, 'bob': 7, 'tilt': -18, 'lean': 2, 'near': (15, 5), 'wings': .5, 'ha': -38}), held(3, ((-10, 5), (2, 8), (-4, 3)), **{**T3, 'bob': 3, 'tilt': -2, 'lean': -3, 'ha': -48, 'wings': .7}),
  held(3, ((-12, 7), (3, 11)), **T3), held(3, ((-9, 3), (1, 7)), **{**T3, 'wings': .45, 'ha': -52, 'lean': -7, 'bone': 6}), held(3, ((-8, 7), (-13, 4), (3, 6), (-3, 12)), **{**T3, 'ha': -62, 'bob': 0, 'tilt': 12, 'lean': -9, 'wings': 1.05})]
+# between the second and the third tug: out of breath. It hangs on its own beak, the body sinks and lifts, it looks at him; then a small shove that gives nothing
+gasp = [held(2, **{**SLACK, 'bob': 8.5, 'tilt': -14, 'lean': 1, 'ha': -36, 'wings': .28, 'bone': 26, 'sway': -4, 'eye': EYE}), held(2, **{**SLACK, 'bob': 5, 'tilt': -7, 'lean': -2, 'ha': -42, 'wings': .46, 'bone': 12, 'sway': 1, 'eye': EYE}),
+ held(2, **{**SLACK, 'bob': 8, 'tilt': -12, 'lean': 0, 'ha': -37, 'wings': .32, 'bone': 22, 'sway': -2, 'eye': PALE}), held(2, ((-8, 4),), **{**T1, 'bob': 4, 'tilt': 2, 'lean': -6, 'ha': -50, 'wings': .42, 'bone': -8, 'sway': 3, 'eye': PALE})]
 # struck while it hangs there: the body is thrown back and up, the neck whips, the beak does not leave the floor
 jolt = [held(2, ((-10, 8), (2, 9), (-5, 12), (-14, 5)), **{**T2, 'ha': -65, 'bob': 2, 'tilt': 15, 'lean': -10, 'near': (11, 3), 'wings': .9, 'gape': 0., 'eye': None, 'sway': 13, 'bone': 42, 'taut': .5}), held(2, ((-12, 4), (3, 4)), **{**T1, 'ha': -54, 'bob': 5, 'tilt': 5, 'lean': -7, 'wings': .6, 'eye': None, 'sway': 8, 'bone': -20, 'taut': .5}), held(2, **{**SLACK, 'bob': 4, 'tilt': -3, 'lean': -5, 'ha': -47, 'wings': .7})]
 # dead where it hangs: the legs go first, the neck lies down last
@@ -120,7 +123,7 @@ hangs = [held(3, ((-10, 8), (2, 9), (-5, 12), (-14, 5)), **{**T3, 'ha': -68, 'ti
 pluck = [lambda: broken(scav(s(B1, near=(13, 0), bob=1, tilt=12, lean=-8, head=(39, 27), ha=-14, gape=.1, sway=9, bone=-26, wings=.8, taut=.8, back=10, eye=EYE)), 3, ((-10, 9), (-6, 5), (1, 8), (-3, 13), (3, 4), (-15, 6)))]
 # it struck him: nothing holds it. Beak shut and off the floor in the very first picture, the neck folds back in one curve
 loose = [lambda: scav(s(B1, near=(11, 0), bob=2, tilt=4, lean=-3, head=(35, 41), ha=2, gape=0., sway=5, bone=-6, wings=.3, taut=.5, back=10, eye=EYE)), lambda: scav(s(near=(9, 0), tilt=8, lean=-6, head=(27, 42), ha=-10, sway=6, bone=-16, wings=.2, taut=.1)), lambda: scav(s(near=(8, 0), tilt=3, bob=1, head=(26, 34), ha=-24, sway=1, bone=-4)), lambda: scav(s(bob=1.5, tilt=-2, head=(27.5, 27), ha=-33, sway=-2, bone=6))]
-SCAV = dict(step=[lambda i=i: scav(step(i)) for i in range(16)], rear=[f for _, f in rear], peck=peck, feed=feed, rise=rise, turn=turn, hurt=hurt, die=die, stuck=stick, jolt=jolt, hang=hangs, pluck=pluck, free=loose)
+SCAV = dict(step=[lambda i=i: scav(step(i)) for i in range(16)], rear=[f for _, f in rear], peck=peck, feed=feed, rise=rise, turn=turn, hurt=hurt, die=die, stuck=stick, jolt=jolt, hang=hangs, pluck=pluck, free=loose, gasp=gasp)
 FIRST = dict(hurt=1)                                       # names that go on counting after an old picture
 
 # ---------- PEGION
@@ -198,7 +201,7 @@ CLIPS = [
     dict(sheet='Scavenger', clip='Scavenger/Turn', loop=False, end=30, frames=['turn_0', 'turn_1', 'turn_2', 'turn_3', 'idle_0'], at=[0, 6, 14, 20, 27], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Hurt', loop=False, end=26, frames=['hurt_0', 'hurt_1', 'hurt_2', 'hurt_3', 'idle_0'], at=[0, 6, 11, 17, 23], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Dead', loop=False, end=80, frames=['die_0', 'die_1', 'die_2', 'die_3', 'die_4', 'die_5', 'dead_0', 'die_6', 'dead_0'], at=[0, 10, 15, 21, 26, 30, 34, 38, 43], new=True),
-    dict(sheet='Scavenger', clip='Scavenger/Stuck', loop=False, end=118, frames=[f'stuck_{i}' if i >= 0 else 'jolt_2' for i in (0, 1, 2, 2, 3, 4, 5, -1, 5, 3, 6, 7, 6, 5, -1, 8, 9, 10, 11, 10, 11, 12)], at=[0, 5, 12, 19, 24, 27, 34, 38, 43, 47, 50, 55, 59, 64, 69, 74, 82, 87, 92, 96, 101, 106], new=True),
+    dict(sheet='Scavenger', clip='Scavenger/Stuck', loop=False, end=151, frames=[f'stuck_{i}' if i >= 0 else 'jolt_2' for i in (0, 1, 2, 2, 3, 4, 5, -1, 5, 3, 6, 7, 6, 5, -1)] + N('gasp', 0, 1, 2, 3, 0) + N('stuck', 8, 9, 10, 11, 10, 11, 12), at=[0, 5, 12, 19, 24, 27, 34, 38, 43, 47, 50, 55, 59, 64, 69, 75, 83, 91, 98, 103, 109, 115, 120, 125, 129, 134, 139], new=True),
     dict(sheet='Scavenger', clip='Scavenger/LiftOff', loop=False, end=31, frames=['pluck_0', 'peck_6', 'peck_7', 'peck_6', 'peck_8', 'peck_9'], at=[0, 4, 9, 14, 19, 25], new=True),
     dict(sheet='Scavenger', clip='Scavenger/Free', loop=False, end=25, frames=N('free', 0, 1, 2, 3) + ['idle_0'], at=[0, 5, 11, 16, 21], new=True),
     dict(sheet='Scavenger', clip='Scavenger/StuckHurt', loop=False, end=21, frames=N('jolt', 0, 1, 2), at=[0, 6, 13], new=True),

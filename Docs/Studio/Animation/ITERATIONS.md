@@ -149,3 +149,50 @@ Outline change: any sleep picture into stir .03-.08, inside stir at most .17 (th
 72. `wake_heard`: behind the colour my shape, before it her key. First a scrap of dark feathers hung over the bright edge, and the head dropped 4 dots when the colour reached it: edge rule changed, my neck raised to hers.
 73. Film had her at 1.13. Now 1.
 Outline change now: sleep into stir at most .07, sleep into a wake .08, inside stir .15, stir into listen 0, listen into a wake .11. Weak: her crest folds down as the colour passes the shoulder (wake_heard, about 1.0 s); the head swinging round is a little muddled when stopped.
+
+## The Weigher's whole fight
+First round, every clip as a strip, then the film near her at 15 a second:
+74. Sweep: a hump where the neck leaves the body, and the apron hid the legs. Neck lower than the back, apron blown up, six leg pictures, dark side underneath when she lies flat.
+75. Spent looked like the sweep (both long and low). First: bill down, wings down. Still .51 of the outline common with the warning `draw`. Second: body almost on the wicker, both wings spread on it, eye shut: .46, and the bill points down only where he may strike (spent, stuck).
+76. The turn was a plank: body 30 % wide in the middle. A sack is round: never under 58 %.
+77. Wings that close went through a line of loose dots: the fan is never under 36 degrees now. Crumbs under 7 dots are taken away; none left.
+78. Hop was told like the step: wings now back and up, body low, looks AT him. Common outline at .095 s of any two different warnings: at most .51 (squat and hop), draw and pecks .22.
+Second round, in the fight:
+79. Warnings stood still from .15 to .40 s. Now: sweep scrapes the wicker twice with the hind foot, slides back and ruffles; squat beats and sinks; peck lifts the foot twice.
+80. `spent`: three dots of breath cannot be seen from there. Seven up and down now, and the wings go with it.
+81. Splinters were lost: same brown as the sky, and they began under her. More, longer, pale and dark ones, from beside her.
+82. Irons fell beside the pan when she ended at the rim; she turned her back on him while saying the last words. Both mended.
+83. Feet slid 6 dots in the last picture of a peck. Mended. In the sweep they do slide: 24 dots a picture, legs cannot follow that.
+84. Shadow was too faint for the first .6 s of her absence: .55 and beating now.
+85. His last faults in the film were the scripted man's, not hers: he stood still in the opening of A2 (.47 s in which nobody acted), and thrown up with her at the rim he fell off the pan beside her. He strikes now, and lands on the side that has room.
+Numbers, `preview_weigher.py sim`, old (12 s) / new (65 s until she is beaten): longest single picture .58 / .18 s; time she stands in a picture older than .1 s 34 / 0 %; out of the picture 12 / 13 %, at the longest .75 / .85 s; longest time in which nobody moves, strikes or threatens .22 / .22 s. The last two are not better than before: the gain is in how she moves, not in less waiting. The two fights are not equally long.
+
+## Her mind
+86. Head back over her shoulder for a gap behind her: as a black shape it vanishes before the wing. She turns instead, in .075 s, and the neck is out by .12.
+87. near and far had to differ by more than the bill: near bends down until the bill almost touches her own pan, far is neck and bill in one line, twice as long as before. Common outline at .15 s .65 (wing and body are the same on purpose: both are a Fall), with the hop .42 at most, with any other warning .44 at most.
+88. Tap with a claw: the legs are thin and brown, not seen. With the bill: seen, and it is the movement of the end, when she takes the irons off.
+89. First irons of the tap were as small as on the belt: lost at full picture. Nearly half as big again in the air, pale rim, longer strap. And they swing on for .77 s over the next clip.
+90. His blows turned her white just while she tapped. No white in the count clips.
+91. `outwitted` first sank with the whole bill through the pan. Bill stays in the hole, body sinks.
+92. Tugs when stuck: wing went from high to under the belt in 60 ms. Smaller way now. Wings in flight stay quick.
+93. End: irons are thrown over to the other pan, it sinks, hers rises.
+94. The scripted man jumped too early to the high pan and missed it. He waits at the rim until it is less than 9.4 higher.
+Numbers: whole fight 77 s until she is beaten, real life 135, he is hit twice (once because he fell for it), 22 strings, three answers. Out of the picture 11 %, longest .85 s; longest single picture .18 s. Nobody acts for .57 s at most, in the strings cut out of the film, where he holds his blows back so that the last answer is seen; before that was added .37 s.
+
+## Small things after that
+95. Scavenger's `Stuck` 1.17 -> 1.5: the .33 between second and third tug. Not a hold: it hangs on its beak out of breath, sinks, lifts, its eye finds him, sinks, shoves once in vain. Wings low (.3), so that the big third tug stays the biggest. New pictures put at the end of the sheet, old ones dot for dot the same.
+96. كريم's tests 1-3 written as a program (`test_weigher.py`). First run of test 3: 45 of 65 not saved. It was the scripted man: out of the shadow in time, then back in to strike while the landing still hurt (.12 s). He waits for that now: 0 of 106.
+
+## The Weigher, final cut
+97. Settled times in: 1.29 / 1.12 / 1.10, still shadow .50. Found on the way: my simulator had counted the still time without the .17 of the fall, so the old films were kinder than the page.
+98. He crosses so late that he is in the air when she lands: no throw, he stays over there and she has to choose. In part 2 that gives A2, in part 3 the hop with two sweeps.
+99. While he holds back he moves to and fro instead of standing: nobody acts for .20 s at most (was .57).
+100. Last answer: three burning blows, the third one ends her.
+Numbers, whole fight: 86 s until she is beaten (81.9 s of film with three pairs of strings cut out and 6 s of the old fight), life 135, he is hit twice, 37 blows. Out of the picture 12 %, longest .85 s, in parts 2 and 3 shorter.
+
+## The tongue of fire (burning only)
+101. First drawing: one line per blow (down-stroke, up-stroke, the heavy third, up, down), the fire drawn along it. Read well at once; the second picture looked like a fish: round head, little tail. Torn open towards the hand now, two frayed ends. Third and fourth picture were too little after it: longer strokes.
+102. Brush: the flames were a row of spears. Coloured layer by layer over all of them, uneven heights, less lean.
+103. In the film, first look: the tongue lay under the foe and seemed to stop at him. Over the foes now, so it is seen to go through. Lines moved 1-3 dots, so that the picture lies round the middle of the hit box.
+104. Second look, blade and tongue together: for .09 s of pause the struck bird was gone under arc, HitHot, embers and tongue. When the blade strikes, the tongue goes under the foe, and the HitHot embers are gone for good. The bird is there again.
+105. World or hero: it stays in the world. Running (13.8) he walks into its root just as that burns away; falling, the arc sinks away from it or into it, both look thrown. Not tried the other way in a film; it would sweep over foes whom it does not hurt.

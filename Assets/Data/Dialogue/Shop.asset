@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa95c0321b82a743934a4c8309c92fd, type: 3}
   m_Name: Shop
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
-  speakerName: Dealer
+  speakerName: Trader
   voice: 77
   sentences:
-  - Hey.
-  - Looking for something?
+  - You again. Show me your sparks.

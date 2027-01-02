@@ -165,6 +165,7 @@ public static class Rig {
 
     // The first bird, n times over. press: walks at it and strikes. answer: two blows, back at the warning, in again when the beak is stuck.
     // stay: stands at the distance and does nothing. back: goes away from that distance when it warns.
+    // hop: presses and hops beside it all the time. over: jumps over it in the warning and answers from behind.
     private static IEnumerator Fight(string how, int times, float far) {
         EnemyHealth foe = null;
         foreach (EnemyHealth e in Object.FindObjectsByType<EnemyHealth>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (e.name.Contains("ember_kiwi_1") || e.GetComponentInParent<Transform>().root.name.Contains("ember_kiwi_1")) foe = e;
@@ -183,6 +184,7 @@ public static class Rig {
             int life = Life.CurrentHP, blows = 0, warned = 0, full = (int)left.GetValue(foe), was = full;
             float from = -1f, nextBlow = 0f, start = Time.time;
             bool attacking = false;
+            float warns = 0f, past = 0f, hop = 0f;
             string story = "";
             while (Time.time - start < 25f && foe.gameObject.activeInHierarchy && !state.IsDead && Life.CurrentHP > 0) {
                 float gap = Mathf.Abs(foe.transform.position.x - Spot.x), dir = Mathf.Sign(foe.transform.position.x - Spot.x);
@@ -194,14 +196,22 @@ public static class Rig {
                 if (now != was) { story += $" -{was - now}@{N(Time.time - (from < 0f ? Time.time : from))}"; was = now; }
                 if (Life.CurrentHP != life) { story += $" HURT{life - Life.CurrentHP}@{N(Time.time - from)}"; hits++; life = Life.CurrentHP; }
 
+                warns = warn ? warns + Time.deltaTime : 0f;
                 float want = 0f;
-                if (how == "stay") want = attacking || gap < far ? 0f : dir;
+                if (how == "over" && warns > 0.1f && past == 0f && gap < 4.5f) { past = dir; hop = 0.3f; }
+                if (how == "over" && !state.IsAttacking) past = 0f;
+                if (how == "hop" && hop <= -0.55f) hop = 0.25f;
+                hop -= Time.deltaTime;
+                if (past != 0f) want = (Spot.x - foe.transform.position.x) * past < 1.8f ? past : 0f;
+                else if (how == "hop") want = gap > 1.4f ? dir : 0f;
+                else if (how == "over") want = gap > (beak.Stuck ? 1.6f : 3f) ? dir : 0f;
+                else if (how == "stay") want = attacking || gap < far ? 0f : dir;
                 else if (how == "back") want = warn ? (gap < 6.5f ? -dir : 0f) : gap > far ? dir : 0f;
                 else if (how == "press") want = gap > 1.6f ? dir : 0f;
                 else want = warn ? (gap < 5.5f ? -dir : 0f) : gap > 1.6f ? dir : 0f;
-                keys = new PlayerInput.Scripted { move = new Vector2(want, 0f) };
+                keys = new PlayerInput.Scripted { move = new Vector2(want, 0f), jump = hop > 0f && how is "hop" or "over" };
                 // He strikes only what he looks at, as fast as a hand does.
-                if ((how == "press" || (how == "answer" && !warn)) && gap < 2.4f && Time.time >= nextBlow) { keys.attack = true; keys.move.x = dir; nextBlow = Time.time + 0.3f; blows++; }
+                if ((how is "press" or "hop" || (how == "answer" && !warn) || (how == "over" && beak.Stuck)) && gap < 2.4f && Time.time >= nextBlow) { keys.attack = true; keys.move.x = dir; nextBlow = Time.time + 0.3f; blows++; }
                 yield return null;
             }
             warnings += warned;

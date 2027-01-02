@@ -15,7 +15,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 
 | Step | What | Where it is written |
 |---|---|---|
-| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (proven); **no foe on the market, and a return point there** (round 1); nobody leaves his zone; lift knot only from inside the basket; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
+| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (proven); **no foe on the market, and a return point there** (round 1); nobody leaves his zone; lift knot cut from anywhere, the basket waits for him; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
 | 2 | **Emberfall:** five opening lines, Old Bird, the light, pigeon alone, **first bird warns from 9 away, thorns made new, E3 to x 126**, bird takes 40, **scavenger's beak sticks when it misses**, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
 | 3 | **Town ground.** `town_step3.txt` replaces the block "WHERE EVERYTHING HANGS" in `town.py`; it has run through the real painter and gives the lower picture of `town_before_after.png` | 01 c step 3 |
 | 4 | People, windows, lamps, hall | 01 c step 4, 03 e, h |
@@ -78,3 +78,9 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | First bird: pressing 2.8 s, right answer 4.6 s; two blows then back costs 20; hopping wins free 12 of 12 | **Bench and play agree.** Blows on the stuck beak count three times, it is stuck 1.5 s, its box is 3 high: the right answer about 2.4 s and free (02 b, "Round 3"). Jumping over it stays a right answer |
 | 01-02, Ahmad | The bosses should have intelligence | New page `05_minds.md`: rules for all, the Weigher in full, one different mind for each of the others |
 | | The trader only says "Hey." | Words in 03 e, rows Shop |
+| 01-02, round 4 | Sleeping bird woken unaided 1 of 1, town reached 1 of 1 | The roots stay where they are |
+| | Lift: the knot is silent from the low tray, 3 of 3. 13 of 43 turns, then gave up | **The design's own fault.** Cut from anywhere; the left basket comes down and waits for him (01 c "The lift", test 19) |
+| | "Takes 64 life" sounded like all of it | The prompt says what is **left**: `Wake the bird (you keep 30 life)` (04 e, test 13) |
+| | "I didn't feel any difference", third round in a row; the big flame was read as low life, rightly | **A bigger number cannot be felt, a different blow can.** Burning, every blow throws fire 4 units (04 i). Test 1b |
+| | Upright net: a wall, a long way for nothing; shop square without a shop; red curtain on an empty hut | Fallen bird and 15 sparks; marks put right; curtain only where he can enter (01 c, with نور) |
+| | The Old Bird spoke before the fire was lit, so she never lit it | At a cold fire she only looks at it. She speaks when it burns, or when he goes past x 70 (03 h) |
