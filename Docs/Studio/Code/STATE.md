@@ -62,3 +62,7 @@ Measured (bench, .02 s steps, programs only):
 - New order `duel <s> <skill>` plays all of it. A player who waits, moves when the shadow lies still and hops the sweep: 58 to 68 s, lost 52 to 148 life (the last run 52), dies of bad timing, not of anything unseen. It was filled up at under 50, so "won without help" is NOT shown.
 - Her end, four irons, `Now weigh me.`, the dash, and the way on from both pans: yes.
 Not looked at: how fast it feels, sounds by ear, somebody who does not know her, the net under the pans as a hiding place (she does not reach him there).
+
+# 2027-01-02, 15:55: in the game (1b926773), played by the bench only
+- **Tongue of fire, wick, dry brush, lift that asks and waits, who hit me, dash card closes with its key.** What was seen and what not: `Docs/Studio/Test/tongue/README.md`. سلمى plays round 8 on it now and holds the editor.
+- **Prepared, NOT in the game:** `Docs/Studio/Code/weigher2` (second mind of the Weigher with the eye, net breaks a heal, who hit me in ink and bone, prompts go out behind a card). README there says how it goes in and what to bench.

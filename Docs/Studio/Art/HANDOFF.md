@@ -213,3 +213,14 @@ Belongs to "The lift" and "Right end" in `Design/01_maps.md` (c). Composed on a 
 
 # Lift, correction after the real screens, 2027-01-02
 All else of the lift: yes, as built. Only the clamp of the rope floated 9 dots over the net. `hold_tight`, `hold_slack` are new, **40x118** (14 dots longer), lower left corner **(78.6625, 6.7625)**. Nothing else changes.
+
+# Look at `Test/tongue`, and "who hit me?", 2027-01-02
+- **Tongue, wick, dry brush: yes, as meant.** The pictures `f1_001`, `br_000`, `br_003` still show the old flat bar on the ground; one real picture of the new small flames is wanted.
+- **Who hit me (settled with كريم: one answer for all places, no orange):** for the .12 s the foe is drawn in two colours only. Ink `0e0b12` everywhere, bone `e8dcc0` on its one-dot edge and on its own bright dots (beak, skull, ribs), so the drawing is not lost. In front of everything as now. Left the orange, right the new one: `samer/who/look.png`.
+- In `Foe.shader`, for the blow line (colours here are linear, as `half3(1, 0.195, 0.045)` was). NOT compiled or run by us, only the picture is tested:
+  `half light = dot(own.rgb, half3(0.3, 0.59, 0.11));`
+  `half rim = step(0.5, EdgeAt(input.uv, a, 3.0));` (`Edge` with its width as an argument: 3 pixels at 1080 lines are one dot; `a` is the alpha it reads today)
+  `half3 mark = lerp(half3(0.0044, 0.0033, 0.006), half3(0.807, 0.716, 0.527), max(rim, step(0.3, light)));`
+  `c.rgb = lerp(lerp(c.rgb, mark, _BlowAmount), 1, _FlashAmount);`
+  and in `BlowMark.cs` `Strong = 1`. Leave `own` as it is, without the lamp.
+- **Card of the new power (`card.png`):** the "A D walk" prompt shines through behind its line. Hide prompts while a card is open.
