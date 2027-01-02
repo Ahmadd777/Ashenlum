@@ -46,3 +46,10 @@ Next, after سلمى's replay: 1. `hook1.py` and `art6`. 2. its sounds and spark
 # 2027-01-02, 11:20, after round 6
 - First net of the town ends on the deck now (33, 13) instead of 1.5 under it: holding right from the landing runs on, 2 of 2; back up from the lower net: yes.
 - The Swift's door is no `SceneDoor`, so its mark was never secret. `MapBaker.Mark` decides by the name now; looked at on the map of the Tied Sky: gone.
+
+# 2027-01-02, 11:50: the user's new build, C:\Users\user\Ashenlum-Next\Ashenlum.exe (his old one in Ashenlum-Test is untouched)
+Development build, 13 scenes, 0 errors. Checked without a window (`-batchmode -nographics`, saves kept aside and given back):
+- `-first` (new in `BuildTour`): New Game, first words, abbey, bird woken, roots, shaft, market of the town. 2 of 2 (free running in 45 s, 60 pictures a second in 73 s), 0 errors. It took slot 1; his slot 0 was unchanged byte for byte.
+- `-first -cold`: never wakes the bird. He hops at the roots and does not get through, as meant. (He seemed to hang in the air: the log looked every 5 s and his jump repeats in step with that. His speed shows that he moves.)
+- `-tour`: all 12 places load with a hero, 0 errors.
+Not seen: one picture of the exe, its smoothness on his screen, sound, gamepad, the lift and the fights in the exe, loading his old save.

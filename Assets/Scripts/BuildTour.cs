@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 // never loads a slot, and a run without a slot is never saved.
 // "Ashenlum.exe -throat" falls from the abbey into the hanging town three times and writes down how long the picture stood still.
 // "Ashenlum.exe -first" presses New Game like a player and finds its way from the first word to the market of the hanging town. It writes
-// into a free slot: put the saves aside before it (Tools/watch/saves.sh).
+// into a free slot: put the saves aside before it (Tools/watch/saves.sh). With "-cold" too it never wakes the bird, with "-sixty" it draws 60 pictures a second.
 // "Ashenlum.exe -walk" does the same for the lit way between the hanging town and the glass house, three times there and back.
 public class BuildTour : MonoBehaviour {
     private int errors;
@@ -69,35 +69,39 @@ public class BuildTour : MonoBehaviour {
     private IEnumerator First() {
         string Here() {
             GameObject h = GameObject.FindGameObjectWithTag("Player");
-            return $"{SceneManager.GetActiveScene().name} {(h != null ? h.transform.position.x : 0f):0.0} {(h != null ? h.transform.position.y : 0f):0.0}, slot {GameManager.Instance.CurrentProfileId}, errors {errors}";
+            return $"{SceneManager.GetActiveScene().name} {(h != null ? h.transform.position.x : 0f):0.0} {(h != null ? h.transform.position.y : 0f):0.0}, speed {(h != null ? h.GetComponent<Rigidbody2D>().linearVelocity : Vector2.zero)}, pull {(h != null ? h.GetComponent<Rigidbody2D>().gravityScale : 0f):0.0}, life {(h != null ? h.GetComponent<PlayerHealth>().CurrentHP : 0)}, clock {Time.timeScale}, busy {UIState.Busy}, frame {Time.frameCount}, slot {GameManager.Instance.CurrentProfileId}, errors {errors}";
         }
+        if (Asked("-sixty")) Application.targetFrameRate = 60;
         Debug.Log($"[FIRST] menu: {Here()}");
         bool began = GameManager.Instance.StartNewGame();
         Debug.Log($"[FIRST] new game: {began}");
         if (!began) yield break;
-        float start = Time.realtimeSinceStartup, still = 0f, told = 0f, free = -1f;
+        float start = Time.realtimeSinceStartup, still = 0f, told = 0f, free = -1f, holds = 0f, next = 0f, top = -999f;
         bool jump = false, strike = false, use = false;
         float way = 0f;
         PlayerInput.Autoplay = () => new PlayerInput.Scripted { move = new Vector2(way, 0f), jump = jump, attack = strike, use = use };
-        while (Time.realtimeSinceStartup - start < 300f) {
+        while (Time.realtimeSinceStartup - start < (Asked("-cold") ? 90f : 200f)) {
             yield return null;
             float now = Time.realtimeSinceStartup - start;
-            if (now - told > 5f) { told = now; Debug.Log($"[FIRST] {now:0} s: {Here()}"); }
+            if (now - told > 5f) { told = now; Debug.Log($"[FIRST] {now:0} s: {Here()}, highest {top:0.0}"); top = -999f; }
             if (DialogueManager.IsDialogueActive) { way = 0f; if (Time.frameCount % 40 == 0) UIInput.AdvanceFrame = Time.frameCount + 1; continue; }
             GameObject h = GameObject.FindGameObjectWithTag("Player");
             if (h == null || UIState.Busy || GameManager.Instance.IsLoading) { way = 0f; continue; }
             if (free < 0f) { free = now; Debug.Log($"[FIRST] may move after {now:0.0} s: {Here()}"); }
             string place = SceneManager.GetActiveScene().name;
             float x = h.transform.position.x;
+            top = Mathf.Max(top, h.transform.position.y);
             if (place == "Town" && x > 62f) { Debug.Log($"[FIRST] the market after {now:0} s: {Here()}"); break; }
-            bool abbey = place == "Emberfall", bird = abbey && x > 146f && x < 149f;
+            bool abbey = place == "Emberfall", bird = abbey && x > 146f && x < (now > 60f ? 153.5f : 149f);
             way = 1f;
             strike = Time.time % 0.5f < 0.1f;
             // The sleeping bird is pressed for, the thorns are jumped.
-            use = bird && Time.time % 0.6f < 0.1f;
+            use = bird && !Asked("-cold") && Time.time % 0.6f < 0.1f;
             if (bird && Time.time % 6f < 3f) way = 0f;
             still = Mathf.Abs(h.GetComponent<Rigidbody2D>().linearVelocity.x) < 1f ? still + Time.deltaTime : 0f;
-            jump = still > 0.25f ? Time.time % 0.9f < 0.4f : abbey && x > 104f && x < 113f;
+            // Once pressed it stays pressed, or he drops back as soon as he clears the edge.
+            if (now > next && (still > 0.25f || abbey && x > 104f && x < 106f)) { holds = now + 0.5f; next = now + 1.1f; }
+            jump = now < holds;
         }
         way = 0f;
         PlayerInput.Autoplay = null;
