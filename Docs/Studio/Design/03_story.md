@@ -68,7 +68,7 @@ No word about the wax door (D8).
 
 | Second | What happens |
 |---|---|
-| before | He may meet the roots first (x 164.5). Cold roots: dull knock, and **the sleeping bird answers (round 2: two players struck them for 3-4 turns):** a spark runs along the floor from the roots to her (x 163 to 147, .4 s), she glows once (0 to .8 and back, .8 s) and breathes audibly. She is 17 away and in the picture (19). Every blow on cold roots does it. No word. Behind them he sees E5, its back to him |
+| before | He may run past her and meet the roots (x 154, close beside her since round 3). **See "Cold roots" below.** Behind them he sees E5 |
 | 0 | `E - Wake the bird (takes 40 life)` (RB). The number is what it will really take. That piece of the bar blinks, as now. At 25 or less: `E - Wake the bird` |
 | 0.0-0.6 | He kneels, his chest opens, sparks cross to the bird. The piece of the bar flies to the bird too |
 | 0.6-1.4 | Colour runs through its feathers from wing to neck. One slow breath |
@@ -78,6 +78,18 @@ No word about the wax door (D8).
 | next | The roots glow. **One blow burns them.** They no longer vanish by themselves |
 | next | E5, x 171, zone 166-175, 15 life: turns round. **Three blows, one opening.** At x 42 it took two openings |
 | 1 s after its death | `Less life. Harder blows.` for 4 s. Raises `hook_seen` |
+
+**Cold roots (round 3, this holds).** Round 2's answer was never seen, and the reason is in the code: every blow starts the answer again (`SleepingBird.OnStruck`), the spark alone takes .4 s, and he strikes every .43 s. So her glow was cut off each time. It was also orange light on a pale sky, and she stood half out of the picture.
+
+| Second after the blow | What |
+|---|---|
+| 0 | Dull wood, grey dust. **No hit spark, no hit sound, no pause, no shake:** those say "you are hurting it" |
+| 0-.2 | the root that lies on the floor from the gate to under her breast (x 153 to 149, always to be seen) goes hot, from the gate to her. Opaque colour, not added light |
+| .2-1.0 | `stir`: her eye opens, warm; colour runs over the near feathers; her head comes up out of the sleep and **looks at him**. One breath, heard |
+| after | `listen`, a loop: she stays like this, breathing, eye open, until he wakes her. **Not back to stone** |
+
+- While `stir` runs, further blows give only dust and the dull sound. In `listen` a blow starts `stir` again, never cut off.
+- Not kept in the save. No new word: `Wake the bird` is over her anyway.
 
 - **No lock:** once the bird is awake any blow burns the roots, healed or not.
 - `Hold to heal` is silent from x 140 until `hook_seen`; the key still works. Leaving x 175 raises `hook_seen` too, without the words.

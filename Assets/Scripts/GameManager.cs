@@ -338,6 +338,10 @@ public class GameManager : MonoBehaviour {
         // Dying and teleporting restore; loading does not.
         if (heal) activeRun.currentHp = activeRun.maxHp;
 
+        // Or a death and then the menu leads back to the door he once came in by.
+        SetResume(GameRunProfile.ResumeType.Checkpoint, activeRun.checkpointScene, activeRun.checkpointEntranceId);
+        MarkDirty();
+
         pendingCheckpointScene = activeRun.checkpointScene;
         activeRun.currentArea  = activeRun.checkpointScene;
 

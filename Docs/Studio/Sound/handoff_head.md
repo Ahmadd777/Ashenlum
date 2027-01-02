@@ -7,7 +7,7 @@ From Basil. **All of it was measured and looked at as pictures. Nobody has heard
 ## New ids (<<N>>), add at the END of `SoundId`, in this order
 <<NEW>>
 
-**New since round two: the last nineteen**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six, the very last five: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
+**New since round two: the last twenty-two**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. The very last three: `SleeperBreath, SleeperTwitch, SleeperStir`. **`ColdRoots` was made again** and has its id already; it is the blow on shut roots ("RootsCold"). `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -116,6 +116,67 @@ On the film: `tiers_sound.mp4`, 0 to 15.27 s. Three heroes fight at once until 6
 - **Ordinary fights: yes.** Every region runs at 72 in 4/4; Ashfall is 80 s = 3 rounds of it, with the pause 133.33 = 5 rounds. Its skins lie spread from C2 to G2, the strongest semitone holds 12 %, so it has no key to clash with A.
 - **Weigher: no, confirmed.** She has 100 a minute and seven beats (bar 4.2 s), Ember bars of 3.33 s: beats meet every 15 s, bar lines every 210 s. `FlameNear` alone. `Choose` already does this: in a fight with its own music `ember` is null.
 - **To change:** today Ember runs whenever he is low, also when he walks alone. It is a heart; for minutes it is an alarm. Condition `low` **and** an enemy in Chase or Attack within 15 units, or less than 4 s ago. Otherwise 0. `FlameNear` carries the rest.
+
+## The sleeping bird breathes before she is woken (x 147)
+Breath alone, no heartbeat: a heart says danger, a breath says alive. NOT tried in Unity.
+- `SleeperBreath_1.wav` is **one loop of 26.4 s: six different breaths of 4.4 s**. Each begins with the breath OUT: 0 to 1.7 out, still to 2.5, in to 4.1 (feathers at the top from 3.5), held to 4.4. Import: Decompress On Load, no mp3, or the seam gets a hole. It needs its own looping source, `SoundManager.Play` cannot do it.
+- **The clock is her clip** (`Clips_sleeper.json`, final): `sleep` and `listen` both begin with the breath OUT, like the sound, so there is **no offset** (earlier text said 1.9 s: wrong now). Whenever one of them begins at T seconds the source goes to one of the six breaths + T.
+- **Start rule:** he comes within **14** units while she sleeps: `sleep` from 0 and the source with it. Over 20 units: stop.
+- `twitch`: the breath sinks in .45 s, as long as the clip; then `sleep` goes on at 2.5 s, the breath in.
+- **Loudness by distance** (hero to bird): -4 dB at 0, -8 at 6, -14 at 14, -26 at 17, -64 at 20, straight lines between (the 4 dB on top are for `listen`). `panStereo` = (bird.x - hero.x) / 10, at most .7.
+- **He stays:** after 8 s within 6 units it goes down 4 dB over 4 s, and comes back when he leaves. So it does not tire him.
+- `SleeperTwitch` at 0 of `twitch`, and at 0 of **`stir_again`** (a blow while she listens: not `SleeperStir` a second time).
+- **Shut roots (x 154) are struck:** `Attack` and `ColdRoots`, **instead of** HitDealt: no HitUnder, HitBurn, spark or pause. Dull dry wood, 7 % of it under 120 Hz (HitDealt 26).
+- **`stir`** begins in the frame of the first blow: `SleeperStir` at 0, in its own voice, the next blows neither cut nor restart it. The breath fades in .08 s.
+- **`listen`**: the same loop from its breath out, with an `AudioHighPassFilter` at 320 Hz and 4 dB more: nearer and lighter.
+- **Wake** (`wake`, `wake_right`, `wake_heard`, `wake_heard_right`, same times): in the frame of `BirdGive` the source fades in .08 s and stops for good. Woken or loaded as woken: never start it.
+
+```csharp
+// SleepingBird.cs changes the clips and calls: sleep or listen begins -> Breathe; any other clip begins -> Hush.
+public class SleeperBreath : MonoBehaviour {
+    [SerializeField] private AudioClip breath;
+    private const float Cycle = 4.4f;
+    private static readonly float[] at = { 0, 6, 14, 17, 20 }, level = { -4, -8, -14, -26, -64 };
+    private static float Decibel(float d) { for (int i = 1; i < 5; i++) if (d < at[i]) return Mathf.Lerp(level[i - 1], level[i], Mathf.InverseLerp(at[i - 1], at[i], d)); return -80f; }
+    private AudioSource s; private AudioHighPassFilter light; private Transform hero;       // find him as MusicDirector does
+    private float near, soft, open = 1f, closing; private bool listening;
+
+    private void Awake() {
+        s = gameObject.AddComponent<AudioSource>(); s.clip = breath; s.loop = true; s.playOnAwake = false; s.volume = 0f;
+        s.outputAudioMixerGroup = SoundManager.Instance.SfxGroup;
+        light = gameObject.AddComponent<AudioHighPassFilter>(); light.cutoffFrequency = 320f; light.enabled = false;
+    }
+    public void Breathe(float from, bool listen) {          // from: seconds into the clip: 0, or 2.5 after a twitch
+        listening = listen; light.enabled = listen; closing = 0f; open = 1f; Level(); s.time = Cycle * Random.Range(0, 6) + from; s.Play();
+    }
+    public void Hush(float seconds) => closing = 1f / seconds;   // .45 for twitch, .08 for stir, stir_again and wake
+    private void Update() {
+        if (!s.isPlaying) return;
+        if (closing > 0f && (open -= closing * Time.deltaTime) <= 0f) { s.Stop(); return; }
+        Level();
+    }
+    private void Level() {
+        if (hero == null) return;
+        float dx = transform.position.x - hero.position.x, d = ((Vector2)(transform.position - hero.position)).magnitude;
+        near = d < 6f ? near + Time.deltaTime : 0f;
+        soft = Mathf.MoveTowards(soft, near > 8f ? -4f : 0f, (near > 8f ? 1f : 4f) * Time.deltaTime);
+        s.volume = open * Mathf.Pow(10f, (Decibel(d) + soft + (listening ? 4f : 0f)) / 20f);
+        s.panStereo = Mathf.Clamp(dx / 10f, -.7f, .7f);
+    }
+}
+```
+
+Breath out over everything else, dB, best three of 24 bands; middle / worst place in the music:
+| units | wind alone | wind and Ashfall | while he holds to heal (`BurstCharge`) | phone (over 300 Hz), wind and Ashfall |
+| --- | --- | --- | --- | --- |
+| 14 | 25 / 14 | 13 / 6 | **3 / 0** | 14 / 8 |
+| 10 | 28 / 17 | 16 / 9 | 6 / 3 | 17 / 11 |
+| 6 | 32 / 20 | 20 / 13 | 9 / 7 | 21 / 14 |
+| 2 | 37 / 25 | 25 / 18 | 14 / 12 | 25 / 19 |
+
+`SleeperStir` at 6 units over his four blows, wind and music: 6 to 35 dB from .1 to .8 s (the breath in); its first .1 s lies under the first blow and the half breath out under the third. On a phone the same. `listen` is 2.5 dB louder than sleep.
+
+A runner (13.8 units a second) hears it stand out from about .2 s after entering until he is 9 to 10 units past her. The words `Hold to heal` make no sound; if he really holds the button 14 units away, his own breath covers hers. Preview: `sleeper_near.mp3`; on the film: `sleeper_near_sound.mp4`.
 
 ## The people
 Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.

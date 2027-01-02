@@ -39,6 +39,13 @@ public class TimedClips : MonoBehaviour {
         Debug.LogError($"[TimedClips] '{name}' has no clip '{clip}'.", this);
     }
 
+    // From so many seconds into it, also when it is the one that plays.
+    public void Play(string clip, float from) {
+        Done = true;
+        Play(clip);
+        left -= from;
+    }
+
     private void Update() {
         if (now < 0 || Done) return;
         Clip c = clips[now];

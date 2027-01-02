@@ -1,0 +1,75 @@
+{
+ "units": "16 dots = 1 unit",
+ "at": "lower left corner in the scene",
+ "gate": {
+  "files": [
+   "gate_hot_0",
+   "gate_hot_1"
+  ],
+  "size_dots": [
+   48,
+   96
+  ],
+  "pivot": [
+   0.49479166,
+   1
+  ],
+  "tiled": true,
+  "ms": 900,
+  "instead_of": "the tint on sprite roots"
+ },
+ "root": {
+  "cold": "root_cold",
+  "hot": [
+   "root_hot_0",
+   "root_hot_1"
+  ],
+  "hot_ms": 900,
+  "size_dots": [
+   116,
+   20
+  ],
+  "at": [
+   148.5,
+   -6.125
+  ],
+  "order": "in front of gate and bird, behind him"
+ },
+ "heat": {
+  "files": [
+   "root_heat_0",
+   "root_heat_1",
+   "root_heat_2",
+   "root_heat_3"
+  ],
+  "ms": 50,
+  "at": [
+   148.5,
+   -6.125
+  ],
+  "then": "root_cold; the bird twitches"
+ },
+ "dust": {
+  "files": [
+   "dust_0",
+   "dust_1",
+   "dust_2",
+   "dust_3"
+  ],
+  "ms": 60,
+  "size_dots": [
+   30,
+   26
+  ],
+  "pivot": [
+   0.8667,
+   0.5
+  ],
+  "place": "pivot at x 154.5, 2 units over the floor; in front of the gate and of him, over his beak"
+ },
+ "move": {
+  "bird_house_x": 141.5,
+  "swords_x": 160.5,
+  "gate_order": "behind him"
+ }
+}

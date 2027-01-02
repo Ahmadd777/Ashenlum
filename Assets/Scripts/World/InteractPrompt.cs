@@ -7,20 +7,27 @@ public class InteractPrompt : MonoBehaviour {
     [SerializeField] private TMP_Text label;
     [SerializeField] private string keyName = "E";
 
+    private KeyRow row;
+    private string said;
+    private bool pad;
+    private Vector3 home;
+
     private void Awake() {
-        WorldWords.LiftOverInk(gameObject);
         // A line to be read, not a name: the plain letters.
         label.fontStyle = FontStyles.Normal;
-        DotLetters.Cut(label, 0);
+        home = label.transform.localPosition;
+        row = new KeyRow(visual.transform, label, 1);
+        row.Fade(1f);
         visual.SetActive(false);
     }
 
+    // Dark scrap and a real key: white letters alone were lost on the pale sky, and nobody woke the bird.
     public void Show(string verb) {
-        string words = $"{(GameInput.UsingGamepad && keyName == "E" ? "RB" : keyName)} - {verb}";
-        if (visual.activeSelf && label.text == words) return;
-        label.text = words;
-        if (!visual.activeSelf) visual.SetActive(true);
-        DotLetters.Settle(label);
+        if (visual.activeSelf && said == verb && pad == GameInput.UsingGamepad) return;
+        said = verb;
+        pad = GameInput.UsingGamepad;
+        visual.SetActive(true);
+        row.Lay(keyName, verb, label.transform.parent.TransformPoint(home), pad);
     }
 
     public void Hide() {

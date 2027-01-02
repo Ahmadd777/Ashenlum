@@ -63,16 +63,16 @@ public class PlayerCombat : MonoBehaviour {
     [SerializeField] private float recoilForceY = 2f;
     [SerializeField] private float pogoForce = 15f;
     [Space(2)]
-    [SerializeField] private float hitPauseTime = 0.04f;
-    [SerializeField] private float killPauseTime = 0.08f;
-    
+    [Tooltip("Seconds the game stands still: whole, cracked, burning")]
+    [SerializeField] private float[] hitPauses = { 0.03f, 0.04f, 0.05f };
+    [SerializeField] private float[] killPauses = { 0.06f, 0.07f, 0.09f };
+
     [Header("Camera Shake")]
     [SerializeField] private float hitShakeDuration = 0.04f;
-    [SerializeField] private float hitShakeAmplitude = 2f;
+    [Tooltip("Whole, cracked, burning. A kill shakes by one more")] [SerializeField] private float[] hitShakes = { 1f, 2f, 3.5f };
     [SerializeField] private float hitShakeFrequency = 2f;
 
     [SerializeField] private float killShakeDuration = 0.08f;
-    [SerializeField] private float killShakeAmplitude = 3f;
     [SerializeField] private float killShakeFrequency = 2.5f;
 
     [Header("Layers")]
@@ -407,7 +407,14 @@ public class PlayerCombat : MonoBehaviour {
                 // Once a swing, however many it touched.
                 bool blow = !struck && CountChain();
                 int dealt = blow ? Mathf.RoundToInt(damage * Held.chainDamage) : damage;
+                // Spark, pause and shake say "you are hurting it". What he cannot hurt yet answers by itself.
+                bool deaf = damageable is LampSleeper { Cold: true };
                 bool destroyed = damageable.TakeDamage(dealt, transform.position);
+                if (deaf) {
+                    if (!struck) ApplyRecoil(attackType, damageable);
+                    struck = true;
+                    continue;
+                }
 
                 // The right moment always sounds and shines the same, also when it kills.
                 bool twice = damageable is EnemyHealth && StuckBeak.DoubleFrame == Time.frameCount;
@@ -419,9 +426,11 @@ public class PlayerCombat : MonoBehaviour {
                 if (dots != null) PixelSpark.Show(results[i].ClosestPoint(activeCollider.bounds.center), state.IsFacingRight, attackType != AttackType.Side, twice);
                 else effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
                 if (blow) FinishChain(hitTransform.position);
+                // Once a swing: under the blow, in the same frame.
+                if (!struck && Stability == StabilityState.Mid) SoundManager.Play(SoundId.HitUnder);
 
                 if (!struck) {
-                    TimeManager.Instance.HitStop(  destroyed ? killPauseTime : hitPauseTime );
+                    TimeManager.Instance.HitStop((destroyed ? killPauses : hitPauses)[Tier]);
 
                     ShakeHit(destroyed);
 
@@ -525,14 +534,16 @@ public class PlayerCombat : MonoBehaviour {
     }
 
     // shake screen
+    private int Tier => Stability == StabilityState.High ? 0 : Stability == StabilityState.Mid ? 1 : 2;
+
     private void ShakeHit(bool isKill) {
         if (CameraShakeManager.Instance == null) return;
 
         if (isKill) {
-            CameraShakeManager.Instance.Shake(killShakeDuration, killShakeAmplitude, killShakeFrequency);
+            CameraShakeManager.Instance.Shake(killShakeDuration, hitShakes[Tier] + 1f, killShakeFrequency);
         }
         else {
-            CameraShakeManager.Instance.Shake(hitShakeDuration, hitShakeAmplitude, hitShakeFrequency);
+            CameraShakeManager.Instance.Shake(hitShakeDuration, hitShakes[Tier], hitShakeFrequency);
         }
     }
 

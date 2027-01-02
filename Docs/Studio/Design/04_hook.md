@@ -55,9 +55,9 @@ The pause stops the clock on which the next blow waits, so it eats his speed: wi
 | same, if he only presses | -40: crosses to cracked in the middle of the fight | first jump of the flame, unasked |
 | x 63, hearth | whole again | the flame goes small in front of the biggest fire of the area |
 | x 80, x 126 | whole or cracked, as he fights | he sees the flame jump again and may begin to wonder |
-| x 164, cold roots, before the bird | a dull knock, nothing | **remembers the thing that would not break** |
+| x 154, cold roots, before the bird | a dull knock, and she looks up | **remembers the thing that would not break** |
 | **x 147, the bird** | **leaves him 30: always burning** | he gives nearly all, and gets the big flame, a gold blade and the light of it on her feathers (warm pictures for his side) |
-| x 164, roots | one blow, cinders | the same thing, now one blow |
+| x 154, roots | one blow, cinders | the same thing, now one blow |
 | x 171, the same bird as at x 42 | 5 a blow; **one opening, 2 blows, 1.7 s**; cinders | the same foe, now nothing. One beak (20) leaves 10, the second kills: he is strong *and* close to death |
 | x 175, the fall | burning. In the passage the roots light up round him | the picture to remember. **Nothing between bird, roots, foe and fall** |
 | the town to the fire | no foes; he may heal or not | his flame lights faces and nets; people are small beside it |

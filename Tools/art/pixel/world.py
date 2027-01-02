@@ -22,7 +22,7 @@ def lift(m):                                             # for every dot of air:
 def broad(h, w, s, r, oct=3): return noise(h, w, s, r, oct)
 
 def ground(name, T):
-    d, G, X0, Y1 = load(name); m = np.kron(G, np.ones((U, U), bool)); H, W = m.shape; r = np.random.default_rng(T.get('seed', 3)); yy, xx = np.mgrid[0:H, 0:W]
+    d, G, X0, Y1 = load(name); T = {**T, 'x0': X0}; m = np.kron(G, np.ones((U, U), bool)); H, W = m.shape; r = np.random.default_rng(T.get('seed', 3)); yy, xx = np.mgrid[0:H, 0:W]
     up, dn, lf, rt = run_from(m, 0), run_from(m, 0, True), run_from(m, 1), run_from(m, 1, True)
     up0 = up; j = T.get('jag', 4); n1 = broad(H, W, 26, r); n2 = broad(H, W, 9, r); cut = np.round((n1 * .7 + n2 * .3 - .30) * 2.2 * j / 2) * 2      # the sides and the roof are broken, never the floor
     solid = m & ~(((lf < cut) | (rt < cut)) & (up > 5)) & ~((dn < cut * 1.3) & (up > 20)); up, dn, lf, rt = run_from(solid, 0), run_from(solid, 0, True), run_from(solid, 1), run_from(solid, 1, True)
@@ -63,7 +63,12 @@ def garden(s, solid, up, dn, r, T, low=(), high=(), gap=16):       # what stands
             for x in range(a + 6, b - 5, gap):
                 k = 2.1 if cl[(x - a) // 90] > .55 else .45
                 for ch, f in stock:
-                    if r.random() < ch * k: f(s, x + int(r.integers(-5, 6)), y, r, T)
+                    if r.random() < ch * k:
+                        q = x + int(r.integers(-5, 6)); u = T['x0'] + q / U
+                        for roof, lo, hi, to in T.get('moved', ()):                     # one thing that stood in the way of something the game needs to show
+                            if roof == (rows is ro) and lo <= u <= hi: q = round((to - T['x0']) * U)
+                        f(s, q, y, r, T)
+                        if 'SHOW' in os.environ: print('roof' if rows is ro else 'floor', round(u, 2), y)
 def save_ground(name, s, X0, Y1):
     o = f'{OUT}/{name}'; os.makedirs(o, exist_ok=True); [os.remove(f'{o}/{f}') for f in os.listdir(o) if f.startswith('g_') and f.endswith('.png')]; P = np.dstack([np.clip(np.round(s.c), 0, 255), np.round(s.al * 255)]).astype('u1'); black = np.array([*T0['rock'][0], 255], 'u1'); lst, blk = [], []
     for y in range(0, s.h, SQ):

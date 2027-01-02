@@ -21,3 +21,5 @@ Holds: bird looks and sounds alive, roots point back to it, start point after de
 - One new newcomer, full key list, no word about the bird or the roots. **Pass: wakes the bird by himself and reaches the town.** Then a new exe is built for the user.
 - Afterwards ask: what did the bird do to you, when do you hit hardest, why does he climb. Before: "I don't know. Nothing showed me" (round 3).
 - Look for anything the new pictures or the heavier blows broke. Death, menu, continue: where does he start?
+- From كريم (Design/01_maps.md rows E-c0, E-c1): the roots stand next to the bird now; she stirs and watches him once he strikes them. **Test 20: the newcomer wakes her within 2 turns of the first blow on the roots.** Nobody gets over the roots (رامي or a script: jump, dash, from every step). Does "takes 70 life" scare the player off? Read it from what they do, do not ask beforehand.
+- Test 20, addition: a blow on the gate sends heat along a floor root to the bird; the hero covers half of that root when he stands at the gate. Does the player mention it unasked? Take pictures during the blow, not only at the end.

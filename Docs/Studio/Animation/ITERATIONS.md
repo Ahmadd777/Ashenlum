@@ -135,3 +135,17 @@ Grey, strike_1: dots over 230 bright 163 / 57 / 55, fire dots 192 / 308 / 585 (w
 61. In grey the burning arc was darker than the whole one. Dots over 230 in strike_0: whole 207, burning 52, now 218. White is no longer only in his flame; a dark line still parts flame and arc.
 62. Pale Emberfall: orange has the grey of the sand. Dark red rim outside. The cracked arc there keeps only its pale half in grey (sheet left as it is by order).
 63. Burning arc ends in embers: six, then five, thrown a little outwards, cut at the floor. Cracked stays a line in the third picture, chips in the fourth.
+
+## The sleeping bird hears him
+64. Both players ran past: stone without breath was my choice (42) and it was wrong. She breathes now (ديما).
+65. First on the old grey bird. Then ديما's sheet came: not new colours but a new bird. The first three pictures of `stir` are hers with the colour running into them; when the neck rises it is my shape in her soot and umber.
+66. Colour from the shoulder to the tail, towards the back: so it starts beside the eye, where one looks. Near wing only; neck and breast wait for the kneel.
+67. `stir` in `listen` would throw the head back on her back: `stir_again` instead.
+68. In `wake_heard` the glow first crept under the belly for .4 s and nothing was seen: now it starts at the breast.
+Outline change: any sleep picture into stir .03-.08, inside stir at most .17 (the head leaves the back), stir into listen .01, any listen picture into a wake at most .05. Weak: between the third and fourth picture of stir her ragged wing turns into my smooth one, under the bright edge.
+69. 66 was wrong: with the whole wing lit in `stir` she looked awake already, and the kneel had nothing left to give. Rebuilt on ديما's four keys, untouched dot for dot. Only ember, near feathers, eye and head wake.
+70. Between her keys: her own heads and bodies, neck drawn again in her way along a line. Head narrower while it swings round (two pictures of 35 ms).
+71. First the head shot over the key by 3 dots: crest cut at the top of the cell. Now it comes from below; `stir_again` ducks instead of stretching.
+72. `wake_heard`: behind the colour my shape, before it her key. First a scrap of dark feathers hung over the bright edge, and the head dropped 4 dots when the colour reached it: edge rule changed, my neck raised to hers.
+73. Film had her at 1.13. Now 1.
+Outline change now: sleep into stir at most .07, sleep into a wake .08, inside stir .15, stir into listen 0, listen into a wake .11. Weak: her crest folds down as the colour passes the shoulder (wake_heard, about 1.0 s); the head swinging round is a little muddled when stopped.

@@ -75,7 +75,7 @@ public static class PixelThings {
     }
 
     // One picture that fills its file. A file that was cut before keeps its one name and id.
-    private static void Whole(string path, float ppu, Vector2 pivot) {
+    internal static void Whole(string path, float ppu, Vector2 pivot) {
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
         bool cut = importer.textureType == TextureImporterType.Sprite && importer.spriteImportMode == SpriteImportMode.Multiple;
         importer.textureType = TextureImporterType.Sprite;

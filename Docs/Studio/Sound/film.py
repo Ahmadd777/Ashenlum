@@ -1,4 +1,4 @@
-"""Sound on the animators' films. python3 film.py thaw|sleeper|kiwi|scavenger_stuck|tiers   -> *_sound.mp4. The pictures lead: every event is a picture in their own clips, put on the first frame that shows it
+"""Sound on the animators' films. python3 film.py thaw|sleeper|kiwi|scavenger_stuck|tiers|sleeper_near   -> *_sound.mp4. The pictures lead: every event is a picture in their own clips, put on the first frame that shows it
 (60 a second, timing as in people/preview_people.py and foes/preview_kiwi.py). Air and music as the game plays them (.62), effects through bank.py, no pitch variance."""
 import sys, os, subprocess, json, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from compare import *; import bank, mock3
@@ -56,6 +56,31 @@ def tiers():
         u = np.arange(len(y)) / SR; end = min(kill + 4, cool); e = mock3.load(mock3.scene.HERE + '/../../../Assets/Resources/Music/Ember.mp3'); k = int(80 / 3 * SR); e = e[:k] + np.pad(e[k:2 * k], ((0, max(0, 2 * k - len(e))), (0, 0)))
         y += mock3.load(mock3.M + 'FlameNear.mp3')[4 * SR:][:len(y)] * (np.interp(u, (hot, hot + .6, cool, cool + .5), (0, 1, 1, 0)) ** 2)[:, None]; y += e[(np.arange(len(y)) + 8 * SR) % k] * (.62 * np.interp(u, (hot, hot + .8 * .68, end, end + 2.5 * .68), (0, .68, .68, 0)) ** 2)[:, None]; return y
     return ev, Z + int(s.real * 60) / 60, 'AirAshfall', None, more
+BREATH = []
+def sleeper_near():
+    """Every frame is asked what clip she is in (Animation/people/preview_sleeper.py): part a 15 s, part b 7 s. The breath lies on the clock of `sleep` and `listen`."""
+    sys.dont_write_bytecode = True; import sleeper_near as N; mine = sys.modules.pop('preview'); sys.path[:0] = [os.path.abspath(ANI), os.path.abspath(ANI + 'people')]; import preview_sleeper as F; sys.modules['preview'] = mine
+    parts = [(F.A(), 0., 9.), (F.B_(), 15., 1.)]; W = {c['clip'].split('/')[1]: c for c in json.load(open(ANI + 'people/Clips_sleeper.json'))['clips']}; ev = []; runs = []; ds = []
+    for P_, Z, kneel in parts:
+        was = None; way = 0.; old = P_[0][2]
+        for k, (_, _, x, c, ct, fx, kn) in enumerate(P_):
+            t_ = Z + k / 60; ds.append((F.BX - x) / 16); new = was is None or c != was[0] or ct < was[1] - 1 and c not in ('sleep', 'listen')
+            if new and c in ('sleep', 'listen'): runs.append([t_, c, ct, None])
+            if new and was and was[0] in ('sleep', 'listen'): (runs[-2] if c in ('sleep', 'listen') else runs[-1])[3] = (t_, .45 if c == 'twitch' else .08)
+            if new and c in ('twitch', 'stir', 'stir_again'): ev.append((t_, dict(twitch='SleeperTwitch', stir='SleeperStir', stir_again='SleeperTwitch')[c], 1))
+            if new and c.startswith('wake'): ev += [(t_ + e['ms'] / 1000, e['sound'], 1) for e in W[c]['events'] if e['sound']]
+            if any(z[1] == 'Hit' and z[0] < .5 / 60 for z in fx): ev += [(t_, 'Attack', 1), (t_, 'ColdRoots', 1)]
+            way += abs(x - old) / 16; old = x
+            if way >= 2.48: way -= 2.48; ev.append((t_, 'Footstep', 1))
+            was = (c, ct)
+        if runs[-1][3] is None: runs[-1][3] = (Z + len(P_) / 60, .08)
+    def more(y):
+        a, b = mock3.bed(15., 'AirAshfall', (9., 11.2)), mock3.bed(7.05, 'AirAshfall', (1., 3.2), 23.); k = int(.05 * SR); y = np.zeros((22 * SR, 2)); a[-k:] *= np.linspace(1, 0, k)[:, None]; b[:k] *= np.linspace(0, 1, k)[:, None]; y[:15 * SR] = a; y[15 * SR - k:] += b[:7 * SR + k]
+        u = np.arange(len(y)) / SR; d = np.interp(u, np.arange(len(ds)) / 60, ds); go = np.nonzero(np.abs(d) < 14)[0][0] / SR
+        for j, (t0, c, ct, (t1, fade)) in enumerate(runs):
+            t0_ = max(t0, go); ct += t0_ - t0; i0, i1 = int(t0_ * SR), min(len(y), int((t1 + fade) * SR)); z = np.arange(i0, i1); w = (N.LI if c == 'listen' else N.B)[(z - i0 + int((ct + 4.4 * (j % 6)) * SR)) % len(N.B)]; g = np.clip((t1 + fade - z / SR) / fade, 0, 1) * np.minimum(1, (z - i0) / (.005 * SR)); w = N.hear(w, d[i0:i1]) * g[:, None] * (10 ** .2 if c == 'listen' else 1); y[i0:i1] += w; BREATH.append((t0_, f'{c} at {ct:.2f}', t1, w))
+        return y
+    return ev, 22., 'AirAshfall', None, more
 if __name__ == '__main__':
     for nm in sys.argv[1:]:
         ev, sec, air, dip, *more = globals()[nm](); y = mock3.bed(sec, air, dip); y = more[0](y) if more else y; last = {}; log = []
@@ -66,3 +91,5 @@ if __name__ == '__main__':
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', o, '-map', '0:a', '-f', 'f32le', '-ac', '2', '-ar', '44100', '-'], capture_output=True).stdout; z = np.frombuffer(r, np.float32).reshape(-1, 2).mean(1).astype(float)
         for t_, q, k in log:                     # where does it really lie in the finished file?
             x = read(G[q][k]).mean(1)[:int(.25 * SR)]; i = int(t_ * SR); a = max(0, i - 2205); s = z[a:i + 2205 + len(x)]; c = fftconvolve(s, x[::-1], 'valid'); e = np.sqrt(np.maximum(fftconvolve(s ** 2, np.ones(len(x)), 'valid'), 1e-9)); print(f'   {t_:6.3f} {q:13} found at {(a + (c / e).argmax()) / SR - t_:+.4f} s')
+        for t0, c, t1, w in BREATH:
+            i = int(t0 * SR); x = w.mean(1)[:int(1. * SR)]; a = max(0, i - 2205); s = z[a:i + 2205 + len(x)]; cc = fftconvolve(s, x[::-1], 'valid'); print(f'   {t0:6.3f} breath, {c}, until {t1:.3f}: found at {(a + cc.argmax()) / SR - t0:+.4f} s')

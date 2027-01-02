@@ -12,6 +12,13 @@ public class LampSleeper : MonoBehaviour, IDamageable {
     [SerializeField] private bool byBlow;
     [SerializeField] private Color aglow = new Color(1f, 0.62f, 0.3f);
 
+    [Header("Pictures instead of a tint")]
+    [SerializeField] private Sprite[] hotFrames;
+    [SerializeField] private float hotEach = 0.9f;
+    [SerializeField] private Sprite[] dust;
+    [SerializeField] private float dustEach = 0.06f;
+    [Tooltip("From its foot")] [SerializeField] private Vector2 dustAt = new Vector2(0.5f, 2f);
+
     [Header("Look")]
     // Stretched around this object's own origin, so put that where the thing is rooted.
     [SerializeField] private Vector2 asleepScale = new Vector2(0.45f, 0.4f);
@@ -53,8 +60,15 @@ public class LampSleeper : MonoBehaviour, IDamageable {
     private string Way => lampId + "_way";
     private bool hot, open;
 
+    // Waits for the lamp: a blow does nothing to it yet.
+    public bool Cold => byBlow && !hot && !open;
+
     private void Update() {
         if (!hot || open) return;
+        if (hotFrames != null && hotFrames.Length > 0) {
+            foreach (SpriteRenderer s in sprites) s.sprite = hotFrames[(int)(Time.time / hotEach) % hotFrames.Length];
+            return;
+        }
         float k = 0.6f + 0.4f * Mathf.Sin(Time.time * 5f);
         for (int i = 0; i < sprites.Length; i++) sprites[i].color = Color.Lerp(colors[i], colors[i] * aglow, k);
     }
@@ -62,7 +76,8 @@ public class LampSleeper : MonoBehaviour, IDamageable {
     public bool TakeDamage(int damage, Vector2 attackerPos) {
         if (!byBlow || open) return false;
         if (!hot) {
-            SoundManager.PlayFrom(SoundId.Land, attackerPos);
+            SoundManager.PlayFrom(SoundId.ColdRoots, attackerPos);
+            PixelDust.Puff(dust, dustEach, (Vector2)transform.position + dustAt, 40);
             ColdStruck?.Invoke(lampId, transform.position);
             return true;
         }

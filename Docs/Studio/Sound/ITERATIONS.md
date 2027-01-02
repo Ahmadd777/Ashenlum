@@ -94,3 +94,14 @@ Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own c
 31. Cracked was .1 dB over whole (A-weighted, first 150 ms) and nothing on a phone. HitUnder now has two or three dry splits 20 to 50 ms behind the edge; HitBurn has them deeper and its fire opens sooner: +1.4 and +1.4 dB on a normal blow, +1.5 and +1.5 without bass. Every step of every row rises, also under 120 Hz. Price: the peaks, and the crack of HitDouble stands only 3 to 5 dB over them (11 before), though it is still told apart 36 of 36.
 32. The burning last blow lay under the cracked one: it gets HitBurn too. One rule for all rows.
 33. BurnAway made for نور's cinders: ticks, fire to .6, loose cinders to 1.2. FlameDown 4 dB up.
+
+# Round eight: she is alive before she is woken
+34. SleeperBreath: one loop of six breaths, each beginning with the breath out, so the start rule needs no offset in the sound. Air through a long throat (two ridges, 300-430 and 820-1060 Hz, sinking), folds barely touching, no pulses. It swings 48 dB between breath and stillness, the wind 13: that is what tells them apart.
+35. First the breath opened in .35 s and a runner had nothing for the first .2 s (-15 dB); now .25 s, two thirds open after .045. Her feathers and the half voice are SleeperStir. No heartbeat.
+36. The wake: faded in .08 s, no step larger than in the breath itself (.0108 against .0123).
+
+# Round nine: the shut roots beside her
+37. ColdRoots had 65 % of itself under 120 Hz, a punch that says "it hurts": now 7 %, drier, six takes. The old SleeperStir is SleeperTwitch.
+38. SleeperStir lies at 400-900 and 1300-2300 Hz, over his swing. First 3 dB louder than needed: down.
+39. Listening is the same loop with the floor taken out (320 Hz) and 4 dB more. The loop is baked 4 dB louder and played 4 dB lower, or the source would pass 1.
+40. Film `sleeper_near_sound.mp4`: all 34 single sounds within one frame. Against the final clips: `sleep` begins with the breath out (no 1.9 s offset), `stir` begins with the blow (not .2 s later), `listen` begins with the breath out, `stir_again` is new and gets SleeperTwitch.

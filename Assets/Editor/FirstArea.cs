@@ -60,6 +60,22 @@ public static class FirstArea {
         Debug.Log("[FIRST] shaped");
     }
 
+    // The hook, part 1 (Docs/Studio/Design/04_hook.md): her new price, and the two pictures over the whole screen no longer come. Can be run again.
+    [MenuItem("Ashenlum/First area/4 Hook one")]
+    public static void Hook() {
+        var scene = EditorSceneManager.OpenScene(Path);
+        foreach (HungryLamp lamp in Object.FindObjectsByType<HungryLamp>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (new SerializedObject(lamp).FindProperty("lampId").stringValue == "ember_bird") MireAssets.Set(lamp, "price", 70, "leaves", 30);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        const string canvas = "Assets/prefabs/UI/UI Canvas.prefab";
+        GameObject ui = PrefabUtility.LoadPrefabContents(canvas);
+        foreach (StabilityOverlay o in ui.GetComponentsInChildren<StabilityOverlay>(true)) MireAssets.Set(o, "midAlpha", 0f, "lowAlpha", 0f);
+        PrefabUtility.SaveAsPrefabAsset(ui, canvas);
+        PrefabUtility.UnloadPrefabContents(ui);
+        Debug.Log("[FIRST] hook one");
+    }
+
     // Design step 2 (Docs/Studio/Design/01_maps.md b, 02_foes.md g): who he is, where he goes, and why less life is worth something.
     // Foes first (PixelFoes.Build), then this, then world.py Emberfall ground, then Paint. Can be run again.
     [MenuItem("Ashenlum/First area/3 Step two")]
@@ -75,6 +91,8 @@ public static class FirstArea {
         Fill(map, rock, 106, -6, 106, -6);
         // A rim before the shaft: nobody is pushed in, and it looks like a well and not like a trap.
         Fill(map, rock, 174, -6, 175, -5);
+        // Past the shaft there was a ledge with nothing on it, and a long jump ended there: now it is a wall, and he drops in (01_maps.md E-a2).
+        Fill(map, rock, 184, -6, 188, 9);
         TilemapDresser.RebuildCollision(map);
         foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (t != null && t.name.StartsWith("Platform 105-109")) Object.DestroyImmediate(t.gameObject);
@@ -94,13 +112,29 @@ public static class FirstArea {
 
         foreach (HungryLamp lamp in Object.FindObjectsByType<HungryLamp>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
             if (new SerializedObject(lamp).FindProperty("lampId").stringValue != "ember_bird") continue;
-            MireAssets.Set(lamp, "price", 40, "leaves", 25);
+            MireAssets.Set(lamp, "price", 70, "leaves", 30);
             Sleeper(lamp);
+            // As far as the roots: her words stand over her while he strikes them.
+            var reach = lamp.GetComponent<BoxCollider2D>();
+            reach.size = new Vector2(11f, 4.6f);
+            reach.offset = new Vector2(1.5f, 2.3f);
         }
         foreach (LampSleeper roots in Object.FindObjectsByType<LampSleeper>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
             if (roots.transform.position.x < 100f || new SerializedObject(roots).FindProperty("lampId").stringValue != "ember_bird") continue;
             MireAssets.Set(roots, "byBlow", true);
             var wall = roots.GetComponent<BoxCollider2D>();
+            // At her side: sixteen units away nobody saw that the blow and the bird belong together.
+            const float tall = 17.5f;
+            roots.transform.position = new Vector3(154f, -6f, 0f);
+            wall.size = new Vector2(2f, tall);
+            wall.offset = new Vector2(0f, tall * 0.5f);
+            MireAssets.Set(roots, "hotFrames", Shots("gate_hot_", 2, new Vector2(0.49479166f, 1f)), "dust", Shots("dust_", 4, new Vector2(0.8667f, 0.5f)));
+            foreach (SpriteRenderer look in roots.GetComponentsInChildren<SpriteRenderer>(true)) {
+                // Behind him: he stood hidden in it while he struck.
+                look.sortingOrder = -1;
+                look.size = new Vector2(look.size.x, tall);
+                look.transform.localPosition = new Vector3(0f, tall, 0f);
+            }
             Transform skin = roots.transform.Find("Skin");
             if (skin == null) { skin = new GameObject("Skin").transform; skin.SetParent(roots.transform, false); skin.gameObject.AddComponent<BoxCollider2D>(); }
             skin.gameObject.layer = LayerMask.NameToLayer("Breakable");
@@ -244,11 +278,35 @@ public static class FirstArea {
         var r = lamp.GetComponent<SpriteRenderer>();
         TimedClips clips = Alive(lamp.gameObject, r, "SleepingBird", "sleep");
         if (!lamp.TryGetComponent(out SleepingBird bird)) bird = lamp.gameObject.AddComponent<SleepingBird>();
-        MireAssets.Set(bird, "clips", clips);
+        // Exactly one: at 1.15 her dots were bigger than all others.
+        lamp.transform.localScale = Vector3.one;
+        lamp.transform.position = new Vector3(147f, -6f, 0f);
+        if (!lamp.TryGetComponent(out SleeperBreath breath)) breath = lamp.gameObject.AddComponent<SleeperBreath>();
+        MireAssets.Set(breath, "breath", AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Sound/Effects/SleeperBreath_1.wav"));
+
+        // Under her and not beside her: the painter empties "Scenery" of everything it did not hang there itself.
+        Transform floor = Fresh(lamp.transform, "Floor root");
+        floor.position = new Vector3(148.5f, -6.125f, 0f);
+        var root = floor.gameObject.AddComponent<SpriteRenderer>();
+        root.sharedMaterial = r.sharedMaterial;
+        root.sortingOrder = 0;
+        root.sprite = (Sprite)Shots("root_cold", 0, Vector2.zero)[0];
+        MireAssets.Set(bird, "clips", clips, "breath", breath, "root", root, "cold", root.sprite, "heat", Shots("root_heat_", 4, Vector2.zero), "hot", Shots("root_hot_", 2, Vector2.zero));
         // The colour is in the pictures now.
         MireAssets.Set(lamp, "sprite", null);
         r.color = Color.white;
         Debug.Log("[FIRST] the sleeping bird stands at " + lamp.transform.position + " in the size " + lamp.transform.lossyScale);
+    }
+
+    // Pictures of Docs/Studio/Art/samer/roots, each a whole file.
+    private static Object[] Shots(string name, int n, Vector2 pivot) {
+        var all = new Object[Mathf.Max(1, n)];
+        for (int i = 0; i < all.Length; i++) {
+            string path = "Assets/Sprites/Pixel/World/Emberfall/" + name + (n > 0 ? i.ToString() : "") + ".png";
+            PixelThings.Whole(path, 16f, pivot);
+            all[i] = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+        return all;
     }
 
     private static void Old(Transform region) {

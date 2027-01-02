@@ -1,11 +1,10 @@
 using UnityEngine;
 
-// The bird behind the roots is the same one he met at the start, and this time it falls in one opening. Then, and only then, it is said why.
+// The bird behind the roots is the same one he met at the start, and this time it falls in one opening. The next lesson waits until he has seen that.
 public class HookTold : MonoBehaviour {
     [SerializeField] private EnemyState bird;
     [SerializeField] private string eventId = "hook_seen";
-    [SerializeField] private string line = "Less life. Harder blows.";
-    [SerializeField] private float wait = 1f, stays = 4f, height = 5f;
+    [SerializeField] private float wait = 1f;
     [Tooltip("Who is right of this has left it behind")] [SerializeField] private float past = 175f;
 
     private Transform hero;
@@ -25,7 +24,6 @@ public class HookTold : MonoBehaviour {
         if (fell) {
             since += Time.deltaTime;
             if (since < wait) return;
-            Lessons.Say(line, (Vector2)hero.position + Vector2.up * height, stays);
             GameManager.Instance.RegisterEvent(eventId);
         } else if (hero.position.x > past && hero.position.y < 10f) GameManager.Instance.RegisterEvent(eventId);
     }

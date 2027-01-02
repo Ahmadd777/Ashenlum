@@ -1,4 +1,8 @@
 # Where the programming stands (آدم, 2027-01-02, 00:55)
+
+**2027-01-02, 05:45: bundle A is whole.** Sleeping bird (sleeps and breathes, twitches, lifts her head when the cold roots are struck, listens, wakes, stays awake after a load), root on the floor, hot roots, dust, ColdRoots, keys drawn at every prompt, hook part 1, art delivery six, return after death, red ring on the map, the merchant stands in the shop (he was in no scene). Roots at x 154. Played only by test programs in the bench; sound played without faults but nobody has listened to it, smoothness not judged. Screens: `Docs/Studio/Test/real_screens_3`.
+Rebuild Emberfall: `FirstArea.StepTwo(); Hook()`, `py -3 Tools/art/pixel/world.py Emberfall ground`, `FirstArea.Paint()`, bake. Merchant: `ArtSix.Merchant()`.
+Open: the Trade key floats high over the merchant; the shop's first line is only "Dealer: Hey."; next work is the Weigher who learns (`Design/05_minds.md`, `02_foes.md` d).
 Bundle A is in, builds without errors, and was played through by the test bench (`Assets/Editor/Rig.cs`), not by a person. The editor is free for سلمى.
 
 Changed while testing:

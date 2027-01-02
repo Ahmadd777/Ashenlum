@@ -30,10 +30,14 @@ public static class Rig {
         EditorApplication.update += Push;
     }
 
+    private static double pushed;
+
     private static void Push() {
         if (!EditorApplication.isPlaying) { EditorApplication.update -= Push; return; }
         // One push a frame. Every push moves the clock, but the frame only comes some pushes later, and then timers ran ahead of everything else.
-        if (Time.frameCount == last && waited++ < 12) return;
+        // In the background the editor ticks rarely: then a little time counts as well as the pushes, and it is asked to tick again.
+        if (Time.frameCount == last && waited++ < 12 && EditorApplication.timeSinceStartup - pushed < 0.06) { EditorApplication.QueuePlayerLoopUpdate(); return; }
+        pushed = EditorApplication.timeSinceStartup;
         waited = 0;
         if (Time.frameCount == last) { EditorApplication.Step(); return; }
         last = Time.frameCount;

@@ -94,11 +94,11 @@ He reads which pan she wants and stands on the other. Nobody else asks that.
 
 Later tries: `Next.` with her back turned, .8 s, no second line, squat at 1.0. Dying to fighting: about 3 + 2.3 walk + 1 = under 7 s.
 
-**The Fall:** 0 squat, her head turns to the pan she wants. **.50 she leaves and the shadow is already there**, and stays with that pan. Pans swing level. Shadow follows him on that pan, lies still for the last .62 s. **1.79 lands.**
+**The Fall:** 0 squat, her head turns to the pan she wants (**decided here; from part 2 not always his**, 05 b). **.50 she leaves and the shadow is already there**, and stays with that pan. Pans swing level. Shadow follows him on that pan, lies still for the last .62 s. **1.79 lands.**
 - *Crosses:* 1.29 s from leaving to landing; 9.5 units need .68; other pan 4.6 up after .6 s, 3.8 after .8 [C]. Thrown over her (1.52 s), she is stuck **2.8**: 1.28 s left = **3 blows whole, 4 cracked, x1.5**.
 - *Steps aside:* 2.8 units = .24 s of .62. Stuck **.9**: 2 blows x1.5.
 
-**Strings.** Inside a string nothing is random, ever: same blows, same gaps, a dance. Which string comes next is free, never the same twice running; **every third is the Fall alone.**
+**Strings.** Inside a string nothing is random, ever: same blows, same gaps, a dance. **Which string comes next, and which pan she wants, is her mind: `05_minds.md` (b).** Never the same twice running; **every third is the Fall alone.**
 
 | Part | String | Seconds | Open |
 |---|---|---|---|

@@ -13,6 +13,7 @@ public class HungryLamp : Interactable {
     [SerializeField] private string lampId;
     [SerializeField] private int price = 30;
     [Tooltip("Never brings him under this. 0: down to the last point")] [SerializeField] private int leaves;
+    [Tooltip("What it takes from him when he has no more than that. Never the last point")] [SerializeField] private int fromLittle = 20;
     [SerializeField] private string verb = "Feed the lamp";
 
     [Header("Look")]
@@ -46,7 +47,9 @@ public class HungryLamp : Interactable {
     private int Cost {
         get {
             PlayerHealth health = leaves > 0 && Player != null ? Player.GetComponentInParent<PlayerHealth>() : null;
-            return health == null ? price : Mathf.Clamp(health.CurrentHP - leaves, 0, price);
+            if (health == null) return price;
+            int life = health.CurrentHP;
+            return life > leaves ? Mathf.Min(price, life - leaves) : Mathf.Clamp(life - 1, 0, fromLittle);
         }
     }
 

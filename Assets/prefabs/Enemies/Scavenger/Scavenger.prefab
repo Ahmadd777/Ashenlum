@@ -477,6 +477,7 @@ MonoBehaviour:
   joltTime: 0.2
   afterHit: 0.6
   worth: 2
+  commits: 0.3
   animator: {fileID: 0}
   falls:
   - {fileID: 2016659801, guid: bcbd1872afae94a47bfb41fa59b5dad8, type: 3}

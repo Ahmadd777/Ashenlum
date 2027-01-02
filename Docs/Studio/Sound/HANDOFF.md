@@ -2,12 +2,12 @@
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
-**Files:** `Effects/Name_1.wav` ... (591 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
+**Files:** `Effects/Name_1.wav` ... (601 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
 
-## New ids (103), add at the END of `SoundId`, in this order
-FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn, ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble, HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway
+## New ids (106), add at the END of `SoundId`, in this order
+FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn, ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble, HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway, SleeperBreath, SleeperTwitch, SleeperStir
 
-**New since round two: the last nineteen**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six, the very last five: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
+**New since round two: the last twenty-two**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. The very last three: `SleeperBreath, SleeperTwitch, SleeperStir`. **`ColdRoots` was made again** and has its id already; it is the blow on shut roots ("RootsCold"). `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -31,7 +31,8 @@ private static readonly Dictionary<string, float> gaps = new() {
     { "WeaverStick", 0.1f }, { "WeaverHurt", 0.1f }, { "WeaverDeath", 0.1f }, { "TextOpen", 0.1f }, { "TextNext", 0.08f }, { "TextClose", 0.1f },
     { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "HitDouble", 0.1f },
     { "ScavengerStuck", 0.3f }, { "ScavengerTug", 0.05f }, { "HitUnder", 0.06f }, { "HitBurn", 0.06f }, { "SwingBurn", 0.06f }, { "FlameUp", 0.5f },
-    { "FlameDown", 0.5f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
+    { "FlameDown", 0.5f }, { "SleeperBreath", 0f }, { "SleeperTwitch", 0.4f }, { "SleeperStir", 3f }, { "ColdRoots", 0.1f }, { "KingWarn", 0.12f },
+    { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
 };
 ```
 **Line 18**, `hands`: leave it. **Line 42**, the volume, becomes
@@ -132,6 +133,67 @@ On the film: `tiers_sound.mp4`, 0 to 15.27 s. Three heroes fight at once until 6
 - **Ordinary fights: yes.** Every region runs at 72 in 4/4; Ashfall is 80 s = 3 rounds of it, with the pause 133.33 = 5 rounds. Its skins lie spread from C2 to G2, the strongest semitone holds 12 %, so it has no key to clash with A.
 - **Weigher: no, confirmed.** She has 100 a minute and seven beats (bar 4.2 s), Ember bars of 3.33 s: beats meet every 15 s, bar lines every 210 s. `FlameNear` alone. `Choose` already does this: in a fight with its own music `ember` is null.
 - **To change:** today Ember runs whenever he is low, also when he walks alone. It is a heart; for minutes it is an alarm. Condition `low` **and** an enemy in Chase or Attack within 15 units, or less than 4 s ago. Otherwise 0. `FlameNear` carries the rest.
+
+## The sleeping bird breathes before she is woken (x 147)
+Breath alone, no heartbeat: a heart says danger, a breath says alive. NOT tried in Unity.
+- `SleeperBreath_1.wav` is **one loop of 26.4 s: six different breaths of 4.4 s**. Each begins with the breath OUT: 0 to 1.7 out, still to 2.5, in to 4.1 (feathers at the top from 3.5), held to 4.4. Import: Decompress On Load, no mp3, or the seam gets a hole. It needs its own looping source, `SoundManager.Play` cannot do it.
+- **The clock is her clip** (`Clips_sleeper.json`, final): `sleep` and `listen` both begin with the breath OUT, like the sound, so there is **no offset** (earlier text said 1.9 s: wrong now). Whenever one of them begins at T seconds the source goes to one of the six breaths + T.
+- **Start rule:** he comes within **14** units while she sleeps: `sleep` from 0 and the source with it. Over 20 units: stop.
+- `twitch`: the breath sinks in .45 s, as long as the clip; then `sleep` goes on at 2.5 s, the breath in.
+- **Loudness by distance** (hero to bird): -4 dB at 0, -8 at 6, -14 at 14, -26 at 17, -64 at 20, straight lines between (the 4 dB on top are for `listen`). `panStereo` = (bird.x - hero.x) / 10, at most .7.
+- **He stays:** after 8 s within 6 units it goes down 4 dB over 4 s, and comes back when he leaves. So it does not tire him.
+- `SleeperTwitch` at 0 of `twitch`, and at 0 of **`stir_again`** (a blow while she listens: not `SleeperStir` a second time).
+- **Shut roots (x 154) are struck:** `Attack` and `ColdRoots`, **instead of** HitDealt: no HitUnder, HitBurn, spark or pause. Dull dry wood, 7 % of it under 120 Hz (HitDealt 26).
+- **`stir`** begins **.2 s after the first blow** (the heat in the floor root runs to her first; our film shows it in the frame of the blow): `SleeperStir` at 0 of the clip, in its own voice, the next blows neither cut nor restart it. The breath fades in .08 s.
+- **`listen`**: the same loop from its breath out, with an `AudioHighPassFilter` at 320 Hz and 4 dB more: nearer and lighter.
+- **Wake** (`wake`, `wake_right`, `wake_heard`, `wake_heard_right`, same times): in the frame of `BirdGive` the source fades in .08 s and stops for good. Woken or loaded as woken: never start it.
+
+```csharp
+// SleepingBird.cs changes the clips and calls: sleep or listen begins -> Breathe; any other clip begins -> Hush.
+public class SleeperBreath : MonoBehaviour {
+    [SerializeField] private AudioClip breath;
+    private const float Cycle = 4.4f;
+    private static readonly float[] at = { 0, 6, 14, 17, 20 }, level = { -4, -8, -14, -26, -64 };
+    private static float Decibel(float d) { for (int i = 1; i < 5; i++) if (d < at[i]) return Mathf.Lerp(level[i - 1], level[i], Mathf.InverseLerp(at[i - 1], at[i], d)); return -80f; }
+    private AudioSource s; private AudioHighPassFilter light; private Transform hero;       // find him as MusicDirector does
+    private float near, soft, open = 1f, closing; private bool listening;
+
+    private void Awake() {
+        s = gameObject.AddComponent<AudioSource>(); s.clip = breath; s.loop = true; s.playOnAwake = false; s.volume = 0f;
+        s.outputAudioMixerGroup = SoundManager.Instance.SfxGroup;
+        light = gameObject.AddComponent<AudioHighPassFilter>(); light.cutoffFrequency = 320f; light.enabled = false;
+    }
+    public void Breathe(float from, bool listen) {          // from: seconds into the clip: 0, or 2.5 after a twitch
+        listening = listen; light.enabled = listen; closing = 0f; open = 1f; Level(); s.time = Cycle * Random.Range(0, 6) + from; s.Play();
+    }
+    public void Hush(float seconds) => closing = 1f / seconds;   // .45 for twitch, .08 for stir, stir_again and wake
+    private void Update() {
+        if (!s.isPlaying) return;
+        if (closing > 0f && (open -= closing * Time.deltaTime) <= 0f) { s.Stop(); return; }
+        Level();
+    }
+    private void Level() {
+        if (hero == null) return;
+        float dx = transform.position.x - hero.position.x, d = ((Vector2)(transform.position - hero.position)).magnitude;
+        near = d < 6f ? near + Time.deltaTime : 0f;
+        soft = Mathf.MoveTowards(soft, near > 8f ? -4f : 0f, (near > 8f ? 1f : 4f) * Time.deltaTime);
+        s.volume = open * Mathf.Pow(10f, (Decibel(d) + soft + (listening ? 4f : 0f)) / 20f);
+        s.panStereo = Mathf.Clamp(dx / 10f, -.7f, .7f);
+    }
+}
+```
+
+Breath out over everything else, dB, best three of 24 bands; middle / worst place in the music:
+| units | wind alone | wind and Ashfall | while he holds to heal (`BurstCharge`) | phone (over 300 Hz), wind and Ashfall |
+| --- | --- | --- | --- | --- |
+| 14 | 25 / 14 | 13 / 6 | **3 / 0** | 14 / 8 |
+| 10 | 28 / 17 | 16 / 9 | 6 / 3 | 17 / 11 |
+| 6 | 32 / 20 | 20 / 13 | 9 / 7 | 21 / 14 |
+| 2 | 37 / 25 | 25 / 18 | 14 / 12 | 25 / 19 |
+
+`SleeperStir` at 6 units over his four blows, wind and music: 6 to 35 dB from .1 to .8 s (the breath in); its first .1 s lies under the first blow and the half breath out under the third. On a phone the same. `listen` is 2.5 dB louder than sleep.
+
+A runner (13.8 units a second) hears it stand out from about .2 s after entering until he is 9 to 10 units past her. The words `Hold to heal` make no sound; if he really holds the button 14 units away, his own breath covers hers. Preview: `sleeper_near.mp3`; on the film: `sleeper_near_sound.mp4`.
 
 ## The people
 Times are in the table below, from `Clips_people.json`. Two events want half loudness (Boy 5820, Rope Man 7290): `PlayFrom` needs a last argument `loudness = 1f` that multiplies `scale`. Without it leave those two out. `Play` takes any take at random; never the same twice running would help here more than anywhere else, they repeat as long as he stands there.
@@ -248,7 +310,7 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 | PanCreak* | PanCreak_1..4 | 2.32 | Scales, when `at` changes direction and nothing else happens; always in part 3 (Sway) | 0.6 | 0.05 | 1.4 |
 | PanRise* | PanRise_1..3 | 1.70 | Scales.Slam, he is on the pan that goes up | 0.6 | 0.05 | 0.3 |
 | VoiceWeigher* | VoiceWeigher_1..8 | 1.05 | her three lines over her head, one syllable every 0.2 s | 0.8 | 0.03 | 0.16 |
-| ColdRoots* | ColdRoots_1..4 | 0.56 | his blow on the roots while the bird sleeps | 0.6 | 0.05 | 0.05 |
+| ColdRoots* | ColdRoots_1..6 | 0.48 | his blow on shut roots, INSTEAD of HitDealt and all that goes with it | 0.6 | 0.05 | 0.1 |
 | BirdGive* | BirdGive_1..1 | 1.57 | 0.0 s of the scene. Music steps back 9 dB from here to 2.2 | 0.6 | 0.0 | 0.05 |
 | BirdFeathers* | BirdFeathers_1..1 | 1.23 | 0.6 s. From 1.4 to 2.2 play NOTHING | 0.6 | 0.0 | 0.05 |
 | FlameCatch* | FlameCatch_1..1 | 2.27 | 2.2 s, his flame jumps | 0.6 | 0.0 | 0.05 |
@@ -298,6 +360,9 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 | FlameUp* | FlameUp_1..3 | 0.92 | he falls a tier: first picture of the bigger flame | 0.6 | 0.0 | 0.5 |
 | FlameDown* | FlameDown_1..3 | 1.07 | healing lifts him a tier: first picture of the smaller flame | 0.6 | 0.0 | 0.5 |
 | BurnAway* | BurnAway_1..4 | 1.28 | a burning blow kills (not a boss): same frame, 1.2 s with the loose cinders | 0.6 | 0.05 | 0.05 |
+| SleeperBreath* | SleeperBreath_1..1 | 26.40 | own looping source on the clock of `SleepingBird/sleep` and `listen`, he within 14 units. Volume by distance | 0.6 | 0.05 | 0.0 |
+| SleeperTwitch* | SleeperTwitch_1..4 | 1.02 | `SleepingBird/twitch` 0 and `stir_again` 0 | 0.6 | 0.05 | 0.4 |
+| SleeperStir* | SleeperStir_1..3 | 1.56 | `SleepingBird/stir` 0, .2 s after the first blow on shut roots. Once | 0.6 | 0.05 | 3.0 |
 
 ## Not made
 The bells of the Bell Line and the one that answers (step 7). Full Weight: the rope that tears, the shadow over the whole pan (step 8). LampFeed, LampOut, Shot, RailRide, Ability, Paper, WeaponPull, VoiceKing, VoiceMirror, EnemyTell/Lunge/Dive and every other boss keep the old sounds.

@@ -32,7 +32,9 @@ Ground at x 164-175 checked: flat, y -6, roof y 10 [R `Temp/geo`]. The shaft is 
 |---|---|---|---|---|
 | E-a | **A rim before the shaft.** Hall is not made longer: shaft and passage picture are fixed at x 180 | `FirstArea.Shape`: `Fill(map, rock, 174, -6, 175, -5)`: 2 wide, top at y -4. Then `world.py Emberfall ground`, then Paint | Nothing is pushed in, no bird walks in, and the hole now looks like a well, not like the old trap | Bird and player fight 60 s, neither falls |
 | E-a2 | **The hall ends at the shaft.** The ledge behind it is closed | `FirstArea.StepTwo`, after the rim: `Fill(map, rock, 184, -6, 188, 9)`. Then `world.py Emberfall ground`, Paint, bake the map | Holding right through the whole jump carried him over the hole to an empty ledge (x 184-189). Now he meets rock and slides into the well. Not rewarded: whoever only holds right would find it, and it would stand between the bird and the fall | 10 jumps with right held, from x 170 to 175.9: 10 falls, all land on the first net |
-| E-b | Scavenger E5 | x 171, y -6; **zone and patrol 166-173** (not 175: the rim). Seen over 8 units from the roots x 163 | زيد, D1 | seen before the roots burn |
+| E-c0 | **Roots at the bird's side** (round 3) | `Roots ember_bird` (the one with x > 100): position x 164.5 -> **154**, y -6. Box 2 wide, tall 16.5 -> **17.5**, offset y 8.75 (the roof is one higher here: 11, not 10). Picture tiled, not stretched, and drawn **behind him** (نور: `Docs/Studio/Art/samer/roots`). Bird house to x 141.5, swords to x 160.5. Skin: as in `StepTwo`, from the new box. The bird's range (`HungryLamp`'s box): in the world today x 143-151, new **x 143-154**: **the bird is drawn at exactly 1 now, not 1.15** (نور: 1.15 breaks her dots), so the local numbers are the real ones: size **(11, 4.6)**, offset **(1.5, 2.3)** | He stands at 152.7 when the roots stop him: the bird is 6 away, whole in the picture, and `E - Wake the bird` stands over her **while he strikes the roots**. Before: 16 away, half out of the picture | test 20 |
+| E-c1 | **What the roots answer** | see 03 (c), "Cold roots" | | test 20 |
+| E-b | Scavenger E5 | x 171, y -6; **zone and patrol 166-173** (not 175: the rim). Seen over the roots at the edge of the picture (from x 153 he sees to 174) | زيد, D1 | seen before the roots burn |
 | E-c | Pigeon E2 | (80, 13), patrol 76-84. Notices at 9; fire x 63 is 13 away, Old Bird x 66 is 10 away | roof at 25 | nobody is attacked at the fire |
 | E-d | Scavenger E3 | **x 126, zone 118-133, patrol 124-131** (was 123, 116-133) | who jumps the thorns lands at x 118: then 8 units of room, not 3-5 | nobody is struck within 1 s of landing |
 | E-i | **Thorns** (round 1) | see "The thorns" below | he met them falling, they lay under the picture | test 15 |
@@ -300,6 +302,7 @@ Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle
 | 17 | Fall into the town 5 times, film it | never more than .3 s (18 pictures of 60) without anything but him; no jump at the change; also on the first start of the game |
 | 16 | Arrive in the town with 25 life, stand 60 s on the market; then die at the first weaver | 0 life lost; wakes on the market; back at her in < 20 s |
 | 14 | Walk, jump, fall below the line without striking | never put on a perch |
+| 20 | Newcomer runs to the roots, brief says nothing | Wakes the bird within 2 turns of the first blow on the roots, 2 of 2. "What were you meant to do?" names the bird. Film: her head is up 1 s after the first blow although he keeps striking. Nobody gets over the roots. Does "takes 70 life" frighten him off? |
 
 ## (g) Not verified
 - Nothing built or played. Turning loss, strike height and swinging are estimates on top of my rebuild.

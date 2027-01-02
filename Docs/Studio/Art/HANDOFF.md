@@ -131,3 +131,12 @@ Judged on `Docs/Studio/Test/real_screens_2`. Composed on those screens, not yet 
 - **Key prompts** (`dima/keys/Keys.png`, `.json`): replace the smooth grey boxes and the blurred shadow. Slices repeat, never stretch. Capitals on the caps. Mouse and gamepad are in the same sheet. Point filter, no compression.
 - **Knot to strike** (`dima/knot/knot_tied`, `knot_loose`): same size. The game's rope stands 1-2 dots right of the knot's middle, so two ropes show above it: move the rope.
 - For the later light trial: `samer/light/fall_warm.png` was made again, because the roots moved.
+
+# Seventh delivery, FIRST IN LINE: the sleeping bird and the cold roots, 2027-01-02
+Composed on a real screen, not yet seen in Unity. See `samer/roots/roots_look.png`, `roots.gif`, `dima/bird/bird_look.png`, `keys_look.png`.
+- **The bird's sheet comes from يزن** (ديما's drawing in `dima/bird/`, تالا's clips). The bird stands in the scene at scale 1.15 (`EmberBuilder`, `Give("ember_bird", ... 1.15f ...)`): that breaks the dots. Set it to 1 and keep the range box of كريم's table in world units.
+- **Floor root** (`samer/roots/`, sizes, places and times in `roots.json`): `root_cold` always there, lower left corner (148.5, -6.125), in front of bird and gate, behind him. A blow plays `root_heat_0..3`, 50 ms each, instead of the running light in `SleepingBird.Answer`. After she wakes: `root_hot_0/1`.
+- **Hot gate:** `gate_hot_0/1`, 900 ms each, instead of the orange tint in `LampSleeper.Update` (tint stays white). Tiled downward like the cold one, so height 17.5 is no problem, nothing is stretched.
+- **Gate behind him:** its order is 5 today and covers him.
+- **Dust** `dust_0..3`, 60 ms each, for a blow on the shut gate.
+- **Move:** the hanging bird house to x 141.5, the swords to x 160.5; they crowd the gate.

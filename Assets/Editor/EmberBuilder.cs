@@ -122,7 +122,7 @@ public static class EmberBuilder {
 
         Give("ember_road", "ember", 76f, 5f, 20, "Give light", 0.95f, 4.6f, new Vector2(3f, 3f));
         Roots("ember_road", 85.5f, 5f, 20f);
-        Give("ember_bird", "sleeper", 147f, -6f, 20, "Give to the bird", 1.15f, 6f, new Vector2(7f, 4f));
+        Give("ember_bird", "sleeper", 147f, -6f, 20, "Give to the bird", 1f, 6f, new Vector2(7f, 4f));
         Roots("ember_bird", 164.5f, -6f, 16.5f);
         // The bird also opens the short way home, so the loop is a thing he earned.
         Roots("ember_bird", -9.5f, -24f, 10.5f);

@@ -102,7 +102,7 @@ WeigherEnd*|Ending(), clips.Play("light")
 PanCreak*|Scales, when `at` changes direction and nothing else happens; always in part 3 (Sway)
 PanRise*|Scales.Slam, he is on the pan that goes up
 VoiceWeigher*|her three lines over her head, one syllable every 0.2 s
-ColdRoots*|his blow on the roots while the bird sleeps
+ColdRoots*|his blow on shut roots, INSTEAD of HitDealt and all that goes with it
 BirdGive*|0.0 s of the scene. Music steps back 9 dB from here to 2.2
 BirdFeathers*|0.6 s. From 1.4 to 2.2 play NOTHING
 FlameCatch*|2.2 s, his flame jumps
@@ -151,7 +151,10 @@ HitBurn*|burning: under HitDealt, Kill, HitDouble (and HitBone, HitWood, HitSton
 SwingBurn*|burning: together with the swing of any weapon
 FlameUp*|he falls a tier: first picture of the bigger flame
 FlameDown*|healing lifts him a tier: first picture of the smaller flame
-BurnAway*|a burning blow kills (not a boss): same frame, 1.2 s with the loose cinders'''
+BurnAway*|a burning blow kills (not a boss): same frame, 1.2 s with the loose cinders
+SleeperBreath*|own looping source on the clock of `SleepingBird/sleep` and `listen`, he within 14 units. Volume by distance
+SleeperTwitch*|`SleepingBird/twitch` 0 and `stir_again` 0
+SleeperStir*|`SleepingBird/stir` 0, in the frame of the first blow on shut roots. Once'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

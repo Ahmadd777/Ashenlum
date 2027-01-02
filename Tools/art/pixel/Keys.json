@@ -1,0 +1,174 @@
+{
+ "w": 128,
+ "h": 63,
+ "slice": "left, top, right, bottom; the middle repeats, it is not stretched",
+ "letters": {
+  "key": 4,
+  "key_down": 7,
+  "button": 4,
+  "button_down": 6,
+  "shoulder": 1
+ },
+ "items": [
+  {
+   "name": "key",
+   "x": 0,
+   "y": 0,
+   "w": 13,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": [
+    5,
+    0,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "key_down",
+   "x": 14,
+   "y": 0,
+   "w": 13,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": [
+    5,
+    0,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "mouse",
+   "x": 28,
+   "y": 0,
+   "w": 13,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "mouse_left",
+   "x": 42,
+   "y": 0,
+   "w": 13,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "mouse_right",
+   "x": 56,
+   "y": 0,
+   "w": 13,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "button",
+   "x": 70,
+   "y": 0,
+   "w": 15,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "button_down",
+   "x": 86,
+   "y": 0,
+   "w": 15,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "stick",
+   "x": 102,
+   "y": 0,
+   "w": 17,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "stick_left",
+   "x": 0,
+   "y": 18,
+   "w": 17,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "stick_right",
+   "x": 18,
+   "y": 18,
+   "w": 17,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "stick_down",
+   "x": 36,
+   "y": 18,
+   "w": 17,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "stick_up",
+   "x": 54,
+   "y": 18,
+   "w": 17,
+   "h": 17,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": null
+  },
+  {
+   "name": "shoulder",
+   "x": 72,
+   "y": 18,
+   "w": 13,
+   "h": 13,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": [
+    5,
+    0,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "plate",
+   "x": 0,
+   "y": 36,
+   "w": 44,
+   "h": 27,
+   "px": 0.5,
+   "py": 0.5,
+   "slice": [
+    10,
+    9,
+    10,
+    9
+   ]
+  }
+ ]
+}

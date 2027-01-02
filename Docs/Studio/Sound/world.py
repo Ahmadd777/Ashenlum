@@ -3,9 +3,9 @@ from sfx import *
 import score
 
 # ═══ the sleeping bird ═══
-@sound(-22, 4, .12, 1.1, 2600)
-def ColdRoots():  # dull wood, no ring, and a scratch that leaves nothing
-    k = R(.92, 1.08); return mix((die(blow('boxlow', 1.15 * k, .3), .05), .7, 0), (die(blow('log', .62 * k, .2), .045), 1, 0), (die(blow('slit', .45 * k, .2), .035), .7, 0), (die(blow('hidesoft', 1. * k, .3), .06), .6, 0), (rec('guiro', R(.25, .32), .16, 0, 150, 1500) * hit(.16, .01, .05), .5, .03))
+@sound(-17.5, 6, .08, .8, 2400, 1600)
+def ColdRoots():  # shut roots: dull dry wood, no ring, nothing under 130 Hz that would say "it hurts", and a scratch that leaves nothing
+    k = R(.9, 1.1); x = mix((die(blow('boxlow', 1.5 * k, .2), .03), .5, 0), (die(blow('log', .8 * k, .2), .026), 1, 0), (die(blow('slit', .6 * k, .2), .022), .9, 0), (die(blow('slitsoft', .9 * k, .15), .03), .5, R(.01, .018)), (rec('guiro', R(.28, .4), .15, 0, 220, 1700) * hit(.15, .01, .045), .6, .025), (die(chunk('brick', .1, .5 * k, 250, 1800), .03), .35, .004)); return band(x, 130, None, 2)
 def sparks(sec, count, lo=.6, hi=1.5, width=.02): return mix(*[(die(blow('anvil', R(lo, hi), .05, lo=700), R(.004, .009)), R(.2, 1), kit.rng.uniform(0, sec)) for _ in range(count)])
 @sound(-22, 1, .2, 1.6, 4800)
 def BirdGive():   # 0.0-0.6: he breathes out, and small fire walks across
@@ -52,6 +52,26 @@ def WindowLight():# a lamp goes on behind somebody's window
     k = R(.9, 1.1); return mix((die(blow('hidesoft', 1. * k, .3), .07), .6, 0), (kit.fire(.6, .9, 5) * swell(.6, .04, .5), 1, 0), (air(.35, [(0, 200), (.08, 520 * k), (.35, 190)], .9) * swell(.35, .04, .28), .6, 0), (die(blow('block', .5 * k, .08), .015), .2, 0))
 
 # ═══ what each of the people does all day ═══ Clips_people.json says when. He may stand there for minutes: short, six takes, all of it under 2 kHz and far under a voice
+def _sleeper_out(k): # 1.7 s. It opens at once (the clip begins here), is fullest at .25 and sinks: warm air through a long soft throat, and under it the folds only just touching. No pulses, so it is no snore
+    s = 1.7; e = np.interp(t(s), (0, .045, .25, .8, 1.3, 1.66, s), (0, .75, 1, .62, .26, .03, 0)) * (1 + .1 * lazy(s, 5, -1, 1)); thr = air(s, [(0, 300 * k), (.35, 430 * k), (s, 215 * k)], .3); up_ = air(s, [(0, 820 * k), (.35, 1060 * k), (s, 640 * k)], .3)
+    x = mix((thr, 1, 0), (up_, .34, 0), (say(s, [(0, 92 * k), (.4, 86 * k), (s, 66 * k)], [(0, 'o'), (.4, 'a'), (1., 'o'), (s, 'u')], 1.55, .9, 0., .012, .06, .5), .62, 0))[:n(s)]; return x * e
+def _sleeper_in(k):  # 1.6 s, lighter and higher, the wing lifts: feathers slide over each other at the top
+    s = 1.6; e = np.interp(t(s), (0, .15, 1.1, 1.45, s), (0, .25, 1, .8, 0)); x = mix((air(s, [(0, 260 * k), (1.2, 560 * k), (s, 520 * k)], .32), 1, 0), (air(s, [(0, 900 * k), (1.2, 1500 * k), (s, 1400 * k)], .3), .2, 0), (say(s, [(0, 62 * k), (s, 78 * k)], [(0, 'u'), (s, 'o')], 1.55, 1.1, 0., .012, .06, .4), .25, 0))[:n(s)] * e
+    return mix((x, .55, 0), *[(cloth(R(.12, .2), 520 + 60 * j, 3400, 80, .3), R(.14, .24), .95 + .13 * j + R(-.03, .03)) for j in range(5)])
+@sound(-18, 1, .14, 1.2, 4200, loop=26.4)
+def SleeperBreath(): # the sleeping bird before it is woken: six breaths of 4.4 s, none like the other. Each begins with the breath OUT: 0-1.7 out, still to 2.5, in to 4.1, held to 4.4
+    P = []
+    for i, k in enumerate((1., .95, 1.03, .97, 1.05, .93)): g = (1., .88, .96, .84, .94, .9)[i]; P += [(_sleeper_out(k), g, 4.4 * i), (_sleeper_in(k * R(.97, 1.03)), g * R(.85, 1), 4.4 * i + 2.5)] + [(cloth(.22, 480, 2800, 60, .3), .12, 4.4 * i + R(.9, 1.2))] * (i % 3 == 1)
+    return fit(mix(*P), n(26.4))
+@sound(-24, 4, .14, 1.1, 4600)
+def SleeperTwitch():   # he is close: the feathers lift and lie down again, and something in the throat that is not yet a voice. .6 s
+    k = R(.93, 1.08); s = .34; fe = mix(*[(cloth(R(.1, .16), 420 + 90 * j, 3400, 90, .25), (.5, .8, 1, .7, .4)[j], .075 * j + R(0, .02)) for j in range(5)]); v_ = say(s, [(0, 128 * k), (.1, 150 * k), (s, 112 * k)], [(0, 'm'), (.1, 'o'), (s, 'u')], 1.35, 1.1, 0., .02, .1, .4) * swell(s, .07, .24)
+    return mix((fe, .8, 0), (v_ / np.abs(v_).max(), .6, .14), (die(blow('hidesoft', .7 * k, .3), .06), .2, .4))
+@sound(-16.5, 3, .14, 1.2, 5600)
+def SleeperStir():   # shut roots were struck beside her: one breath IN, quick and wide, .55 s, she holds it, lets half of it go and stops. All the wing feathers rise with the head. It lies higher than his swing and runs across two of his blows
+    k = R(.95, 1.06); s = .62; e = np.interp(t(s), (0, .05, .42, .55, s), (0, .5, 1, .8, 0)); inn = mix((air(s, [(0, 420 * k), (.5, 900 * k), (s, 860 * k)], .34), 1, 0), (air(s, [(0, 1300 * k), (.5, 2300 * k), (s, 2200 * k)], .34), .75, 0), (say(s, [(0, 78 * k), (s, 104 * k)], [(0, 'u'), (.5, 'a'), (s, 'a')], 1.4, 1., 0., .012, .06, .5), .4, 0))[:n(s)] * e
+    o = .42; out = mix((air(o, [(0, 620 * k), (o, 330 * k)], .3), 1, 0), (air(o, [(0, 1500 * k), (o, 900 * k)], .3), .4, 0), (say(o, [(0, 92 * k), (o, 74 * k)], [(0, 'a'), (o, 'u')], 1.5, .9, 0., .012, .06, .5), .5, 0))[:n(o)] * np.interp(t(o), (0, .05, .24, .3, o), (0, .8, .5, .05, 0))
+    fe = mix(*[(cloth(R(.12, .17), 700 + 110 * j, 4600, 95, .22), (.45, .6, .8, 1., 1., .7, .45)[j], .03 + .085 * j + R(0, .02)) for j in range(7)]); return mix((inn, 1, 0), (fe, 1.1, 0), (out, .5, .74))
 @sound(-34, 6, .1, 1., 2600, 1800)
 def HabitAsh(): s = R(.26, .36); return mix((chunk('sand', s, R(.24, .34), 160, 1500) * lazy(s, 30, .3, 1) * swell(s, s * .35, s * .55), 1, 0), (die(rec('guirohit', R(.28, .38), .1, 0, 180, 1400), .03), .35, s * R(.3, .5)), (die(blow('hidesoft', R(1.3, 1.6), .12), .03), .25, .01))   # the Old Bird: one claw through cold ash
 @sound(-34, 6, .12, 1.1, 2400, 1600)

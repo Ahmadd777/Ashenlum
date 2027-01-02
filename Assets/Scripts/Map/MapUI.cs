@@ -29,6 +29,8 @@ public class MapUI : MonoBehaviour {
     private GameObject panel;
     private RawImage picture;
     private RectTransform marks, you;
+    private GameObject lostSign, lostWords;
+    private static readonly Color cloak = new(0.95f, 0.3f, 0.24f);
     private TextMeshProUGUI title, percent, pages, help;
     private GameObject hint;
     private TextMeshProUGUI hintKey, hintText;
@@ -168,6 +170,10 @@ public class MapUI : MonoBehaviour {
         }
         if (Run.HasShade && Run.dropScene == area.scene) Icon("dot", shade, 22f, area, Run.dropPosition, tile);
 
+        // Explained only while there is something to go back for.
+        lostSign.SetActive(Run.HasShade);
+        lostWords.SetActive(Run.HasShade);
+
         you.gameObject.SetActive(here);
         if (here) { Place(you, area, player.transform.position, tile); you.SetAsLastSibling(); }
 
@@ -301,7 +307,8 @@ public class MapUI : MonoBehaviour {
         picture.raycastTarget = false;
         marks = Rect(full, "Marks", new Vector2(0f, -10f), space);
         you = Shape(marks, "dot", new Color(1f, 0.95f, 1f), 20f);
-        Shape(you, "ring", new Color(0.85f, 0.6f, 1f), 36f);
+        // Red like his feathers. Violet means lost lumens.
+        Shape(you, "ring", cloak, 36f);
 
         title = Label(full, new Vector2(0f, 470f), 54f, TextAlignmentOptions.Center, 1200f);
         percent = Label(full, new Vector2(0f, 422f), 26f, TextAlignmentOptions.Center, 600f);
@@ -311,9 +318,12 @@ public class MapUI : MonoBehaviour {
         // What each sign means, in the order a lost player looks for them.
         float x = -640f;
         foreach ((string shape, Color color, string text) in new[] { ("dot", new Color(1f, 0.95f, 1f), "You"), ("diamond", rest, "Rest"), ("ring", door, "Way out"), ("square", shop, "Shop"), ("dot", lamp, "Lamp"), ("dot", shade, "Lost lumens") }) {
-            Shape(full, shape, color, 22f).anchoredPosition = new Vector2(x, -480f);
+            RectTransform sign = Shape(full, shape, color, text == "You" ? 16f : 22f);
+            sign.anchoredPosition = new Vector2(x, -480f);
+            if (text == "You") Shape(sign, "ring", cloak, 29f);
             TextMeshProUGUI l = Label(full, new Vector2(x + 128f, -480f), 26f, TextAlignmentOptions.Left, 210f);
             l.text = text;
+            if (text == "Lost lumens") { lostSign = sign.gameObject; lostWords = l.gameObject; }
             x += 240f;
         }
         help = Label(full, new Vector2(0f, -522f), 24f, TextAlignmentOptions.Center, 1200f);

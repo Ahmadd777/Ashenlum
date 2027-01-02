@@ -2166,20 +2166,25 @@
 "/home/user/sgossner/vsco-2-ce/Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_G0_v3_rr1.wav"
 ],
 "ColdRoots": [
-"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr1.wav",
-"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr2.wav",
+"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr1.wav",
+"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr2.wav",
 "/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Cajon/Cajon_hit3_p_rr1.wav",
+"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Cajon/Cajon_hit3_p_rr2.wav",
+"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short.wav",
+"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short2.wav",
 "/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short3.wav",
-"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Guiro/Legacy/guiro_short4.wav",
-"/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v1_rr1_Sum.wav",
 "/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v2_rr1_Sum.wav",
 "/home/user/sgossner/vcsl/Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v3_rr1_Sum.wav",
-"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_p_1.wav",
-"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_pp_1.wav",
-"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_ppp_2.wav",
+"/home/user/sgossner/vsco-2-ce/Miscellania Raw/Misc 1/brick_scrape.wav",
+"/home/user/sgossner/vsco-2-ce/Miscellania Raw/Misc 1/brick_scrape2.wav",
 "/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_3.wav",
-"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum2_mp_3.wav",
-"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_2.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum0_ppp_1.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_1.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum1_ppp_1.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum1_ppp_2.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_1.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_3.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum2_ppp_1.wav",
 "/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum3_mp_3.wav"
 ],
 "BirdGive": [
@@ -3265,6 +3270,23 @@
 "/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/varWood/log_drum/slitdrum3_mp_4.wav"
 ],
 "FlameNear": [
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_2_Mid.wav",
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_3_Mid.wav"
+],
+"SleeperBreath": [
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_1_Mid.wav",
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_2_Mid.wav",
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_3_Mid.wav"
+],
+"SleeperTwitch": [
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_1_Mid.wav",
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_2_Mid.wav",
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_3_Mid.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ppp_1.wav",
+"/home/user/sgossner/vsco-2-ce/VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_p_1.wav"
+],
+"SleeperStir": [
+"/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_1_Mid.wav",
 "/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_2_Mid.wav",
 "/home/user/sgossner/vcsl/Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_3_Mid.wav"
 ]

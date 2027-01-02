@@ -223,8 +223,8 @@ Files: `people/<Name>.png, .json` (OldBird, Boy, Baker, RopeMan, Washer), `peopl
 - Camera: with the camera at x 64 the light is free; at x 70 a tree stands before it.
 
 **SleepingBird** (x 147): `people/SleepingBird.png, .json`, `people/Clips_sleeper.json` (ms), made by `people/sleeper_flow.py`; `sleeper.mp4`.
-- Replaces sprite `sleeper` of EmberfallScenery. Cell 105 x 82, pivot in the middle of the lower edge as before; 17 rows higher than the old sprite (room for the neck), so same place, same size. First picture = the old one, dot for dot.
-- `sleep` (one picture: it does not breathe, so that its first breath is an event), `wake` 4000 once, `awake` loop 12180, for good. After a load with the bird already woken: start with `awake`.
+- Replaces sprite `sleeper` of EmberfallScenery. Cell 105 x 82, pivot in the middle of the lower edge as before; 17 rows higher than the old sprite (room for the neck), so same place, same size. First picture = ديما's new sleeping bird (`sleep_0`).
+- `sleep` now breathes, and there are new clips: see "The sleeping bird hears him" at the end. `wake` 4000 once, `awake` loop 12180, for good. After a load with the bird already woken: start with `awake`.
 - ms 0 of `wake` = the picture in which he kneels. Sparks that cross (0-600) and the twenty that jump out (3000) are NOT in the sheet: effects. His bigger flame at 2200 is HeroHot.
 - The feather edges and the darker gold of the wing arrive with the colour; the grey picture has neither.
 - At 5410 of `awake` it looks to the roots (x 164).
@@ -316,3 +316,29 @@ Root of flame and chest light for every picture: `places.json` (`null`: no head,
 | `track` | - | no sound for each: one quiet loop while burning and running |
 
 In the film: blows of the burning lane at 1.50, 1.88 (kill), 3.06 s (kill); cracked 1.50, 1.91, 2.31 (kill), 3.45, 3.86 (kill). The second part starts at 6.47: bites at 7.92 and 10.42, healing at 13.22 and 13.92.
+
+## The sleeping bird hears him. Programmer: آدم. Sound: باسل
+Film `sleeper_near.mp4` (`people/preview_sleeper.py` runs these rules; NOT tried in Unity). Copy `people/SleepingBird.png, .json` and `people/Clips_sleeper.json`: 76 old names in the old order, then ours (her four keys among them: `stir_0`, `stir_4`, `stir_10`, `stir_12`), then ديما's `sleep_0..7`, `twitch_0..2`. When her sheet changes: `python3 people/sleeper_flow.py` (13 s) reads it and `keys.png` from `DIMA` at the top of the script and puts all together again.
+
+| Clip | ms | What |
+| --- | --- | --- |
+| `sleep` | 4400 loop | out 1700 (`sleep_4..7`, the puff), still 800 (`sleep_0`), in 1600 and held 300 (`sleep_1..3`). Begins with the breath OUT |
+| `twitch` | 450 once | 90, 210, 150. Then `sleep` at 2500 ms |
+| `stir` | 800 once | `sleep` to ديما's `key_eye` at 0, `key_half` at 240, head swings to the RIGHT at 385, `key_listen` at 540. Body stays dark and ragged: only the ember and the near feathers at the breast warm up. Then `listen` |
+| `stir_again` | 500 once | a blow while she listens: the head ducks and comes up, the ember flares. Then `listen` |
+| `listen` | 4400 loop | head up, looks right, still DARK; `key_listen_in` and a bright ember on the breath in, `key_listen` on the breath out; blinks at 1950, small nod at 2200 |
+| `wake`, `wake_right` | 4000 once | he kneels while she sleeps: to her left, to her right |
+| `wake_heard`, `wake_heard_right` | 4000 once | he kneels while she listens: to her left, to her right. Starts dark, on the first picture of `listen`; the colour runs from tail to head at 420-1400, here for the first time |
+| `awake` | 12180 loop | after a wake to the left from 0; after a wake to the right from **5690** ms (she looks right there) |
+
+**Rules for `SleepingBird.cs`**
+1. `OnStruck`: in `sleep` or `twitch` play سامر's `root_heat_0..3` (.2 s, `samer/roots/roots.json`), **then** `stir`, so .2 s after the blow (the film shows it at once, without the heat); in `listen` play `stir_again`; in `stir`, `stir_again`, any `wake` or `awake`: do nothing. This is what hid her answer until now: every blow began it anew. `stir` itself is not for `listen`: it begins with the head on her back.
+2. She never goes back to `sleep` while he is in the area. Not saved: after a load she sleeps, or is `awake` if she was woken.
+3. `twitch`: in `sleep`, when he comes within 5 units; once for each approach, again only after he was farther than 5.
+4. He kneels: `heard` = now in `stir`, `stir_again` or `listen`; `right` = his x > her x. In `stir` wait for its end first (at most .8 s), then start the kneel clock and the clip together. Events are at the same ms in all four: 0, 600, 1400, 2200, 3000.
+5. Never flipX: the side is in the clip.
+
+**Sounds:** `SleeperBreath` at 0 of `sleep` and of `listen`; `SleeperStir` at 0 of `stir`, `SleeperTwitch` at 0 of `twitch` and of `stir_again`. The rules are in `Sound/HANDOFF.md`. Wakes: as before, same times.
+**Cutting:** `stir` and every wake may start at once from any picture of `sleep` or `listen`; the breath need not be finished. At most 8 % of her outline changes from `sleep` (into `stir` or a wake), 11 % from `listen` into a wake; steps inside `stir` go up to 15 %. Only from `stir` itself wait for the end (rule 4).
+**Scale: exactly 1.** EmberBuilder places her with `Give(... 1.15f)`: make it `1f`, or her dots are larger than everyone else's. The film shows her at 1.
+**Scene:** roots set at x 155 in the film, he strikes from 5 units to her right.

@@ -1,9 +1,9 @@
 # The great bird that lay down and was never woken (x 147), and how it wakes. Its first picture is the one in the game, dot for dot; the same shapes as `sleeper` in Tools/art/pixel/things.py, with strings to pull.
 #   python3 sleeper_flow.py        -> people/SleepingBird.png, .json, Clips_sleeper.json, the checks
 #   python3 sleeper_flow.py look   -> /tmp/t/sb.png
-import sys, os, json; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../../..')); sys.path.insert(0, f'{ROOT}/Tools/art/pixel')
+import sys, os, json; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../../..')); sys.path[:0] = [HERE, f'{ROOT}/Tools/art/pixel']
 import numpy as np; from PIL import Image, ImageDraw; from scipy import ndimage as nd
-real = os.makedirs; os.makedirs = lambda *a, **k: None; import puppet as P; os.makedirs = real
+real = os.makedirs; os.makedirs = lambda *a, **k: None; import puppet as P, sleeper_keys as SK; os.makedirs = real
 W, H0, TOP = 105, 65, 17; H = H0 + TOP; N = P.N; S = P.S; SRC = Image.open(f'{HERE}/src/EmberfallScenery.png').convert('RGBA'); OLD = np.array(SRC.crop((50, SRC.height - 31 - 65, 155, SRC.height - 31)))
 C = lambda s: np.array([[int(q[i:i + 2], 16) for i in (0, 2, 4)] for q in s.split()], 'u1')
 WARM = dict(wing=C('241a20 40262a 6e3b30 a15f3c b97a46 cf9452'), body=C('241a20 3a2a2e 634a44 957458 c8a77c ecd8ae'), neck=C('2a2026 4c3a3c 83695c b59a7c dcc6a0 f8ecd0'), crest=C('4a1c1c 7a2a20 b04426 dc6c2c f39c40 ffd070'), bone=C('2a1c1a 5a3a22 92602c c98a3a eeb852 ffe49a'))
@@ -82,18 +82,68 @@ def scene():
     breathe(b, UP, 900); b.hold(90, eye='shut').hold(500, eye='open'); breathe(b, UP, 500, .8)
     b.on('', 'it looks to the roots, x 164: that is where he must go').to(2, 70, ang=4., neck=L(UP, EAST, .4), crest=.5).hold(70, d=-1, neck=L(UP, EAST, .7)).to(2, 70, neck=EAST, ang=-12.).hold(700); breathe(b, EAST, 500, .8); b.hold(90, eye='shut').hold(600, eye='open').to(2, 70, ang=4., neck=L(EAST, UP, .4)).hold(70, d=1, neck=L(EAST, UP, .7)).to(2, 70, neck=UP, ang=-16., crest=.2).hold(1300).hold(80, eye='shut').hold(110, eye='open').hold(80, eye='shut').hold(900, eye='open')
     return dict(sleep=(Film().hold(1000), True), wake=(a, False), awake=(b, True))
+DIMA = '/mnt/project-files/studio-art/sleeper'               # <- the one line: where ديما's sheet lies (SleepingBird.png + .json). Every picture in it replaces mine of that name; sleep_0..7 and twitch_0..2 come from her. When it is away, the copy in src/dima is taken
+BREATH_AT = (4, 5, 6, 7, 0, 1, 2, 3); BREATH_MS = (380, 430, 450, 440, 800, 500, 550, 850)      # her sleep_4..7 breathe out (the puff): 1.7. sleep_0 lies still .8, sleep_1..3 in 1.6, held .3. 4.4 s, begins with the breath out
+TWITCH_MS = (90, 210, 150)
+def hers():
+    import shutil; loc = f'{HERE}/src/dima/SleepingBird'; f = f'{DIMA}/SleepingBird'
+    if os.path.exists(f + '.json'): os.makedirs(f'{HERE}/src/dima', exist_ok=True); [shutil.copyfile(f + e, loc + e) for e in ('.png', '.json')]; [shutil.copyfile(f'{DIMA}/{e}', f'{HERE}/src/dima/{e}') for e in ('keys.png', 'keys.json', 'palette.json') if os.path.exists(f'{DIMA}/{e}')]
+    j = json.load(open(loc + '.json')); im = np.array(Image.open(loc + '.png').convert('RGBA')); assert (j['cw'], j['ch']) == (W, H), 'her cells are not ours'; im[im[..., 3] == 0] = 0; return {n: im[i // j['cols'] * H:i // j['cols'] * H + H, i % j['cols'] * W:i % j['cols'] * W + W].copy() for i, n in enumerate(j['names'])}
+GOLD = {c.tobytes() for v in WARM.values() for c in v} | {c.tobytes() for c in EDGE}
+KY = SK.Keys(DIMA if os.path.exists(DIMA + '/keys.json') else f'{HERE}/src/dima')
+def onhers(a, base):                                        # behind the colour mine, before it hers: the nearest dot of mine that is not the slab says which
+    warm = np.array([[x.tobytes() in GOLD for x in r] for r in a[..., :3]]) & (a[..., 3] > 0); slab = np.argwhere(KY.k['key_listen'][..., 3] > 0); yy, xx = np.mgrid[0:H, 0:W]; body = (a[..., 3] > 0) & ~((yy > TOP + 50) & ~warm); idx = nd.distance_transform_edt(~body, return_distances=False, return_indices=True); near = warm[idx[0], idx[1]]; fx = np.where(warm & (xx < 84), xx, -1).max(1); last = max([fx[r] for r in range(TOP + 40, H) if fx[r] >= 0] or [-1]); f_ = np.array([fx[r] if fx[r] >= 0 else last for r in range(H)]); near = np.where((xx < 84) & ~warm & (yy > TOP + 50), xx <= f_[:, None], near); xt = np.where(warm & (xx < 78) & (yy < TOP + 42), xx, -1).max(); near |= (a[..., 3] == 0) & (yy < TOP + 40) & (xx <= xt + 1) & (xx < 79); o = np.where((near | warm)[..., None], a, base)
+    lab, n = nd.label(o[..., 3] > 0, np.ones((3, 3))); z = np.bincount(lab.ravel()); z[0] = 99; o[z[lab] < 12] = 0; o[o[..., 3] == 0] = 0; return o
+TURN = [(76, 49), (88, 45), (92, 34), (90, 23), (84, 13), (77, 6), (74, 1)]; HEARD = [(x, y - TOP) for x, y in [(76, 66), (86.5, 61), (88, 52), (87, 43), (82.5, 33), (77.5, 23), (78, 10)]]; HANG = -4.
+def heard():                                                # the blows on the roots reach her; he stands to her right. Only ember, eye and head wake: body and neck stay asleep, the colour is for the kneel
+    k = KY; e, h, l, i_ = (k.k[n] for n in ('key_eye', 'key_half', 'key_listen', 'key_listen_in')); m = SK.mix; E_, H_, L_ = SK.EYE, SK.HALF, SK.LISTEN
+    stir = [(e, 110), (SK.ember(e, 1), 50), (k.put(SK.dim(k.half, .35), m(E_, H_, .36), 'L', 16), 40), (k.put(SK.dim(k.half, .7), m(E_, H_, .72), 'L', 6), 40), (h, 70), (k.put(k.half, m(H_, L_, .3), 'L', -4, .92), 40), (k.put(k.body, m(H_, L_, .56), 'L', -10, .66), 35), (k.put(k.body, m(H_, L_, .8), 'R', -6, .68), 35), (k.put(k.body_in, L_, 'R', -6, up=-3), 60), (k.put(k.body_in, L_, 'R', -3, up=-1), 60), (l, 110), (SK.ember(l, 1), 60), (i_, 90)]
+    low = k.put(k.body, L_, 'R', 5); again = [(SK.ember(k.put(k.body_in, L_, 'R', -8, up=-4), 1), 60), (k.put(k.body_in, L_, 'R', -5, up=-2), 90), (SK.ember(l, 1), 110), (l, 110), (SK.ember(l, 1), 60), (i_, 70)]
+    listen = [(i_, 420), (SK.ember(i_, -1), 430), (SK.ember(l, 1), 450), (l, 650), (SK.lid(l), 90), (l, 160), (low, 300), (l, 500), (SK.ember(l, 1), 400), (SK.ember(i_, -1), 400), (i_, 600)]
+    return dict(stir=(stir, False, [(0, 'SleeperStir', 'the eye opens')]), stir_again=(again, False, [(0, 'SleeperStir', 'softer: she has heard it already')]), listen=(listen, True, [(0, 'SleeperBreath', 'out 1.7, still .8, in 1.6, held .3: the clock of her sleep')]))
+def wakes():                                                # the same 4.0 s from either start, and to either side. The left side from the sleep is the old `wake`, untouched
+    base = dict(neck=HEARD, ang=HANG, d=-1, crest=.3, eye='open'); out = {}
+    for name, was, right in (('wake_right', 0, 1), ('wake_heard', 1, 0), ('wake_heard_right', 1, 1)):
+        a = Film(**(base if was else {})).on('BirdGive', 'a breath out, sparks cross from him to the bird; the music steps back 9 dB until 2.2'); END, TW = (EAST, -12.) if right else (UP, -16.)
+        if was:
+            a.hold(420, breath=1.2).hold(90, col=.02, glow=1., breath=0.).hold(90, col=.06).on('BirdFeathers', 'feathers like dry leaves, then one very deep breath in')
+            a.to(8, 60, 'go', neck=[(x, y - 1.6 * i / 6) for i, (x, y) in enumerate(HEARD)], breath=2.4, col=.62).to(5, 64, 'go', neck=HEARD, breath=.8, col=1.).on('', 'from here to 2.2 nothing but the wind').hold(120, glow=0., crest=.3).hold(70, eye='shut').hold(70, eye='open')
+            if right: a.to(5, 64, 'out', neck=[(x, y - 2. * i / 6) for i, (x, y) in enumerate(EAST)], ang=-4., crest=.6, breath=1.2).to(2, 80, neck=EAST, ang=TW, breath=.6)
+            else: a.to(2, 60, 'in_', neck=L(HEARD, TURN, .5), ang=4., crest=.5).hold(60, d=1, neck=L(HEARD, UP, .6), ang=8.).to(3, 60, 'out', neck=UP, ang=-6., crest=.6, breath=1.2).to(2, 80, ang=TW, breath=.6)
+        else:
+            a.hold(420).hold(90, col=.02, glow=1.).hold(90, col=.06).on('BirdFeathers', 'feathers like dry leaves, then one very deep breath in').to(8, 60, 'go', neck=BREATH, breath=2.4, col=.62).to(5, 64, 'go', neck=L(SLEEP, BREATH, .35), breath=.8, col=1.).on('', 'from here to 2.2 nothing but the wind')
+            a.hold(120, glow=0.).hold(80, eye='open').to(3, 60, 'in_', neck=L(BREATH, MID, .55), ang=14., crest=.3, breath=1.).to(2, 60, 'out', neck=TURN, ang=4., crest=.6).hold(60, d=-1, neck=L(TURN, EAST, .6), ang=6.).hold(60, neck=EAST, ang=-5., breath=1.2).hold(70, ang=TW, breath=.6)
+        a.hold(2200 - a.t(), crest=.2).on('FlameCatch', 'his flame jumps to its bigger size, his blade turns orange').hold(90, eye='lit', ang=TW + 6, crest=1.).hold(100, crest=.8).hold(120, crest=.4).to(2, 130, eye='open', ang=TW, crest=.2 if not right else .5, breath=0.).hold(3000 - a.t() - 180).hold(90, eye='shut').hold(90, wing=-1., breath=1.).on('BirdSparks', 'twenty sparks jump out from under the wing')
+        for w, b in ((7., 1.6), (2., 1.), (8., 1.6), (3., 1.), (6., 1.2), (1.5, .6), (3.5, .6)): a.hold(70, wing=w, breath=b, crest=1. if w > 5 else .6, eye='open' if w < 7 else 'shut')
+        a.to(3, 80, 'out', wing=0., breath=0., crest=.5 if right else .2, eye='open').hold(4000 - a.t()); out[name] = (a, False)
+    return out
+def one(p): a = bird(**p); a[a[..., 3] == 0] = 0; return a
 def put_out(save=True):
     first = bird()[TOP:]; old = OLD.copy(); old[old[..., 3] == 0] = 0; first[first[..., 3] == 0] = 0; print('my shapes at rest against the picture in the game, dots that differ:', int((first != old).any(2).sum()))
     full = np.zeros((H, W, 4), 'u1'); full[TOP:] = old; names, pics, seen, book = ['sleeper'], [full], {full.tobytes(): 'sleeper'}, []
-    for cl, (f, loop) in scene().items():
+    D_ = hers(); print('from ديما:', len(D_), 'pictures')
+    import multiprocessing as mp; ALL = {**scene(), **wakes()}; todo = {json.dumps(p): p for f, _ in ALL.values() for p, ms in f.fr if ms > 0}
+    with mp.get_context('fork').Pool(4) as pool: made = dict(zip(todo, pool.map(one, todo.values(), 4)))
+    for cl, (f, loop) in ALL.items():
+        if cl == 'wake_right':
+            for c2, (L_, loop2, ev) in heard().items():
+                fr = []
+                for k, (a, ms) in enumerate(L_):
+                    a = a.copy(); a[a[..., 3] == 0] = 0; b = a.tobytes()
+                    if b not in seen: seen[b] = f'{c2}_{k}'; names.append(f'{c2}_{k}'); pics.append(a)
+                    fr.append((seen[b], ms))
+                book.append(dict(sheet='SleepingBird', clip='SleepingBird/' + c2, loop=loop2, ms=sum(m for _, m in fr), frames=[n for n, _ in fr], time=[m for _, m in fr], events=[dict(ms=m, sound=q, note=t) for m, q, t in ev]))
         fr, k = [], 0
         for p, ms in f.fr:
             if ms <= 0: continue
-            a = bird(**p); a[a[..., 3] == 0] = 0; b = a.tobytes()
+            a = made[json.dumps(p)]; a = onhers(a, KY.k['key_listen_in' if p['breath'] > 1. else 'key_listen']) if 'heard' in cl and p['col'] < 1 else a; b = a.tobytes()
             if b not in seen: seen[b] = f'{cl}_{k}'; names.append(f'{cl}_{k}'); pics.append(a); k += 1
             fr.append([seen[b], int(round(ms))])
         l = []; [l.append(q[:]) if not l or l[-1][0] != q[0] else l[-1].__setitem__(1, l[-1][1] + q[1]) for q in fr]
         book.append(dict(sheet='SleepingBird', clip='SleepingBird/' + cl, loop=loop, ms=sum(q[1] for q in l), frames=[q[0] for q in l], time=[q[1] for q in l], events=[dict(ms=e['ms'], sound=e['sound'], note=e['note']) for e in f.ev]))
+    rows = {c['clip'].split('/')[1]: c for c in book}; pics = [D_.pop(n) if n in D_ else a for n, a in zip(names, pics)]; new = [n for n in D_ if n.startswith(('sleep_', 'twitch_'))]; print('   hers that nobody asked for:', [n for n in D_ if n not in new]); names += new; pics += [D_[n] for n in new]
+    if 'sleep_7' in names: rows['sleep'].update(ms=4400, frames=[f'sleep_{i}' for i in BREATH_AT], time=list(BREATH_MS), events=[dict(ms=0, sound='SleeperBreath', note='the breath goes out')])
+    if 'twitch_2' in names: book.append(dict(sheet='SleepingBird', clip='SleepingBird/twitch', loop=False, ms=sum(TWITCH_MS), frames=[f'twitch_{i}' for i in range(3)], time=list(TWITCH_MS), events=[]))
     cols = 8; o = np.zeros((-(-len(names) // cols) * H, cols * W, 4), 'u1')
     for i, a in enumerate(pics): o[i // cols * H:i // cols * H + H, i % cols * W:i % cols * W + W] = a
     Image.fromarray(o).save(f'{HERE}/SleepingBird.png', optimize=True); json.dump(dict(cw=W, ch=H, cols=cols, pivot=[.5, 0], about='pivot: middle of the lower edge, as the old sprite `sleeper`. The cell is 17 dots higher, for the neck', names=names), open(f'{HERE}/SleepingBird.json', 'w')); json.dump(dict(clips=book), open(f'{HERE}/Clips_sleeper.json', 'w'), indent=0)

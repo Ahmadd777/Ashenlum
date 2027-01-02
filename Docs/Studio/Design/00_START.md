@@ -20,7 +20,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 | 3 | **Town ground.** `town_step3.txt` replaces the block "WHERE EVERYTHING HANGS" in `town.py`; it has run through the real painter and gives the lower picture of `town_before_after.png` | 01 c step 3 |
 | 4 | People, windows, lamps, hall | 01 c step 4, 03 e, h |
 | 5 | Foes of the town, wax door | 01 c, 02 g step 5 |
-| 6 | The Weigher | 02 d, g step 6, 03 f |
+| 6 | The Weigher, **with her mind** | 02 d, g step 6, 03 f, `05_minds.md` b |
 | 7 | The Bell Line | 01 d |
 | 8 | Full Weight | 02 e |
 | 2b | **The hook is felt, not told.** Blow, picture, sound per life tier; the bird leaves 30. After bundle A has been replayed; its own order of four parts | `04_hook.md` |
@@ -73,3 +73,7 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | Nobody noticed that less life hits harder | **The design had trusted a sentence, and led a whole man to the one tier that shows nothing.** New page `04_hook.md`. Checklist 3, 4 |
 | 01-01, آدم's bench | Right held through the whole jump: over the shaft, to an empty ledge x 184-189 | **Closed** (01 b, E-a2). Nothing may stand between the bird and the fall |
 | 01-01, نور on real screens | The King's light looked like a lamp post close by. The passage to the town had night in its middle | New far tower, same place and follow values; the passage is drawn all the way (01 b "The fall", test 11) |
+| 01-02, round 3 | Shut roots: 2 of 2 struck them 4-7 turns, never woke the bird, never saw the town | **Our answer was cut off by the next blow** and she stood 16 away. Roots now at her side (x 154), her words stand over her while he strikes, she opens her eye and looks at him and stays so (01 E-c0, 03 "Cold roots") |
+| | Nobody can say when he hits hardest | The "before" of `04_hook.md`; part 1 goes in |
+| | First bird: pressing 2.8 s, right answer 4.6 s; two blows then back costs 20; hopping wins free 12 of 12 | Open, waits for فارس: why the bench differs |
+| 01-02, Ahmad | The bosses should have intelligence | New page `05_minds.md`: rules for all, the Weigher in full, one different mind for each of the others |

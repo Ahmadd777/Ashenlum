@@ -23,9 +23,9 @@ public static class AudioBuilder {
         { "PegionWing", 0.12f }, { "PegionTell", 0.1f }, { "PegionAttack", 0.1f }, { "PegionHurt", 0.1f }, { "PegionDeath", 0.1f }, { "KiwiStep", 0.1f },
         { "KiwiTell", 0.1f }, { "KiwiAttack", 0.1f }, { "KiwiHurt", 0.1f }, { "KiwiDeath", 0.1f }, { "WeaverTell", 0.1f }, { "WeaverAttack", 0.1f },
         { "WeaverStick", 0.1f }, { "WeaverHurt", 0.1f }, { "WeaverDeath", 0.1f }, { "TextOpen", 0.1f }, { "TextNext", 0.08f }, { "TextClose", 0.1f },
-        { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "HitDouble", 0.1f },
+        { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f }, { "HitDouble", 0.1f }, { "HitUnder", 0.06f },
         { "ScavengerStuck", 0.3f }, { "ScavengerTug", 0.05f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f },
-        { "MotherReed", 0.08f },
+        { "MotherReed", 0.08f }, { "SleeperBreath", 0f }, { "SleeperTwitch", 0.4f }, { "SleeperStir", 3f }, { "ColdRoots", 0.1f },
     };
 
     // What his own hands do: never drowned by the music.

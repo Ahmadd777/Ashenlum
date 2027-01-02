@@ -3,8 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// The bar is also the stability warning: it grows with max HP and drives the screen
-// darkening when you are low, so one script owns both.
+// Grows with max HP and changes its colour with the tier. Less life is shown on him and on his blow, not on the edge of the picture.
 public class HealthBar : MonoBehaviour {
     [Header("References")]
     [SerializeField] private Slider healthSlider;
@@ -13,12 +12,6 @@ public class HealthBar : MonoBehaviour {
     [SerializeField] private Image fillImage;      // the health bar fill graphic
     [SerializeField] private Volume globalVolume;  // drag your Global Volume here
     [SerializeField] private float widthPerHP = 2f;
-
-    [Header("Pulse Shake")]
-    [SerializeField] private float midShakeAmplitude = 0.3f;
-    [SerializeField] private float lowShakeAmplitude = 0.6f;
-    [SerializeField] private float shakeDuration = 0.15f;
-    [SerializeField] private float shakeFrequency = 2f;
 
     [Header("Colors")]
     [SerializeField] private Color highColor = Color.white;
@@ -31,28 +24,16 @@ public class HealthBar : MonoBehaviour {
     [SerializeField] private Sprite midIcon;
     [SerializeField] private Sprite lowIcon;
 
-    [Header("Vignette")]
-    [SerializeField] private Color vignetteColor = new Color(0.5f, 0f, 0.8f);
-    [SerializeField] private float midPulseIntensity = 0.15f;
-    [SerializeField] private float lowPulseIntensity = 0.35f;
-    [SerializeField] private float midPulseSpeed = 2f;
-    [SerializeField] private float lowPulseSpeed = 4f;
-
     [Header("Settings")]
     [SerializeField] private float lerpSpeed = 5f;
     [SerializeField] private float colorLerpSpeed = 6f;
 
     private PlayerHealth playerHealth;
-    private Vignette vignette;
-    private float pulseTimer;
-    private bool pulseWasRising;
 
     private void Start() {
         FindPlayer();
         if (globalVolume != null)
-            globalVolume.profile.TryGet(out vignette);
-        if (vignette != null)
-            vignette.color.value = vignetteColor;
+            if (globalVolume.profile.TryGet(out Vignette vignette)) vignette.intensity.value = 0f;
     }
 
     private void OnEnable() {
@@ -103,34 +84,21 @@ public class HealthBar : MonoBehaviour {
     private void UpdateStabilityVisuals() {
         PlayerHealth.StabilityState stability = playerHealth.CurrentStabilityState;
 
-        if (stability == PlayerHealth.StabilityState.High) {
-            pulseTimer = 0f;
-            pulseWasRising = false;
-        }
-
         Color targetColor;
         Sprite targetIcon;
-        float pulseIntensity;
-        float pulseSpeed;
 
         switch (stability) {
             case PlayerHealth.StabilityState.High:
                 targetColor = highColor;
                 targetIcon = highIcon;
-                pulseIntensity = 0f;
-                pulseSpeed = 0f;
                 break;
             case PlayerHealth.StabilityState.Mid:
                 targetColor = midColor;
                 targetIcon = midIcon;
-                pulseIntensity = midPulseIntensity;
-                pulseSpeed = midPulseSpeed;
                 break;
             default:
                 targetColor = lowColor;
                 targetIcon = lowIcon;
-                pulseIntensity = lowPulseIntensity;
-                pulseSpeed = lowPulseSpeed;
                 break;
         }
 
@@ -141,28 +109,5 @@ public class HealthBar : MonoBehaviour {
         // Assigning a sprite dirties the canvas, so only on an actual tier change.
         if (stabilityIcon != null && stabilityIcon.sprite != targetIcon)
             stabilityIcon.sprite = targetIcon;
-
-        // Vignette pulse
-        if (vignette == null) return;
-
-        if (pulseIntensity <= 0f) {
-            vignette.intensity.value = Mathf.Lerp(vignette.intensity.value, 0f, colorLerpSpeed * Time.deltaTime);
-            pulseTimer = 0f;
-            return;
-        }
-
-        pulseTimer += Time.deltaTime * pulseSpeed;
-        float pulse = (Mathf.Sin(pulseTimer) + 1f) * 0.5f;
-        float target = pulseIntensity * pulse;
-        vignette.intensity.value = Mathf.Lerp(vignette.intensity.value, target, colorLerpSpeed * Time.deltaTime);
-
-        // Detect peak of the pulse to fire a shake
-        bool rising = Mathf.Cos(pulseTimer) > 0f;
-        if (pulseWasRising && !rising) {
-            float amp = stability == PlayerHealth.StabilityState.Low ? lowShakeAmplitude : midShakeAmplitude;
-            if (CameraShakeManager.Instance != null)
-                CameraShakeManager.Instance.Shake(shakeDuration, amp, shakeFrequency);
-        }
-        pulseWasRising = rising;
     }
 }

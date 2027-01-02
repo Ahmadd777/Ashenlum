@@ -1,0 +1,204 @@
+{
+ "about": "colours by part, asleep and awake. Outline of the sleeping body lies inside its silhouette. awake: null = not there",
+ "feathers": {
+  "gap": {
+   "asleep": "1a1513",
+   "awake": "241a20"
+  },
+  "dark": {
+   "asleep": "2b211b",
+   "awake": "40262a"
+  },
+  "mid dark": {
+   "asleep": "43342c",
+   "awake": "6e3b30"
+  },
+  "mid": {
+   "asleep": "5c4636",
+   "awake": "a15f3c"
+  },
+  "light": {
+   "asleep": "785a40",
+   "awake": "b97a46"
+  },
+  "edge": {
+   "asleep": "93724f",
+   "awake": "cf9452"
+  }
+ },
+ "feathers_lit_in_the_keys": {
+  "dark": {
+   "asleep": "2b211b",
+   "awake": "6e3b30"
+  },
+  "mid dark": {
+   "asleep": "43342c",
+   "awake": "a15f3c"
+  },
+  "mid": {
+   "asleep": "5c4636",
+   "awake": "b97a46"
+  },
+  "light": {
+   "asleep": "785a40",
+   "awake": "cf9452"
+  },
+  "edge": {
+   "asleep": "93724f",
+   "awake": "cf9452"
+  }
+ },
+ "outline": {
+  "outline": {
+   "asleep": "1a1513",
+   "awake": "241a20"
+  }
+ },
+ "neck": {
+  "dark": {
+   "asleep": "5c4636",
+   "awake": "4c3a3c"
+  },
+  "mid dark": {
+   "asleep": "785a40",
+   "awake": "83695c"
+  },
+  "mid": {
+   "asleep": "93724f",
+   "awake": "b59a7c"
+  },
+  "light": {
+   "asleep": "b6966a",
+   "awake": "dcc6a0"
+  },
+  "edge": {
+   "asleep": "d6bb8c",
+   "awake": "f8ecd0"
+  }
+ },
+ "ruff": {
+  "dark": {
+   "asleep": "5c4636",
+   "awake": "b59a7c"
+  },
+  "mid": {
+   "asleep": "785a40",
+   "awake": "b59a7c"
+  },
+  "light": {
+   "asleep": "93724f",
+   "awake": "dcc6a0"
+  },
+  "edge": {
+   "asleep": "d6bb8c",
+   "awake": "f8ecd0"
+  }
+ },
+ "head": {
+  "shade": {
+   "asleep": "785a40",
+   "awake": "83695c"
+  },
+  "mid": {
+   "asleep": "93724f",
+   "awake": "b59a7c"
+  },
+  "light": {
+   "asleep": "b6966a",
+   "awake": "dcc6a0"
+  },
+  "edge": {
+   "asleep": "d6bb8c",
+   "awake": "f8ecd0"
+  }
+ },
+ "beak": {
+  "under": {
+   "asleep": "7a4a2c",
+   "awake": "5a3a22"
+  },
+  "mid": {
+   "asleep": "c98a3a",
+   "awake": "c98a3a"
+  },
+  "light": {
+   "asleep": "eeb852",
+   "awake": "eeb852"
+  },
+  "mouth": {
+   "asleep": "1a1513",
+   "awake": "2a1c1a"
+  }
+ },
+ "crest": {
+  "dark": {
+   "asleep": "7a4a2c",
+   "awake": "b04426"
+  },
+  "light": {
+   "asleep": "a8602c",
+   "awake": "f39c40"
+  }
+ },
+ "ember": {
+  "outer": {
+   "asleep": "b5301c",
+   "awake": null
+  },
+  "middle": {
+   "asleep": "f07a1c",
+   "awake": null
+  },
+  "core": {
+   "asleep": "ffc94a",
+   "awake": null
+  },
+  "warm feather beside it": {
+   "asleep": "7a4a2c",
+   "awake": null
+  }
+ },
+ "eye": {
+  "lid": {
+   "asleep": "d6bb8c",
+   "awake": null
+  },
+  "lash": {
+   "asleep": "1a1513",
+   "awake": "1a1418"
+  },
+  "iris": {
+   "asleep": "ffc94a",
+   "awake": "ffb83c"
+  },
+  "pupil": {
+   "asleep": "1a1513",
+   "awake": "1a1418"
+  },
+  "warm corner": {
+   "asleep": "f07a1c",
+   "awake": null
+  }
+ },
+ "breath": {
+  "light": {
+   "asleep": "efe6cb",
+   "awake": null
+  },
+  "shade": {
+   "asleep": "cfc5a4",
+   "awake": null
+  }
+ },
+ "slab": {
+  "colours": [
+   "1a171d",
+   "2e2a30",
+   "48424a",
+   "6a6262",
+   "938981",
+   "bfb5a3"
+  ],
+  "about": "the same in every picture"
+ }
+}

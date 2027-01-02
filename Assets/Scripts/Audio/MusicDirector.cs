@@ -59,6 +59,8 @@ public class MusicDirector : MonoBehaviour {
     private string fight;
     private float quietUntil;
     private PlayerHealth player;
+    private bool foes;
+    private float lookAt, foesUntil;
 
     public static string Now => instance == null || instance.track == null ? "nothing" : $"{instance.track.Name} {instance.track.Level:0.00}, air {(instance.air == null ? "none" : instance.air.Name)}, ember {(instance.ember == null ? 0f : instance.ember.Level):0.00}";
 
@@ -130,12 +132,24 @@ public class MusicDirector : MonoBehaviour {
 
         if (ember != null) {
             if (player == null) player = FindFirstObjectByType<PlayerHealth>();
-            bool low = player != null && player.CurrentHP > 0 && player.CurrentStabilityState == StabilityState.Low;
+            bool low = player != null && player.CurrentHP > 0 && player.CurrentStabilityState == StabilityState.Low && FoesNear();
             ember.FadeTo(low ? 0.68f : 0f, low ? 0.8f : 2.5f, false);
         }
 
         for (int i = playing.Count - 1; i >= 0; i--)
             if (!playing[i].Tick()) playing.RemoveAt(i);
+    }
+
+    // Looked up twice a second, and it stays a moment after the last one fell, so it does not flicker between two foes.
+    private bool FoesNear() {
+        if (Time.unscaledTime < lookAt) return foes;
+        lookAt = Time.unscaledTime + 0.5f;
+        Vector2 at = player.transform.position;
+        Weigher her = FindFirstObjectByType<Weigher>();
+        if (her != null && her.Fighting) return foes = false;
+        foreach (EnemyState foe in FindObjectsByType<EnemyState>(FindObjectsSortMode.None))
+            if (!foe.IsDead && Mathf.Abs(foe.transform.position.x - at.x) < 16f && Mathf.Abs(foe.transform.position.y - at.y) < 9f) { foesUntil = Time.unscaledTime + 3f; break; }
+        return foes = Time.unscaledTime < foesUntil;
     }
 
     // Two sources taking turns, booked on the audio clock so a slow frame cannot break the beat.

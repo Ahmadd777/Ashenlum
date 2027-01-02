@@ -213,10 +213,6 @@ MonoBehaviour:
   fillImage: {fileID: 6292968721914700587}
   globalVolume: {fileID: 5625066554528539636}
   widthPerHP: 2.64
-  midShakeAmplitude: 0.3
-  lowShakeAmplitude: 0.6
-  shakeDuration: 0.15
-  shakeFrequency: 2
   highColor: {r: 0.9490196, g: 0.9019608, b: 0.78431374, a: 1}
   midColor: {r: 0.8156863, g: 0.53333336, b: 0.23529412, a: 1}
   lowColor: {r: 1, g: 0.47843137, b: 0.10980392, a: 1}
@@ -224,11 +220,6 @@ MonoBehaviour:
   highIcon: {fileID: -409942504, guid: dec6b0f630a92344f9f330da6c07eead, type: 3}
   midIcon: {fileID: 799056651, guid: dec6b0f630a92344f9f330da6c07eead, type: 3}
   lowIcon: {fileID: -1651417582, guid: dec6b0f630a92344f9f330da6c07eead, type: 3}
-  vignetteColor: {r: 0.3, g: 0.07, b: 0.01, a: 1}
-  midPulseIntensity: 0.6
-  lowPulseIntensity: 0.8
-  midPulseSpeed: 5
-  lowPulseSpeed: 7
   lerpSpeed: 15
   colorLerpSpeed: 6
 --- !u!1 &314445076186506752
@@ -1137,6 +1128,7 @@ MonoBehaviour:
   dialoguePanel: {fileID: 6364311049938915771}
   dialogueText: {fileID: 3252720713892161528}
   nameText: {fileID: 4528814484787254829}
+  toTop: 725
   typeSpeed: 0.03
   lettersToSyllable: 3
 --- !u!1 &888389424968165120
@@ -4579,8 +4571,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StabilityOverlay
   midOverlay: {fileID: 690210793803535706}
   lowOverlay: {fileID: 7554466354300362596}
-  midAlpha: 0.2
-  lowAlpha: 0.3
+  midAlpha: 0
+  lowAlpha: 0
   fadeSpeed: 10
   pulseAmount: 0
   pulseSpeed: 1

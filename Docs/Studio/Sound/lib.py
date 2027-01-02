@@ -117,7 +117,11 @@ def say(sec, pitch, path, size=1., breathy=.25, grit=0., jitter=.02, shimmer=.12
     return y * (shut + (1 - shut) * lips)
 
 # ── out of the house ──
-def finish(y, path, level, wet=.2, size=1.3, cut=5200, dark=2600, lead=True, floor=.004, snap=0.):
+def finish(y, path, level, wet=.2, size=1.3, cut=5200, dark=2600, lead=True, floor=.004, snap=0., loop=0.):
+    if loop:                # a loop exactly this long: nothing is cut off in front, and what rings over its end rings into its beginning
+        y = hall(dull(y, cut), size, wet * 1.5, dark); L = n(loop); y = np.stack([band(y[:, c], 30) for c in (0, 1)], 1); z = np.zeros((L, 2))
+        for i in range(0, len(y), L): q = y[i:i + L]; z[:len(q)] += q
+        return save(path, z, level)
     if snap: i = max(0, int(np.argmax(np.abs(y) > .02 * np.abs(y).max())) - 8); g = np.ones(len(y)); g[i:] += snap * np.exp(-np.arange(len(y) - i) / SR / .0045); y = y * g   # the first moment a little harder than the rest
     y = dull(y, cut); y = hall(y, size, wet * 1.5, dark); a = np.abs(y).max(1); pk = a.max()
     if lead: i = max(0, int(np.argmax(a > .025 * pk)) - n(.0005)); y = y[i:]; a = a[i:]

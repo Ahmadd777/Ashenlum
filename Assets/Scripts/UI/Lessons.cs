@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 
 // One key at a time, in the place where it is needed, and it stays until the player has done it.
-// All of them at once is a page nobody reads. Uses the key caps that lie under this object ("Key <name>").
+// All of them at once is a page nobody reads. KeyRow draws it.
 public class Lessons : MonoBehaviour {
     [Serializable]
     private struct Lesson {
@@ -47,17 +47,10 @@ public class Lessons : MonoBehaviour {
     [SerializeField] private float hushFrom = 140f;
     [SerializeField] private string hushUntil = "hook_seen";
 
-    [SerializeField] private float gap = 0.3f;
     [SerializeField] private float fade = 3f;
 
-    private readonly Dictionary<string, Transform> caps = new();
-    private readonly Dictionary<string, TMP_Text> marks = new();
-    private readonly Dictionary<string, string> keyboard = new();
-    private static readonly Dictionary<string, string> Pad = new() { ["A"] = "LS", ["D"] = "", ["Space"] = "A", ["LMB"] = "X", ["F"] = "LB", ["W"] = "LS" };
-
     private TMP_Text words;
-    private SpriteRenderer plate;
-    private readonly List<(SpriteRenderer sr, float a)> sprites = new();
+    private KeyRow row;
     private Transform player;
     private PlayerHealth health;
     private PlayerInput input;
@@ -70,29 +63,16 @@ public class Lessons : MonoBehaviour {
     private bool pad;
 
     private void Start() {
-        WorldWords.LiftOverInk(gameObject);
-        int lowest = 0;
-        foreach (Transform t in GetComponentsInChildren<Transform>(true)) {
-            if (!t.name.StartsWith("Key ")) continue;
-            string key = t.name.Substring(4);
-            caps[key] = t;
-            marks[key] = t.GetComponentInChildren<TMP_Text>(true);
-            if (marks[key] != null) keyboard[key] = marks[key].text;
-        }
         foreach (TMP_Text t in GetComponentsInChildren<TMP_Text>(true)) {
-            if (t.transform.parent.name.StartsWith("Key ")) continue;
             // One line of words is enough: the first is kept, the others belong to the old page of keys.
-            if (words == null) words = t;
+            if (words == null && !t.transform.parent.name.StartsWith("Key ")) words = t;
             else t.gameObject.SetActive(false);
         }
-        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true)) {
-            sprites.Add((sr, 1f));
-            lowest = Mathf.Min(lowest, sr.sortingOrder);
-        }
-        plate = WorldWords.Plate(transform, lowest - 1);
-        plate.color = new Color(plate.color.r, plate.color.g, plate.color.b, 0.6f);
-        sprites.Add((plate, plate.color.a));
-        foreach (Transform cap in caps.Values) cap.gameObject.SetActive(false);
+        // The smooth keys of before.
+        foreach (Transform t in GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith("Key ")) t.gameObject.SetActive(false);
+        if (words == null) return;
+        row = new KeyRow(transform, words, 2);
+        Lay();
         Fade(0f);
     }
 
@@ -207,43 +187,12 @@ public class Lessons : MonoBehaviour {
         return true;
     }
 
-    // Caps side by side, then the words, the whole row centred on its spot.
     private void Lay() {
         showing = wanted;
         pad = GameInput.UsingGamepad;
-        foreach (Transform cap in caps.Values) cap.gameObject.SetActive(false);
-        if (showing == "") return;
-
-        transform.position = new Vector3(spot.x, spot.y, transform.position.z);
-        float x = spot.x;
-        foreach (string key in keyLine.Split(' ', StringSplitOptions.RemoveEmptyEntries)) {
-            if (!caps.TryGetValue(key, out Transform cap)) continue;
-            string label = pad && Pad.TryGetValue(key, out string p) ? p : keyboard.GetValueOrDefault(key, key);
-            if (label == "") continue;
-            if (marks[key] != null) { marks[key].text = label; marks[key].color = Color.black; }
-            cap.gameObject.SetActive(true);
-            x = Put(cap, cap.GetComponentInChildren<SpriteRenderer>(true).bounds, x) + gap;
-        }
-        words.text = line;
-        words.ForceMeshUpdate();
-        x = Put(words.transform, words.GetComponent<Renderer>().bounds, x);
-
-        // It was laid from the middle to the right.
-        float back = (x - spot.x) * 0.5f;
-        foreach (Transform cap in caps.Values) if (cap.gameObject.activeSelf) cap.position += Vector3.left * back;
-        words.transform.position += Vector3.left * back;
-        DotLetters.Settle(words);
-        WorldWords.Fit(plate, Vector2.zero, new Vector2((x - spot.x) * 1.2f + 1.5f, 2.6f));
+        if (showing == "") row.Clear();
+        else row.Lay(keyLine, line, spot, pad);
     }
 
-    private float Put(Transform t, Bounds b, float left) {
-        t.position += new Vector3(left - b.min.x, spot.y - b.center.y, 0f);
-        return left + b.size.x;
-    }
-
-    private void Fade(float k) {
-        foreach (var (sr, a) in sprites) { Color c = sr.color; c.a = a * k; sr.color = c; }
-        foreach (TMP_Text t in marks.Values) if (t != null) t.alpha = k;
-        if (words != null) words.alpha = k;
-    }
+    private void Fade(float k) => row.Fade(k);
 }
