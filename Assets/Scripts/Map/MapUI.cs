@@ -31,7 +31,7 @@ public class MapUI : MonoBehaviour {
     private RectTransform marks, you;
     private GameObject lostSign, lostWords;
     private static readonly Color cloak = new(0.95f, 0.3f, 0.24f);
-    private TextMeshProUGUI title, percent, pages, help;
+    private TextMeshProUGUI title, goal, percent, pages, help;
     private GameObject hint;
     private TextMeshProUGUI hintKey, hintText;
     private Texture2D texture;
@@ -160,6 +160,7 @@ public class MapUI : MonoBehaviour {
         foreach (MapData.Mark m in area.marks) {
             if (!string.IsNullOrEmpty(m.once) && !GameManager.Instance.HasSeenEvent(m.once)) continue;
             int room = RoomNear(area, m.at);
+            if (m.secret && (room < 0 || !Known(area, seen, room, m.at))) continue;
             // Ways out are always drawn, even in the dark: they are what a lost player is looking for.
             if (m.kind != MapData.MarkKind.Door && (room < 0 || !Known(area, seen, room, m.at) && !charts)) continue;
             switch (m.kind) {
@@ -186,6 +187,8 @@ public class MapUI : MonoBehaviour {
             if (Known(area, seen, room, area.bounds.min + new Vector2(i % area.bounds.width + 0.5f, i / area.bounds.width + 0.5f))) found++;
         }
         title.text = area.title;
+        // Whoever is lost opens the map, and some press through the one who told him why he climbs.
+        goal.enabled = GameManager.Instance != null && GameManager.Instance.activeRun != null && GameManager.Instance.HasSeenEvent("told_goal");
         percent.text = $"{Mathf.FloorToInt(100f * found / Mathf.Max(1, all))}% explored";
         help.text = GameInput.UsingGamepad ? "Left / Right   other regions        B   close" : "A / D   other regions        M   close";
         pages.text = known.Count > 1 ? $"<   {page + 1} / {known.Count}   >" : "";
@@ -312,6 +315,8 @@ public class MapUI : MonoBehaviour {
         Shape(you, "ring", cloak, 36f);
 
         title = Label(full, new Vector2(0f, 470f), 54f, TextAlignmentOptions.Center, 1200f);
+        goal = Label(full, new Vector2(0f, 384f), 28f, TextAlignmentOptions.Center, 1200f);
+        goal.text = "Your daughter is freezing. Bring back the fire.";
         percent = Label(full, new Vector2(0f, 422f), 26f, TextAlignmentOptions.Center, 600f);
         percent.color = new Color(1f, 1f, 1f, 0.6f);
         pages = Label(full, new Vector2(700f, 470f), 30f, TextAlignmentOptions.Right, 400f);

@@ -404,6 +404,7 @@ Old names still there: `idle walk squat rise fall stuck free draw scoop lift sta
 ### Her mind, between the strings. For آدم
 `She.fall`, `pit`, `choose` in `preview_weigher.py` are the rules as filmed.
 - **Second 0 of the squat fixes everything:** pan, side shift, clip. Which way she faces: `far` always to the gap. `near`: to him if he is on her pan; if he is on the other one, AWAY from the gap, or to the middle of her pan when she stands more than 2 outside it.
+- **Shadow's speed while it follows: 40** (settled by كريم; the film was made with 16). Tests 1-3 run again with 40: nothing against the rules, 0 of 120 answers hit who reacts within .25 s.
 - **Shadow:** he is not on the wanted pan: middle of it. Step-answer: it lies 1.5 beside him from the moment it appears, not only when it stops, so he can see it. Less than 2.0 of pan free on the other side: no shift.
 - **`count1`, `count2`** (.30, exactly in place of `free`; the stuck time before it stays .55, so nothing is taken from him). Rings: `count1` at 110 ms, `count2` at 60 and 114 ms. A blow landing on her in these clips: sparks yes, white flash NO, it hides the sign.
 - **The irons swing on:** when the count clip ends lay `foes/Weigher/WeigherIrons.png` (`irons_one_0..21`, `irons_two_0..21`, 35 ms each, cell 112, middle 56, 56) over her at `belt[name of her picture]` (Weigher.json, dots in her cell, flipped with her), whatever she plays, .77 s. Made by `python3 foes/weigher_irons.py`.

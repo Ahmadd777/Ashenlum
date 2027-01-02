@@ -17,6 +17,8 @@ public class DialogueManager : MonoBehaviour {
 
     [Tooltip("How far up the box goes when he stands where it would be")] [SerializeField] private float toTop = 725f;
 
+    [Tooltip("Who is still striking when it opens would press it away unread")] [SerializeField] private float deafFor = 0.4f;
+
     [Header("Typewriter")]
     [SerializeField] private float typeSpeed = 0.03f;
 
@@ -31,6 +33,7 @@ public class DialogueManager : MonoBehaviour {
     private Coroutine typingRoutine;
     private Coroutine closeRoutine;
     private int       lastInputFrame = -1;
+    private float     shownAt;
     private System.Action finished;
 
     private void Awake() {
@@ -87,7 +90,7 @@ public class DialogueManager : MonoBehaviour {
             return;
         }
 
-        if (UIInput.AdvancePressed)
+        if (UIInput.AdvancePressed && Time.unscaledTime - shownAt >= deafFor)
             HandleAdvance();
     }
 
@@ -126,6 +129,7 @@ public class DialogueManager : MonoBehaviour {
     }
 
     private void ShowSentence(string sentence) {
+        shownAt = Time.unscaledTime;
         if (typingRoutine != null) StopCoroutine(typingRoutine);
         typingRoutine = StartCoroutine(TypeRoutine(sentence));
     }

@@ -1,0 +1,27 @@
+sitting
+press 0 #0: won 3.18 s after the first warning, cost 40, presses 9, its life 15: warn@0.00(8.32 at 43.43) -2@0.48 -2@0.90 HURT20@1.12 -2@1.44 warn@1.74(0.86 at 43.64) -2@1.86 -2@2.38 -2@2.80 HURT20@2.80
+press 0 #1: won 2.94 s after the first warning, cost 40, presses 10, its life 15: warn@0.00(3.28 at 44.25) -2@0.10 -2@0.52 -2@1.04 HURT20@1.08 -2@1.46 warn@1.72(1.48 at 45.46) -2@2.02 -2@2.44 HURT20@2.78
+press 0 #2: won 3.00 s after the first warning, cost 40, presses 10, its life 15: warn@0.00(3.28 at 44.25) -2@0.10 -2@0.52 -2@1.02 HURT20@1.10 -2@1.44 warn@1.72(0.91 at 45.47) -2@2.00 -2@2.62 HURT20@2.82
+press 0 #3: won 3.24 s after the first warning, cost 40, presses 11, its life 15: warn@0.00(3.23 at 44.30) -2@0.10 -2@0.68 HURT20@1.08 -2@1.10 -2@1.60 warn@1.86(1.57 at 45.71) -2@2.22 -2@2.64 HURT20@2.96
+press 0 #4: won 2.90 s after the first warning, cost 40, presses 10, its life 15: warn@0.00(2.91 at 44.35) -2@0.06 -2@0.48 -2@1.00 HURT20@1.10 -2@1.42 warn@1.72(1.00 at 45.42) -2@2.00 -2@2.42 HURT20@2.84
+press 0: hurt 10 times in 10 warnings
+answer 0 #0: won 2.70 s after the first warning, cost 0, presses 4, its life 15: warn@0.00(3.23 at 44.30) -6@1.68 -6@2.28
+answer 0 #1: won 2.68 s after the first warning, cost 0, presses 4, its life 15: warn@0.00(3.26 at 44.27) -6@1.66 -6@2.28
+answer 0 #2: won 2.56 s after the first warning, cost 0, presses 4, its life 15: warn@0.00(3.23 at 44.30) -6@1.64 -6@2.06
+answer 0 #3: won 2.56 s after the first warning, cost 0, presses 4, its life 15: warn@0.00(3.23 at 44.30) -6@1.66 -6@2.08
+answer 0 #4: won 2.56 s after the first warning, cost 0, presses 4, its life 15: warn@0.00(2.86 at 44.40) -6@1.66 -6@2.06
+answer 0: hurt 0 times in 5 warnings
+hop 0 #0: won 3.74 s after the first warning, cost 40, presses 13, its life 15: warn@0.00(3.23 at 44.30) -2@0.08 -2@0.98 HURT20@1.24 -2@1.54 warn@1.84(0.90 at 45.41) -2@1.90 -2@2.82 HURT20@3.16 -3@3.20
+hop 0 #1: won 3.24 s after the first warning, cost 20, presses 11, its life 15: warn@0.00(3.23 at 44.30) -2@0.08 -2@1.00 HURT20@1.14 -2@1.56 warn@1.84(1.02 at 45.39) -2@1.92 -2@2.82
+hop 0 #2: won 3.18 s after the first warning, cost 20, presses 11, its life 15: warn@0.00(2.91 at 44.35) -2@0.06 -2@0.96 HURT20@1.20 -2@1.52 warn@1.80(1.04 at 45.41) -2@1.86 -2@2.78
+hop 0 #3: won 1.92 s after the first warning, cost 0, presses 7, its life 15: warn@0.00(3.23 at 44.30) -2@0.08 -2@1.02 -6@1.44
+hop 0 #4: won 3.66 s after the first warning, cost 0, presses 12, its life 15: warn@0.00(3.28 at 44.25) -2@0.10 -6@1.74 -6@3.10 warn@3.46(0.72 at 45.57)
+hop 0 #5: won 4.92 s after the first warning, cost 40, presses 16, its life 15: warn@0.00(2.91 at 44.35) -2@0.06 -2@1.04 HURT20@1.22 -2@1.66 warn@1.88(1.27 at 45.52) -2@2.06 -2@3.02 HURT20@3.16 -3@3.58 warn@3.82(0.87 at 45.43)
+hop 0 #6: won 3.90 s after the first warning, cost 40, presses 13, its life 15: warn@0.00(3.23 at 44.30) -2@0.08 -2@1.04 HURT20@1.20 -2@1.60 warn@1.84(1.08 at 45.51) -2@2.02 -2@2.96 HURT20@3.16 -3@3.46 warn@3.76(1.06 at 45.26)
+hop 0 #7: won 3.96 s after the first warning, cost 40, presses 13, its life 15: warn@0.00(2.91 at 44.35) -2@0.06 HURT20@1.30 -2@1.66 warn@1.92(1.39 at 45.88) -2@2.80 HURT20@3.00 -3@3.06 -3@3.58 warn@3.84(1.33 at 44.32)
+hop 0: hurt 10 times in 18 warnings
+over 0 #0: over 24.48 s after the first warning, cost 0, presses 0, its life 15: warn@0.00(3.23 at 44.30) warn@3.52(3.12 at 46.94) warn@7.06(3.26 at 44.25) warn@10.64(2.80 at 46.89) warn@14.22(3.10 at 44.14) warn@17.80(3.32 at 46.89) warn@21.46(2.84 at 44.15)
+over 0 #1: over 24.48 s after the first warning, cost 0, presses 0, its life 15: warn@0.00(3.23 at 44.30) warn@3.58(2.85 at 46.94) warn@7.16(3.31 at 44.19) warn@10.74(3.11 at 46.94) warn@14.32(3.31 at 44.19) warn@17.92(3.16 at 46.98) warn@21.54(3.28 at 44.24)
+over 0 #2: over 24.50 s after the first warning, cost 0, presses 0, its life 15: warn@0.00(3.23 at 44.30) warn@3.54(3.16 at 46.99) warn@7.12(3.23 at 44.28) warn@10.66(3.19 at 47.02) warn@14.26(3.21 at 44.31) warn@17.84(3.24 at 47.07) warn@21.46(2.83 at 44.43)
+over 0: hurt 0 times in 21 warnings
+END

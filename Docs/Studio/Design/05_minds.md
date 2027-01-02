@@ -93,7 +93,7 @@ Briefs say nothing of a mind.
 
 5 fails with "random": louder clang and longer neck, not more answers. 5 fails with "unfair": 3 in the count. If in test 1 a rigid player gets fewer than 2 answers a fight: part 3 needs 1, with a double tap.
 
-**First results (يزن and تالا, 01-02, a simulator, not the game):** 1 to 3 pass, 20 fights each. Falling for it and reacting within .25 s: hit 0 of 117. Always stepping left and never reacting: hit 49 of 64. The tap is long enough for the ear at .30 s, not for the eye alone: the irons swing on for .77 s over her next clip. If a newcomer misses it in test 5, first make the tap **.40**, then the clang louder.
+**First results (يزن and تالا, 01-02, a simulator, not the game):** 1 to 3 pass, 20 fights each. Falling for it and reacting within .25 s: hit 0 of 117. Always stepping left and never reacting: hit 49 of 64. The tap is long enough for the ear at .30 s, not for the eye alone: the irons swing on for .77 s over her next clip. **The shadow follows him with 40 a second** (not 16 as in the film: a dash would leave it behind); counted again with 40: 0 of 120 and 49 of 64. The simulated man never dashes: سلمى, try it. If a newcomer misses it in test 5, first make the tap **.40**, then the clang louder.
 
 ## (e) Not verified
 All of it in play. Whether .30 s is enough for a tap that is understood; whether a newcomer survives long enough to meet an answer at all (he falls at about the sixth hit). Comparisons with other games were not made here.

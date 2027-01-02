@@ -5,17 +5,22 @@ using UnityEngine;
 public class LiftBasket : MonoBehaviour, ICarries {
     public Vector2 Velocity { get; private set; }
     public bool Loaded => loadedUntil > Time.time;
-    // He stood in it a moment ago: who jumps to strike the knot falls back into it.
-    public bool JustLoaded => loadedUntil + 1f > Time.time;
+
+    // How long he has been in it without a break. Who only brushes it on his way is not in it.
+    public float Stood => Loaded ? touched - since : 0f;
 
     private Rigidbody2D rb;
-    private float loadedUntil = -9f;
+    private float loadedUntil = -9f, since, touched;
 
     private void Awake() => rb = GetComponent<Rigidbody2D>();
 
     private void OnCollisionStay2D(Collision2D hit) {
         // From above only: a head against the underside is no weight.
-        if (hit.transform.position.y > transform.position.y && hit.collider.GetComponentInParent<PlayerMovement>() != null) loadedUntil = Time.time + 0.12f;
+        if (hit.transform.position.y > transform.position.y && hit.collider.GetComponentInParent<PlayerMovement>() != null) {
+            if (!Loaded) since = Time.time;
+            touched = Time.time;
+            loadedUntil = Time.time + 0.12f;
+        }
     }
 
     public void Go(float y) {

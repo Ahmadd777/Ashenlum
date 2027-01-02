@@ -147,7 +147,7 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 | Old | New |
 |---|---|
 | `book['deep'] = [-20,-9,214,3.5]` | `[-20,-9,214,1.0]`. Deepest old net is then 1.5 |
-| Lift `knot=[76.6,19.2]` and its ROPES entry | `[80.5,17.8]`. **May be cut from anywhere (round 4)**, see "The lift" below |
+| Lift `knot=[76.6,19.2]` and its ROPES entry | see "The lift" below |
 | bridge end (76.3, 35) | `post(76.3,35)`, `ROPES.append((76.3,35))` |
 | town fire 25 life | 0 |
 | **the three on the market (round 1: dead there)**: town_kiwi_1 (70), town_scav_1 (62), town_scav_3 (66); and town_weaver_1 (48.2, 23), which stabs the first bridge | **delete now**, not in step 3. Without this, steps 1 and 2 make the market worse: he arrives with less life than عمر did, and the scavenger has 9 |
@@ -158,24 +158,34 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 | Found | New |
 |---|---|
 | Left of the first net he falls (10 of 10). There is already a wall, `left end` at x -.5; the net begins at 4, so who slides down the wall goes through | arrival net from **(-.5, 11.5)** to (32.7, 11.5) |
-| Net ends at x 121 in nothing | net to **(125, 9)** and an **upright net** there: solid line (125, 9) to (125, 57.8). It also catches who falls off the trays to the right |
-| Open piece under the lift, x 76-85 | `safety((76, 7.5), (85, 9), .8)` under the tray |
+| Net ends at x 121 in nothing | see "Right end" below |
+| Open piece under the lift, x 76-85 | `safety((76, 7.5), (85, 9), .8)` |
 | Left end of the market net, x 34 | upright (34, 7.5) to (34, 13) |
 | Lift: head against the other basket | baskets let him through from below, as آدم has written. The rule that came with it (`Cut` only if the left basket was just loaded) was **wrong and is out**, see "The lift" below |
 | Death between arrival and market goes back to Emberfall | **one return point instead of the one on the market:** x 36, y 13, zone x -.5 to 74.5, and its box from y 5 to 17.5 (today 3 high, so the net is not in it). It still needs firm ground under him |
 | Upright net | picture `side_net`, 1 wide, hangs from a rope, tiles downward: سامر. Until it is there, draw the line with `strip_net` turned |
 
-**The lift (round 4, this holds).** I had written that the knot answers only to who stood in the left basket. But it hangs on the rope of the low tray, so everybody strikes from there, and nothing happened: 13 of 43 turns lost, player gave up. Now, as آدم built it in `BasketLift`:
-- A blow cuts the knot **from anywhere, the first time**. The jar holds on until he stands in the left basket; that one never leaves without him.
-- From the tray: the left basket sinks 2.8 towards him (to y 12.2, a jump of 3.2 from the tray). That movement is the sign "get in here", so it must begin **at once**: `dipAfter` .7 only if he was in the left basket within the last second, otherwise **.1**. A creak of rope goes with it.
-- Who cuts it in the left basket goes up straight away, as before.
-- No word, no arrow. The knot stays where it is: it can be seen from the deck, and it is the thing to strike.
+**The lift (round 5, this holds; all earlier ones are out).** Two newcomers of two gave up here. The first struck from the tray and nothing happened. The second cut the knot, fell into the tray and waited in it: it looked like a lift, hung on the knot's own rope, and the real basket hung over her head. So not another patch:
 
-**Upright net at x 125 (round 4, with نور).** "A wall" is what it should say. But 40 empty units to get there felt like a trick. Until step 3: in its foot hangs a bird that fell from the trays long ago, tangled, with its pack; no light, no moving eye; head and beak point up and left, to the lift. **15 sparks** at its feet, once. It says: who falls up there ends here, the way is up.
+*The basket is the end of the deck. It is tied down. He cuts it, it pulls him up.*
+
+| | Was | Now |
+|---|---|---|
+| Basket, waiting | y 15, a jump of 2.4 from the deck | **y 14.5, as high as the deck**; `bridge((75,14.5),(77.3,14.5),.1,.1)` leads in. No jump. A lamp on its rim, red cloth: the only basket in the town |
+| Knot | (80.5, 17.8), on a rope from above, over the tray | **(79.9, 16.4)**, its middle at y 15.3, chest high at the right rim. Its rope goes **down** to the net. No ROPES entry |
+| Knot's box | 1.4 x 1.8 | **x 76.6-81, y 15-17.4**: any blow in the basket hits it, whichever way he faces |
+| Cut | waits for one touch of the basket | waits until he has **stood in it .3 s** without a break. Brushing counts for nothing. The basket does not sink (`dip` out), it stays and waits, the knot stays loose |
+| `jarHeight` | 5 | **2**: the pull comes about .26 s after the blow |
+| He stands in it 4 s and does nothing | - | the knot swings once |
+| Tray (80.5, 9) | under the knot | **gone.** Board (84, 10), only to climb back from the net: 4.5 up |
+| Trays x 45.5 and 50.5 | y 20 (7 up, hardly to be reached), 25 | **y 18.5, 24.2**: each at most 5.7 up. A second way up, to the bridge before the fire. Who tries them is right as well |
+| `tray.png`, 13 places | round basket on ropes | flat worn board: nobody waits in it (نور) |
+
+**Right end (round 5).** The fallen bird and its sparks drew people to the dead end; out. A piece of step 3 comes forward: lower net (85, 9)-(97, 9), sag 1.5, upright (97, 9 to 20), so the end is in the picture from the lift. High net `safety((94,30.5),(125,30),2.2)`, upright (125, 30 to 57.8), board (121, 33.5). No opening from -.5 to 132 [C, `lift5_check.py` and `check_ends.py`].
 
 **Houses (round 4).** A soft curtain or a light inside means "come in". Only houses he can enter, or where someone answers, have one. All others are boarded, like the egg house. First the wicker huts at x 62.6 (until the Baker lives there, step 4) and x 83.75.
 
-**Map.** There is no shop in the town. `MapBaker` marks every `SceneDoor` as a shop; the square was the rope way to the Street (35, 13). Shop square only for a door into scene `Shop`; a rope way is "Way out", and only once it has been opened from below.
+**Map.** There is no shop in the town. `MapBaker` marks every `SceneDoor` as a shop; the square was the rope way to the Street (35, 13). Shop square only for a door into scene `Shop`; a rope way is "Way out", and only once it has been opened from below. **The door to the Swift stays secret:** no mark and no name until he has seen the place where it stands (the same `Known` test as for lamps; charts do not show it either). A dare is worth more when it is found, and it must not look like the way a lost player needs.
 
 After it no x between -.5 and 125 is open [C, `check_ends.py`, both versions]. In step 3 the last house (94.5) and the high net (101 and 125) get upright ends too.
 
@@ -310,7 +320,7 @@ Down strike throws him 4.3 up. Spare = reach at full run minus gap to the middle
 | 13 | Bell Line, good player | first finish after 15-80 falls; back in control < 0.5 s |
 | 15 | Emberfall: run right from the hearth without stopping, 5 times; then a new player | 5 of 5 stand before the lip unhurt; the new player says "thorns" before he jumps, 0 life lost |
 | 18 | Hold left from the first moment of the fall, 10 times; then walk right along every net to its end | 0 life lost; he stands at every end |
-| 19 | Jump up from below at x 78, 79.9, 80.5, 81.2, 82.4, and strike the knot from there | always through; **every** first blow on the knot cuts it, the left basket comes down to him, and it never goes up without him |
+| 19 | Newcomer at the market's right end, brief says nothing. Then placed: a blow from every spot in the basket, facing both ways; brush it in passing; cut it in the air and fall; climb by the boards x 45.5 | goes up within 2 turns of reaching the basket, 2 of 2; every blow works; it never leaves without him; back from the net within 2 turns |
 | 17 | Fall into the town 5 times, film it | never more than .3 s (18 pictures of 60) without anything but him; no jump at the change; also on the first start of the game |
 | 16 | Arrive in the town with 25 life, stand 60 s on the market; then die at the first weaver | 0 life lost; wakes on the market; back at her in < 20 s |
 | 14 | Walk, jump, fall below the line without striking | never put on a perch |

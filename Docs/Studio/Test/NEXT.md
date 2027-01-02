@@ -30,3 +30,11 @@ Holds: bird looks and sounds alive, roots point back to it, start point after de
 - Upright net at x 125: do they still walk to its end, and what do they think it is? (A fallen bird and sparks may be there.)
 - Anything broken by: the first bird's new numbers, the trader's words, the new shop and menu pictures.
 - New cold name (used: عمر، نادين، ليلى، تالا). If it passes, آدم makes the user's build.
+
+## Round 6: the new lift (from كريم by the coordinator, 2027-01-02; wait until the editor is given)
+The basket is the end of the deck, he walks into it, a bright knot ties it down, cutting it pulls him up. Gone: look-alike trays, the fallen bird at x 125, the long lower net.
+- New cold name (used: عمر، نادين، ليلى، تالا، ياسمين). Passes: goes up within 2 turns of reaching the basket.
+- Placed: blows from every spot in the basket, both ways; brush it (must not leave empty); fall and come back; the second way up by the boards at x 45-51.
+- Trader at the first meeting: "You still burn. Then we can trade." Near death: "So little left of you." Otherwise "You again."
+- Ask afterwards: why he climbs; when he hits hardest. Let the cold player go on above the lift.
+- Smoothness in real time is still unseen: say so until Unity was in front.

@@ -21,11 +21,15 @@ public static class RoundThree {
         PrefabUtility.SaveAsPrefabAsset(root, path);
         PrefabUtility.UnloadPrefabContents(root);
 
-        Conversation later = Words("Shop", "You again. Show me your sparks.");
-        Conversation first = Words("Shop_first", "You still burn. Then we can trade.", "The dead left these. I carry them.", "I take sparks. They keep me warm.");
-        Conversation burning = Words("Shop_burning", "So little left of you. And so bright.");
+        Words("Shop", "You again. Show me your sparks.");
+        Words("Shop_first", "You still burn. Then we can trade.", "The dead left these. I carry them.", "I take sparks. They keep me warm.");
+        Words("Shop_burning", "So little left of you. And so bright.");
         AssetDatabase.SaveAssets();
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/Shop.unity");
+        // Asked for only now: whatever was new before a scene is opened is thrown out with the old one, and two of the three were written in as nothing.
+        Conversation Said(string name) => AssetDatabase.LoadAssetAtPath<Conversation>("Assets/Data/Dialogue/" + name + ".asset");
+        Conversation later = Said("Shop"), first = Said("Shop_first"), burning = Said("Shop_burning");
+        if (later == null || first == null || burning == null) { Debug.LogError("[ROUND3] the trader has no words"); return; }
         foreach (Shop s in Object.FindObjectsByType<Shop>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
             MireAssets.Set(s, "greeting", later, "first", first, "burning", burning, "metEvent", "met_trader");
             PrefabUtility.RecordPrefabInstancePropertyModifications(s);

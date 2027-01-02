@@ -23,6 +23,8 @@ public class MapData : ScriptableObject {
         public string id;
         // Not drawn until this has happened. Empty: always.
         public string once;
+        // A way out he has to find himself: only where he has been, and no chart tells.
+        public bool secret;
     }
 
     [Serializable]

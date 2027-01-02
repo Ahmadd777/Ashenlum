@@ -3,12 +3,13 @@ using UnityEngine;
 
 // Two baskets on one rope over a wheel. The one with more in it goes down and the other one goes up. His own weight only ever takes him
 // down; to go up he cuts the knot, and a jar falls into the other basket. After a while it comes back to where it waits.
-// The knot may be cut from anywhere. The jar holds on until he stands in the left basket, which sinks toward him meanwhile: it never leaves without him.
+// The left basket is the end of a deck and tied down: he walks into it. Cut from elsewhere it stays and waits, for it never leaves without him.
 public class BasketLift : MonoBehaviour {
     [SerializeField] private LiftBasket left;
     [SerializeField] private LiftBasket right;
     [SerializeField] private SpriteRenderer leftRope;
     [SerializeField] private SpriteRenderer rightRope;
+    [Tooltip("How high over the left basket its rope begins")] [SerializeField] private float leftHook = 1.6f;
     [SerializeField] private SpriteRenderer wheel;
     [SerializeField] private Sprite[] turns;
 
@@ -22,21 +23,20 @@ public class BasketLift : MonoBehaviour {
     [SerializeField] private float homeSpeed = 3f;
     [Tooltip("Seconds nobody is in it before it goes home")] [SerializeField] private float patience = 2.5f;
 
-    [Header("Cut, and he is not in it yet")]
-    [Tooltip("So far the left basket sinks toward him")] [SerializeField] private float dip = 2.8f;
-    [SerializeField] private float dipSpeed = 5f;
-    [Tooltip("Who jumped out of it to strike falls back into it first")] [SerializeField] private float dipAfter = 0.7f;
-    [Tooltip("Cut from anywhere else it has to answer at once")] [SerializeField] private float dipAfterElsewhere = 0.1f;
+    [Header("He and the knot")]
+
+    [Tooltip("So long he has to stand in it before the jar lets go. A touch in passing sent it up without him")] [SerializeField] private float settles = 0.3f;
+    [Tooltip("Stands in it so long and does nothing: the knot moves once")] [SerializeField] private float nudgeAfter = 4f;
 
     [Header("Jar")]
     [SerializeField] private LiftKnot knot;
     [SerializeField] private SpriteRenderer jar;
-    [Tooltip("How high over the waiting right basket the jar hangs")] [SerializeField] private float jarHeight = 5f;
+    [Tooltip("How high over the waiting right basket the jar hangs")] [SerializeField] private float jarHeight = 2f;
     [SerializeField] private Sprite[] shards;
 
     private const float RopeTop = 0.6f, Hook = 1.6f, JarFoot = 0.1f;
-    private float leftAt, speed, alone, dipFrom;
-    private bool jarIn, jarFalls, cut;
+    private float leftAt, speed, alone;
+    private bool jarIn, jarFalls, cut, nudged;
 
     // It waits with the left basket below, where he comes from.
     private void Start() {
@@ -49,7 +49,6 @@ public class BasketLift : MonoBehaviour {
     public bool Cut() {
         if (cut || jarIn || jarFalls || jar == null || !jar.enabled) return false;
         cut = true;
-        dipFrom = Time.time + (left.JustLoaded ? dipAfter : dipAfterElsewhere);
         return true;
     }
 
@@ -96,24 +95,24 @@ public class BasketLift : MonoBehaviour {
     }
 
     private void FixedUpdate() {
-        if (cut && left.Loaded && leftAt <= low + 0.3f) {
+        if (cut && left.Stood >= settles && leftAt <= low + 0.05f) {
             cut = false;
             StartCoroutine(Drop());
+        }
+        if (left.Stood < nudgeAfter) nudged = false;
+        else if (!nudged && !cut && !jarIn && !jarFalls && leftAt <= low + 0.05f && knot != null) {
+            nudged = true;
+            knot.Nudge();
         }
         bool full = left.Loaded || right.Loaded || jarIn;
         alone = full || jarFalls ? 0f : alone + Time.fixedDeltaTime;
         float want = jarIn ? jarSpeed : left.Loaded == right.Loaded ? 0f : left.Loaded ? -topSpeed : topSpeed, hard = jarIn ? jarPull : pull;
         if (alone > patience) want = leftAt > low ? -homeSpeed : 0f;
-        float bottom = Mathf.Min(low, leftAt);
-        if (cut && !left.Loaded && !right.Loaded && Time.time > dipFrom) {
-            bottom = low - dip;
-            want = -dipSpeed;
-        }
         speed = Mathf.MoveTowards(speed, want, hard * Time.fixedDeltaTime);
         // Soft into the end, or his knees feel it.
-        float room = speed < 0f ? leftAt - bottom : high - leftAt, most = Mathf.Sqrt(2f * hard * 1.4f * Mathf.Max(0f, room)) + 0.05f;
+        float room = speed < 0f ? leftAt - low : high - leftAt, most = Mathf.Sqrt(2f * hard * 1.4f * Mathf.Max(0f, room)) + 0.05f;
         float before = leftAt;
-        leftAt = Mathf.Clamp(leftAt + Mathf.Clamp(speed, -most, most) * Time.fixedDeltaTime, bottom, high);
+        leftAt = Mathf.Clamp(leftAt + Mathf.Clamp(speed, -most, most) * Time.fixedDeltaTime, low, high);
         if (Mathf.Approximately(before, leftAt)) speed = 0f;
         Place(false);
         if (jar == null) return;
@@ -133,14 +132,14 @@ public class BasketLift : MonoBehaviour {
     }
 
     private void LateUpdate() {
-        Rope(leftRope, left.transform.position.y);
-        Rope(rightRope, right.transform.position.y);
+        Rope(leftRope, left.transform.position.y + leftHook);
+        Rope(rightRope, right.transform.position.y + Hook);
         // A quarter of a unit of rope is one step of the wheel.
         if (turns != null && turns.Length > 0) wheel.sprite = turns[(int)Mathf.Repeat(Mathf.Floor(leftAt * 4f), turns.Length)];
     }
 
     private void Rope(SpriteRenderer rope, float basket) {
-        float top = wheel.transform.position.y + RopeTop, end = basket + Hook;
+        float top = wheel.transform.position.y + RopeTop, end = basket;
         rope.transform.position = new Vector3(rope.transform.position.x, end, 0f);
         rope.size = new Vector2(rope.size.x, Mathf.Max(0.0625f, top - end));
     }

@@ -33,3 +33,12 @@ Next, after سلمى's replay: 1. `hook1.py` and `art6`. 2. its sounds and spark
 - **Town**: boarded doors, the one who fell, 15 sparks (`town_money_3`), all also in `step2/town_after.py`.
 - Shop fire, candles, counter, prompt; menu picture at 1.0; bird house at 137.5. Pictures: `Docs/Studio/Test/real_screens_4`.
 - NOT in: the Weigher (`minds/apply.py`), the living menu, the tongue of fire.
+
+# 2027-01-02, 10:55, after round 5: in the game, played by the bench only
+- **The lift is new** (`BasketLift`, `LiftKnot`, `LiftBasket.Stood`, `PlaceBuilder.Pair`): red basket level with the deck, knot and its box are children of it, rope down to the net is a second picture. The jar falls after .3 s of standing in it without a break. Replaces everything said about the lift above.
+  Bench, fresh lift each time: 5 of 7 starts in the basket up to y 34.8; from x 77.5 facing left he steps off and it waits; from the outermost rim (80.05) he fell into the net in one of two. Back from the net over the board (84, 10): yes. Boards 18.5, 24.2, upper bridge: yes. Drops x 92 to 132.7: none deadly.
+- **Trader**: `RoundThree` asked for the three sets before the scene was opened and two were lost. Asked for after it now; all three heard in the game.
+- **Kiwi and Weaver** in their new pictures. The kiwi's zone ended .7 before the deck did: who stood there was never struck. Now [85.5, 92.3]: warned and struck, 2 of 2, 15 life. How far its blow reaches against the picture was seen at close range only.
+- **One prompt at a time** at the cold fire with 30 life: seen. **Goal line on the map**, and a talk box is deaf for its first .4 s: in.
+- **Swift's door** off the map until seen: in the code and baked, not looked at on the map.
+- Not run again: `swift_secret.py`, `twobirds/apply.py`. Still waiting: `minds/apply.py`, then `weigher/apply.py`.

@@ -7,6 +7,11 @@ public abstract class Interactable : MonoBehaviour {
     private InteractPrompt prompt;
     private PlayerInput input;
     private bool inRange;
+    private static int asked = -9;
+
+    // Somewhere a key is being offered. Whatever else wants to teach him one waits.
+    public static bool Asks => Time.frameCount <= asked + 1;
+
     private Transform player;
 
     protected virtual void Awake() {
@@ -25,6 +30,7 @@ public abstract class Interactable : MonoBehaviour {
             if (available) prompt.Show(PromptVerb);
             else           prompt.Hide();
         }
+        if (available) asked = Time.frameCount;
         if (available && LifePrice > 0) HealthBar.Ask(LifePrice);
 
         if (available && input.InteractPressed) {

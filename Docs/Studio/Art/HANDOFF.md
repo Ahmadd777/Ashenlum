@@ -195,3 +195,21 @@ Composed on the newcomer's screens, not yet seen in Unity. See `samer/Town_end/l
 - **Wick on the life bar** (`dima/life/Wick.png`, `.json`; see `wick_look.png`, `wick.gif`): takes the place of the notch at 33 %. Mark at dot (58, 13) of the screen, for today's bar and for the later ember bar. Life above: `cold`. The pictures `near_0, near_1` are NOT used (كريم): only cold and burning. Falls to the mark or below: `catch` once, then `burn` in a circle. Healed above it: `out` once, then `cold`.
 - `catch` starts in the same frame in which his own flame jumps, with one shared sound, `FlameUp`; `out` goes with `FlameDown` (يزن). Alone it is hardly seen by someone who looks at the hero: ديما and نور both say so.
 - **Dry brush** (`samer/brush/`, places and times in `brush.json`; see `look.png`, `brush.gif`): `brush_cold` lies there until a burning blow or the tongue touches it. Then hide it and show the three tufts, the struck side first, 150 ms apart; `burnt_2` stays, also after coming back to the scene. Hurts nobody, stops nobody. 1.86 s. Needs the swords at x 160.5 (seventh delivery).
+
+# Look at `real_screens_4`, 2027-01-02: no new pictures needed
+- **Weaver and Kiwi in the game are still the OLD, purple sheets.** `Assets/Sprites/Pixel/Foes/Weaver.png`, `Kiwi.png` differ from `Docs/Studio/Animation/foes/<name>/<name>.png` (يزن's masters); `step2/apply.py` copies only Scavenger and Pegion. Put both in with their json and clips.
+- **One prompt at a time:** at the first altar "Light the fire" and "Hold to heal" stand one above the other. Show the healing hint only when no E prompt is open.
+- Good as they are: shop, Trade sign, menu picture, boarded huts, the fallen bird, moon, bird house, map without the false shop.
+
+# Twelfth delivery, FIRST IN LINE: the lift of the town, 2027-01-02
+Belongs to "The lift" and "Right end" in `Design/01_maps.md` (c). Composed on a real screen, not yet seen in Unity. See `samer/lift/look2.png`: he walks in, strikes, the rope is cut, it goes up. Sizes, lower left corners while it waits at y 14.5, and orders: `samer/lift/lift.json`. Everything of it is drawn behind the hero.
+- **Left basket:** `lift_basket` (52x28) for `basket_open`, `lift_hooks_0..2` (lamp, .18 / .12 / .15 s in a circle) for `basket_hooks`, `lift_rope` (tiled upward) for `rope`. Collider and standing line as they are; the picture is only wider than the collider.
+- **Knot:** `lift_knot_tied`, `lift_knot_loose`, turning point top middle (79.9, 16.4). Picture and box are a CHILD of the left basket and rise with it: it is wound round the basket's post. Otherwise a loose knot hangs in the air.
+- **Rope to the net:** `hold_tight` / `hold_slack`, 40x104, corner (78.6625, 7.6375), stays below. Changes in the same frame as the knot, back to tight when the knot is tied again.
+- **Right basket:** `right_basket` (40x22, grey, worn) for `basket_open`; its hooks, its rope and the jar stay. It moves at x 82.4, clear of the knot.
+- **Take away** the old rope from above at x 80.5 (the knot's ROPES entry) and the old knot picture there.
+- **Boards:** `samer/Town/tray.png` is replaced, same size and standing line, in all places. `samer/lift/tray_b.png` is a second version: use it in every other place.
+- **Out again:** the fallen bird and its sparks (tenth delivery). Upright nets as `town_after.py` builds them, with كريم's new lines.
+
+# Lift, correction after the real screens, 2027-01-02
+All else of the lift: yes, as built. Only the clamp of the rope floated 9 dots over the net. `hold_tight`, `hold_slack` are new, **40x118** (14 dots longer), lower left corner **(78.6625, 6.7625)**. Nothing else changes.

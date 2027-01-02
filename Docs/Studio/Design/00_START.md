@@ -15,7 +15,7 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 
 | Step | What | Where it is written |
 |---|---|---|
-| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (proven); **no foe on the market, and a return point there** (round 1); nobody leaves his zone; lift knot cut from anywhere, the basket waits for him; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
+| 1 | **Faults, whatever the design.** Net 34-76 hangs in "The deep" (proven); **no foe on the market, and a return point there** (round 1); nobody leaves his zone; **the new lift (01 c, round 5)**; bridge end gets a post; town fire free; King lines and Hunter silent until the Weigher is beaten; pad label in `InteractPrompt` | 01 c step 1, 02 g step 1, 03 h step 1 |
 | 2 | **Emberfall:** five opening lines, Old Bird, the light, pigeon alone, **first bird warns from 9 away, thorns made new, E3 to x 126**, bird takes 40, **scavenger's beak sticks when it misses**, scavenger behind the roots, rim before the shaft | 01 b, 02 g step 2, 03 b-d |
 | 3 | **Town ground.** `town_step3.txt` replaces the block "WHERE EVERYTHING HANGS" in `town.py`; it has run through the real painter and gives the lower picture of `town_before_after.png` | 01 c step 3 |
 | 4 | People, windows, lamps, hall | 01 c step 4, 03 e, h |
@@ -83,4 +83,9 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | "Takes 64 life" sounded like all of it | The prompt says what is **left**: `Wake the bird (you keep 30 life)` (04 e, test 13) |
 | | "I didn't feel any difference", third round in a row; the big flame was read as low life, rightly | **A bigger number cannot be felt, a different blow can.** Burning, every blow throws fire 4 units (04 i). Test 1b |
 | | Upright net: a wall, a long way for nothing; shop square without a shop; red curtain on an empty hut | Fallen bird and 15 sparks; marks put right; curtain only where he can enter (01 c, with نور) |
-| | The Old Bird spoke before the fire was lit, so she never lit it | At a cold fire she only looks at it. She speaks when it burns, or when he goes past x 70 (03 h) |
+| | The Old Bird spoke before the fire was lit, so she never lit it | Nothing changed: the code was right already, the newcomer had run past x 70. She tells the goal there on purpose. If a second newcomer leaves the fire cold: after her words she turns her head back to the hearth and its ash glows once, no new number |
+| 01-02, round 5 | Lift: second newcomer of two stopped; waited in the tray, which looked like the lift. 24 of 55 turns | **Designed anew** (01 c "The lift"): one basket, level with the deck, tied down, no jump. Trays become boards, two of them lower so they really lead up |
+| | Fallen bird in the net drew her there, 6 turns | Out. Lower net ends at x 97, in sight of the lift |
+| | Right answer 2.6-2.7 s, free, 5 of 5; pressing 2.9-3.2 s, 40, 5 of 5. Hopping: free 2, 20 twice, 40 four times of 8 | **The first fight stands.** Hopping is a gamble, as it should be |
+| | Did not name the daughter; had pressed through the Old Bird | One line on the map under the name of the place (03 h). No longer talk |
+| | "Nothing I saw told me", fourth newcomer | 04 (i), after this build |

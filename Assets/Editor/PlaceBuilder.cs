@@ -252,26 +252,29 @@ public static partial class PlaceBuilder {
     private static void Pair(Lift l) {
         Transform t = RegionKit.Child(RegionKit.Root, l.name);
         SpriteRenderer wheel = Centred("wheel_0", l.wheel[0], l.wheel[1], 1);
-        LiftBasket Basket(float x, float y, out SpriteRenderer rope) {
-            rope = Picture(t, "rope", x, y, -2);
+        // The one he rides is red with a lamp on it: no other basket in the town carries him. All of it is behind him.
+        LiftBasket Basket(float x, float y, bool his, out SpriteRenderer rope) {
+            rope = Picture(t, his ? "lift_rope" : "rope", x, y, his ? -3 : -2);
+            if (his) rope.sprite = Held("lift_rope", new Vector2(0.5f, 0f));
             rope.drawMode = SpriteDrawMode.Tiled;
-            SpriteRenderer hooks = Centred("basket_hooks", 0f, 0f, -1), body = Centred("basket_open", 0f, 0f, 3);
+            SpriteRenderer hooks = Centred(his ? "lift_hooks_0" : "basket_hooks", 0f, 0f, his ? -3 : -1), body = Centred(his ? "lift_basket" : "right_basket", 0f, 0f, his ? -5 : 3);
+            if (his) MireAssets.Set(hooks.gameObject.AddComponent<FarLight>(), "target", hooks, "each", 0.15f, "frames", new Object[] { Middle("lift_hooks_0"), Middle("lift_hooks_1"), Middle("lift_hooks_2") });
             var go = new GameObject("Basket") { layer = LayerMask.NameToLayer("Ground") };
             go.transform.SetParent(t, false);
             go.transform.position = new Vector3(x, y, 0f);
             hooks.transform.SetParent(go.transform, false);
-            hooks.transform.localPosition = new Vector3(0f, 0.85f, 0f);
+            hooks.transform.localPosition = his ? new Vector3(0f, 2.0125f, 0f) : new Vector3(0f, 0.85f, 0f);
             body.transform.SetParent(go.transform, false);
-            body.transform.localPosition = new Vector3(0f, -0.45f, 0f);
+            body.transform.localPosition = new Vector3(0f, his ? -0.8f : -0.45f, 0f);
             var rb = go.AddComponent<Rigidbody2D>();
             rb.bodyType = RigidbodyType2D.Kinematic;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
             Through(MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false));
             return go.AddComponent<LiftBasket>();
         }
-        LiftBasket a = Basket(l.wheel[0] - l.gap, l.low, out SpriteRenderer ra), b = Basket(l.wheel[0] + l.gap, l.high, out SpriteRenderer rb2);
+        LiftBasket a = Basket(l.wheel[0] - l.gap, l.low, true, out SpriteRenderer ra), b = Basket(l.wheel[0] + l.gap, l.high, false, out SpriteRenderer rb2);
         var lift = t.gameObject.AddComponent<BasketLift>();
-        MireAssets.Set(lift, "left", a, "right", b, "leftRope", ra, "rightRope", rb2, "wheel", wheel, "high", l.high, "low", l.low);
+        MireAssets.Set(lift, "left", a, "right", b, "leftRope", ra, "rightRope", rb2, "wheel", wheel, "high", l.high, "low", l.low, "leftHook", 4.075f);
         var so = new SerializedObject(lift);
         SerializedProperty turns = so.FindProperty("turns");
         turns.arraySize = 4;
@@ -280,14 +283,16 @@ public static partial class PlaceBuilder {
         shards.arraySize = 3;
         for (int i = 0; i < 3; i++) shards.GetArrayElementAtIndex(i).objectReferenceValue = Middle("shard_" + i);
         so.ApplyModifiedPropertiesWithoutUndo();
-        SpriteRenderer jar = Picture(t, "jar", l.wheel[0] + l.gap, l.high + 5f, 2), tied = Picture(t, "knot_tied", l.knot[0], l.knot[1], 3);
+        SpriteRenderer jar = Picture(t, "jar", l.wheel[0] + l.gap, l.high + 2f, 2), tied = Picture(a.transform, "lift_knot_tied", l.knot[0], l.knot[1], -2), hold = Picture(t, "hold_tight", l.wheel[0] - l.gap + 1.3125f, l.low - 4.05f, -4);
         jar.sprite = Held("jar", new Vector2(0.5f, 0f));
-        // It swings from the point where the rope comes down.
-        tied.sprite = Held("knot_tied", new Vector2(0.5f, 1f));
+        hold.sprite = Middle("hold_tight");
+        // It is wound round the post of the basket and goes up with it. It swings from its upper end.
+        tied.sprite = Held("lift_knot_tied", new Vector2(0.5f, 1f));
         tied.gameObject.layer = LayerMask.NameToLayer("Breakable");
-        MireAssets.Box(tied.gameObject, new Vector2(0f, -1f), new Vector2(1.4f, 1.8f), true);
+        // Whoever stands in the basket hits it, whichever way he looks.
+        MireAssets.Box(tied.gameObject, new Vector2(l.wheel[0] - l.gap + 0.9f - l.knot[0], -0.2f), new Vector2(5.8f, 2.4f), true);
         var knot = tied.gameObject.AddComponent<LiftKnot>();
-        MireAssets.Set(knot, "lift", lift, "picture", tied, "tied", tied.sprite, "loose", Held("knot_loose", new Vector2(0.5f, 1f)));
+        MireAssets.Set(knot, "lift", lift, "picture", tied, "tied", tied.sprite, "loose", Held("lift_knot_loose", new Vector2(0.5f, 1f)), "hold", hold, "tight", hold.sprite, "slack", Middle("hold_slack"));
         MireAssets.Set(lift, "knot", knot, "jar", jar);
 
         SpriteRenderer Centred(string file, float x, float y, int order) {

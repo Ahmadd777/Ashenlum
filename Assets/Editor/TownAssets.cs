@@ -40,6 +40,7 @@ public static class TownAssets {
         M.Set(go.AddComponent<WeaverAI>(), "clips", clips, "body", rb, "contact", contact, "thread", thread);
         PrefabUtility.SaveAsPrefabAsset(go, Prefabs + "Weaver.prefab");
         Object.DestroyImmediate(go);
+        TwoBirds.Weaver();
         Debug.Log("[TOWN] the weaver is ready");
         Weigher(skin);
     }

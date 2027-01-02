@@ -206,6 +206,8 @@ The daughter adds 6 (both lines were shortened for it), so the first-death line 
 | 2 | `E - Light the fire` | `CheckPoint.PromptVerb`: a free cold fire says `Rest` today |
 | 2 | OldBird_1 | starts **when the fire has caught**, or when he goes past x 70 without lighting it. Before that she only lifts her head and looks at the hearth (round 4: she spoke first, and the fire was never lit). Raises `told_goal` |
 | 2 | OldBird_2 | none: `Dialogue` with `giftId` = `told_goal` and no gift |
+| 2 | **Why he climbs, for who pressed through her words (round 5)** | small line on the map under the name of the place, from `told_goal` on: `Your daughter is freezing. Bring back the fire.` Whoever is lost opens the map. Not counted in the 200, as the map's other labels. `MapUI`, under `title` |
+| 2 | Old Bird's two boxes | the first press only finishes the line, the next one turns; a press in the first .4 s of a box counts for nothing |
 | 2 | `Wake the bird (you keep 30 life)` | `HungryLamp.PromptVerb`: life less `Cost`; holds for every lamp that takes life |
 | 2 | Roots burn by a blow; `Less life. Harder blows.` | small, both |
 | 3 | `Jump, strike down` | `Lessons`: begins with a struck bell |

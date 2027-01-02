@@ -94,7 +94,7 @@ class She:
         while t < total - 1e-4:
             if t < .42: s.air = y0 + 22 * (t / .42) ** 1.35; s.ghost()
             else: s.seen = False
-            if total - t > lie: x = x + float(np.clip(aim() - x, -16 * DT, 16 * DT))
+            if total - t > lie: x = x + float(np.clip(aim() - x, -40 * DT, 40 * DT))
             s.mark = (x, (.55 + .12 * np.sin(t * 22)) if total - t > lie else .6 + .4 * min(1, (lie - total + t) / .12 if total - t < lie else 0), total - t <= lie); yield; t += DT
         s.seen = True; s.x = x; off = x - Pans.C[tg]; s.face = (-1 if off > 0 else 1) if abs(off) > 2 else s.look(); s.play('fall'); s.say_('fall'); t = 0.
         while t < .17 - 1e-4: fl = s.sc.top(tg); s.air = fl + 22 * (1 - (t / .17) ** 2); s.ghost(); yield; t += DT

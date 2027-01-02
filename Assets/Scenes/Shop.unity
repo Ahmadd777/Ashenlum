@@ -23469,8 +23469,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shop
   shopId: shopper1
   greeting: {fileID: 11400000, guid: d8c896395e1d9264bb83c680a2302c2f, type: 2}
-  first: {fileID: 0}
-  burning: {fileID: 0}
+  first: {fileID: 11400000, guid: 1d247a1eee8557147b2d0f4c6d47e286, type: 2}
+  burning: {fileID: 11400000, guid: f02feb3d5bb0b1b47942e2220db3e848, type: 2}
   metEvent: met_trader
   stock:
   - good: {fileID: 11400000, guid: f1a0a4aafbc945949ad5905e5ec9afa0, type: 2}

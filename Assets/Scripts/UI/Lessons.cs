@@ -148,7 +148,7 @@ public class Lessons : MonoBehaviour {
             lastHp = health.CurrentHP;
         }
         if (showing == healId) healSaid += Time.deltaTime;
-        if (!Learned(healId) && healSaid < HealStays && (me.x < hushFrom || Learned(hushUntil)) && health != null && health.CurrentHP > 0 && health.CurrentHP < health.MaxHP * hurtBelow && Alone(me)) {
+        if (!Learned(healId) && !Interactable.Asks && healSaid < HealStays && (me.x < hushFrom || Learned(hushUntil)) && health != null && health.CurrentHP > 0 && health.CurrentHP < health.MaxHP * hurtBelow && Alone(me)) {
             if (showing != healId) spot = me + Vector2.up * healHeight;
             // He walked off with it unread: it comes along.
             else if (Mathf.Abs(spot.x - me.x) > 9f) return "";
