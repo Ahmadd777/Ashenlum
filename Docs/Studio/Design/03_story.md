@@ -188,7 +188,7 @@ Counted from the words above; key caps, life bar and map label not counted. **Ce
 | **Everything, first visit** | **200** |
 | The least (no talk in the market or at the fire, no lamp, no bell, no rest) | 111 |
 
-The daughter adds 6 (both lines were shortened for it), so the first-death line is gone and the word at the bell stays. **Round 4: one word more in the price (197 with the four words of the hook gone).** **The budget is full:** a new word needs an old one to go, also the hard fight prompt (6).
+The daughter adds 6 (both lines were shortened for it), so the first-death line is gone and the word at the bell stays. **Round 4: one word more in the price (197 with the four words of the hook gone).** **Round 8:** `Jump in.` instead of `The hanging town lies below. Jump in.` (-5); `(your sword cools)` at heal and at rest (+6): **198**. **The budget is full:** a new word needs an old one to go, also the hard fight prompt (6).
 
 ## (h) What needs new code, by the steps of D13
 "None" = words or values in parts that exist.

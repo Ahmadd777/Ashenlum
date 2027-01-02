@@ -2,7 +2,7 @@
 #   python3 weigher_mind.py test NAME [N] [SEED]  (NAME: still turn blind_cross blind_left blind_right mix good middling net) | film OUT.mp4 i/n | strip T0 T1 STEP OUT.png [zoom] | events      NOT Unity
 import sys, os, json, random, subprocess; sys.dont_write_bytecode = True; F_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(F_), F_]
 import numpy as np; import preview_weigher as P; import weigher_eye as E; from PIL import Image, ImageDraw
-DT = P.DT; Pans = P.Pans; GONE = {1: .70, 2: .53, 3: .51}; STILL = {1: .62, 2: .50, 3: .50}; LEAD = 3.2; LEAVES = .30; SLIDE = .12; FOOLED = 2.0; LIFE = 150.; DECIDE = .30; WIDE = 'narrow' not in sys.argv; RUNS = 'runs' in sys.argv;      # until then she looks for the side with room, and the pupil with her
+DT = P.DT; Pans = P.Pans; GONE = {1: .70, 2: .53, 3: .51}; STILL = {1: .62, 2: .50, 3: .50}; LEAD = 3.2; LEAVES = .30; SLIDE = .12; FOOLED = 2.0; LIFE = 150.; DECIDE = .30; WIDE = 'narrow' not in sys.argv; RUNS = 'runs' in sys.argv;      # until then she does not know his side: the pupil looks up at him and turns as the shadow leaves
 P.SWEEP = (0., 5.5, .1, 1.7); EY = {k: v for k, v in E.pictures()[1].items()}; EP = {k: Image.fromarray(v) for k, v in E.pictures()[0].items()}
 def look(clip, t):                                          # the picture of the eye t seconds into its clip
     for n, ms in EY[clip]:
@@ -63,7 +63,7 @@ class She(P.She):
                 e = look('go_' + way, t - LEAVES)
             else:
                 if not lies: x = x + float(np.clip(aim() - x, -40 * DT, 40 * DT))
-                e = None if not ans else look('open', t) if t < .15 else look(far_ + way, 0) if t < LEAVES else look('there', t - LEAVES - SLIDE) if not lies else 'still_0'
+                e = None if not ans else look('open', t) if t < .15 else look(far_ + way if far_ else 'up', 0) if t < LEAVES else look('there', t - LEAVES - SLIDE) if not lies else 'still_0'
             s.pan = pan; s.mark = (x, (.55 + .12 * np.sin(t * 22)) if not lies else .6 + .4 * min(1, (lie - total + t) / .12), lies); going = ans and LEAVES <= t < LEAVES + SLIDE; s.mark = (x, 0., False) if going else s.mark; s.eye = (e, x, pan, lift) if ans else None; yield; t += DT
         s.seen = True; s.x = x; off = x - Pans.C[tg]; s.face = (-1 if off > 0 else 1) if abs(off) > 2 else s.look(); s.play('fall'); s.say_('fall'); t = 0.
         while t < .17 - 1e-4: fl = s.sc.top(tg); s.air = fl + 22 * (1 - (t / .17) ** 2); s.ghost(); yield; t += DT
@@ -200,7 +200,7 @@ if __name__ == '__main__' and sys.argv[1] in ('film', 'strip', 'events', 'zoom')
         for k, i in enumerate(I): z = shot(*R[i]).resize((W, H), Image.BOX); ImageDraw.Draw(z).text((3, 190), f'{i / 60:.2f} {R[i][0].fr[R[i][1]]["clip"]}', fill=(255, 255, 255), stroke_width=1, stroke_fill=(0, 0, 0)); S.paste(z, (k % c * W, k // c * H))
         S.save(sys.argv[5])
 if __name__ == '__main__' and sys.argv[1] == 'still':       # all states at the size of the game (x3): over the middle of a pan, the same in grey, at the inner rim before the gold sky. Below: whole screens as large as on a phone, a plain Fall last
-    P.arts(); st0 = dict(net=None, t=0, pans=(57., 53.6), eye=None, i=0); N = ['open_0', 'open_1', 'open_2', 'open_3', 'left_0', 'right_0', 'far_right_0', 'go_left_1', 'go_left_2', 'there_0', 'ahead_0', 'still_0', 'fooled_1', 'fooled_3']; w, h = 130, 84; big = Image.new('RGB', (w * 7, h * 6)); small = []
+    P.arts(); st0 = dict(net=None, t=0, pans=(57., 53.6), eye=None, i=0); N = ['open_0', 'open_1', 'open_2', 'open_3', 'up_0', 'far_left_0', 'far_right_0', 'go_left_1', 'go_left_2', 'there_0', 'ahead_0', 'still_0', 'fooled_1', 'fooled_3']; w, h = 130, 84; big = Image.new('RGB', (w * 7, h * 6)); small = []
     def scene(n, x, pan, strong):
         y = (57., 53.6)[pan]
         v = P.BG.copy().convert('RGBA'); 
@@ -212,5 +212,5 @@ if __name__ == '__main__' and sys.argv[1] == 'still':       # all states at the 
         for j, (x, pan) in enumerate(((144., 0), (144., 0), (155.7, 1))):
             z = scene(n, x, pan, k > 9).crop((P.sx(x) - w // 2, P.sy((57., 53.6)[pan]) - 42, P.sx(x) + w // 2, P.sy((57., 53.6)[pan]) + 42)); z = z.convert('L').convert('RGB') if j == 1 else z; big.paste(z, (k % 7 * w, (k // 7 * 3 + j) * h))
     big = big.resize((w * 21, h * 18), 0); d = ImageDraw.Draw(big); [d.text((k % 7 * w * 3 + 8, k // 7 * 9 * h + 6), n, fill=(255, 255, 255), font=P.F20, stroke_width=2, stroke_fill=(0, 0, 0)) for k, n in enumerate(N)]; o = Image.new('RGB', (big.width, big.height + 384)); o.paste(big, (0, 0))
-    for k, (n, x, pan) in enumerate((('left_0', 145.5, 0), ('far_right_0', 145.5, 0), ('still_0', 155.7, 1), (None, 145.5, 0))): o.paste(scene(n, x, pan, k > 1).resize((675, 380), Image.BOX), (k * 685, big.height + 4))
+    for k, (n, x, pan) in enumerate((('up_0', 145.5, 0), ('far_right_0', 145.5, 0), ('still_0', 155.7, 1), (None, 145.5, 0))): o.paste(scene(n, x, pan, k > 1).resize((675, 380), Image.BOX), (k * 685, big.height + 4))
     o.save(sys.argv[2]); print(o.size)

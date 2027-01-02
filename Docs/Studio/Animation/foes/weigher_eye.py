@@ -5,10 +5,11 @@ import os, json, numpy as np
 from PIL import Image
 F_ = os.path.dirname(os.path.abspath(__file__)); W, H, PX, PY = 128, 40, 64, 4; yy, xx = np.mgrid[0:H, 0:W] + .5; xx -= PX; yy -= PY
 C = {k: tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for k, v in dict(k='0e070b', d='2a1518', o='c4561e', O='ff9a3c', y='ffd76a', Y='ffe9a0', w='fff6dc').items()}
-def eye(o, look=0., a=30., pup=1., hot=1., tail=0, glint=1):          # o: how far open 0-1.15, look: -1 .. 1, pup: size of the pupil. tail: -1/1 smeared that way BACK
+def eye(o, look=0., a=30., pup=1., hot=1., tail=0, glint=1, rise=0.):          # o: how far open 0-1.15, look: -1 .. 1, pup: size of the pupil. tail: -1/1 smeared that way BACK. rise: pupil so many dots up, under the brow
     z = np.zeros((H, W, 4), 'u1'); cy = 18.; x = xx; u = np.clip(np.abs(x) / a, 0, 1.4)
     if tail: u = np.where(x * tail > 0, np.clip(np.abs(x) / (a + 30), 0, 1.4), np.clip(np.abs(x) / (a - 4), 0, 1.4))
     up = 11. * o * (1 - u ** 2.4); lo = 9.5 * o * (1 - u ** 1.9); cut = 8.2 * o - 2.6 * o * look * x / a                # the brow: heavy, flat, and down on the side it looks to. It cuts the eye off above, as hers does
+    if rise: cut = cut + 1.5; lo = lo * .9                # she looks up: the brow lifts a little, and more of the bright part lies under the pupil
     y = yy - cy; ins = (y > -np.minimum(up, cut)) & (y < lo) & (u < 1)
     def s(m, k):
         for _ in range(k): m = m | np.roll(m, 1, 0) | np.roll(m, -1, 0) | np.roll(m, 1, 1) | np.roll(m, -1, 1)
@@ -17,9 +18,9 @@ def eye(o, look=0., a=30., pup=1., hot=1., tail=0, glint=1):          # o: how f
     z[s(ins, 4)] = C['d']; z[s(ins, 3)] = C['k']
     if not tail: z[(np.abs(x) < a + 1) & (y < -cut + 1) & (y > -cut - 5. * min(1, .5 + o / 2) * (1 - .35 * u))] = C['k']
     z[ins] = C['O'] if hot else C['o']; core = ins & ~s(~ins, 1); z[core] = C['y'] if hot else C['O']; c = look * 17
-    if hot: z[core & (np.hypot((x - c) / 1.5, y) < 9.5)] = C['Y']
-    z[core & (np.hypot(x - c, (y - .5)) < 6. * pup)] = C['k']
-    if glint and o > .7: z[core & (np.abs(x - c + 2 + 2 * pup) < 1.1) & (np.abs(y + 2 + pup) < 1.1)] = C['w']
+    if hot: z[core & (np.hypot((x - c) / 1.5, y + rise) < 9.5)] = C['Y']
+    z[core & (np.hypot(x - c, (y - .5 + rise)) < 6. * pup)] = C['k']
+    if glint and o > .7: z[core & (np.abs(x - c + 2 + 2 * pup) < 1.1) & (np.abs(y + 2 + pup + (rise - 2 if rise else 0)) < 1.1)] = C['w']
     return z
 L = dict(left=-.75, right=.75, far_left=-1.12, far_right=1.12)
 def pictures():
@@ -34,6 +35,7 @@ def pictures():
     clip('still', (0, eye(.8, pup=.5)))                                                                       # the shadow lies still: narrow, the pupil a point
     clip('gone', (17, eye(.3, pup=.7)), (17, eye(.05)))                                                         # she lands on it
     clip('fooled', (70, eye(1.15, pup=.45)), (60, eye(.8, pup=.9, hot=0)), (80, eye(.5, pup=1.1, hot=0)), (90, eye(.24, pup=1.1, hot=0)), (100, eye(.05)))     # .40, slow: it stares, goes dull, and the lid is heavy
+    clip('up', (0, eye(1.05, rise=5.)))                                                                       # .15-.30 of a step answer: straight up at HIM. She does not know his side yet. Last in the sheet: nothing else moved
     return P, M
 def out():
     P, M = pictures(); n = list(P); c = 8; S = Image.new('RGBA', (1024, 2 ** int(np.ceil(np.log2(-(-len(n) // c) * H)))))

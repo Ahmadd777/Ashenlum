@@ -43,7 +43,7 @@ public class PixelHero : MonoBehaviour {
         hero.wings = state.GetComponent<Glide>();
         hero.lastHp = hero.health.CurrentHP;
         // His colours are chosen dot by dot. No lamp may mix new ones.
-        body.sharedMaterial = PixelWorld.Plain;
+        body.sharedMaterial = PixelWorld.Hero();
         hero.whole = PixelSheet.Load("Hero");
         hero.burning = PixelSheet.Load("HeroHot");
         PixelShadow.Under(state.gameObject, body);

@@ -416,7 +416,10 @@ public class PlayerCombat : MonoBehaviour {
                 int dealt = blow ? Mathf.RoundToInt(damage * Held.chainDamage) : damage;
                 // Spark, pause and shake say "you are hurting it". What he cannot hurt yet answers by itself.
                 bool deaf = damageable is LampSleeper { Cold: true };
-                bool destroyed = damageable.TakeDamage(dealt, transform.position);
+                bool burns = dots != null && Stability == StabilityState.Low, destroyed;
+                Burning.Blow = burns;
+                try { destroyed = damageable.TakeDamage(dealt, transform.position); }
+                finally { Burning.Blow = false; }
                 if (deaf) {
                     if (!struck) ApplyRecoil(attackType, damageable);
                     struck = true;
@@ -430,7 +433,13 @@ public class PlayerCombat : MonoBehaviour {
                 Transform hitTransform = ((MonoBehaviour)damageable).transform;
 
                 // In dots the light stands where the blade met the body, not at its feet.
-                if (dots != null) PixelSpark.Show(results[i].ClosestPoint(activeCollider.bounds.center), state.IsFacingRight, attackType != AttackType.Side, twice);
+                if (dots != null) {
+                    Vector2 wound = results[i].ClosestPoint(activeCollider.bounds.center);
+                    // The right moment looks the same in every state.
+                    if (burns && !twice) Burning.Burst(wound, Way(attackType), false);
+                    else PixelSpark.Show(wound, state.IsFacingRight, attackType != AttackType.Side, twice);
+                    if (burns && !destroyed) Burning.On(damageable as EnemyHealth, results[i], 2);
+                }
                 else effectSpawner.SpawnHitEffect( hitTransform.position, attackType != AttackType.Side  );
                 if (blow) FinishChain(hitTransform.position);
                 // Once a swing: under the blow, in the same frame.

@@ -79,7 +79,7 @@ Kiwi: starts 9 away: .75 + .45 s before it reaches him; 1.5 high; a jump is abov
 | E1 | Scavenger, Emberfall x42 y5 | 26-56 | from x21 (21 away), facing left, head low to the floor; notices at 14. **Its first warning comes from 9 away, later ones from 3.4 like all others** | **a step back is enough:** he strikes from about 3, steps back 1.2-2, the beak stops short, answer | alone, flat, low hall. **Runner [C]:** the warning starts 9 away, he is thrown back by the body at .6, the beak comes at .91 and reaches him: he has seen the whole warning. Who stops, sees it strike the air and has 1.17 s |
 | - | Hearth x63 | | | | no foe within 13 |
 | E2 | **Pigeon** x80 y13, hearth hall | 76-84 | from the hearth (17), circling in the tall light | strike up | was x121: now alone. NEEDS هالة: `Up + strike`, first time it hangs over him (she has 16 words spare) |
-| E3 | Scavenger **x126** y-6 | **118-133** | from the thorn steps, walking away, then it turns | E1 with thorns 7 behind his back | its partner overhead is gone |
+| E3 | Scavenger **x126** y-6 | **118-133** | from the thorn steps, walking away, then it turns | E1 with thorns 7 behind his back | its partner is back, but 9 further on: pigeon (135, 2), 00 "Before the next build" |
 | E4 | Sleeping bird x147 | | | **04_hook.md holds:** leaves 30: burning | |
 | E5 | **Scavenger** x171 y-6, behind the roots | 166-175 | through the cold roots already, 6-8 away, its back to him; turns when they burn | the bird that took two openings dies in **one**, two blows. No words (04) | D1. At 25 left he is burning: 2 blows; one stab leaves 5: still alive |
 | - | Town: net, first deck, first bridge, market | | | people | D5: nobody |
@@ -98,6 +98,8 @@ The kiwi stops 10 short of the Washer; the weaver is 11 from her and tied. Close
 **Not covered:** kiwi and pigeon have no test alone before M1. Accepted unless 01_maps has a flat deck of 14+.
 
 ## d. The Weigher, first fight
+
+**Every blow of hers costs 25** (00, "Before the next build"; was 16).
 
 He reads which pan she wants and stands on the other. Nobody else asks that.
 

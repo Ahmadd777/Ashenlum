@@ -64,6 +64,19 @@ public static class WeigherBuilder {
         Fill(so.FindProperty("strawSkid"), Row(straw, "straw_skid"));
         Fill(so.FindProperty("swingOne"), Row(irons, "irons_one"));
         Fill(so.FindProperty("swingTwo"), Row(irons, "irons_two"));
+        // The eye in her shadow: a sheet of its own, with its times beside it.
+        Dictionary<string, Sprite> lids = Cut("WeigherEye");
+        string[] rows = File.ReadAllLines(Notes + "WeigherEye.txt").Where(l => l != "").ToArray();
+        SerializedProperty eyes = so.FindProperty("eyeClips");
+        eyes.arraySize = rows.Length;
+        for (int i = 0; i < rows.Length; i++) {
+            string[] p = rows[i].Split(' ');
+            SerializedProperty c = eyes.GetArrayElementAtIndex(i);
+            c.FindPropertyRelative("name").stringValue = p[0];
+            c.FindPropertyRelative("loop").boolValue = false;
+            Fill(c.FindPropertyRelative("frames"), Row(lids, p[0]));
+            Fill(c.FindPropertyRelative("times"), p.Skip(1).Select(float.Parse).ToArray(), 0.001f);
+        }
         string[][] belt = File.ReadAllLines(Notes + "WeigherBelt.txt").Where(l => l != "").Select(l => l.Split(' ')).Where(p => art.ContainsKey(p[0])).ToArray();
         Fill(so.FindProperty("beltOf"), belt.Select(p => art[p[0]]).ToArray());
         SerializedProperty at = so.FindProperty("beltAt");
@@ -71,9 +84,15 @@ public static class WeigherBuilder {
         for (int i = 0; i < belt.Length; i++) at.GetArrayElementAtIndex(i).vector2Value = new Vector2(int.Parse(belt[i][1]), int.Parse(belt[i][2])) / 16f;
         so.ApplyModifiedPropertiesWithoutUndo();
 
-        MireAssets.Set(root.GetComponentInChildren<MireMotherHealth>(true), "maxHp", 135);
+        MireAssets.Set(root.GetComponentInChildren<MireMotherHealth>(true), "maxHp", 150);
         // The prefab is older than her new movement and would keep its old times.
-        MireAssets.Set(root.GetComponent<Weigher>(), "squatTime", 0.5f, "drawTime", 0.5f);
+        MireAssets.Set(root.GetComponent<Weigher>(), "squatTime", 0.5f, "drawTime", 0.5f, "fooledTime", 2f, "lead", 3.2f);
+        // From inside her to just before the tip of the bill: between the two nobody is safe. The last of it stays free, in his favour.
+        foreach (EnemyHitbox h in root.GetComponentsInChildren<EnemyHitbox>(true)) {
+            if (h.name != "Scoop") continue;
+            h.transform.localPosition = new Vector3(2.75f, 0.9f, 0f);
+            h.GetComponent<BoxCollider2D>().size = new Vector2(5.5f, 1.6f);
+        }
         root.GetComponent<Weigher>().GetComponentInChildren<SpriteRenderer>(true).sprite = art["back_0"];
         PrefabUtility.SaveAsPrefabAsset(root, TownAssets.Boss);
         PrefabUtility.UnloadPrefabContents(root);

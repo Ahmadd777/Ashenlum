@@ -128,3 +128,6 @@ Pictures: `Pictures/round3.png`. New tool: `mock3.py` (the people by their own c
 54. The lid lay under WeigherLeave: a little louder, and Leave at .6 in an answer.
 55. NetTremble was heard 35 %: louder and quicker to grow, 58 %, but it took a quarter of the shadow in part 1 (75 to 51 %); 1.5 dB back: 54 % and 61 %.
 56. NetStruck drowned in WeigherLand (61 %): a slap with more skin and palm in it, and Land at .7: 82 %.
+
+# The film of the eye, and the net taken out
+57. كريم took the net rule out: `NetTremble` and `NetStruck` are in `unused/`, out of every list; `WeigherEye` is the last id. `weigher_eye_sound.mp4`: four pieces, at a cut the old piece fades in .06 s and her music runs on. The first mix laid some sounds one frame late (times in the events file are rounded to a thousandth and were rounded up again); now each lies on its own frame. The same rounding is in `weigher_fight_sound.mp4`: up to one frame late there, not mixed again.

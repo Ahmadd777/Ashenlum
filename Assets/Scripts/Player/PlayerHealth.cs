@@ -151,6 +151,8 @@ public class PlayerHealth : MonoBehaviour {
 
         SoundManager.Play(SoundId.HitTaken);
         PlayerLightGutter.Gutter();
+        // He and whoever struck him, in the same moment: two dark shapes, and nothing else of that kind on the screen.
+        if (GetComponentInChildren<PixelHero>() is PixelHero dots) BlowMark.On(dots.GetComponent<SpriteRenderer>());
 
         isInvincible = true;
         iFrameTimer = saved ? lastLightSafeTime : iFrameTime;

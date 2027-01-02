@@ -11,6 +11,24 @@ Made by لينا (maps), زيد (foes, first boss), هالة (story, teaching). 
 5. The first boss: read which pan she wants, leap to the other, come down on her back.
 6. Two things for those who want to show off, both optional: The Bell Line (route) and Full Weight (the boss again, harder).
 
+## Before the next build for Ahmad (01-02, after his play)
+His photos and the log show the December build. **Story, hook and teaching are not redesigned on that play**; his points are سلمى's checklist (`Docs/Studio/round9_user_checklist.md`). Three things are open in today's version too, and are decided here. Computed, not played.
+
+1. **The shard (town_secret): reachable, and the way shows itself.** Today it cannot be reached: from the board (115.5, 55.5) his head meets the hall floor (57.8) after .8, he flies under 5 of the 12.2 units he needs.
+   - `step(100.2, 57.)` becomes **`step(100.2, 54.)`**, prize at **(100.2, 54)**. New board **`step(108.2, 52.)`**.
+   - From 115.5 down left to 108.2: gap 4.2, he can 6.2. On to 100.2: 4.9, he can 7.0. Back to 108.2: 4.9, can 7.1. Back up to 115.5: 4.2, can 5.3 (the tightest). Counted with run 13.8, jump 7.2, head room under the floor. Count again with the new movement.
+   - Falling costs time only: the high net is below (x 94-125).
+   - Gives **+1 a blow, not +2**: `bonusDamage` (way B, row "Strength +1"). `StrengthUpgrade` gives 2, which doubles a whole man's blow right before the Weigher.
+   - **If either half is not ready for the build, the shard is out.** Never again in sight and out of reach.
+2. **Her blows cost 25, all of them (were 16).** Whole, cracked, burning, dead: each of her blows moves him one step nearer to the fire, so this fight shows the hook to everybody. Four unhealed blows kill; a heal gives 20, less than a blow takes. Warnings, times and her life (150) stay. Goes in **with** the second mind (05 b2), not before.
+   - Wanted: a cold player needs 2 to 5 tries, the expert wins without healing. All win at once: her life 165. Nobody in 5 tries: 20.
+   - From death to the first blow of the next try: under 7 s. To be measured; it matters more at 25 than before.
+3. **One real fight before the sleeping bird.** Every foe of Emberfall stands alone today, so he never has to choose. The scavenger at x 126 gets a pigeon: **(135, 2), patrol 131-137, zone 118-139**, notices at 9. Running past the scavenger wakes both; who steps back and kills it first has the pigeon alone. Thorns 7 behind him as before. Who hit him is shown by ink and bone.
+   - Wanted: some cold players die here once and say what killed them. Nobody hurt: foes' blows 20 to 25 as the next step, not more foes.
+   - Nobody gets past in 3 tries: pigeon out again.
+
+**Questions for سلمى, without naming the thing:** "Was there a moment you were afraid to lose?" and "What did you see and could not get?"
+
 ## Order of building. One step, then play it, then the next
 
 | Step | What | Where it is written |
@@ -98,3 +116,9 @@ Nobody in this department watched a video for these pages. What rests on other g
 | | Two clangs in part 1 without an answer | They never lie any more |
 | | Net: 75 s, 0 hits | The net throws him up and breaks a heal (b2, 5) |
 | | Jumping over to the other pan was counted as a step | On the way counts as a crossing (b2, 4) |
+| 01-02, round 8 | Fell beside the lift four times, quit. "Up to the town 12 dollars, after that no" | Gap at the top closed, an upright stops him in the basket, the basket is home in 1.7 s (01 c, after round 8) |
+| | First right answer on the hook, but "the bird gave me the fire" | Sword on the bar; `(your sword cools)` at heal and rest; the same foe with fire and without (04 j) |
+| | Orange flash taken for a warning | Ink and bone, **and the hero changes with the foe** in the same .12 s (نور): "this one, you" |
+| 01-02, Ahmad's own play (**December build**, `Ashenlum-Test`) | No fun, nothing new, no danger, hook and story not felt, first boss at the first try | Not answered by a redesign: he had not seen rounds 1 to 8. Checklist for the next build |
+| | The shard at (100.2, 57): how do I take it? | **He is right, also today.** We had found it on the first day and only wrote "out" into a step that was never built. Two boards, top of this page |
+| | In today's version too: too little danger, boss beaten at once | Her blows 25; one pair before the sleeping bird (top of this page) |

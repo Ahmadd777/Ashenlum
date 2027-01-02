@@ -7,7 +7,7 @@ NOT tried in Unity. `preview.py` has run these rules with sword, fists, spear an
 ## Files, all in `hero/`
 | File | What |
 | --- | --- |
-| `Hero.png/.json`, `HeroHot.png/.json` | 1120 pictures each, sheet 2048 wide (import size must be 2048 or more). Same json as `small_hero.py`. Foot point and UP = 19 unchanged |
+| `Hero.png/.json`, `HeroHot.png/.json` | 1120 pictures each, sheet 2048 wide (import size must be 2048 or more). Same json as `small_hero.py`. Foot point as before. **Pivot: these json files have it 19 dots above his soles, the prefab has it 13 above. `Tools/art/pixel/small_in.py` turns 19 into 13: never import these json files directly, he would sink 6 dots** |
 | `HeroDust.png/.json` | 8 puffs, 512 wide. Foot point as the hero's |
 | `Times.txt` | lines for all three sheets. They **replace** every line of `Hero` and `HeroHot`; add those of `HeroDust` |
 | `layers.json` | hip offset for each leg picture, and the numbers used below |
@@ -290,6 +290,8 @@ Film `tiers.mp4`, still `tiers_still.png` (in colour and grey). NOT tried in Uni
 
 **Sheets.** Same 1120 names in the same order in all three. Keep move, picture and clock when the sheet changes; only the sheet is another. The first two arc pictures of `HeroHot` reach as today, 1.22. `HeroWarm` has the reach of `Hero`, 1.00: give its hit box no extra. Dying, his steel goes pale from `dead_6`: not a mistake.
 
+**The `HeroHot` in the game (284 pictures, md5 f7053cc5) cannot be replaced by this one alone.** Ours has 1120 in another order, 44 old names are gone (`jump`, `dash_3`, `up` and `down` of the drawn katana), the blows have no legs and hit in picture 0, not 2. It comes in together with `Hero`, `HeroWarm`, `Times.txt`, the `legs` renderer and the new move list, through `small_in.py` (which knows only `Hero` and `HeroHot`: add `HeroWarm`). The arcs themselves reach exactly as far as the old ones, so `tongue_places.json` is right for both.
+
 **Burning arc, second version:** core as bright as the bone arc, orange round it, dark red rim outside so that it holds on pale sand. First two pictures of every blow: the same dots as before. The third and fourth are loose embers on purpose (84 pictures have new boxes): copy `HeroHot.png` AND `HeroHot.json`. Still: `tiers_still.png`.
 
 **Sparks.** `HitWarm hit`: like `Hit`. `HitHot` has two moves, start both: `hit` (may be flipped and turned like `Hit`) and `embers` .50 s (flipX only: never turned, never upside down, they fall). Draw the embers behind the floor tiles.
@@ -410,17 +412,17 @@ Old names still there: `idle walk squat rise fall stuck free draw scoop lift sta
 | s | Shadow | Eye |
 | --- | --- | --- |
 | 0 - .15 | under him, on HIS pan, also when she wants the other | `open` 35 35 35 45 ms |
-| .15 - .30 | follows him, 40 | step: `left` or `right`, the way the shadow will go (see Side).  Cross: `far_left` or `far_right`, over the gap |
+| .15 - .30 | follows him, 40 | step: `up`, straight up at HIM; it turns in the same frame in which the shadow leaves (`go_left` / `go_right`). Cross: `far_left` or `far_right`, over the gap |
 | .30 - .42 | clang. Runs to its new place by shares 0 .12 .5 .88 1 of the way (at 0 .25 .5 .75 1 of the .12); over the gap its height runs along from pan to pan. The strip is 104 dots long meanwhile | `go_left` / `go_right` 4 x 30 ms, and 3 pale copies of 1, 2, 3 frames ago (.6 .4 .22), as `Trail()` |
 | .42 - still | 3.2 beside him, kept within 4.3 of the pan's middle; cross: the MIDDLE of the other pan, and under him once he is over it | `there` 50 ms, then `ahead` |
 | still - landing | lies still, full strength | `still` |
 | landing - .15 | gone, as today | `still` stays open under her. He is hit, or did what she expected: `gone` 2 x 17 ms at once |
 | fooled: .15 - .55 | | `fooled` 70 60 80 90 100 ms, together with `outwitted`: it stares, goes dull, the lid falls |
 
-**`foes/Weigher/WeigherEye.png, .json`** (`python3 foes/weigher_eye.py`): cell 128 x 40, point 64, 4 = middle of the shadow on the upper edge of the pan. 27 pictures, clips and times in the json, time 0 = held. **Order: in front of the pan, behind her and him.** It lies on the FRONT of the pan, under his feet: so nothing ever covers it. Never flipped: left and right are both drawn. Full strength always, whatever the shadow's strength is. It goes up and down with the pan. A plain Fall has none. Test picture `weigher_eye.png`.
+**`foes/Weigher/WeigherEye.png, .json`** (`python3 foes/weigher_eye.py`): cell 128 x 40, point 64, 4 = middle of the shadow on the upper edge of the pan. 28 pictures, clips and times in the json, time 0 = held. `up_0` is new and last: all others keep name and place. `left` and `right` are not used any more. **Order: in front of the pan, behind her and him.** It lies on the FRONT of the pan, under his feet: so nothing ever covers it. Never flipped: left and right are both drawn. Full strength always, whatever the shadow's strength is. It goes up and down with the pan. A plain Fall has none. Test picture `weigher_eye.png`.
 
 **Side of a step answer.** There is always an eye. Habit side, if 3.2 to that side is within 4.3 of the pan's middle; else he stands at the rim and can only run the other way, so the shadow goes 3.2 to the OTHER side.
-- **Decide it at .30, when the shadow leaves him, NOT at `leave`.** Until then ask every frame and let the pupil follow the answer. Decided at `leave`, he may still run to the other rim; the shadow is then stopped by the 4.3 and comes down on the man who stands still.
+- **Decide it at .30, when the shadow leaves him, NOT at `leave`.** Until then she does not know it, and looks up at him. Decided at `leave`, he may still run to the other rim; the shadow is then stopped by the 4.3 and comes down on the man who stands still.
 - What she expects = the way the shadow went (`left`, `right`, `cross`), not the old habit. Fooled = not hit and not gone that way.
 
 **Openings:** 2.8 crossed or thrown, **2.0** fooled by a step, .9 else.
@@ -448,7 +450,7 @@ Nothing against the order in any: two clangs, then the answer; never two running
 | mixes | 50 / 54 / 59 | 81 / 85 / 90 |
 | middling | 76 / 91 / 110 | 124 / 142 / 158 |
 
-**Weak points.** Who runs across the pan while the eye opens sees the pupil turn once, before the shadow leaves. At the rim, always stepping the old way fools her by chance about half the time: she looks the other way.
+**Weak points.** At the rim, always stepping the old way fools her by chance about half the time: she looks the other way.
 
 **Film `weigher_eye.mp4`, 24 s, the game's camera:** he steps and steps again, hit; he stands still, fooled; after a crossing he stays, fooled, and is thrown; at the left rim, the shadow goes right, fooled.
 
@@ -468,7 +470,7 @@ Film `fire_tongue.mp4` (runs the rules below, `preview_tongue.py`). NOT tried in
 | at a wall | `splash` 45, 55, 70 ms, wall on its right. Left wall: flipX. Ground: turn 90 clockwise. Ceiling: 90 the other way |
 | the tongue alone touches a foe | `lick` 45, 50, 60 ms on him, instead of any `Hit` |
 
-**Start:** `tongue_places.json`, as `places.json`: picture 0 of the blow, plus `hip[i]` of `layers.json`, foot point, y down. Sword: side 47,-19; up 0,-55; down 0,15. The side height is the height of his transform, where `ThrowLance` has its box. Looking left -1 - x and flipX.
+**Start:** `tongue_places.json`, as `places.json`: picture 0 of the blow, plus `hip[i]` of `layers.json`, foot point, y down. Sword: side 47,-19; up 0,-55; down 0,15. **From his TRANSFORM (13 dots above his soles, measured on real screens): side 47,-6; up 0,-42; down 0,28.** NOT 19: the first version in the game took 19, so every tongue lies 6 dots too low, and striking down a gap opens between arc and fire. In `down_0` the fire runs into the arc, in `down_1` its frayed ends touch it. 1-2 dots come and go with his own movement, that is right. Looking left -1 - x and flipX.
 **It stays in the world** from the first frame. Never a child of the hero, not ended by a dash, a hurt or a landing. It stops with the clock when the blade's pause stops it.
 **Wall:** ray from his middle, as in `ThrowLance`. L = dots from the start to the wall. L under 64: cut the sprite's rect at L dots from the start (`cut()` in `preview_tongue.py`; `Sprite.Create` with a smaller rect), a picture that begins beyond L is not shown, and `splash` at the wall in the same frame. L of 0 or less: `splash` alone. No set of lengths is needed.
 **Order:** hero and arc over the tongue, tongue over the foes. **Did the blade itself touch somebody: tongue UNDER the foes.**

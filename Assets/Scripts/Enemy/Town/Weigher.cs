@@ -9,8 +9,9 @@ using UnityEngine;
 //   Hop      he is on the other pan: she jumps over the gap at him, and goes on with the short warning of what she wanted to do.
 //   Pecks    three quick ones, each a step nearer.
 // From a third of her life on the rope is going, and the pans do not hang still.
-// Her mind (Docs/Studio/Design/05_minds.md): she counts how he gets away from the lone Drop. One clang of her irons: she has noticed. Two: next time
-// she has an answer, and who knows that can fool her. Between the strings she picks by where he stands, so he can call the one he likes.
+// Her mind (Docs/Studio/Design/05_minds.md, b2): she looks how he gets away from the lone Drop, strikes her irons twice, and the very next string is
+// her answer: an eye is open under him, and then her shadow leaves him for where he always goes. Who stands still or turns round has fooled her.
+// Between these she picks by where he stands, so he can call the one he likes.
 // How she moves, second by second, is Docs/Studio/Animation/HANDOFF.md, "The Weigher's whole fight". Her weight is in the pictures: nothing stretches her.
 public class Weigher : RegionBoss {
     [Header("Hers")]
@@ -31,7 +32,7 @@ public class Weigher : RegionBoss {
     [Tooltip("Stuck when he was thrown over her. He is in the air for a second and a half, and has to come down in time to use it")]
     [SerializeField] private float crossedTime = 2.8f;
     [Tooltip("Stuck when he only stepped aside, and when he stepped the other way than she expected")] [SerializeField] private float steppedTime = 0.9f;
-    [SerializeField] private float fooledTime = 1.4f;
+    [SerializeField] private float fooledTime = 2f;
 
     [Header("Along the floor")]
     [SerializeField] private float drawTime = 0.5f;
@@ -43,8 +44,9 @@ public class Weigher : RegionBoss {
     [SerializeField] private float lastSway = 1.1f;
 
     [Header("Her mind")]
-    [Tooltip("So far beside him the shadow lies, on the side he always steps to")] [SerializeField] private float lead = 1.5f;
-    [Tooltip("So much of the pan has to be left on his other side, or she does not do it")] [SerializeField] private float room = 2f;
+    [Tooltip("So far beside him the shadow goes, to the side he always steps to. No room there: to the other one")] [SerializeField] private float lead = 3.2f;
+    [Tooltip("After she has left: so long the eye looks, then the shadow leaves him, and takes so long")] [SerializeField] private float looks = 0.3f, slides = 0.12f;
+    [Tooltip("In the air and so fast towards the other pan when she lands: he was crossing")] [SerializeField] private float crossing = 3f;
     [Tooltip("Nearer than this on her pan: pecks. Further: sweeps")] [SerializeField] private float close = 4.5f;
 
     [Header("What flies about (WeigherBuilder)")]
@@ -52,6 +54,8 @@ public class Weigher : RegionBoss {
     [SerializeField] private Sprite[] strawHop, strawSkid, swingOne, swingTwo;
     [Tooltip("Where her belt is in each of her pictures: the irons swing on there after she has struck them")] [SerializeField] private Sprite[] beltOf;
     [SerializeField] private Vector2[] beltAt;
+
+    [Tooltip("The eye in her shadow. Empty: the plain one PanEye makes itself")] [SerializeField] private PanEye.Clip[] eyeClips;
 
     private const float Leave = 0.42f, Falls = 0.17f, Lands = 0.15f, Swings = 0.035f;
     private static readonly float[] Splinters = { 0.04f, 0.05f, 0.06f, 0.07f, 0.08f, 0.09f }, Skids = { 0.035f, 0.045f, 0.055f, 0.065f, 0.075f };
@@ -71,25 +75,29 @@ public class Weigher : RegionBoss {
 
     private enum Habit { None, Cross, StepLeft, StepRight }
     private Habit habit;
-    private int seen, others = 2;
-    private bool warned;
+    private int others = 2;
+    // taught: her first fall is for him to see what it is. soon: the last one showed her nothing, so she looks again after one string.
+    private bool warned, taught, soon;
     private string before = "";
-    public string Mind => $"{habit} {seen}{(warned ? " warned" : "")}";
+    public string Mind => $"{habit}{(warned ? " warned" : "")}{(taught ? "" : " new")}";
+    public int Answers { get; private set; }
+    public int Outwitted { get; private set; }
 
     protected override string[] Moves(int phase) => phase == 1 ? new[] { "Drop", "Scoop" } : new[] { "Drop", "Scoop", "Pecks", "DropScoop" };
     protected override string Opener(int phase) => "Drop";
 
     protected override void Forget() {
         habit = Habit.None;
-        seen = tap = 0;
+        tap = 0;
         others = 2;
-        warned = fooled = false;
+        warned = fooled = taught = soon = false;
+        Answers = Outwitted = 0;
         before = "";
     }
 
-    // By where he stands. Every third string is the lone Drop: that is the one she counts.
+    // The Drop she looks at, the Drop that answers it, and then one or two others by where he stands.
     protected override string Choose(List<string> may) {
-        if (others >= (Phase == 1 ? 1 : 2)) return "Drop";
+        if (warned || others >= (Phase == 1 || soon ? 1 : 2)) return "Drop";
         if (Phase == 1) return "Scoop";
         string[] table = { "Pecks", "Scoop", Phase == 2 ? "DropScoop" : "Scoop" };
         int line = !SamePan ? 2 : Gap <= close ? 0 : 1;
@@ -123,10 +131,12 @@ public class Weigher : RegionBoss {
 
     protected override void OnDestroy() {
         base.OnDestroy();
+        if (eye != null) Destroy(eye.gameObject);
         if (health != null) health.OnStruck -= Struck;
     }
 
     protected override void Quiet() {
+        if (eye != null) eye.Hide();
         landing.gameObject.SetActive(false);
         scoop.gameObject.SetActive(false);
         health.Staggered = health.NoFlash = false;
@@ -236,15 +246,15 @@ public class Weigher : RegionBoss {
     }
 
     protected override IEnumerator Do(string move) {
-        before = move;
+        if (move != "Drop") before = move;
         others = move == "Drop" ? 0 : others + 1;
         bool hops = move is "Scoop" or "Pecks" && !SamePan;
         if (hops) yield return Hop();
         switch (move) {
             case "Drop":
                 yield return Drop(true, true);
-                // Who was not taken in by her answer has his opening now, and not after one more.
-                if (phase == 3 && !fooled) {
+                // Only who did what she expected gets a second one.
+                if (phase == 3 && answered && !fooled) {
                     yield return Loose(0.22f);
                     int counted = tap;
                     yield return Drop(false, false);
@@ -278,7 +288,7 @@ public class Weigher : RegionBoss {
 
     // THE DROP
 
-    private bool fooled, thrown;
+    private bool fooled, thrown, answered;
     private int tap;
     private float signAt = 1e9f;
 
@@ -287,9 +297,12 @@ public class Weigher : RegionBoss {
         float squat = first ? Windup(squatTime) : squatAgain, gone = first ? goneTime[phase - 1] : goneAgain, still = stillTime[phase - 1];
         // Which pan she wants is decided now, and nothing about it changes any more.
         int his = scales.SideOf(player.position.x), want = his;
-        bool thinks = counts && Phase > 1 && warned, turns = thinks && habit == Habit.Cross;
-        float aside = !thinks || turns ? 0f : habit == Habit.StepRight ? lead : -lead;
+        answered = counts && warned;
+        bool looksOn = counts && taught && !warned, turns = answered && habit == Habit.Cross;
+        float aside = !answered || turns ? 0f : habit == Habit.StepRight ? lead : -lead;
+        if (counts) taught = true;
         if (turns) want = 1 - his;
+        if (answered) Answers++;
         fooled = false;
         tap = 0;
 
@@ -313,10 +326,17 @@ public class Weigher : RegionBoss {
         float from = transform.position.y, x0 = transform.position.x;
         side = want;
         clips.Play("leave");
-        SoundManager.Play(SoundId.WeigherLeave);
+        if (answered) SoundManager.PlayFrom(SoundId.WeigherLeave, transform.position, 0.6f);
+        else SoundManager.Play(SoundId.WeigherLeave);
         // The shadow is there from the moment she leaves, and she from the same clock: it lies still exactly so long before she lands.
-        float x = Aim(aside), lies = Leave + gone + Falls - still;
-        bool away = false;
+        // In an answer it lies under him first, with an eye in it, and then goes ahead of him.
+        float x = answered ? On(his, player.position.x) : Aim(0f), lies = Leave + gone + Falls - still, left = 0f;
+        bool away = false, ahead = !answered;
+        if (answered) {
+            Look(his, turns ? want - his : Ahead(aside), turns);
+            // The clang at .3 is in the same file.
+            SoundManager.Play(SoundId.WeigherEye);
+        }
         for (float t = 0f; t < Leave + gone; t += Time.deltaTime) {
             if (t < Leave) {
                 Put(x0, from + above * Mathf.Pow(t / Leave, 1.35f));
@@ -327,10 +347,25 @@ public class Weigher : RegionBoss {
                 SoundManager.Play(first && phase == 1 ? SoundId.WeigherShadow : SoundId.WeigherShadowShort);
             }
             bool settled = t >= lies;
-            if (!settled) x = Mathf.MoveTowards(x, Aim(aside), 40f * Time.deltaTime);
-            // He has walked over to the other side of it: no answer any more.
-            else if (aside != 0f && (x - player.position.x) * aside <= 0f && t - Time.deltaTime < lies) aside = 0f;
+            if (!ahead && t >= looks) {
+                ahead = true;
+                // Settled only now: any earlier, and it would lie on a man who stands still at the rim.
+                aside = Ahead(aside);
+                left = x;
+                eye.Go(aside != 0f ? aside : want - his);
+            }
+            // So much of the way from his pan to hers it has run: slow out of his feet, slow into its place.
+            float gone01 = !answered ? 1f : ahead ? Mathf.Clamp01((t - looks) / slides) : 0f, share = gone01 * gone01 * (3f - 2f * gone01);
+            if (!settled) {
+                if (answered && gone01 < 1f) x = ahead ? Mathf.Lerp(left, Aim(aside), share) : Mathf.MoveTowards(x, On(his, player.position.x), 40f * Time.deltaTime);
+                else x = Mathf.MoveTowards(x, Aim(aside), 40f * Time.deltaTime);
+            }
             Mark(x, settled ? 1f : 0.55f);
+            if (answered) {
+                float top = Mathf.Lerp(scales.Top(his), Floor, share);
+                marker.transform.position = new Vector3(x, top + 0.1f, 0f);
+                eye.Lie(x, top, gone01 >= 1f, settled);
+            }
             yield return null;
         }
         Show(true);
@@ -350,8 +385,10 @@ public class Weigher : RegionBoss {
         marker.enabled = false;
         Put(x, Floor);
         stands = true;
+        if (answered) eye.Ride(scales.Holder(side));
         int life = Life;
         float stood = player.position.x;
+        bool leaps = Leaps();
         scales.Stand(side, weight);
         SoundManager.Play(SoundId.WeigherLand);
         if (scales.Slam(side)) SoundManager.Play(SoundId.PanRise);
@@ -362,35 +399,51 @@ public class Weigher : RegionBoss {
         yield return Hit(landing, 0.12f);
         yield return new WaitForSeconds(Lands - 0.12f);
 
-        bool hit = Life < life, answered = turns || aside != 0f;
-        thrown = scales.SideOf(stood) != side;
+        bool hit = Life < life;
+        thrown = scales.SideOf(stood) != side || leaps;
         // Away from it the old way after all: that is only an ordinary step.
-        fooled = answered && !hit && (thrown || !turns && (stood - x) * aside < 0f);
-        if (counts) tap = Count(hit, thrown, answered, stood < x);
+        fooled = answered && !hit && (turns ? scales.SideOf(stood) != side : thrown || (stood - x) * aside < 0f);
+        if (fooled) Outwitted++;
+        if (answered) eye.Shut(fooled, scales.Holder(side));
+        if (counts) tap = Count(hit, thrown, looksOn, stood < x);
     }
 
     private int Life => player.TryGetComponent(out PlayerHealth his) ? his.CurrentHP : 0;
 
-    // Where her shadow belongs on the pan she wants: under him, or on the side he always steps to. In the middle while he is not on it.
-    private float Aim(float aside) {
-        float x = player.position.x;
-        if (scales.SideOf(x) != side) return scales.Centre(side);
-        float left = aside > 0f ? x - Left : Right - x;
-        return Inside(aside != 0f && left >= room ? x + aside : x);
+    // In the air and on his way from her pan to the other one.
+    private bool Leaps() {
+        if (!player.TryGetComponent(out Rigidbody2D body) || !player.TryGetComponent(out PlayerMovement legs) || legs.LastOnGroundTime > 0f) return false;
+        float inward = side == 0 ? 1f : -1f;
+        return body.linearVelocity.x * inward > crossing && (player.position.x - scales.Centre(side)) * inward > 0f;
     }
 
-    // How he got away from it. Returns how often she taps her irons.
-    private int Count(bool hit, bool over, bool answered, bool left) {
-        // One answer, then she forgets. And who was hit has shown her nothing.
+    private float On(int pan, float x) => Mathf.Clamp(x, scales.Centre(pan) - Scales.HalfPan + Margin, scales.Centre(pan) + Scales.HalfPan - Margin);
+
+    // The side he always steps to, or the other one when he stands so near the rim that her shadow has no room there.
+    private float Ahead(float aside) => aside == 0f || Mathf.Abs(Inside(player.position.x + aside) - player.position.x - aside) < 0.01f ? aside : -aside;
+
+    // Where her shadow belongs on the pan she wants: under him, or ahead of him. In the middle while he is not on it.
+    private float Aim(float aside) {
+        float x = player.position.x;
+        return scales.SideOf(x) != side ? scales.Centre(side) : Inside(x + aside);
+    }
+
+    private PanEye eye;
+    private void Look(int pan, float way, bool over) {
+        if (eye == null) eye = PanEye.Make(eyeClips);
+        eye.Open(On(pan, player.position.x), scales.Top(pan), way, over);
+    }
+
+    // How he got away from it. Returns how often she strikes her irons: twice, and then the next string is the answer. So two clangs never lie.
+    private int Count(bool hit, bool over, bool looked, bool left) {
         bool fell = player.position.y < Mathf.Min(scales.Top(0), scales.Top(1)) - 3f;
-        if (answered || hit) { habit = Habit.None; seen = 0; warned = false; return 0; }
-        if (fell) return 0;
-        Habit now = over ? Habit.Cross : left ? Habit.StepLeft : Habit.StepRight;
-        seen = now == habit ? seen + 1 : 1;
-        habit = now;
-        // Two clangs, then an answer: one rule for the whole fight, and he has to have heard it.
-        warned = seen >= 2;
-        return warned ? 2 : 1;
+        habit = Habit.None;
+        warned = false;
+        soon = looked && (hit || fell);
+        if (!looked || soon) return 0;
+        habit = over ? Habit.Cross : left ? Habit.StepLeft : Habit.StepRight;
+        warned = true;
+        return 2;
     }
 
     // His opening after a Drop, counted from the landing.

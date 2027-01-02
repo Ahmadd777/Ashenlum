@@ -14,7 +14,7 @@ public static class AudioBuilder {
         { "Footstep", 0.12f }, { "FootstepStone", 0.12f }, { "FootstepWood", 0.12f }, { "Jump", 0.08f }, { "Land", 0.1f }, { "LandHard", 0.2f },
         { "Pickup", 0.03f }, { "UIClick", 0f }, { "WallSlide", 0.24f }, { "Interact", 0.15f }, { "RunStop", 0.3f }, { "ClothTurn", 0.12f },
         { "ScavengerAlert", 1f }, { "PegionAlert", 1f }, { "KiwiAlert", 1f }, { "WeaverAlert", 3f }, { "WeaverSway", 2f }, { "PanCreak", 1.4f },
-        { "WeigherStuck", 0.3f }, { "WeigherStuckLong", 0.8f }, { "WeigherCount", 1f }, { "WeigherCountTwo", 1f }, { "WeigherStep", 0.1f }, { "WeigherSpent", 0.5f }, { "VoiceSoft", 0.12f }, { "VoiceDealer", 0.11f }, { "VoiceBird", 0.11f }, { "VoiceSmith", 0.13f }, { "VoiceOld", 0.13f },
+        { "WeigherStuck", 0.3f }, { "WeigherStuckLong", 0.8f }, { "WeigherCount", 1f }, { "WeigherCountTwo", 1f }, { "WeigherEye", 1f }, { "WeigherStep", 0.1f }, { "WeigherSpent", 0.5f }, { "VoiceSoft", 0.12f }, { "VoiceDealer", 0.11f }, { "VoiceBird", 0.11f }, { "VoiceSmith", 0.13f }, { "VoiceOld", 0.13f },
         { "VoiceWeigher", 0.16f }, { "Break", 0.08f }, { "Ignite", 0.1f }, { "Heal", 0.5f }, { "Death", 1f }, { "Arrive", 1f },
         { "Rest", 1f }, { "DoubleJump", 0.08f }, { "Dash", 0.1f }, { "Attack", 0.06f }, { "SwingFist", 0.06f }, { "SwingSpear", 0.06f },
         { "SwingKatana", 0.06f }, { "HitFleshHeavy", 0.06f }, { "HitFleshLast", 0.06f }, { "HitBoneHeavy", 0.06f }, { "HitBoneLast", 0.06f }, { "HitWoodHeavy", 0.06f },
@@ -72,7 +72,7 @@ public static class AudioBuilder {
     private static IEnumerable<string> Files(string folder) => AssetDatabase.FindAssets("t:AudioClip", new[] { folder }).Select(AssetDatabase.GUIDToAssetPath).Distinct();
 
     // A warning is as long as its wind-up, and pitch changes length. Scenes and single notes do not vary at all.
-    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "WeigherCount", "WeigherOutwitted", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
+    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "WeigherCount", "WeigherEye", "WeigherOutwitted", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
     private static float Pitch(string q) => exact.Any(q.Contains) ? 0.02f : still.Any(q.StartsWith) ? 0f : q.StartsWith("Voice") ? 0.03f : 0.05f;
 
     private static void Import(string folder, bool music) {

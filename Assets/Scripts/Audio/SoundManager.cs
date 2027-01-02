@@ -47,7 +47,7 @@ public class SoundManager : MonoBehaviour {
     private float warnUntil, hushUntil;
     // In her fight her warnings are all he has to go by, and her two irons the only thing that rings.
     [Tooltip("The same while the Weigher warns or taps her irons. 0.4 is 8 dB less")] [SerializeField] private float underHers = 0.4f;
-    private static readonly HashSet<SoundId> Hers = Named((n) => System.Array.Exists(new[] { "WeigherSquat", "WeigherDraw", "WeigherPeckTell", "WeigherHopTell", "WeigherCount" }, n.StartsWith));
+    private static readonly HashSet<SoundId> Hers = Named((n) => System.Array.Exists(new[] { "WeigherSquat", "WeigherDraw", "WeigherPeckTell", "WeigherHopTell", "WeigherCount", "WeigherEye" }, n.StartsWith));
     private SoundId[] plays;
     private float[] fades;
 
@@ -184,7 +184,7 @@ public class SoundManager : MonoBehaviour {
         fades[voice] = 0f;
 
         // His own blows step back while a creature warns, or they cover the one sound that can save him.
-        if (Hers.Contains(id)) hushUntil = Mathf.Max(hushUntil, Time.unscaledTime + (id is SoundId.WeigherCount or SoundId.WeigherCountTwo ? 0.3f : clip.length / speed));
+        if (Hers.Contains(id)) hushUntil = Mathf.Max(hushUntil, Time.unscaledTime + (id is SoundId.WeigherCount or SoundId.WeigherCountTwo or SoundId.WeigherEye ? 0.6f : clip.length / speed));
         else if (Hands.Contains(id) && Time.unscaledTime < hushUntil) scale *= underHers;
         else if (Warns.Contains(id)) warnUntil = Mathf.Max(warnUntil, Time.unscaledTime + clip.length);
         else if (Hands.Contains(id) && Time.unscaledTime < warnUntil) scale *= underWarning;

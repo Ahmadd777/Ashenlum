@@ -1,0 +1,13 @@
+open 35 35 35 45
+ahead 0
+left 0
+right 0
+far_left 0
+far_right 0
+go_left 30 30 30 30
+go_right 30 30 30 30
+there 50 0
+still 0
+gone 17 17
+fooled 70 60 80 90 100
+up 0

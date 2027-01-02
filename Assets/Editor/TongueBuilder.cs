@@ -22,9 +22,27 @@ public static class TongueBuilder {
     [MenuItem("Ashenlum/Pixel world/The tongue of fire")]
     public static void Build() {
         Cut("Assets/Resources/Pixel/FireTongue.png", "FireTongue.json");
+        Flames();
         OnTheBar();
         InTheForest();
         Debug.Log("[TONGUE] tongue, wick and brush are in");
+    }
+
+    // What a burning blow leaves on whom it met, and what is left of whom it killed.
+    public static void Flames() {
+        foreach (string sheet in new[] { "Burst", "BurstSmall", "OnFoe", "Cinders" }) Cut("Assets/Resources/Pixel/" + sheet + ".png", sheet + ".json");
+        const string Noise = "Assets/Resources/Pixel/CinderNoise.png";
+        AssetDatabase.ImportAsset(Noise, ImportAssetOptions.ForceUpdate);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(Noise);
+        // Numbers, not a picture.
+        importer.textureType = TextureImporterType.Default;
+        importer.sRGBTexture = false;
+        importer.mipmapEnabled = false;
+        importer.filterMode = FilterMode.Point;
+        importer.wrapMode = TextureWrapMode.Repeat;
+        importer.textureCompression = TextureImporterCompression.Uncompressed;
+        importer.npotScale = TextureImporterNPOTScale.None;
+        importer.SaveAndReimport();
     }
 
     private static void OnTheBar() {

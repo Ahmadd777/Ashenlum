@@ -134,5 +134,27 @@ Three rounds, three newcomers, one answer: no difference. Heavier blows were in 
 **Order:** tongue and wick together, before the light rings and the cinders. With the old streak picture it can be tried in a day; a good picture comes only if test 1b passes. If 1b fails as well, the four words come back.
 **Guesses:** 4 units and damage 1 are first tries. The films (`fire_tongue.mp4`, `.mp3`) are drawn and not tried in Unity. Swing and tongue are 4.7 dB louder than the dry swing, three times a second: ask whether it tires. What it does to the length of fights is not computed; test 14 looks at it.
 
+## (j) Round 8: whose fire is it?
+First right answer after five: "when I'm low, because that's when my sword threw fire". But only when asked; she thought **the bird had given it to her**, never used it on purpose, and did not see it go. The tongue stays. Four things round it:
+
+1. **The sword on the bar** (نور) instead of the wick: cold iron over a third, blazing below. A candle said "running out".
+2. **He is told at the moment he gives it away.** While he burns, and only if it would lift him over a third:
+   - at a hearth: `Rest (your sword cools)`
+   - by himself, once in the game, 7 s, at the first burning moment without a foe near: `Hold to heal (your sword cools)`. Also if he has learnt healing already.
+   So life against fire is a choice he makes, not something that happens to him. In the same frame as it cools: sword on the bar, his blade, `FlameDown`.
+3. **The same foe twice, once with fire and once without.** A **feeding scavenger**: back to him, notices nothing until it is struck or he stands in front of it within 1.5.
+
+   | Where | He has | Blows for 15 life |
+   |---|---|---|
+   | market, **new**: (71, 15.7), zone [64, 74.5], looks right | 30 life, fire | **3**, about 1.1 s: dead before its beak comes. Cinders |
+   | first deck after the town's fire: `town_scav_2` at **(89, 35.2)**, zone [85.5, 92.3], looks right | whole, no fire | **8**: it turns, warns, and he has to answer it |
+
+   `town_kiwi_2` changes places with it: (112, 37.7), zone [110, 115.5]. The market had to be empty because three waited there (round 1); this is one, and it does not look.
+4. **Fire hurts more, seen on the foe** (نور): a burning blow bursts into fire and black feathers, and the foe burns .6 s. A plain blow keeps the small bone spark. The tongue: a smaller burst. Who dies by it goes to cinders (from (c), comes forward).
+
+**He should get low once without a bird:** not forced. The feeding scavenger after the fire and the kiwi behind it will do that to many. If in the next round nobody has burnt a second time before the Weigher, we look again.
+
+**Tests:** 1c: "Where does the fire come from?" Passes with "from having little life", not "from the bird". 1d: does he say or show once that he does NOT heal because of it? One of three newcomers is enough.
+
 ## (h) Not verified
 Times come from `fight.py`, a sum with the man as a point. Pauses, shakes and light are first tries. That a fair share survive E5 at 30 life is a guess.

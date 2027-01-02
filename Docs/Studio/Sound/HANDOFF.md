@@ -2,14 +2,12 @@
 
 From Basil. **All of it was measured and looked at as pictures. Nobody has heard it.** Before it goes to players, somebody with ears has to play ten minutes.
 
-**Files:** `Effects/Name_1.wav` ... (662 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
+**Files:** `Effects/Name_1.wav` ... (656 files, stereo, 44100 Hz, 16 bit). Copy to `Assets/Sound/Effects`. Where a name exists already, **delete the old takes first**. Order matters: first the ids in `SoundId`, then `AudioBuilder.cs`, then `Ashenlum/Build the sound bank`. A file without an id is an error and is left out.
 
-## New ids (122), add at the END of `SoundId`, in this order
-FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn, ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble, HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway, SleeperBreath, SleeperTwitch, SleeperStir, WeigherCount, WeigherCountTwo, WeigherOutwitted, WeigherSquatFar, WeigherSquatShortFar, WeigherShadowShort, WeigherStep, WeigherTurnQuick, WeigherSpent, WeigherGather, WeigherStuckLong, IronLand, FireTongue, WeigherEye, NetTremble, NetStruck
+## New ids (120), add at the END of `SoundId`, in this order
+FootstepStone, FootstepWood, LandHard, RunStop, ClothTurn, HitFleshHeavy, HitFleshLast, HitBone, HitBoneHeavy, HitBoneLast, HitWood, HitWoodHeavy, HitWoodLast, HitStone, HitStoneHeavy, HitStoneLast, ClangWall, ScavengerStep, ScavengerAlert, ScavengerTell, ScavengerAttack, ScavengerHurt, ScavengerDeath, PegionWing, PegionAlert, PegionTell, PegionAttack, PegionHurt, PegionDeath, KiwiStep, KiwiAlert, KiwiTell, KiwiAttack, KiwiHurt, KiwiDeath, WeaverSway, WeaverAlert, WeaverTell, WeaverAttack, WeaverStick, WeaverHurt, WeaverDeath, TextOpen, TextNext, TextClose, HitUnder, WeigherTurn, WeigherSquat, WeigherSquatShort, WeigherLeave, WeigherShadow, WeigherFall, WeigherLand, WeigherStuck, WeigherFree, WeigherDraw, WeigherDrawShort, WeigherSweep, WeigherPeckTell, WeigherPeck, WeigherHopTell, WeigherHopLand, WeigherHurt, WeigherIron, WeigherPart, IronOff, WeigherEnd, PanCreak, PanRise, VoiceWeigher, ColdRoots, BirdGive, BirdFeathers, FlameCatch, BirdSparks, RootsBurn, TuneNote, FlameFall, WindowLight, HabitAsh, HabitStone, HabitLoaf, HabitRope, HabitWring, HabitWarm, BoyHop, HabitWater, HearthCatch, FrostRun, GoalNote, KiwiRun, KiwiSkid, KiwiPeck, KiwiTurn, ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble, HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway, SleeperBreath, SleeperTwitch, SleeperStir, WeigherCount, WeigherCountTwo, WeigherOutwitted, WeigherSquatFar, WeigherSquatShortFar, WeigherShadowShort, WeigherStep, WeigherTurnQuick, WeigherSpent, WeigherGather, WeigherStuckLong, IronLand, FireTongue, WeigherEye
 
-**2027-01-02, newest: `NetTremble` and `NetStruck` are NOT for the game** (كريم took the net rule out). Their wavs are not delivered; do not add their ids. Last id is `WeigherEye`. Every line below that names them falls away.
-
-**New since round two: the last thirty-eight**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. Round eight: `SleeperBreath, SleeperTwitch, SleeperStir`. **Round ten, the very last thirteen: `WeigherCount` to `IronLand`, and `FireTongue`.** **Round eleven, the very last three: `WeigherEye, NetTremble, NetStruck`.** `WeigherCount` (one iron) and `SwingBurn` are **not used any more** (`FireTongue` took its place; one clang is gone from the fight); ids and files stay, so no number moves. **`ColdRoots` was made again** and has its id already; it is the blow on shut roots ("RootsCold"). `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
+**New since round two: the last thirty-six**, from `HabitWarm` on. Round five: `ScavengerStuck, ScavengerTug, ScavengerFree, HitDouble`. Round six: `HitBurn, SwingBurn, FlameUp, FlameDown, BurnAway`. Round eight: `SleeperBreath, SleeperTwitch, SleeperStir`. **Round ten, the very last thirteen: `WeigherCount` to `IronLand`, and `FireTongue`.** **Round eleven, the very last one: `WeigherEye`.** `WeigherCount` (one iron) and `SwingBurn` are **not used any more** (`FireTongue` took its place; one clang is gone from the fight); ids and files stay, so no number moves. **`ColdRoots` was made again** and has its id already; it is the blow on shut roots ("RootsCold"). `FlameNear` has no id, it is a loop in `Music/`. **Made again in round six: `HitUnder`** (lighter, shorter). Everything before them keeps its place, so no number moves.
 
 Gone since round one: `PegionTellLong`, `KiwiTellLong`. The plain `PegionTell` is 0.80 s now and `KiwiTell` 0.75 s. `ScavengerTell` .85 and `WeaverTell` .80 stay. They have to go in **together with** the new wind-ups: with today's 0.40 s the pigeon would strike in the middle of its own warning.
 
@@ -34,14 +32,13 @@ private static readonly Dictionary<string, float> gaps = new() {
     { "TextClose", 0.1f }, { "WeigherHurt", 0.6f }, { "PanRise", 0.3f }, { "KiwiRun", 0.3f }, { "KiwiSkid", 0.3f }, { "KiwiTurn", 0.2f },
     { "HitDouble", 0.1f }, { "ScavengerStuck", 0.3f }, { "ScavengerTug", 0.05f }, { "HitUnder", 0.06f }, { "HitBurn", 0.06f }, { "SwingBurn", 0.06f },
     { "FlameUp", 0.5f }, { "FlameDown", 0.5f }, { "SleeperBreath", 0f }, { "SleeperTwitch", 0.4f }, { "WeigherCount", 1f }, { "WeigherCountTwo", 1f },
-    { "FireTongue", 0.2f }, { "WeigherEye", 1f }, { "NetTremble", 1f }, { "NetStruck", 0.5f }, { "WeigherStep", 0.1f }, { "WeigherSpent", 0.5f },
-    { "SleeperStir", 3f }, { "ColdRoots", 0.1f }, { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f },
-    { "MotherReed", 0.08f },
+    { "FireTongue", 0.2f }, { "WeigherEye", 1f }, { "WeigherStep", 0.1f }, { "WeigherSpent", 0.5f }, { "SleeperStir", 3f }, { "ColdRoots", 0.1f },
+    { "KingWarn", 0.12f }, { "KingBeam", 0.08f }, { "WardenFloor", 0.6f }, { "Steam", 0.2f }, { "MotherReed", 0.08f },
 };
 ```
 **Line 18**, `hands`: leave it. **Line 42**, the volume, becomes
 ```csharp
-e.FindPropertyRelative("volume").floatValue = hands.Contains(takes.Key) || takes.Key.StartsWith("Hit") || takes.Key.StartsWith("Weigher") || takes.Key == "FireTongue" || takes.Key.StartsWith("Net") || takes.Key.Contains("Tell") ? 1f : takes.Key.StartsWith("Voice") ? 0.8f : 0.6f;
+e.FindPropertyRelative("volume").floatValue = hands.Contains(takes.Key) || takes.Key.StartsWith("Hit") || takes.Key.StartsWith("Weigher") || takes.Key == "FireTongue" || takes.Key.Contains("Tell") ? 1f : takes.Key.StartsWith("Voice") ? 0.8f : 0.6f;
 ```
 `Contains("Tell")` also lifts the old warnings (EnemyTell, BruteTell ...) by 4.4 dB. That is wanted: they were quieter than the blows that cover them. `HitTaken` is lifted too.
 
@@ -52,7 +49,7 @@ e.FindPropertyRelative("pitchVariance").floatValue = Pitch(takes.Key);
 and under `Files(...)`:
 ```csharp
     // A warning is as long as its wind-up, and pitch changes length. Scenes and single notes do not vary at all.
-    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow", "NetTremble" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "WeigherCount", "WeigherEye", "WeigherOutwitted", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
+    private static readonly string[] exact = { "Tell", "KiwiRun", "WeigherSquat", "WeigherDraw", "WeigherShadow" }, still = { "Bird", "Flame", "Hearth", "Frost", "GoalNote", "TuneNote", "WeigherEnd", "WeigherTurn", "WeigherCount", "WeigherEye", "WeigherOutwitted", "Arrive", "Rest", "Death", "BurstCharge", "GateShut" };
     private static float Pitch(string q) => exact.Any(q.Contains) ? 0.02f : still.Any(q.StartsWith) ? 0f : q.StartsWith("Voice") ? 0.03f : 0.05f;
 ```
 New in round ten: `WeigherCount` and `WeigherOutwitted` in `still` (`WeigherCount` covers `WeigherCountTwo`; her sign is always the same note). `WeigherTurn` in `still` also covers `WeigherTurnQuick`. New in round three: `"KiwiRun"` in `exact`, three names in `still`, `KiwiRun`, `KiwiSkid` and `KiwiTurn` in `gaps`. The habits stay at .6.
@@ -110,10 +107,6 @@ On the film: `weigher_fight_sound.mp4` (0-6 s the old fight with old sounds; the
 - 97 % of it lies on one frequency, `WeigherCountTwo` 86, every other sound of hers 19 or less. Likeness from the clang on: to `WeigherCountTwo` .66, phone .73 (kin); to the nearest of the others .70 (`WeigherPeck`), phone .66 (`WeigherFree`).
 - The eye shuts: no sound of its own, `WeigherOutwitted` as before.
 
-**The net**
-- `NetTremble`: from `leave` 0 to her landing, only if he is in the net. 1.29 s; speed **1, 1.15, 1.17** in parts 1, 2, 3. Has to be stoppable: fade .05 s at the landing, or .15 s when he jumps out. Under it her shadow is heard 61, 79, 70 % (alone 74, 86, 78), the trembling itself 54: it grows, its first third is meant to be missed.
-- `NetStruck`: in the frame of the landing, when the pan strikes the net. With it `WeigherLand` at **.7**, or they are one heap. It climbs for .3 s: that is him going up. Who takes 12: `HitTaken` in the same frame. Who only dropped in: no `HitTaken`. 82 % heard, 17 dB over the rest. No ring: 3 %.
-
 **Her sign: "I have understood you".** `WeigherCount` = one iron, 880 Hz. `WeigherCountTwo` = the same iron, stopped short, and a second a fourth higher, 1175 Hz.
 - `WeigherCountTwo` at **60 ms of `count2`**, one call. (`WeigherCount` at 110 ms of `count1`: not used since round eleven.)
 - **The two taps are .14 s apart in the sound, .054 in the picture. The picture stays as it is.** The first iron is in its frame, the second sounds .09 s after its picture, while the irons swing on (.77 s). At .054 the gap is only about as long as the one from his own blow to the first tap (67 ms, as at 20.03 in the film), so blow, iron and iron would run together; that is a judgement from numbers, not heard. With his blow 67 ms before, the level falls 8.9 dB between the two at .14, 6.8 at .054. To change it: `TAP` in `weigher.py`, then `python3 make.py WeigherCountTwo`.
@@ -132,7 +125,6 @@ On the film: `weigher_fight_sound.mp4` (0-6 s the old fight with old sounds; the
 | `free` 0 (156) | `WeigherFree`. **Not with `free_short`**: the next warning comes .12 s later and would lie under it |
 | `count2` 60 (instead of `free`) | `WeigherCountTwo` |
 | `leave` 0, the Fall is an answer | `WeigherEye`, and `WeigherLeave` at .6 |
-| `leave` 0 / landing, he is in the net | `NetTremble` / `NetStruck`, and `WeigherLand` at .7 |
 | `draw` 0 / `draw_short`, `draw_turn` 0 (163) | `WeigherDraw` / `WeigherDrawShort` |
 | `scoop` 0 (168) | `WeigherSweep`, over at .32 with the skid of the straw in it: nothing for `brake` |
 | `spent` 0 / 700 | `WeigherSpent` (two heavy breaths: NOW) / `WeigherGather` (it closes) |
@@ -261,7 +253,7 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 1. **Which blow.** `PlayerCombat` line 412, `LightDive` 100 and `EmberForm` 153 all ask for HitDealt or Kill. They need a small chooser: material (a field on the thing struck, flesh if empty) and strength. What each tier plays: the table in "Less life, harder blows".
 2. **Each bird its own sounds.** `BasicEnemyAttack`, `FlyingEnemyAttack` and `EnemyHealth` need SoundId fields (step, alert, tell, attack, hurt, death) that fall back to today's ids.
 3. **The Weigher:** everything in "The Weigher's whole fight".
-4. **Sounds that must be stoppable:** `BurstCharge`, `WeigherShadow`, `WeigherStuck`, `WeigherStuckLong`, `WeigherLand`, `PanRise`, `NetTremble`. `Play` returns nothing today.
+4. **Sounds that must be stoppable:** `BurstCharge`, `WeigherShadow`, `WeigherStuck`, `WeigherStuckLong`, `WeigherLand`, `PanRise`. `Play` returns nothing today.
 5. **Syllables.** One every third letter is one every 0.1 s, and a syllable is 0.1-0.2 s. Set `lettersToSyllable` to 4 or 5, or leave it to the gaps, which drop every second one.
 6. **Ground.** FootstepStone and FootstepWood need to know what he stands on.
 
@@ -435,8 +427,6 @@ Times are in the table below, from `Clips_people.json`. Two events want half lou
 | IronLand* | IronLand_1..4 | 1.02 | `dead`: 450 ms after each iron thrown | 0.6 | 0.05 | 0.05 |
 | FireTongue* | FireTongue_1..6 | 0.70 | burning: with the swing, same frame, instead of SwingBurn | 1.0 | 0.05 | 0.2 |
 | WeigherEye* | WeigherEye_1..3 | 2.20 | an answer: `leave` 0, the clang is at .30 in the file | 1.0 | 0.0 | 1.0 |
-| NetTremble* | NetTremble_1..3 | 1.99 | he is in the net: `leave` 0 to the landing. Stoppable, speed 1, 1.15, 1.17 | 1.0 | 0.02 | 1.0 |
-| NetStruck* | NetStruck_1..3 | 1.27 | the pan strikes the net: frame of the landing, WeigherLand at .7 | 1.0 | 0.05 | 0.5 |
 
 ## Not made
 The bells of the Bell Line and the one that answers (step 7). Full Weight: the rope that tears, the shadow over the whole pan (step 8). LampFeed, LampOut, Shot, RailRide, Ability, Paper, WeaponPull, VoiceKing, VoiceMirror, EnemyTell/Lunge/Dive and every other boss keep the old sounds.

@@ -8526,7 +8526,7 @@ MonoBehaviour:
     done: {x: 48, y: -99}
   - id: lesson_down
     keys: 
-    words: The hanging town lies below. Jump in.
+    words: Jump in.
     from: 160
     to: 186
     at: {x: 177, y: 0}

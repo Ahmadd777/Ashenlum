@@ -32,7 +32,15 @@
   ],
   "order": 2.5,
   "moves": false,
-  "net_rope_at_y": 7.1062
+  "net_rope_at_y": 7.1062,
+  "strain": {
+   "files": [
+    "hold_strain_0",
+    "hold_strain_1"
+   ],
+   "seconds_each": 0.05,
+   "lasts": 0.6
+  }
  },
  "lift_hooks": {
   "files": [
@@ -76,6 +84,11 @@
  "lift_knot": {
   "files": [
    "lift_knot_tied",
+   "lift_knot_strain_0",
+   "lift_knot_strain_1",
+   "lift_knot_strain_2",
+   "lift_knot_strain_3",
+   "lift_knot_strain_3b",
    "lift_knot_loose"
   ],
   "size": [
@@ -95,7 +108,23 @@
    15.325
   ],
   "order": 3.5,
-  "moves": true
+  "moves": true,
+  "when": {
+   "rest": "lift_knot_tied",
+   "steps_in": "lift_knot_strain_0",
+   "0.5": "lift_knot_strain_1",
+   "2.0": "lift_knot_strain_2",
+   "3.5": "lift_knot_strain_3"
+  },
+  "shiver": {
+   "files": [
+    "lift_knot_strain_3",
+    "lift_knot_strain_3b"
+   ],
+   "seconds_while_straining": 0.05,
+   "seconds_after": 0.15
+  },
+  "steps_out": "lift_knot_tied"
  },
  "right_basket": {
   "size": [
@@ -115,5 +144,131 @@
   ],
   "line_row": 60,
   "instead_of": "tray"
+ },
+ "lift_fibre": {
+  "files": [
+   "lift_fibre_0",
+   "lift_fibre_1",
+   "lift_fibre_2"
+  ],
+  "size": [
+   4,
+   4
+  ],
+  "order": 5,
+  "lasts": 0.55,
+  "fall": 16.25,
+  "from_knot_top_left": [
+   [
+    0.062,
+    -0.875
+   ],
+   [
+    1.25,
+    -1.062
+   ],
+   [
+    0.562,
+    -1.0
+   ]
+  ],
+  "speed": [
+   [
+    [
+     -2.12,
+     3.75
+    ],
+    [
+     -1.25,
+     5.31
+    ],
+    [
+     -3.0,
+     1.88
+    ]
+   ],
+   [
+    [
+     2.5,
+     3.88
+    ],
+    [
+     -2.25,
+     3.12
+    ],
+    [
+     1.38,
+     5.0
+    ]
+   ],
+   [
+    [
+     -2.75,
+     3.62
+    ],
+    [
+     2.25,
+     4.62
+    ],
+    [
+     -0.88,
+     5.94
+    ]
+   ]
+  ]
+ },
+ "sign": {
+  "text": "Strike",
+  "size": [
+   64,
+   25
+  ],
+  "middle": [
+   82.787,
+   15.231
+  ],
+  "shows": "from the first strain until the knot is cut",
+  "order": "over everything"
+ },
+ "lift_fence": {
+  "size": [
+   18,
+   78
+  ],
+  "at": [
+   79.7375,
+   14.325
+  ],
+  "order": 1,
+  "moves": false,
+  "closed": [
+   80.3,
+   14.5,
+   18.5
+  ]
+ },
+ "lift_fence_rope": {
+  "size": [
+   2,
+   16
+  ],
+  "at": [
+   80.2375,
+   19.2
+  ],
+  "up_to_y": 34,
+  "tile": "upward",
+  "order": 1,
+  "moves": false
+ },
+ "far_weight": {
+  "instead_of": {
+   "right_basket": "right_basket_far",
+   "jar": "jar_far",
+   "basket_hooks": "basket_hooks_far",
+   "rope": "rope_far"
+  },
+  "same_sizes_and_places": true,
+  "order": -3
  }
 }

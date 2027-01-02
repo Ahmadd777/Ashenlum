@@ -20,8 +20,9 @@ public class BasketLift : MonoBehaviour {
     [SerializeField] private float pull = 9f;
     [Tooltip("With the jar in it")] [SerializeField] private float jarSpeed = 13f;
     [SerializeField] private float jarPull = 26f;
-    [SerializeField] private float homeSpeed = 3f;
-    [Tooltip("Seconds nobody is in it before it goes home")] [SerializeField] private float patience = 2.5f;
+    [Tooltip("As fast as he falls, nearly: it is there when he is")] [SerializeField] private float homeSpeed = 12f;
+    [SerializeField] private float homePull = 60f;
+    [Tooltip("Seconds nobody is in it before it goes home")] [SerializeField] private float patience = 0.3f;
     [Tooltip("It stays up as long as he is higher than this, or he falls through the empty shaft")] [SerializeField] private float homeBelow = 25f;
 
     [Header("He and the knot")]
@@ -48,6 +49,9 @@ public class BasketLift : MonoBehaviour {
         HangJar(0f);
     }
 
+    // He stands in it and it cannot go.
+    public bool Waits => left.Loaded && !cut && !jarIn && !jarFalls && leftAt <= low + 0.05f;
+
     // True when there was a jar to let go.
     public bool Cut() {
         if (cut || jarIn || jarFalls || jar == null || !jar.enabled) return false;
@@ -69,7 +73,8 @@ public class BasketLift : MonoBehaviour {
         jarIn = true;
         // It lies in the basket until he has stepped off, or he would go down again before he can.
         while (leftAt < high - 0.05f || left.Loaded) yield return null;
-        yield return new WaitForSeconds(0.6f);
+        // Not while he is already falling beside it.
+        for (float t = 0f; t < 0.6f && !HeIsBelow(); t += Time.deltaTime) yield return null;
         jarIn = false;
         jar.enabled = false;
         Break();
@@ -106,7 +111,10 @@ public class BasketLift : MonoBehaviour {
         bool full = left.Loaded || right.Loaded || jarIn;
         alone = full || jarFalls ? 0f : alone + Time.fixedDeltaTime;
         float want = jarIn ? jarSpeed : left.Loaded == right.Loaded ? 0f : left.Loaded ? -topSpeed : topSpeed, hard = jarIn ? jarPull : pull;
-        if (alone > patience && HeIsBelow()) want = leftAt > low ? -homeSpeed : 0f;
+        if (alone > patience && HeIsBelow()) {
+            want = leftAt > low ? -homeSpeed : 0f;
+            hard = homePull;
+        }
         speed = Mathf.MoveTowards(speed, want, hard * Time.fixedDeltaTime);
         // Soft into the end, or his knees feel it.
         float room = speed < 0f ? leftAt - low : high - leftAt, most = Mathf.Sqrt(2f * hard * 1.4f * Mathf.Max(0f, room)) + 0.05f;
@@ -123,9 +131,13 @@ public class BasketLift : MonoBehaviour {
     private void Strain() {
         float t = left.Stood - strainsAfter, was = strained, goal = 0f;
         strained = t;
+        if (knot != null) knot.Hold(Waits ? Mathf.Max(0.01f, left.Stood) : 0f);
         if (t >= 0f && knot != null && !cut && !jarIn && !jarFalls && leftAt <= low + 0.05f) {
             float now = t % strainEvery, before = was < 0f ? -1f : was % strainEvery;
-            if (before < 0f || before > now) SoundManager.PlayFrom(SoundId.PanCreak, left.transform.position);
+            if (before < 0f || before > now) {
+                SoundManager.PlayFrom(SoundId.PanCreak, left.transform.position);
+                knot.Pull();
+            }
             if (before < Up && now >= Up) knot.Nudge();
             if (now < Up) goal = strainHeight * Mathf.Sin(now / Up * Mathf.PI * 0.5f);
         }

@@ -176,6 +176,7 @@ public static class Rig {
 
     // The Weigher's mind. weigh <how> <part> <seconds>: her life is held in that part, his is filled up before every string.
     // cross: always to the other pan. left, right: always the same step. fool: crosses until she has tapped twice, then stays. foolstep: the same with a step.
+    // stillleft, stillright: always that step, and stands where he is once she has an answer.
     // With -gap or -rim behind it he waits on that side of his pan. The log says from where she looked which way, and where she landed.
     private static IEnumerator Weigh(string how, int part, float seconds) {
         Weigher she = Object.FindFirstObjectByType<Weigher>();
@@ -203,7 +204,7 @@ public static class Rig {
             if (clips.Now != clip) {
                 clip = clips.Now;
                 story += $" {clip}@{N(Time.time - began)}";
-                if (clip.StartsWith("squat")) { story += $"[looks {(clips.transform.localScale.x > 0f ? "right" : "left")} from {N(she.transform.position.x)}, he {N(Spot.x)}]"; if (doing == "Drop" && warned && part > 1) answers++; }
+                if (clip.StartsWith("squat")) { story += $"[looks {(clips.transform.localScale.x > 0f ? "right" : "left")} from {N(she.transform.position.x)}, he {N(Spot.x)}]"; if (doing == "Drop" && warned) answers++; }
                 if (clip == "land") story += $"[lands {N(she.transform.position.x)}]";
             }
             if (clip is "land" or "stuck" or "stuck_long" or "outwitted") stuck += Time.deltaTime;
@@ -223,9 +224,9 @@ public static class Rig {
                     else { want = away; jump = Mathf.Abs(Spot.x - 152f) < 3.2f; }
                 }
             } else if (still && mine) {
-                float way = how == "right" ? 1f : -1f;
+                float way = how.EndsWith("right") ? 1f : -1f;
                 if (how == "foolstep" && warned) way = 1f;
-                if ((Spot.x - mark) * way < 3.3f) want = way;
+                if (!(how.StartsWith("still") && warned) && (Spot.x - mark) * way < 3.3f) want = way;
             }
             if (!falls && (doing == "" || waits != "")) {
                 // Back to the middle of his pan, so that there is room on both sides, or to the side asked for.
@@ -238,7 +239,7 @@ public static class Rig {
         }
         Keys("");
         hers.SetValue(she.Health, whole);
-        Log($"{how} {waits} {part}: {answers} answers in {N(seconds)} s");
+        Log($"{how} {waits} {part}: {answers} answers in {N(seconds)} s, she was fooled {she.Outwitted}");
     }
 
     // The whole fight, to her end or his: out from under the shadow, over the sweep, and blows while she rests. skill: how often he sees what comes (0 to 1), over 1: as 1, and his life is filled up again, to see the end.
@@ -279,7 +280,7 @@ public static class Rig {
             } else if (sees && clip.StartsWith("peck") && Time.time < over) want = Time.time > over - 0.45f && (she.transform.position.x - Spot.x) * across > -2.6f ? across : 0f;
             else if (Mathf.Abs(scales.Centre(on) - Spot.x) > 1f) want = Mathf.Sign(scales.Centre(on) - Spot.x);
             keys = new PlayerInput.Scripted { move = new Vector2(want, 0f), jump = Time.time < hop, attack = strike };
-            if (Time.time - began > shown) { shown += 10f; Log($"duel {N(Time.time - began)} s: she {hers.GetValue(she.Health)}, he {Life.CurrentHP}, {she.Doing}/{clip}, at {N(Spot.x)} {N(Spot.y)}, '{she.Mind}'"); }
+            if (Time.time - began > shown) { shown += 10f; Log($"duel {N(Time.time - began)} s: she {hers.GetValue(she.Health)}, he {Life.CurrentHP}, {she.Doing}/{clip}, at {N(Spot.x)} {N(Spot.y)}, '{she.Mind}', answers {she.Answers}, fooled {she.Outwitted}"); }
             yield return null;
         }
         Keys("");

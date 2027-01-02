@@ -21,7 +21,7 @@ for x in rest:
     if x['file'].startswith('hang_') and x.get('follow') != 0. or x['file'].startswith('hang_') and not os.path.exists(A + 'Town/' + x['file'] + '.png'): x['file'] = piece_of(int(x['file'][5:]) + 32)
 # The lift (Art, twelfth delivery), and two kinds of boards in turn.
 for f in glob.glob(A + 'lift/*.png'):
-    if os.path.basename(f).startswith(('lift_', 'hold_', 'right_', 'tray_b')): shutil.copyfile(f, T + os.path.basename(f))
+    if os.path.basename(f).startswith(('lift_', 'hold_', 'right_', 'tray_b', 'jar_far', 'basket_hooks_far', 'rope_far', 'tray.')): shutil.copyfile(f, T + os.path.basename(f))
 for i, x in enumerate(sorted((x for x in rest if x['file'] == 'tray'), key=lambda x: x['at'])): x['file'] = 'tray_b' if i % 2 else 'tray'
 gone = [x for x in rest if x['file'] == 'washing' and x['at'][0] == 18.5]; assert len(gone) == 1; rest.remove(gone[0])
 rest.append(dict(file='king_light_town_0', at=[92.64, 37.2688], order=-57, follow=0., far=[0.881, 0.77], anchor=[79.6, 39.8], frames=[f'king_light_town_{i}' for i in range(3)], seconds=.45))
@@ -32,7 +32,7 @@ n = len(town['solids']); town['solids'] = [s for s in town['solids'] if s['name'
 # The nets that hang upright where the ground ends, each in one piece.
 net, top, foot = (Image.open(f'{A}Town/side_net{k}.png').convert('RGBA') for k in ('', '_top', '_foot')); ends = 0
 for s in town['solids']:
-    if not s['name'].startswith('upright '): continue
+    if not s['name'].startswith('upright ') or s['name'].startswith('upright 79'): continue   # the one in the lift has a picture of its own (PlaceBuilder)
     x, lo, _, hi = s['line']; h = round((hi + .5 - lo) * 16); im = Image.new('RGBA', (16, h)); im.paste(top, (0, 0))
     for y in range(32, h - 13, 64): im.paste(net.crop((0, 0, 16, min(64, h - 13 - y))), (0, y))
     im.alpha_composite(foot, (0, h - 16)); name = f'upright_{int(x)}'; im.save(T + name + '.png'); rest.append(dict(file=name, at=[x - .5, lo], order=0, follow=0.)); ends += 1

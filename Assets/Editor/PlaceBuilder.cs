@@ -19,7 +19,7 @@ public static partial class PlaceBuilder {
     [Serializable] private class Lift { public string name; public float[] wheel, knot; public float gap, high, low; }
     [Serializable] private class Room { public string name; public float[] at, view; }
     [Serializable] private class Door { public string name, id, to, target; public float[] at, offset, size; }
-    [Serializable] private class Thing { public string kind, id, what; public float x, y; public float[] zone; public bool free; }
+    [Serializable] private class Thing { public string kind, id, what; public float x, y; public float[] zone; public bool free, feeds; }
     [Serializable] private class Way { public string picture, id, to, target; public float[] at, way, enter; public float above, reach, dark; }
     [Serializable] private class Arena { public float left, right, level, top, gate_top; public float[] boss, trigger, gates; }
     [Serializable] private class In { public string name, id, to, target, verb, remembers, picture; public float[] at; }
@@ -129,7 +129,15 @@ public static partial class PlaceBuilder {
                     foreach (Vector2 d in (book.doors ?? new Door[0]).Select(d => new Vector2(d.at[0], d.at[1])).Concat((book.ins ?? new In[0]).Select(i => new Vector2(i.at[0], i.at[1]))))
                         if (Mathf.Abs(d.x - t.x) < 20f && Mathf.Abs(d.y - t.y) < 6f) Debug.LogError($"[PLACE] {t.what} at {t.x}, {t.y} waits right at the door {d}");
                     if (!File.Exists($"Assets/prefabs/{t.what}.prefab")) { Debug.LogWarning("[PLACE] nobody has made a " + t.what); break; }
-                    RegionKit.Zone(RegionKit.Enemy(t.what, t.id, t.x, t.y), t.zone); break;
+                    GameObject foe = RegionKit.Enemy(t.what, t.id, t.x, t.y);
+                    RegionKit.Zone(foe, t.zone);
+                    if (t.feeds) {
+                        // What it eats lies 15 dots before its feet, and stays there.
+                        SpriteRenderer dead = Picture(RegionKit.Root, "carrion", t.x + 15f / 16f, t.y - 1.2f, -1);
+                        dead.name = "Carrion " + t.id;
+                        foe.GetComponentInChildren<BasicEnemyAI>(true).gameObject.AddComponent<Feeding>();
+                    }
+                    break;
                 case "money": Money(t.id, t.x, t.y, t.what); break;
                 case "prize": { string[] w = t.what.Split('|'); RegionKit.Prize(t.id, t.x, t.y, w[0], w[1]); break; }
                 case "rest": RegionKit.Rest(t.id, t.x, t.y, t.free); rests.Add((t.id, t.what)); break;
@@ -249,15 +257,25 @@ public static partial class PlaceBuilder {
         if (b.throws) t.gameObject.AddComponent<ThrowNet>();
     }
 
+    private static void Row(Component on, string field, params Sprite[] with) {
+        var so = new SerializedObject(on);
+        SerializedProperty list = so.FindProperty(field);
+        list.arraySize = with.Length;
+        for (int i = 0; i < with.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = with[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
     private static void Pair(Lift l) {
         Transform t = RegionKit.Child(RegionKit.Root, l.name);
         SpriteRenderer wheel = Centred("wheel_0", l.wheel[0], l.wheel[1], 1);
         // The one he rides is red with a lamp on it: no other basket in the town carries him. All of it is behind him.
+        // The weight on the other end is far behind, or it looks like a pot that stands on his bridge.
+        const int Far = -9;
         LiftBasket Basket(float x, float y, bool his, out SpriteRenderer rope) {
-            rope = Picture(t, his ? "lift_rope" : "rope", x, y, his ? -3 : -2);
+            rope = Picture(t, his ? "lift_rope" : "rope_far", x, y, his ? -3 : Far);
             if (his) rope.sprite = Held("lift_rope", new Vector2(0.5f, 0f));
             rope.drawMode = SpriteDrawMode.Tiled;
-            SpriteRenderer hooks = Centred(his ? "lift_hooks_0" : "basket_hooks", 0f, 0f, his ? -3 : -1), body = Centred(his ? "lift_basket" : "right_basket", 0f, 0f, his ? -5 : 3);
+            SpriteRenderer hooks = Centred(his ? "lift_hooks_0" : "basket_hooks_far", 0f, 0f, his ? -3 : Far), body = Centred(his ? "lift_basket" : "right_basket_far", 0f, 0f, his ? -5 : Far);
             if (his) MireAssets.Set(hooks.gameObject.AddComponent<FarLight>(), "target", hooks, "each", 0.15f, "frames", new Object[] { Middle("lift_hooks_0"), Middle("lift_hooks_1"), Middle("lift_hooks_2") });
             var go = new GameObject("Basket") { layer = LayerMask.NameToLayer("Ground") };
             go.transform.SetParent(t, false);
@@ -269,7 +287,9 @@ public static partial class PlaceBuilder {
             var rb = go.AddComponent<Rigidbody2D>();
             rb.bodyType = RigidbodyType2D.Kinematic;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-            Through(MireAssets.Box(go, new Vector2(0f, -0.5f), new Vector2(2.4f, 0.9f), false));
+            // The other one only hangs there: behind the bridge he walks on, and no weight of his ever gets into it.
+            // Its floor is level with both decks: a twentieth lower, and whoever walked out of it fell through them.
+            if (his) Through(MireAssets.Box(go, new Vector2(0f, -0.45f), new Vector2(2.4f, 0.9f), false));
             return go.AddComponent<LiftBasket>();
         }
         LiftBasket a = Basket(l.wheel[0] - l.gap, l.low, true, out SpriteRenderer ra), b = Basket(l.wheel[0] + l.gap, l.high, false, out SpriteRenderer rb2);
@@ -283,16 +303,30 @@ public static partial class PlaceBuilder {
         shards.arraySize = 3;
         for (int i = 0; i < 3; i++) shards.GetArrayElementAtIndex(i).objectReferenceValue = Middle("shard_" + i);
         so.ApplyModifiedPropertiesWithoutUndo();
-        SpriteRenderer jar = Picture(t, "jar", l.wheel[0] + l.gap, l.high + 2f, 2), tied = Picture(a.transform, "lift_knot_tied", l.knot[0], l.knot[1], -2), hold = Picture(t, "hold_tight", l.wheel[0] - l.gap + 1.3125f, l.low - 4.05f, -4);
-        jar.sprite = Held("jar", new Vector2(0.5f, 0f));
+        SpriteRenderer jar = Picture(t, "jar_far", l.wheel[0] + l.gap, l.high + 2f, Far), tied = Picture(a.transform, "lift_knot_tied", l.knot[0], l.knot[1], -2), hold = Picture(t, "hold_tight", l.wheel[0] - l.gap + 1.3125f, l.low - 4.05f, -4);
+        jar.sprite = Held("jar_far", new Vector2(0.5f, 0f));
         hold.sprite = Middle("hold_tight");
         // It is wound round the post of the basket and goes up with it. It swings from its upper end.
-        tied.sprite = Held("lift_knot_tied", new Vector2(0.5f, 1f));
+        Sprite Knot(string file) => Held(file, new Vector2(12f / 23f, 1f));
+        tied.sprite = Knot("lift_knot_tied");
         tied.gameObject.layer = LayerMask.NameToLayer("Breakable");
         // Whoever stands in the basket hits it, whichever way he looks.
         MireAssets.Box(tied.gameObject, new Vector2(l.wheel[0] - l.gap + 0.9f - l.knot[0], -0.2f), new Vector2(5.8f, 2.4f), true);
         var knot = tied.gameObject.AddComponent<LiftKnot>();
-        MireAssets.Set(knot, "lift", lift, "picture", tied, "tied", tied.sprite, "loose", Held("lift_knot_loose", new Vector2(0.5f, 1f)), "hold", hold, "tight", hold.sprite, "slack", Middle("hold_slack"));
+        MireAssets.Set(knot, "lift", lift, "picture", tied, "tied", tied.sprite, "loose", Knot("lift_knot_loose"), "hold", hold, "tight", hold.sprite, "slack", Middle("hold_slack"));
+        Row(knot, "strains", Knot("lift_knot_strain_0"), Knot("lift_knot_strain_1"), Knot("lift_knot_strain_2"), Knot("lift_knot_strain_3"), Knot("lift_knot_strain_3b"));
+        Row(knot, "shakes", Middle("hold_strain_0"), Middle("hold_strain_1"));
+        Row(knot, "fibres", Middle("lift_fibre_0"), Middle("lift_fibre_1"), Middle("lift_fibre_2"));
+        // Only the key, right of the basket. It hangs still when the basket goes.
+        var sign = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/prefabs/UI/InteractPrompt.prefab"), t);
+        sign.transform.position = new Vector3(82.79f, 15.23f, 0f);
+        MireAssets.Set(sign.GetComponent<InteractPrompt>(), "keyName", "LMB");
+        MireAssets.Set(knot, "sign", sign.GetComponent<InteractPrompt>());
+        // He stops in the basket and has the knot before him: a net closes it behind.
+        Picture(t, "lift_fence", 79.7375f, 14.325f, -6);
+        SpriteRenderer line = Picture(t, "lift_fence_rope", 80.2375f, 19.2f, -6);
+        line.drawMode = SpriteDrawMode.Tiled;
+        line.size = new Vector2(2f / 16f, l.high - 19.2f);
         MireAssets.Set(lift, "knot", knot, "jar", jar);
 
         SpriteRenderer Centred(string file, float x, float y, int order) {

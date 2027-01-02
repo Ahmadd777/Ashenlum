@@ -211,3 +211,7 @@ Numbers, whole fight: 86 s until she is beaten (81.9 s of film with three pairs 
 114. Cross to the middle of the other pan, rim answer to the other side. First test: who stood still was hit every time at the rim (25 of 25). She chose the side at `leave`, he was still running, the shadow was stopped short and came down on him. Now chosen at .30, as the shadow leaves him, and the pupil follows until then: 0 of 198. At .15, .20, .25 it was still 33, 29, 8 hits in the worst case.
 115. My man walked back into the landing box to strike and was caught. He waits out the .12 s now: the old rule, not a new one.
 116. Film anew, 24 s: the rim as a fourth case. Cuts begin just before the counted landing, so that one sees the clangs and then the eye.
+117. Before .30 she cannot know his side: of looking ahead and looking up, up reads better (`ahead` looks at the player, `up` at him). `up_0` at the end of the sheet; only the 3 x 9 frames of it changed in the film.
+
+## The tongue in the game, seen on real screens
+118. Striking down a gap of 8 dots: 6 of them are mine, the places said "foot point" but not how high his transform lies above it (13, not 19). Written down from the transform too.

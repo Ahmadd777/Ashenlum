@@ -1373,3 +1373,11 @@ MonoBehaviour:
     volume: 0.6
     pitchVariance: 0
     minInterval: 0.5
+  - id: 241
+    clips:
+    - {fileID: 8300000, guid: 01dbfcb3c19a23d4a826e96dbc36e027, type: 3}
+    - {fileID: 8300000, guid: 7ef8a9fcd648c7142aa6112435c82e3f, type: 3}
+    - {fileID: 8300000, guid: a9a02297f0cbf0a47b09f55fc5890b27, type: 3}
+    volume: 1
+    pitchVariance: 0
+    minInterval: 1

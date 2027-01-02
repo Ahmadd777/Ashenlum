@@ -13,7 +13,8 @@ public class FireTongue : MonoBehaviour {
     private static readonly Dictionary<string, Vector3Int> tips = new() {
         { "", new(47, 55, 15) }, { "cinder-fists", new(28, 40, 2) }, { "lumen-spear", new(77, 80, 34) }, { "moonless-katana", new(55, 62, 19) },
     };
-    private const int DrawnTip = 75, FootDots = 19;
+    // His soles lie so many dots under his middle, and the arc of a blow ahead so many over it.
+    private const int DrawnTip = 75, FootDots = 13, ArcDots = 6;
 
     // Along this line something burned. What is dry listens.
     public static event Action<Vector2, Vector2> Passed;
@@ -50,7 +51,7 @@ public class FireTongue : MonoBehaviour {
         Passed?.Invoke(middle, middle + dir * end);
         if (room <= 0) return start;
 
-        FireTongue t = Once(moves[dir.y > 0f ? "up" : dir.y < 0f ? "down" : clip != null && clip.StartsWith("strike2") ? "side2" : "side1"], middle + dir * start, dir, 0);
+        FireTongue t = Once(moves[dir.y > 0f ? "up" : dir.y < 0f ? "down" : clip == null ? "side1" : clip.StartsWith("strike2") ? "side2" : clip.StartsWith("strike3") ? "side3" : "side1"], middle + dir * start + (dir.y == 0f ? Vector2.up * (ArcDots / Dots) : Vector2.zero), dir, 0);
         // Level with the creatures: in front of them, but behind the one the blade has just met.
         t.transform.position += Vector3.forward * (met ? 0.5f : -0.5f);
         t.picture.transform.rotation = Quaternion.identity;
@@ -108,18 +109,22 @@ public class FireTongue : MonoBehaviour {
         // From a little inside the arc on, so that nobody stands between the two.
         const float inside = 0.6f;
         float length = reach + inside;
-        Vector2 size = dir.y == 0f ? new Vector2(length, Thick) : new Vector2(Thick, length);
-        int count = Physics2D.OverlapBox(from + dir * (length * 0.5f - inside), size, 0f, filter, found);
+        // Ahead it covers the picture, which lies higher than his middle, and still whoever is low on the ground.
+        float lift = dir.y == 0f ? ArcDots / Dots : 0f;
+        Vector2 size = dir.y == 0f ? new Vector2(length, Thick + lift) : new Vector2(Thick, length);
+        int count = Physics2D.OverlapBox(from + dir * (length * 0.5f - inside) + Vector2.up * (lift * 0.5f), size, 0f, filter, found);
         for (int i = 0; i < count; i++) {
             Collider2D c = found[i];
             if (c == null || c.CompareTag("Player") || !Flesh.Counts(c)) continue;
             IDamageable target = c.GetComponentInParent<IDamageable>();
             if (target == null || bladeHit.Contains(target) || !burned.Add(target)) continue;
             Vector2 at = c.ClosestPoint(from);
-            Touching = true;
-            try { target.TakeDamage(Hurt, hero); }
-            finally { Touching = false; }
-            Once(PixelSheet.Load("FireTongue")["lick"], at, dir.x < 0f ? Vector2.left : Vector2.right, 40);
+            Touching = Burning.Blow = true;
+            bool dead;
+            try { dead = target.TakeDamage(Hurt, hero); }
+            finally { Touching = Burning.Blow = false; }
+            Burning.Burst(at, dir, true);
+            if (!dead) Burning.On(target as EnemyHealth, c, 1);
         }
     }
 

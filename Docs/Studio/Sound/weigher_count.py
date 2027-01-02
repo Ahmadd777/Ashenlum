@@ -6,7 +6,7 @@ def ring(x):
     m = x[int(.06 * SR):int(.30 * SR)]; m = np.pad(m, (0, max(0, int(.24 * SR) - len(m)))) * np.hanning(int(.24 * SR)); F = np.abs(np.fft.rfft(m, 1 << 16)) ** 2; f = np.fft.rfftfreq(1 << 16, 1 / SR); z = (f > 500) & (f < 4000); p = f[z][F[z].argmax()]; return 100 * F[(f > p * .98) & (f < p * 1.02)].sum() / (F[f > 60].sum() + 1e-12), p
 def table(folder, extra=('Clang', 'ClangWall', 'HitDouble', 'HitDealt', 'Attack', 'PanRise', 'PanCreak')):
     import tempfile; G = groups([folder]); d = tempfile.mkdtemp(); G['WeigherEye'] = [(wavfile.write(f'{d}/{i}.wav', SR, (read(f)[int(.3 * SR):] * 32767).astype(np.int16)), f'{d}/{i}.wav')[1] for i, f in enumerate(G['WeigherEye'])] if 'WeigherEye' in G else []     # from its clang on
-    S = ('WeigherEye', 'WeigherCountTwo'); Q = [q for q in G if q.startswith(('Weigher', 'Iron', 'Net')) or q in extra]; ref = groups([mock3.scene.NEW]); out = {}
+    S = ('WeigherEye', 'WeigherCountTwo'); Q = [q for q in G if q.startswith(('Weigher', 'Iron')) or q in extra]; ref = groups([mock3.scene.NEW]); out = {}
     V = {s: {q: np.array([shape(f, s) for f in (ref if q in S and q not in G else G)[q]]) for q in list(Q) + list(S)} for s in (0, 1)}
     for q in Q:
         r = [ring(read(f).mean(1)) for f in G[q]]; out[q] = (max(r)[0], max(r)[1], *(float((V[s][q] @ V[s][k].T).max()) for s in (0, 1) for k in S))

@@ -187,9 +187,24 @@ Not changed: the long flat floors. The hearth hall is one painted picture over x
 1. **The lift says what it waits for.** She stood in it, waited, pressed E, then struck: about 6 turns. From .5 s after he steps in, every 1.5 s: the basket strains up .25, the tight rope jerks it back, the knot swings, a creak. Takes the place of the single swing at 4 s. `Drop` must then also start at `low + .3`.
 2. **The lift stays up as long as he is up.** She came from the fire, hopped off the bridge (76.3, 35) and fell through the empty shaft to the lower net: the basket had gone down again, which leaves a gap of 8.2. Rule: it goes home only when nobody is in it for `patience` **and he is below y 25**. While it hangs at the top the gaps are 1.1 and 4.7. If he stands still in it, it takes him down, as before.
 3. **One danger on the long bridge, not three.** She lost 14 and 20 within about a second and a half at x 102-106: scavenger and weaver stood over the same spot. `town_weaver_3` (104, 44) goes. `town_scav_2` zone [103, 115.5] -> **[110, 115.5]**, so he waits on firm boards. The weaver at x 96 stays, alone: first look at her, then a foe.
-4. **Who hit me?** For every foe in the game: when its blow lands, the foe that did it turns into a two-coloured picture of itself for .12 s, through the pause of the hit, and is drawn in front: **ink `0e0b12`, with an edge one dot wide and its own brightest dots (beak, skull, ribs) in bone `e8dcc0`** (نور; `Art/samer/who/look.png`). My orange melted into the town's sky. Not white: white means it was hurt. `EnemyHitbox` knows its `picture` already.
+4. **Who hit me?** For every foe in the game: when its blow lands, the foe that did it turns into a two-coloured picture of itself for .12 s, through the pause of the hit, and is drawn in front: **ink `0e0b12`, with an edge one dot wide and its own brightest dots (beak, skull, ribs) in bone `e8dcc0`** (نور; `Art/samer/who/look.png`). My orange melted into the town's sky. **The hero turns ink and bone in the same .12 s, only his flame keeps its colour** (round 8): two figures at once cannot be a warning. Not white: white means it was hurt. `EnemyHitbox` knows its `picture` already.
 
 Left as it is: she overshot the boards x 121.5 twice and the high net caught her, 0 life, 3 turns. That is climbing, and the net does its work.
+
+**After round 8: nobody falls beside the lift (this holds over point 2 after round 6 and over the board in "The lift").** Four falls, ten turns to come back, then she quit.
+
+| Where | Now | Why |
+|---|---|---|
+| Top, x 80-84.5 | **rope bridge `bridge((80.2,34),(84.5,34),.1,.1)`** from the basket to the hut's deck | the gap is closed. Who runs off the upper bridge, or steps off the hut's roof to the left, lands on it |
+| Right basket (x 82.4) | **only a picture**: no collider, never `Loaded`, drawn behind the bridge | it hangs at y 34 there while the lift waits below, and would take the step for a weight |
+| Shaft, x 77.3-80.2 | stays open, 2.9 wide | the basket is either up (he stands on it) or below (he falls into it: one blow and he is up again) |
+| Bottom, right rim | **upright (80.3, 14.5 to 18.5)**, a picture of the same net | he cannot run through the basket any more: he stops in it, his face at the knot |
+| Board (84, 10) | **(76.2, 10)**, left of the shaft, 4.5 up through the end of the deck | the way back must not lead against the new upright |
+| Coming home | empty for **.3 s** (was 2.5) and he is below y 25: **12 a second** (was 3) | 1.7 s from top to bottom; a fall from there takes him 1.5. So it is there when he is |
+| He is above y 25 | it stays up, as before | |
+| Strain, tearing threads, and the sign with the ATTACK key after E or 2 s | نور | she pressed E, then struck |
+
+No opening from -.5 to 132 [C, `lift8_check.py`]. Not played.
 
 **Houses (round 4).** A soft curtain or a light inside means "come in". Only houses he can enter, or where someone answers, have one. All others are boarded, like the egg house. First the wicker huts at x 62.6 (until the Baker lives there, step 4) and x 83.75.
 
@@ -215,11 +230,11 @@ After it no x between -.5 and 125 is open [C, `check_ends.py`, both versions]. I
 | - | `house('house_clay',91,13.5)`; `house('house_wicker',8,19.5)` |
 | - | `safety((101,30.5),(125,30),2.2)`, posts; `step(122,33.5)` |
 | `step(50.5,25.)` | `step(49.5,25.)` |
-| `step(100.2,57.)` | **delete** (comes back in step 7) |
+| `step(100.2,57.)` | **now: `step(100.2,54.)` and a new `step(108.2,52.)`** (00, "Before the next build"). Step 7 decides again |
 | five old bells and their ROPES; `near_dark` (72,57), (110,34) | **delete** |
 | `hang('way_rope',33.9,13.4,..)`; `ins` at `[35.,13.]` | `hang('way_rope',30.4,13.4,..)`; at `[31.5,13.]`. Under the Boy's house, off his seat |
 | all nine foes in `things` (kiwi_1, 2; scav_1, 2, 3; weaver_1 to 4) | **delete**; the five new ones come in step 5 |
-| money_1 (35, 33); money_2 (26.5, 38); secret (100.2, 57) | money_1 (93, 13.5); money_2 stays; new money_3 (8, 19.5); secret out until step 5 |
+| money_1 (35, 33); money_2 (26.5, 38); secret (100.2, 57) | money_1 (93, 13.5); money_2 stays; new money_3 (8, 19.5); secret **(100.2, 54)**, +1 (00, "Before the next build") |
 
 After it: bake the map, play tests 1-6.
 

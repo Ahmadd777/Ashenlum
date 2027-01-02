@@ -161,7 +161,7 @@ public static class FirstArea {
         for (int i = 0; i < road.arraySize; i++) {
             SerializedProperty l = road.GetArrayElementAtIndex(i);
             if (l.FindPropertyRelative("id").stringValue == "lesson_strike") l.FindPropertyRelative("at").vector2Value = new Vector2(40f, 9.5f);
-            if (l.FindPropertyRelative("id").stringValue == "lesson_down") l.FindPropertyRelative("after").stringValue = "hook_seen";
+            if (l.FindPropertyRelative("id").stringValue == "lesson_down") { l.FindPropertyRelative("after").stringValue = "hook_seen"; l.FindPropertyRelative("words").stringValue = "Jump in."; }
         }
         so.ApplyModifiedPropertiesWithoutUndo();
 

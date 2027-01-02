@@ -41,6 +41,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
 
     private Vector3 spawnPosition;
     private int startHp;
+    private const int Strong = 40;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
@@ -224,7 +225,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable {
 
         GetComponentInChildren<LumenDropper>()?.Drop();
 
-        if (corpsePrefab != null) {
+        // Killed by fire he is cinders. What is as strong as a boss keeps its own end.
+        Collider2D flesh = TryGetComponent(out Flesh drawn) ? drawn.Shape : GetComponent<Collider2D>();
+        bool burned = Burning.Blow && startHp <= Strong && Cinders.Leave(sprite, flesh != null ? flesh.bounds : sprite.bounds, lastHitDirection.x);
+
+        if (corpsePrefab != null && !burned) {
             GameObject corpse = Instantiate(corpsePrefab, transform.position, transform.rotation);
 
             corpse.GetComponent<Corpse>()?.Pop(lastHitDirection);

@@ -1,0 +1,26 @@
+{
+"cw": 26,
+"ch": 26,
+"cols": 4,
+"names": [
+"burst_small_0",
+"burst_small_1",
+"burst_small_2",
+"burst_small_3"
+],
+"mark": [
+9,
+13
+],
+"pivot": [
+0.36538461538461536,
+0.4807692307692308
+],
+"ms": [
+50,
+50,
+50,
+50
+],
+"about": "the thrown tongue. Goes right; flip for left."
+}

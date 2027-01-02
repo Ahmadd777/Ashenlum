@@ -74,7 +74,7 @@ public static class TownAssets {
         Vector2 at = new(0f, 2.5f), size = new(2.8f, 4.4f);
         BoxCollider2D box = M.Box(hurt, at, size, true);
         var health = hurt.AddComponent<MireMotherHealth>();
-        M.Set(health, "sprite", sr, "maxHp", 135);
+        M.Set(health, "sprite", sr, "maxHp", 150);
         EnemyHitbox contact = M.Hitbox(go.transform, "Contact", foe, at, size * 0.7f, 12);
         const string dark = "Assets/Sprites/Pixel/Places/Town/her_shadow.png";
         AssetDatabase.ImportAsset(dark);
@@ -87,7 +87,7 @@ public static class TownAssets {
         M.Set(boss, "clips", clips, "visual", visual, "sprite", sr, "health", health, "hurtbox", box, "contact", contact, "marker", marker, "glow", glow, "lumens", lumens,
             "title", "The Weigher", "cry", (int)SoundId.BirdScream,
             "landing", M.Hitbox(go.transform, "Landing", blow, new Vector2(0f, 1.2f), new Vector2(5f, 2.4f), 20),
-            "scoop", M.Hitbox(visual, "Scoop", blow, new Vector2(3.2f, 0.9f), new Vector2(4.4f, 1.6f), 16));
+            "scoop", M.Hitbox(visual, "Scoop", blow, new Vector2(2.75f, 0.9f), new Vector2(5.5f, 1.6f), 16));
         var so = new SerializedObject(boss);
         so.FindProperty("tint").colorValue = Color.white;
         so.ApplyModifiedPropertiesWithoutUndo();

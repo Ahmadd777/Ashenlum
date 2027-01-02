@@ -168,9 +168,7 @@ WeigherGather*|`spent` 700 ms
 WeigherStuckLong*|each round of `stuck_long`, 0
 IronLand*|`dead`: 450 ms after each iron thrown
 FireTongue*|burning: with the swing, same frame, instead of SwingBurn
-WeigherEye*|an answer: `leave` 0, the clang is at .30 in the file
-NetTremble*|he is in the net: `leave` 0 to the landing. Stoppable, speed 1, 1.15, 1.17
-NetStruck*|the pan strikes the net: frame of the landing, WeigherLand at .7'''
+WeigherEye*|an answer: `leave` 0, the clang is at .30 in the file'''
 g = groups([H + '/Effects']); rows = ['| id (* = new) | files | seconds | fire it | volume | pitch variance | min interval |', '| --- | --- | --- | --- | --- | --- | --- |']; seen = set()
 for r in T.split('\n'): q, w = r.split('|'); b = q.rstrip('*'); seen.add(b); rows.append(f'| {q} | {b}_1..{len(g[b])} | {np.mean([len(read(f)) for f in g[b]]) / SR:.2f} | {w} | {bank.volume(b)} | {bank.variance(b)} | {bank.gap(b)} |')
 assert seen == set(g), seen ^ set(g)

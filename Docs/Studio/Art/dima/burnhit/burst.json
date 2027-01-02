@@ -1,0 +1,30 @@
+{
+"cw": 60,
+"ch": 58,
+"cols": 6,
+"names": [
+"burst_0",
+"burst_1",
+"burst_2",
+"burst_3",
+"burst_4",
+"burst_5"
+],
+"mark": [
+20,
+30
+],
+"pivot": [
+0.3416666666666667,
+0.47413793103448276
+],
+"ms": [
+50,
+50,
+50,
+50,
+50,
+50
+],
+"about": "mark: where the blade meets the foe. The blow goes right; flip for a blow to the left. Hold burst_0 through the hit pause."
+}

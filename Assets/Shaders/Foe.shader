@@ -60,8 +60,8 @@ Shader "Ashenlum/Foe" {
             }
 
             // How much more solid it is here than a step away. A soft glow changes too slowly to get an edge.
-            half Edge(float2 uv, half here) {
-                float step = _EdgeWidth * _ScreenParams.y / 1080;
+            half Edge(float2 uv, half here, half width) {
+                float step = width * _ScreenParams.y / 1080;
                 float2 x = ddx(uv) * step, y = ddy(uv) * step;
                 half least = here;
                 least = min(least, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + x).a);
@@ -77,12 +77,15 @@ Shader "Ashenlum/Foe" {
 
             half4 LitFragment(Varyings input) : SV_Target {
                 half4 c = CommonLitFragment(input, input.color);
-                half edge = Edge(input.uv, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a);
+                half here = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a, edge = Edge(input.uv, here, _EdgeWidth);
                 // Never black on black: a living thing keeps a little of its own colour in the darkest corner.
                 half4 own = input.color * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 c.rgb = max(c.rgb, own.rgb * _Own);
                 c.rgb = lerp(c.rgb, half3(0.90, 0.86, 0.78), edge * _EdgeLight);
-                c.rgb = lerp(lerp(c.rgb, half3(1, 0.195, 0.045), _BlowAmount), 1, _FlashAmount);
+                // Its blow landed: only ink and bone, seen before any sky. Its edge (3 pixels are one dot) and its own bright dots stay, so the drawing does too.
+                half keep = max(step(0.5, Edge(input.uv, here, 3)), step(0.3, dot(own.rgb, half3(0.3, 0.59, 0.11))));
+                half3 mark = lerp(half3(0.0044, 0.0033, 0.006), half3(0.807, 0.716, 0.527), keep);
+                c.rgb = lerp(lerp(c.rgb, mark, _BlowAmount), 1, _FlashAmount);
                 return c;
             }
             ENDHLSL

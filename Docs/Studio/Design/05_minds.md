@@ -100,7 +100,7 @@ Nobody saw her mind: one answer in a whole fight, 12 s after its sign, and the s
 
 **5. The net is not a room.** It was meant to throw him up at once, but while he heals his speed is set to 0, so it never does. Now: **whoever touches the net is thrown up, and a heal he has begun is broken.** That is all. No blow from below, no trembling, no Fall because of it (a first version with these struck nobody in 80 heals: يزن). Who begins to heal high above the net may finish before he sinks into it; that is skill and stays.
 
-**6. Life 135 -> 150.** Simulated with 160: good man, cracked 51-60 s, whole 82-95 s, a middling one who stays whole 130-175 s: too long. 150 takes 6 % off all of these. In round 7 the players took 2.5 and 3.6 life a second from her, which gives 42 to 60 s. About 4 answers a minute, so **three in a first fight**. Damage stays: round 7 stood still while the players thought, so it cannot say "too easy". First a person, then that number.
+**6. Life 135 -> 150.** Simulated with 160: good man, cracked 51-60 s, whole 82-95 s, a middling one who stays whole 130-175 s: too long. 150 takes 6 % off all of these. In round 7 the players took 2.5 and 3.6 life a second from her, which gives 42 to 60 s. About 4 answers a minute, so **three in a first fight**. **Damage 16 -> 25** (00, "Before the next build"): one blow, one life tier. This is the one change of a number; an answer of hers still hurts no more than any other blow.
 
 **7. Box of the sweep:** x 0 to 5.5 before her middle (centre 2.75, width 5.5). Inside her was a safe place for hammering. The last .6 of the bill stays free, in his favour.
 

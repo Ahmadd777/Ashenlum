@@ -16,6 +16,7 @@ public class Flesh : MonoBehaviour {
     private SpriteRenderer picture;
     private Collider2D[] boxes;
     private PolygonCollider2D shape;
+    public Collider2D Shape => shape;
     private Sprite shown;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

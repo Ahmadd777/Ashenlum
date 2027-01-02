@@ -3,6 +3,7 @@
 import re, os, sys, glob, subprocess
 d = sys.argv[1].rstrip('/\\').replace('\\', '/'); U = 'C:/Program Files/Unity/Hub/Editor/6000.3.11f1/Editor/Data/'
 new = {os.path.basename(p): p.replace('\\', '/') for p in glob.glob(d + '/*.cs')}; A = 'Library/Bee/artifacts/1900b0aE.dag/'; worst = 0
+known = ''.join(open(A + n + '.rsp', encoding='utf-8').read() for n in ('Assembly-CSharp', 'Assembly-CSharp-Editor'))
 for n in ('Assembly-CSharp', 'Assembly-CSharp-Editor'):
     out = []; used = 0
     for l in open(A + n + '.rsp', encoding='utf-8').read().splitlines():
@@ -12,7 +13,7 @@ for n in ('Assembly-CSharp', 'Assembly-CSharp-Editor'):
         elif l.startswith('-refout:'): l = f'-refout:"{d}/{n}.ref.dll"'
         elif n.endswith('Editor') and 'Assembly-CSharp.ref.dll' in l: l = f'-r:"{d}/Assembly-CSharp.ref.dll"'
         out.append(l)
-    out += [f'"{p}"' for b, p in new.items() if not glob.glob('Assets/**/' + b, recursive=True) and ('using UnityEditor' in open(p, encoding='utf-8-sig').read()) == n.endswith('Editor')]   # new files
+    out += [f'"{p}"' for b, p in new.items() if '/' + b + '"' not in known and ('using UnityEditor' in open(p, encoding='utf-8-sig').read()) == n.endswith('Editor')]   # new files, in Assets already or not
     open(f'{d}/{n}.rsp', 'w', encoding='utf-8').write('\n'.join(out))
     r = subprocess.run([U + 'NetCoreRuntime/dotnet.exe', U + 'DotNetSdkRoslyn/csc.dll', '/noconfig', f'@{d}/{n}.rsp'], capture_output=True, text=True)
     bad = [x for x in (r.stdout + r.stderr).splitlines() if 'error ' in x]; worst |= r.returncode

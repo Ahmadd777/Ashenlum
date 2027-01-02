@@ -110,3 +110,8 @@ FireTongue up 50 35 40 55
 FireTongue down 50 35 40 55
 FireTongue splash 45 55 70
 FireTongue lick 45 50 60
+Burst hit 50 50 50 50 50 50
+BurstSmall hit 50 50 50 50
+OnFoe burn 80 80 80 80
+OnFoe end 80 80
+Cinders cinder 60 60 60 60 60 60

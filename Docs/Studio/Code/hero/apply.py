@@ -16,27 +16,29 @@ swap('PlayerMovement.cs',
  ('        rb.AddForce(Vector2.up * force, ForceMode2D.Impulse);\n    }\n\n    // Every frame, not on the release', '        rb.AddForce(Vector2.up * force, ForceMode2D.Impulse);\n        Jumped?.Invoke(false);\n    }\n\n    // Every frame, not on the release'),
  ('        rb.linearVelocity = new Vector2(xForce, physicsData.wallJumpForce.y);\n', '        rb.linearVelocity = new Vector2(xForce, physicsData.wallJumpForce.y);\n        Jumped?.Invoke(true);\n'))
 swap('PixelFoes.cs',
- ('foreach (string sheet in new[] { "Hero", "HeroHot" }) {', 'foreach (string sheet in new[] { "Hero", "HeroHot", "HeroDust" }) {'),
+ ('foreach (string sheet in new[] { "Hero", "HeroHot" }) {', 'foreach (string sheet in new[] { "Hero", "HeroWarm", "HeroHot", "HeroDust" }) {'),
  ('PixelWorld.DotsPerUnit * HeroSize;', 'PixelWorld.DotsPerUnit * (sheet == "HeroDust" ? 1f : HeroSize);'),
  ('so.FindProperty(name).vector2Value *= grow;\n', 'so.FindProperty(name).vector2Value *= grow;\n        // One sound for one foot: a step of the run is two and a half units long.\n        so.FindProperty("stepDistance").floatValue = 2.5f;\n'))
 files[glob.glob('Assets/**/PixelHero.cs', recursive=True)[0]] = open('Docs/Studio/Code/hero/PixelHero.cs', encoding='utf-8').read()
 notes = {}; have = {}
-for n in ('Hero', 'HeroHot', 'HeroDust'):
+for n in ('Hero', 'HeroWarm', 'HeroHot', 'HeroDust'):
     b = json.load(open(S + n + '.json')); have[n] = {i['name'] for i in b['items']}
     notes[f'Tools/art/pixel/{n}.json'] = dict(w=b['w'], h=b['h'], items=[dict(name=i['name'], x=i['x'], y=i['y'], w=i['w'], h=i['h'], px=-i['dx'] / i['w'], py=(i['dy'] + i['h'] + UP) / i['h']) for i in b['items']])
-lines = [l.split() for l in open(S + 'Times.txt').read().splitlines() if l.strip()]; named = {n: set() for n in have}
+lines = [l.split() for l in open(S + 'Times.txt').read().splitlines() if l.strip() and l.split()[0] in have]; named = {n: set() for n in have}
 for w in lines:
     for i in range(len(w) - 2):
         named[w[0]].add(f'{w[1]}_{i}')
 for n in have:
     if named[n] != have[n]: bad += 1; print('!! times and pictures differ:', n, sorted(named[n] ^ have[n])[:6])
-moves = {w[1] for w in lines if w[0] == 'Hero'}; hot = {w[1] for w in lines if w[0] == 'HeroHot'}
-if moves != hot: bad += 1; print('!! cold and hot differ', moves ^ hot)
+moves = {w[1] for w in lines if w[0] == 'Hero'}
+for tier in ('HeroWarm', 'HeroHot'):
+    hot = {w[1] for w in lines if w[0] == tier}
+    if moves != hot: bad += 1; print('!! cold differs from', tier, moves ^ hot)
 import re
 code = files[glob.glob('Assets/**/PixelHero.cs', recursive=True)[0]]
 for m in set(re.findall(r'(?:Begin|Loop|Hold)\("(\w+)"', code)) | set(re.findall(r'\["(legs_\w+)"\]', code)):
     if m not in moves: bad += 1; print('!! no pictures for', m)
-old = [l for l in open(R + 'Times.txt').read().splitlines() if l and l.split()[0] not in ('Hero', 'HeroHot', 'HeroDust')]
+old = [l for l in open(R + 'Times.txt').read().splitlines() if l and l.split()[0] not in have]
 print(len(files), 'code files,', len(moves), 'moves,', sum(map(len, have.values())), 'pictures,', bad, 'problems')
 if bad: sys.exit(1)
 if not GO: sys.exit(0)

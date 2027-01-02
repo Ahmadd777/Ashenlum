@@ -63,7 +63,7 @@ def events():
 def mix(duck=8., music=True, hands=True):
     ev, warn, sign = events(); fl = np.zeros((N_, 2)); mine = np.zeros((N_, 2)); last, log = {}, []
     for t_, q, v, s in ev:
-        t_ = math.ceil(t_ * 60 - 1e-2) / 60; old = q.startswith('old:'); q = q[4:] if old else q; G = OLD if old else NEW; k = last[q] = (last.get(q, -1) + 1) % len(G[q]); x = read(G[q][k]) * v * bank.volume(q, old)
+        t_ = round(t_ * 60) / 60; old = q.startswith('old:'); q = q[4:] if old else q; G = OLD if old else NEW; k = last[q] = (last.get(q, -1) + 1) % len(G[q]); x = read(G[q][k]) * v * bank.volume(q, old)
         if s != 1: f = Fraction(1 / s).limit_denominator(60); x = resample_poly(x, f.numerator, f.denominator, axis=0)
         i = int(round(t_ * SR)); x = x[:N_ - i]; dead = [b - t_ for b in T('outwitted') if 0 <= b - t_ < .2 and q in ('WeigherLand', 'PanRise')]; x = x * np.interp(np.arange(len(x)) / SR, (dead[0], dead[0] + .06), (1, 0))[:, None] if dead else x; own = q.startswith(HANDS) and not old and q != 'HitTaken'
         if own and not hands: continue

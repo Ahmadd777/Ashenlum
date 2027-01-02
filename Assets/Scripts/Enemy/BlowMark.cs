@@ -1,12 +1,11 @@
 using UnityEngine;
 
-// Who hit me? The creature whose blow landed glows orange for a moment and stands in front of everybody, through the pause of the hit as well.
+// Who hit me? The creature whose blow landed is only ink and bone for a moment and stands in front of everybody, through the pause of the hit as well.
 // White stays for its own wounds.
 public class BlowMark : MonoBehaviour {
     private const float Lasts = 0.12f;
     private const int Front = 30;
-    // Not whole, or the drawing is lost and only a blot is left.
-    private const float Strong = 0.8f;
+    private const float Strong = 1f;
     private static readonly int Amount = Shader.PropertyToID("_BlowAmount");
 
     private SpriteRenderer picture;

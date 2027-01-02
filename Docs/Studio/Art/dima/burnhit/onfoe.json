@@ -1,0 +1,34 @@
+{
+"cw": 30,
+"ch": 26,
+"cols": 6,
+"names": [
+"onfoe_0",
+"onfoe_1",
+"onfoe_2",
+"onfoe_3",
+"onfoe_end_0",
+"onfoe_end_1"
+],
+"mark": [
+15,
+19
+],
+"pivot": [
+0.5166666666666667,
+0.25
+],
+"ms": {
+"loop": [
+80,
+80,
+80,
+80
+],
+"end": [
+80,
+80
+]
+},
+"about": "mark lies on the feathers. Two a foe, chest and back, the second two pictures later; the end once."
+}

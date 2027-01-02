@@ -22,7 +22,7 @@ public class Lessons : MonoBehaviour {
         new() { id = "lesson_walk", keys = "A D", words = "Walk", from = -30f, to = 30f, at = new Vector2(1f, 5.5f), done = new Vector2(6f, -99f) },
         new() { id = "lesson_jump", keys = "Space", words = "Jump - hold it to go higher", from = 6f, to = 26f, at = new Vector2(14f, 7.5f), done = new Vector2(19f, 4.6f) },
         new() { id = "lesson_strike", keys = "LMB", words = "Strike", from = 24f, to = 56f, at = new Vector2(40f, 9.5f), done = new Vector2(48f, -99f) },
-        new() { id = "lesson_down", after = "hook_seen", keys = "", words = "The hanging town lies below. Jump in.", from = 160f, to = 186f, at = new Vector2(177f, 0f), done = new Vector2(999f, 0f) },
+        new() { id = "lesson_down", after = "hook_seen", keys = "", words = "Jump in.", from = 160f, to = 186f, at = new Vector2(177f, 0f), done = new Vector2(999f, 0f) },
     };
 
     [Header("When he is hurt and nobody is near")]
@@ -40,6 +40,9 @@ public class Lessons : MonoBehaviour {
     [SerializeField] private float upPast = 86f;
     private int ups;
     private const float HealStays = 7f;
+    // Once in the game: whoever heals now gives the fire away.
+    private const string CoolId = "lesson_cools";
+    private float coolSaid;
     private float healSaid;
     private int lastHp;
 
@@ -109,7 +112,8 @@ public class Lessons : MonoBehaviour {
 
         // The old words go out before the new ones come.
         if (showing != wanted || pad != GameInput.UsingGamepad && shown > 0f) {
-            shown = Mathf.MoveTowards(shown, 0f, Time.deltaTime * fade * 2f);
+            // A card stops the time, and the prompt would stand behind it until it closes.
+            shown = Mathf.MoveTowards(shown, 0f, Time.unscaledDeltaTime * fade * 2f);
             if (shown <= 0f) Lay();
         } else if (showing != "") {
             // It hangs there for less than a second: its words may not take a third of that to come.
@@ -148,6 +152,13 @@ public class Lessons : MonoBehaviour {
             lastHp = health.CurrentHP;
         }
         if (showing == healId) healSaid += Time.deltaTime;
+        if (!Learned(CoolId) && !Interactable.Asks && (me.x < hushFrom || Learned(hushUntil)) && health != null && health.CurrentStabilityState == PlayerHealth.StabilityState.Low && health.CurrentHP > health.MaxHP * 0.14f && Alone(me)) {
+            if (showing == CoolId && (coolSaid += Time.deltaTime) > HealStays) Learn(CoolId);
+            if (showing != CoolId) spot = me + Vector2.up * healHeight;
+            line = "Hold to heal (your sword cools)";
+            keyLine = "F";
+            return CoolId;
+        }
         if (!Learned(healId) && !Interactable.Asks && healSaid < HealStays && (me.x < hushFrom || Learned(hushUntil)) && health != null && health.CurrentHP > 0 && health.CurrentHP < health.MaxHP * hurtBelow && Alone(me)) {
             if (showing != healId) spot = me + Vector2.up * healHeight;
             // He walked off with it unread: it comes along.

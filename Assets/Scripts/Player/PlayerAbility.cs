@@ -28,7 +28,7 @@ public class PlayerAbility : MonoBehaviour {
 
     private Vector2 burstStartVelocity;
     private float burstTimer;
-    private bool isCharging;
+    private bool isCharging, broken;
     private float lastBurstTime;
     public float CooldownPercent {
         get {
@@ -52,10 +52,11 @@ public class PlayerAbility : MonoBehaviour {
 
 
     private void Update() {
-        if (input.HealAbilityHeld) {
+        if (input.HealAbilityHeld && !broken) {
             StartOrContinueCharge();
         }
         else {
+            broken &= input.HealAbilityHeld;
             CancelCharge();
         }
     }
@@ -128,6 +129,13 @@ public class PlayerAbility : MonoBehaviour {
         state.IsUsingAbility = false;
 
         burstTimer = 0f;
+    }
+
+    // Something threw him out of it. He has to let go of the key before he can try again.
+    public void Break() {
+        if (!isCharging) return;
+        broken = true;
+        CancelCharge();
     }
 
     private void CancelCharge() {

@@ -30,7 +30,7 @@ public class PixelHero : MonoBehaviour {
         ["legs_lunge3"] = new Vector2Int[] { new(0, 0), new(0, 0), new(0, 0), new(0, 0), new(0, 0), new(0, 0), new(0, 0), new(0, 0), new(-1, 0), new(-2, 0), new(-2, 0) },
     };
 
-    private Dictionary<string, PixelSheet.Move> whole, burning, dust;
+    private Dictionary<string, PixelSheet.Move> whole, cracked, burning, dust;
     private SpriteRenderer body, top, legs;
     private PlayerState state;
     private PlayerHealth health;
@@ -72,9 +72,10 @@ public class PixelHero : MonoBehaviour {
         hero.wasRight = hero.moves.FacesRight;
         hero.moves.Jumped += hero.OnJumped;
         // His colours are chosen dot by dot. No lamp may mix new ones.
-        body.sharedMaterial = PixelWorld.Plain;
+        body.sharedMaterial = PixelWorld.Hero();
         hero.whole = PixelSheet.Load("Hero");
         hero.burning = PixelSheet.Load("HeroHot");
+        hero.cracked = PixelSheet.Load("HeroWarm");
         hero.dust = PixelSheet.Load("HeroDust");
         hero.top = hero.Half("Top");
         hero.legs = hero.Half("Legs");
@@ -96,6 +97,9 @@ public class PixelHero : MonoBehaviour {
         if (moves != null) moves.Jumped -= OnJumped;
         foreach (Puff p in puffs) if (p.picture != null) Destroy(p.picture.gameObject);
     }
+
+    // The blow that runs, or null. Right after Swing it is always the new one.
+    public string Blow => blow;
 
     // Aim: 0 ahead, 90 up, -90 down, as for the weapons. Every weapon has its own picture of the blow, as long as it
     // really reaches. One without a picture is swung like the sword.
@@ -123,11 +127,11 @@ public class PixelHero : MonoBehaviour {
     // After the animator, which writes the painted picture again every frame.
     private void LateUpdate() {
         float dt = Time.deltaTime;
-        Blow(dt);
+        Cut(dt);
         Move(dt);
 
-        bool low = health.CurrentStabilityState == StabilityState.Low;
-        var looks = low ? burning : whole;
+        // The same pictures in the same order in all three: only the sheet changes, never the move or its clock.
+        var looks = health.CurrentStabilityState switch { StabilityState.Low => burning, StabilityState.Mid => cracked, _ => whole };
         if (health.CurrentHP <= 0) body.color = Color.white;
         if (blow == null) {
             body.sprite = Picture(looks, Worn(looks), frame);
@@ -157,7 +161,7 @@ public class PixelHero : MonoBehaviour {
         return all[Mathf.Min(at, all.Length - 1)];
     }
 
-    private void Blow(float dt) {
+    private void Cut(float dt) {
         if (blow == null) return;
         float[] times = whole[blow].times;
         blowClock += dt;

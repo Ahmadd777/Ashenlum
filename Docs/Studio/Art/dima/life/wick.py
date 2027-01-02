@@ -1,112 +1,50 @@
-# The wick on the life bar: it stands on the mark at 33 %, cold above it, burning below.   python3 wick.py -> Wick.png, Wick.json, wick_look.png, wick.gif
+# The 'wick' on the life bar is his sword: it stands on the mark at 33 %, cold iron above it, ablaze below (strength, not danger).   python3 wick.py -> Wick.png, Wick.json, wick_look.png, wick.gif
 import sys; sys.dont_write_bytecode = True
 from PIL import Image; import numpy as np, json, os
 D = os.path.dirname(os.path.abspath(__file__)); hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 C = {k: hx(v) for k, v in dict(k='0a090d', q='33303b', F='5b5666', s='8d7a5f', b='cbb891', d='6e5c4b', c='2a1310', g='7a2a14', r='b5301c', o='f07a1c', y='ffc94a', W='fff4c4', m='9a9186', n='6c6660').items()}
 CW, CH, MX, MY = 13, 19, 6, 13                              # the mark: column 6, row 13 = the upper rim of the bar
-HOLD = {10: '...bbbbbbs', 11: '....qFFFq', 12: '.....qFq', 13: '.....qFq', 14: '......s', 15: '......s', 16: '......s', 17: '......s'}
-WICK = {9: '......d', 8: '......d', 7: '......d', 6: '.......d', 5: '........g'}
-def pic(over, lit=False, wick=WICK, smoke=()):
+C.update({k: hx(v) for k, v in dict(A='b3b0b2', B='85828a', D='55525e', h='3a2a24', h_='ffffff').items()})
+TIP, FOOT = 2, 11                                           # rows of the blade
+def iron(hot=0, chips=True):                                # the blade asleep; hot: how many rows from the top still glow dull red
     a = np.zeros((CH, CW, 4), 'u1')
-    for rows in (wick, over, HOLD):
-        for y, l in rows.items(): [a.__setitem__((y, x), C[c]) for x, c in enumerate(l) if c in C]
-    if lit: a[10, 4:9] = C['y']; a[10, 3] = a[10, 9] = C['o']; a[11, 5:8] = C['s']
+    for y in range(TIP, FOOT + 1): a[y, 5:8] = [C['A'], C['B'], C['D']]
+    a[TIP, 5] = a[TIP, 7] = 0; a[TIP, 6] = C['A']
+    if chips: a[5, 7] = 0; a[8, 5] = C['D']
+    for y in range(TIP, TIP + hot): m = a[y, :, 3] > 0; a[y][m] = C['r']; a[y, 6] = C['o'] if y < TIP + hot - 1 else C['r']
+    return a
+def hilt(a, lit=False):
+    a[12, 3:10] = [C[c] for c in ('bWWWWWb' if lit else 'FssssFF')]; a[13:17, 6] = C['h']; a[14, 6] = a[16, 6] = C['F']; a[17, 6] = C['b' if lit else 's']; return a
+def finish(a, smoke=()):
     m = a[..., 3] > 0; n = np.zeros_like(m); n[1:] |= m[:-1]; n[:-1] |= m[1:]; n[:, 1:] |= m[:, :-1]; n[:, :-1] |= m[:, 1:]; a[n & ~m] = C['k']
     for x, y, c in smoke: a[y, x] = C[c]
     return a
-fl = lambda top, rows: {top + i: l for i, l in enumerate(rows.strip('\n').split('\n'))}
-P = {'cold': pic({}), 'near_0': pic({5: '........r'}), 'near_1': pic({4: '........r', 5: '.......ryr', 6: '.......r'})}
-BURN = ['''
-......o
-......o
-.....oyo
-.....oyyo
-....oyWyo
-....oyWWyo
-....oyWcyo
-....ooycyo
-.....oyco''', '''
-.......o
-.....o.o
-......oyo
-.....oyyo
-....oyWyyo
-....oyWWyo
-....oyWcyo
-....oyyco
-.....oyco''', '''
-.....o
-......o
-.....oyo
-....oyyo
-....oyWyo
-....oyWWyo
-....oyWcyo
-....oyycoo
-.....oyco''', '''
-.....o
-.....oo
-.....oyo
-....oyyyo
-....oyWyo
-...oyWWyo
-....oyWcyo
-....oyycyo
-.....oyco''']
-for i, r in enumerate(BURN): P[f'burn_{i}'] = pic(fl(1, r), True, {})
-CATCH = {0: (3, '''
-........W
-.......yWy
-......yWWWy
-.......yWy
-......d.y'''), 1: (2, '''
-.......o
-......oyo
-.....oyWyo
-.....oWWWyo
-.....oyWWyo
-.....oyWyo
-......oyo'''), 2: (0, '''
-.......o
-...o...o..o
-......oo
-.....oyyo
-...o.oyyo.o
-....oyWyyo
-...oyyWWyo
-...oyWWWyyo
-...oyWWWWyo
-....oyWWyo'''), 3: (0, '''
-..o...o...r
-......oo
-.r...oyo.o
-.....oyyo
-....oyyyyo
-...oyyWWyo
-...oyWWWyyo
-...oyWWWWyo
-....oyWWyo
-.....oyyo'''), 4: (0, '''
-......o..r
-......o
-.....oyo
-.....oyyo
-....oyyyo
-....oyWyyo
-....oyWWyo
-....oyWcyo
-....ooyco
-.....oyo''')}
-for i, (t, r) in CATCH.items(): P[f'catch_{i}'] = pic(fl(t, r), i > 0, {9: '......d'} if i else WICK)
-P['out_0'] = pic(fl(4, '''
-.......o
-......oyo
-.....oyyo
-......oco
-......d'''), True, {9: '......d'})
-P['out_1'] = pic({5: '........y', 6: '.......r'}, smoke=((8, 3, 'm'), (8, 2, 'm'), (7, 1, 'n')))
-P['out_2'] = pic({5: '........r'}, smoke=((8, 3, 'm'), (7, 2, 'm'), (7, 1, 'm'), (8, 0, 'n'), (9, 0, 'n')))
-P['out_3'] = pic({}, smoke=((8, 2, 'n'), (9, 1, 'n'), (9, 0, 'n')))
+SAW = [0, 1, 1, 2, 3, 2]                                    # a lick: narrow above, wide below; it climbs
+TIPS = (('.......o', '.....or.o', '.....oWo'), ('......o.r', '....o.oo', '.....oWo'), ('.....o', '....ro.o', '.....oWo.r'), ('....r..o', '......oo', '.....oWo'))
+def blaze(f, top=0, wide=0, base=FOOT, tip=True):           # the blade stays a blade, white-hot and straight; red and orange licks tear away from both its edges
+    a = np.zeros((CH, CW, 4), 'u1')
+    for y in range(max(TIP + 1, top), base + 1):
+        cap = {FOOT: 0, FOOT - 1: 1, FOOT - 2: 2}.get(y, 3) + wide
+        for side, x0 in ((-1, 5), (1, 7)):
+            n = min(SAW[(y + f * 2 + (3 if side > 0 else 0)) % 6] + wide, cap, 4)
+            for k in range(1, n + 1): a[y, x0 + side * k] = C['y' if k == 1 and n > 2 else 'r' if k == n and n != 2 else 'o']
+        a[y, 5:8] = [C['h_'], C['W'], C['y']]
+    if tip:
+        for y, l in enumerate(TIPS[f % 4]):
+            for x, c in enumerate(l):
+                if c in C: a[y, x] = C[c]
+    return a
+P = {n: finish(hilt(iron())) for n in ('cold', 'near_0', 'near_1')}
+for i in range(4): P[f'burn_{i}'] = finish(hilt(blaze(i), True))
+def climb(f, top):                                          # fire has come up to row top, above it still iron
+    a = iron(); b = blaze(f, top, tip=False); m = b[..., 3] > 0; a[m] = b[m]; a[top - 1, 5:8] = C['y']; a[top - 2, 6] = C['o']; return a
+P['catch_0'] = finish(hilt(climb(0, 10), True)); P['catch_1'] = finish(hilt(climb(1, 6), True))
+def flash():                                                # one white blink: the whole sword, and a cross of light at its tip
+    a = np.zeros((CH, CW, 4), 'u1'); a[0:12, 5:8] = C['W']; a[0, 5] = a[0, 7] = 0; a[3, 1:12] = C['W']; a[2, 4:9] = a[4, 4:9] = C['W']; a[7:12, 4] = a[7:12, 8] = C['y']; a[3, 1] = a[3, 11] = C['y']; return a
+P['catch_2'] = finish(hilt(flash(), True)); P['catch_3'] = finish(hilt(blaze(1, wide=1), True)); P['catch_4'] = finish(hilt(blaze(3), True))
+def leave(f, rows, hot):                                    # the fire lets go and drops
+    a = iron(hot); b = blaze(f, rows, tip=False); m = (b[..., 3] > 0); m[:, 5:8] &= np.arange(CH)[:, None] > rows; a[m] = b[m]; return a
+P['out_0'] = finish(hilt(leave(0, 6, 4), True)); a = iron(6); a[9, 3] = a[10, 9] = C['o']; a[10, 3] = C['y']; P['out_1'] = finish(hilt(a)); a = iron(3); a[11, 3] = C['r']; P['out_2'] = finish(hilt(a), ((8, 1, 'm'), (9, 0, 'n'))); P['out_3'] = finish(hilt(iron()), ((8, 0, 'n'),))
 MS = dict(near=[300, 300], catch=[60] * 5, burn=[110] * 4, out=[80] * 4)
 def save():
     cols = 8; n = list(P); o = np.zeros((-(-len(n) // cols) * CH, cols * CW, 4), 'u1'); [o.__setitem__((slice(i // cols * CH, i // cols * CH + CH), slice(i % cols * CW, i % cols * CW + CW)), P[k]) for i, k in enumerate(n)]; Image.fromarray(o).save(f'{D}/Wick.png', optimize=True)

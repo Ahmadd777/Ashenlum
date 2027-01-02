@@ -224,3 +224,27 @@ All else of the lift: yes, as built. Only the clamp of the rope floated 9 dots o
   `c.rgb = lerp(lerp(c.rgb, mark, _BlowAmount), 1, _FlashAmount);`
   and in `BlowMark.cs` `Strong = 1`. Leave `own` as it is, without the lamp.
 - **Card of the new power (`card.png`):** the "A D walk" prompt shines through behind its line. Hide prompts while a card is open.
+
+# Thirteenth delivery: after round 8, 2027-01-02
+Agreed with كريم; his numbers are in `Design/`. Composed on real screens, not seen in Unity. The gap beside the lift comes FIRST.
+
+**1. Beside the lift** (`samer/lift/look4.png`, places in `lift.json`)
+- Bottom: `lift_fence` (18x78, corner (79.7375, 14.325)) with `lift_fence_rope`, 2x16, tiled upward from (80.2375, 19.2) to y 34. Order 1, behind knot and basket. Stands still when the basket goes up. Solid x 80.3, y 14.5 to 18.5.
+- Top: bridge (80.2, 34) to (84.5, 34), existing `strip_bridge`. The counterweight is only a picture now and looked like a pot standing on that bridge: use `right_basket_far`, `jar_far`, `basket_hooks_far`, `rope_far` for `right_basket`, `jar`, `basket_hooks`, `rope` of the RIGHT side, all the way, order -3, no collider.
+
+**2. The knot asks to be struck** (`samer/lift/look3.png`, `lift_strain.gif`; times in `lift.json`)
+- `lift_knot_tied` and `lift_hooks_0..2` are new (old cut, sword scars): copy them again. He steps in: `lift_knot_strain_0`; .5 s: `_1`; 2.0 s: `_2`; 3.5 s: `_3`, then `_3` and `_3b` in turn. Steps out: `tied`.
+- With each strain `hold_strain_0/1` in turn for .6 s, and fibres `lift_fibre_0..2`.
+- Sign with the ATTACK key at (82.79, 15.23), after 2 s in the basket or at once when he presses E there; the key only, no word (كريم). Gone for good once he has cut it. E must do nothing else.
+- In `st_005` the knot stands 2 dots left of its rope: top middle of the knot belongs at (79.9125, 16.3875).
+
+**3. Life bar:** `dima/life/Wick.png` is a small sword now, iron above a third, ablaze below. Same json, same places: only replace.
+
+**4. Fire hurts more** (`dima/burnhit/`, `look.png`, `burnhit.gif`; marks and times in the json files)
+- BLADE while burning: `burst` once at the wound, `burst_0` held through the hit pause, flipped for a blow to the left; then two `onfoe` on chest and back for .6 s, then `onfoe_end`.
+- TONGUE: `burst_small` and one `onfoe`. Not burning: as now. The white flash stays in both.
+- Who dies by a burning blow goes to cinders (`dima/life/Cinders`, rules in the trial section above): brought forward by كريم. Not for bosses.
+
+**5. Who hit me:** the HERO turns ink and bone in the same .12 s as the foe, only his flame keeps its colour. Two figures together cannot be taken for a warning.
+
+**6. Feeding vulture:** the clip exists, `feed_0..2` and `rise_0..3` in يزن's Scavenger sheet. `samer/carrion/carrion.png` (30x13) lies before it, left edge 15 dots in front of its feet, mirrored with it, behind it.

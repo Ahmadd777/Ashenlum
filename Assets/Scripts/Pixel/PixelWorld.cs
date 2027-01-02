@@ -42,6 +42,12 @@ public class PixelWorld : MonoBehaviour {
     private static Material plain;
     public static Material Plain => plain != null ? plain : plain = new Material(Shader.Find("Sprites/Default"));
 
+    // His own: the same, and it can show that he was struck. A build takes it along because it lies in Resources.
+    public static Material Hero() {
+        Shader own = Resources.Load<Shader>("Pixel/HeroMark");
+        return own != null ? new Material(own) : Plain;
+    }
+
     // Asked once, when he wakes up in a scene.
     public static bool Here => FindFirstObjectByType<PixelWorld>() != null;
 }

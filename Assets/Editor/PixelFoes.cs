@@ -62,6 +62,14 @@ public static class PixelFoes {
         Debug.Log($"[FOES] {n} creatures are in");
     }
 
+    // The two clips of a bird that feeds, and nothing else of them (Feeding calls them by name).
+    public static void Feeds() {
+        Dictionary<string, Sprite> art = ArtSheetImporter.Load(Art + "Scavenger.png");
+        foreach (Clip c in JsonUtility.FromJson<Book>(File.ReadAllText(Notes + "Clips.json")).items) if (c.clip is "Scavenger/Feed" or "Scavenger/Notice") Write(c, art);
+        Beak(art);
+        AssetDatabase.SaveAssets();
+    }
+
     private static Dictionary<string, Sprite> Cut(string png, string name) {
         ArtSheetImporter.Import(png, Notes + name + ".json", PixelWorld.DotsPerUnit);
         var importer = (TextureImporter)AssetImporter.GetAtPath(png);
@@ -92,7 +100,7 @@ public static class PixelFoes {
         var brain = AssetDatabase.LoadAssetAtPath<AnimatorController>(Old + "Scavenger/Scavenger.controller");
         AnimatorStateMachine m = brain.layers[0].stateMachine;
         AnimatorState State(string name) => m.states.Select(s => s.state).FirstOrDefault(s => s.name == name);
-        foreach (string name in new[] { "Stuck", "StuckHurt", "LiftOff", "Free" }) {
+        foreach (string name in new[] { "Stuck", "StuckHurt", "LiftOff", "Free", "Feed", "Notice" }) {
             AnimatorState s = State(name) ?? m.AddState(name);
             s.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(Old + "Scavenger/" + name + ".anim");
             if (s.transitions.Length > 0 || name.StartsWith("Stuck")) continue;

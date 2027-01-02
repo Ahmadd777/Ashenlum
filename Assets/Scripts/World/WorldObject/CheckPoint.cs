@@ -59,7 +59,10 @@ public class CheckPoint : Interactable {
 
     protected override bool CanInteract => !resting && !discovering;
 
-    protected override string PromptVerb => Discovered || price <= 0 && !lightFirst ? "Rest" : lightFirst && price <= 0 ? "Light the fire" : $"Light the fire (costs {price} life)";
+    // A whole man has no fire in his sword: he hears it before he gives it away.
+    private static bool Cools => GameObject.FindGameObjectWithTag("Player") is GameObject p && p != null && p.TryGetComponent(out PlayerHealth his) && his.CurrentStabilityState == PlayerHealth.StabilityState.Low;
+
+    protected override string PromptVerb => Discovered && Cools ? "Rest (your sword cools)" : Discovered || price <= 0 && !lightFirst ? "Rest" : lightFirst && price <= 0 ? "Light the fire" : $"Light the fire (costs {price} life)";
     protected override int LifePrice => Discovered ? 0 : price;
 
     // Start, not Awake: GameManager is up by then, so the saved state can be read.
